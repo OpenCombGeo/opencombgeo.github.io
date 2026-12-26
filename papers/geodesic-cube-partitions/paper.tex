@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Near-optimal geodesic partitions of binary cubes},pdfauthor={Alexander Tolmachev},pdfsubject={Hypercube partitions and illumination by affine lines}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Near-optimal geodesic partitions of binary cubes}
+\author{Alexander Tolmachev}
+\date{25 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $Q_n$ be the graph of the $n$-dimensional binary cube. We construct a partition of its vertices into at most
+\[
+  2^{n-k}\left\lceil\frac{2^k}{n-k+1}\right\rceil
+\]
+isometric paths, for every integer $1\le k<n$. In particular, the lower bound $2^n/(n+1)$ for the number of paths is asymptotically attained in every dimension, with relative error $O(\log n/n)$. The construction uses segments of a reflected Gray code and a single linear projection with repeated coordinate labels. We also establish a multiplicative inequality for the normalized partition number and obtain quantitative bounds for the illumination of a cube by exterior affine lines.
+\end{abstract}
+
+\section{Introduction}
+
+The graph $Q_n$ has vertex set $\mathbb F_2^n$ and edges joining vectors that differ in exactly one coordinate. An isometric path is a shortest path between its endpoints; in $Q_n$ this means that no coordinate is changed twice. Denote by $c_n$ the least number of isometric paths covering all vertices, and by $p_n$ the corresponding minimum when the paths are required to be vertex-disjoint. Single vertices are allowed as paths. Since a path contains at most $n+1$ vertices,
+\[
+ \left\lceil\frac{2^n}{n+1}\right\rceil
+ \le c_n\le p_n.
+\]
+
+For $n=2^r-1$, equality holds throughout. Ramras~\cite{ramras} proved the stronger assertion that any isometrically embedded tree with $n$ edges tiles $Q_n$ by translates in these dimensions. Mollard~\cite{mollard} extended the construction to vertex partitions of larger cubes by copies of a fixed such tree. Fitzpatrick, Nowakowski, Holton and Caines~\cite{fitz} studied covers by isometric paths in general dimension. They proved $c_n\le 3\cdot 2^{n-1}/(n+1)$ and asked for better constructions when $n+1=2^r+2^{r-j}$ for $j\ge3$ (Question 1). The distinction between covers and genuine partitions is important in the study of path partitions~\cite{manuel,penev}.
+
+Ordinary covering asymptotics also follow from a result in coding theory. Let $K(n,1)$ be the minimum size of a binary covering code of radius one. The invertible linear transformation taking the $j$th standard basis vector to the sum of the first $j$ basis vectors maps each radius-one Hamming ball onto a translate of a diametral path in $Q_n$. Consequently $c_n\le K(n,1)$, consistent with the illumination bounds of Kiss~\cite{kiss}. The theorem of Kabatiansky and Panchenko~\cite{kp} gives $K(n,1)=(1+o(1))2^n/(n+1)$. This argument gives covers; their overlaps cannot simply be deleted while preserving the property that the parts are isometric paths.
+
+Subgroup translations already appear in the work of Ramras and Mollard and in Lemmas 3--4 of Fitzpatrick et al. Here the coordinate labels are chosen to accommodate arbitrary consecutive Gray-code segments. Lifting these segments and translating by the kernel gives a partition that works uniformly in $n$.
+
+\begin{theorem}\label{thm:main}
+For every pair of integers $1\le k<n$, the isometric path partition number satisfies
+\[
+ p_n\le 2^{n-k}
+       \left\lceil\frac{2^k}{n-k+1}\right\rceil .
+\]
+In particular, as $n$ tends to infinity,
+\[
+  1\le\frac{(n+1)p_n}{2^n}
+  \le 1+\frac{2\log_2 n+O(1)}{n}.
+\]
+\end{theorem}
+
+\section{The Gray-code construction}
+
+We use the following elementary fact about the reflected Gray ordering of $Q_k$. If $0\le i<2^k$, let $g_i$ be the $k$-bit word representing $i$ with the bitwise exclusive-or of $i$ and its right shift by one place. These words are distinct: from the most significant bit towards the least significant bit, the bits of $i$ can be recovered successively from those of $g_i$. Number the coordinates from $0$ (least significant) to $k-1$. The step from $g_{i-1}$ to $g_i$, for $1\le i<2^k$, changes exactly coordinate $j$, where $j$ is the exponent of $2$ dividing $i$. Indeed, the bits of $i$ and $i-1$ that differ are precisely the first $j+1$ bits; taking the exclusive-or with their right shifts cancels all but bit $j$.
+
+Put $L=n-k$ and, for $0\le j<k$, let
+\[
+ a_j=\left\lceil\frac{L}{2^{j+1}}\right\rceil.
+\]
+The indices of steps in coordinate $j$ belong to the single congruence class $2^j$ modulo $2^{j+1}$. Thus in any interval of at most $L$ consecutive steps that coordinate is changed at most $a_j$ times. Moreover,
+\[
+ \sum_{j=0}^{k-1}a_j
+ \le L\sum_{j=0}^{k-1}2^{-j-1}+k
+ \le n.
+\]
+All $a_j$ are positive. We may therefore assign each of the $n$ coordinates of $Q_n$ a label in $\{0,\ldots,k-1\}$, using at least $a_j$ coordinates of label $j$. Map the standard basis vectors of $\mathbb F_2^n$ to their respective labeled basis vectors of $\mathbb F_2^k$. This defines a surjective linear map
+\[
+ \pi:\mathbb F_2^n\longrightarrow\mathbb F_2^k,
+ \qquad |\ker\pi|=2^{n-k}.
+\]
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{The construction for $n=6$, $k=3$. The Gray ordering is split into two blocks of four vertices. One lift of the first block changes three distinct coordinates, with labels $0,1,0$. Translating the lift by the eight elements of the kernel partitions the preimage of that block.}
+\label{fig:lift}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Divide the ordered list $g_0,\ldots,g_{2^k-1}$ into consecutive blocks of $L+1$ vertices, allowing the last block to be shorter. Choose a preimage of the first vertex of any block. Lift the successive steps of the block by changing a coordinate of the indicated label, never reusing an already changed coordinate. This is possible by the bounds $a_j$. The resulting path $P$ in $Q_n$ is isometric, and $\pi$ maps its vertex set bijectively to the chosen block.
+
+For a fixed $P$, the paths $z+P$ indexed by $z\in\ker\pi$ partition the entire preimage of its block. To see disjointness, if $z+x=z'+x'$ for vertices $x,x'\in P$, applying $\pi$ gives $\pi(x)=\pi(x')$. The injectivity on $P$ yields $x=x'$ and then $z=z'$. Conversely, any vertex over the block differs from the unique vertex of $P$ over the same point by an element of $\ker\pi$. Distinct blocks have disjoint preimages. Counting blocks and translates proves the finite bound.
+
+Taking $k=\lceil 2\log_2(n+1)\rceil$, which is less than $n$ for all sufficiently large $n$, gives
+\[
+ \frac{(n+1)p_n}{2^n}
+ \le\frac{n+1}{n-k+1}+\frac{n+1}{2^k}
+ =1+\frac{2\log_2 n+O(1)}{n}.
+\]
+The lower bound follows from the maximum length of an isometric path.
+\end{proof}
+
+The proof partitions the whole cube, not merely a subset of high density. All paths except those arising from the last block have precisely $n-k$ edges. In particular, the construction gives asymptotically optimal covers in the dimensions singled out by Fitzpatrick et al., as well as a partition with the same quantitative bound. No equality with the counting lower bound for each fixed $n$ is asserted.
+
+\section{A product construction}
+
+A second lifting argument transfers finite-dimensional bounds to larger cubes without increasing the normalized density along certain dimension sequences.
+
+\begin{theorem}\label{thm:product}
+For positive integers $n,m$, set $D=(n+1)(m+1)-1$. Then
+\[
+ p_D\le 2^{nm}p_n p_m,
+ \qquad
+ c_D\le 2^{nm}c_n c_m .
+\]
+\end{theorem}
+
+\begin{proof}
+Use $n$ coordinates of $Q_D$ as base coordinates and divide the remaining $(n+1)m$ coordinates into $n+1$ blocks of $m$ coordinates each. Define a linear surjection
+\[
+ \rho:\mathbb F_2^D\longrightarrow
+              \mathbb F_2^n\times\mathbb F_2^m
+\]
+by mapping the base coordinates to the corresponding basis vectors in the first factor, and the coordinates of every block to the same $m$ basis vectors in the second factor. The kernel has order $2^{nm}$.
+
+Let $P$ and $R$ be isometric paths in $Q_n$ and $Q_m$. Their vertex sets have a Cartesian product in the image of $\rho$. We construct an isometric path in $Q_D$ mapping bijectively onto this product. Start at a preimage of the pair of initial vertices. At the first vertex of $P$, traverse $R$ using the coordinates in the first block. Make the first step of $P$ using the appropriate base coordinate. At the next vertex of $P$, traverse $R$ in reverse order using the second block, and continue, alternating the order of traversal. Each coordinate of the lift is changed at most once: the base steps are distinct and each copy of $R$ uses a fresh block. There are enough blocks since $P$ has at most $n+1$ vertices. The lift projects bijectively onto $P\times R$.
+
+As in the proof of Theorem~\ref{thm:main}, translating by the kernel partitions the preimage of each such product. If $P$ and $R$ range over isometric path partitions of the factors, these products partition the image space. If instead they range over covers, the products cover it. Counting lifts proves both inequalities.
+\end{proof}
+
+For example, write $\delta_n=(n+1)p_n/2^n$. Theorem~\ref{thm:product} gives $\delta_D\le\delta_n\delta_m$. Taking $m=2^r-1$ and using $\delta_m=1$ gives
+\[
+ \delta_{(n+1)2^r-1}\le\delta_n \qquad(r\ge1).
+\]
+The same inequality holds for the normalized cover number. Thus any finite construction can be propagated through dyadic multiples of its path length parameter.
+
+\section{Exterior line illumination}
+
+Let $I_1(C_n)$ denote the least number of affine lines disjoint from $C_n=[-1,1]^n$ that illuminate its boundary: a line illuminates $x\in\partial C_n$ if it contains a point $y$ for which $x+t(x-y)$ lies in the interior for some $t>0$. This notion was studied by Kiss~\cite{kiss}. Hujter~\cite{hujter} connected the line problem with collinear sets of orthants and proved that six lines suffice in dimension five, thereby refuting the conjectured equality with the covering-code number, since $K(5,1)>6$. We recall the equivalence with paths in the cube.
+
+\begin{lemma}\label{lem:illum}
+For $n\ge2$, one has $I_1(C_n)=c_n$.
+\end{lemma}
+
+\begin{proof}
+For a vertex $v\in\{-1,1\}^n$, a point $y$ illuminates $v$ exactly when $v_i y_i>1$ for all $i$. Along an affine line each coordinate changes sign at most once. The sign vectors of all points on the line with no zero coordinates therefore lie on a path in the sign cube with no repeated coordinate changes, or on a subset of such a path if several sign changes occur simultaneously. In the latter case one inserts the intermediate vertices in any order. If a coordinate is identically zero the line illuminates no vertex. Any collection of illuminating lines thus supplies an isometric path cover of the sign cube.
+
+Conversely, an isometric path can be extended to a diametral path by changing the unused coordinates. Write its initial sign vector as $s$ and let $r_i\in\{1,\ldots,n\}$ be the position of coordinate $i$ in the order of changes. Consider the affine line
+\[
+ y_i(t)=s_i(3r_i-t),\qquad 1\le i\le n .
+\]
+The intervals on which $|y_i(t)|\le1$ are pairwise disjoint, so the line misses $C_n$ for $n\ge2$. Between consecutive roots, at the midpoint, all coordinates have absolute value at least $3/2$, and the signs agree with the corresponding vertex of the path. The initial and final signs are also realized with all absolute values greater than one by taking $t=0$ and $t=3(n+1)$. Every vertex of the path is illuminated.
+
+Finally, if all vertices of the cube are illuminated, so is every boundary point $x$. Choose a vertex $v$ of the smallest face containing $x$. The coordinates fixed at $\pm1$ on this face have $v_i=x_i$; an illumination point for $v$ has $v_i y_i>1$ on those coordinates. A sufficiently short step from $x$ in the direction $x-y$ moves each of the fixed coordinates strictly into $(-1,1)$ and leaves all remaining coordinates inside that interval.
+\end{proof}
+
+\begin{corollary}\label{cor:illum}
+For $n\ge2$ and $1\le k<n$,
+\[
+ I_1(C_n)\le 2^{n-k}
+     \left\lceil\frac{2^k}{n-k+1}\right\rceil .
+\]
+Hence the ratio of $I_1(C_n)$ to $2^n/(n+1)$ lies between one and $1+O(\log n/n)$ as $n\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Combine Lemma~\ref{lem:illum} with Theorem~\ref{thm:main} and the counting lower bound for $c_n$.
+\end{proof}
+
+This quantitative conclusion is consistent with the earlier covering-code asymptotics. Unlike that route, the Gray-code construction also provides a partition of the orthants' sign vectors into long, vertex-disjoint geodesics.
+
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{99}
+\bibitem{ramras} M. Ramras, \href{https://doi.org/10.1016/0095-8956(92)90055-3}{Symmetric vertex partitions of hypercubes by isometric trees}, J. Combin. Theory Ser. B 54 (1992), 239--248.
+\bibitem{mollard} M. Mollard, \href{https://doi.org/10.1137/100814500}{On vertex partitions of hypercubes by isometric trees}, SIAM J. Discrete Math. 25 (2011), 534--538.
+\bibitem{fitz} S. L. Fitzpatrick, R. J. Nowakowski, D. Holton and I. Caines, \href{https://doi.org/10.1016/S0012-365X(01)00197-2}{Covering hypercubes by isometric paths}, Discrete Math. 240 (2001), 253--260.
+\bibitem{manuel} P. Manuel, \href{https://doi.org/10.7151/dmgt.2236}{On the isometric path partition problem}, Discuss. Math. Graph Theory 41 (2021), 1077--1089.
+\bibitem{penev} I. Penev, R. B. Sandeep, D. K. Supraja and S. Taruni, \href{https://doi.org/10.1016/j.dam.2026.06.006}{Isometric and induced path partitions: A new upper bound and a characterization of some extremal graphs}, Discrete Appl. Math. 392 (2026), 260--273.
+\bibitem{kiss} Gy. Kiss, \href{https://doi.org/10.1023/A:1004834705621}{Illumination problems and codes}, Period. Math. Hungar. 39 (1999), 65--71.
+\bibitem{kp} G. A. Kabatiansky and V. I. Panchenko, \href{https://www.mathnet.ru/eng/ppi717}{Unit sphere packings and coverings of the Hamming space}, Problems Inform. Transmission 24 (1988), 261--272.
+\bibitem{hujter} M. Hujter, \href{https://doi.org/10.18514/MMN.2000.25}{Partitioning the $n$-space into collinear sets of orthants}, Math. Notes, Miskolc 1 (2000), 119--126.
+\end{thebibliography}
+\end{document}

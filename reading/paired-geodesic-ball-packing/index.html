@@ -1,0 +1,457 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2026-12-21"><title>An exact real-arithmetic algorithm for paired geodesic ball coverings and packings</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+#main-result{display:block;height:0;scroll-margin-top:.45rem}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:620px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}</style></head><body><header><nav><a href="../../results/">All results</a><a href="../../preprints/paired-geodesic-ball-packing.pdf">PDF</a><a href="#main-result">Main result</a><a href="#citation">How to cite</a></nav><h1 class="title">An exact real-arithmetic algorithm for paired geodesic ball coverings and packings</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">21 December 2026</p><div class="abstract"><p class="abstract-title">Abstract</p><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+be a simple polygon and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>.
+We give an algorithm constructing a cover of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+by closed geodesic balls of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+and a packing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+pairwise disjoint closed balls of the same radius, with at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">19q</annotation></semantics></math>
+balls in the cover. The algorithm runs in time polynomial in the number
+of vertices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
+in an exact real-arithmetic model with bounded-degree root selection. It
+implements the geometric construction of Chepoi, Estellon and Naves by
+means of fixed-dimensional semialgebraic queries, thereby answering
+their algorithmic question in this model.</p>
+</div></header><main class="article-reader-body"><p><strong>Keywords:</strong> geodesic balls, simple polygons, packing,
+covering, quantifier elimination.</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+be a compact simple polygon, including its boundary, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>P</mi></msub><annotation encoding="application/x-tex">d_P</annotation></semantics></math>
+denote its intrinsic length metric. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">c\in P</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>,
+write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>P</mi><mo>:</mo><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>r</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">B_r(c)=\{x\in P:d_P(c,x)\le r\}.</annotation></semantics></math>
+A covering is a family of such balls whose union is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+A packing is a family of pairwise disjoint such balls. In particular,
+tangency between two closed packing balls is not allowed.</p>
+<p>For a prescribed radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+Chepoi, Estellon and Naves [<a href="#ref-cen">5, Corollary 1</a>]
+proved that the minimum covering number of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+times its maximum packing number. Their proof constructs a covering and
+a packing simultaneously. They asked whether the construction can be
+implemented in polynomial time in the number of polygon sides and the
+size of the packing [<a href="#ref-cen">5, Question 4.1</a>].</p>
+<p>Earlier, Vigan [<a href="#ref-vig">7, Section 2</a>] gave a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>-approximation
+for geodesic unit-disk packing using diametral points of the unpacked
+region. His covering algorithm in Section 4 addresses the different
+objective of minimizing the radius for a fixed number of balls. More
+recently, Browne and Kasthurirangan [<a href="#ref-bk">4</a>] obtained a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math>-approximation
+for the geodesic radius-cover problem. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>-approximation
+of Talia [<a href="#ref-talia">6, Result 136</a>] concerns coverings by
+pieces of bounded intrinsic diameter. Neither radius minimization nor
+diameter-constrained covering is the paired construction considered
+here.</p>
+<p>We work in the following computational model. Real registers support
+exact arithmetic, comparisons, and selection of real roots of
+polynomials of bounded degree, whose coefficients may be taken from the
+current registers. The degree bound is independent of the number of
+vertices and the number of output balls.</p>
+<div class="theorem">
+<p><span id="main-result"></span><span id="thm:main" label="thm:main"></span> Given a simple polygon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+vertices and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>,
+one can construct a cover of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+by closed geodesic balls of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+and a packing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+pairwise disjoint closed geodesic balls of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+such that the cover contains at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">19q</annotation></semantics></math>
+balls. The running time is polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">n+q</annotation></semantics></math>
+in the exact real-arithmetic model described above.</p>
+</div>
+<p>The coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+and the underlying geometric construction are due to Chepoi, Estellon
+and Naves. Our contribution is to implement their construction by
+queries in which the number of variables and the degrees of the
+polynomials remain bounded independently of the number of balls already
+selected.</p>
+<h2 id="the-geometric-construction">2. The geometric construction</h2>
+<p>We use the weak doubling property of Busemann surfaces proved in [<a href="#ref-cen">5, Proposition 3</a>]. In the case needed here, it has
+the following consequence.</p>
+<div class="lemma">
+<p><span id="lem:slice" label="lem:slice"></span> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+be a nonempty compact subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">u,v\in S</annotation></semantics></math>
+be a diametral pair for the metric
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>P</mi></msub><annotation encoding="application/x-tex">d_P</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∩</mo><msub><mi>B</mi><mrow><mn>2</mn><mi>r</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S\cap B_{2r}(v)</annotation></semantics></math>
+is covered by at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+balls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B_r(c)</annotation></semantics></math>
+with centers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">c\in P</annotation></semantics></math>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> A simple polygon embeds isometrically as a closed
+convex subset of a CAT(0) Busemann surface; see the proof of Corollary 1
+in [<a href="#ref-cen">5</a>]. Proposition 3 of that paper gives a
+covering of the indicated slice by at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+radius-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+balls of the surface. Nearest-point projection onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is distance nonincreasing and fixes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> [<a href="#ref-bh">3, II.2, Proposition 2.4</a>]. Projecting the centers to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+therefore preserves the covering of the slice. ◻</p>
+</div>
+<p>Initially put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">R_1=P</annotation></semantics></math>.
+At step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math>
+be the part of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+not yet covered by the balls selected in earlier steps. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>≠</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">R_i\ne\varnothing</annotation></semantics></math>,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><mover><msub><mi>R</mi><mi>i</mi></msub><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">S_i=\overline{R_i}</annotation></semantics></math>
+and select a diametral pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>S</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i,v_i\in S_i</annotation></semantics></math>.
+By Lemma <a href="#lem:slice" data-reference-type="ref" data-reference="lem:slice">1</a>, there are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+radius-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+balls covering
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>B</mi><mrow><mn>2</mn><mi>r</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_i\cap B_{2r}(v_i)</annotation></semantics></math>.
+Add these balls to the covering and remove them from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math>,
+obtaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">R_{i+1}</annotation></semantics></math>.
+Continue until the remainder is empty.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">j&lt;i</annotation></semantics></math>,
+every point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x\in R_i</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:strict"><semantics><mrow><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>2</mn><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">d_P(x,v_j)&gt;2r.</annotation></semantics></math> Indeed,
+<span class="formula-number">(1)</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>⊆</mo><msub><mi>S</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">R_i\subseteq S_j</annotation></semantics></math>,
+and the closed slice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>j</mi></msub><mo>∩</mo><msub><mi>B</mi><mrow><mn>2</mn><mi>r</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_j\cap B_{2r}(v_j)</annotation></semantics></math>
+was covered at step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>∈</mo><mover><msub><mi>R</mi><mi>i</mi></msub><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">v_i\in\overline{R_i}</annotation></semantics></math>,
+continuity gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>,</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">d_P(v_i,v_j)\ge 2r</annotation></semantics></math>.
+Compactness of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+bounds the cardinality of such a separated set. Thus the construction
+terminates after finitely many steps, say
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
+and the resulting covering has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">19q</annotation></semantics></math>
+balls.</p>
+<p>The points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+need not themselves be centers of a packing by disjoint <em>closed</em>
+balls: equality may occur in their separation. We use the reverse
+perturbation of [<a href="#ref-cen">5, Section 3.1</a>] to make the
+separation strict.</p>
+<p>Choose points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>q</mi></msub><mo>,</mo><msub><mi>w</mi><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">w_q,w_{q-1},\ldots,w_1</annotation></semantics></math>
+in this order, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i\in R_i</annotation></semantics></math>.
+Take any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>q</mi></msub><mo>∈</mo><msub><mi>R</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">w_q\in R_q</annotation></semantics></math>.
+Suppose that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">w_{i+1},\ldots,w_q</annotation></semantics></math>
+have been chosen. Equation <a href="#eq:strict" data-reference-type="eqref" data-reference="eq:strict">(1)</a>,
+applied to each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>∈</mo><msub><mi>R</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">w_j\in R_j</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&gt;</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">j&gt;i</annotation></semantics></math>,
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>j</mi></msub><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">d_P(w_j,v_i)&gt;2r</annotation></semantics></math>.
+These finitely many strict inequalities persist in a neighborhood of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>.
+Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>∈</mo><mover><msub><mi>R</mi><mi>i</mi></msub><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">v_i\in\overline{R_i}</annotation></semantics></math>,
+we can choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i\in R_i</annotation></semantics></math>
+in this neighborhood. Hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>2</mn><mi>r</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>&gt;</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">d_P(w_i,w_j)&gt;2r \qquad (j&gt;i).</annotation></semantics></math>
+Equation <a href="#eq:strict" data-reference-type="eqref" data-reference="eq:strict">(1)</a> also ensures that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>
+has distance greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math>
+from every earlier, as yet unreplaced point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>j</mi></msub><annotation encoding="application/x-tex">v_j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">j&lt;i</annotation></semantics></math>.
+After all replacements, the closed balls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B_r(w_i)</annotation></semantics></math>
+are pairwise disjoint by the triangle inequality. The covering
+constructed in the forward pass is unchanged.</p>
+<figure id="fig:perturbation">
+<img src="figure-1.png" alt="Two closed geodesic balls at tangency and a strict separating perturbation">
+<figcaption>Schematic of the reverse perturbation. A point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+in the closure of the uncovered region can lie at distance exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math>
+from an earlier point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>j</mi></msub><annotation encoding="application/x-tex">v_j</annotation></semantics></math>.
+Choosing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i\in R_i</annotation></semantics></math>
+makes the separation strict. The dashed circle illustrates the excluded
+tangency case.</figcaption>
+</figure>
+<h2 id="computing-the-construction">3. Computing the construction</h2>
+<p>The main issue is to perform the selections above without introducing
+one variable for each previously selected center. We describe each
+remainder in terms of the center coordinates already stored in the real
+registers.</p>
+<h3 id="distance-predicates">3.1. Distance predicates</h3>
+<p>Triangulate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and describe membership in it by a disjunction of triangle membership
+tests. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">x,y\in P</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(x,y)</annotation></semantics></math>
+mean that the segment from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+Equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-wide"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mi>s</mi><mi>y</mi><mo>∈</mo><mi>P</mi><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>s</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">(1-s)x+sy\in P \qquad\text{for every }s\in[0,1].</annotation></semantics></math>
+Eliminating
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-narrow"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mi>s</mi><mi>y</mi><mo>∈</mo><mi>P</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>s</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;(1-s)x+sy\in P \\ &amp;\text{for every }s\in[0,1].\end{aligned}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+gives a quantifier-free semialgebraic predicate for visibility, of
+polynomial size in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+and bounded polynomial degree.</p>
+<p>For each pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+of vertices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+precompute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_{ab}=d_P(a,b)</annotation></semantics></math>
+using the visibility graph with Euclidean edge lengths. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">x,y\in P</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>,
+the inequality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">d_P(x,y)\le t</annotation></semantics></math>
+holds if and only if either
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V(x,y)\quad\text{and}\quad |x-y|\le t,</annotation></semantics></math>
+or some vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+satisfy
+<span id="eq:distance" style="display:block;height:0;scroll-margin-top:.45rem"></span><math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-wide"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><msub><mi>D</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V(x,a),\quad V(b,y),\quad |x-a|+D_{ab}+|b-y|\le t.</annotation></semantics></math>
+To see necessity, take the first and last bends of a shortest path,
+unless the straight segment is itself a shortest path. All bends occur
+at polygon vertices, and the intervening subpath is a shortest path.
+Conversely, each of the tests describes an actual path in
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-narrow"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><msub><mi>D</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>t</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;V(x,a),\quad V(b,y),\\ &amp;|x-a|+D_{ab}+|b-y|\le t.\end{aligned}</annotation></semantics></math><span class="formula-number">(2)</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.</p>
+<p>The last inequality in <a href="#eq:distance" data-reference-type="eqref" data-reference="eq:distance">(2)</a> has a bounded-degree
+polynomial description. Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>t</mi><mo>−</mo><msub><mi>D</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L=t-D_{ab}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=|x-a|^2</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">B=|b-y|^2</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>A</mi></msqrt><mo>+</mo><msqrt><mi>B</mi></msqrt><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\sqrt A+\sqrt B\le L</annotation></semantics></math>
+is equivalent to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-wide"><semantics><mrow><mi>L</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>4</mn><mi>A</mi><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L\ge0,\qquad L^2-A-B\ge0,\qquad (L^2-A-B)^2\ge4AB.</annotation></semantics></math>
+The two sign conditions justify the squaring. Taking the disjunction
+over the
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-narrow"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>L</mi><mo>≥</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo>≥</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>4</mn><mi>A</mi><mi>B</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;L\ge0,\\ &amp; L^2-A-B\ge0,\\ &amp; (L^2-A-B)^2\ge4AB.\end{aligned}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>
+possible vertex pairs gives the required predicate. Strict distance
+comparisons can be expressed by taking complements or eliminating an
+additional threshold variable; equality follows from the weak and strict
+predicates.</p>
+<p>The Euclidean and intrinsic topologies on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+agree. At every point of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+all sufficiently close points of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+are joined to it by straight segments in the local polygonal sector.
+Together with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|x-y|\le d_P(x,y)</annotation></semantics></math>,
+this proves the assertion. In particular, Euclidean closures can be used
+throughout the construction.</p>
+<h3 id="fixed-dimensional-selection">3.2. Fixed-dimensional selection</h3>
+<p>We recall the algorithmic fact used below. For first-order formulas
+over the reals with a fixed number of variables and a fixed degree
+bound, decision, quantifier elimination and point sampling require
+polynomially many arithmetic operations in the number of input
+predicates and the formula length; see [<a href="#ref-bpr96">1</a>, <a href="#ref-bpr">2</a>]. The degrees of the output polynomials are
+bounded independently of the number of input predicates. These
+operations can be carried out in the model specified in Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a>, using exact real-root
+selection of bounded degree.</p>
+<p>At step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+membership in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math>
+is a conjunction of strict distance inequalities for the previously
+selected centers, together with membership in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+There are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">19(i-1)</annotation></semantics></math>
+such inequalities. The predicate is rebuilt directly from the stored
+center coordinates at each step.</p>
+<p>First decide whether
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math>
+is empty. If it is not, membership in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math>
+is given by the formula
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-wide"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>P</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>∀</mo><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mspace width="0.222em"></mspace><mo>∃</mo><mi>y</mi><mo>∈</mo><msub><mi>R</mi><mi>i</mi></msub><mo>:</mo><mspace width="0.222em"></mspace><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>&lt;</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">x\in P,\qquad \forall\varepsilon&gt;0\ \exists y\in R_i:\ |x-y|^2&lt;\varepsilon^2.</annotation></semantics></math>
+Eliminating the two quantified point coordinates and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-narrow"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>∈</mo><mi>P</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>∀</mo><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mspace width="0.222em"></mspace><mo>∃</mo><mi>y</mi><mo>∈</mo><msub><mi>R</mi><mi>i</mi></msub><mo>:</mo><mspace width="0.222em"></mspace><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>&lt;</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;x\in P,\\ &amp; \forall\varepsilon&gt;0\ \exists y\in R_i:\ |x-y|^2&lt;\varepsilon^2.\end{aligned}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+gives a bounded-degree description of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math>.
+A diametral pair is sampled from the relation
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-wide"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi><mo>∈</mo><msub><mi>S</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><msub><mi>S</mi><mi>i</mi></msub><mo>:</mo><mspace width="0.222em"></mspace><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u,v\in S_i,\qquad d_P(u,v)=t,\qquad \forall x,y\in S_i:\ d_P(x,y)\le t.</annotation></semantics></math>
+This relation is nonempty because
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-narrow"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>u</mi><mo>,</mo><mi>v</mi><mo>∈</mo><msub><mi>S</mi><mi>i</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><msub><mi>S</mi><mi>i</mi></msub><mo>:</mo><mspace width="0.222em"></mspace><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>t</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;u,v\in S_i,\\ &amp; d_P(u,v)=t,\\ &amp; \forall x,y\in S_i:\ d_P(x,y)\le t.\end{aligned}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math>
+is compact. To find the next covering balls, sample centers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>c</mi><mn>19</mn></msub><mo>∈</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">c_1,\ldots,c_{19}\in P</annotation></semantics></math>
+satisfying
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-wide"><semantics><mrow><mo>∀</mo><mi>x</mi><mo>∈</mo><msub><mi>S</mi><mi>i</mi></msub><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><mi>r</mi><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><munderover><mo>⋁</mo><mrow><mo>ℓ</mo><mo>=</mo><mn>1</mn></mrow><mn>19</mn></munderover><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>c</mi><mo>ℓ</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\forall x\in S_i:\left(d_P(x,v_i)\le2r\ \Longrightarrow\ \bigvee_{\ell=1}^{19}d_P(x,c_\ell)\le r\right).</annotation></semantics></math>
+The relation is nonempty by Lemma <math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-narrow"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>∀</mo><mi>x</mi><mo>∈</mo><msub><mi>S</mi><mi>i</mi></msub><mo>:</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><mi>r</mi><mspace width="0.222em"></mspace></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>⇒</mo><mspace width="0.222em"></mspace><munderover><mo>⋁</mo><mrow><mo>ℓ</mo><mo>=</mo><mn>1</mn></mrow><mn>19</mn></munderover><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>c</mi><mo>ℓ</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>r</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;\forall x\in S_i:\bigl(d_P(x,v_i)\le2r\ \\ &amp;\Longrightarrow\ \bigvee_{\ell=1}^{19}d_P(x,c_\ell)\le r\bigr).\end{aligned}</annotation></semantics></math><a href="#lem:slice" data-reference-type="ref" data-reference="lem:slice">1</a>;
+repeated centers are allowed if fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+balls suffice.</p>
+<p>Finally, during the reverse pass, sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>
+from
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-wide"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>R</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munderover><mo>⋀</mo><mrow><mi>j</mi><mo>=</mo><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mi>q</mi></munderover><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>2</mn><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">w_i\in R_i,\qquad \bigwedge_{j=i+1}^{q}d_P(w_i,w_j)&gt;2r.</annotation></semantics></math>
+The argument in Section 2 establishes feasibility. The already chosen
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" class="eq-narrow"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>R</mi><mi>i</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><munderover><mo>⋀</mo><mrow><mi>j</mi><mo>=</mo><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mi>q</mi></munderover><msub><mi>d</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>2</mn><mi>r</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}&amp;w_i\in R_i,\\ &amp; \bigwedge_{j=i+1}^{q}d_P(w_i,w_j)&gt;2r.\end{aligned}</annotation></semantics></math><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>j</mi></msub><annotation encoding="application/x-tex">w_j</annotation></semantics></math>
+are register constants, not additional variables of the query.</p>
+<p>All these formulas use a bounded number of variables and a bounded
+polynomial degree. Their lengths are polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">n+q</annotation></semantics></math>.
+There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+forward iterations, one final emptiness test and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+reverse iterations. The polynomial arithmetic bound therefore follows
+from fixed-dimensional quantifier elimination and sampling. This
+completes the proof of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a>. The
+argument does not bound the algebraic degrees of the output coordinates
+over the original input field or establish polynomial bit
+complexity.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument,
+checked the cited scope, and drafted this note within OpenCombGeo.
+Alexander Tolmachev directs the project and curates its results.</p>
+<h2 id="references">References</h2><ol><li id="ref-bpr96"><p>S. Basu, R. Pollack, and M.-F. Roy, <a
+href="https://doi.org/10.1145/235809.235813">On the combinatorial and
+algebraic complexity of quantifier elimination</a>, <em>J. ACM</em>
+<strong>43</strong> (1996), 1002–1045.</p>
+</li><li id="ref-bpr"><p>S. Basu, R. Pollack, and M.-F. Roy, <a
+href="https://doi.org/10.1007/3-540-33099-2">Algorithms in Real
+Algebraic Geometry</a>, second ed., Algorithms and Computation in
+Mathematics 10, Springer, 2006.</p>
+</li><li id="ref-bh"><p>M. R. Bridson and A. Haefliger, <a
+href="https://doi.org/10.1007/978-3-662-12494-9">Metric Spaces of
+Non-Positive Curvature</a>, Grundlehren der Mathematischen
+Wissenschaften 319, Springer, 1999.</p>
+</li><li id="ref-bk"><p>R. Browne and P. N. Kasthurirangan, <a
+href="https://doi.org/10.4230/LIPIcs.ESA.2026.67">Decomposing a simple
+polygon with geodesic unit-balls</a>, <em>34th Annual European Symposium
+on Algorithms</em>, LIPIcs 388, 67:1–67:16, 2026.</p>
+</li><li id="ref-cen"><p>V. Chepoi, B. Estellon, and G. Naves, <a
+href="https://doi.org/10.1007/s00454-017-9872-0">Packing and covering
+with balls on Busemann surfaces</a>, <em>Discrete Comput. Geom.</em>
+<strong>57</strong> (2017), 985–1011.</p>
+</li><li id="ref-talia"><p>Talia, <a
+href="https://projectdiderot.com/papers/2e5ce858-0122-4032-aa32-4a0ee963b77b">Ten
+results in discrete mathematics and number theory (Batch 14)</a>, 26
+November 2026, Result 136 and its supplementary proof.</p>
+</li><li id="ref-vig"><p>I. Vigan, <a href="https://arxiv.org/abs/1311.6033">Packing and
+covering a polygon with geodesic disks</a>, arXiv:1311.6033, 2013.</p>
+</li></ol><section id="citation" class="cite-panel"><h2>How to cite</h2><p class="cite-entry">Alexander Tolmachev. <em>An exact real-arithmetic algorithm for paired geodesic ball coverings and packings</em>. OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry, 21 December 2026. <a href="https://opencombgeo.github.io/preprints/paired-geodesic-ball-packing.pdf">https://opencombgeo.github.io/preprints/paired-geodesic-ball-packing.pdf</a></p><details class="cite-disclosure"><summary>Standalone BibTeX</summary><pre>@misc{tolmachev-2026-paired-geodesic-ball-packing,
+  author = {Tolmachev, Alexander},
+  title = {{An exact real-arithmetic algorithm for paired geodesic ball coverings and packings}},
+  year = {2026},
+  date = {2026-12-21},
+  howpublished = {{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}},
+  url = {https://opencombgeo.github.io/preprints/paired-geodesic-ball-packing.pdf}
+}</pre></details><h3>Project citation</h3><a href="../../about/#citation">Citation information</a></section></main></body></html>

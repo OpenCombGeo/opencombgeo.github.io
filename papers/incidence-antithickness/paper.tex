@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{tikz}
+\hypersetup{pdftitle={Crossing stars and the geometric antithickness of incidence graphs},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{1.2em}\setlength{\textfloatsep}{.65\baselineskip}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ga}{\operatorname{ga}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\projname}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}
+\title{Crossing stars and the geometric antithickness of incidence graphs}
+\author{Alexander Tolmachev}\date{21 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Dujmovi\'c and Wood asked whether the incidence graph of the singletons and triples of an $n$-element set requires arbitrarily many geometric thrackles, although its edges are the union of three star forests. We prove that every straight-line drawing requires $\Omega(n^{1/3})$ thrackles. For incidence with all $r$-subsets the lower bound is $\Omega_r(n^{1-2/r})$. The proof replaces each star in a crossing layer by the convex hull of its leaves. Distinct stars in the same refined layer give disjoint hulls; the number of neighbourhoods is then bounded by counting pairs of hulls.
+\end{abstract}
+
+\section{Crossing layers}
+Draw a finite simple graph in the plane with distinct vertices and straight edges; no edge passes through another vertex. A \emph{thrackle} is a set of edges in which each pair meets exactly once, either at a common endpoint or at a proper crossing. The \emph{geometric antithickness} $\ga(G)$ is the least number of thrackles into which the edges can be partitioned in one such drawing. Equivalently, colour the segments so that disjoint segments get different colours, and minimize over all drawings. Ordinary antithickness allows the layers to have separate topological thrackle drawings \cite[Corollary 2]{dw}.
+
+Let $I_r(n)$ have one vertex for each element of an $n$-element set and one for each of its $r$-subsets, with membership as adjacency. Eppstein proved that $I_3(n)$ needs unboundedly many \emph{noncrossing} layers in straight-line drawings, despite having ordinary thickness at most three \cite[Theorem 1.1 and its proof]{ep}. Dujmovi\'c and Wood conjectured the corresponding separation for \emph{crossing} layers \cite[Section 1.3, p.~360]{dw}. The ordinary antithickness is at most $r$: order the neighbours at each subset vertex and group edges by rank. Each group is a star forest, which can be drawn as a thrackle by placing its centres on one line and the blocks of their leaves in reverse order on a parallel line.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a bipartite graph with parts $A,T$, where $|A|=n$, $T\ne\varnothing$, and the vertices of $T$ have distinct neighbourhoods of the same size $r\ge2$. If $k=\ga(G)$ and $L=rk$, then
+\[
+ |T|\le \binom{Ln}{2}\binom{L-2}{r-2}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:incidence}
+For $n\ge r\ge2$,
+\[
+ \ga(I_r(n))\ge \frac{\bigl(2(r-2)!\bigr)^{1/r}}{r^2}\,n^{1-2/r}.
+\]
+\end{corollary}
+Indeed, use $\binom nr\ge(n/r)^r$ and bound the right side of Theorem~\ref{thm:main} by $n^2 L^r/(2(r-2)!)$. For $r=3$ this gives the conjectured separation. The exponent is $1/3$ in the number of singleton vertices, or $1/9$ in the total number of vertices. For $r=2$, in contrast, Dujmovi\'c and Wood give a drawing with two layers \cite[Lemma 17]{dw}. We do not obtain an optimal exponent or settle their separate Conjecture~4 on geometric thickness and geometric antithickness for arbitrary graphs.
+
+\section{Convex hulls of leaves}
+\begin{lemma}\label{lem:fans}
+Consider two vertex-disjoint stars with centres $u,v$ and nonempty leaf sets $U,V$. If every edge of one crosses every edge of the other properly, then $\conv U$ and $\conv V$ are disjoint.
+\end{lemma}
+\begin{proof}
+Fix a centre $c$ and a segment $[d,e]$. The set of endpoints $z$ for which $[c,z]$ crosses $[d,e]$ properly is convex. It is empty if $c$ lies on the line $de$. Otherwise choose affine coordinates with $c=(0,0)$ and with $d=(a,1)$, $e=(b,1)$, $a<b$. The set is given by the three strict linear inequalities $y>1$, $ay<x$ and $x<by$.
+
+Fix $w\in V$. Every $[u,x]$ with $x\in\conv U$ therefore crosses $[v,w]$. Now fix such an $x$ and apply the same observation at $v$: $[u,x]$ crosses $[v,y]$ for every $y\in\conv V$. A point $z$ in both hulls would give a proper crossing between $[u,z]$ and $[v,z]$, which share an endpoint. This is impossible.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,font=\small]
+\definecolor{jade}{HTML}{26766B}\definecolor{ocher}{HTML}{AD5736}\definecolor{ink}{HTML}{233F42}
+\begin{scope}
+\filldraw[fill=jade!12,draw=jade!85!black,semithick] (2.32,1.71)--(2.59,2.12)--(2.93,1.82)--cycle;
+\filldraw[fill=ocher!14,draw=ocher!85!black,semithick,dashed] (.24,1.79)--(.64,2.03)--(.95,1.68)--cycle;
+\foreach \x/\y in {2.32/1.71,2.59/2.12,2.93/1.82}{\draw[jade!90!black] (.12,0)--(\x,\y);\fill[jade!90!black] (\x,\y) circle (.042);}
+\foreach \x/\y in {.24/1.79,.64/2.03,.95/1.68}{\draw[ocher!90!black] (3.03,0)--(\x,\y);\fill[ocher!90!black] (\x,\y) circle (.042);}
+\fill[ink] (.12,0) circle (.052) node[below] {$u$};\fill[ink] (3.03,0) circle (.052) node[below] {$v$};
+\node[jade!85!black] at (2.61,2.37) {$\conv U$};\node[ocher!85!black] at (.54,2.32) {$\conv V$};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+\filldraw[fill=jade!12,draw=jade!85!black,semithick] (1.55,-.05) rectangle (2.82,1.86);
+\filldraw[fill=ocher!9,fill opacity=.72,draw opacity=1,draw=ocher!85!black,semithick,dashed] (.33,.95) rectangle (2.63,2.12);
+\draw[ink!60,dashed] (0,0)--(1.55,.95);
+\draw[ink!65] (11:1.81797) arc (11:53:1.81797);
+\fill[ink] (0,0) circle (.045) node[below] {$o$};\fill[ink] (1.55,.95) circle (.052) node[above right] {$p$};
+\node[jade!85!black] at (2.5,.4) {$C_1$};\node[ocher!85!black] at (.81,1.68) {$C_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the edges of the two stars cross, but the hulls of their leaves are disjoint. Right: the pair $C_1,C_2$ fixes the point $p$ of the intersection nearest to $o$. Intersecting with further sets containing $p$ leaves the nearest point unchanged.}\label{fig:geometry}
+\end{figure}
+
+Fix a drawing with $k$ thrackle layers. Give the incident edges at each $t\in T$ distinct ranks from $1$ to $r$. Refining each layer by rank gives at most $L=rk$ layers. In each, a vertex of $T$ has degree at most one, so the nonempty stars centred in $A$ have disjoint leaf sets. Since they belong to the same original thrackle, every edge of one star crosses every edge of another. Lemma~\ref{lem:fans} shows that their leaf hulls are pairwise disjoint.
+
+Keep these hulls as a labelled family: the label records the centre and the refined layer, even if a hull in another layer has the same shape. There are at most $Ln$ hulls, and at most $L$ contain any point. Each $t\in T$ belongs to the $r$ hulls of its incident stars. The labels of this $r$-tuple recover its neighbourhood, so distinct vertices of $T$ yield distinct intersecting tuples. No converse about membership in a leaf hull is needed.
+
+\clearpage
+\section{Counting neighbourhoods}
+It remains to count such tuples. We give the extremal-point argument familiar from fractional Helly theory \cite{kl,kalai}. Let $M$ compact convex sets in the plane have depth at most $L$, meaning that no point belongs to more than $L$ of the labelled sets. Given an intersecting $r$-tuple, let $p$ be the point of its intersection nearest to a fixed origin $o$. Some pair in the tuple has the same nearest point. For $p=o$, any pair works. Otherwise adjoin a closed disk centred at $o$ of radius less than $|p-o|$; the total intersection is empty. By Helly's theorem at most three sets already witness emptiness, necessarily including the disk. Enlarge the other witnesses to two members of the tuple if necessary. As the disk radii increase to $|p-o|$, some pair recurs. Its intersection contains $p$ and no point closer to $o$; convexity makes this nearest point unique.
+
+Charge each tuple to one witnessing pair. Its nearest point belongs to at most $L-2$ other sets, giving at most $\binom{L-2}{r-2}$ tuples per pair and $\binom M2$ pairs. Taking $M\le Ln$ proves Theorem~\ref{thm:main}.
+
+\section*{AI usage}
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{dw} V. Dujmovi\'c and D. R. Wood, \emph{Thickness and antithickness of graphs}, Journal of Computational Geometry \textbf{9} (2018), no.~1, 356--386. \href{https://doi.org/10.20382/jocg.v9i1a12}{Journal article}; \href{https://arxiv.org/abs/1708.04773v2}{preprint}.
+\bibitem{ep} D. Eppstein, \emph{Separating thickness from geometric thickness}, in \emph{Towards a Theory of Geometric Graphs}, Contemporary Mathematics \textbf{342}, American Mathematical Society, 2004, 75--86. \href{https://doi.org/10.1090/conm/342/06132}{Book chapter}; \href{https://arxiv.org/abs/math/0204252}{preprint}.
+\bibitem{kalai} G. Kalai, \emph{Intersection patterns of convex sets}, Israel Journal of Mathematics \textbf{48} (1984), 161--174. \href{https://doi.org/10.1007/BF02761162}{Journal article}.
+\bibitem{kl} M. Katchalski and A. Liu, \emph{A problem of geometry in $\mathbb R^n$}, Proceedings of the American Mathematical Society \textbf{75} (1979), 284--288. \href{https://doi.org/10.2307/2042758}{Journal article}.
+\end{thebibliography}
+\end{document}

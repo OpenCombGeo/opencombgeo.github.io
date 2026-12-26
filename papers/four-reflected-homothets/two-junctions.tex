@@ -1,0 +1,75 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{calc}
+\definecolor{ink}{HTML}{23353D}
+\definecolor{teal}{HTML}{246D62}
+\definecolor{mint}{HTML}{DDEEE8}
+\definecolor{rust}{HTML}{B8673E}
+\definecolor{sand}{HTML}{F3D9C6}
+\definecolor{blue}{HTML}{D9E7F2}
+\definecolor{ochre}{HTML}{F6EBC9}
+\definecolor{muted}{HTML}{60717A}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ every node/.style={text=ink,font=\small,inner sep=1.2pt}]
+\ifdefined\ocgstacked
+ \path[use as bounding box] (0,-4.88) rectangle (5.70,4.52);
+ \def\shiftx{0cm}\def\shifty{-4.74cm}
+\else
+ \path[use as bounding box] (0,0) rectangle (11.85,4.52);
+ \def\shiftx{6.05cm}\def\shifty{0cm}
+\fi
+% A certificate evaluated at the mean of the 16 interpolation vertices of
+% leaf 01b0t1b0t0b0t1. Values printed here are for illustration, not proof.
+\newcommand{\coords}{%
+ \coordinate (E0) at (.25,.32);\coordinate (E1) at (5.4,.32);\coordinate (E2) at (2.825,4.30);
+ \coordinate (v01) at (barycentric cs:E0=.8125,E1=.1875,E2=0);
+ \coordinate (v02) at (barycentric cs:E0=.8125,E1=0,E2=.1875);
+ \coordinate (v10) at (barycentric cs:E0=.1625,E1=.8375,E2=0);
+ \coordinate (v12) at (barycentric cs:E0=0,E1=.8375,E2=.1625);
+ \coordinate (v20) at (barycentric cs:E0=.1375,E1=0,E2=.8625);
+ \coordinate (v21) at (barycentric cs:E0=0,E1=.1375,E2=.8625);
+ \coordinate (p0) at (barycentric cs:E0=.8125,E1=.140625,E2=.046875);
+ \coordinate (p1) at (barycentric cs:E0=.1421875,E1=.8375,E2=.0203125);
+ \coordinate (p2) at (barycentric cs:E0=.0515625,E1=.0859375,E2=.8625);
+ \coordinate (q0) at (barycentric cs:E0=0,E1=.696875,E2=.815625);
+ \coordinate (q1) at (barycentric cs:E0=.6703125,E1=0,E2=.8421875);
+ \coordinate (q2) at (barycentric cs:E0=.7609375,E1=.7515625,E2=0);
+ \coordinate (a) at (barycentric cs:E0=.39897575,E1=0,E2=.60102425);
+ \coordinate (b) at (barycentric cs:E0=.70600875,E1=.29399125,E2=0);
+ \coordinate (c) at (barycentric cs:E0=.2972341875,E1=.7027658125,E2=0);
+ \coordinate (d) at (barycentric cs:E0=0,E1=.42713275,E2=.57286725);
+ \coordinate (J) at (barycentric cs:E0=.4090003125,E1=.31022175,E2=.2807779375);
+ \coordinate (L) at (barycentric cs:E0=.2832309375,E1=.413974375,E2=.3027946875);
+}
+\node[anchor=west,font=\small\sffamily\bfseries] at (.03,4.26) {(a) Six marked contacts};
+\begin{scope}
+\coords
+\filldraw[fill=ochre!55,draw=muted,line width=.8pt] (v01)--(v10)--(v12)--(v21)--(v20)--(v02)--cycle;
+\filldraw[fill=mint,draw=teal,line width=1.05pt] (p0)--(q2)--(p1)--(q0)--(p2)--(q1)--cycle;
+\foreach \p in {p0,p1,p2}{\fill[teal] (\p) circle(1.7pt);}
+\foreach \q in {q0,q1,q2}{\filldraw[fill=white,draw=teal,line width=.7pt] (\q) circle(1.65pt);}
+\node[left] at (p0) {$p_0$};\node[right] at (p1) {$p_1$};\node[above right] at (p2) {$p_2$};
+\node[right] at (q0) {$q_0$};\node[left] at (q1) {$q_1$};\node[below] at (q2) {$q_2$};
+\node[text=teal] at (2.83,1.67) {$P$};
+\end{scope}
+\begin{scope}[xshift=\shiftx,yshift=\shifty]
+\node[anchor=west,font=\small\sffamily\bfseries] at (.03,4.26) {(b) Two junctions fill the cycle};
+\coords
+\fill[mint] (a)--(v02)--(v01)--(b)--(J)--cycle;
+\fill[sand] (b)--(c)--(L)--(J)--cycle;
+\fill[blue] (c)--(v10)--(v12)--(d)--(L)--cycle;
+\fill[ochre] (d)--(v21)--(v20)--(a)--(J)--(L)--cycle;
+\draw[muted,line width=.68pt] (a)--(J)--(b) (c)--(L)--(d);
+\draw[rust,line width=1.25pt] (J)--(L);
+\draw[ink,line width=.9pt] (v01)--(v10)--(v12)--(v21)--(v20)--(v02)--cycle;
+\foreach \p in {a,b,c,d}{\fill[ink] (\p) circle(1.40pt);}
+\foreach \p in {J,L}{\filldraw[fill=white,draw=rust,line width=1.1pt] (\p) circle(1.85pt);}
+\node[left] at (a) {$a$};\node[below] at (b) {$b$};\node[below] at (c) {$c$};\node[right] at (d) {$d$};
+\node[above left] at (J) {$J_0$};\node[above right] at (L) {$J_1$};
+\node[text=teal] at (1.42,1.11) {$E_0$};\node[text=muted] at (4.11,1.04) {$E_1$};
+\node[text=muted] at (2.84,3.10) {$E_2$};\node[text=rust] at (2.65,.83) {$E_3$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

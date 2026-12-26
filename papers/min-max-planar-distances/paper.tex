@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{tikz}
+\hypersetup{pdftitle={Avoiding the shortest and longest distances in planar point sets},pdfauthor={Alexander Tolmachev},pdfsubject={OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},pdfkeywords={convex polygon, distance graph, independent set, diameter graph}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Avoiding the shortest and longest distances in planar point sets}
+\author{Alexander Tolmachev}
+\date{19 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let the vertices of a strictly convex $n$-gon be joined when their distance is the shortest or the longest distance among all vertex pairs. We determine the least possible independence number: it is $\lfloor n/3\rfloor$ for odd $n$ and $\lfloor(n+1)/3\rfloor$ for even $n$. If $n\equiv5\pmod6$, the regular polygon is the only minimizer up to similarity. The proof uses a separation property of chords: every shortest diagonal crosses every diameter. The resulting graph is four-colorable, with the single exception of the regular pentagon. For arbitrary planar sets the graph embeds in the projective plane; the earlier proof of this fact is included for comparison.
+\end{abstract}
+
+
+\section{The extremal question}
+
+How many vertices of a convex polygon can one keep without retaining a pair at either extreme distance? The distances in this question are those of the original set, not of the retained subset.
+
+For a set $P$ of at least two distinct points in the Euclidean plane, define $\delta(P)$ and $D(P)$ to be its least and greatest positive pairwise distances. Its \emph{extreme-distance graph} $G(P)$ joins $x$ and $y$ when $|xy|\in\{\delta(P),D(P)\}$. Write $\alpha(G)$ for the largest size of a set of pairwise nonadjacent vertices. We say that $P$ is in \emph{strictly convex position} when every point is a vertex of its convex hull. In particular, no three points of $P$ are collinear. Define
+\[
+ b(n)=\min\{\alpha(G(P)):\ |P|=n,\ P\text{ in strictly convex position}\}.
+\]
+
+\begin{theorem}\label{thm:main}
+For every $n\ge3$,
+\[
+ b(n)=
+ \begin{cases}
+  \lfloor n/3\rfloor,& n\text{ odd},\\
+  \lfloor(n+1)/3\rfloor,& n\text{ even}.
+ \end{cases}
+\]
+If $n\equiv5\pmod6$, equality is attained only by a regular $n$-gon, up to similarity.
+\end{theorem}
+
+Dumitrescu and L\'angi studied simultaneous avoidance for arbitrary planar sets \cite[Theorem~8 and Conjecture~18]{DL}. Their argument cuts the hull along a diameter and selects alternate vertices on one boundary chain, giving the hull term $(h-3)/4$ for $h$ extreme points. Our result retains both chains. It gives the exact answer when $h=n$, not a solution of the unrestricted problem. Their proof of Theorem~10 also uses the regular pentagon as a two-distance set; the new assertion here is its uniqueness in the five-color case, not the example itself. Dumitrescu's earlier theorem on extreme distances \cite{D19} controls the product of their multiplicities, rather than the size of an avoiding subset.
+
+The distinction from forbidding only the shortest distance matters. For that older problem, Pach and T\'oth gave an asymptotic upper bound of $5/16$ \cite{PT} and Swanepoel a lower bound of $8/31$ \cite{S}. De Groot subsequently proved an asymptotic upper bound of $69/221<5/16$ and a lower bound of $(5-\sqrt5)/10$ \cite{dG}. His upper bound also applies when both distances are forbidden, since adding edges cannot increase independence. It does not show whether forbidding the diameter changes the unrestricted leading constant.
+
+\section{Two orders of chords}
+
+Call a segment between consecutive hull vertices a \emph{side} and every other segment between vertices a \emph{diagonal}. A \emph{diameter} is a segment of length $D(P)$. Two segments \emph{cross} when their relative interiors intersect. We may assume $n\ge4$ in the structural arguments, so $\delta(P)<D(P)$.
+
+\begin{lemma}\label{lem:cross}
+Shortest segments do not cross each other. Two diameters either cross or share a vertex. Every shortest diagonal crosses every diameter.
+\end{lemma}
+\begin{proof}
+In a strictly convex quadrilateral the sum of its diagonals exceeds the sum of either pair of opposite sides: split both diagonals at their intersection and apply the triangle inequality twice. This excludes two crossing shortest segments, and also two disjoint diameters that do not cross.
+
+Fix a diameter $AB$. Its endpoints divide the boundary into two chains. Suppose a shortest diagonal $uv$ has both endpoints on one closed chain, ordered from $A$ to $B$ as $A,u,v,B$. Coincidences $A=u$ and $v=B$ are allowed, but not both. There is a vertex $w$ strictly between $u$ and $v$ on this chain. Viewed from $w$, the rays $wA,wB$ lie in the sector bounded by $wu,wv$; at least one lies strictly inside. Hence
+\[
+ \angle uwv>\angle AwB.
+\]
+But $uv$ is a shortest side of triangle $uwv$, so $\angle uwv\le60^\circ$, while $AB$ is a longest side of triangle $AwB$, so $\angle AwB\ge60^\circ$. Thus the endpoints of $uv$ belong to opposite \emph{open} chains. This is exactly proper crossing with $AB$.
+\end{proof}
+
+We will use the following change of cyclic order. Suppose two disjoint boundary intervals $L,R$ carry some edges between consecutive vertices within each interval and some edges from $L$ to $R$. If two of the latter edges with distinct endpoints always cross, reversing the order of $R$ makes all such pairs noncrossing. Indeed, reversing one order changes alternation to nonalternation for exactly these four endpoints. The within-interval edges are still boundary edges. This gives an \emph{outerplanar} drawing: a plane drawing with every vertex on the outer face. Figure~\ref{fig:reverse} illustrates the change. The same argument applies when a path has missing edges or consists of one vertex. An outerplanar graph is three-colorable, for instance by removing ears of a triangulation of its outer polygon.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.82cm,y=0.82cm,every node/.style={font=\small}]
+\definecolor{chord}{RGB}{14,106,84}
+\foreach \shift/\flip in {0/0,5/1}{
+ \begin{scope}[xshift=\shift cm]
+ \draw[gray!45] (0,0) ellipse (1.28 and 1.15);
+ \coordinate (l1) at (-.73,.94); \coordinate (l2) at (-1.28,0);
+ \coordinate (l3) at (-.73,-.94); \coordinate (r1) at (.73,.94);
+ \coordinate (r2) at (1.28,0); \coordinate (r3) at (.73,-.94);
+ \draw[thick] (l1)--(l2)--(l3) (r1)--(r2)--(r3);
+ \ifnum\flip=0
+ \draw[chord,thick] (l1)--(r3) (l2)--(r2) (l3)--(r1);
+ \node[right] at (r1) {$c$}; \node[right] at (r3) {$a$};
+ \else
+ \draw[chord,thick] (l1)--(r1) (l2)--(r2) (l3)--(r3);
+ \node[right] at (r1) {$a$}; \node[right] at (r3) {$c$};
+ \fi
+ \node[right] at (r2) {$b$};
+ \foreach \p in {l1,l2,l3,r1,r2,r3}{\fill (\p) circle(1.7pt);}
+ \end{scope}}
+\end{tikzpicture}
+\caption{Reversing one boundary interval changes a crossing family into a noncrossing one. Only the cyclic order is being changed; the new drawing need not preserve distances.}
+\label{fig:reverse}
+\end{figure}
+
+\section{Proof of the formula}
+
+First suppose that a shortest diagonal $uv$ exists. By Lemma~\ref{lem:cross}, every diameter joins the two open boundary chains between $u$ and $v$. On each chain keep the closed interval between its first and last diameter endpoints. Both intervals are nonempty; an interval can consist of a single vertex. Call their union $K$.
+
+Any shortest diagonal other than $uv$ lies on one side of $uv$, allowing a shared endpoint. Its endpoints on that closed chain must surround the entire corresponding interval of $K$: it crosses every diameter, whose other endpoint lies on the opposite chain. In particular both endpoints of this diagonal lie strictly outside that interval, one before it and the other after it: an endpoint on its boundary would be a diameter endpoint, contrary to Lemma~\ref{lem:cross}. Consequently $G(P)[K]$ has only within-interval sides and the diameters between the intervals. It is outerplanar by the reversal above. Outside $K$ there are only shortest segments; they give another outerplanar graph in the original order. Between the two graphs there are at most four edges, namely sides leaving the ends of the intervals.
+
+Three-color the two graphs separately. Under a uniform permutation of the colors in the second graph, the expected number of monochromatic joining edges is at most $4/3$. Some permutation therefore leaves at most one such edge. Deleting one endpoint if needed gives a three-coloring on at least $n-1$ vertices, and hence
+\begin{equation}\label{eq:one}
+ \alpha(G(P))\ \ge\ \left\lceil\frac{n-1}{3}\right\rceil .
+\end{equation}
+
+Now suppose that all shortest segments are sides. A \emph{convex thrackle} on $P$ is a family of segments in which every two either cross or share an endpoint. Extend the diameters to an inclusion-maximal convex thrackle $T$ on the same vertices. The extra segments are only combinatorial constraints. By the structure of maximal convex thrackles \cite[\S2]{FJVW}, $T$ consists of an odd cycle with all remaining vertices attached as leaves. Add every polygon side as well, obtaining a supergraph $H$ of $G(P)$.
+
+For any $xy\in T$, deleting $x,y$ from $H$ leaves two open chains with boundary edges and thrackle edges between them. The reversal gives an outerplanar graph (if one chain is empty, only boundary edges remain). Thus
+\[
+ \alpha(G(P))\ \ge\ \left\lceil\frac{n-2}{3}\right\rceil
+      =\left\lfloor\frac n3\right\rfloor.
+\]
+If $T$ has a leaf $x$, take $y$ to be its neighbor. In $H-y$, the only possible neighbors of $x$ are its two neighbors on the polygon. Therefore a three-coloring of $H-\{x,y\}$ extends to $H-y$, and \eqref{eq:one} holds. When $n$ is even the odd cycle cannot span $P$, so there is always a leaf. Since $\lceil(n-1)/3\rceil=\lfloor(n+1)/3\rfloor$, these bounds give the two lower estimates of Theorem~\ref{thm:main}.
+
+The argument also gives a structural conclusion independent of parity. Deleting at most three vertices always leaves an outerplanar graph. We have already proved this with two deletions when no shortest diagonal exists. In the two-interval case, delete one endpoint from each of at most three joining edges so that at most one joining edge survives. Joining two outerplanar graphs by a single bridge preserves outerplanarity.
+
+For sharpness on $n=2m+1$ vertices take a regular $n$-gon with vertices indexed by $\mathbb Z/n\mathbb Z$. The forbidden steps are $\pm1$ and $\pm m$. Multiplication by $-2$ maps them to $\pm2$ and $\pm1$. The resulting graph is the square $C_n^2$ of the cycle: two vertices are adjacent exactly when their cyclic distance is at most two. An independent set has consecutive cyclic gaps at least three, and choosing vertices $0,3,\ldots,3(\lfloor n/3\rfloor-1)$ attains $\lfloor n/3\rfloor$. For even $n\ge4$, remove any one vertex from the regular $(n+1)$-gon. Both original extreme lengths are still realized, so the resulting graph is induced and its independence number is at most $\lfloor(n+1)/3\rfloor$. The remaining case $n=3$ follows from the equilateral triangle and the trivial lower bound one.
+
+\section{When equality forces regularity}
+
+Let $n=6k+5=3r+2$ and suppose $\alpha(G(P))=r$. Neither a shortest diagonal nor a leaf in a maximal thrackle extension can exist: both would imply \eqref{eq:one}, which here gives $r+1$. Thus all shortest segments are sides and $T$ is a spanning odd cycle. Put $n=2m+1$. For any edge of this cycle, the other $n-2$ vertices form a path alternating between the two sides of the edge, because all its edges cross the given edge. The two open boundary chains therefore contain $m-1$ and $m$ vertices in some order. Every edge of $T$ has cyclic step $\pm m$, and there are exactly $n$ such edges. It follows that $H$ is again the square of a cycle in the relabeling above.
+
+Every edge of $C_{3r+2}^2$ is necessary for independence number $r$. If one deletes an edge of step two, one can place $r+1$ selected vertices with successive cyclic gaps $2,3,\ldots,3$, using that edge for the gap of size two. For a deleted step-one edge use gaps $1,4,3,\ldots,3$, with that edge as the gap of size one. For $r=1$ the lists are $(2,3)$ and $(1,4)$; the same reasoning applies. In either construction the only conflicting pair before deletion is the deleted edge. Hence $G(P)=H$. Since every shortest segment is a side and all actual diameters lie in the step-$m$ cycle, all sides have length $\delta(P)$ and all star edges have length $D(P)$.
+
+Follow the oriented star in steps of $+m$. The two neighbors of each vertex on the star are consecutive on the boundary, so each turn comes from the same triangle with sides $D(P),D(P),\delta(P)$. The turns also have the same sign: each ordered triple $i,i+m,i+2m$ has the same cyclic orientation on the polygon. Thus successive edge vectors are obtained by a fixed nonidentity rotation and have equal length. The map sending one oriented edge to the next is a rotation about a fixed point: in complex coordinates, if $z_{j+1}-z_j=q(z_j-z_{j-1})$, then $z_{j+1}-qz_j$ is constant and $q\ne1$. The orbit consists of $n$ distinct points and closes after $n$ steps. It is the vertex set of a regular $n$-gon.
+
+\begin{corollary}
+For $n\ge3$, the extreme-distance graph of an $n$-point set in strictly convex position is four-colorable unless the set is the vertex set of a regular pentagon. Four colors are needed for infinitely many orders.
+\end{corollary}
+\begin{proof}
+In either case giving \eqref{eq:one} the graph is three-colorable after deleting one vertex, so four colors suffice. Otherwise it is a subgraph of $C_n^2$, by the spanning-cycle argument above. For $n\ge6$ write $n=3a+4b$ with $a,b\ge0$. Concatenate $a$ blocks $123$ and $b$ blocks $1234$ cyclically: every three consecutive colors are distinct, including across block boundaries. For $n=3$ the bound is immediate. For $n=5$, a graph on five vertices needs five colors only if it is complete, in which case Theorem~\ref{thm:main} forces a regular pentagon. Finally, a three-coloring of $C_n^2$ must repeat with period three. Thus odd regular $n$-gons with $n\ge7$ and $3\nmid n$ require four colors.
+\end{proof}
+
+\section{What changes without convex position}
+For an arbitrary planar set with $h\ge3$ extreme points, the graph induced on these vertices is a subgraph of their own extreme-distance graph: the diameter is unchanged, and the original minimum either persists or does not occur on the hull vertices. Therefore $b(h)$ is a lower bound also for the full set. In particular, any sequence of $n$-point sets with $\alpha(G(P))/n\le69/221+o(1)$ must have at least $(14/221-o(1))n$ points that are not extreme. This is a restriction on potential unrestricted extremizers, not a matching bound for them.
+
+The preceding convex argument does not control the shortest segments incident to interior points. We include the earlier result of this project for the mixed graph itself.
+
+\begin{theorem}\label{thm:unrestricted}
+For every finite planar set $P$ of $n\ge2$ distinct points, $G(P)$ embeds in the real projective plane and
+\[
+ \alpha(G(P))\ \ge\ (n-2\sqrt{2n})/4 .
+\]
+For each fixed $\varepsilon>0$, a set avoiding both extreme distances and of size at least $(1-\varepsilon)\alpha(G(P))$ can be found in polynomial time.
+\end{theorem}
+\begin{proof}
+Draw the shortest segments in the affine plane. They cannot cross by the sum-of-diagonals argument. Nor can a shortest segment contain another vertex in its relative interior; this also excludes overlapping collinear segments. If all interpoint distances coincide, this drawing suffices. For collinear $P$, the graph is a subgraph of a path with its ends joined, so we may assume that the hull has positive area and $\delta(P)<D(P)$.
+
+Each diameter endpoint is an extreme point of the hull: squared distance from the opposite endpoint is strictly convex, and so a nontrivial convex combination cannot maximize it. Distinct diameters lie on different lines and meet as straight segments, either at a common vertex or by crossing in the four-vertex convex quadrilateral. In the projective completion of the affine plane a line is a circle. Replace each diameter segment $xy$ by the complementary closed arc joining $x$ to $y$ on its projective line. Its interior misses the hull, since the intersection of the affine line with the hull is exactly $xy$. The supporting lines of two diameters have a unique projective intersection, already used by the original segments. Thus the new arcs meet only at shared endpoints, and do not cross any shortest segments. This is the claimed embedding.
+
+By Djidjev and Venkatesan's planarization theorem \cite[Theorem~6]{DV}, a projective-planar graph can be made planar by removing at most $2\sqrt{2n}$ vertices. The four-color theorem gives the bound on $\alpha$. Projective-planar graphs also exclude $K_7$ as a minor: embeddability is minor-closed, and $K_7$ violates the Euler edge bound $3n-3$. Apply the fixed-minor-free independent-set approximation scheme of Demaine, Hajiaghayi and Kawarabayashi \cite[Theorem~3.7]{DHK} to the graph constructed by comparison of squared distances. Their factor $1+\varepsilon$ gives a fraction $1/(1+\varepsilon)\ge1-\varepsilon$ of optimum.
+\end{proof}
+
+\section*{AI Usage}
+OpenAI Dot developed the projective-plane argument in the earlier edition. OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the convex-position results, checked their cited scope, and drafted this revision within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{DL} A.~Dumitrescu and Z.~L\'angi, \emph{Avoiding distances}, \href{https://arxiv.org/abs/2610.24803v2}{arXiv:2610.24803v2} (2026).
+\bibitem{D19} A.~Dumitrescu, \emph{A product inequality for extreme distances}, 35th International Symposium on Computational Geometry, LIPIcs \textbf{129} (2019), 30:1--30:12. \href{https://doi.org/10.4230/LIPIcs.SoCG.2019.30}{doi:10.4230/LIPIcs.SoCG.2019.30}.
+\bibitem{PT} J.~Pach and G.~T\'oth, \emph{On the independence number of coin graphs}, Geombinatorics \textbf{6} (1996), 30--33. \href{https://math.nyu.edu/~pach/publications/coincikk.pdf}{Author's copy}.
+\bibitem{S} K.~J.~Swanepoel, \emph{Independence numbers of planar contact graphs}, Discrete Comput.\ Geom.\ \textbf{28} (2002), 649--670. \href{https://doi.org/10.1007/s00454-002-2897-y}{doi:10.1007/s00454-002-2897-y}.
+\bibitem{dG} T.~de~Groot, \emph{Tighter upper and lower bounds on independent sets in penny graphs}, \href{https://hexagonmath.org/2612.02197v1}{Hexagon 2612.02197v1} (2026).
+\bibitem{FJVW} R.~Fabila-Monroy, J.~Jonsson, P.~Valtr and D.~R.~Wood, \emph{The exact chromatic number of the convex segment disjointness graph}, \href{https://arxiv.org/abs/1804.01057v2}{arXiv:1804.01057v2}, \S2.
+\bibitem{DV} H.~N.~Djidjev and S.~M.~Venkatesan, \emph{Planarization of graphs embedded on surfaces}, WG 1995, Lecture Notes in Comput.\ Sci.\ \textbf{1017}, 62--72. \href{https://doi.org/10.1007/3-540-60618-1_66}{doi:10.1007/3-540-60618-1\_66}.
+\bibitem{DHK} E.~D.~Demaine, M.~Hajiaghayi and K.~Kawarabayashi, \emph{Algorithmic graph minor theory: decomposition, approximation, and coloring}, FOCS 2005, 637--646. \href{https://erikdemaine.org/papers/Decomposition_FOCS2005/}{Authors' copy}.
+\end{thebibliography}
+\end{document}

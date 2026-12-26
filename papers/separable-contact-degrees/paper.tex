@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{tikz}
+\hypersetup{pdftitle={Minimum and maximum degrees in totally separable packings},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\hsep}{H_{\mathrm{sep}}}
+\newcommand{\projname}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}
+\title{Minimum and maximum degrees in totally separable packings}
+\author{Alexander Tolmachev}
+\date{21 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+A single member of a totally separable packing of translates of a smooth convex body can touch exponentially many others. We show that some member of every such finite packing touches at most the dimension \(d\), even if smoothness is replaced by strict convexity. The bound is attained for every such body. This rules out the proposed smoothing of a construction of Nasz\'odi and Swanepoel with large minimum degree. For the maximum degree we give a direct finite-dimensional rank bound yielding an exponential base less than \(1.342\); the same exponential rate also follows from Barvinok's polynomial sampling inequality. The minimum-degree proof selects one body identifiable by at most \(d\) separating planes; the maximum-degree bound applies Chebyshev polynomials to the matrix of contact points and supporting functionals.
+\end{abstract}
+
+\section{Two different contact numbers}
+A packing of convex bodies in \(\R^d\) is \emph{totally separable} if, for every two members, there is a separating hyperplane disjoint from the interior of \emph{every} member. We use this all-pairs definition from the published paper of Nasz\'odi and Swanepoel \cite[p.~471]{ns}. Two members are adjacent in its \emph{contact graph} if they meet. A convex body is a compact convex set with nonempty interior; it is \emph{smooth} if it has a unique supporting hyperplane at every boundary point and \emph{strictly convex} if its boundary contains no nontrivial segment.
+
+Alon constructed finite Euclidean ball packings with large minimum degree \cite{alon97}. Nasz\'odi and Swanepoel obtained the same lower bound, \(2^{\sqrt d}\) for \(d\) a power of four, with total separability by replacing the ball with the \(\ell_1\) unit ball \cite[Theorem~4]{ns}. Their Question~21 asks whether one can make the latter body smooth or strictly convex. The obstruction is not confined to their particular set of centers.
+
+\begin{theorem}\label{thm:main}
+Let \(K\) be a smooth or a strictly convex body in \(\R^d\). The contact graph of every finite totally separable packing of translates of \(K\) is \(d\)-degenerate: each nonempty induced subgraph has a vertex of degree at most \(d\). For each fixed \(K\), the largest possible minimum degree of such a packing is exactly \(d\).
+\end{theorem}
+In dimensions \(d=4^j\) with \(j\ge3\), even the numerical target
+\(2^{\sqrt d}\) exceeds \(d\). For \(d=16\) the target \(16\) itself
+is attained, but not with the contact graph of Alon's construction:
+each vertex of his code has \((2^2-1)\binom{4}{2}=18\) nearest
+neighbors~\cite[pp.~249--250]{alon97}, and Proposition~13 of
+\cite{ns} preserves these contacts. Alon's construction is stated for
+\(j\ge2\); in dimension four the numerical target \(4\) is attained
+by the grid in the proof.
+
+In contrast, write \(\hsep(K)\) for the largest number of translates touching \emph{one} translate in a totally separable packing. Nasz\'odi and Swanepoel constructed smooth, strictly convex bodies for which this number is at least a constant times \((3/\sqrt8)^d\), and asked whether the upper bound \(2^{d+1}-3\) of Bezdek and Nasz\'odi could be improved \cite[Theorem~3 and Question~22]{ns}. The following bound is uniform over both classes of bodies.
+\begin{theorem}\label{thm:maximum}
+Let \(T_k\) be the Chebyshev polynomial of the first kind, \(k\ge1\), \(t=T_k(3)\) and \(M=\binom{d+k}{k}\). If \(t^2>M\), then every smooth or strictly convex \(d\)-dimensional body \(K\) satisfies
+\[
+  \hsep(K)\le \frac{M(t^2-1)}{t^2-M}.
+\]
+In particular, writing \(h_d=\sup_K\hsep(K)\) over these bodies, we have
+\[
+  \limsup_{d\to\infty}h_d^{1/d}
+   \le \left(\frac{13^{13}}{12^{12}}\right)^{1/12}<1.341501 .
+\]
+\end{theorem}
+For instance, in dimension \(7\) the choice \(k=2\) gives \(t=17\), \(M=36\), and \(\hsep(K)\le\lfloor36\cdot288/253\rfloor=40\), compared with \(63\) for bodies that are both smooth and strictly convex in \cite[Proposition~2]{ns}. The optimal exponential base and the least dimension with \(\hsep(K)>2d\) for a smooth strictly convex \(K\) are not determined here.
+
+\section{Few planes identify one member}
+Consider a finite arrangement of oriented affine hyperplanes and a finite nonempty family of points off the hyperplanes. The \emph{sign vector} of a point records its side of each hyperplane. The next observation applies to an arbitrary subfamily of the sign vectors. It also follows from corner peeling for a simple arrangement \cite[Theorem~24]{rr} and its associated teaching plan \cite[Corollary~25]{dfsz}: perturb the planes without changing the finitely many signs and restrict the plan to the chosen subfamily. We give a direct convex-geometric proof.
+
+\begin{lemma}\label{lem:walls}
+Let a finite affine hyperplane arrangement in \(\R^d\) realize a nonempty family of sign vectors. Some vector in the family is uniquely identified within it by its values on at most \(d\) coordinates.
+\end{lemma}
+\begin{proof}
+Take one sample point per vector. Move each of its closed sign halfspaces inward by \(\varepsilon>0\), smaller than the distance of any sample to any wall. For a vector \(s\) let \(C_s\) be the intersection of its shrunken halfspaces. The cells contain their samples, and distinct cells are disjoint even on their boundaries. With just one vector there is nothing to prove. Otherwise fix any sample \(z\) and choose \(s\) maximizing \(r=\operatorname{dist}(z,C_s)>0\). Let \(p\) be its unique nearest point.
+
+The open Euclidean ball \(B(z,r)\) misses \(C_s\). Helly's theorem selects at most \(d+1\) sets with empty intersection from the ball and the halfspaces defining \(C_s\). The ball is among them, since \(p\) belongs to all the halfspaces. The intersection \(D\) of the selected halfspaces thus contains \(p\) but no point nearer \(z\); as \(D\) is closed and convex, \(p\) is its unique nearest point. If another vector \(u\) agreed on these coordinates, \(C_u\) would lie in \(D\) and omit \(p\). Its distance to \(z\) is attained and would strictly exceed \(r\), a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1.02cm,font=\small,line cap=round,line join=round]
+\definecolor{ink}{HTML}{245D55}\definecolor{pale}{HTML}{DDEEE8}\definecolor{warm}{HTML}{A95126}
+\begin{scope}[shift={(.1,.10)}]
+\foreach \x/\y in {0/0,1.4/0,0/1.4}{\draw[ink,semithick,fill=pale] (\x,\y) circle (.7);}
+\draw[warm,densely dashed] (.7,-.85)--(.7,2.24);
+\draw[warm,densely dashed] (-.85,.7)--(2.24,.7);
+\fill[warm] (.7,0) circle (.047) (0,.7) circle (.047);
+\node at (0,0){\scriptsize $--$};\node at (1.4,0){\scriptsize $+-$};\node at (0,1.4){\scriptsize $-+$};
+\end{scope}
+\begin{scope}[shift={(3.48,-.59)}]
+\draw[ink!70!black,densely dashed] (.04,1.6)--(3.35,1.6);
+\draw[ink!70!black,densely dashed] (1.85,.02)--(1.85,3.05);
+\filldraw[fill=pale,draw=ink,semithick] (1.85,1.6)--(3.1,1.6)--(1.85,2.85)--cycle;
+\draw[warm,semithick] (1.05,1) circle (1);
+\draw[warm] (1.05,1)--(1.85,1.6);
+\fill[warm] (1.05,1) circle(.041) (1.85,1.6) circle(.045);
+\node[below left] at (1.05,1){$z$};\node[below right] at (1.85,1.6){$p$};
+\node[ink] at (2.18,1.95){$C_s$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: each neighbor of the lower-left disk changes a different sign. Right: two halfspaces already keep the open ball centered at \(z\) away from the shaded cell; their intersection has the same nearest point \(p\).}\label{fig:geometry}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose one permitted separating plane for each pair, discard repeated planes, and take an interior sample from each body. Since no plane crosses any interior, every body has a well-defined sign vector and all these vectors are distinct. By Lemma~\ref{lem:walls} one member \(C\) is identified by at most \(d\) walls. Every neighbor of \(C\) differs from it on at least one of these walls. We show that two neighbors cannot use the same wall.
+
+If the bodies are smooth, a wall separating two touching bodies supports both at any point of contact. The supporting plane there is unique, so the two vectors differ on just one wall. Distinct neighbors of \(C\) cannot change only the same sign. This part does not need the bodies to be translates: the resulting contact graph is a subgraph of a cube and in particular is bipartite.
+
+For strictly convex translates write \(C=x+K\) and let \(y+K\) touch it across a chosen wall. Orient its normal functional \(g\) from \(C\) toward the other translate. Then \(y-x\in K-K\); since both bodies reach the wall,
+\[
+ g(y-x)=h_K(g)+h_K(-g)=h_{K-K}(g),
+\]
+where \(h_K(g)=\max_{w\in K}g(w)\). Both the maximizing and the minimizing point for \(g\) on \(K\) are unique. Their difference is the unique maximizer for \(g\) on \(K-K\). Thus the oriented wall determines \(y-x\). Even if a neighbor changes several signs, none can be shared with another neighbor. This proves \(\deg(C)\le d\). Every subfamily is still totally separable, proving degeneracy.
+
+For attainment replace \(K\) by its central symmetral \(S=(K-K)/2\); with the same centers this preserves contacts and total separability \cite[Lemma~5]{ns}. Choose \(u_1,\ldots,u_d\) in \(S\) maximizing the absolute determinant, and let \(g_1,\ldots,g_d\) be the dual basis. Replacing column \(i\) shows \(|g_i|\le1\) on \(S\), with \(g_i(u_i)=1\). Take the centers \(2\sum_i a_i u_i\) for \(a_i\in\{0,1\}\). Odd-integer levels of the functionals \(g_i\) separate each two translates without meeting any interior. Centers differing by \(2u_i\) give touching translates, so each vertex has at least \(d\) neighbors.
+\end{proof}
+
+\begin{corollary}\label{cor:edges}
+For a fixed smooth or strictly convex \(K\), the maximum number of contacts among \(n\) totally separable translates is \(dn+O_d(n^{1-1/d})\). For \(n\ge d+1\) it is at most \(dn-\binom{d+1}{2}\).
+\end{corollary}
+\begin{proof}
+Successive deletions cost at most \(\min(d,j-1)\) edges when \(j\) vertices remain. Conversely, for \(m=\lceil n^{1/d}\rceil\), take the preceding grid with \(0\le a_i<m\) integral. It has at least \(dm^{d-1}(m-1)\) axial contacts, of which deleting \(m^d-n\) centers loses at most \(2d(m^d-n)\). This yields the stated order of the error.
+\end{proof}
+The leading term for Euclidean unit balls was already known \cite{bss}; Bezdek and Nasz\'odi obtained stronger boundary estimates for smooth bodies in dimensions at most four \cite[Theorem~3]{bn}. Corollary~\ref{cor:edges} gives the leading term for every smooth or strictly convex body in all dimensions, not an optimal boundary term.
+
+\section{One body with many neighbors}
+\begin{proof}[Proof of Theorem~\ref{thm:maximum}]
+Central symmetrization again preserves the packing data; it also preserves smoothness and strict convexity separately. Indeed, a support of a Minkowski sum supports each summand at the corresponding points, and the exposed face of a sum is the sum of the exposed faces. For \(m\) neighbors of the central copy, the point-functional characterization of Bezdek and Nasz\'odi \cite[Lemma~2.1]{bn} gives vectors \(x_j\) and linear functionals \(f_i\) such that \(f_i(x_i)=1\) and \(-1\le f_i(x_j)\le0\) for \(i\ne j\). The closed interval allows antipodal pairs.
+
+Nasz\'odi and Swanepoel shift the entries and apply a nonsymmetric rank bound in low dimensions \cite[Proposition~11, Lemma~12 and proof of Proposition~2]{ns}. We adapt the polynomial amplification of Alon \cite[Theorem~8.1 and Section~8]{alon09}. The exponential-rate conclusion also follows by applying Barvinok's polynomial sampling inequality \cite[Section~3.2, (3.2.1)]{barv} to the contact points; our direct rank estimate gives the finite-dimensional bound stated above. Define the real matrix
+\[
+ A_{ij}=T_k(1+2f_i(x_j))/t.
+\]
+Its diagonal is \(1\), and its off-diagonal entries lie in \([-1/t,1/t]\). Its rows evaluate polynomials of degree at most \(k\) at the same \(m\) points, so its rank is at most \(M\). No symmetry is necessary: if \(P\) is orthogonal projection onto the column space, then \(\langle A,P\rangle_F=\operatorname{tr}A\) and \(\|P\|_F^2=\operatorname{rank}A\), with subscript \(F\) denoting the Frobenius inner product and norm. Consequently
+\[
+ m^2\le M\bigl(m+m(m-1)/t^2\bigr).
+\]
+Rearrangement proves the finite bound.
+
+Set \(k=\lceil d/12\rceil\) and \(R=13^{13}/12^{12}\). The binomial theorem gives \(M\le\binom{13k}{k}\le R^k\) by retaining the \(k\)-th term in \((1/13+12/13)^{13k}\). With \(z=3+\sqrt8\) we have \(t=(z^k+z^{-k})/2\). The comparison needed here is strict: \(R<3397/100<17+12\sqrt2=z^2\), by integer arithmetic. Hence \(M/t^2\le4(R/z^2)^k\to0\). The finite bound gives \(h_d\le(1+o(1))R^k\); taking \(d\)-th roots finishes the proof.
+\end{proof}
+
+\section*{AI Usage}
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo.
+\begin{thebibliography}{99}
+\bibitem{alon97} N. Alon, \emph{Packings with large minimum kissing numbers}, Discrete Mathematics \textbf{175} (1997), 249--251. \href{https://doi.org/10.1016/S0012-365X(97)00071-X}{Journal article}.
+\bibitem{alon09} N. Alon, \emph{Perturbed identity matrices have high rank: proof and applications}, Combinatorics, Probability and Computing \textbf{18} (2009), 3--15. \href{https://doi.org/10.1017/S0963548307008917}{Journal article}.
+\bibitem{barv} A. Barvinok, \emph{Thrifty approximations of convex bodies by polytopes}, International Mathematics Research Notices \textbf{2014} (2014), 4341--4356. \href{https://doi.org/10.1093/imrn/rnt078}{Journal article}.
+\bibitem{bn} K. Bezdek and M. Nasz\'odi, \emph{On contact graphs of totally separable packings in low dimensions}, Advances in Applied Mathematics \textbf{101} (2018), 266--280. \href{https://doi.org/10.1016/j.aam.2018.08.003}{Journal article}.
+\bibitem{bss} K. Bezdek, B. Szalkai and I. Szalkai, \emph{On contact numbers of totally separable unit sphere packings}, Discrete Mathematics \textbf{339} (2016), 668--676. \href{https://doi.org/10.1016/j.disc.2015.10.002}{Journal article}.
+\bibitem{dfsz} T. Doliwa, G. Fan, H. U. Simon and S. Zilles, \emph{Recursive teaching dimension, VC-dimension and sample compression}, Journal of Machine Learning Research \textbf{15} (2014), 3107--3131. \href{https://www.jmlr.org/papers/v15/doliwa14a.html}{Journal article}.
+\bibitem{ns} M. Nasz\'odi and K. J. Swanepoel, \emph{Contacts in totally separable packings in the plane and in high dimensions}, Journal of Computational Geometry \textbf{13} (2022), 471--483. \href{https://doi.org/10.20382/jocg.v13i1a17}{Journal article}.
+\bibitem{rr} B. I. P. Rubinstein and J. H. Rubinstein, \emph{A geometric approach to sample compression}, Journal of Machine Learning Research \textbf{13} (2012), 1221--1261. \href{https://www.jmlr.org/papers/v13/rubinstein12a.html}{Journal article}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Density and chromatic numbers for integral Manhattan distances},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Density and chromatic numbers for integral Manhattan distances}
+\author{Alexander Tolmachev}
+\date{26 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $q\ge2$ be an integer. In $\mathbb R^n$ with the Manhattan metric, we determine the largest upper Banach density of a measurable set containing no pair of points at a positive integral distance not divisible by $q$. The answer is $2^{n-1}/(n!q^n)$, attained by a periodic union of open cross-polytopes. We also obtain a factorial lower bound on the ordinary chromatic number of the corresponding distance graph. For every fixed $q$, its logarithm, and that of the measurable chromatic number, equal $\log(n!q^n/2^{n-1})+O_q(\log n)$. The proof uses a reduction to linear forms on a torus, identifies the sign vectors with the vertices of an additive cube, and applies the Gowers--Cauchy--Schwarz inequality. The ordinary coloring bound is obtained from a finite cyclic autocorrelation estimate using Kneser's theorem.
+\end{abstract}
+
+\section{Introduction}
+
+For an integer $q\ge2$, put
+\[
+ D_q=\{j\in\mathbb Z_{>0}:q\nmid j\}.
+\]
+Let $G_{n,q}$ be the graph with vertex set $\mathbb R^n$ in which distinct $x,y$ are adjacent if $\|x-y\|_1\in D_q$, where $\|x\|_1=\sum_{i=1}^n|x_i|$. We denote its ordinary and Lebesgue-measurable chromatic numbers by $\chi(G_{n,q})$ and $\chi_{\mathrm m}(G_{n,q})$, respectively. For a measurable subset $A$ of $\mathbb R^n$, write
+\[
+ d^*(A)=\limsup_{R\to\infty}\ \sup_{u\in\mathbb R^n}
+ \frac{|A\cap(u+[0,R)^n)|}{R^n},
+\]
+where $|\cdot|$ denotes Lebesgue measure.
+
+The case $q=2$ is the odd-distance graph for the Manhattan metric. Golovanov, Kupavskii and Sagdeev \cite[Theorem~6 and Section~2.2]{GKS} gave an upper bound $(4+o(1))n!n\log n$ on its chromatic number by covering the space with translates of a periodic independent set of density $1/(2n!)$. Espuny D\'iaz, Hogan, Illingworth, Michel, Portier and Yan \cite{EH} constructed an odd-distance clique of order $2^n$ and showed that this order is optimal when the coordinates are restricted to half-integers. These questions differ from the Euclidean odd-distance problem, for which Davies \cite{Davies} proved that the chromatic number of the plane is infinite.
+
+We prove the optimality of the independent-set density in the Manhattan construction and obtain a factorial lower bound for ordinary colorings.
+
+\begin{theorem}\label{thm:main}
+For every pair of integers $n\ge1$ and $q\ge2$, the supremum taken over all measurable independent subsets $A$ of $G_{n,q}$ is
+\begin{equation}\label{eq:density}
+ \sup_A d^*(A)=\frac{2^{n-1}}{n!q^n}.
+\end{equation}
+The supremum is attained by an open periodic set. For $n=1,2$ both chromatic numbers equal $q^n$. Moreover, for $n\ge2$,
+\begin{equation}\label{eq:ordinarylower}
+ \begin{gathered}
+ \chi(G_{n,q})\ge\frac{q^n(n-2)!}{2^{n-2}},\
+ \chi_{\mathrm m}(G_{n,q})\ge\frac{n!q^n}{2^{n-1}}.
+ \end{gathered}
+\end{equation}
+For each fixed $q$ and $n\to\infty$, both chromatic numbers satisfy
+\begin{equation}\label{eq:asymptotic}
+ \begin{split}
+ \log\chi(G_{n,q})
+   &=\log\frac{n!q^n}{2^{n-1}}+O_q(\log n),\\
+ \log\chi_{\mathrm m}(G_{n,q})
+   &=\log\frac{n!q^n}{2^{n-1}}+O_q(\log n).
+ \end{split}
+\end{equation}
+\end{theorem}
+
+In particular, for odd distances the ordinary lower bound is $4(n-2)!$, whereas the measurable lower bound is $2n!$. Together with the upper bound in \cite{GKS}, this determines the ordinary chromatic number up to a polynomial factor in the dimension. The maximum order of an odd-distance clique is a different question; the lower bound in \eqref{eq:ordinarylower} does not give a clique of that order.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.72\linewidth]{figure-1.pdf}
+ \caption{Lower bounds for odd-distance colorings ($q=2$). The earlier bound follows from a clique; the factorial bounds apply to ordinary and measurable colorings, respectively. All three curves are lower bounds.}
+ \label{fig:bounds}
+\end{figure}
+
+The proof proceeds by reducing the Manhattan norm to its sign-coordinate linear forms. These forms, read on a torus, have exactly the structure of an additive cube. We use continuous rearrangement for measurable sets and a finite cyclic estimate for arbitrary colorings.
+
+\section{Signed coordinates and a torus graph}
+
+Let $\mathbb T=\mathbb R/\mathbb Z$, equipped with normalized Haar measure $\mu$. Write $\mu_n$ for normalized Haar measure on $\mathbb T^n$, with $\mathbb T^0$ understood as a one-point probability space. Put
+\[
+ \begin{gathered}
+ K_q=\tfrac1q\mathbb Z/\mathbb Z,\\
+ \Sigma=\{s\in\{-1,1\}^n:s_n=1\}.
+ \end{gathered}
+\]
+Define a graph $H_{n,q}$ on $\mathbb T^n$ by joining $u,v$ if $s\cdot(u-v)\in K_q\setminus\{0\}$ for some $s\in\Sigma$. Here scalar products have values in $\mathbb T$, so the definition does not depend on the representative of a torus point. The map $x\mapsto x/q\bmod\mathbb Z^n$ is a graph homomorphism from $G_{n,q}$ to $H_{n,q}$: every Manhattan distance is a signed sum of coordinate differences, and changing all signs does not change membership in $K_q\setminus\{0\}$.
+
+The converse implication for chromatic numbers is less immediate.
+
+\begin{lemma}\label{lem:transfer}
+For every $n\ge1$ and $q\ge2$, $\chi(G_{n,q})=\chi(H_{n,q})$.
+\end{lemma}
+
+\begin{proof}
+It remains to consider a proper coloring of $G_{n,q}$ with a finite number $p$ of colors. Let $P$ be any finite set of vertices of $H_{n,q}$, represented in $[0,1)^n$. For a positive integer $N$, consider the copies $q(j+P)$, where $j$ belongs to $J_N=\{0,\ldots,N-1\}^n$.
+
+For $s\in\Sigma$, the integer box $J_N$ is partitioned into chains along the direction $s$. There are at most $nN^{n-1}$ such chains, since each initial point has a coordinate on its entering face of the box. If $l=j+ms$ for an integer $m\ge1$, and $u,v\in[0,1)^n$, then
+\begin{equation}\label{eq:comparable}
+ \begin{gathered}
+ \|q(l+v)-q(j+u)\|_1\\
+ =q\,s\cdot(l-j+v-u).
+ \end{gathered}
+\end{equation}
+Indeed, every signed coordinate difference on the right is strictly positive, by the half-open cube convention.
+
+Fix an adjacent pair $u,v$ in $P$, a sign vector $s$ witnessing its adjacency, and a color. Mark $j$ if its copy of both $u$ and $v$ receives that color. Two marked points $j,l=j+ms$ on one chain would make $q(j+u)$ and $q(l+v)$ adjacent by \eqref{eq:comparable}; the right-hand side is positive and is an integer not divisible by $q$. Thus there are at most $nN^{n-1}$ marked points for this pair and color. The total number of marks is at most $p\binom{|P|}{2}nN^{n-1}$. For sufficiently large $N$ some $j$ is unmarked, and its inherited coloring is proper on $H_{n,q}[P]$. The de Bruijn--Erd\H{o}s compactness theorem for graph colorings \cite{BE} finishes the proof.
+\end{proof}
+
+All sign forms on $\mathbb T^n$ can be parametrized simultaneously by the surjective homomorphism
+\begin{equation}\label{eq:torusmap}
+ \begin{gathered}
+ u\longmapsto (t,h_1,\ldots,h_{n-1}),\\
+ t=\sum_{i=1}^n u_i,\quad h_i=-2u_i.
+ \end{gathered}
+\end{equation}
+Surjectivity follows by first solving for each $u_i$ with $i<n$ and then for $u_n$. Therefore the image of normalized Haar measure is product Haar measure. For $I\subseteq\{1,\ldots,n-1\}$, let $s_I$ be the all-positive sign vector with the signs in $I$ reversed. The corresponding sign form is $s_I\cdot u=t+\sum_{i\in I}h_i$.
+
+\section{An additive cube estimate on the circle}
+
+For a bounded nonnegative function $f$ on a compact Abelian group with normalized Haar measure, write $[k]=\{1,\ldots,k\}$ and define
+\[
+ \begin{aligned}
+ Q_k(f)&=\int\prod_{I\subseteq[k]}f\left(t+\sum_{i\in I}h_i\right)\\
+ &\qquad\,dt\,dh_1\cdots dh_k.
+ \end{aligned}
+\]
+Thus $Q_k(f)=\|f\|_{U^k}^{2^k}$ for $k\ge1$, in the nonnegative convention. The Gowers--Cauchy--Schwarz inequality \cite[Section~2.2]{HK} states that
+\begin{equation}\label{eq:gcs}
+ \begin{split}
+ &\int\prod_{I\subseteq[k]}
+ f_I\left(t+\sum_{i\in I}h_i\right)\,dt\,dh_1\cdots dh_k\\
+ &\qquad\le\prod_{I\subseteq[k]}Q_k(f_I)^{1/2^k}.
+ \end{split}
+\end{equation}
+For $k=1$ the left-hand side is the product of the two integrals. We shall use \eqref{eq:gcs} on the circle and on finite cyclic groups.
+
+\begin{lemma}\label{lem:continuous}
+Let $A\subseteq\mathbb T$ be measurable with $\mu(A)=a\le1/2$. For every integer $k\ge1$,
+\begin{equation}\label{eq:cube}
+ Q_k(\mathbf1_A)\le\frac{2^k a^{k+1}}{(k+1)!}.
+\end{equation}
+An interval of length $a$ attains equality.
+\end{lemma}
+
+\begin{proof}
+We use an overlap recursion, analogous to the Euclidean rearrangement argument of Christ \cite[Eq.~(1.1) and Lemma~3.1]{Christ}. For $k=1$ the cube count equals $a^2$. If $k\ge2$, set $r_A(h)=\mu(A\cap(A-h))$. Slicing the cube along its last direction and applying induction give
+\begin{equation}\label{eq:recursion}
+ \begin{split}
+ Q_k(\mathbf1_A)
+ &=\int_{\mathbb T}Q_{k-1}(\mathbf1_{A\cap(A-h)})\,d\mu(h)\\
+ &\le\frac{2^{k-1}}{k!}\int_{\mathbb T}r_A(h)^k\,d\mu(h).
+ \end{split}
+\end{equation}
+Let $J$ be the centered interval of length $a$. The circle Riesz--Sobolev inequality of Baernstein \cite{Baernstein} (also given by Christ and Iliopoulou \cite[Theorem~1.1]{CI}) gives
+\[
+ \int_C r_A\,d\mu\le\int_{C^*}r_J\,d\mu
+\]
+for every measurable $C\subseteq\mathbb T$, where $C^*$ is the centered interval with $\mu(C^*)=\mu(C)$. With $C=\{r_A>v\}$, it follows that
+\[
+ \begin{gathered}
+ \int_{\mathbb T}(r_A-v)_+\,d\mu
+ \le\int_{\mathbb T}(r_J-v)_+\,d\mu,\\
+ v\ge0.
+ \end{gathered}
+\]
+Integrating against $k(k-1)v^{k-2}\,dv$ gives the corresponding inequality for the $k$th moments, by the layer-cake identity for powers. Since $a\le1/2$, in the coordinate $-1/2\le h<1/2$ one has $r_J(h)=(a-|h|)_+$. Thus
+\[
+ \int_{\mathbb T}r_A^k\,d\mu
+ \le\int_{\mathbb T}r_J^k\,d\mu
+ =\frac{2a^{k+1}}{k+1}.
+\]
+Substitution in \eqref{eq:recursion} proves \eqref{eq:cube}. The positive-measure overlaps of $J$ and its translates are intervals up to null sets, so equality follows inductively.
+\end{proof}
+
+Call a subset of $\mathbb T$ a transversal if it contains at most one point of each coset of $K_q$. A measurable transversal has measure at most $1/q$. Define
+\[
+ c_{n,q}=\frac{2^{n-1}}{n!q^n}.
+\]
+For each $s\in\Sigma$, let $S_s\subseteq\mathbb T$ be a measurable transversal. Equations \eqref{eq:torusmap}, \eqref{eq:gcs} and Lemma~\ref{lem:continuous} imply
+\begin{equation}\label{eq:intersection}
+ \mu_n\left(\bigcap_{s\in\Sigma}\{u\in\mathbb T^n:s\cdot u\in S_s\}\right)\le c_{n,q}.
+\end{equation}
+Indeed, the left-hand side is the mixed cube integral with $k=n-1$ and $f_I=\mathbf1_{S_{s_I}}$. Each factor in the right-hand side of \eqref{eq:gcs} is at most $c_{n,q}^{1/2^{n-1}}$. For $n=1$, \eqref{eq:intersection} is simply the measure bound for a single transversal.
+
+To see that \eqref{eq:intersection} bounds the measure of any measurable independent set $B$ of $H_{n,q}$, first take a Borel subset of full relative measure in $B$. For $s\in\Sigma$, define the measurable function
+\[
+ \begin{aligned}
+ g_s(t)&=\int_{\mathbb T^{n-1}}
+ \mathbf1_B\bigl(u_1,\ldots,u_{n-1},\\
+ &\qquad t-\textstyle\sum_{i=1}^{n-1}s_i u_i\bigr)\,d\mu_{n-1}(u).
+ \end{aligned}
+\]
+Its positive set $S_s=\{g_s>0\}$ is a transversal, since distinct occupied residues in one coset of $K_q$ would give an adjacent pair in $B$. By Fubini, almost every point of $B$ satisfies $s\cdot u\in S_s$ for all signs. It follows that $\mu_n(B)\le c_{n,q}$.
+
+\section{Exact density in the Manhattan metric}
+
+We next show that the torus bound also controls independent sets in $\mathbb R^n$ without any periodicity assumption. Take a measurable independent set $A$, replacing it by a Borel subset of full measure if necessary. Fix $N\ge1$ and divide $[0,qN)^n$ into the half-open cubes $qj+[0,q)^n$, $j\in J_N$. Let
+\[
+ A_j=\{u\in[0,1)^n:q(j+u)\in A\},
+\]
+viewed as a subset of $\mathbb T^n$. For each sign $s$, let $g_{j,s}$ be its conditional fiber measure, defined in the same way as $g_s$ above. Call $t\in\mathbb T$ bad for $j,s$ if two distinct points of $t+K_q$ have positive $g_{j,s}$. Let $B_{j,s}$ be this measurable set of bad residues.
+
+Fix $s$ and one of its chains in $J_N$. If $l=j+ms$, $m\ge1$, lies on the same chain, then $B_{j,s}$ and $B_{l,s}$ are disjoint. Otherwise a common bad residue would permit a choice of two \emph{distinct} residues in its coset of $K_q$, one occupied in $A_j$ and one in $A_l$. Formula \eqref{eq:comparable} would then give an adjacent pair of points of $A$. Counting chains yields
+\begin{equation}\label{eq:bad}
+ \sum_{j\in J_N}\mu(B_{j,s})\le nN^{n-1}.
+\end{equation}
+
+In $A_j$, retain only the points for which $s\cdot u$ lies in the measurable transversal
+\[
+ S_{j,s}=\{t:g_{j,s}(t)>0,\ t\notin B_{j,s}\}
+\]
+for every $s\in\Sigma$. The measure removed from zero-measure fibers is zero; that removed for bad residues of a given sign is at most $\mu(B_{j,s})$, because $0\le g_{j,s}\le1$. The retained subset is bounded by \eqref{eq:intersection}. Consequently
+\[
+ \mu_n(A_j)\le c_{n,q}+
+                  \sum_{s\in\Sigma}\mu(B_{j,s}).
+\]
+Summing over the cubes and using \eqref{eq:bad}, we obtain
+\begin{equation}\label{eq:boxbound}
+ \frac{|A\cap[0,qN)^n|}{(qN)^n}
+ \le c_{n,q}+\frac{n\,2^{n-1}}{N}.
+\end{equation}
+This holds uniformly after any translation of the box. An arbitrary box of side $R$ is contained in the box of side $q\lceil R/q\rceil$ with the same corner. Their volume ratio tends to one as $R\to\infty$. We conclude that $d^*(A)\le c_{n,q}$. Summing \eqref{eq:boxbound} over the classes of a proper measurable coloring and letting $N\to\infty$ also gives $\chi_{\mathrm m}(G_{n,q})\ge c_{n,q}^{-1}$.
+
+For the matching lower bound, consider the lattice
+\[
+ \Lambda_q=\frac q2
+ \left\{z\in\mathbb Z^n:\sum_{i=1}^nz_i\equiv0\pmod2\right\}
+\]
+and the open cross-polytope $C=\{x:\|x\|_1<1/2\}$. Every distance between lattice points is a multiple of $q$, since for an integer vector $\sum_i|z_i|\equiv\sum_i z_i\pmod2$. No pair of points in
+\[
+ A_0=\bigcup_{z\in\Lambda_q}(z+C)
+\]
+has a distance in $D_q$: its distance differs from that of the corresponding lattice centers by less than one. The copies of $C$ are disjoint, $|C|=1/n!$, and $\det\Lambda_q=2(q/2)^n$. The periodic set $A_0$ therefore has density $|C|/\det\Lambda_q=c_{n,q}$: the fundamental parallelepipeds meeting the boundary of a box of side $R$ cover only $O(R^{n-1})$ volume, uniformly in its location. For $q=2$ this is exactly the construction of Golovanov, Kupavskii and Sagdeev \cite[Section~2.2]{GKS}.
+
+The same set projects to an independent subset of $H_{n,q}$ of measure $c_{n,q}$ under $x\mapsto x/q\bmod\mathbb Z^n$. To check independence, note that $A_0$ is invariant under $q\mathbb Z^n$. A pair in the image whose sign-coordinate difference belongs to $K_q\setminus\{0\}$ would give an edge in $A_0$ after translating one representative by a sufficiently large multiple of $qs$ in the witnessing sign direction. This proves sharpness of the torus bound as well.
+
+\section{Finite cyclic cube counts and ordinary colorings}
+
+To pass from measurable to arbitrary colorings at the level of factorial growth, we use an estimate on finite cyclic transversals. The argument relies on small symmetric differences and iterated sumsets, a method related to classical additive-combinatorial work; see Konyagin and Lev \cite[Section~1 and Lemma~1]{KL}.
+
+\begin{lemma}\label{lem:finiteoverlap}
+Let $M=q^m$, where $q\ge2$ and $m\ge1$ are integers, and let $K$ denote the subgroup of order $q$ of $\mathbb Z/M\mathbb Z$. Suppose $A\subseteq\mathbb Z/M\mathbb Z$ is a transversal for $K$ and $a=|A|$. Put
+\[
+ R(h)=|A\cap(A-h)|.
+\]
+For every integer $p\ge2$,
+\begin{equation}\label{eq:moment}
+ \sum_h R(h)^p\le a^p+\frac{2a^{p+1}}{p-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The assertion is trivial if $a=0$. Otherwise put $b(h)=a-R(h)$. It is half the cardinality of the symmetric difference $A\triangle(A-h)$, so it is subadditive under addition of shifts. Moreover, $b(h)=a$ for all nonzero $h\in K$, and $\sum_h R(h)=a^2$.
+
+For $0<t<a$, put $B_t=\{h:b(h)\le t\}$ and $D=|B_t|-1$. Whenever an integer $j\ge1$ satisfies $jt<a$, the sumset $jB_t$ does not contain a nonzero element of $K$, by subadditivity. It is aperiodic: every nontrivial subgroup of $\mathbb Z/M\mathbb Z$ contains a subgroup of prime order dividing $q$, which lies in $K$. Since $0\in jB_t$, a nontrivial period would contradict the absence of nonzero elements of $K$. Iterating Kneser's theorem \cite{Kneser} in its aperiodic form gives
+\[
+ |jB_t|\ge jD+1\qquad(jt<a).
+\]
+
+Write $a=Lt+\rho$ with $L=\lfloor a/t\rfloor$ and $0\le\rho<t$. For $0\le j<L$ and $z\in[a-(j+1)t,a-jt)$, we have
+\[
+ |\{h:R(h)>z\}|\ge jD+1,
+\]
+because $R\ge a-jt$ on $jB_t$ (where $0B_t=\{0\}$). For $z\in[0,\rho)$ the same bound holds with $j=L$ if $\rho>0$. Integrating these layer bounds and using $\sum_hR(h)=a^2$, we obtain
+\[
+ a^2\ge a+D\left(\frac{tL(L-1)}2+\rho L\right).
+\]
+The coefficient of $D$ equals
+\[
+ \frac{a^2-at+\rho t-\rho^2}{2t}
+ \ge \frac{a(a-t)}{2t}.
+\]
+Consequently $|B_t|\le1+2at/(a-t)$. Applied with $t=a-z$, this gives
+\[
+ \begin{gathered}
+ |\{h:R(h)>z\}|\le1+\frac{2a(a-z)}{z},\\
+ 0<z<a.
+ \end{gathered}
+\]
+Finally, the layer-cake identity for $R^p$ implies
+\[
+ \begin{split}
+ \sum_h R(h)^p
+ &\le \int_0^a p z^{p-1}
+            \left(1+\frac{2a(a-z)}z\right)\,dz\\
+ &=a^p+\frac{2a^{p+1}}{p-1}.
+ \end{split}
+\]
+This proves the lemma.
+\end{proof}
+
+Let $Q_k^\#(A)$ be the number of ordered additive $k$-cubes in $A$, including degenerate ones. Thus $Q_k^\#(A)=M^{k+1}Q_k(\mathbf1_A)$ when Haar probability measure is used. We claim that for every $k\ge1$ there is a constant $d_k\ge0$ independent of $M,q,A$ such that
+\begin{equation}\label{eq:discretecube}
+ Q_k^\#(A)\le c_k a^{k+1}+d_k a^k,
+ \qquad c_k=\frac{2^{k-1}}{(k-1)!}.
+\end{equation}
+For $k=1$ we have equality with $d_1=0$. For $k\ge2$, every overlap $A\cap(A-h)$ remains a transversal for $K$. Splitting along the last cube direction as in \eqref{eq:recursion} yields
+\[
+ \begin{split}
+ Q_k^\#(A)&=\sum_h Q_{k-1}^\#(A\cap(A-h))\\
+ &\le c_{k-1}\sum_h R(h)^k\\
+ &\qquad+d_{k-1}\sum_h R(h)^{k-1}.
+ \end{split}
+\]
+The first sum is bounded by \eqref{eq:moment}. For $a>0$, the second is at most $a^{k-2}\sum_hR(h)=a^k$. This gives \eqref{eq:discretecube} with $c_k=2c_{k-1}/(k-1)$ and $d_k=c_{k-1}+d_{k-1}$; the empty set satisfies the estimate separately. Since $a\le M/q$, in normalized form
+\begin{equation}\label{eq:normalized}
+ Q_k(\mathbf1_A)\le\frac{c_k}{q^{k+1}}+
+                           \frac{d_k}{M q^k}.
+\end{equation}
+
+We apply this estimate to finite induced subgraphs of $H_{n,q}$. Identify the cyclic group of order $M=q^m$ with the subgroup $F_M=\frac1M\mathbb Z/\mathbb Z$ of $\mathbb T$. For every point $(t,h_1,\ldots,h_{n-1})$ in $F_M^n$, choose one preimage under \eqref{eq:torusmap}. These choices are distinct. Its sign projections are precisely $t+\sum_{i\in I}h_i$, all lying in $F_M$.
+
+If $B$ is an independent set in the induced graph on these $M^n$ points, each sign projection of $B$ is a transversal for the subgroup $K_q$ of $F_M$. Applying \eqref{eq:gcs} with $k=n-1$ and then \eqref{eq:normalized}, we find
+\[
+ \frac{|B|}{M^n}\le
+ \frac{c_{n-1}}{q^n}
+ +\frac{d_{n-1}}{M q^{n-1}}.
+\]
+A proper coloring of $H_{n,q}$ with $p$ colors therefore satisfies
+\[
+ 1\le p\left(\frac{c_{n-1}}{q^n}
+       +\frac{d_{n-1}}{M q^{n-1}}\right).
+\]
+Let $m\to\infty$ for fixed $n,q,p$. Using Lemma~\ref{lem:transfer}, we obtain
+\[
+ \chi(G_{n,q})\ge\frac{q^n}{c_{n-1}}
+                =\frac{q^n(n-2)!}{2^{n-2}}.
+\]
+No measurability condition has been used in this lower bound.
+
+\section{A covering upper bound}
+
+For $q=2$, the covering upper bound of Golovanov, Kupavskii and Sagdeev \cite{GKS} is sufficient for \eqref{eq:asymptotic}. We give a short general estimate for every $q$. Let $n\ge2$, put $\varepsilon=1/(2n)$, and shrink the balls of $A_0$ to radius $(1-\varepsilon)/2$. The new periodic set $A_0^-$ has density
+\[
+ d'=(1-\varepsilon)^n c_{n,q}\ge c_{n,q}/2.
+\]
+On the coordinate torus of period $q$, let $N_0=\lceil4qn^2\rceil$ and take the coordinate grid of $N_0^n$ points. Every point of the torus lies within Manhattan distance at most $nq/(2N_0)<\varepsilon/2$ of the grid.
+
+Choose $L=\lceil(n\log N_0+1)/d'\rceil$ independent uniform translates of $A_0^-$. The probability that at least one grid point is uncovered is at most
+\[
+ N_0^n(1-d')^L\le N_0^n\exp(-Ld')\le e^{-1}.
+\]
+Hence there is a choice covering the grid. The corresponding $L$ translates of the original set $A_0$ cover the whole torus, and by periodicity they cover $\mathbb R^n$. Assigning every point to the first translate containing it gives a Borel proper coloring. In particular,
+\[
+ \chi_{\mathrm m}(G_{n,q})
+ \le 1+2c_{n,q}^{-1}(n\log N_0+1).
+\]
+For $n=1$, the integers $0,\ldots,q-1$ form a clique, and the first sign coordinate on $\mathbb T$ can be colored by the $q$ half-open intervals of length $1/q$. For $n=2$, coloring both sign coordinates by the same intervals yields a proper Borel coloring with $q^2$ colors on the torus, and the ordinary lower bound above gives $q^2$. The ordinary lower bound for $n\ge2$ equals $2c_{n,q}^{-1}/(n(n-1))$, and $\chi(G_{n,q})\le\chi_{\mathrm m}(G_{n,q})$. For fixed $q$ these estimates prove both logarithmic asymptotics in \eqref{eq:asymptotic} and complete the proof of Theorem~\ref{thm:main}.
+
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{99}
+\bibitem{Baernstein}
+A.~Baernstein II, Convolution and rearrangement on circle,
+\emph{Complex Variables Theory Appl.} 12 (1989), 33--37.
+\href{https://doi.org/10.1080/17476938908814351}{DOI};
+correction, \emph{ibid.} 26 (1995), 381--382.
+\href{https://doi.org/10.1080/17476939508814799}{DOI}.
+
+\bibitem{Christ}
+M.~Christ, Subsets of Euclidean space with nearly maximal Gowers norms,
+\emph{Acta Math. Sin. (Engl. Ser.)} 35 (2019), 771--782.
+\href{https://doi.org/10.1007/s10114-019-8411-8}{DOI}.
+
+\bibitem{CI}
+M.~Christ and M.~Iliopoulou, Inequalities of Riesz--Sobolev type for compact connected Abelian groups,
+\emph{Amer. J. Math.} 144 (2022), 1367--1435.
+\href{https://doi.org/10.1353/ajm.2022.0032}{DOI}.
+
+\bibitem{Davies}
+J.~Davies, Odd distances in colourings of the plane,
+\emph{Geom. Funct. Anal.} 34 (2024), 19--31.
+\href{https://doi.org/10.1007/s00039-024-00659-w}{DOI}.
+
+\bibitem{BE}
+N.~G.~de Bruijn and P.~Erd\H{o}s, A colour problem for infinite graphs and a problem in the theory of relations,
+\emph{Indag. Math.} 13 (1951), 371--373.
+
+\bibitem{EH}
+A.~Espuny D\'iaz, E.~Hogan, F.~Illingworth, L.~Michel, J.~Portier and J.~Yan,
+Exponential odd-distance sets under the Manhattan metric,
+\emph{Electron. J. Combin.} 32 (2025), P4.32.
+\href{https://doi.org/10.37236/13530}{DOI}.
+
+\bibitem{GKS}
+A.~Golovanov, A.~Kupavskii and A.~Sagdeev,
+Odd-distance and right-equidistant sets in the maximum and Manhattan metrics,
+\emph{European J. Combin.} 107 (2023), 103603.
+\href{https://doi.org/10.1016/j.ejc.2022.103603}{DOI}.
+
+\bibitem{HK}
+B.~Host and B.~Kra, A point of view on Gowers uniformity norms,
+\emph{New York J. Math.} 18 (2012), 213--248.
+\href{https://arxiv.org/abs/1010.0414}{arXiv:1010.0414}.
+
+\bibitem{Kneser}
+M.~Kneser, Ein Satz \"uber abelsche Gruppen mit Anwendungen auf die Geometrie der Zahlen,
+\emph{Math. Z.} 61 (1955), 429--434.
+\href{https://doi.org/10.1007/BF01181357}{DOI}.
+
+\bibitem{KL}
+S.~V.~Konyagin and V.~F.~Lev,
+On the number of popular differences,
+\emph{Israel J. Math.} 176 (2010), 269--283.
+\href{https://doi.org/10.1007/s11856-010-0029-6}{DOI}.
+\end{thebibliography}
+\end{document}

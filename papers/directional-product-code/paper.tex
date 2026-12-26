@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{needspace}
+\newtheorem{theorem}{Theorem}
+\title{Sharp asymptotics for scalar-alphabet spherical covering}
+\author{Alexander Tolmachev}
+\date{25 December 2026}
+\hypersetup{pdftitle={Sharp asymptotics for scalar-alphabet spherical covering},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(A\) be a real alphabet of size \(q\), and consider the
+spherical code obtained by normalizing the nonzero vectors in
+\(A^n\). We determine the asymptotic optimal covering radius
+\(w_{n,q}\) uniformly over all \(q\ge3\). If
+\(m=\lfloor(q-1)/2\rfloor\), then
+\[
+ \cos^2 w_{n,q}\sim
+ \frac{4m}{\log n}\tanh\!\left(\frac{\log n}{4m}\right).
+\]
+In particular, we find the sharp threshold at alphabet size of
+order \(\log n\), and resolve the leading-constant gap for fixed even
+alphabet sizes left by Zadeh and Constantinides.
+For \(m\gg\log n\) with \(\log m=o(\log n)\), the covering
+radius itself is asymptotic to \((\log n)/(4\sqrt3\,m)\).
+We also obtain an exact asymptotic formula for each fixed alphabet
+containing zero and both signs. The proofs use harmonic witnesses
+and an averaging identity over logarithmic scale.
+\end{abstract}
+
+\section{Introduction}
+
+For an integer \(n\ge2\) and a finite alphabet \(A\subset\mathbb R\)
+with \(|A|\ge2\), define the product direction set
+\[
+ P_n(A)=\left\{\frac{x}{\|x\|_2}:
+       x\in A^n\setminus\{0\}\right\}\subset S^{n-1}.
+\]
+Write \(F_n(A)\) for its angular covering radius, and
+\(w_{n,q}=\inf_{|A|=q}F_n(A)\).
+Equivalently, for a unit vector \(u\) let
+\[
+ M_A(u)=\max_{x\in A^n\setminus\{0\}}
+                 \frac{\langle u,x\rangle}{\|x\|_2}.
+\]
+Throughout we use
+\[
+ \alpha_n(A)=\inf_{\|u\|_2=1}M_A(u),
+ \qquad \beta_{n,q}=\sup_{|A|=q}\alpha_n(A).
+\]
+Thus \(\alpha_n(A)=\cos F_n(A)\) and
+\(\beta_{n,q}=\cos w_{n,q}\). The alphabet may depend on \(n\);
+multiplying it by a common positive number has no effect on the
+direction set.
+
+Zadeh and Constantinides \cite{ZC} introduced this covering problem
+to study direction preservation by scalar number representations
+with a shared scale. Using a harmonic witness, they proved
+\(\sqrt{H_n}\,\beta_{n,q}\le2\sqrt{\lfloor q/2\rfloor}\)
+(Theorem 2 and Corollary 1), where \(H_n=\sum_{i=1}^n1/i\).
+Their Lemma D5 yields a matching leading constant for odd fixed
+\(q\) and the lower constant
+\(2\sqrt{\lfloor(q-1)/2\rfloor}\) for fixed even \(q\);
+their Theorem 5 states the latter bound for powers of two.
+They also gave an obstruction for fixed sign-symmetric alphabets
+(Lemma 2) and compared floating-point alphabets with optimized
+ones (Theorem 6).
+The underlying approximation tools relate to nonlinear
+approximation \cite{D}. We refine the harmonic-witness method
+and the scale integral of \cite[Appendix D]{ZC}.
+Geometrically spaced levels are classical in quantization,
+for example in a different control-theoretic setting \cite{EM}.
+The present problem is deterministic worst-case angular covering,
+rather than probabilistic inner-product estimation by randomized
+quantization, as in \cite{G}.
+
+Put \(L=\log n\) (natural logarithm) and
+\(m=\lfloor(q-1)/2\rfloor\). Our main result is the following.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:uniform}
+For every \(q\ge3\), as \(n\to\infty\),
+\begin{equation}\label{eq:uniform}
+ \beta_{n,q}^2
+ =\frac{4m}{L}\tanh\frac{L}{4m}
+     \left(1+O\!\left(\sqrt{\frac{\log L}{L}}\right)\right),
+\end{equation}
+where the implicit constant is absolute and the estimate is
+uniform over all integers \(q\ge3\). For \(q=2\),
+\(\beta_{n,2}=1/\sqrt n\) exactly.
+\end{theorem}
+
+For example, if \(q\) is fixed, then
+\[
+ \lim_{n\to\infty}\sqrt{H_n}\,\beta_{n,q}
+ =2\sqrt{\left\lfloor\frac{q-1}{2}\right\rfloor}.
+\]
+If \(q=q_n\) satisfies \(q_n/L\to\kappa\in(0,\infty)\), then
+\begin{equation}\label{eq:transition}
+ \lim_{n\to\infty}\beta_{n,q_n}^2
+ =2\kappa\tanh\frac{1}{2\kappa}.
+\end{equation}
+The right-hand side increases strictly from zero to one as
+\(\kappa\) increases. Thus for any prescribed cosine
+\(a_0\in(0,1)\), the least alphabet size that permits covering
+radius at most \(\arccos a_0\) is asymptotic to \(\kappa L\),
+where \(\kappa\) is the unique solution of
+\(2\kappa\tanh(1/(2\kappa))=a_0^2\).
+Indeed, alphabet enlargement cannot worsen coverage, and applying
+\eqref{eq:transition} at \(\kappa-\varepsilon\) and
+\(\kappa+\varepsilon\) bounds the least size on both sides.
+This argument needs no attainment of the infimum over alphabets.
+
+\section{Upper bounds}
+
+Let \(h^{(k)}=(i^{-1/2}/\sqrt{H_k})_{1\le i\le k}\),
+extended by zeros in the remaining coordinates if \(k<n\).
+This is the harmonic witness from \cite[Section V]{ZC}.
+Choose a sign \(\sigma\in\{-1,1\}\) and consider
+\(u=\sigma h^{(k)}\).
+For any \(x\in A^n\setminus\{0\}\), the opposite-sign coordinates
+can only decrease the numerator in the ratio defining \(M_A(u)\).
+If that numerator is positive, discard those coordinates and the
+coordinates beyond \(k\), then rearrange the remaining magnitudes
+in decreasing order. This can only increase the ratio, since the
+norm does not increase and the coordinates of \(h^{(k)}\) decrease.
+Let \(s\) be the number of positive levels actually used after
+discarding, with cumulative multiplicities
+\(0=k_0<k_1<\cdots<k_s\le k\). By Cauchy--Schwarz,
+the square of the resulting ratio is at most
+\begin{equation}\label{eq:blocks}
+ \frac1{H_k}\sum_{j=1}^s
+ \frac{\left(\sum_{i=k_{j-1}+1}^{k_j}i^{-1/2}\right)^2}
+      {k_j-k_{j-1}}.
+\end{equation}
+We will use the elementary estimate
+\[
+ \sum_{i=a+1}^b i^{-1/2}\le2(\sqrt b-\sqrt a).
+\]
+The first term of the sum in \eqref{eq:blocks} is bounded by
+four; every later term, before multiplication by \(1/H_k\),
+is bounded by
+\[
+ 4\tanh\!\left(\frac14\log\frac{k_j}{k_{j-1}}\right).
+\]
+In particular the ratio is at most \(2\sqrt{s/H_k}\), the
+sign-count bound of \cite[Appendix B]{ZC}.
+
+First take \(k=n\) and choose \(\sigma\) with the smaller
+number of nonzero alphabet levels of that sign. Then
+\(s\le\lfloor q/2\rfloor\). Concavity of \(\tanh\) on
+the nonnegative half-line, together with the telescoping log
+ratios, bounds \eqref{eq:blocks} by
+\[
+ \frac4{H_n}\left(1+(s-1)
+             \tanh\frac{L}{4(s-1)}\right),
+\]
+with the second term interpreted as zero if \(s=1\).
+The function \(p\mapsto p\tanh(L/(4p))\) is increasing,
+and \(s-1\le m\). The nonpositive numerator case causes no
+difficulty. Taking the supremum over alphabets gives
+\begin{equation}\label{eq:jensen}
+ \beta_{n,q}^2\le
+ \frac4{H_n}\left(1+m\tanh\frac{L}{4m}\right).
+\end{equation}
+
+For small alphabets use instead the sparse harmonic witness
+with \(k=\lfloor n/L\rfloor\). If the alphabet has at most
+\(m\) nonzero levels of one sign, that sign gives the bound
+\(2\sqrt{m/H_k}\). The remaining case is an even alphabet with
+no zero and exactly \(m+1\) positive and \(m+1\) negative
+levels. Let \(a=\min_{b\in A}|b|>0\), and choose the
+sign of one of the minimum-magnitude levels. In the first \(k\)
+coordinates the matching-sign entries with magnitude \(a\)
+contribute at most \(2a\sqrt{k/H_k}\) to the numerator.
+Every vector of \(A^n\) has norm at least \(a\sqrt n\).
+The higher matching-sign levels number at most \(m\);
+the ordinary block estimate bounds their contribution to the
+ratio by \(2\sqrt{m/H_k}\). It follows uniformly over all
+\(q\ge3\) that
+\begin{equation}\label{eq:sparse}
+ \beta_{n,q}\le \frac2{\sqrt{H_k}}
+                     \left(\sqrt m+\sqrt{k/n}\right).
+\end{equation}
+This removes the extra level in the bound for even alphabets.
+
+For \(q=2\), alphabets with only one nonzero sign have
+nonpositive worst-case cosine. In the remaining case use a
+coordinate-unit-vector witness with the sign of the smaller
+magnitude \(a>0\). The matching numerator is at most \(a\)
+and the norm is at least \(a\sqrt n\), so the ratio is at
+most \(1/\sqrt n\). The alphabet \(\{-1,1\}\) attains this
+value, because for any unit \(u\) its maximum ratio is
+\(\|u\|_1/\sqrt n\ge1/\sqrt n\).
+
+\section{A scale integral and fixed alphabets}
+
+For the lower bounds we use an alphabet containing zero
+and both nonzero signs. Define
+\[
+ \psi_A(y)=\max_{b\in A}(2by-b^2).
+\]
+This is nonnegative, and the maximizing level is the nearest
+one to \(y\). For each unit vector \(u\),
+\begin{equation}\label{eq:scale}
+ M_A(u)^2=\sup_{\lambda>0}
+           \frac1{\lambda^2}\sum_i\psi_A(\lambda u_i).
+\end{equation}
+Indeed, for \(x\ne0\), optimizing
+\(2t\langle u,x\rangle-t^2\|x\|_2^2\)
+over \(t>0\) gives the square of the positive part of the cosine.
+The zero vector contributes zero.
+The maximum over \(x\) is positive, since both signs are
+available. Interchange the finite maximum and the supremum,
+set \(t=1/\lambda\), and optimize each coordinate independently.
+This is the scale identity used in \cite[Lemma D5]{ZC}.
+
+For a nonempty finite set of positive levels
+\(B=\{b_1<\cdots<b_s\}\), put
+\[
+ S(B)=1+\sum_{j=1}^{s-1}
+            \frac{b_{j+1}-b_j}{b_{j+1}+b_j}.
+\]
+We will evaluate the full scale integral exactly:
+\begin{equation}\label{eq:integral}
+ \int_0^\infty\frac{\psi_{\{0\}\cup B}(y)}{y^3}\,dy=2S(B).
+\end{equation}
+The active level changes at \(b_1/2\) and at the consecutive
+midpoints \((b_j+b_{j+1})/2\). On the interval belonging to
+level \(b\) an antiderivative is
+\(-2b/y+b^2/(2y^2)\). It equals \(-2\) at the first positive
+breakpoint and tends to zero at infinity. At the midpoint
+of \(b<b'\), the difference of the two antiderivatives
+in this order is \(2(b'-b)/(b'+b)\).
+Summing telescopically proves \eqref{eq:integral}.
+The tail above \(T>0\) is at most \(2\max B/T\).
+
+Write \(B_+=\{b\in A:b>0\}\),
+\(B_-=\{-b:b\in A,b<0\}\), and
+\(S_*=\min\{S(B_+),S(B_-)\}\).
+Let \(a,b\) be the smallest and largest nonzero magnitudes
+of \(A\), respectively. For any \(0<\eta<1\), the coordinates
+of a unit vector with \(|u_i|\ge\eta/\sqrt n\)
+carry total squared norm at least \(1-\eta^2\).
+Average \eqref{eq:scale} in the measure \(d\lambda/\lambda\)
+on the interval
+\[
+ \lambda_0=a/2,\qquad
+ \lambda_1=b\sqrt n/\eta^2.
+\]
+For each significant coordinate substitute \(y=\lambda|u_i|\).
+The integral of its contribution is \(u_i^2\) times the
+corresponding sign integral in \eqref{eq:integral}, truncated
+below at most \(a/2\) and above at least \(b/\eta\).
+The lower truncation loses nothing, and the upper tail is
+at most \(2\eta\). All other contributions are nonnegative.
+We obtain
+\begin{equation}\label{eq:fixedlower}
+ \alpha_n(A)^2\ge
+ \frac{(1-\eta^2)(2S_*-2\eta)}{\log(\lambda_1/\lambda_0)}.
+\end{equation}
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{thm:fixed}
+For every fixed alphabet containing zero and both nonzero signs,
+\[
+ \lim_{n\to\infty}\sqrt{H_n}\,\alpha_n(A)
+ =2\sqrt{S_*}.
+\]
+More generally, for a varying such alphabet, the relation
+\(\alpha_n(A)^2\sim4S_*/\log n\) holds whenever
+\(\log(b/a)=o(\log n)\).
+\end{theorem}
+
+\begin{proof}
+Set \(\eta=1/L\) in \eqref{eq:fixedlower}. Its denominator is
+\[
+ L/2+\log(b/a)+2\log L+\log2.
+\]
+Since \(S_*\ge1\), this proves the required lower bound.
+For the upper bound we give the one-sign form of
+\cite[Lemma 2]{ZC}. Choose the full harmonic witness with the
+sign achieving \(S_*\); clip and arrange as in Section 2.
+Let \(c_1>\cdots>c_s>0\) be this sign's magnitudes,
+with cumulative multiplicities \(k_j\), now allowing
+unused levels. Put \(t_j=\sqrt{k_j}\), \(t_0=0\).
+The unnormalized numerator is at most
+\[
+ 2\left(\sum_{j<s}(c_j-c_{j+1})t_j+c_st_s\right),
+\]
+while the clipped vector's squared norm equals
+\[
+ \sum_{j<s}(c_j^2-c_{j+1}^2)t_j^2+c_s^2t_s^2.
+\]
+Weighted Cauchy--Schwarz bounds the original ratio by
+\(2\sqrt{S_*/H_n}\). This holds for every alphabet of the
+stated type and completes the proof.
+\end{proof}
+
+For completeness, a fixed alphabet with both signs but without
+zero has \(\alpha_n(A)\) between
+\(a/(b\sqrt n)\) and \(b/(a\sqrt n)\). The upper bound
+follows by using a coordinate vector as witness; the lower by
+choosing entries with signs matching \(u\).
+An alphabet containing zero with only one nonzero sign has
+\(\alpha_n(A)=-1/\sqrt n\): use the opposite uniform vector
+for the upper bound and one nonzero coordinate for the lower.
+Such alphabets are irrelevant to optimizing positive coverage.
+
+\section{A periodic lower bound}
+
+Let \(m\ge3\), \(r>1\), and take the alphabet
+\[
+ A=\{0\}\cup\{\pm r^j:0\le j<m\}.
+\]
+If \(q\) is even we may adjoin one additional symbol without
+worsening coverage. Consider the infinite geometric grid
+\(r^{\mathbb Z}\) on the positive half-line, with potential
+\[
+ f_r(y)=\max_{c\in r^{\mathbb Z}}
+             \left(2c/y-c^2/y^2\right),\qquad y>0.
+\]
+It is nonnegative and periodic as a function of \(\log y\),
+with period \(\log r\). On the interval with endpoints
+\((1+1/r)/2\) and \((1+r)/2\), the nearest grid level is one.
+Integration on this interval gives
+\[
+ \int_{(1+1/r)/2}^{(1+r)/2}f_r(y)\frac{dy}{y}
+ =\frac{2(r-1)}{r+1}.
+\]
+Its mean on any logarithmic period is therefore
+\(2\tanh((\log r)/2)/\log r\).
+For \(1\le y\le r^{m-1}\), the finite alphabet has exactly
+this same potential after dividing \(\psi_A(\pm y)\) by \(y^2\).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{The limiting squared cosine in \eqref{eq:transition}
+(left) and a logarithmic period of the geometric-grid potential
+for \(r=4\) (right). The horizontal dashed line is its exact
+mean over the period.}
+\label{fig:phase}
+\end{figure}
+
+For a unit vector \(u\), use the significant coordinates
+\(|u_i|\ge\eta/\sqrt n\) as before. Choose
+\(r^{m-2}=\sqrt n/\eta\) and average the scale identity
+over \(\lambda=(\sqrt n/\eta)e^t\), \(0\le t\le\log r\).
+Every significant \(\lambda|u_i|\) is in \([1,r^{m-1}]\).
+Its logarithm advances by exactly one period, independently
+of its initial value. The average contribution of that
+coordinate is \(u_i^2\) times the period mean.
+Combining the nonnegative contributions gives
+\begin{equation}\label{eq:periodic}
+ \beta_{n,q}^2\ge (1-\eta^2)\frac{\tanh z}{z},
+ \qquad z=\frac{\log r}{2}.
+\end{equation}
+
+\section{Proof of the uniform law}
+
+We now combine the upper and lower bounds to prove
+Theorem~\ref{thm:uniform}. Write
+\[
+ E=\sqrt{\frac{\log L}{L}},\qquad
+ T=\sqrt{\frac{L}{\log L}},\qquad
+ R_{n,m}=\frac{4m}{L}\tanh\frac{L}{4m}.
+\]
+The following estimates are for sufficiently large \(n\),
+uniformly in the integer \(m\ge1\).
+
+If \(m\le T\), then \eqref{eq:sparse}, with
+\(H_k=L-\log L+O(1)\) and \(k/n\le 1/L\), gives
+\[
+ \beta_{n,q}^2\le\frac{4m}{L}(1+O(E)).
+\]
+For the lower bound choose positive geometric levels
+\(1,L,\ldots,L^{m-1}\) with both signs and zero,
+adding a symbol if needed.
+Here \(S_*=m(1-O(1/L))\) and
+\(\log(b/a)=(m-1)\log L\le EL\).
+Taking \(\eta=1/L\) in \eqref{eq:fixedlower} yields
+\[
+ \beta_{n,q}^2\ge\frac{4m}{L}(1-O(E)).
+\]
+Since \(\tanh(L/(4m))=1-o(E)\) in this range, the
+two estimates give \eqref{eq:uniform}.
+
+If \(m>T\), use \eqref{eq:periodic} with \(\eta=1/L\).
+For \(x=L/(4m)\) and the corresponding \(z\) in
+\eqref{eq:periodic}, we have
+\[
+ z/x=\frac{m}{m-2}
+            \left(1+\frac{2\log L}{L}\right)=1+O(E).
+\]
+By monotonicity and concavity of \(\tanh\), for \(z\ge x>0\)
+we have
+\[
+ \frac{x}{z}\frac{\tanh x}{x}
+       \le\frac{\tanh z}{z}\le\frac{\tanh x}{x}.
+\]
+Thus \eqref{eq:periodic} gives
+\(\beta_{n,q}^2\ge R_{n,m}(1-O(E))\).
+For the upper bound, \eqref{eq:jensen} gives
+\(\beta_{n,q}^2\le(L/H_n)R_{n,m}+4/H_n\).
+The inequality \(\tanh y\ge (\tanh1)\min(y,1)\) for \(y\ge0\)
+implies
+\[
+ \frac{4}{H_n R_{n,m}}=O\!\left(\frac1{\min(m,L)}\right)
+ =O(E).
+\]
+Also \(H_n\ge L\). Hence the matching upper bound follows,
+proving the theorem with absolute uniform constants.
+In particular no upper restriction on \(q\) in terms of \(n\)
+is imposed.
+
+\section{The small-angle regime}
+
+Although Theorem~\ref{thm:uniform} shows
+\(\beta_{n,q}\to1\) when \(m/L\to\infty\), the rate of
+convergence needs a separate estimate. The following result
+determines it for all subpolynomial alphabet sizes in this range.
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{thm:small}
+If \(m/L\to\infty\) and \(\log m=o(L)\), then
+\[
+ w_{n,q}\sim\frac{L}{4\sqrt3\,m}.
+\]
+\end{theorem}
+
+\begin{proof}
+Shift the harmonic witness by \(K=\lceil m^3\rceil\):
+\[
+ h_i=\frac{(K+i)^{-1/2}}{\sqrt J},
+ \qquad J=\sum_{i=1}^n\frac1{K+i}.
+\]
+Put \(L'=\log((K+n)/K)\). Then \(L'\sim L\) and, by
+the right-endpoint integral estimate for a decreasing function,
+\(0\le L'-J\le 1/K\).
+
+The argument leading to \eqref{eq:blocks} now gives, on each
+block \(a+1,\ldots,b\), the estimate
+\[
+ \begin{aligned}
+ \frac{\left(\sum_{i=a+1}^b(K+i)^{-1/2}\right)^2}{b-a}
+ &\le 4\frac{\sqrt{K+b}-\sqrt{K+a}}
+               {\sqrt{K+b}+\sqrt{K+a}}\\
+ &=4\tanh\!\left(\frac14\log\frac{K+b}{K+a}\right).
+ \end{aligned}
+\]
+Unlike the unshifted witness, this includes the first block
+without an additive constant. Choose the sign with fewer
+nonzero levels and set \(s_0=\lfloor q/2\rfloor\).
+Concavity of \(\tanh\), telescoping the log ratios and
+monotonicity in the number of blocks yield
+\[
+ \beta_{n,q}^2\le
+ \frac{L'}{J}\frac{\tanh z}{z},
+ \qquad z=\frac{L'}{4s_0}.
+\]
+Here \(z\sim L/(4m)\to0\). The expansion
+\(\tanh z/z=1-z^2/3+O(z^4)\), together with
+\(L'/J=1+O(1/(KL'))=1+o(L^2/m^2)\), gives
+\[
+ 1-\beta_{n,q}^2\ge(1-o(1))\frac{L^2}{48m^2}.
+\]
+
+For the lower bound on the cosine, use \eqref{eq:periodic}
+with \(\eta=1/m\). In this case
+\(z=(L/2+\log m)/(2(m-2))\sim L/(4m)\), and the loss
+\(\eta^2=m^{-2}=o(L^2/m^2)\). The same Taylor expansion
+gives the reverse asymptotic inequality. Hence
+\[
+ 1-\beta_{n,q}^2\sim\frac{L^2}{48m^2}.
+\]
+Since \(w_{n,q}\to0\) and \(\sin^2 w_{n,q}=1-\beta_{n,q}^2\),
+the result follows.
+\end{proof}
+
+\section{Fixed floating-point alphabets}
+
+We conclude with an application of Theorem~\ref{thm:fixed}
+to the floating-point family of \cite[Definition 9]{ZC}.
+For a bit-width \(b\ge2\), put \(m=2^{b-1}-1\).
+The symmetric decoded alphabets in that family have \(m\)
+positive levels and consecutive ratios at most two
+(\cite[Lemma D4]{ZC}). Consequently
+\[
+ S(B)\le1+(m-1)/3.
+\]
+The alphabet with \(b-1\) exponent bits and zero trailing
+mantissa bits has positive levels \(2^j\) for \(0\le j<m\), attaining this bound.
+Since there are finitely many exponent/mantissa splits for fixed
+\(b\), the upper bound of \cite[Corollary 3]{ZC} becomes
+an exact limit:
+\[
+ \lim_{n\to\infty}\sqrt{H_n}\cos F^{\mathrm{fp}}_{n,b}
+ =2\sqrt{\frac{2^{b-1}+1}{3}},
+\]
+where \(F^{\mathrm{fp}}_{n,b}\) is the optimal radius in
+that family. Thus for fixed \(b\ge3\) the ratio of
+the normalized cosine of the best unrestricted alphabet
+to that of the best floating-point alphabet has limit
+\[
+ \sqrt{\frac{3(2^{b-1}-1)}{2^{b-1}+1}}.
+\]
+For \(b=4\) this is \(\sqrt{7/3}\), giving equality in
+the earlier asymptotic lower estimate of \cite[Remark 5]{ZC}.
+These statements concern only worst-case directional coverage
+as the block dimension tends to infinity, not the performance
+of a numerical format on particular data.
+
+\OCGAIusage
+OpenAI's GPT-6.2 Astra assisted with mathematical exploration,
+the development and checking of the proofs, and preparation of the manuscript.
+The author takes responsibility for the mathematical statements and proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ZC}
+B. Zadeh and G. A. Constantinides,
+Direction-preserving number representations.
+Preprint (2026).
+\href{https://arxiv.org/abs/2605.07662v1}{arXiv:2605.07662v1}.
+
+\bibitem{D}
+R. A. DeVore, Nonlinear approximation.
+\emph{Acta Numer.} \textbf{7} (1998), 51--150.
+\href{https://doi.org/10.1017/S0962492900002816}{DOI: 10.1017/S0962492900002816}.
+
+\bibitem{EM}
+N. Elia and S. K. Mitter,
+Stabilization of linear systems with limited information.
+\emph{IEEE Trans. Automat. Control} \textbf{46} (2001), 1384--1400.
+\href{https://doi.org/10.1109/9.948466}{DOI: 10.1109/9.948466}.
+
+\bibitem{G}
+J. Gao, Y. Gou, Y. Xu, Y. Yang, C. Long and R. C.-W. Wong,
+Practical and asymptotically optimal quantization of high-dimensional
+vectors in Euclidean space for approximate nearest neighbor search.
+\emph{Proc. ACM Manag. Data} \textbf{3} (2025), 1--26.
+\href{https://doi.org/10.1145/3725413}{DOI: 10.1145/3725413}.
+\end{thebibliography}
+\end{document}

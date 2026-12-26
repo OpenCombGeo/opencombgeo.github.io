@@ -1,0 +1,58 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{lmodern,tikz,amsmath}
+\definecolor{ink}{HTML}{22343B}
+\definecolor{ocean}{HTML}{17665A}
+\definecolor{pale}{HTML}{DDEEE8}
+\newcommand{\labels}{%
+  \coordinate (P) at (.70,.59);
+  \coordinate (Q) at (2.78,.59);
+  \coordinate (R) at (1.74,2.01);
+}
+\newcommand{\nodes}{%
+  \node[labelnode] at (P) {\(1\)};
+  \node[labelnode] at (Q) {\(2\)};
+  \node[labelnode] at (R) {\(3\)};
+}
+\newcommand{\singles}{%
+  \node[panel] at (1.74,2.73) {Three singletons};
+  \labels
+  \foreach \p in {P,Q,R}{\filldraw[fill=pale,draw=ocean,line width=.65pt] (\p) circle (.32);}
+  \nodes
+}
+\newcommand{\pairing}{%
+  \node[panel] at (1.74,2.73) {One pair and a singleton};
+  \labels
+  \filldraw[fill=pale,draw=ocean,line width=.65pt] (R) circle (.32);
+  \draw[ocean,line width=1.28pt] (P)--(Q);
+  \node[weight,below] at (1.74,.56) {\(1\)};
+  \nodes
+}
+\newcommand{\trianglecase}{%
+  \node[panel] at (1.74,2.73) {Half-weight triangle};
+  \labels
+  \draw[ocean,line width=1.10pt] (P)--(Q)--(R)--cycle;
+  \node[weight,below] at (1.74,.56) {\(\tfrac12\)};
+  \node[weight,anchor=east] at (1.16,1.30) {\(\tfrac12\)};
+  \node[weight,anchor=west] at (2.30,1.30) {\(\tfrac12\)};
+  \nodes
+}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,text=ink,
+ labelnode/.style={circle,draw=ink!75,fill=white,minimum size=5.0mm,inner sep=0pt,font=\small,line width=.65pt},
+ panel/.style={font=\sffamily\bfseries\small,anchor=center,text=ink},
+ weight/.style={font=\small,text=ocean,inner sep=2pt}]
+\ifdefined\ocgMobile
+  \path[use as bounding box] (0,0) rectangle (3.48,9.30);
+  \begin{scope}[shift={(0,6.20)}]\singles\end{scope}
+  \begin{scope}[shift={(0,3.10)}]\pairing\end{scope}
+  \trianglecase
+  \draw[ink!20,line width=.52pt] (.24,3.10)--(3.24,3.10) (.24,6.20)--(3.24,6.20);
+\else
+  \path[use as bounding box] (0,0) rectangle (10.44,3.10);
+  \singles
+  \begin{scope}[shift={(3.48,0)}]\pairing\end{scope}
+  \begin{scope}[shift={(6.96,0)}]\trianglecase\end{scope}
+  \draw[ink!20,line width=.52pt] (3.48,.23)--(3.48,2.92) (6.96,.23)--(6.96,2.92);
+\fi
+\end{tikzpicture}
+\end{document}

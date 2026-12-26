@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Geometric embeddings of trees with growing maximum degree},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Geometric embeddings of trees with growing maximum degree}
+\author{Alexander Tolmachev}
+\date{26 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $N\geq4$ and $3\leq\Delta\leq N-1$. We determine, up to absolute multiplicative constants, the dimension that guarantees a faithful geometric embedding of every $N$-vertex tree of maximum degree at most $\Delta$ into an arbitrary normed space. The threshold is $\log N/\log(1+\log N/\log(\Delta-1))$, resolving Problem~1.6 of Altschuler, Dodos, Tikhomirov and Tyros. The proof uses the sharp Young inequality to control sums of independent vectors uniform on the norm ball, followed by a degree-sensitive local lemma and a Gaussian perturbation. When $\log N/\log(\Delta-1)\to\infty$, any fixed upper multiplicative constant greater than $4$ suffices, and the complete branching tree provides a lower bound with constant $1-o(1)$.
+\end{abstract}
+
+\section{Introduction}
+
+A geometric embedding of a graph $G=(V,E)$ into a real normed space $X$ is an injective map $\zeta:V\to X$ such that
+\begin{equation}\label{eq:graph}
+ \begin{gathered}
+  uv\in E\quad\Longleftrightarrow\quad
+  \|\zeta(u)-\zeta(v)\|_X\leq1\\
+  (u\ne v).
+ \end{gathered}
+\end{equation}
+Equivalently, after a rescaling, $G$ is the intersection graph of translates of the unit ball of $X$ with distinct centers. In Euclidean space the minimum possible dimension is called the sphericity of the graph. Frankl and Maehara~\cite{fm} established an early threshold of order $\log N/\log\log N$ for the complete binary tree. Recently, Altschuler, Dodos, Tikhomirov and Tyros~\cite{adtt} proved that this order is universal: for any fixed bound $\Delta\geq3$ on the maximum degree and all sufficiently large $N$ depending on $\Delta$, every $N$-vertex tree of maximum degree at most $\Delta$ admits an embedding in every normed space of dimension at least $64\log N/\log\log N$. Their lower bound has the same order. Their Problem~1.6 asks for the corresponding dimension threshold when $\Delta$ is allowed to grow with $N$.
+
+There is a stronger individual-tree theorem for the specific norm $\ell_\infty$. Babu, Basavaraju, Chandran, Rajendraprasad and Sivadasan~\cite[Definition 2 and Theorems 1 and 3]{babu} determined the cubicity of a tree $T$ up to absolute factors as
+\[
+  \max_{\substack{v\in V(T)\\1\leq r\leq\operatorname{diam}(T)}}
+  \frac{\log(|B_T(v,r)|/2)}{\log(2r+1)},
+\]
+where $B_T(v,r)$ is the graph-metric ball of radius $r$. By the ball-size bound $|B_T(v,r)|\leq\min\{N,4(\Delta-1)^r\}$, the order of the worst-case threshold in $\ell_\infty$ is already determined by this theorem, as noted below. The issue here is whether the same threshold works uniformly for \emph{every} norm.
+
+Throughout, $3\leq\Delta\leq N-1$, and we write
+\begin{equation}\label{eq:scale}
+ \begin{gathered}
+ b=\Delta-1,\qquad L=\log N,\\
+ h=\frac{L}{\log b},\qquad F(N,\Delta)=\frac{L}{\log(1+h)}.
+ \end{gathered}
+\end{equation}
+All logarithms are natural. The cubicity bound just cited implies $O(F(N,\Delta))$: if $r\leq h$, the numerator in that bound is at most $\log2+r\log b\leq\log2+F(N,\Delta)\log(1+r)$, since $r/\log(1+r)$ is increasing; if $r>h$, the numerator is at most $L$ and the denominator is at least $\log(1+h)$. The complete tree and the volume argument below supply the matching lower order. Let $T^*_{N,\Delta}$ be the complete branching tree obtained in breadth-first order, with $\Delta$ children at the root and $b$ children at every subsequent nonleaf vertex, until $N$ vertices have been added. Only the last set of children may be incomplete.
+
+\begin{theorem}\label{thm:main}
+For every pair of integers $N\geq4$ and $3\leq\Delta\leq N-1$, the following statements hold.
+\begin{enumerate}
+\item Every $N$-vertex tree of maximum degree at most $\Delta$ admits a geometric embedding into every normed space of dimension at least $\lceil 10^6F(N,\Delta)\rceil$.
+\item The tree $T^*_{N,\Delta}$ does not admit a geometric embedding into any normed space of dimension less than $F(N,\Delta)/6$.
+\end{enumerate}
+\end{theorem}
+
+Thus Theorem~\ref{thm:main} answers Problem~1.6 of~\cite{adtt} with the threshold function $F$. When $\Delta$ is fixed, $F\sim\log N/\log\log N$. More generally, if $\log\Delta\sim(\log N)^\gamma$ for some $0<\gamma<1$, then $F\sim\log N/((1-\gamma)\log\log N)$. If $\Delta=N^{\beta+o(1)}$ for $0<\beta\leq1$, the threshold is logarithmic, with $F\sim\log N/\log(1+1/\beta)$.
+
+\begin{theorem}\label{thm:asymptotic}
+Suppose that $N\to\infty$ and $h=\log N/\log(\Delta-1)\to\infty$. For every fixed $\varepsilon>0$, all the trees in Theorem~\ref{thm:main} embed in every normed space of dimension at least $\lceil(4+\varepsilon)F(N,\Delta)\rceil$ for sufficiently large $N$ and $h$. Moreover, $T^*_{N,\Delta}$ requires dimension at least $(1-o(1))F(N,\Delta)$. The estimates are uniform as $N,h\to\infty$.
+\end{theorem}
+
+Our proof follows the short-path local lemma and long-path perturbation strategy of~\cite[Section 4]{adtt}. The new ingredient is an estimate based on the sharp Young inequality, valid with the same constants for every norm and every path length. This permits the use of degree-dependent local lemma weights. In contrast with the proof of the fixed-degree threshold in~\cite{adtt}, no slicing or thin-shell estimates for isotropic convex bodies are needed for the present geometric objective.
+
+\section{The complete branching tree}
+
+The height $H$ of $T^*_{N,\Delta}$ is at most $\lceil h\rceil$, since a full level of depth $\lceil h\rceil$ contains at least $b^{\lceil h\rceil}\geq N$ vertices. If $I$ is the number of nonleaf vertices and $J=N-I$ is the number of leaves, summing the numbers of children gives $N-1\geq b(I-1)$. It follows that $J\geq(N-1)/2\geq\sqrt N$ for $N\geq6$. For $N=4,5$, the breadth-first tree has at least three leaves, so the latter inequality also holds.
+
+In any geometric embedding into a normed space of dimension $d\geq1$, all leaf images lie in the ball of radius $H$ centered at the root image and have mutual distances greater than $1$. Their radius-$1/2$ balls have disjoint interiors and are contained in the ball of radius $H+1/2$. Volume comparison gives
+\begin{equation}\label{eq:packing}
+ J(1/2)^d\leq (H+1/2)^d,\qquad
+ d\geq\frac{\log J}{\log(2H+1)}.
+\end{equation}
+Since $h\geq1$ and $2H+1\leq2h+3\leq(1+h)^3$, this proves $d\geq F(N,\Delta)/6$. If $N,h\to\infty$, the numerator in~\eqref{eq:packing} is at least $L-\log3$ and the denominator is at most $\log(1+h)+\log3$, giving the lower bound in Theorem~\ref{thm:asymptotic}. This is the classical volume argument of Frankl and Maehara, used in~\cite[Section 4]{adtt} for fixed degree, applied here uniformly in $\Delta$.
+
+\section{A norm-ball small-deviation estimate}
+
+\begin{lemma}\label{lem:young}
+Let $K$ be the unit ball of an $m$-dimensional normed space $X$ and let $Y_1,\ldots,Y_k$ be independent uniformly distributed points in $K$, where $k\geq2$. For any $t>0$,
+\begin{equation}\label{eq:young}
+ \mathbb{P}\left(\left\|\sum_{i=1}^kY_i\right\|_X\leq t\right)
+ \leq
+ \left[t^{k/(k+1)}
+ \sqrt{\frac{(1+1/k)^k}{k+1}}\right]^m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Identify the underlying vector space with $\mathbb{R}^m$, let $V$ denote the volume of $K$, and put $f=\mathbf{1}_K/V$ and $g=\mathbf{1}_{tK}$. The probability on the left of~\eqref{eq:young} is $(f^{*k}*g)(0)$, since $g$ is even. The sharp form of Young's inequality~\cite{beckner,bl} on $\mathbb{R}^m$ states that
+\[
+ \begin{gathered}
+ \|u*v\|_r\leq
+ \left(\frac{C_pC_q}{C_r}\right)^m\|u\|_p\|v\|_q,\\
+ C_s=\left(\frac{s^{1/s}}{(s')^{1/s'}}\right)^{1/2},
+ \end{gathered}
+\]
+where $1/p+1/q=1+1/r$, $s'$ is conjugate to $s$, and $C_1=C_\infty=1$. Take $p=(k+1)/k$ for each of the $k+1$ functions in the convolution. The successive resulting exponents $r_j$ satisfy $1/r_j=1-j/(k+1)$ for $1\leq j\leq k+1$. The intermediate constants telescope, giving
+\[
+ \|f^{*k}*g\|_\infty
+ \leq C_p^{m(k+1)}\|f\|_p^k\|g\|_p.
+\]
+The convolution is continuous, so this essential supremum bounds its value at zero. Since
+\[
+ \begin{gathered}
+ C_p^{k+1}=\sqrt{\frac{(1+1/k)^k}{k+1}},\\
+ \|f\|_p^k\|g\|_p
+ =V^{-k/(k+1)}(t^m V)^{k/(k+1)}\\
+ =t^{mk/(k+1)},
+ \end{gathered}
+\]
+the desired inequality follows.
+\end{proof}
+
+We will use two consequences. For $0<a\leq1/10$ and $k\geq2$, set
+\[
+ t_k=\frac{101}{100}k^a.
+\]
+Then~\eqref{eq:young} implies
+\begin{equation}\label{eq:small}
+ \mathbb{P}\left(\left\|\sum_{i=1}^kY_i\right\|_X\leq t_k\right)
+ \leq (k+1)^{-m/50}.
+\end{equation}
+Indeed, for $k=2$ the logarithm of the factor in brackets in~\eqref{eq:young} is at most
+$0.01+0.1\log2-\tfrac12\log(4/3)<-0.06$.
+For $k\geq3$, using $(1+1/k)^k\leq e$, this logarithm is at most $0.51-0.4\log(k+1)\leq-\log(k+1)/50$. Also, for any of the stated values of $a$, if $\log(k+1)\geq0.51/a$, the latter calculation with $a$ in place of $1/10$ gives
+\begin{equation}\label{eq:large}
+ \mathbb{P}\left(\left\|\sum_{i=1}^kY_i\right\|_X\leq t_k\right)
+ \leq(k+1)^{-(1/2-2a)m}.
+\end{equation}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.95\textwidth]{figures/figure-1.pdf}
+ \caption{The threshold scale, normalized by $\log N$, and the exponent of the sharp Young estimate at $t_k=1.01k^{1/10}$, where $B_k$ denotes the bracketed factor in \eqref{eq:young}.}
+ \label{fig:scale}
+\end{figure}
+
+\section{Short paths}
+
+Let $T$ be an arbitrary tree with $N$ vertices and maximum degree at most $\Delta$. Root the tree at any vertex and give each edge $e$ an independent uniform vector $Y_e$ from the unit ball of $X$. For each vertex $v$, let $U_v$ be the sum of these vectors along the path from the root to $v$. If the path from $u$ to $v$ has length $k$, the difference $U_u-U_v$ is a signed sum of $k$ independent vectors; by central symmetry it has the same distribution as a sum of $k$ independent uniform vectors.
+
+Fix $0<a\leq1/10$ and an integer cutoff $R\geq2$. For each unordered pair $\{u,v\}$ with graph distance $2\leq k\leq R$, consider the event
+\[
+ A_{u,v}=\{\|U_u-U_v\|_X\leq t_k\}.
+\]
+The dependency graph for these events joins two pairs if their paths share an edge. It is valid because each event depends on independent random vectors attached to its own path, disjoint from all the variable sets of its nonneighbors.
+
+For any fixed edge, the number of length-$k$ paths containing it is at most $k b^{k-1}$. Indeed, on deleting the edge the two endpoints of such a path are at distances $j$ and $k-1-j$ from the two ends of the edge in their respective components, where $0\leq j\leq k-1$. The branching bound $b$ gives at most $b^{k-1}$ choices for each $j$. The total number of paths is also at most $N^2$. Thus if
+\begin{equation}\label{eq:weights}
+ Q_k=\min\{N^2,kb^{k-1}\},\qquad
+ x_k=\frac{1}{8Rk^2 Q_k},
+\end{equation}
+the sum of the weights of the neighbors of an event of length $\ell\leq R$ is at most
+$\frac{\ell}{8R}\sum_{k\geq2}k^{-2}<1/8$.
+Consequently the product of $1-x_k$ over the neighbors is greater than $7/8$. The asymmetric Lov\'asz local lemma therefore applies whenever $\mathbb{P}(A_{u,v})\leq x_k/2$ for every such pair.
+
+Write $F=F(N,\Delta)$. For $k\leq h$, the monotonicity of $z/\log(1+z)$ on $z>0$ gives
+\[
+ \log Q_k\leq\log k+k\log b\leq\log k+F\log(k+1).
+\]
+For $k>h$, we have $\log Q_k\leq2L\leq2F\log(k+1)$.
+In either case,
+\begin{equation}\label{eq:degree}
+ \log Q_k\leq(2F+1)\log(k+1).
+\end{equation}
+This degree-sensitive bound is the reason for the factor $\log(1+h)$ in the threshold.
+
+For Theorem~\ref{thm:main}, take $C=10^6$, $m=\lceil CF\rceil$ and work in an arbitrary $m$-dimensional subspace of the given space. Use
+\[
+ a=\frac1{10},\qquad R=\left\lceil(L+1)^{100}\right\rceil.
+\]
+We have
+\begin{equation}\label{eq:elementary}
+ \begin{gathered}
+ F\geq1,\qquad m\leq2CL,\\
+ F\geq\frac{L}{2\log(L+1)}\geq\frac12\log(L+1).
+ \end{gathered}
+\end{equation}
+In fact, $1+h\leq(1+L)^2$ gives the middle bound; the inequality $\log(1+L)\leq\sqrt L$ gives the next one. Also $N=e^L\geq1+L/\log2\geq1+h$ for $N\geq4$, so $F\geq1$. Finally, $F\leq L/\log2$.
+Since $\log R\leq101\log(L+1)$ and $\log16R\leq105\log(L+1)\leq210 F$, it follows from~\eqref{eq:degree} that
+\[
+ \begin{aligned}
+ \log(16Rk^2Q_k)&\leq215 F\log(k+1)\\
+ &\leq\frac{m}{50}\log(k+1).
+ \end{aligned}
+\]
+Hence~\eqref{eq:small} implies $\mathbb{P}(A_{u,v})\leq x_k/2$. The local lemma provides a realization $U$ such that
+\begin{equation}\label{eq:short}
+ \|U_u-U_v\|_X>t_k\qquad(2\leq k\leq R).
+\end{equation}
+Every edge already has length at most $1$, and its endpoints are distinct almost surely. When $R\geq N-1$, this completes the upper bound.
+
+\section{Long paths}
+
+We now complete the embedding for $R<N-1$, keeping the realization $U$ from~\eqref{eq:short} fixed. By John's ellipsoid theorem, there are Euclidean coordinates such that
+\begin{equation}\label{eq:john}
+ |z|_2\leq\|z\|_X\leq\sqrt m\,|z|_2
+ \qquad(z\in X).
+\end{equation}
+Give the edges independent standard Gaussian vectors $G_e$ in these coordinates and let $V_v$ denote their rooted path sums. Put
+\[
+ \begin{gathered}
+ \eta=\frac1{1000},\quad D=2\sqrt{m+4L},\\
+ \delta=\frac{\eta R^{a-1/2}}{\sqrt m\,D},\quad
+ \zeta(v)=(1-\eta)U_v+\delta V_v.
+ \end{gathered}
+\]
+For a path of length $k$, the difference $V_u-V_v$ is distributed as $\sqrt k\,G$, where $G$ is a standard Gaussian vector in $\mathbb R^m$. As $\mathbb E\exp(|G|_2^2/4)=2^{m/2}$, Markov's inequality gives $\mathbb P(|G|_2>D)\leq N^{-4}$. It follows from a union bound and~\eqref{eq:john} that, except with probability at most $N^{-2}$, all pairs of length $1\leq k\leq R$ satisfy
+\[
+ \|\delta(V_u-V_v)\|_X
+ \leq\eta R^{a-1/2}\sqrt k\leq\eta k^a.
+\]
+On this event every edge has length at most $1$, and, for $2\leq k\leq R$, the triangle inequality and~\eqref{eq:short} yield
+\[
+ \|\zeta(u)-\zeta(v)\|_X
+ >\big((1-\eta)1.01-\eta\big)k^a>1.
+\]
+
+For each remaining pair, of length $k>R$, the difference is a shifted Gaussian vector with covariance $\delta^2k I_m$. Its density is everywhere at most $(2\pi\delta^2 k)^{-m/2}$, regardless of the shift. The event that its norm in $X$ is at most $1$ is contained, by~\eqref{eq:john}, in the Euclidean unit ball. The volume of that ball is at most $(2\pi e/m)^{m/2}$, as is seen by integrating $\exp(-m|z|_2^2/2)$ over the ball and over all of $\mathbb R^m$. It follows that
+\begin{equation}\label{eq:gaussian}
+ \begin{aligned}
+ \mathbb P(\|\zeta(u)-\zeta(v)\|_X\leq1)
+ &\leq\left(\frac{\sqrt e}{\delta\sqrt{km}}\right)^m\\
+ &\leq\left(\frac{\sqrt e\,D}{\eta R^a}\right)^m.
+ \end{aligned}
+\end{equation}
+For the parameters of Theorem~\ref{thm:main}, $R^a\geq (L+1)^{10}$ and~\eqref{eq:elementary} yields $D\leq3000\sqrt{L+1}$. Since $R<N$, we have $L>100\log(L+1)>10$. In particular,
+\[
+ \frac{\sqrt e\,D}{\eta R^a}
+ \leq \frac{6\cdot10^6}{(L+1)^{19/2}}
+ <(L+1)^{-2}.
+\]
+By~\eqref{eq:elementary} the bound in~\eqref{eq:gaussian} is at most $(L+1)^{-2m}\leq N^{-C}$. The union bound over all long and short pairs now gives failure probability at most $N^{-2}+N^{2-C}<1$. Every difference for distinct vertices has a nonsingular Gaussian distribution, so the map is injective almost surely. A realization satisfying~\eqref{eq:graph} exists, completing the proof of Theorem~\ref{thm:main}.
+
+\section{The asymptotic constant}
+
+Suppose now that $N,h\to\infty$ and let $\varepsilon>0$ be fixed. Set
+\[
+ \begin{gathered}
+ m=\lceil(4+\varepsilon)F\rceil,\\
+ a=\min\left\{\frac1{10},\frac{\varepsilon}{16(4+\varepsilon)}\right\},\\
+ R=\left\lceil(L+1)^{\lceil10/a\rceil}\right\rceil.
+ \end{gathered}
+\]
+We show that the same local lemma and perturbation argument applies. The bounds in~\eqref{eq:elementary} imply $\log R=O_\varepsilon(\log(L+1))=o(F)$ uniformly. Moreover,
+\[
+ \log b=F\frac{\log(1+h)}{h}=o(F).
+\]
+For $k$ with $\log(k+1)\geq0.51/a$, we use~\eqref{eq:large}. From~\eqref{eq:degree},
+\[
+ \log(16Rk^2Q_k)\leq(2+o(1))F\log(k+1)
+\]
+uniformly over those $k$. On the other hand,
+\[
+ \begin{aligned}
+ (1/2-2a)m
+ &\geq(1/2-2a)(4+\varepsilon)F\\
+ &\geq(2+3\varepsilon/8)F.
+ \end{aligned}
+\]
+Thus $\mathbb P(A_{u,v})\leq x_k/2$ for such $k$ when $N$ is sufficiently large. For the other $k$, there are only finitely many possibilities depending on $\varepsilon$, and $\log Q_k\leq\log k+(k-1)\log b=o(F)$. In this case $\log(16Rk^2Q_k)=o(F)$, and~\eqref{eq:small} implies the same local lemma condition. We obtain~\eqref{eq:short}.
+
+If $R\geq N-1$, this suffices. Otherwise the Gaussian perturbation of Section~5 again ensures all short-pair conditions except with probability at most $N^{-2}$. The parameters satisfy $R^a\geq(L+1)^{10}$ and $D=O_\varepsilon(\sqrt{L+1})$, since $m=O_\varepsilon(L)$. For all sufficiently large $N$, the rightmost bound in~\eqref{eq:gaussian} is therefore at most
+\[
+ (L+1)^{-2m}\leq N^{-(4+\varepsilon)}
+\]
+by~\eqref{eq:elementary}. The union bound gives positive probability of an injective geometric embedding. Together with~\eqref{eq:packing}, this proves Theorem~\ref{thm:asymptotic}.
+
+The lower and upper constants in Theorem~\ref{thm:asymptotic} do not coincide. In particular, we leave the exact-constant question (Problem~1.5 of~\cite{adtt}) open. The result concerns faithful realizations of the edge relation, not the stronger inverse-H\"older control in Remark~1.4 of~\cite{adtt}.
+
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{adtt}
+D. J. Altschuler, P. Dodos, K. Tikhomirov and K. Tyros,
+A universal threshold for geometric embeddings of trees,
+\emph{Combinatorica} \textbf{46} (2026), Article 20.
+\href{https://doi.org/10.1007/s00493-026-00216-z}{doi:10.1007/s00493-026-00216-z}.
+
+\bibitem{babu}
+J. Babu, M. Basavaraju, L. Sunil Chandran, D. Rajendraprasad and N. Sivadasan,
+Approximating the cubicity of trees,
+preprint (2014).
+\href{https://arxiv.org/abs/1402.6310v1}{arXiv:1402.6310v1}.
+
+\bibitem{beckner}
+W. Beckner,
+Inequalities in Fourier analysis,
+\emph{Ann. of Math.} \textbf{102} (1975), 159--182.
+\href{https://doi.org/10.2307/1970980}{doi:10.2307/1970980}.
+
+\bibitem{bl}
+H. J. Brascamp and E. H. Lieb,
+Best constants in Young's inequality, its converse, and its generalization to more than three functions,
+\emph{Adv. Math.} \textbf{20} (1976), 151--173.
+\href{https://doi.org/10.1016/0001-8708(76)90184-5}{doi:10.1016/0001-8708(76)90184-5}.
+
+\bibitem{fm}
+P. Frankl and H. Maehara,
+Embedding the $n$-cube in lower dimensions,
+\emph{European J. Combin.} \textbf{7} (1986), 221--225.
+\href{https://doi.org/10.1016/S0195-6698(86)80026-9}{doi:10.1016/S0195-6698(86)80026-9}.
+
+\end{thebibliography}
+\end{document}

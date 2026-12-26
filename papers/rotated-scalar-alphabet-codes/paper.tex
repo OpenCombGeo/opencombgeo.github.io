@@ -1,0 +1,872 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{needspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact covering rates for rotated scalar-alphabet codes}
+\author{Alexander Tolmachev}
+\date{25 December 2026}
+\hypersetup{pdftitle={Exact covering rates for rotated scalar-alphabet codes},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+A finite real alphabet determines a spherical code by normalization of
+its Cartesian powers. We ask how many orthogonal images of such a code
+are needed to cover the sphere at a fixed angular radius as the
+dimension increases. We determine the exact exponential growth rate,
+both for a prescribed alphabet and when a different alphabet of fixed
+size may be chosen for each image. The rate equals the entropy deficit of the best law under
+a scalar squared-error constraint. In the latter problem we reduce
+this maximum to a single real parameter and a uniquely determined
+symmetric set of levels, using a strict comparison principle for
+truncated Gaussian means. In particular, the sign alphabet is optimal
+among all binary alphabets at every angle, and its rate is explicit.
+We also prove a strictly positive, uniform exponential overhead
+relative to unrestricted spherical covering when the budget is measured
+by the number of frames times the number of raw words.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(A\subset\mathbb R\) be finite, with \(q=|A|\ge2\).
+The associated set of directions is
+\[
+ P_n(A)=\{a/\|a\|_2:a\in A^n\setminus\{0\}\}.
+\]
+It is unchanged by multiplication of \(A\) by a positive constant.
+Zadeh and Constantinides \cite{ZC} study the covering radius of
+one such direction set and its dependence on \(n\) and \(q\).
+Random rotations of scalar product codes occur in
+quantization procedures for approximate nearest-neighbour search
+\cite{GL,G}. The distance-to-a-ray identity underlying our
+analysis also occurs in the search for angular neighbours in
+\cite[Section 3.2]{G}. We consider a different geometric question:
+how many copies of these direction sets, with independent choices
+of orthogonal transformations, suffice for worst-case coverage at
+a fixed angle? This is not a question about average distortion or
+the accuracy of an inner-product estimator.
+
+Fix \(0<d<1\), and put \(t=\sqrt{1-d}\).
+Let \(M_n(A,d)\) be the least number of orthogonal maps \(U_j\)
+such that for each \(u\in S^{n-1}\) some \(v\in U_j P_n(A)\)
+satisfies \(\langle u,v\rangle\ge t\).
+Let \(M_n(q,d)\) denote the corresponding minimum when each
+frame has an arbitrary alphabet of \(q\) real numbers; these
+alphabets may vary with the frame and dimension.
+
+For a real law \(\nu\) with raw second moment one, let \(h(\nu)\)
+denote its differential entropy, and set
+\[
+ D_B(\nu)=\int\operatorname{dist}(x,B)^2\,d\nu(x)
+\]
+for a finite nonempty set \(B\).
+We set entropy to \(-\infty\) for singular laws. All logarithms
+are natural. Write \(\gamma=N(0,1)\) and let \(H_A(d)\) and
+\(H_q(d)\) be the suprema of \(h(\nu)\) over laws of raw second
+moment one with \(D_B(\nu)\le d\), where respectively \(B=\lambda A\)
+for some \(\lambda>0\), or \(1\le |B|\le q\).
+Define
+\[
+ I_A(d)=h(\gamma)-H_A(d),\qquad
+ I_q(d)=h(\gamma)-H_q(d).
+\]
+Here \(h(\gamma)=\tfrac12\log(2\pi e)\).
+The entropies have finite suprema: the upper bound follows from
+Gaussian maximal entropy, and a feasible law of finite entropy is
+obtained by taking a normal law of variance \(v\in(0,d)\) and mean
+\(\pm\sqrt{1-v}\), of the same sign as a nonzero level of \(A\),
+and scaling that level to the mean.
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{thm:rates}
+For each fixed alphabet \(A\) and \(0<d<1\),
+\[
+ \lim_{n\to\infty}\frac{\log M_n(A,d)}n=I_A(d).
+\]
+For each fixed \(q\ge2\), even with alphabets allowed to vary
+between frames and dimensions,
+\[
+ \lim_{n\to\infty}\frac{\log M_n(q,d)}n=I_q(d).
+\]
+\end{theorem}
+
+Our result for optimized alphabets has a more explicit form, described
+in Theorem~\ref{thm:param}. It is based on maximization of a Gaussian
+integral with an exponential distortion penalty. Unlike uniqueness
+theorems for convex distortion measures \cite{Trushkin,Kieffer},
+this integral corresponds to a bounded, nonconvex loss.
+The classical large-deviation results for norms on spheres
+\cite{KR,KPT,Kaufmann} describe, in particular, the volume exponent
+for sign directions; our argument establishes the full covering
+rate for general alphabets without assuming an empirical-measure
+large-deviation theorem.
+
+\section{Entropy maxima}
+
+\begin{lemma}\label{lem:continuity}
+Both entropy functions are continuous on \(0<d<1\), and their
+suprema are attained.
+\end{lemma}
+
+\begin{proof}
+The argument is identical for the two functions until the permitted
+sets of levels have to be considered. We first prove left continuity.
+Let \(\nu\) have finite entropy, second moment one, and
+\(D_B(\nu)=d\). Put
+\[
+ g_B(x)=x^2-\operatorname{dist}(x,B)^2
+       =\max_{b\in B}(2bx-b^2).
+\]
+Since its expectation is \(1-d>0\), there is a bounded set of positive
+\(\nu\)-measure on which a fixed nonzero level realizes the maximum.
+On this set take the \(L^2(\nu)\) residual \(k\) of the function
+\(g_B\) after orthogonal projection onto the span of \(1,x^2\);
+extend the residual by zero elsewhere. The residual is bounded and
+nonzero: a linear function of nonzero slope cannot agree with a
+constant plus a quadratic on a set of positive Lebesgue measure.
+Thus
+\[
+ \mathbb E k=\mathbb E X^2 k=0,\qquad
+ \mathbb E g_B k=\mathbb E k^2>0.
+\]
+Multiplying the density by \(1+\epsilon k\) for small positive
+\(\epsilon\) preserves the moment and total mass and gives strictly
+smaller distortion. Its entropy tends to the original entropy.
+Indeed, for a density of finite entropy and second moment,
+\(p\log p\) is integrable (compare with a Gaussian density), and
+the multiplier tends uniformly to one. Hence the supremum over
+strict distortion \(D_B(\nu)<d\) equals that over \(D_B(\nu)\le d\).
+
+For the other direction take \(d_j\downarrow d\), nearly maximizing
+laws \(\nu_j\), and feasible sets \(B_j\).
+After passing to a subsequence, \(\nu_j\) converges weakly to a law
+\(\nu\) of second moment \(m\le1\); its first absolute moments
+converge, since the second moments are uniformly bounded. Entropy is
+upper semicontinuous under these conditions: relative to the
+Laplace density \(e^{-|x|}/2\) it is
+\[
+ h(\nu)=\log2+\mathbb E|X|-D_{\mathrm{KL}}(\nu\|\mathrm{Laplace}),
+\]
+and relative entropy is weakly lower semicontinuous.
+Consequently \(h(\nu)\ge\limsup_j h(\nu_j)>-\infty\), and \(m>0\).
+
+Order the levels, padding by repetitions when necessary, and let each
+converge in the extended real line. The set \(B_0\) of finite limits
+is nonempty, since otherwise the distances to \(B_j\) diverge
+uniformly on \([-2,2]\), which has \(\nu_j\)-measure at least \(3/4\).
+The distance functions converge uniformly on compact sets, and
+integration with compactly supported cutoffs yields
+\(D_{B_0}(\nu)\le d\).
+
+If all levels remain bounded, the functions \(g_{B_j}\) have
+uniform linear growth and converge uniformly on compact sets.
+Their expectations converge by the first moment tail bound, so
+\(\mathbb E_\nu g_{B_0}\ge1-d\).
+Rescaling the law and the centers by \(m^{-1/2}\) gives a law
+of second moment one and distortion
+\[
+ \frac{D_{B_0}(\nu)}m
+ =1-\frac{\mathbb E_\nu g_{B_0}}m\le d.
+\]
+Its entropy is \(h(\nu)-\tfrac12\log m\ge h(\nu)\).
+For a prescribed \(A\), the limiting scale is positive, since a
+zero scale would make \(g_{B_0}\) identically zero.
+
+If a level escapes, \(|B_0|\le q-1\).
+First rescale \(\nu\) and \(B_0\) by \(s<1\) close to one.
+Mix the rescaled law with probability \(p>0\) of a normal
+law of variance one and mean \(c_p\), where
+\(c_p^2=(1-p)(1-s^2m)/p\).
+The mixture has second moment one and distortion at most
+\[
+ (1-p)s^2D_{B_0}(\nu)+p<d
+\]
+to \(sB_0\cup\{c_p\}\) when \(p\) is small.
+If \(A\) is prescribed, an escaping level means that the scale
+diverges, that \(0\in A\), and that \(B_0=\{0\}\).
+Choose the sign of \(c_p\) to match some nonzero \(a\in A\)
+and use the levels \((c_p/a)A\), which contain \(0,c_p\).
+By concavity of entropy the mixture's entropy is at least
+\((1-p)(h(\nu)+\log s)+p h(\gamma)\).
+Letting \(p\) decrease to zero and then \(s\) increase to one proves
+right continuity.
+
+For attainment repeat the weak-limit argument with \(d_j=d\).
+In the bounded-level case \(m<1\) would give a feasible entropy
+strictly greater than the supremum by rescaling, so \(m=1\)
+and the limit attains the supremum.
+If levels escape and \(m=1\), the limiting \(B_0\) is feasible
+for the optimized problem and gives attainment. For fixed \(A\)
+this case is impossible, since \(B_0=\{0\}\) gives distortion one.
+
+It remains to exclude escape with \(m<1\).
+Put \(v=d/2\), and mix \(\nu\) with probability \(p\) of
+\(N(c_p,v)\), where
+\[
+ c_p^2=\frac{1-(1-p)m}{p}-v .
+\]
+This has second moment one. Its distortion is strictly below \(d\)
+using \(B_0\cup\{c_p\}\), or \((c_p/a)A\) in the prescribed case.
+Let \(J\) be the component label of the mixture. The rule predicting
+the normal component on \(\{|X|>|c_p|/2\}\) has error probability
+\(o(p)\): on the first component use the tail second moment of
+\(\nu\), and on the second use Chebyshev's inequality around \(c_p\).
+Indeed \(c_p^2\sim(1-m)/p\). Writing \(h_b\) for binary entropy,
+the conditional label entropy is at most \(h_b(o(p))=
+o(p\log(1/p))\). The entropy identity for a mixture now gives
+\[
+ \begin{aligned}
+ h(\mathrm{mixture})={}&(1-p)h(\nu)+p h(N(0,v))\\
+ &+h_b(p)-H(J\mid X)\\
+ ={}& h(\nu)+p\log(1/p)\\
+ &+O(p)-o(p\log(1/p)).
+ \end{aligned}
+\]
+For small \(p\) this exceeds \(h(\nu)\), hence the supremum,
+a contradiction.
+\end{proof}
+
+Define the Gaussian scalar errors
+\[
+ e_A=\inf_{\lambda>0} D_{\lambda A}(\gamma),\qquad
+ e_q=\inf_{1\le|B|\le q}D_B(\gamma).
+\]
+Both infima are attained and lie strictly between zero and one.
+For \(A\), a small positive scale yields error less than one
+since \(\mathbb E\max_{a\in A}aX>0\) for \(X\sim\gamma\)
+and \(|A|\ge2\).
+Scales tending to zero give error one in the limit, and scales
+tending to infinity have limiting error at least one, by Fatou's
+lemma. Thus the minimizing scales are bounded and bounded away
+from zero. For arbitrary sets, compactification of a minimizing
+sequence and Fatou's lemma give a nonempty finite minimizing set,
+as in the proof above; an alphabet of two opposite levels gives
+error less than one. In either case zero error is impossible for a
+continuous Gaussian law. By attainment and the uniqueness of the
+Gaussian maximum of entropy,
+\[
+ I_A(d)=0\ \Longleftrightarrow\ d\ge e_A,
+ \quad
+ I_q(d)=0\ \Longleftrightarrow\ d\ge e_q.
+\]
+
+\section{From directional volume to covering}
+
+Let \(u\) be uniform on the sphere and \(X=\sqrt n\,u\).
+Let \(p_n(A,d)\) be the probability that some \(v\in P_n(A)\)
+satisfies \(\langle u,v\rangle\ge\sqrt{1-d}\), and put
+\(p_n^*(q,d)=\sup_{|A|=q}p_n(A,d)\).
+Minimizing over a nonnegative scale on each ray shows that
+the directional event is equivalent to
+\[
+ \inf_{\lambda\ge0}\frac1n
+       \sum_{i=1}^{n}\operatorname{dist}(X_i,\lambda A)^2\le d.
+\]
+Indeed, for each nonzero word \(a\) its optimal squared distance
+from \(X\) to the ray through \(a\), divided by \(n\), equals
+\(1-(\max(0,\langle u,a/\|a\|_2\rangle))^2\).
+
+\begin{lemma}\label{lem:volume}
+The directional volumes have the limits
+\[
+ \begin{aligned}
+ \lim_{n\to\infty}n^{-1}\log p_n(A,d)&=-I_A(d),\\
+ \lim_{n\to\infty}n^{-1}\log p_n^*(q,d)&=-I_q(d).
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(\epsilon>0\). For prescribed \(A\) normalize its maximum
+absolute level to one and let \(a_{\min}>0\) be the minimum
+absolute nonzero level. If a direction is covered, then for a
+nonzero word \(a\) and scale \(\lambda\),
+\(\|X-\lambda a\|\le\sqrt{nd}\).
+In particular \(\lambda\le2\sqrt n/a_{\min}\).
+Rounding this scale to an \(\epsilon\)-grid increases
+the root-mean-square error by at most \(\epsilon\).
+Thus the event is contained in the union of polynomially many
+events
+\[
+ E_B=\{n^{-1/2}\operatorname{dist}(X,B^n)
+                 \le\sqrt d+\epsilon\},
+\]
+with \(B\) fixed positive multiples of \(A\); a rounded zero
+scale gives the empty event for small enough \(\epsilon\).
+For arbitrary alphabets, clip each reproduction level to
+\([-\sqrt n,\sqrt n]\), which can only decrease each coordinate's
+error, and round each clipped level to the grid. This gives
+\(O((1+\sqrt n/\epsilon)^q)\) possibilities, independent of \(A\).
+
+Let \(G\sim N(0,I_n)\), \(Q=\|G\|^2/n\), and write \(X=G/\sqrt Q\).
+The Gaussian radius and direction are independent.
+Condition \(G\) on the event \(F_B=E_B\cap\{|\sqrt Q-1|\le\epsilon\}\).
+On this event its root-mean-square distance to \(B^n\) is at most
+\(\sqrt d+2\epsilon\).
+Let \(m\) be its conditional mean of \(Q\), and \(\nu\) the equally
+weighted mixture of its conditional coordinate marginals.
+Then \((1-\epsilon)^2\le m\le(1+\epsilon)^2\),
+and the law obtained by rescaling \(\nu\) by \(m^{-1/2}\)
+has second moment one and scalar distortion to \(B/\sqrt m\)
+at most
+\[
+ d_\epsilon=\frac{(\sqrt d+2\epsilon)^2}{(1-\epsilon)^2}.
+\]
+Choose \(\epsilon\) small so that \(d_\epsilon<1\).
+If \(F_B\) has positive probability, the conditional Gaussian
+density is bounded and compactly supported, and its joint and
+marginal entropies are finite. Subadditivity and concavity give
+\[
+ \begin{aligned}
+ h(G\mid F_B)
+ &=\tfrac n2\log(2\pi)+\tfrac{nm}2+\log\mathbb P(F_B)\\
+ &\le\sum_i h(G_i\mid F_B)\\
+ &\le n h(\nu)
+ \le n\bigl(H(d_\epsilon)+\tfrac12\log m\bigr),
+ \end{aligned}
+\]
+where \(H\) is the corresponding entropy function.
+Using \(\log m-m\le-1\), we get
+\(\mathbb P(F_B)\le\exp(-nI(d_\epsilon))\).
+The inequality is immediate also for zero probability.
+The independent radial event has probability tending to one.
+Apply the polynomial union bound and then let \(\epsilon\) tend
+to zero, using right continuity.
+
+Conversely, take a finite-entropy feasible law \(\nu\) with
+strict distortion \(D_B(\nu)<d\).
+Under independent \(\nu\)-distributed samples \(Z_i\),
+the empirical second moment tends to one and the mean squared
+distance to \(B\) tends to \(D_B(\nu)\).
+Thus the normalized direction belongs with probability tending to
+one to the directional event for \(P_n(B)\), by the ray identity.
+For the optimized case, adding levels to reach exactly \(q\)
+cannot hurt. The log likelihood ratio per coordinate relative
+to \(\gamma^{\otimes n}\) converges in probability to
+\[
+ D_{\mathrm{KL}}(\nu\|\gamma)=h(\gamma)-h(\nu).
+\]
+The ratio has an integrable logarithm under \(\nu\), by finiteness
+of the entropy and second moment. Restricting to the event where
+the log ratio per coordinate is at most its limit plus \(\eta>0\)
+gives Gaussian directional probability at least
+\[
+ (1-o(1))\exp(-n[h(\gamma)-h(\nu)+\eta]).
+\]
+Now optimize over strictly feasible laws and let \(\eta\) decrease
+to zero; left continuity gives the matching lower estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rates}]
+For the lower bound on the number of frames use
+\(M_n(A,d)\ge1/p_n(A,d)\), or \(M_n(q,d)\ge1/p_n^*(q,d)\).
+For the upper bound fix \(t'>t\) and \(d'=1-(t')^2\).
+Choose an \(\epsilon\)-net on the unit sphere with
+\(\epsilon<t'-t\) and cardinality at most \((1+2/\epsilon)^n\),
+by the usual disjoint-ball argument.
+A net point fails to be covered at \(t'\) by \(m\) independent
+Haar rotations with probability \((1-p_n)^m\), where
+\(p_n=p_n(A,d')\).
+Choosing
+\[
+ m=\left\lceil
+       \frac{n\log(1+2/\epsilon)+1}{p_n}
+     \right\rceil
+\]
+makes the union bound less than one.
+Each inner product with a unit direction is \(1\)-Lipschitz,
+so a successful covering of the net at \(t'\) covers the sphere
+at \(t\). Apply Lemma~\ref{lem:volume} and let \(d'\uparrow d\).
+In the optimized problem take a single alphabet of size \(q\)
+from a law strictly feasible at \(d'\) and of entropy arbitrarily
+near \(H_q(d')\). The lower probability estimate in
+Lemma~\ref{lem:volume} applies to that alphabet in every dimension;
+taking its entropy arbitrarily close to the supremum and then
+\(d'\uparrow d\) completes the proof.
+\end{proof}
+
+The vanishing-rate threshold is meaningful even without exponential
+growth in the number of frames. In fact, for any sequence
+\(m_n\to\infty\) with \(\log m_n=o(n)\), the limiting optimal
+worst-case cosine is \(\sqrt{1-e_A}\) or \(\sqrt{1-e_q}\),
+respectively. The upper bound follows from Theorem~\ref{thm:rates}
+and positivity of the rate above that cosine.
+For the lower bound at \(d>e_A\) (or \(e_q\)), take fixed feasible
+levels with Gaussian error strictly below \(d'<d\).
+Chernoff bounds for the empirical squared distances and Gaussian
+second moments, whose moment generating functions are finite near
+zero, give a failure probability at most \(\exp(-cn)\) for
+coverage at \(d'\) by one random frame. Thus a sufficiently large
+constant number of independent frames covers the net used above,
+and hence the sphere at \(d\).
+
+\section{Gaussian level optimization}
+
+For \(\alpha,\beta>0\) and finite \(B\) put
+\[
+ Z_{\alpha,\beta}(B)
+ =\int_{\mathbb R}e^{-\alpha x^2-\beta\operatorname{dist}(x,B)^2}\,dx .
+\]
+
+\begin{lemma}\label{lem:unique}
+For every \(q\ge1\) and \(\alpha,\beta>0\) the integral
+\(Z_{\alpha,\beta}(B)\) has a unique maximizer over
+\(1\le |B|\le q\). It has \(q\) distinct levels and is symmetric
+about zero.
+\end{lemma}
+
+\begin{proof}
+Existence follows inductively on \(q\).
+For one level, completing the square gives the unique maximum
+at zero. Adding a center outside an existing finite set strictly
+increases the integral on a neighbourhood of that center, without
+decreasing it elsewhere. Thus the supremum for \(q\) exceeds the
+attained maximum for \(q-1\). Order a maximizing sequence of
+\(q\)-tuples, allowing repetitions. Pass to extended-real
+limits of all coordinates. Escaping levels disappear pointwise,
+coalescing levels merge, and the integrands are dominated by
+\(e^{-\alpha x^2}\). A limit having fewer than \(q\) distinct
+finite levels would have integral at most the maximum for \(q-1\)
+(or zero), a contradiction. This proves existence with distinct
+finite levels.
+
+For ordered distinct levels \(b_1<\cdots<b_q\), write \(L_i,U_i\)
+for the endpoints of the \(i\)-th Voronoi interval. Adjacent
+intervals meet at the midpoint of the two consecutive levels;
+the outer endpoints are infinite. Set
+\[
+ \ell=\frac{\beta}{\alpha+\beta},\qquad
+ \sigma^2=\frac1{2(\alpha+\beta)} .
+\]
+Completing the square on each interval shows that the integrand
+there is proportional to a normal density with mean \(\ell b_i\)
+and variance \(\sigma^2\).
+Differentiation in \(b_i\) at a maximizer gives
+\[
+ b_i=T_i(b):=
+ \mathbb E[N(\ell b_i,\sigma^2)\mid L_i<X<U_i],
+\]
+where \(X\) denotes the normal random variable inside the
+conditional expectation. Boundary terms cancel, since the
+integrands agree at the midpoints, and differentiation under each
+integral follows by Gaussian domination in a bounded neighbourhood
+of the levels.
+
+The map \(T\) is nondecreasing in the coordinatewise ordering
+of ordered tuples. Indeed, the conditional mean of a normal
+law on an interval is strictly increasing with its mean
+(its derivative is the conditional variance divided by
+\(\sigma^2\)), and nondecreasing with either interval endpoint.
+For the latter assertion, if \(F\) is the normal distribution
+function, the conditional quantile is
+\(F^{-1}((1-u)F(L)+uF(U))\) for \(0<u<1\).
+Also, for \(\Delta>0\) translating the levels by \(\Delta\)
+translates the intervals by \(\Delta\) but raises the underlying
+normal means by only \(\ell\Delta\).
+Since \(0<\ell<1\), strict monotonicity in the mean gives
+\[
+ T_i(b+\Delta\mathbf 1)<T_i(b)+\Delta.
+\]
+If two distinct ordered stationary tuples \(b,b'\) existed,
+interchange them if necessary so that
+\(\Delta=\max_i(b'_i-b_i)>0\).
+At an index attaining the maximum, monotonicity gives
+\[
+ b'_i=T_i(b')\le T_i(b+\Delta\mathbf1)
+      <T_i(b)+\Delta=b_i+\Delta=b'_i,
+\]
+a contradiction. The maximum is therefore unique. Reflection
+preserves the integral, so its unique maximizing set is symmetric.
+\end{proof}
+
+Let \(B_q(k)\) be the maximizing set of Lemma~\ref{lem:unique}
+for \(\alpha=1,\beta=k>0\), and write
+\(Z_q(k)=Z_{1,k}(B_q(k))\).
+For the random variable with density
+\[
+ p_k(x)=Z_q(k)^{-1}
+    e^{-x^2-k\operatorname{dist}(x,B_q(k))^2}
+\]
+write \(m(k)=\mathbb E X^2\), \(e(k)=D_{B_q(k)}(p_k)\) and
+\(d(k)=e(k)/m(k)\). Here the notation \(D_B\) refers also to the
+law specified by a density.
+
+\begin{theorem}\label{thm:param}
+For every \(q\ge2\), the map \(k\mapsto d(k)\) is continuous and
+strictly decreasing from \(e_q\) to zero. At each \(0<d<e_q\)
+let \(k\) be the unique parameter with \(d(k)=d\).
+Then
+\[
+ I_q(d)=\log\frac{\sqrt{2\pi m(k)}}{Z_q(k)} .
+\]
+The unique optimal pair for \(H_q(d)\) consists of the law of
+\(X/\sqrt{m(k)}\) and the set \(B_q(k)/\sqrt{m(k)}\).
+In particular, at positive rate a prescribed \(q\)-level alphabet
+has rate equal to \(I_q(d)\) if and only if it is a positive
+multiple of \(B_q(k)\).
+For \(d\ge e_q\) the rate is zero.
+\end{theorem}
+
+\begin{proof}
+The stationary mean equations in Lemma~\ref{lem:unique} imply
+that each level is the conditional mean of \(X\) on its Voronoi
+cell. Consequently \(e(k)=m(k)-\mathbb E b_J^2\), where \(b_J\)
+is the nearest level to \(X\).
+The density is everywhere positive and at least one level is nonzero,
+so \(0<e(k)<m(k)\).
+Scale \(X\) and the levels by \(m(k)^{-1/2}\). Its density is
+Gibbs with coefficients \(\alpha'=m(k)\) and \(\beta'=km(k)\),
+and the scaled set uniquely maximizes \(Z_{\alpha',\beta'}\)
+by substitution in the integral.
+The relative entropy inequality for any feasible law \(\nu\)
+of second moment one and levels \(B'\) gives
+\[
+ \begin{aligned}
+ h(\nu)&\le\log Z_{\alpha',\beta'}(B')+\alpha'
+                    +\beta'D_{B'}(\nu)\\
+ &\le\log Z_{\alpha',\beta'}(B_q(k)/\sqrt{m(k)})
+                 +\alpha'+\beta'd(k).
+ \end{aligned}
+\]
+The scaled law attains equality. Equality in the inequalities
+forces both the stated law and level set. The law is not Gaussian:
+on the interior of a cell of a nonzero center its log density
+has a nonzero linear term. Hence \(d(k)<e_q\).
+
+To calculate the entropy, vary the common scale of the maximizing
+levels. For positive \(\lambda\),
+\[
+ \begin{aligned}
+ Z_{1,k}(\lambda B_q(k))
+ =\lambda\int_{\mathbb R}
+ e^{-\lambda^2[x^2+k\operatorname{dist}(x,B_q(k))^2]}\,dx .
+ \end{aligned}
+\]
+Differentiating at \(\lambda=1\) yields
+\[
+ m(k)+ke(k)=\tfrac12.
+\]
+Thus \(h(p_k)=\log Z_q(k)+1/2\).
+Rescaling gives the rate formula.
+
+For continuity at \(k>0\), apply the compactification argument
+of Lemma~\ref{lem:unique} to the optimizers for \(k_j\to k\).
+Their values have lower limit at least \(Z_q(k)\) by testing
+\(B_q(k)\). Escape or coalescence would yield a value at most
+the strictly smaller optimum for \(q-1\).
+Every subsequential limit of the ordered finite distinct levels
+therefore maximizes at \(k\), and uniqueness gives convergence
+to \(B_q(k)\). Dominated convergence for the second and distortion
+moments gives continuity of \(d(k)\).
+
+For the limit \(k\downarrow0\), let \(D_q^0=e_q/2\) denote
+the optimal \(q\)-level distortion for \(N(0,1/2)\).
+The Gaussian squared-error minima decrease strictly as \(q\) grows:
+adding a distinct center strictly decreases the error, and
+attainment follows by compactification and Fatou's lemma.
+The maximizing set minimizes
+\[
+ \int e^{-x^2}
+ \frac{1-e^{-k\operatorname{dist}(x,B)^2}}{k}\,dx .
+\]
+Comparison to a fixed Gaussian squared-error minimizer
+shows that the upper limit of these minima is at most
+\(\sqrt\pi D_q^0\).
+If a subsequence has fewer than \(q\) finite distinct limiting
+centers, the pointwise lower limit of the displayed integrand
+is that for their squared error. If there are no finite centers
+it diverges, using \((1-e^{-kD})/k\ge\tfrac12\min(D,1/k)\).
+Fatou's lemma would give lower limit at least
+\(\sqrt\pi D_{q-1}^0>\sqrt\pi D_q^0\), a contradiction.
+Thus all centers stay bounded, and every subsequential limit of
+the sets minimizes the Gaussian squared error.
+Dominated convergence gives \(m(k)\to1/2\) and
+\(e(k)\to D_q^0\). Hence \(d(k)\to e_q\).
+
+For the limit \(k\to\infty\), completing the square at each
+of the \(q\) optimal levels gives
+\[
+ \begin{aligned}
+ Z_q(k)&\le\sqrt{\frac{\pi}{1+k}}
+         \sum_{b\in B_q(k)}e^{-kb^2/(1+k)}\\
+ &\le q\sqrt{\frac{\pi}{1+k}} .
+ \end{aligned}
+\]
+For a lower bound take the \(q\) levels
+\(k^{-1/4}(j-(q+1)/2)\), \(1\le j\le q\).
+They tend to zero and their gaps multiplied by \(\sqrt k\)
+tend to infinity. Integrate on their disjoint intervals of radius
+\(R/\sqrt k\), for fixed \(R\); in each interval change variable
+to \(\sqrt k(x-b)\). Then
+\[
+ \liminf_{k\to\infty}\sqrt k Z_q(k)
+      \ge q\int_{-R}^{R}e^{-s^2}\,ds .
+\]
+Letting \(R\to\infty\) gives \(\sqrt{k/\pi}Z_q(k)\to q\).
+Equality asymptotically in the preceding upper estimate forces
+every optimal level to tend to zero.
+Moreover every pairwise gap between optimal levels, multiplied by
+\(\sqrt k\), tends to infinity. Otherwise some two such Gaussian
+integrands overlap on an interval of length \(2/\sqrt k\)
+on which both are bounded below by a uniform positive constant.
+The difference between the sum of all the integrands and their
+pointwise maximum would have integral at least \(c/\sqrt k\);
+but the sum and maximum both have integral asymptotic to
+\(q\sqrt{\pi/k}\).
+
+Since \(q\ge2\), a level \(b\) of maximal absolute value has
+\(\sqrt k|b|\to\infty\). Under \(p_k\) the interval of
+radius \(1/\sqrt k\) about that level has probability bounded
+below by a positive constant, by integration of its single
+Gaussian integrand and the upper bound on \(Z_q(k)\).
+This gives \(km(k)\to\infty\).
+The identity \(m(k)+ke(k)=1/2\) then yields
+\(d(k)\le1/(2km(k))\to0\).
+
+It follows that every \(d\in(0,e_q)\) is attained at a parameter.
+If two parameters yield the same \(d\), their normalized Gibbs laws
+and normalized level sets coincide by the entropy equality
+condition. In the interior of a cell of a common nonzero normalized
+level \(b\), the log density is a quadratic polynomial with
+quadratic coefficient \(-m(k)(1+k)\) and linear coefficient
+\(2km(k)b\). Equality of the polynomials gives identical values
+of \(m(k),km(k)\), hence identical \(k\).
+The continuous injective function \(d(k)\), with the established
+endpoint limits, is strictly decreasing.
+
+Finally, Lemma~\ref{lem:continuity} gives attainment for a fixed
+alphabet; equality of rates forces its scaled levels to be
+precisely the unique normalized optimizer's levels.
+Conversely any positive multiple gives the same direction set.
+\end{proof}
+
+\section{Binary alphabets and the coding overhead}
+
+For binary alphabets Theorem~\ref{thm:param} forces optimal levels
+to be opposite in sign, at every positive rate.
+For the alphabet \(\{-1,1\}\), optimizing the scale gives
+distortion \(1-(\mathbb E|X|)^2\) for a law of second moment one.
+Its Gaussian distortion is \(1-2/\pi\).
+Write \(\phi,\Phi\) for the standard normal density and
+distribution function.
+
+\begin{theorem}\label{thm:binary}
+Set \(t_0=\sqrt{2/\pi}\). For \(t=\sqrt{1-d}\le t_0\) the
+optimized binary rate is zero. For \(t>t_0\) put
+\[
+ r=\frac{\phi(w)}{\Phi(w)},\quad f=w+r,\quad L=1+wf ,
+\]
+where \(w>0\) is the unique solution of \(t=f/\sqrt L\).
+Then
+\[
+ I_2(d)=I_{\{-1,1\}}(d)
+       =\tfrac12\log L+\tfrac12wr-\log(2\Phi(w)).
+\]
+Every nonsymmetric fixed binary alphabet has strictly larger
+rate for \(t>t_0\).
+\end{theorem}
+
+\begin{proof}
+Symmetrize the candidate law by concavity of entropy; the
+moments of \(|X|\) do not change. Then \(h(X)=h(Y)+\log2\)
+for the positive variable \(Y=|X|\) of second moment one.
+For \(w\ge0\), take \(Y_w=L^{-1/2}N(w,1)\) conditioned
+positive. Its second moment is one and its mean is \(f/\sqrt L\).
+The latter is continuous and strictly increasing from \(t_0\)
+to one. To see strictness, write its density relative to the
+half-normal as proportional to
+\(\exp(\lambda y+\eta y^2)\) with
+\(\lambda=w\sqrt L\), \(\eta=(1-L)/2\).
+Since \(f'(w)\) is the positive variance of the truncated normal,
+\(\lambda'(w)>0\).
+Differentiation of the fixed second moment gives
+\[
+ \frac{d}{dw}\mathbb E Y_w
+ =\lambda'(w)\left(
+ \operatorname{Var}(Y_w)
+ -\frac{\operatorname{Cov}(Y_w,Y_w^2)^2}
+       {\operatorname{Var}(Y_w^2)}\right)>0
+\]
+by strict Cauchy--Schwarz. The limits follow from the formulas
+for \(f,L\).
+For the parameter with \(\mathbb E Y_w=t\), relative entropy
+gives \(h(Y)\le h(Y_w)-\lambda(\mathbb E Y-t)\le h(Y_w)\)
+for any feasible \(Y\).
+Direct integration of the log density yields
+\[
+ h(Y_w)=\log\!\left(\Phi(w)\sqrt{2\pi/L}\right)
+                 +\frac{1-wr}{2}.
+\]
+Subtracting \(h(Y_w)+\log2\) from \(h(\gamma)\) gives the formula.
+Theorem~\ref{thm:param} gives the optimized alphabet assertion.
+\end{proof}
+
+The expression for sign directions agrees with the known
+large-deviation rate for the normalized \(\ell_1\) norm of a
+uniform point on the Euclidean sphere
+\cite{KPT,Kaufmann}. In particular, \cite[Theorem D(1)]{KPT} covers the cone measure
+on the Euclidean sphere at \(p=2,q=1\), and \cite[Theorem 3.1]{Kaufmann}
+also gives a sharp prefactor. The additional conclusion here is that
+no choice of nonsymmetric binary levels, even with adaptation
+between an exponential number of frames, improves this
+covering rate. Figure~\ref{fig:rates} illustrates the formula.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.83\linewidth]{figure-1.pdf}
+ \caption{Binary frame exponent and nominal word-and-frame exponent,
+ compared with the unrestricted spherical covering exponent.
+ The vertical line indicates the threshold \(t_0=\sqrt{2/\pi}\).}
+ \label{fig:rates}
+\end{figure}
+
+For any \(q\) we can compare the exponential budget of this
+construction with unrestricted spherical codes.
+The latter have exact covering exponent \(-\tfrac12\log d\)
+by the classical random covering result of Wyner \cite{Wyner}.
+The nominal budget of a rotated alphabet construction is the
+number of frames times \(q^n\), counting all raw words separately.
+We prove that its exponent is strictly larger for every fixed \(d\).
+This does not compare the number of distinct directions in the
+union after overlaps have been removed.
+
+\begin{theorem}\label{thm:gap}
+For every \(q\ge2\) and \(0<d<1\), put
+\[
+ c=2\Phi(-2\sqrt{2q/d}),\qquad
+ \delta=\min\{1/(8q^2),c^2/(4q)\}.
+\]
+Then \(\delta>0\) and
+\[
+ \log q+I_q(d)\ge-\tfrac12\log d+\delta.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(X\) have a feasible law of finite entropy and second
+moment one; choose its nearest level \(b_J\) among at most
+\(q\) levels (pad by unused labels).
+Write \(p_j=\mathbb P(J=j)\), \(\nu_j\) for the conditional law,
+\(G_j=N(b_j,d)\), and \(D=\mathbb E(X-b_J)^2\le d\).
+The entropy chain identity and relative entropy with respect
+to the Gaussians give the exact, nonnegative deficit
+\[
+ \begin{aligned}
+ \Delta&=\log q+\tfrac12\log(2\pi ed)-h(X)\\
+ &=D_{\mathrm{KL}}(p\|\mathrm{unif}_q)
+   +\sum_jp_jD_{\mathrm{KL}}(\nu_j\|G_j)
+   +\tfrac12(1-D/d).
+ \end{aligned}
+\]
+This refines the scalar form of the Shannon entropy lower bound
+(see \cite[Chapter 24]{PW}).
+If \(\Delta\ge1/(8q^2)\) there is nothing to prove.
+Otherwise Pinsker's inequality gives \(p_j\ge1/(2q)\)
+for every label.
+By the conditional second-moment estimates,
+\[
+ |b_j|\le\sqrt{2q}(1+\sqrt d)\le2\sqrt{2q}.
+\]
+Nearest-level conditional laws of distinct labels have disjoint
+supports, so their total variation distance is one. But
+two normals of variance \(d\) and means in
+\([-2\sqrt{2q},2\sqrt{2q}]\) overlap by at least \(c\):
+their densities cross at the midpoint and integration gives
+this bound. The triangle inequality in total variation
+yields
+\[
+ c\le\|\nu_i-G_i\|_{\mathrm{TV}}+\|\nu_j-G_j\|_{\mathrm{TV}}
+     \le2\sqrt{q\Delta}
+\]
+for any distinct \(i,j\), the last inequality by Pinsker
+and \(p_j\ge1/(2q)\).
+Thus \(\Delta\ge c^2/(4q)\).
+Taking the entropy supremum proves the result.
+\end{proof}
+
+For completeness, as \(d\downarrow0\) with \(q\) fixed,
+the overhead in Theorem~\ref{thm:gap} tends to zero:
+\[
+ I_q(d)=-\tfrac12\log d-\log q+o(1).
+\]
+Indeed the proof of Theorem~\ref{thm:param} gives
+\(Z_q(k)\sim q\sqrt{\pi/k}\) and all levels tend to zero.
+Bounding the second-moment integral by the sum of the
+individual Gaussian moment integrals gives \(m(k)\to0\).
+Then \(ke(k)\to1/2\) by the moment identity, so
+\(km(k)\sim1/(2d(k))\); substitute in the rate formula.
+This is a fixed-alphabet-size, vanishing-angle asymptotic taken
+after the dimension limit. It does not concern quantization error
+at finite dimension.
+
+\OCGAIusage
+OpenAI's GPT-6.2 Astra assisted with mathematical exploration,
+the development and checking of the proofs, and preparation of the manuscript.
+The author takes responsibility for the mathematical statements and proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ZC}
+B. Zadeh and G. A. Constantinides,
+Direction-preserving number representations.
+Preprint (2026).
+\href{https://arxiv.org/abs/2605.07662v1}{arXiv:2605.07662v1}.
+
+\bibitem{GL}
+J. Gao and C. Long,
+RaBitQ: Quantizing high-dimensional vectors with a theoretical
+error bound for approximate nearest neighbor search.
+\emph{Proc. ACM Manag. Data} \textbf{2} (2024).
+\href{https://doi.org/10.1145/3654970}{DOI: 10.1145/3654970}.
+
+\bibitem{G}
+J. Gao, Y. Gou, Y. Xu, Y. Yang, C. Long and R. C.-W. Wong,
+Practical and asymptotically optimal quantization of high-dimensional
+vectors in Euclidean space for approximate nearest neighbor search.
+\emph{Proc. ACM Manag. Data} \textbf{3} (2025), 1--26.
+\href{https://doi.org/10.1145/3725413}{DOI: 10.1145/3725413}.
+
+\bibitem{Trushkin}
+A. V. Trushkin,
+Sufficient conditions for uniqueness of a locally optimal quantizer
+for a class of convex error weighting functions.
+\emph{IEEE Trans. Inform. Theory} \textbf{28} (1982).
+\href{https://doi.org/10.1109/TIT.1982.1056480}{DOI: 10.1109/TIT.1982.1056480}.
+
+\bibitem{Kieffer}
+J. C. Kieffer,
+Uniqueness of locally optimal quantizer for log-concave density
+and convex error weighting function.
+\emph{IEEE Trans. Inform. Theory} \textbf{29} (1983).
+\href{https://doi.org/10.1109/TIT.1983.1056622}{DOI: 10.1109/TIT.1983.1056622}.
+
+\bibitem{KR}
+S. S. Kim and K. Ramanan,
+A conditional limit theorem for high-dimensional
+\(\ell^p\)-spheres.
+\emph{J. Appl. Probab.} \textbf{55} (2018), 1060--1077.
+\href{https://arxiv.org/abs/1509.05442}{arXiv:1509.05442}.
+
+\bibitem{KPT}
+Z. Kabluchko, J. Prochno and C. Th\"ale,
+High-dimensional limit theorems for random vectors in
+\(\ell_p^n\)-balls. II. Preprint (2019).
+\href{https://arxiv.org/abs/1906.03599}{arXiv:1906.03599}.
+
+\bibitem{Kaufmann}
+T. Kaufmann, Sharp asymptotics for \(q\)-norms of random vectors
+in high-dimensional \(\ell_p^n\)-balls.
+\emph{Modern Stoch. Theory Appl.} \textbf{8} (2021), 239--274.
+\href{https://arxiv.org/abs/2102.13513v3}{arXiv:2102.13513v3}.
+
+\bibitem{PW}
+Y. Polyanskiy and Y. Wu,
+\emph{Information Theory: From Coding to Learning}.
+Cambridge University Press.
+\href{https://people.lids.mit.edu/yp/homepage/data/itbook-2022.pdf}{Authors' preprint}.
+
+\bibitem{Wyner}
+A. D. Wyner, Random packings and coverings of the unit \(n\)-sphere.
+\emph{Bell Syst. Tech. J.} \textbf{46} (1967), 2111--2118.
+\end{thebibliography}
+\end{document}
+

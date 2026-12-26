@@ -1,0 +1,2287 @@
+% Standalone proof note. Build with pdflatex twice or latexmk -pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{needspace,tikz}
+\hypersetup{
+  pdftitle={Exact-distance colorings near the diameter of a flat torus},
+  pdfauthor={Alexander Tolmachev}
+}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\ord}{ord}
+\setlength{\emergencystretch}{2em}
+
+\title{Exact-distance colorings near the diameter of a flat torus}
+\author{Alexander Tolmachev}
+\date{December 18, 2026}
+
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+On the flat torus defined by \(A_4^*\), the chromatic number
+jumps from five at its diameter \(D\) to six at every sufficiently
+close distance \(s<D\). On the \(A_6^*\) torus the jump is from
+seven to eight. In both cases the clique number stays fixed and
+the least witness for the extra color has order \(D/(D-s)\),
+even when all its edges must have the single distance \(s\).
+On a product of two copies of the dual quotient by \(A_{p-1}^*\),
+the jump is from \(p\) to \(p+1\) for every odd prime \(p\),
+with the same witness order in dimension \(2(p-1)\).
+A general construction also transfers any diameter clique
+to an exact-distance obstruction in a torus power.
+For Euclidean flat torus quotients of dimension at least two, we also
+prove an exact transfer of fixed-length walks from near-diameter
+bands to their lower endpoint. This gives exact odd-cycle thresholds
+on the primal \(A_{N-1}\) quotients, \(N\ge4\).
+On the equilateral triangular torus the least four-color witness
+near \(D\) has order \(D/(D-s)\) even at a single distance.
+The exact distances admitting such a witness on a closed geodesic
+form a dense countable set. Near \(D\), the required primitive geodesic
+length has a lower bound of order \(D^2/(D-s)\), attained in order
+along a sequence.
+On the \(D_4\) torus, every positive distance below \(D\) needs at
+least five colors. The smallest five-color witnesses near \(D\)
+have order \(D/(D-s)\), whereas six-color witnesses for the full band
+\([s,D]\) have quadratic order. That quadratic order also holds at
+the single distances \(s/D=1-1/q\) for large odd \(q\).
+\end{abstract}
+
+\section{Statements}
+
+For a full-rank lattice \(\Lambda\) in a Euclidean space \(E\), let \(T=E/\Lambda\) have its
+intrinsic Euclidean quotient metric. We write \(\bar z\) for the class of
+\(z\), set \(\rho(\bar z)=\min_{\lambda\in\Lambda}\abs{z-\lambda}\), and put
+\(D=\max_{x\in T}\rho(x)\). The graph \(G_{[s,t]}(T)\) joins \(x,y\in T\)
+when \(s\leq\rho(y-x)\leq t\), where \(0<s\leq t\leq D\).
+Write \(G_s(T)\) for \(G_{[s,s]}(T)\). Colorings need not be measurable.
+
+Parlier and Petit~\cite[\S2.1]{parlier} ask how large the distance
+chromatic number can be among flat torus quotients of a given dimension. Here
+the number for each torus is the supremum over all forbidden distances.
+We study distances close to each torus's own diameter, not that
+supremum. A first distinction is between forcing three colors and
+forcing more. For three colors the obstruction is an odd cycle:
+Section~\ref{sec:walk-transfer} proves an exact transfer from a band
+to its lower endpoint in every dimension at least two, and
+Section~\ref{sec:walk-type-a} computes the resulting odd-cycle
+thresholds for type \(A\). For four colors we also ask when a
+closed geodesic can contain the whole obstruction.
+Section~\ref{sec:d4} distinguishes the witness sizes for five and
+six colors on the \(D_4\) torus. The dual lattices \(A_4^*\) and
+\(A_6^*\) exhibit a different transition: at every sufficiently
+large single distance below \(D\) the chromatic number exceeds its
+diameter value by one, and the least witness for that extra color
+has order \(D/(D-s)\) (Theorems~\ref{thm:dual-a4} and~\ref{thm:dual-a6}).
+The rank-six construction uses separate shortest representatives for
+the edges of a seven-clique.
+Taking products offers a different way to force an extra color at
+a single distance. Every diameter clique of size \(k\) gives
+a finite obstruction to \(k\) colors just below the diameter of
+a torus power (Theorem~\ref{thm:diameter-clique-power}).
+On two copies of the dual quotient by \(A_{p-1}^*\) for any
+odd prime \(p\), reciprocal labels give the exact jump from \(p\)
+to \(p+1\) and a matching order for the least witness, even at
+a single distance (Theorem~\ref{thm:dual-prime-powers}).
+
+\begin{theorem}\label{thm:ordinary}
+For each planar flat torus \(T\) there is an \(\varepsilon>0\) such that, if
+\(D-\varepsilon<s<D\) and \(s\leq t\leq D\), then
+\[
+  \chi(G_{[s,t]}(T))=
+  \begin{cases}
+  4,&\Lambda\text{ is equilateral triangular up to similarity},\\
+  3,&\text{otherwise}.
+  \end{cases}
+\]
+The displacements at distance \(D\) are \(\bar c,-\bar c\), possibly
+coincident. The graph \(G_D(T)\) is 3-chromatic if \(\bar c\) has finite
+odd order and 2-chromatic otherwise.
+\end{theorem}
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:size}
+On the equilateral triangular torus, let \(N(s,t)\) be the minimum number
+of vertices of a finite subgraph of \(G_{[s,t]}(T)\) that is not
+3-colorable. As \(s\) tends to \(D\) from below,
+\[
+    N(s,t)\asymp \frac{D}{D-s}\qquad(s\leq t\leq D),
+\]
+with absolute implied constants. The lower bound applies to every finite
+subgraph of the band graph that is not 3-colorable. The upper bound is
+realized by a graph with edges only at distance \(s\), even when \(t>s\).
+\end{theorem}
+
+
+A closed geodesic is a translate of the image of \(\R w\) for a primitive
+\(w\in\Lambda\); its primitive length is \(\abs{w}\). The distance between
+two vertices on it is still the ambient distance in \(T\), not their
+distance along the curve. On the triangular torus let \(J(s)\) be the
+infimum of the primitive lengths of closed geodesics that contain the
+vertices of a finite 4-chromatic subgraph of \(G_s(T)\). Put \(J(s)=+\infty\)
+if there is no such subgraph.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:geodesic}
+On the equilateral triangular torus the following hold.
+\begin{enumerate}
+\item There is a countable set \(E\subset(0,D)\), with \(s/D\) algebraic
+for \(s\in E\), such that for every \(s\in(0,D)\setminus E\) the
+restriction of \(G_s(T)\) to every closed geodesic is bipartite.
+\item The set of \(s\in(0,D)\) with \(J(s)<+\infty\) is dense and countable.
+There is a dense subfamily with rational \((s/D)^2\) for which the
+witness vertices lie in a finite cyclic subgroup.
+\item For all sufficiently small \(\delta=D-s>0\),
+\[
+ J(s)\ge \frac{D^2}{5\delta}.
+\]
+For sufficiently large multiples \(m\) of three there is a witness on a
+closed geodesic of length \(L_m\), with at most \(2m-2\) vertices, at
+exact distance \(s_m\), where
+\[
+  \frac{s_m^2}{D^2}=\frac{m^2-3m+3}{m^2-m+1},
+  \qquad L_m=\sqrt3D\sqrt{m^2-m+1}.
+\]
+In particular, \(D-s_m\sim D/m\), so the order of the length bound is
+attained along this sequence.
+\end{enumerate}
+\end{theorem}
+
+The second part concerns the existence of a finite subgraph whose
+chromatic number is exactly four. It neither identifies all exceptional
+radii nor asserts that the entire restriction is 4-chromatic.
+
+For the upper bound in Theorem~\ref{thm:size}, we use an edge-preserving
+image of a clasped diamond lanyard in the sense of Cervantes and
+Krebs~\cite[\S2.2]{ck}; some vertices may be identified. The equality
+gadget is already present in the Moser spindle~\cite{moser}. The point
+here is the realization, with controlled size, at a prescribed intrinsic
+distance.
+Martinez-Figueroa~\cite{martinez} studies chromatic numbers and finite
+samples for full neighborhoods of the orbits of a finite group action.
+On the triangular torus a full upper band \([s,D]\) likewise contains
+neighborhoods of the two diameter displacements. The exact level \(s\)
+does not contain those neighborhoods.
+
+\section{Walks in all dimensions}\label{sec:walk-transfer}
+
+An odd cycle is the smallest kind of obstruction to a coloring: it already
+rules out two colors. To look for one at an exact distance, one may start
+with the easier problem of allowing a band of distances. The following
+result says that, near the diameter, no precision is lost in doing so.
+
+\begin{theorem}\label{thm:walk-transfer}
+Let \(T=E/\Lambda\) be a Euclidean flat torus of dimension at least two
+and diameter \(D\). There is \(s_0<D\) such that, if \(s_0<s<D\) and
+\(s\le t\le D\), two prescribed points are joined by a walk of exactly
+\(m\) edges in \(G_s(T)\) if and only if they are joined by such a walk
+in \(G_{[s,t]}(T)\), for every \(m\ge2\).
+Consequently the shortest odd cycles in these graphs have the same length.
+\end{theorem}
+
+\begin{proof}
+Write \(U_s=\{\rho\ge s\}\) and \(S_s=\{\rho=s\}\) for the displacement
+sets in \(T\). The lifts of \(U_s\) near the diameter have two useful
+properties: their boundaries are connected, and their inradii are equal.
+
+For the first property, the Dirichlet cell of the origin has only
+finitely many vertices. Since the squared Euclidean norm is strictly
+convex, the classes attaining \(D\) all come from these vertices.
+Call their lifts \emph{deep holes}. At a deep hole \(c\), set
+\[
+  F_c=\{\lambda-c:\lambda\in\Lambda,\ \abs{\lambda-c}=D\},\qquad
+  M_c(u)=\max_{a\in F_c}a\cdot u .
+\]
+By discreteness, only the sites in \(c+F_c\) can be nearest in a fixed
+neighborhood of \(c\). There
+\begin{equation}\label{eq:walk-local}
+  \rho(\overline{c+u})^2=D^2-2M_c(u)+\abs{u}^2 .
+\end{equation}
+For every unit vector \(e\), \(M_c(e)>0\); otherwise the right side
+at \(u=re\) would exceed \(D^2\) for small positive \(r\).
+There is a common positive lower bound for \(M_c(e)\), by compactness
+and the finiteness of the deep-hole classes. Choose disjoint chart balls
+about those classes with radius smaller than this bound, small enough
+for \eqref{eq:walk-local} to apply. Outside them the maximum of \(\rho\)
+is strictly below \(D\). For \(s\) sufficiently close to \(D\), the
+part of \(U_s\) in each chart lifts to a compact star body \(K_c\)
+centered at \(c\). Indeed, \(2rM_c(e)-r^2\) is strictly increasing
+up to the chart boundary, and there exceeds \(D^2-s^2\) uniformly.
+Its unique crossing depends continuously on \(e\). Hence
+\(\partial K_c\) is a topological sphere, connected since
+\(\dim E\ge2\), and projects to the corresponding part of \(S_s\).
+
+Now \(K_c\) contains the Euclidean ball with center \(c\) and radius
+\(D-s\), because \(\rho\) is 1-Lipschitz. Conversely, if
+\(B(z,r)\subset K_c\), that ball avoids every open ball of radius \(s\)
+about a lattice point. Thus \(s+r\le\rho(\bar z)\le D\). This proves
+that every \(K_c\), irrespective of its shape, has inradius \(D-s\).
+
+We use Ulivelli's boundary-sum theorem~\cite[Theorem~1.4]{ulivelli};
+see also the decomposition of Artstein-Avidan, Falah and
+Slomka~\cite[Proposition~2.3 and Remark~2.4]{boundary-sums}.
+For compact sets \(K,L\) in dimension at least two with connected
+boundary, \(K+L=\partial K+\partial L\) provided no translate of
+\(-K\) fits in the interior of \(L\) or conversely. The equal-summand
+case also appears in~\cite[Lemma~3]{star-sums}.
+For our lifted bodies the common inradius excludes either strict
+containment: the smaller body would carry an inscribed ball of radius
+\(D-s\) a positive distance inside the other one.
+Figure~\ref{fig:walk-boundaries} shows how to interpret the identity.
+
+Given a sum of \(m\ge2\) points in prescribed bodies \(K_1,\ldots,K_m\),
+move any two interior summands in opposite directions until one first
+reaches its boundary. This preserves the sum, and after finitely many
+such moves at most one summand is interior. Pair it with any other
+summand; the two-body identity replaces both by boundary points with
+the same vector sum in \(E\). Thus \(\sum K_i=\sum\partial K_i\). Applying this identity
+to the lifted increments of a band walk and then projecting gives a walk
+with all steps of length \(s\), the same endpoint, and the same number
+of steps. The converse is inclusion. In a loopless graph the shortest
+odd closed walk is a cycle, which proves the final assertion.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.30cm,y=1.02cm,font=\small]
+  \fill[blue!9] (-.7,0) circle[radius=1.2];
+  \fill[orange!13] (.7,0) circle[radius=1.2];
+  \draw[blue!65!black,thick] (-.7,0) circle[radius=1.2];
+  \draw[orange!75!black,thick] (.7,0) circle[radius=1.2];
+  \fill (0,.05) circle[radius=.035];
+  \draw[gray] (.02,.04)--(1.95,-.74) node[right,black] {band steps};
+  \fill (0,.97468) circle[radius=.043];
+  \draw[gray] (.04,1)--(1.95,1.22) node[right,black] {exact steps};
+  \node[blue!60!black] at (-1.04,-.05) {\(K\)};
+  \node[orange!70!black] at (1.03,-.05) {\(x-L\)};
+\end{tikzpicture}
+\caption{Splitting a fixed lifted displacement \(x\) into two steps.
+A point of \(K\cap(x-L)\) gives a pair of band steps. A common boundary
+point gives two exact steps. The disks illustrate the argument; the
+actual deep-hole bodies need not be disks or even convex.}
+\label{fig:walk-boundaries}
+\end{figure}
+
+\paragraph{Consequences and limits.}
+The odd girth is also the least order of a finite nonbipartite subgraph.
+It is finite here: opposite deep-hole bodies contain opposite balls of
+radius \(D-s\), so a ball about zero is reachable in two
+\([s,D]\)-steps and hence in two exact steps by Theorem~\ref{thm:walk-transfer}. Its sums cover the torus. Thus every point
+is reachable by an even walk and, after one initial step, by an odd walk
+as well. If the diameter graph has finite odd girth \(g\), this common
+odd girth is exactly \(g\) for \(s\) sufficiently close to \(D\):
+the band \([s,D]\) contains the diameter cycle, and any sequence of
+shorter odd closed walks would, by compactness of the increments,
+give one at \(D\). If the diameter graph is bipartite, the same
+compactness argument shows that the common odd girth tends to infinity.
+
+Even walk distances coincide. Odd walk distances coincide except that a
+new band edge can have odd distance one in the band graph and three in
+the exact graph (pad it by two opposite band steps). In particular the
+usual graph powers, joining distinct vertices at walk distance at most
+\(r\), coincide for every \(r\ge3\). None of these statements lets us
+replace all the edges of an arbitrary finite graph at once. In
+particular, the obstructions to three, four or five colors in the
+following sections need separate arguments. Dimension one really is
+different: a single irrational step on a circle has no odd cycles, while
+a band of positive width near its antipodal distance does.
+
+\subsection{The exact odd thresholds for the root lattice of type A}
+\label{sec:walk-type-a}
+
+Let \(E=\{x\in\R^N:\sum_i x_i=0\}\) and let
+\(A_{N-1}=E\cap\Z^N\), so roots have length \(\sqrt2\).
+The graph here is on the continuum quotient \(E/A_{N-1}\), not
+on the root lattice itself.
+
+\begin{theorem}\label{thm:walk-type-a}
+For \(N\ge4\), the graphs \(G_{[s,t]}(E/A_{N-1})\) have chromatic
+number three for all \(s<D\) sufficiently close to \(D\), uniformly
+in \(s\le t\le D\). If \(N\) is odd their odd girth is then \(N\), as
+it is at the diameter. If \(N\) is even the diameter graph is a
+matching, \(D^2=N/4\), and the odd girth below \(D\) is the least odd
+integer \(m>N-1\) for which
+\begin{equation}\label{eq:walk-a-threshold}
+  s^2\le D^2\left(1-\frac2m+\frac{N-1}{m^2}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The type-\(A\) Voronoi and Delone cells are classical;
+see Koca et al.~\cite{koca} and, for the coordinate description,
+Schymura, Seidel and Weltge~\cite[\S3.1.1]{ssw}. We recall the geometry
+that fixes the constants.
+The Dirichlet cell in \(E\) is \(\max_i x_i-\min_i x_i\le1\):
+the roots \(e_i-e_j\) give the necessary inequalities. Conversely
+any \(z\in A_{N-1}\) is the sum of \(\sum_i|z_i|/2\) roots by pairing
+positive and negative units, and \(\sum_i|z_i|\le|z|^2\).
+Thus the root inequalities imply \(2x\cdot z\le|z|^2\).
+At a vertex the coordinates have just two levels one unit apart:
+if some coordinate is intermediate, the active equalities among the
+extremes do not determine the point in \(E\). Conversely, with both
+levels nonempty the active differences and the zero sum determine it.
+A vertex with \(j\) upper coordinates has levels \(1-j/N,-j/N\),
+squared norm \(j(N-j)/N\), and a class depending only on \(j\).
+
+Put \(k=\lfloor N/2\rfloor\). For odd \(N\) the deepest classes are
+\(\pm h\), with first coordinate \(\pm k/N\bmod1\); \(h\) has order
+\(N\) because \(k\) and \(N\) are coprime. The diameter graph is a
+union of \(N\)-cycles, and Theorem~\ref{thm:walk-transfer} and the
+compactness argument above give the odd girth below \(D\).
+For \(N=2k\) the only deepest class \(h\) is an involution represented
+by \(k\) entries \(1/2\) and \(k\) entries \(-1/2\).
+In both cases the character \(x\mapsto x_1\bmod1\) sends all deepest
+classes to circle distance \(k/N>1/3\) from zero. By compactness the
+strict inequality holds on all sufficiently high superlevels. Three
+half-open arcs of length \(1/3\) thus give a proper coloring; the
+finite odd cycle rules out two colors.
+
+It remains to compute the odd girth for even \(N=2k\). The nearest
+vectors at a lift of \(h\) are just the balanced sign vectors with
+entries \(\pm1/2\). Their convex hull is
+\(P=[-1/2,1/2]^N\cap E\): two unsaturated coordinates allow a
+deformation, and exactly one is impossible when \(N\) is even.
+Its support function \(M(x)\) is the sum of the \(k\) largest
+coordinates of \(x\). Write \(\mathbf1=(1,\ldots,1)\). The coordinate
+inequalities defining \(P\) give its polar in \(E\) as
+\[
+ P^\circ=\operatorname{conv}
+ \{\ \pm2(e_i-N^{-1}\mathbf1):1\le i\le N\ \}.
+\]
+It follows that \(\abs{x}\le L M(x)\), where \(L^2=4(1-1/N)\).
+Every \(w\) in the coset representing \(h\) satisfies \(M(w)\ge N/4\).
+Indeed, its coordinates are half-integers of sum zero: either the
+largest \(k\) are all at least \(1/2\), or the smallest \(k\) are all
+at most \(-1/2\).
+
+Let \(Q=D^2-s^2\). A band step has the form \(h+\bar u\), with \(u\)
+small, and \eqref{eq:walk-local} gives
+\[
+ Q\ \ge\ 2M(u)-\abs{u}^2
+       \ \ge\ 2M(u)-L^2M(u)^2,\qquad
+ M(u)\le b:=\frac{1-\sqrt{1-L^2Q}}{L^2}.
+\]
+We used the increasing branch, valid uniformly as the superlevel
+shrinks to \(h\). For an odd closed walk of length \(m\), the sum
+of the \(u\)'s belongs to the coset \(h\), because \(h=-h\).
+Subadditivity of \(M\) gives \(mb\ge D^2\). As \(Q\to0\) this forces
+\(m\to\infty\); on the branch \(m>N-1=L^2D^2\) the inequality is
+equivalent to \eqref{eq:walk-a-threshold}.
+
+For sufficiency choose the lift
+\(v=(N/2)(e_1-N^{-1}\mathbf1)\) of \(h\).
+Here \(M(v)=D^2\) and \(\abs{v}^2=D^2(N-1)\): the same vector
+saturates the coset bound and the polar norm bound. Repeat
+\(h+\overline{v/m}\) exactly \(m\) times. For odd \(m\) this walk
+closes; each step has squared length equal to the right side of
+\eqref{eq:walk-a-threshold} by \eqref{eq:walk-local}. This local
+calculation applies uniformly because \(mb\ge D^2\) forces \(m\)
+large. The inequality makes it an \([s,D]\)-walk, even between
+successive threshold values. Theorem~\ref{thm:walk-transfer} replaces
+it by an \(m\)-step closed walk at exactly \(s\), which gives the
+claimed least odd length.
+\end{proof}
+
+\section{Chromatic numbers near the diameter}\label{sec:geometry}
+
+\paragraph{The deepest displacements.}
+Choose a reduced basis \(u,v\) of \(\Lambda\) and put
+\(A=\abs{u}^2\), \(B=\abs{v}^2\), \(C=u\cdot v\), so that
+\(A\leq B\) and \(0\leq2C\leq A\).
+The circumcenter \(c=xu+yv\) of \(0,u,v\) has coordinates
+\[
+ x=\frac{B(A-C)}{2(AB-C^2)},\qquad
+ y=\frac{A(B-C)}{2(AB-C^2)},\qquad 0<x,y\leq\tfrac12 .
+\]
+Its circumcircle is empty of lattice points in its interior. In fact,
+for \(m,n\in\Z\),
+\[
+ \abs{mu+nv-c}^2-\abs{c}^2=Am(m-1)+Bn(n-1)+2Cmn.
+\]
+If \(mn\geq0\) this is nonnegative. For opposite signs, writing the
+positive coordinate as \(i\) and the negative one as \(-j\), it is at
+least \(A((i-j)(i-j-1)+ij)>0\).
+The parallelogram of the basis splits into \(0,u,v\) and its reflection
+across the midpoint of \(u,v\). In either triangle, with vertices
+\(v_i\), circumcenter \(c'\), and barycentric coordinates \(\lambda_i\)
+for \(z\), one has \(\sum_i\lambda_i\abs{z-v_i}^2
+=\abs{c}^2-\abs{z-c'}^2\). Thus \(D=\abs{c}\), and the only displacements
+at distance \(D\) are the two classes \(\bar c,-\bar c\).
+They have order three precisely when \(x=y=1/3\), or equivalently
+\(A=B=2C\); this is the triangular lattice.
+At distance \(D\) the components are the cosets of
+\(\langle\bar c\rangle\), with edges given by \(\pm\bar c\).
+They are cycles, edges when \(\ord(\bar c)=2\), or doubly infinite paths
+when the order is infinite. This gives the endpoint statement.
+
+\paragraph{Upper bounds.}
+The evaluations of the continuous characters \(T\to\R/\Z\) at \(\bar c\)
+form the cyclic group of order \(\ord(\bar c)\) if the order is finite,
+and a dense subgroup otherwise. This follows by taking integer linear
+combinations of \(x,y\) modulo one.
+If the order is not three, one such character takes \(\bar c\) to circular
+distance strictly greater than \(1/3\) from zero. If the order is three,
+use circular distance \(1/3>1/4\). By compactness the same strict
+inequality, with threshold \(1/3\) or \(1/4\), holds on all sufficiently
+high superlevels of \(\rho\). Assigning a color according to which of
+three or four half-open equal intervals contains the character gives the
+upper bounds. This direction is the elementary interval construction in
+the character approach to circular colorings; see Gal\'an~\cite{galan}.
+
+\paragraph{Lower bounds.}
+For \(0<s<D\), the set \(E_s=\{z\in T:\rho(z)=s\}\) generates \(T\).
+Indeed, the lift \((s/D)c\) lies in the interior of the Voronoi cell of
+\(0\): all its nonzero-lattice half-space inequalities are strict by
+radial contraction. Therefore \(E_s\) contains the projection of an open
+arc of the Euclidean circle of radius \(s\). Differences of points on
+this arc fill an open set, since two arc parameters with nonparallel
+tangents have a difference map of full rank. The subgroup generated by
+\(E_s\) is open and hence equals the connected group \(T\).
+If a 2-coloring existed, parity of paths from zero would be well defined
+and additive by translation. A path of one edge would give a nonzero
+value, contradicting \(2T=T\).
+
+For the triangular lattice, rotation \(M\) by \(120^\circ\) descends to
+an isometry of \(T\) and \(I+M+M^2=0\). In any proper 3-coloring, if
+\(a,b,a+b\) are allowed edge displacements, the two vertices \(a,b\)
+have the same color: they are both adjacent to the adjacent pair
+\(0,a+b\). The conclusion holds after any translation, making \(a-b\)
+a period of the coloring. The subgroup generated by diamond
+endpoint differences is attributed to Harris in~\cite[\S2.2]{ck}.
+For any \(a\in E_s\), apply the argument to
+\(a,Ma,M^2a\) in pairs. It follows that \(a-Ma\) and \(a-M^2a\)
+are periods and so is their sum \(3a\).
+Because \(E_s\) generates \(T=3T\), the coloring would be constant.
+Thus the triangular torus needs at least four colors at every exact
+distance \(0<s<D\). In particular all lower bounds apply to the
+singleton \(s=t\) in Theorem~\ref{thm:ordinary}.
+
+\section{Finite witnesses on the triangular torus}\label{sec:witness}
+
+Put \(\delta=D-s>0\), and assume below that \(\delta<D/32\).
+At a lift \(c\) of a deepest displacement the three nearest lattice
+sites form an equilateral triangle of circumradius \(D\). All other
+sites are at distance at least \(2D\) from \(c\): in the formula for
+the squared excess in Section~\ref{sec:geometry}, \(A=B=2C=3D^2\).
+The excess is a nonnegative multiple of \(3D^2\), vanishing only at
+the three triangle vertices.
+For \(\abs{z-c}=r<D/2\), a nearest lattice site is one of these three.
+Their directions from \(c\) are \(120^\circ\) apart, so their largest
+projection on \((z-c)/r\) is at least \(D/2\).
+Consequently \(\rho(\bar z)^2\leq D^2-Dr+r^2\leq D^2-Dr/2\);
+the same holds at the reflected center.
+
+\paragraph{Why small graphs do not suffice.}
+Any displacement in the band belongs to one of the two triangles in a
+fundamental parallelogram, after lifting. The barycentric identity
+gives \(r^2\leq D^2-s^2<D^2/4\) for its distance from the corresponding
+circumcenter. The preceding local bound now gives \(r\leq4\delta\).
+The two balls of radius \(4\delta\) in \(T\) with centers \(\pm\bar c\)
+are disjoint. Give each oriented edge in a finite subgraph the sign
+\(\sigma\in\{1,-1\}\) of its nearby center. The sign reverses when the edge
+is reversed. On a closed walk of length \(L\) the true displacements sum
+to zero, so
+\[
+     \rho\!\left(\textstyle\sum_{\mathrm{walk}}\sigma\bar c\right)
+     \leq 4L\delta .
+\]
+If \(4L\delta<D\), the sum of the signs is zero modulo three, since each
+nonzero multiple of \(\bar c\) has norm \(D\).
+In a graph with fewer than \(D/(4\delta)\) vertices this holds for
+all simple cycles. Integrating the signs modulo three along a spanning
+forest gives a vertex coloring in which each edge has nonzero color
+difference. This proves \(N(s,t)\geq D/(4\delta)\) for every \(t\).
+
+\paragraph{An explicit construction using only the distance \(s\).}
+Use coordinates
+\[
+ u=(\sqrt3 D/2,3D/2),\quad v=(-\sqrt3 D/2,3D/2),\quad
+ c=(0,D),\quad p=(0,s).
+\]
+Here \(\rho(\bar p)=s\), by radial contraction of the lift \(c\).
+Let \(e=(\sqrt3/2,1/2)\) and \(q=(-1/2,\sqrt3/2)\), so \(u=c+De\)
+and \((I-M)q=(0,\sqrt3)\).
+Choose \(m=\lfloor s/(2\sqrt3\,\delta)\rfloor+1\), and define
+\[
+ a=\frac{s}{2\sqrt3\,m},\qquad
+ b=D-\sqrt{s^2-a^2},\qquad
+ z_\pm=c+be\pm aq.
+\]
+Then \(a<\delta\) and \(\delta\leq b\leq\delta+a^2/s\), which place both
+points within \(D/2\) of \(c\). Among \(0,u,v\), the nearest site to each
+\(z_\pm\) is \(u\): the projection of \(z_\pm-c\) along \(e\) is \(b\),
+and those along the other two site directions are at most
+\(-b/2+\sqrt3\,a/2<b\). This uses \(b\geq\delta>a\).
+It follows that \(\rho(\bar z_\pm)=\abs{z_\pm-u}=s\). Moreover,
+\[
+     (I-M)(z_+-z_-) = p/m .
+\]
+A diamond with generators \(\bar z_\pm,M\bar z_\pm\) has all five
+edges of length \(s\), since their sum is \(-M^2\bar z_\pm\).
+The difference between its tips is \(w_\pm=(I-M)\bar z_\pm\).
+The tips are distinct: \((I-M)c=u\in\Lambda\), whereas
+\((I-M)(z_\pm-c)\) is nonzero with length less than the shortest
+nonzero lattice vector, \(\sqrt3D\).
+A forward diamond with tip difference \(w_+\) and a reversed one
+with tip difference \(-w_-\) force equality across the displacement
+\(\overline{p/m}=w_+-w_-\); see Figure~\ref{fig:wire}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,line cap=round,
+                    line width=0.75pt,every node/.style={font=\small}]
+  \definecolor{wireink}{RGB}{34,91,77}
+  \coordinate (x) at (0,0);
+  \coordinate (y) at (2.65,0);
+  \coordinate (z) at (5.30,0);
+  \coordinate (t1) at (1.325,0.57);
+  \coordinate (b1) at (1.325,-0.57);
+  \coordinate (t2) at (3.975,0.57);
+  \coordinate (b2) at (3.975,-0.57);
+  \draw (x)--(t1)--(y)--(b1)--cycle;
+  \draw (y)--(t2)--(z)--(b2)--cycle;
+  \draw (t1)--(b1) (t2)--(b2);
+  \foreach \tip in {x,y,z} {\fill[wireink] (\tip) circle (2.35pt);}
+  \foreach \base in {t1,b1,t2,b2} {\fill (\base) circle (1.75pt);}
+  \node[above left] at (x) {\(x_i\)};
+  \node[above] at (y) {\(x_i+w_+\)};
+  \node[above right] at (z) {\(x_{i+1}\)};
+  \draw[->,wireink] (0,-1.05)--node[below]{\(w_+\)}(2.65,-1.05);
+  \draw[->,wireink] (2.70,-1.05)--node[below]{\(-w_-\)}(5.30,-1.05);
+\end{tikzpicture}
+\caption{Two diamonds force the same color at \(x_i\) and \(x_{i+1}\).
+The drawing is schematic: only solid black segments represent graph edges,
+and every such edge has intrinsic length \(s\).}
+\label{fig:wire}
+\end{figure}
+
+For explicit vertices take \(x_i=\overline{ip/m}\) for \(0\leq i\leq m\).
+For \(0\leq i<m\), add \(x_i+w_+\) and the four base vertices
+\[
+ x_i-M\bar z_+,\quad x_i+\bar z_+,\quad
+ x_{i+1}-M\bar z_-,\quad x_{i+1}+\bar z_- .
+\]
+Together with the indicated diamond edges and the edge
+\(x_0x_m\), these are the image of a clasped lanyard of \(2m\) diamonds.
+The tips at the two ends of the chain are forced to share a color,
+although they are adjacent. Any coincidences between vertices from
+different diamonds only reduce the vertex count and do not affect the
+argument. There are at most \(6m+1=O(D/\delta)\) vertices. Every selected
+edge lies in \(G_s(T)\), proving the upper bound in
+Theorem~\ref{thm:size}.
+
+\section{Exact distances on a closed geodesic}\label{sec:geodesics}
+
+Identify the triangular torus with
+\(\mathbb C/\Lambda\), where \(\Lambda=\ell\mathbb Z[\omega]\),
+\(\omega=e^{2\pi i/3}\), and \(D=\ell/\sqrt3\). We can take
+\(c=\ell(2+\omega)/3\) for a lift of a deepest displacement.
+Translation lets us consider only closed geodesics through zero.
+
+\subsection{The radii of odd cycles}
+
+For the arithmetic argument scale to \(\ell=1\). Fix a primitive
+\(w\in\Lambda\) of length \(L\). Suppose there is an odd closed walk
+on its geodesic. Represent each oriented displacement by \(t_jw\)
+and choose a nearest lattice site \(\lambda_j\) to \(t_jw\). Since the
+walk closes, \(\sum_jt_j=q\in\Z\); the integer \(q\) accounts for all
+winding around the curve. Put \(X=s^2\) and
+\(d_j=\operatorname{dist}(\lambda_j,\R w)\).
+Orthogonal projection onto \(\R w\) gives
+\[
+ Lt_j=\frac{w\cdot\lambda_j}{L}+\epsilon_j\sqrt{X-d_j^2},
+ \qquad \epsilon_j\in\{-1,1\}.
+\]
+See Figure~\ref{fig:geodesic}(a). Summing and grouping equal \(d_j^2\)
+gives an equation
+\[
+ b+\sum_{a\in F}n_a\sqrt{X-a}=0,
+ \qquad b=\sum_j\frac{w\cdot\lambda_j}{L}-qL.
+\]
+Here \(F\) consists of the squared offsets with nonzero coefficients.
+The sum of the signed multiplicities has the parity of the walk
+length, so at least one \(n_a\) is odd, even if a step is tangent and
+its sign is chosen arbitrarily.
+
+The numbers \(a\) and \(b\) are algebraic. Take the product of the
+left side over all independent sign changes of the radicals. The
+result is a polynomial in \(X\), since each radical occurs only to
+even powers in the expanded product. It is not the zero polynomial:
+\(1\) and the functions \(\sqrt{X-a}\) for distinct \(a\) are linearly
+independent over real constants on \(X>\max F\). Indeed, expansion at
+infinity gives the Vandermonde system \(\sum_{a\in F}n_a a^i=0\) for
+\(0\le i<\abs{F}\) if a combination vanishes identically.
+The polynomial includes the odd-walk radius squared among its roots,
+including at a tangency. The lattice vectors, signs, odd lengths and
+integers \(q\) give only countably many such polynomials, over all
+primitive \(w\). Outside their algebraic root set there is no odd cycle
+on any closed geodesic, hence every restriction is bipartite.
+
+\begin{figure}[htbp]
+\centering
+\definecolor{curveink}{RGB}{34,91,77}
+\definecolor{pointink}{RGB}{171,83,47}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
+                    every node/.style={font=\small}]
+  \coordinate (p) at (2.12,0.93);
+  \coordinate (v) at (2.12,1.51);
+  \coordinate (l) at (1.1853,0.93);
+  \coordinate (r) at (3.0547,0.93);
+  \draw[black!44,dashed,line width=0.65pt] (v) circle (1.1cm);
+  \draw[curveink,line width=0.85pt,->] (0.25,0.93)--(4.35,0.93);
+  \node[right] at (4.35,0.93) {\(\R w\)};
+  \draw[black!68,densely dotted,line width=0.8pt] (p)--(v);
+  \draw[black!68,line width=0.55pt] (2.12,1.04)--(2.23,1.04)--(2.23,0.93);
+  \draw[black!85,line width=0.65pt] (v)--node[above right]{\(s\)}(r);
+  \node[left=3pt] at (2.12,1.24) {\(d_j\)};
+  \fill (v) circle (1.65pt) node[above left] {\(\lambda_j\)};
+  \fill[pointink] (l) circle (2.05pt);
+  \fill[pointink] (r) circle (2.05pt) node[above right=4pt] {\(t_j w\)};
+  \draw[<->,black!75] (2.12,0.50)--(3.0547,0.50);
+  \node[below] at (2.59,0.50) {\(\sqrt{s^2-d_j^2}\)};
+
+  \begin{scope}[shift={(8.05cm,0cm)},x={(2.96cm,0cm)},y={(-1.48cm,2.56cm)}]
+    \fill[black!3] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+    \draw[black!60,line width=0.65pt] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+    \draw[curveink,line width=1.3pt] (0,1)--(1,0.5) (0,0.5)--(1,0);
+    \foreach \age in {1,...,6}{
+      \pgfmathsetmacro{\xx}{mod(2*\age,7)/7}
+      \pgfmathsetmacro{\yy}{(7-\age)/7}
+      \fill[pointink] (\xx,\yy) circle (2.15pt);
+    }
+    \fill[pointink] (0,0) circle (2.15pt) node[above left=1pt] {\(0\)};
+  \end{scope}
+  \node[font=\small\bfseries,anchor=base] at (2.57,-0.71) {(a) One lifted step};
+  \node[font=\small\bfseries,anchor=base] at (8.79,-0.71) {(b) A winding geodesic};
+\end{tikzpicture}
+\caption{(a) Intersecting the lifted geodesic with a radius-\(s\)
+circle about a nearest lattice site gives a signed offset along the
+line. (b) The \(m=3\) cyclic subgroup on the geodesic in direction
+\(2-\omega\), with opposite sides identified. The curve locates
+vertices, not graph edges.}
+\label{fig:geodesic}
+\end{figure}
+
+\subsection{Why short geodesics do not suffice}
+
+Return to arbitrary \(\ell\). By Section~\ref{sec:witness}, all
+exact-\(s\) displacements for \(\delta=D-s<D/52\) lie within \(4\delta\)
+of \(\pm\bar c\). Fix a geodesic of primitive length
+\(L\le D^2/(5\delta)\). Its parallel lifts are spaced by
+\(h=\operatorname{covol}(\Lambda)/L\): extend the primitive \(w\) to
+a lattice basis and project the second basis vector onto the normal.
+Because \(3c\in\Lambda\), the distance of \(c\) from the union of the
+parallel lifts is either zero or \(h/3\), where
+\[
+ \frac h3=\frac{\sqrt3 D^2}{2L}>4\delta .
+\]
+If \(c\) lies on none of the lifts there are no edges. Otherwise just
+one line meets the \(4\delta\) neighborhood of \(c\); write its unit
+direction as \(u=w/L\). On that line the only two exact-\(s\) lifts
+near \(c\) are \(c+r_+u\) and \(c-r_-u\), with \(0<r_\pm\le4\delta\).
+In fact the squared distance on either ray is
+\[
+   \rho(\overline{c+ru})^2=D^2-2\alpha_+ r+r^2,
+   \qquad \alpha_+=\max_i (v_i-c)\cdot u\ge D/2,
+\]
+with \(\alpha_-=\max_i (v_i-c)\cdot(-u)\) on the opposite ray.
+Here the \(v_i\) are the three nearest lattice sites at \(c\).
+These expressions decrease strictly for \(0\le r\le4\delta\).
+At \(r=0\) the value is \(D^2\); at \(r=4\delta\) it is at most
+\(D^2-4D\delta+16\delta^2<s^2\).
+The negative deep class gives the negatives of the same two steps.
+
+The sign argument in Section~\ref{sec:witness} implies that the
+three oriented steps in a triangle all have the same sign. Reverse
+the walk if necessary to make them positive. The deviations
+from \(c\) then sum to a lattice vector, since \(3c\in\Lambda\).
+Their sum has length at most \(12\delta<\ell\), so it vanishes.
+After reversing \(u\) if necessary this forces \(r_+=2r_-\).
+Write \(x\ge y\ge z\) for the three projections
+\((v_i-c)\cdot u\); they sum to zero. Comparing the radial equations
+with \(\alpha_+=x\) and \(\alpha_-=-z\) gives \(3r_-=2(x-y)\).
+Since \(r_->0\), the projections that give \(x,y\) are distinct.
+The scalar products of lattice vectors are multiples of
+\(\ell^2/2\), so
+\[
+   x-y\ge\frac{\ell^2}{2L},\qquad
+   r_-\ge\frac{D^2}{L}\ge5\delta,
+\]
+contrary to \(r_-\le4\delta\). Thus the restricted graph is triangle-free.
+
+Each connected component is an abelian Cayley graph with two
+generator pairs. It is the graph of the standard grid on \(\Z^2\)
+modulo a subgroup of relations, of rank zero, one or two.
+By the two-generator classification of Cervantes and
+Krebs~\cite[\S2.3, Theorem~2.9 and its consequence]{ck}, a
+not-3-colorable graph of this form with no loops contains a
+clasped diamond lanyard or the circulant \(C_{13}(1,5)\).
+Their finite cyclic case uses Heuberger's classification~\cite{heuberger}.
+A lanyard contains a triangle, and the 13-vertex circulant is excluded
+by the bound \(N(s,s)\ge D/(4\delta)>13\). Hence the restriction
+is 3-colorable. This proves the claimed lower bound for \(J(s)\).
+
+\subsection{Cyclic witnesses and density}
+
+For \(m=3k\), \(k\ge1\), let
+\[
+    \alpha=m+\omega,\quad \alpha^*=m+\omega^2,\quad
+    n_m=\alpha\alpha^*=m^2-m+1,\qquad
+    H_m=\alpha^{-1}\Lambda/\Lambda .
+\]
+The subgroup \(H_m\) has \(n_m\) elements by the area scaling of
+multiplication by \(\alpha\). It is generated by
+\(\overline{\ell/\alpha}=\overline{\ell\alpha^*/n_m}\), which has
+order \(n_m\) because
+\(\ell\alpha^*=\ell((m-1)-\omega)\) is primitive in \(\Lambda\).
+Thus all its elements lie on the closed geodesic of direction
+\(\ell\alpha^*\) and length \(\ell\sqrt{n_m}\); see
+Figure~\ref{fig:geodesic}(b).
+
+Take any nonzero \(a\in H_m\) and put \(s=\rho(a)\).
+The steps \(a,\omega a,\omega^2a\) sum to zero and all have distance
+\(s\), since rotation preserves the metric. They are distinct:
+an equality would imply \(3a=0\) via
+\((1-\omega)(1-\omega^2)=3\), but \(3\nmid n_m\).
+For a generator \(a\) of \(H_m\), the graph using these steps and
+their negatives is the circulant \(\mathrm{TL}_{n_m}(m,m-1,1)\)
+of Thomson and Zhou~\cite[\S3, Example~2, p.~10 in the preprint]{thomson}.
+Indeed, a prime \(p\mid n_m\) is neither two nor three.
+Modulo \(p\), \(m^3=-1\) and \(m\ne-1\) (otherwise \(n_m\equiv3\)),
+so \(m\) has order six. The earlier triangular-lattice quotient coloring obstructions of Iridon and Matula~\cite[\S4.1]{IM} give related finite-grid context. See also Yeh and Zhu~\cite{yeh} on the coloring
+of the abstract circulants, and Costa et al.~\cite{costa} on the
+realization of circulants on flat torus quotients. Here the role of this graph
+family is to realize a single intrinsic distance at a controlled
+winding length on one fixed torus.
+
+For any such \(a\), not necessarily a generator, the diamond
+argument forces equality in any 3-coloring across the tip shifts
+\[
+  (1-\omega)a=(m+1)a,\qquad
+  (1-\omega^2)a=(2-m)a .
+\]
+The identity \((1-k)(m+1)-k(2-m)=1\) lets us concatenate
+\(2k-1\) translated diamonds, using them in reverse as needed,
+to force the same color at \(0\) and \(a\). The edge \(0a\)
+contradicts this. The graph has at most \(1+3(2k-1)=2m-2\) vertices.
+Any coincidences between different diamonds do not change the
+coloring implication. A vertex-minimal not-3-colorable subgraph
+is exactly 4-chromatic, since deleting one vertex permits three
+colors and replacing it costs at most one more.
+
+The covering radius of \(\alpha^{-1}\Lambda\) is
+\(D/\sqrt{n_m}\). Thus the subgroups \(H_m\) approximate any fixed
+displacement in \(T\) as \(m\) tends to infinity. Their nonzero
+elements have \(0<\rho(a)<D\), since the two diameter classes have
+order three. Moreover \((\rho(a)/D)^2\) is rational: the coordinates of
+any lift in the lattice basis are rational and the normalized Gram
+matrix is rational. The corresponding witness radii are dense.
+Combined with the odd-cycle obstruction, this proves part~2
+of Theorem~\ref{thm:geodesic}.
+
+Finally, take \(a=\overline{c-c/\alpha}\) in \(H_m\).
+Indeed \(\omega c-c=-\ell\), so
+\(\alpha c-c=mc-\ell\in\Lambda\) for \(3\mid m\).
+For large \(m\), the displacement \(-c/\alpha\) points within
+angle \(\pi/3\) of the direction from \(c\) to the lattice site zero.
+Among the three closest sites at \(c\), zero is then uniquely
+closest to \(c-c/\alpha\), and all other sites remain farther since
+\(\abs{c/\alpha}\) tends to zero. Hence the exact distance is
+\(s_m=\abs{c-c/\alpha}=D\abs{\alpha-1}/\abs{\alpha}\).
+Together with \(\ell=\sqrt3D\), this gives the claimed sequence:
+\(1-s_m^2/D^2=2(m-1)/n_m\), so \(D-s_m\sim D/m\).
+
+\paragraph{Comparison with a full band.}
+For \([s,D]\) instead of the singleton \(\{s\}\), take the geodesic
+of fixed length \(3D\) in direction \(3c\). On \(n=3j+1\) equally
+spaced points, steps \(j,j+1\) are within \(2D/n\) of the deep class.
+For \(n\) large they lie in the band. The subgraph with those steps
+and their negatives is the square of an \(n\)-cycle: modulo \(n\),
+\(2j=-(j+1)\) and \(j\) is invertible. A 3-coloring would have period three
+around the cycle, impossible for \(n=3j+1\). Thus there is no
+analogous growth in the required primitive length for a full band.
+
+
+\section{A single forbidden distance on the four-dimensional \texorpdfstring{\(D_4\)}{D4} torus}
+\label{sec:d4}
+Write \(T_4=\mathbb R^4/D_4\), where \(D_4=\{z\in\mathbb Z^4:\sum_i z_i
+\text{ is even}\}\), with its Euclidean quotient metric. Use the same notation \(G_s\),
+\(G_{[s,t]}\), and \(\rho\) as for the planar torus. Its diameter is
+\(1\). Given \(s\le t\), let \(N_4(s,t)\) be the least number of
+vertices in a finite subgraph of \(G_{[s,t]}(T_4)\) that has no proper
+four-coloring.
+
+\begin{theorem}\label{thm:d4-singleton}
+The diameter graph of \(T_4\) has chromatic number \(4\), whereas
+\(\chi(G_s(T_4))\ge5\) for every \(0<s<1\). Moreover, for
+\(15/16<s<1\) and \(s\le t\le1\),
+\[
+ \frac{1}{8(1-s)}\le N_4(s,t)\le
+   8\left(\left\lfloor\frac{s}{1-s}\right\rfloor+1\right)+1 .
+\]
+The right-hand bound uses only edges of length exactly \(s\).
+\end{theorem}
+
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,every node/.style={font=\small}]
+ \begin{scope}
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (1.45,0);
+  \coordinate (c) at (1.45,1.45);
+  \coordinate (d) at (0,1.45);
+  \draw[blue!50!black] (a)--(b)--(c)--(d)--cycle (a)--(c) (b)--(d);
+  \foreach \p in {a,b,c,d}{\fill[blue!50!black] (\p) circle (2pt);}
+  \node at (.725,-.43) {At \(s=1\): one coset of \(H\)};
+ \end{scope}
+ \begin{scope}[xshift=4.2cm]
+  \draw[thick,blue!50!black] (0,0)--(1.48,1.48)--(2.96,0);
+  \draw[dashed,thick,orange!70!black] (0,0)--(2.96,0);
+  \foreach \x/\y in {0/0,.49/.49,.98/.98,1.48/1.48,1.97/.99,2.46/.50,2.96/0}
+    {\fill[blue!50!black] (\x,\y) circle (2pt);}
+  \node at (1.48,-.43) {Below \(1\): two chains and a clasp};
+ \end{scope}
+\end{tikzpicture}
+\caption{At the diameter each coset of \(H\) is a four-clique. In
+the construction below the diameter, each solid segment represents a
+shared-face gadget that forces equality of the tip colors (its base
+vertices are not shown). The dashed clasp is an edge at distance \(s\).}
+\label{fig:d4-singleton}
+\end{figure}
+\begin{proof}
+The origin Voronoi cell \(V\) of \(D_4\) is the convex hull of
+\(\{\pm e_i:1\le i\le4\}\) and the sixteen sign vectors
+\((\pm\tfrac12,\pm\tfrac12,\pm\tfrac12,\pm\tfrac12)\).
+Indeed, the roots \(\pm e_i\pm e_j\) give the inequalities
+\(|x_i|+|x_j|\le1\) for \(i\ne j\). These inequalities describe the
+stated convex hull: a point with maximum coordinate modulus \(M\le
+1/2\) is already in the half cube; for \(1/2<M<1\) subtract
+\((2M-1)\) times its signed maximizing coordinate vector and divide
+by \(2(1-M)\) to obtain a point of the half cube. The case \(M=1\)
+gives an axis vertex. Conversely the listed vertices belong to \(V\):
+the axis vectors are integral outside \(D_4\) and the sign half-vectors
+are at distance at least \(1\) from every integral vector.
+The vertices all have norm \(1\), and strict convexity gives no other
+points of norm \(1\) in \(V\). Modulo \(D_4\) they are the three nonzero
+elements of a group \(H\cong(\mathbb Z/2)^2\): the common class of the
+axis vectors and the two half-vector classes. The diameter graph
+therefore consists of the \(K_4\)'s on the cosets of \(H\).
+
+For the upper witness, write \(\delta=1-s\) and use the unscaled
+tetrahedron with vertices
+\[
+  0,\qquad e_1,\qquad c=\tfrac12(1,1,1,1),\qquad
+  d=\tfrac12(1,1,1,-1).
+\]
+Its six edge differences belong to \(V\) and have norm \(1\). Since
+the shortest nonzero lattice vector has length \(\sqrt2\), the ball
+of radius \(1/\sqrt2\) is contained in \(V\). By convexity, a ball of
+radius \(\delta/\sqrt2\) centered at any scaled edge difference lies
+in \(V\).
+
+Let \(O\) be the circumcenter of \(0,se_1,sc\), \(p=sd\),
+\(R=\|p-O\|=s\sqrt{2/3}\), and \(q=(e_2-e_3)/\sqrt2\).
+The unit vector \(q\) is perpendicular to the tetrahedron. Replace
+\(p\) by the two points
+\[
+  p_\pm=O+\cos\theta(p-O)\pm R\sin\theta\,q .
+\]
+Each remains at Euclidean distance \(s\) from all three base vertices.
+For \(0\le\theta\le\pi/2\), each moves from \(p\) by at most
+\(2R\sin\theta\). Thus any displacement \(u q=p_+-p_-\) with
+\(0<u<\min\{2R,\delta/\sqrt2\}\) is attainable without changing any
+of the nine chosen edge lengths in the quotient. In every
+four-coloring of these edges the two tips have the same color because
+the base triangle uses three colors. This is the shared-face
+construction of Raiskii~\cite{raiskii}, here kept at the exact quotient distance by
+the Voronoi margin.
+
+Signed coordinate permutations preserve \(D_4\). We may therefore
+impose equality for the displacements \(u(e_1+e_2)/\sqrt2\) and
+\(u(e_1-e_2)/\sqrt2\) at any translated location. Take
+\(m=\lfloor s/\delta\rfloor+1\) and \(u=s/(\sqrt2 m)\), which
+satisfies the strict bounds. Concatenate \(m\) copies in each
+direction, identifying adjacent tips, to force equal colors at
+the ends. The end displacement is \(se_1\), itself of intrinsic
+length \(s\). Adding this edge gives the contradiction (Figure~\ref{fig:d4-singleton}) on at most
+\(8m+1\) vertices. Any coincidence of projected vertices only
+reduces this number; every chosen edge still has positive length \(s\).
+
+For the lower bound on witness size, distinct vertices of \(V\)
+are separated by at least \(1\). For any convex combination
+\(x=\sum a_i v_i\) of these vertices,
+\[
+ 1-\|x\|^2
+  =\sum_{i<j}a_i a_j\|v_i-v_j\|^2
+ \ge \tfrac12(1-\max_i a_i).
+\]
+Since \(V\) has Euclidean diameter \(2\), \(x\) is within
+\(4(1-\|x\|^2)\) of the vertex of maximum weight, hence within
+\(8\delta\) of a vertex if \(\|x\|\ge s\). Each edge of a band
+witness can therefore be labeled by a nonzero element of \(H\)
+within distance \(8\delta\) of its displacement. This label is
+unique for \(\delta<1/16\); reversal negates it, or equivalently
+leaves it unchanged. The label sum on a cycle of length \(L\) is
+within distance \(8L\delta\) of zero by the triangle inequality and
+the fact that the actual displacements sum to zero. A nonzero
+element of \(H\) is at distance \(1\) from zero. If the witness has
+fewer than \(1/(8\delta)\) vertices, all simple cycles therefore
+have zero sum. Integrating labels along a spanning forest then
+colors the graph by \(H\), since a nonzero edge label makes its
+endpoint colors distinct.
+\end{proof}
+
+
+\subsection{The cost of forcing a sixth color}
+Write \(N_5(s,t)\) for the least size of a finite subgraph of
+\(G_{[s,t]}(T_4)\) that has no proper five-coloring, with value
+\(+\infty\) if there is none.
+
+\begin{theorem}\label{thm:d4-six}
+There is a constant \(c>0\) such that, for
+all sufficiently small \(\delta>0\),
+\[
+\begin{aligned}
+ N_5(1-\delta,t)&\ge c\delta^{-2}
+      &&(1-\delta\le t\le1),\\
+ N_5(1-\delta,t)&\le 36\delta^{-2}
+      &&(1-\delta/96\le t\le1).
+\end{aligned}
+\]
+In particular, forcing six colors on the band \([1-\delta,1]\)
+costs quadratically many vertices, while forcing five costs only
+linearly many. The upper construction does not use any edges at
+the diameter. The lower bound applies to \(t=1-\delta\), without
+asserting existence at every singleton. More precisely,
+there is a constant \(M\) such that the projection of every
+six-color witness to the base \(S/H\) defined below is
+\(M\delta\)-dense.
+\end{theorem}
+
+We use the dense-net and sparse-set mechanism from generalized
+Borsuk graphs~\cite[Theorems~4.2 and~7.7 in the arXiv version]{martinez}.
+Here an auxiliary two-dimensional torus captures the action of
+the diameter translations of \(T_4\); the number of ambient
+dimensions does not give the witness exponent.
+
+\begin{proof}
+Put \(S=(\R/2\Z)^2\) with the sup metric and use the explicit
+maps
+\[
+ P(x)=\bigl(x_1+x_2+x_3+x_4,\,2x_2\bigr)\pmod 2,\qquad
+ I(u,v)=u e_1+\tfrac v2(1,1,-1,-1)\pmod{D_4}.
+\]
+Both descend to the stated quotients, are \(2\)-Lipschitz, and
+\(P\circ I\) is the identity. The unit coordinate shifts of \(S\)
+map under \(I\) to generators of \(H\), so we identify \(H\) with
+the group of integer shifts on \(S\). We write \(d_T\) for the
+metric on \(T_4\); on the subtorus \(I(S)\) it lies between one
+half and twice the sup metric on \(S\).
+
+We first record two facts about the action of \(H\) on \(S\).
+Call a subset orbit-injective if it is disjoint from all its
+nonidentity translates. The unit grid of \(S\) has an
+orbit-injective cover by five closed sets, but \(S\) itself has
+no orbit-injective cover by five open sets. The latter is the
+Klein-four torus obstruction of Aarts, Brouwer, Fokkink and
+Vermeer~\cite[Theorem~4 and Lemma~37]{aarts}. For completeness we
+give a graph argument for both facts. Let
+\(X\) be the space of four probability vectors on five symbols
+with pairwise disjoint supports. This is the graph
+\(\operatorname{Hom}(K_4,K_5)\) of Babson and Kozlov~\cite{babson}.
+At any point at most one vector
+has two positive entries, and all others have one. Thus \(X\) is
+a graph whose vertices are four labeled tokens on five positions,
+with edges moving a token into the one empty position. It is
+connected, because such moves generate all permutations of the
+five objects, including the blank. The regular permutation action
+of \(H\) on the rows is free, even on edges, since distinct rows
+are different.
+
+On the unit grid, choose images of one vertex per orbit and one
+path per edge orbit in \(X\), and extend equivariantly. No
+nonidentity translation fixes a cell of the grid. The sets where
+the identity row has mass at least \(1/2\) on a given symbol
+form the required closed cover. In contrast, an orbit-injective
+open cover of \(S\) by five sets yields an equivariant map to
+\(X\): take a partition of unity subordinate to the cover and use
+its values at the four translates as the rows. The induced map
+\(S/H\to X/H\) must respect the monodromy homomorphisms to \(H\)
+of the two regular covers. The cover \(S\to S/H\) has independent
+monodromies on the two generators of \(\pi_1(S/H)=\Z^2\).
+But any two commuting elements of the free group \(\pi_1(X/H)\)
+generate a cyclic group, which cannot map onto \(H\). This
+proves impossibility on \(S\).
+
+For the upper bound let \(N\) be the least odd integer strictly
+larger than \(4/\delta\). Use a square grid in \(S\) with \(N\)
+equally spaced points per coordinate. Open balls in the restricted
+metric of radius \(\delta/2\) about these points cover \(S\). Suppose the grid vertices could be
+colored with five colors for all edges at distance \(\ge1-\delta\).
+Enlarge each color to the union of the open balls about its
+vertices. If one of these unions meets a nonidentity translate
+of itself, then two centers of that color have displacement
+within \(\delta\) of some \(h\in H\setminus\{0\}\); their
+distance is \(>1-\delta\). They are distinct since the translate
+of one ball is disjoint from that same ball. This contradicts
+the coloring, by the open-cover obstruction just proved.
+Furthermore, every grid difference stays at coordinate distance
+at least \(1/N\) from every nonzero \(h\), because one coordinate
+of \(h\) is \(1\bmod 2\) whereas the grid has odd denominator.
+Since \(P\) is \(2\)-Lipschitz, each difference \(z\) in the
+original torus satisfies \(d_T(z,H\setminus\{0\})\ge1/(2N)\).
+The proof of Theorem~\ref{thm:d4-singleton} gives
+\(d_T(z,H\setminus\{0\})\le8(1-\rho(z))\), hence every
+grid-pair distance is at most \(1-1/(16N)\). As \(N\le
+4/\delta+2\le6/\delta\), all the selected edges lie in
+\([1-\delta,1-\delta/96]\), and there are at most
+\(36\delta^{-2}\) vertices.
+
+For the lower bound, use the Euclidean coordinate metric on \(S\). A band edge projects to two points at distance at most
+\(A\delta\) after translating one by a nonzero \(h\), for a
+fixed \(A\), by the same deep-hole estimate. Choose \(M\) to be
+a sufficiently large fixed constant. Suppose the projections in
+\(S/H=(\R/\Z)^2\) leave a point \(q\) at distance \(>M\delta\)
+from all of them. Translate the unit grid so that the lifts
+of \(q\) are the centers of its unit squares. This does not
+change any of the separation distances for the translated
+five-set cover. Radially retract each square minus its center
+onto its boundary, giving a continuous \(H\)-equivariant
+retraction there. On a segment staying at distance at least
+\(r\) from the centers, the distance between the retracted endpoints
+is at most \(C_0/r\) times their separation. Indeed the normalization to a unit
+direction costs at most \(2/r\) in each square, and the
+intersection of a unit ray with the square boundary is uniformly
+Lipschitz in its direction when its origin is the center of the square. Split a segment at square boundaries to apply this
+estimate across squares; the retraction fixes those boundaries.
+
+For each projected edge use a shortest segment to the translated
+second endpoint. It stays at distance at least \((M-A)\delta\)
+from the centers and has length at most \(A\delta\). The
+retracted endpoints therefore remain within \(C_0A/(M-A)\) after
+that nonidentity translation. The five closed orbit-injective
+sets on the fixed compact grid are separated by a positive
+distance from their nonidentity translates. Take \(M\) large
+enough that \(C_0A/(M-A)\) is smaller than the minimum of these
+positive distances over the nonempty sets. Assign each projected
+vertex any color of its retracted point. By equivariance no
+edge can have both ends assigned the same color. Thus any witness forcing six colors has
+\(M\delta\)-dense projection. Covering the unit-area base by the
+projected disks of radius \(M\delta\) takes at least
+\(1/(\pi M^2\delta^2)\) disks, proving the lower bound.
+\end{proof}
+
+
+\subsection{Six colors at a single distance}
+\begin{theorem}\label{thm:d4-rational}
+Suppose \(0<s<1\) and \(s^2\) has even numerator and odd
+denominator in lowest terms. Then \(G_s(T_4)\) contains a finite
+six-chromatic subgraph. If \(s=p/q\) is itself rational with
+even reduced numerator, the witness can be taken on
+\(O(q^2)\) vertices. For all radii in the stated parity class
+sufficiently close to \(1\), one has \(\chi(G_s(T_4))=6\).
+In particular, at \(s=1-1/q\) with \(q\) odd and large, the smallest
+finite subgraph forcing six colors has order \(q^2\).
+\end{theorem}
+
+The upper bound \(\chi(G_s(T_4))\le6\) near the diameter follows
+from the known six-set orbit-injective open cover of \(S\)
+for the Klein-four translations~\cite[Theorem~4 and Lemma~37]{aarts}.
+Take a closed refinement, whose members are separated by a
+uniform positive distance from their nonidentity translates.
+The deep-hole estimate and the Lipschitz projection \(P\) then
+color every sufficiently near-diameter band with six colors by
+assigning a vertex any color of its projection. The new ingredient
+below is forcing the sixth color even when a band is replaced
+by a single exact distance. The four-coloring and the clique
+of the infinite \(D_4^*\) graph appear in
+Dutour Sikir\'i\'c, Madore, Moustrou and Vallentin~\cite[Theorem~6.2]{dutour}.
+Discrete torus quotients as tools for obtaining periodic lattice
+colorings are discussed by Vallentin, Wei{\ss}bach and
+Zimmermann~\cite[Section~3.2]{vwz}; here we obtain a lower bound
+on an odd-period quotient.
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:d4-rational}]
+Let \(L=D_4^*=\Z^4\cup(\Z^4+\tfrac12(1,1,1,1))\).
+Its unit vectors are the vertices of the \(D_4\) Voronoi cell
+used in Theorem~\ref{thm:d4-singleton}. Label \(x\in L\) by its
+class modulo \(D_4\), an element of \(H\). We first produce
+a linear similarity \(B\) of scale \(s\) and an odd integer \(Q\)
+such that \(B(QL)\subseteq D_4\), with all the unit vectors of
+\(L\) mapped into the origin Voronoi cell of \(D_4\).
+The latter property makes every unit-neighbor edge project to
+an exact-\(s\) edge under \(x\mapsto Bx\bmod D_4\).
+
+For rational \(s=p/q\) with \(p\) even we may take \(B=s\,\mathrm{id}\)
+and \(Q=q\), since \(pL\subseteq D_4\). For general
+\(s^2=m/n\) in lowest terms with \(m\) even and \(n\) odd, use
+quaternion coordinates. Here \(L\) is the Hurwitz order~\cite[Chapter~11]{voight}
+and \(D_4\) is its set of quaternions of even squared norm:
+on integral coordinates parity of the squared norm equals
+parity of the coordinate sum, while half-integral coordinates
+have odd squared norm. Multiplicativity of the norm makes
+this set an ideal. By the four-square theorem choose an
+integral quaternion \(\alpha\) with \(|\alpha|^2=mn\), so
+that \(\alpha/n\) has length \(s\).
+
+Rational unit quaternions \(\beta/k\) with \(\beta\) integral
+and \(k\) odd are dense among unit quaternions. To see this,
+use the stereographic parametrization
+\[
+  t\longmapsto
+  \frac{(1-|t|^2,\,2t)}{1+|t|^2},\qquad t\in\R^3,
+\]
+with \(t=2v/j\), \(v\in\Z^3\), \(j\) odd. The resulting
+denominator \(j^2+4|v|^2\) is odd. Choose such a unit
+so that \(u=(\beta/k)(\alpha/n)\) is within
+\((1-s)/\sqrt2\) of the real scalar \(s\). Left multiplication
+by \(u\) is a similarity \(B\) of scale \(s\). It sends each
+unit vector into \(V\), by the Voronoi margin of
+Theorem~\ref{thm:d4-singleton}. And with \(Q=kn\) we have
+\(Qu=\beta\alpha\in D_4\) by even squared norm, giving
+\(B(QL)\subseteq D_4\).
+
+This parity condition is necessary for a similarity of
+this lattice to have a period with nontrivial label:
+if \(x\in L\setminus D_4\) and \(Bx\in D_4\), then
+\(s^2=|Bx|^2/|x|^2\) is a ratio of an even integer to an
+odd integer. This only describes periods for this construction,
+not the set of six-color radii.
+
+The Voronoi cell of \(L\) is given by \(|x_i|\le1/2\) and
+\(\sum_i|x_i|\le1\). These inequalities come from the unit
+vectors of \(L\); the body lies in the ball of radius \(1/\sqrt2\)
+and the remaining lattice vectors have length at least \(\sqrt2\),
+so none cuts it further. Its vertices have precisely two
+nonzero coordinates, each equal to \(\pm1/2\). The maximal
+Delaunay cells of \(L\) are the convex hulls of the eight sites
+nearest to the translates of these Voronoi vertices. For example,
+at \((1/2,1/2,0,0)\) four of the nearest sites are integral
+and four have half-integral coordinates. Relative to that center
+they form four orthogonal opposite pairs of length \(1/\sqrt2\)
+from the center. All other cases follow by signed permutations
+and translations. Nonopposite pairs are unit neighbors; each
+opposite pair has the same label, since its difference lies
+in \(D_4\). Thus each cell has two sites of each of the four
+labels. Every facet is a tetrahedron with all four labels;
+triangular faces have three different labels.
+
+Consider a proper five-coloring of the vertices of some union
+of Delaunay cells, using the unit edges within every selected cell.
+For each such cell \(C\), the sets of colors used on different
+labels are disjoint, since vertices of different labels are
+unit neighbors. In the graph \(X\) of four disjoint probability
+vectors introduced above, take \(u_C\) to be the vertex, or the
+edge midpoint, given by uniform distributions on these sets
+of colors. For each shared facet \(F\) let \(u_F\) be the vertex
+of \(X\) given by its four colors. Along a dual edge through
+\(F\) from \(C\) to \(C'\), take the path \(u_C,u_F,u_{C'}\),
+each piece following the interval of possible distributions
+in its corresponding cell.
+
+These paths extend across any dual two-cell whose incident
+Delaunay cells are included. Indeed, the primal triangle dual
+to that two-cell fixes three row colors in all the incident
+facets. Two consecutive facet vertices \(u_F,u_{F'}\) either
+coincide, in which case the path through \(u_C\) backtracks,
+or differ only in the fourth row. In the latter case the path
+through \(u_C\) lies on the interval fixing all three rows.
+After dropping all backtracks, the boundary loop lies in
+that single interval and is therefore null-homotopic.
+
+It remains to select only quadratically many vertices.
+Put \(a=e_1\) and \(b=\tfrac12(1,1,-1,-1)\), and let
+\(A=\Z a+\Z b\). In the dual tiling choose a vertex \(w\)
+and finite edge paths to \(w+a\) and \(w+b\). The commutator
+boundary of a square given by these paths and their translates
+fills in finitely many cells of the dual two-skeleton: the
+full dual tiling is a cell decomposition of \(\R^4\), hence
+its two-skeleton is simply connected. Translate this fixed
+filling by \(A\). This gives an \(A\)-equivariant map from
+the unit-square grid of the plane, including its faces, into
+the dual two-skeleton. Take all the lattice vertices of the
+primal cells incident to the finite dual patch used for the
+first square, then take its \(Q^2\) translates for a
+fundamental \(Q\)-by-\(Q\) block. Their images under \(x\mapsto
+Bx\bmod D_4\), with the chosen unit edges, form the witness.
+
+To see the obstruction, suppose these images had a proper
+five-coloring. It lifts to a \(QA\)-periodic coloring on the
+entire repeated patch because \(B(QA)\subseteq D_4\).
+The construction of paths and fillings in \(X\) can be taken
+\(QA\)-equivariantly, with \(QA\) acting on rows by its classes
+in \(H\): choose any filling independently for one dual
+two-cell in each translation orbit, then translate it.
+Composing with the equivariant map from the square grid gives
+a map from the plane to \(X\) that descends to a map of a
+two-torus to \(X/H\). Its two generator loops have monodromies
+the classes of \(Qa\) and \(Qb\). These generate the noncyclic
+group \(H\), since \(Q\) is odd and the classes of \(a,b\)
+generate \(H\). As before this is impossible for a map from
+a two-torus to a graph. The selected graph cannot be
+five-colored. A vertex-minimal subgraph with this property
+is exactly six-chromatic, since deleting one vertex gives
+a five-colorable graph. In the scalar case \(Q=q\), so the
+size is \(O(q^2)\). Finally, at \(s=1-1/q\) the quadratic
+lower bound of Theorem~\ref{thm:d4-six} matches the construction.
+\end{proof}
+
+
+\paragraph{Consequences for narrow bands.}
+The reduced rationals with even numerator are dense: on odd
+denominator grids the even numerators give spacing \(2/q\),
+and reducing a fraction by an odd factor keeps its numerator
+even. It follows that every nondegenerate interval \([s,t]\)
+sufficiently close to the diameter has chromatic number six.
+There is also a sharper witness bound than the explicit odd
+grid of Theorem~\ref{thm:d4-six} gives for thin bands. If
+\(\delta=1-s>0\) is small and \(t-s\ge2\delta^2\), let
+\(q\) be the least odd integer at least \(1/\delta\).
+Then \(1-1/q\in[s,t]\), since
+\[
+  0\le (1-1/q)-s
+    =\frac{\delta(q-1/\delta)}{q}\le 2\delta^2 .
+\]
+Theorem~\ref{thm:d4-rational} gives a witness of order
+\(q^2=O(\delta^{-2})\), matching the lower bound.
+
+\section{Six colors on the dual \texorpdfstring{\(A_4^*\)}{A4*} torus}
+\label{sec:dual-a4}
+
+The exact-distance conclusion for \(D_4\) in
+Theorem~\ref{thm:d4-rational} has an arithmetic hypothesis. A different
+four-dimensional torus, the quotient by \(A_4^*\), has a uniform
+conclusion: no radius sufficiently close to \(D\) from below is
+exceptional. The obstruction uses a moving pair of vertices with four
+common neighbors. The two vertices see different nearest lattice
+representatives of those neighbors.
+
+Let \(E=\{x\in\R^5:\sum_i x_i=0\}\), let \(P_E\) be the orthogonal
+projection onto \(E\), and set \(T_*=E/A_4^*\), where
+\(A_4^*=P_E\Z^5\). Thus the graph is on the continuous quotient,
+not on the adjacency graph of the lattice itself~\cite{dutour}.
+
+\begin{theorem}\label{thm:dual-a4}
+The diameter of \(T_*\) is \(D=\sqrt{2/5}\), and
+\(\omega(G_D(T_*))=\chi(G_D(T_*))=5\).
+For \(s<D\) sufficiently close to \(D\) and every \(s\le t\le D\),
+\[
+ \omega(G_{[s,t]}(T_*))=5,\qquad
+ \chi(G_{[s,t]}(T_*))=6 .
+\]
+The colorings attaining the upper bounds for \(\chi\) can be chosen
+Borel. The minimum number of vertices of a finite subgraph of
+\(G_{[s,t]}(T_*)\) that is not 5-colorable is
+\(\Theta(D/(D-s))\), uniformly in \(t\); the upper bound uses only
+edges at distance exactly \(s\).
+\end{theorem}
+
+\subsection{The diameter graph and the size of small witnesses}
+
+The centered Voronoi cell \(W\) of \(A_4^*\) is the permutohedron whose
+vertices are the permutations of \(h=(-2,-1,0,1,2)/5\)
+\cite[\S3.1.3]{ssw}. By strict convexity of the squared norm, only these
+vertices have norm \(D=\sqrt{2/5}\) in \(W\). The classes of these
+vertices are precisely the diameter displacements. They belong to the
+finite 5-torsion group \(T_*[5]=\{x\in T_*:5x=0\}\). In these
+coordinates, \(a\in(\Z/5)^5\) represents
+\(\overline{P_E a/5}\); two such vectors represent the same class if
+they differ by a common diagonal residue. Multiplying the residues
+of \(5h\) by any nonzero residue still gives a permutation of all five
+residues. Thus the five multiples of \(\bar h\) form a clique at \(D\).
+The character \(x\mapsto x_1-x_2\bmod 1\) is well defined on the
+quotient and takes all diameter displacements to circle distance
+at least \(1/5\) from zero. Five equal half-open arcs give the upper
+bound at \(D\). By compactness, the character takes all displacements
+of norm at least \(s\) to circle distance greater than \(1/6\) for
+\(s\) sufficiently close to \(D\). Six equal half-open arcs then give
+a Borel coloring on every such band, including the singleton.
+
+The full upper band \([s,D]\) already admits a linear-size
+six-color witness by the finite-net theorem of
+Mart\'inez-Figueroa~\cite[Theorem~4.2(1), arXiv version]{martinez}.
+For clarity, let the group generated by \(\bar h\) act by translations
+on the closed geodesic given by the image of \(\R h\). Equip the
+geodesic with its intrinsic circle metric. Its covering number for
+this free action is at least six: a covering set disjoint from all
+its nontrivial translates meets each orbit at most once. Five such
+covering sets would therefore partition each five-point orbit, so
+the open covering sets would be disjoint, contrary to connectedness.
+A net on the circle at scale proportional to \(D-s\) has
+\(O(D/(D-s))\) points. An edge of its generalized Borsuk graph at
+tolerance \(D-s\) has quotient distance at least \(s\), because one
+endpoint is within \(D-s\) of a nontrivial diameter translate of the
+other and ambient distance is at most intrinsic circle distance.
+This proves the stated full-band consequence of the earlier theorem.
+It does not give edges constrained to \(t<D\), much less to distance
+exactly \(s\).
+
+To show why the witness size diverges, put \(\delta=D-s\). The local
+formula \eqref{eq:walk-local} shows that every displacement of norm
+at least \(s\) lies within \(C\delta\) of a diameter displacement,
+where \(C\) is fixed. Indeed, the contact support function in each
+chart is bounded below by a positive constant times the Euclidean
+norm, and there are finitely many deep-hole classes. Let \(\sigma>0\)
+be the smallest norm of a nonzero element of \(T_*[5]\).
+In a finite band graph on \(m\) vertices, round each oriented edge
+increment to a nearby diameter displacement, with opposite choices
+in opposite directions. The rounded sum around a fundamental cycle
+of a spanning tree lies in \(T_*[5]\) and has norm at most
+\(mC\delta\), since the true increments sum to zero. If
+\(mC\delta<\sigma\), each such rounded sum is zero. Summing the
+rounded increments along the rooted tree paths, separately in each
+component, now gives a homomorphism to \(G_D(T_*)\).
+Thus the finite band graph is 5-colorable. This yields the lower
+bound on the number of vertices and, for \(s\) sufficiently close
+to \(D\), excludes a 6-clique. It remains to produce the exact
+5-clique and a linear-size exact-distance obstruction.
+
+\subsection{A shared tetrahedron at a single distance}
+\label{sec:dual-a4-gadget}
+
+Index the coordinates by residues modulo five, and set
+\(V=(0,1,-1,-1,1)\). These entries are the centered representatives
+of the squared residues. Let \(C\) be the cyclic coordinate shift
+\((CV)_i=V_{i+1}\), and put \(A_j=C^jV-V\), \(0\le j\le4\).
+For \(j\ne l\), the entries of \(A_j-A_l\) lie in
+\(\{-2,-1,0,1,2\}\) and reduce modulo five to
+\(2(j-l)i+j^2-l^2\), which runs over all five residues. Hence
+\((A_j-A_l)/5\) is a vertex of \(W\), and the \(A_j/5\)
+form a regular simplex in \(E\) with all edge lengths equal to
+their quotient distances \(D\). In particular, contraction toward
+zero by the factor \(s/D\) gives a 5-clique at every \(0<s<D\).
+
+For each \(1\le j\le4\), the nearest lifts of
+\(\overline{A_j/5}\) are \(F_{j,k}/5\), \(0\le k\le4\), where
+\(F_{j,k}\) is obtained from \(A_j+k\mathbf1\) by reducing its
+coordinates to \(\{-2,-1,0,1,2\}\) and
+\(\mathbf1=(1,1,1,1,1)\).
+In fact a nearest lift belongs to \(W\), has norm \(D\), and is
+therefore a vertex; the common diagonal criterion above gives
+exactly these five choices. All other lifts have a positive distance
+gap. Write \(\lambda_{j,k}=(A_j-F_{j,k})/5\in A_4^*\).
+
+The second apex will be obtained by following four selected nearest
+lifts, one per anchor. The entries in the last column below are the
+slacks \(10-F_{j,k}\cdot(A_j+Z_0)\), in order \(k=0,\ldots,4\),
+at \(Z_0=(4,1,-3,-3,1)\). We put \(F_j=F_{j,k_j}\).
+\[
+\begin{array}{c|l|c|l|l}
+ j&A_j& k_j &F_j & \text{slacks}\\ \hline
+ 1&(1,-2,0,2,-1)&1&(2,-1,1,-2,0)&(5,0,25,10,10)\\
+ 2&(-1,-2,2,1,0)&2&(1,0,-1,-2,2)&(15,10,0,5,20)\\
+ 3&(-1,0,1,2,-2)&2&(1,2,-2,-1,0)&(15,10,0,5,20)\\
+ 4&(1,-1,2,0,-2)&1&(2,0,-2,1,-1)&(5,0,25,10,10)
+\end{array}
+\]
+There are just four zero slacks, and the four corresponding
+linear forms \(Z\mapsto F_j\cdot Z\) are independent on \(E\):
+in the coordinates \(Z_5=-Z_1-Z_2-Z_3-Z_4\) their matrix has
+determinant 125.
+
+Let \(\epsilon=1-s/D\) and choose the skew map on \(E\)
+\[
+ BX=(A_1\cdot X)F_1-(F_1\cdot X)A_1 .
+\]
+For \(\tau\) in a small fixed interval about zero, put
+\[
+ q_j(\epsilon,\tau)=
+ \tfrac15(1-\epsilon)\exp(\epsilon\tau B)A_j,
+ \qquad 0\le j\le4 .
+\]
+For all sufficiently small \(\epsilon>0\), these still give an
+exact-\(s\) clique with \(q_0=0\).
+To see the uniformity in \(\tau\), take a ball \(B_E(0,\eta)\)
+inside \(W\). For any original edge vector \(v\in W\), the ball
+\(B_E((1-\epsilon)v,\epsilon\eta)\) is contained in \(W\)
+by convexity. The rotation moves its center by at most
+\(\epsilon|\tau|\|B\|\abs{v}\), strictly less than
+\(\epsilon\eta\) for small enough \(|\tau|\); here \(\|B\|\)
+is the Euclidean operator norm. Thus every rotated edge vector
+remains inside \(W\) and has quotient length \(s\).
+
+Seek the second apex in the form \(y=\epsilon Z/5\). Define
+\[
+ C_j(\epsilon,\tau)
+ =\frac{(1-\epsilon)\exp(\epsilon\tau B)A_j-A_j}{\epsilon},
+ \qquad C_j(0,\tau)=-A_j+\tau BA_j .
+\]
+This is analytic across \(\epsilon=0\). The lift of \(q_j-y\)
+obtained by subtracting \(\lambda_{j,k}\) is
+\(\big(F_{j,k}+\epsilon(C_j-Z)\big)/5\).
+Its squared norm minus \(s^2\) equals
+\((2\epsilon/25)\Phi_{j,k}(\epsilon,\tau,Z)\), where
+\[
+ \Phi_{j,k}(\epsilon,\tau,Z)=
+ F_{j,k}\cdot(C_j-Z)+10+
+ \tfrac{\epsilon}{2}\bigl(\abs{C_j-Z}^2-10\bigr).
+\]
+At \((0,0,Z_0)\) these are exactly the tabulated slacks.
+The derivative in \(Z\) of the four selected equations has
+rows \(-F_j\), so the implicit function theorem supplies an
+analytic \(Z(\epsilon,\tau)\) through \((0,0,Z_0)\)
+with \(\Phi_{j,k_j}=0\) for all \(j\). In a sufficiently small
+neighborhood, the other sixteen slacks stay positive, and
+the originally nonnearest lifts stay longer than \(s\) by
+the positive gap. Thus \(y(\epsilon,\tau)=\epsilon Z(\epsilon,\tau)/5\)
+is exactly distance \(s\) from all four anchors for \(\epsilon>0\)
+small. It is distinct from 0 in the quotient since \(Z_0\ne0\)
+and \(y\to0\). No edge between the two apices is prescribed.
+
+The four anchors form a clique. In any proper 5-coloring
+they occupy four distinct colors, so the two apices must have
+the same color. This is the shared-face implication of
+Raiskii~\cite{raiskii}. The point here is that the two apices
+are separated by only \(O(D-s)\) and the difference moves
+while every prescribed edge stays at distance exactly \(s\):
+they use distinct nearest lifts (Figure~\ref{fig:dual-a4-gadget}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=.95cm,font=\small]
+  \filldraw[fill=blue!5,draw=blue!45!black,rounded corners=5pt]
+    (-.82,-.84) rectangle (.82,.91);
+  \coordinate (x) at (-2.32,0);
+  \coordinate (y) at (2.32,0);
+  \foreach \a/\u/\v in {1/-.54/.48,2/.54/.48,3/.54/-.42,4/-.54/-.42}
+    {\coordinate (q\a) at (\u,\v);}
+  \foreach \a in {1,2,3,4}
+    {\draw[blue!50,thin] (x)--(q\a);
+     \draw[orange!63!black,thin] (y)--(q\a);}
+  \foreach \a/\b in {1/2,1/3,1/4,2/3,2/4,3/4}
+    {\draw[gray!65!black,thin] (q\a)--(q\b);}
+  \foreach \a in {1,2,3,4}
+    {\fill[black!80] (q\a) circle[radius=.041];}
+  \fill[blue!62!black] (x) circle[radius=.061];
+  \fill[orange!80!black] (y) circle[radius=.061];
+  \node[left=3pt] at (x) {\(0\)};
+  \node[right=3pt] at (y) {\(\overline{y(\epsilon,\tau)}\)};
+  \node at (0,1.22) {four common neighbors};
+\end{tikzpicture}
+\caption{The shared tetrahedron, shown schematically. Every drawn edge
+has quotient length \(s\). The two apices must have the same color
+in a 5-coloring. Changing the nearest lattice lifts for the orange
+edges lets the second apex move at scale \(D-s\).}
+\label{fig:dual-a4-gadget}
+\end{figure}
+
+\subsection{A uniform chain of exact-distance constraints}
+
+Differentiate the four selected equations at \(\epsilon=\tau=0\).
+The vector \(u=\partial_\tau Z(0,0)\) satisfies
+\(F_j\cdot u=F_j\cdot BA_j\). In particular,
+\(F_1\cdot BA_1=100\), since \(A_1,F_1\) are orthogonal
+and both have squared norm 10. Thus \(u\ne0\). The span of
+its coordinate permutations is all of \(E\): subtracting
+the image under a transposition of two unequal entries
+gives a nonzero multiple of \(e_i-e_j\). Fix coordinate
+permutations \(P_1,\ldots,P_4\) for which \(P_i u\) are
+independent. They are isometries of the quotient; they need
+not preserve a coloring.
+
+Define the normalized map into \(E\)
+\[
+ \Psi_\epsilon(t_1,\ldots,t_4)=
+ \tfrac15\sum_{i=1}^4 P_i\bigl(Z(\epsilon,t_i)-Z(\epsilon,0)\bigr).
+\]
+It is analytic at \(\epsilon=0\), vanishes at \(t=0\),
+and its parameter derivative there at \(\epsilon=0\) has
+columns \(P_i u/5\). Applying the inverse function theorem
+to \((\epsilon,t)\mapsto(\epsilon,\Psi_\epsilon(t))\)
+gives a ball of fixed radius \(b>0\) about zero in the
+image of the allowed parameter box for every sufficiently
+small \(\epsilon>0\). After multiplying by \(\epsilon\),
+any displacement of norm less than \(b\epsilon\) in \(E\)
+is a sum of eight signed displacements furnished by the
+gadgets: \(P_i y(\epsilon,t_i)\) and \(-P_i y(\epsilon,0)\).
+Projection, translation and reversal of the gadgets therefore
+force equality across each such small displacement with at
+most eight six-vertex copies.
+
+Finally, join 0 to \((1-\epsilon)A_1/5\) in \(E\) by
+\(O(1/\epsilon)\) equal steps of norm less than \(b\epsilon\),
+and project to the torus. Include the equality gadgets along
+these steps and the exact-\(s\) edge joining the two endpoints.
+A proper 5-coloring of this finite graph would assign equal
+colors to those endpoints. This proves the \(O(D/(D-s))\)
+upper bound with every edge exactly at \(s\), completing
+Theorem~\ref{thm:dual-a4}.
+
+\section{Eight colors on the dual \texorpdfstring{\(A_6^*\)}{A6*} torus}
+\label{sec:dual-a6}
+
+Let \(E=\{x\in\R^7:\sum_{c=0}^6x_c=0\}\) and let \(P_E\) denote
+orthogonal projection onto \(E\). We consider the continuous flat
+torus \(T=E/A_6^*\), where \(A_6^*=P_E\Z^7\). The argument in
+rank four started by shrinking a regular simplex whose edges were
+all shortest representatives in the quotient. In rank six no such
+lift of a seven-point diameter clique exists. Instead, we choose a
+shortest representative \emph{for each edge}. This lets us keep the
+clique equilateral in the quotient while moving a second vertex
+joined to six of its vertices.
+
+\begin{theorem}\label{thm:dual-a6}
+The diameter of \(T\) is \(D=2/\sqrt7\), and
+\(\omega(G_D(T))=\chi(G_D(T))=7\). There is \(s_0<D\) such that,
+whenever \(s_0<s<D\) and \(s\le t\le D\),
+\[
+ \omega(G_{[s,t]}(T))=7,\qquad \chi(G_{[s,t]}(T))=8.
+\]
+Both chromatic upper bounds admit Borel colorings. The minimum
+order of a finite subgraph of \(G_{[s,t]}(T)\) that is not
+7-colorable is \(\Theta(D/(D-s))\), uniformly in \(t\). Even when
+\(t>s\), the upper bound is attained in order using only edges
+of length exactly \(s\).
+\end{theorem}
+
+\subsection{The diameter clique and its lifts}
+
+Index coordinates by \(c=0,\ldots,6\) and put \(h_c=(c-3)/7\).
+The Voronoi vertices are the permutations of \(h\)
+\cite[\S3.1.3]{ssw}; their squared norm is \(4/7\). Their classes
+are all the diameter displacements and belong to the finite subgroup
+\(T[7]=\{x:7x=0\}\). For \(1\le k\le6\), the nearest lifts of
+\(k\bar h\) are the seven vectors \(f_{k,b}/7\), with
+\[
+  f_{k,b}(c)=\bigl((kc+b+3)\bmod 7\bigr)-3,\qquad 0\le b\le6 ,
+\]
+where the remainder lies in \(\{0,\ldots,6\}\). Indeed, each
+\(f_{k,b}\) is a permutation of \((-3,-2,\ldots,3)\), since 7 is
+prime. Its residue vector differs from \(7kh\) by a common
+diagonal residue, so \(f_{k,b}/7\) and \(kh\) represent the same
+class. Conversely a shortest representative must be a Voronoi
+vertex; the diagonal residue determines that representative uniquely.
+Thus the seven points \(i\bar h\), \(0\le i\le6\), form a diameter
+clique.
+
+The character \(x\mapsto x_0-x_1\bmod 1\) sends every diameter
+displacement to circle distance at least \(1/7\) from zero.
+Seven equal half-open arcs give the upper bound at \(D\); by
+compactness, eight suffice on every band sufficiently near \(D\).
+For the lower bound on witness size, \eqref{eq:walk-local} places
+every band increment within \(C(D-s)\) of a diameter displacement.
+As in Section~\ref{sec:dual-a4}, round the oriented increments in
+a finite graph to these elements of \(T[7]\). On \(m\) vertices
+the rounded fundamental cycles have norm at most \(mC(D-s)\).
+If this is smaller than the shortest nonzero norm in \(T[7]\),
+all these cycles close and the rounded increments give a homomorphism
+to \(G_D(T)\). In particular no eight vertices form a clique for
+\(s\) sufficiently near \(D\). It remains to construct seven
+equidistant points and a finite obstruction to seven colors at
+the single distance \(s\).
+
+Here is why a single choice of Euclidean lifts cannot give the
+seven-clique. More generally, suppose \(k\) points of the dual type-\(A\)
+torus in dimension \(N-1\), \(N=2m+1\ge3\), have lifts that realize
+every pairwise distance as the diameter. Subtract the first lift
+and scale all coordinates by \(N\). The difference of any two
+resulting rows \((a_{ic})_c\) is a permutation of the integers
+\(-m,\ldots,m\). This is an integer perfect difference matrix
+condition, not just one on residues; see Ge, Miao and Sun~\cite{ge-miao-sun}.
+For \(\theta=3\pi/N\), the sum of \(e^{\mathrm i\theta r}\) over
+these integers is \(-1/\sin(\theta/2)\). Expanding the squared
+moduli gives
+\[
+  0\le \sum_c\left|\sum_i e^{\mathrm i\theta a_{ic}}\right|^2
+  = kN-\frac{k(k-1)}{\sin(\theta/2)} .
+\]
+Thus \(k\le1+N\sin(3\pi/(2N))<1+3\pi/2<6\). The obstruction is
+to simultaneous shortest lifts, not to the seven-clique on the quotient.
+
+\subsection{A certificate with a separate representative for each edge}
+\label{sec:dual-a6-contacts}
+
+Write \(\epsilon=(D^2-s^2)/6\). Look for clique vertices
+\(x_i=\overline{ih+\epsilon u_i}\), with \(u_i\in E,\ u_0=0\),
+and a second apex \(y=\overline{\epsilon z}\) joined to
+\(x_1,\ldots,x_6\). For the edge \(x_ix_j\), \(i<j\), choose
+one of the seven vectors \(f=f_{j-i,b}\) and put \(a=u_j-u_i\).
+Its representative \(f/7+\epsilon a\) has squared length minus
+\(s^2\) equal to \(2\epsilon\Phi_f(a,\epsilon)/7\), where
+\begin{equation}\label{eq:dual-a6-contact}
+ \Phi_f(a,\epsilon)=21+f\cdot a+\tfrac72\epsilon\abs{a}^2 .
+\end{equation}
+For an edge \(yx_i\), use \(f=f_{i,b}\) and \(a=u_i-z\).
+We need one zero and six positive values on each edge. At
+\(\epsilon=0\), this is a finite collection of integer tests.
+
+Let \(V=(-2,-1,0,-4,0,0,0)\), and let \(P\) shift coordinates by
+\((Pv)_c=v_{c+1\bmod 7}\). Put
+\[
+ U_i=P^i V-V,\qquad Z=(3,0,-3,5,-6,-2,3).
+\]
+At \(u_i=U_i,\ z=Z\), the table gives the unique index \(b\)
+at which \(21+f\cdot a=0\). Row \(i\) gives the indices for
+\(x_ix_j\), and the last row gives those for \(yx_j\).
+\[
+\begin{array}{c|rrrrrr}
+ &j=1&2&3&4&5&6\\ \hline
+ i=0&1&5&2&0&6&0\\
+ 1&&2&0&5&4&4\\
+ 2&&&3&2&1&1\\
+ 3&&&&4&4&4\\
+ 4&&&&&5&6\\
+ 5&&&&&&6\\ \hline
+ y&0&3&6&5&6&2
+\end{array}
+\]
+Direct substitution in \eqref{eq:dual-a6-contact} gives at least
+7 for every unselected value at \(\epsilon=0\). For example,
+as \(b\) runs from 0 to 6 the slacks divided by seven are
+\((4,0,4,3,2,4,4)\) for \(x_0x_1\) and
+\((0,1,2,1,3,8,6)\) for \(yx_1\). These strict inequalities,
+rather than just equalities of candidate edge lengths, ensure
+that the selected representatives realize the torus metric.
+Figure~\ref{fig:dual-a6-contacts} compares the two apex rows.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.00cm,y=.73cm]
+  \node[anchor=east,text=black!75] at (.55,2.4) {Anchor};
+  \node[anchor=east,text=blue!65!black] at (.55,1.35) {First apex};
+  \node[anchor=east,text=orange!76!black] at (.55,.32) {Twin apex};
+  \foreach \k/\a/\b in {1/1/0,2/5/3,3/2/6,4/0/5,5/6/6,6/0/2}{
+    \pgfmathsetmacro{\xx}{1.05+(.73*(\k-1))}
+    \begin{scope}[shift={(\xx,0)}]
+      \node[text=black!75] at (0,2.4) {\(\k\)};
+      \path[draw=blue!39,fill=blue!7,rounded corners=2pt]
+        (-.29,.96) rectangle (.29,1.74);
+      \path[draw=orange!66!black,fill=orange!10,rounded corners=2pt]
+        (-.29,-.07) rectangle (.29,.71);
+      \node[text=blue!65!black] at (0,1.35) {\(\a\)};
+      \node[text=orange!76!black] at (0,.32) {\(\b\)};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Selected nearest-lift labels for the two edges to each common
+anchor. The labels differ at five anchors, even though the apices agree
+at the limiting diameter configuration.}
+\label{fig:dual-a6-contacts}
+\end{figure}
+
+For clarity, we specify two small rank tests. Represent \(v\in E\)
+by \(v_0,\ldots,v_5\), so the row for \(f\cdot v\) becomes
+\(\widehat f=(f_0-f_6,\ldots,f_5-f_6)\). Form a matrix \(A\)
+with 21 rows in lexicographic order on \((i,j)\), and six consecutive
+blocks of six columns for \(u_1,\ldots,u_6\). Its edge row puts
+\(+\widehat f\) in block \(j\) and \(-\widehat f\) in block \(i\)
+if \(i\ne0\), with zeros elsewhere. In the successive blocks retain
+the coordinates \(01234,\ 01234,\ 01235,\ 023,\ 02,\ 0\), where
+each string lists the coordinate indices in increasing order,
+starting at zero. Write \(J\) for these 21 columns and \(A_J\)
+for the resulting square matrix. Let \(B\) have as its six rows
+the \(\widehat f\) for the last row of the table, in increasing
+order of \(j\). Direct elimination gives \(\det A_J\equiv78\)
+and \(\det B\equiv41\)
+modulo 101. Thus \(A\) is surjective and \(B\) invertible. Define
+\(q=(q_1,\ldots,q_6)\) and \(w\in E\) by
+\[
+  q_1=(0,-1,0,-1,0,1,1),\qquad q_2=\cdots=q_6=0,\qquad
+  w=(0,-1,-1,0,1,0,1).
+\]
+In the six-coordinate representation \(Aq=0\). For every selected
+second-apex vector \(f=f_{i,b}\), one checks \(f\cdot q_i=f\cdot w\);
+these common values are \((-7,0,0,0,0,0)\) in order of \(i\).
+
+Hold all clique variables outside \(J\) at their values in
+\(U+\tau q\). The implicit function theorem applied to the selected
+21 equations solves for the remaining variables near
+\(\epsilon=\tau=0\), giving analytic \(u(\epsilon,\tau)\). At
+\(\epsilon=0\) the system is linear and its solution is
+\(u(0,\tau)=U+\tau q\). The six second-apex equations now determine
+\(z(\epsilon,\tau)\) through \(z(0,0)=Z\), since their derivative
+in \(z\) is \(-B\). Differentiating gives
+\(\partial_\tau z(0,0)=w\ne0\). By continuity, every unselected
+slack stays positive in a fixed neighborhood. All representatives
+not among the original seven were separated from \(D\) by a positive
+gap, by discreteness; they remain longer than \(s\). Thus for small
+\(\epsilon>0\) the points \(x_0,\ldots,x_6\) form an exact-\(s\) clique,
+and \(y\) is exactly distance \(s\) from \(x_1,\ldots,x_6\), with \(y\ne x_0\) since \(Z\ne0\).
+
+\subsection{From a moving apex to an eight-color witness}
+
+The six common neighbors form a clique. In any 7-coloring they
+use six different colors, so \(x_0=0\) and \(y\) must have the
+same remaining color. This also holds for every translated or
+permuted copy of the configuration. The coordinate permutations
+of \(w\ne0\) span \(E\): subtract two permutations interchanging
+unequal entries to obtain a nonzero multiple of a coordinate
+difference, then permute again. Choose six permutations \(P_j\)
+such that \(P_jw\) are independent. The map
+\[
+ (\tau_1,\ldots,\tau_6)\longmapsto
+ \sum_{j=1}^{6}P_j\bigl(z(\epsilon,\tau_j)-z(\epsilon,0)\bigr)
+\]
+vanishes at zero and, at \(\epsilon=0\), its derivative there has
+columns \(P_jw\). Carrying \(\epsilon\) as a parameter in the inverse
+function theorem gives a fixed ball around zero in its image for
+all small \(\epsilon>0\). After multiplying by \(\epsilon\), each
+vector of norm less than \(c\epsilon\), for some \(c>0\), therefore
+joins equally colored endpoints by at most twelve translated, signed
+copies of the eight-vertex configuration. The equality is forced by
+the copies themselves and does not assume the coloring has any symmetry.
+
+Subdivide a shortest segment from \(x_0\) to \(x_1(\epsilon,0)\)
+into \(O(1/\epsilon)\) such steps. The union of the corresponding
+copies and the closing edge \(x_0x_1\) cannot be 7-colored, because
+the steps force equality at the ends of that edge. Every edge used
+has length exactly \(s\). Since \(\epsilon=(D+s)(D-s)/6\) and \(D\)
+is fixed, this completes the proof of Theorem~\ref{thm:dual-a6}.
+
+The linearized edge rows with specified lattice representatives are
+classical in fixed-torus rigidity~\cite[\S4.4]{ross}. In a different
+setting, Cherkashin and Voronov~\cite[Theorems~5.1--5.2]{cherkashin-voronov}
+use full row rank to preserve finite chromatic witnesses on a perturbed
+sphere. The finite-net argument of Mart\'inez-Figueroa~\cite{martinez}
+applies to the full upper band here, just as in rank four, but does not
+prescribe a single distance. The feature used here is that strict
+first-order inequalities select genuine shortest representatives at
+a nonsmooth diameter configuration. A surjective clique system and
+an invertible second-apex system allow continuation; a clique flex
+seen by the second apex and a spanning orbit of its velocity give
+the small ball of forced equalities. The torsion lower bound and the
+character coloring are separate ingredients. Nothing in the rank
+tests supplies such configurations for every quotient by \(A_{p-1}^*\)
+with \(p\) prime.
+
+\section{Producing exact-distance obstructions by taking products}
+\label{sec:product-shell}
+
+Taking products gives two ways to arrange the equal distances
+needed for a moving apex. In the first construction we use
+opposite perturbations in two copies of a torus so that their
+linear contributions to the squared edge lengths cancel. On
+two copies of the dual type-\(A\) quotient, reciprocal labels
+instead make those contributions sum to the same value on
+every edge.
+
+All products in this section carry the Euclidean product metric.
+In particular, \(T^m\) means the continuous torus
+\(E^m/\Lambda^m\) with the distance obtained by summing the squares
+of the factor distances and then taking the square root.
+
+\begin{theorem}\label{thm:diameter-clique-power}
+Let \(T\) be a positive-dimensional Euclidean flat torus with
+a diameter clique of size \(k\ge2\). Put \(Y=T^{2k!}\) and write
+\(D_Y\) for its diameter. For every \(s<D_Y\) sufficiently
+close to \(D_Y\), the graph \(G_s(Y)\) contains a \(k\)-clique
+and a finite subgraph that is not \(k\)-colorable, with
+\(O(D_Y/(D_Y-s))\) vertices. The same lower bounds hold on every
+band \([s,t]\) with \(s\le t\le D_Y\).
+\end{theorem}
+
+For the diameter graphs, projection onto a factor and the diagonal
+embedding give homomorphisms in opposite directions between \(G_{D_Y}(Y)\)
+and the diameter graph of \(T\); in particular their chromatic
+numbers agree. Theorem~\ref{thm:diameter-clique-power} gives a jump
+when that common number is \(k\). It does not assert an upper
+bound of \(k+1\) for a general torus power. The following family
+has such an upper bound and a matching lower bound on witness size.
+
+\begin{theorem}\label{thm:dual-prime-powers}
+For an odd prime \(p\), let
+\(H_p=\{x\in\R^p:\sum_c x_c=0\}\) and let \(A_{p-1}^*\) be
+the orthogonal projection of \(\Z^p\) onto \(H_p\). The torus
+\[
+  Y_p=(H_p/A_{p-1}^*)^2
+\]
+has dimension \(2(p-1)\) and squared diameter \(R^2=(p^2-1)/(6p)\).
+At the diameter, \(\omega(G_R(Y_p))=\chi(G_R(Y_p))=p\).
+For \(s<R\) sufficiently close to \(R\) and all \(s\le t\le R\),
+\[
+  \omega(G_{[s,t]}(Y_p))=p,\qquad
+  \chi(G_{[s,t]}(Y_p))=p+1 .
+\]
+The indicated chromatic upper bounds admit Borel colorings.
+The minimum order of a finite subgraph of \(G_{[s,t]}(Y_p)\)
+that is not \(p\)-colorable is \(\Theta(R/(R-s))\), uniformly
+in \(t\), and the upper bound uses only edges of length \(s\).
+The near-diameter threshold and implied constants may depend on \(p\).
+\end{theorem}
+
+The family realizes the jump from \(p\) to \(p+1\) for unbounded
+\(p\) in dimension linear in \(p\). This is a result for the
+product, not a determination of the near-diameter chromatic number
+of an individual \(H_p/A_{p-1}^*\) for primes \(p\ge11\).
+
+\subsection{Opening a shortest-lift chamber}
+
+Suppose \(a\in T=E/\Lambda\) is at distance \(R=\operatorname{diam}T\)
+from zero. Fix a representative of \(a\) and let \(F\) be the
+finite set of its shortest lattice representatives. If \(v\in E\)
+is nonzero and the values \(g\cdot v\), \(g\in F\), are distinct,
+let \(g_0\) be their minimizer. For \(u>0\) small and
+\(\abs{\xi}\le b u\) with some \(b>0\), the unique shortest
+representative of \(a+\overline{uv+\xi}\) is \(g_0+uv+\xi\).
+Indeed, for \(g\in F\setminus\{g_0\}\) the squared-length gap is
+\(2(g-g_0)\cdot(uv+\xi)>0\) for small enough \(b\).
+All other lifts have an initial positive gap, by discreteness of
+\(\Lambda\), which survives these perturbations. Also \(g_0\cdot v<0\):
+otherwise \(\abs{g_0+uv}^2\) would exceed \(R^2\) for small \(u>0\).
+Thus the squared distance at \(\xi=0\) has strictly negative
+right derivative, and the same branch remains shortest throughout
+a ball of radius proportional to \(u\).
+
+\subsection{A pair of opposite perturbations}
+\label{sec:product-doubling}
+
+Let \(X=E/\Lambda\) have diameter \(R\) and dimension at least
+\(\max\{2,k-1\}\). Suppose there are \(k\) points \(x_i(u)\),
+\(0\le i<k\), for all small \(u>0\), with common pair distance
+\(r(u)\). Assume that \(r\) extends smoothly to zero with
+\(r(0)=R\), \(r'(0)<0\), and that every edge increment has a
+shortest representative \(g_{ij}(u)\) which stays shortest after
+adding any lift vector of norm at most \(bu\), with a single
+\(b>0\). We show that the conclusion of
+Theorem~\ref{thm:diameter-clique-power} holds on \(X^2\).
+
+Choose vertices \(v_0,\ldots,v_{k-1}\) of a regular simplex
+in \(E\) of side \(0<\ell<b\). Reflect \(v_0\) in the affine
+span of the other vertices to obtain \(v_0'\). For any
+orthogonal map \(Q\) of \(E\), in \(X^2\) use the points
+\[
+  y_i=\bigl(x_i+\overline{uQv_i},\,x_i-\overline{uQv_i}\bigr).
+\]
+On each edge the offset \(uQ(v_j-v_i)\) lies inside the
+shortest-lift chamber. In the two factors, the squared lengths add to
+\begin{equation}\label{eq:product-cancellation}
+ \abs{g_{ij}+uQ(v_j-v_i)}^2+
+ \abs{g_{ij}-uQ(v_j-v_i)}^2=2r(u)^2+2u^2\ell^2 .
+\end{equation}
+Replacing \(v_0\) by \(v_0'\) gives the same formula on each
+edge to a common neighbor. Thus there are two \(k\)-cliques
+with a shared \((k-1)\)-clique. The apices are distinct for small
+\(u>0\), since their displacement is small and nonzero in the
+lift space. The common edge distance \(s(u)\),
+the positive square root in \eqref{eq:product-cancellation},
+satisfies \(s(0)=\sqrt2 R\) and \(s'(0)=\sqrt2 r'(0)<0\).
+It takes every sufficiently large value \(s<\sqrt2R\), and
+\(u\) is comparable to \(\sqrt2R-s\). See Figure~\ref{fig:product-cancellation}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=.95cm,font=\small]
+  \coordinate (o) at (0,0);
+  \coordinate (g) at (3.15,.12);
+  \coordinate (p) at (4.11,1.08);
+  \coordinate (m) at (2.19,-.84);
+  \draw[blue!50, densely dashed] (m)--(p);
+  \draw[->,blue!72!black,thick] (o)--(p)
+    node[right=3pt] {\(g+ua\)};
+  \draw[->,orange!78!black,thick] (o)--(m)
+    node[right=3pt] {\(g-ua\)};
+  \draw[->,black!75] (o)--(g) node[right=3pt] {\(g\)};
+  \fill[black!75] (o) circle[radius=.037];
+  \node[anchor=south east,text=black!70] at (g) {\(ua\) offsets};
+\end{tikzpicture}
+\caption{One edge, drawn in its local Euclidean lift space. The
+shortest-lift margin lets the two factors use \(g+ua\) and \(g-ua\),
+so the linear terms in the two squared lengths cancel.}
+\label{fig:product-cancellation}
+\end{figure}
+
+In a proper \(k\)-coloring the two apices must have the same
+color. Their displacement lifts to \((u w,-u w)\), where
+\(w=Q(v_0'-v_0)\). As \(Q\) varies, \(w\) runs through the
+sphere of radius \(h=\abs{v_0'-v_0}>0\); \(Q\) need not
+preserve the lattice because it acts only on the small offsets.
+Negating the whole second torus coordinate is an isometry of
+\(X^2\), so the analogous displacements \((u w,u w)\) also force
+equality of colors. All these configurations may be translated.
+
+In dimension at least two the difference of two vectors of norm
+\(h\) can be any vector of norm at most \(2h\): take their midpoint
+perpendicular to the required difference. Decompose a small product
+displacement as
+\[
+  (a,b)=(z,z)+(w,-w),\qquad z=(a+b)/2,\quad w=(a-b)/2 .
+\]
+If \(\abs{(a,b)}\le2hu\), then both \(z\) and \(w\) have norm
+at most \(2hu\). Consequently one can force equality across
+any such displacement with at most four translated copies of the
+two-clique configuration. Subdivide a shortest geodesic between
+the ends of a chosen exact-\(s\) edge into \(O(R/u)\) such steps.
+The union of the copies along the geodesic and the closing edge is
+not \(k\)-colorable. This is a finite obstruction: it uses the
+translations as placements of its subgraphs, not as symmetries of
+an assumed coloring.
+
+\subsection{A power of an arbitrary diameter clique}
+
+To prove Theorem~\ref{thm:diameter-clique-power}, start from
+\(k\) diameter-clique vertices \(a_i\) of \(T\). For each unordered
+pair choose its orientation and choose lift velocities \(w_i\)
+so that \(w_j-w_i\ne0\) and all scalar products of \(w_j-w_i\)
+with the original shortest representatives of \(a_j-a_i\) are
+distinct. Such a choice avoids finitely many proper linear
+subspaces of \(E^k\). The perturbed points
+\(a_i(u)=a_i+\overline{u w_i}\) then have a uniform shortest-lift
+margin of order \(u\) on every edge. Their squared distances are
+quadratics in \(u\) for small \(u>0\), all with negative linear term.
+
+In \(X=T^{k!}\), use the \(k\) points with components
+\[
+  x_i(u)=\bigl(a_{\pi(i)}(u)\bigr)_{\pi\in S_k},
+\]
+where \(S_k\) is the group of all permutations of the labels.
+For every \(i\ne j\), each unordered pair of original labels
+occurs the same number of times in the sum of squared factor
+distances. The resulting distance \(r(u)\) is therefore common to
+all edges, with \(r(0)=\operatorname{diam}X\) and \(r'(0)<0\).
+The product keeps the shortest-lift margin: the norm of a
+perturbation in any one factor is bounded by the full product norm.
+Since \(\dim X\ge\max\{2,k-1\}\), the two-copy construction applies
+and proves the theorem.
+
+\subsection{Reciprocal labels for two dual factors}
+\label{sec:two-dual-copies}
+
+Alon~\cite[\S2.1]{alon-equitor} obtains equilateral sets in powers
+of the circle by averaging over unsigned nonzero residues.
+The same unsigned distance vectors appear in the cyclic configurations
+of Bilyk, Nagel and Ruohoniemi~\cite[Theorem~2.8]{bilyk-nagel-ruohoniemi},
+and Guo~\cite{guo-equilateral} treats large equilateral subgroups
+on the cube torus. Here we do not average over multiplier factors.
+The reciprocal labels select the correct nearest lifts
+in two copies, where the equal-distance anchors can be shared by
+both apices.
+
+Let \(p=2m+1\), put \(T=H_p/A_{p-1}^*\), and write
+\(D=\operatorname{diam}T\), so \(R=\sqrt2D\). The diameter
+displacements in \(T\) are the classes of the permutations of
+\(h_c=(c-m)/p\), \(c=0,\ldots,p-1\). This gives
+\(D^2=(p^2-1)/(12p)\). For \(k\not\equiv0\bmod p\) all the
+nearest lifts of \(k\bar h\) are \(f_{k,b}/p\), where
+\[
+  f_{k,b}(c)=\bigl((kc+b+m)\bmod p\bigr)-m,
+  \qquad 0\le b<p .
+\]
+Indeed, these are permutohedral vertices because their coordinates
+cover the centered residue interval. Conversely, every shortest
+lift is such a vertex, with residues prescribed up to a common
+diagonal residue. All the classes are \(p\)-torsion.
+
+In the proof below \(p\ge5\); the case \(p=3\) uses the triangular
+torus. Set \(b_i=e_i-\mathbf 1/p\), where \(\mathbf 1\) is
+the all-ones vector. Let \(c_j=j^{-1}\) in \(\Z/p\Z\) for
+\(1\le j<p\), and take the anchors
+\[
+ X_j=(\overline{jh+u b_{c_j}},\,\overline{jh-u b_{c_j}})
+\]
+for \(u>0\) small. On the edge from \(X_i\) to \(X_j\),
+\(k=j-i\ne0\), the two factors select the minimum and the
+negative of the maximum, respectively, of
+\[
+  f_{k,b}\cdot(b_{c_j}-b_{c_i})
+   = f_{k,b}(c_j)-f_{k,b}(c_i).
+\]
+As \(b\) varies, this difference takes the two integer representatives
+of \(k(c_j-c_i)\bmod p\) of absolute value less than \(p\):
+the residue is nonzero, and the coordinate \(f_{k,b}(c_i)\)
+visits the whole centered interval. The two representatives
+differ by \(p\), and \(\abs{b_{c_j}-b_{c_i}}^2=2\). Hence
+\begin{equation}\label{eq:two-dual-radius}
+  d(X_i,X_j)^2=2D^2-2u+4u^2=:s(u)^2 .
+\end{equation}
+All other lattice lifts have a fixed initial gap and do not
+interfere for small \(u\). In particular \(s(u)\) takes every
+sufficiently large value below \(R\), with \(u\) comparable
+to \(R-s(u)\).
+
+We seek a first apex \(X_0=(\overline{u\alpha b_0},\,
+\overline{-u\beta b_0})\), with \(\beta=1/2\) fixed and
+\(\alpha\) to be determined. For \(0<\gamma<1\) the vector
+\(d_j(\gamma)=b_{c_j}-\gamma b_0\) has exactly one positive
+coordinate, at \(c_j\). As the branch label \(b\) increases
+cyclically, \(f_{j,b}\) increases in each coordinate by 1
+except for one coordinate \(c\), where it increases by \(1-p\).
+Each coordinate wraps once, and the corresponding change in
+\(f_{j,b}\cdot d_j(\gamma)\) is \(-p(d_j(\gamma))_c\).
+There is exactly one decrease, at \(c=c_j\). Write \(F_j^+\)
+for the vector at the maximum immediately before it and \(F_j^-\)
+for the vector at the minimum immediately after it. Both choices
+are unique and independent of \(\gamma\). They satisfy
+\[
+   F_j^+-F_j^-=p b_{c_j},\qquad
+   F_j^+(c_j)=m,\quad F_j^-(c_j)=-m .
+\]
+The reciprocal label is used here: \(j c_j=1\bmod p\) implies
+that coordinate zero is one residue below coordinate \(c_j\).
+Hence \(F_j^+(0)=m-1\) and \(F_j^-(0)=m\).
+
+The two factors use \(F_j^-\) and \(F_j^+\), respectively, for the
+edge from the apex to anchor \(j\). The sum of their inner products before division by \(p\) is
+\[
+ F_j^-\cdot d_j(\alpha)-F_j^+\cdot d_j(\beta)
+     =-2m-m\alpha+(m-1)\beta .
+\]
+Also \(B(\gamma)=\abs{d_j(\gamma)}^2\) is independent of \(j\).
+Making the squared apex-to-anchor distances equal to
+\eqref{eq:two-dual-radius} and dividing the difference by \(u\)
+therefore gives the scalar equation
+\begin{equation}\label{eq:two-dual-apex}
+ \tfrac2p\bigl(1-m\alpha+(m-1)\beta\bigr)
+        +u\bigl(B(\alpha)+B(\beta)-4\bigr)=0 .
+\end{equation}
+At \(u=0\) the solution \(\alpha=(m+1)/(2m)\) lies strictly
+between 0 and 1, and the derivative in \(\alpha\) is \(-2m/p\).
+The implicit function theorem supplies \(\alpha(u)\) with
+the same strict bounds. The apex and anchors now form a
+\(p\)-clique at exactly \(s(u)\). The selected apex lifts stay
+shortest on moving the apex by \(u z\) for \(z\) in a fixed
+small ball: the squared-length gap to each alternative original
+contact has a positive coefficient of \(u\), and all other lifts
+are initially longer. The anchors stay fixed, so ties on their mutual
+edges do not matter.
+
+\subsection{Moving the apex and forcing an extra color}
+\label{sec:two-dual-twin}
+
+Let \(\lambda_j(u)\in H_p^2\) be the shortest lift of the edge
+from \(X_0\) to \(X_j\), continued analytically to \(u=0\)
+using its selected branch. A second apex \(X_0+\overline{u z}\)
+has the same edges, within the prescribed small ball, precisely
+when
+\begin{equation}\label{eq:two-dual-twin}
+  -2\lambda_j(u)\cdot z+u\abs{z}^2=0,\qquad 1\le j<p.
+\end{equation}
+On the space \(L=\{(v,-v):v\in H_p\}\) the form
+\(\lambda_j(0)\cdot(v,-v)\) is \(-b_{c_j}\cdot v=-v_{c_j}\).
+These forms constitute a basis of \(L^*\), since the indices
+\(c_j\) run through all nonzero coordinates. Their common
+kernel on \(H_p^2\) has dimension \(p-1\). Choose a nonzero
+\(w\) in it. Set \(z=\tau w+\zeta\) with \(\zeta\in L\);
+the implicit function theorem determines \(\zeta\) in
+\eqref{eq:two-dual-twin} near \(u=\tau=0\), giving
+\(z(u,0)=0\) and \(z(0,\tau)=\tau w\).
+
+As before, the common \((p-1)\)-clique forces equality of
+colors between the two apices in any \(p\)-coloring. The orbit
+of \(w\) under coordinate permutations within factors, sign
+changes of individual factors and the factor swap spans
+\(H_p^2\). Subtracting the sign-changed image isolates a
+nonzero block; coordinate transpositions generate all
+coordinate differences there, and swapping gives the other
+block. Choose \(2(p-1)\) such transformations \(Q_i\) with
+\(Q_iw\) independent. The inverse function theorem with the
+parameter \(u\), applied to
+\[
+  (\tau_i)_i\longmapsto\sum_i Q_i z(u,\tau_i),
+\]
+shows that this map covers a fixed ball around zero for all
+small \(u>0\). Thus after scaling by \(u\), each displacement
+in a ball of radius proportional to \(u\) is a sum of a
+bounded number of same-color displacements. The translated
+copies along a shortest geodesic between the ends of an
+exact-\(s\) edge, together with that edge, give a finite
+obstruction of order \(O(R/(R-s))\) to \(p\) colors.
+
+For \(p=3\) the factor is the equilateral triangular torus.
+The exact-distance witness of Theorem~\ref{thm:size} embeds
+in the two factors via the diagonal, scaling distances by
+\(\sqrt2\). There is also an exact-\(s\) triangle on the diagonal:
+in one factor take the Euclidean lifts \(0,(1,0,-1)/3,(1,-1,0)/3\)
+and contract them by \(s/R\). Their original edge differences
+are Voronoi vertices, so contraction preserves shortestness.
+
+\subsection{Matching upper bounds and witness size}
+\label{sec:dual-product-bounds}
+
+The diagonal points \((i\bar h,i\bar h)\), \(0\le i<p\),
+give a \(p\)-clique at \(R\). For the upper bounds, project
+onto the first factor and then use the character
+\(x\mapsto x_0-x_1\bmod1\). Every diameter displacement of
+the product is diametral in each factor, so its character image
+has circle distance at least \(1/p\) from zero. By compactness,
+the circle distance is greater than \(1/(p+1)\) on all displacements
+sufficiently near \(R\). This gives both Borel colorings by
+equal half-open arcs.
+
+All diameter displacements of the product belong to its finite
+\(p\)-torsion subgroup. The estimate \eqref{eq:walk-local}
+and the rounding argument of Section~\ref{sec:dual-a4} apply:
+a finite band graph with \(M\) vertices maps into the diameter
+graph whenever \(M(R-s)\) is sufficiently small. Hence it is
+\(p\)-colorable. This gives the lower bound on witness size,
+uniformly in \(t\), and rules out \((p+1)\)-cliques for \(s\)
+sufficiently close to \(R\). This finishes
+Theorem~\ref{thm:dual-prime-powers}.
+
+For comparison, the earlier finite-net theorem of
+Mart\'inez-Figueroa~\cite{martinez} applies to the full upper band
+using the translations generated by \((\bar h,\bar h)\)
+on its closed geodesic, as in rank four. Such a band need not
+supply any edges at a prescribed length. The two-factor construction
+yields the same order of witness even for a single distance.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument, checked the cited scope, and drafted
+this note within OpenCombGeo. Separate GPT-6.2 Astra (Max reasoning) runs
+developed and independently checked the finite-witness and closed-geodesic
+results in dimension two. Separate GPT-6.2 Astra (Max reasoning) runs
+reconstructed and checked the \(D_4\) arguments. The fixed-length walk
+theorem, the primal type-\(A\) thresholds, and the exact-distance
+\(A_4^*\) result were developed and independently checked with
+GPT-6.2 Astra (Max reasoning).
+For \(A_6^*\), GPT-6.2 Astra (Max reasoning) developed the proof
+from a contact certificate and checked its integer calculations.
+OpenAI Dot used GPT-6.2 Astra (Max reasoning) to develop the
+product constructions and draft their proofs.
+Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{99}
+
+\bibitem{aarts}
+J.~M. Aarts, G.~A. Brouwer, R.~J. Fokkink, and J. Vermeer,
+\href{https://doi.org/10.1016/S0166-8641(01)00276-0}{Intersection
+properties for coverings of \(G\)-spaces},
+\emph{Topology Appl.} \textbf{125} (2002), 249--261.
+
+\bibitem{alon-equitor}
+N.~Alon, \href{https://web.math.princeton.edu/~nalon/PDFS/equitor.pdf}{Equilateral
+sets in the torus}, \emph{Acta Math. Hungar.}, to appear.
+
+\bibitem{boundary-sums}
+S.~Artstein-Avidan, T.~Falah, and B.~A.~Slomka,
+\href{https://doi.org/10.1142/S0219199723500566}{Boundary restricted
+Brunn--Minkowski inequalities}, \emph{Commun. Contemp. Math.}
+\textbf{26} (2024), 2350056.
+\href{https://arxiv.org/abs/2306.15293}{arXiv:2306.15293}.
+
+\bibitem{babson}
+E.~Babson and D.~N. Kozlov,
+\href{https://arxiv.org/abs/math/0310056}{Complexes of graph
+homomorphisms}, \emph{Israel J. Math.} \textbf{152} (2006), 285--312.
+
+\bibitem{bilyk-nagel-ruohoniemi}
+D.~Bilyk, N.~Nagel, and I.~Ruohoniemi,
+\href{https://arxiv.org/abs/2510.25442}{Minimizing point configurations for
+tensor product energies on the torus}, arXiv:2510.25442 (2025).
+
+\bibitem{cherkashin-voronov}
+D.~Cherkashin and V.~Voronov,
+\href{https://arxiv.org/abs/2611.38307}{Exact chromatic numbers of
+small spheres}, arXiv:2611.38307 (2026).
+
+\bibitem{ck}
+J.~Cervantes and M.~Krebs,
+\href{https://doi.org/10.2989/16073606.2026.2699341}{Chromatic numbers of
+Cayley graphs of abelian groups: cases of small dimension and rank},
+\emph{Quaest. Math.} \textbf{49} (2026), 1761--1788.
+\href{https://arxiv.org/abs/2303.06272}{arXiv:2303.06272}.
+
+\bibitem{costa}
+S.~I.~R. Costa, J.~E. Strapasson, M.~M.~S. Alves, and T.~B. Carlos,
+\href{https://doi.org/10.1016/j.laa.2009.08.040}{Circulant graphs and
+tessellations on flat tori}, \emph{Linear Algebra Appl.}
+\textbf{432} (2010), 369--382.
+
+\bibitem{dutour}
+M.~Dutour Sikir\'i\'c, D.~A. Madore, P.~Moustrou, and F.~Vallentin,
+\href{https://arxiv.org/abs/1907.09751}{Coloring the Voronoi tessellation
+of lattices}, \emph{J. London Math. Soc.} (2) \textbf{104} (2021), 1135--1171.
+
+\bibitem{star-sums}
+M.~Fradelizi, Z.~L\'angi, and A.~Zvavitch,
+\href{https://doi.org/10.1090/bproc/97}{Volume of the Minkowski sums of
+star-shaped sets}, \emph{Proc. Amer. Math. Soc. Ser. B} (2022).
+\href{https://arxiv.org/abs/1910.06146}{arXiv:1910.06146}.
+
+\bibitem{IM} M. Iridon and D. W. Matula, \href{https://doi.org/10.7155/jgaa.00058}{A 6-Regular Torus Graph Family with Applications to Cellular and Interconnection Networks}, Journal of Graph Algorithms and Applications \textbf{6} (2002), 373--404.
+\bibitem{galan}
+S.~Gal\'an,
+\href{https://raw.githubusercontent.com/decalion89/chromatic-number-of-the-plane/main/papers/winding/winding.tex}{Circular
+colourings of abelian Cayley graphs below four come from characters},
+preprint, October 2026.
+
+\bibitem{ge-miao-sun}
+G.~Ge, Y.~Miao, and X.~Sun,
+\href{https://doi.org/10.1002/jcd.20259}{Perfect difference families,
+perfect difference matrices, and related combinatorial structures},
+\emph{J. Combin. Des.} \textbf{18} (2010), 415--449.
+
+\bibitem{guo-equilateral}
+A.~Guo, \href{https://arxiv.org/abs/2612.17907}{Sharp asymptotics for
+equilateral subgroups of the \(\ell_1\) and \(\ell_2\) tori},
+arXiv:2612.17907 (2026).
+
+\bibitem{heuberger}
+C.~Heuberger,
+\href{https://doi.org/10.1016/S0012-365X(02)00685-4}{On planarity and
+colorability of circulant graphs}, \emph{Discrete Math.}
+\textbf{268} (2003), 153--169.
+
+\bibitem{koca}
+M.~Koca, N.~O.~Koca, A.~Al-Siyabi, and R.~Koc,
+\href{https://doi.org/10.1107/S2053273318007842}{Explicit construction
+of the Voronoi and Delaunay cells of \(W(A_n)\) and \(W(D_n)\) lattices
+and their facets}, \emph{Acta Crystallogr. A} \textbf{74} (2018), 499--511.
+
+\bibitem{martinez}
+F.~Mart\'inez-Figueroa,
+\href{https://doi.org/10.1007/s00454-024-00695-1}{Generalized Borsuk
+graphs}, \emph{Discrete Comput. Geom.} \textbf{72} (2024), 1377--1416.
+\href{https://arxiv.org/abs/2110.06453}{arXiv:2110.06453}.
+
+\bibitem{moser}
+L.~Moser and W.~Moser,
+\href{https://doi.org/10.1017/S0008439500025765}{Solution to Problem 10},
+\emph{Canad. Math. Bull.} \textbf{4} (1961), 187--189.
+
+\bibitem{parlier}
+H.~Parlier and C.~Petit,
+\href{https://arxiv.org/abs/1411.3565}{Chromatic numbers of hyperbolic
+surfaces}, \emph{Indiana Univ. Math. J.} \textbf{65} (2016), 1401--1423.
+
+\bibitem{raiskii}
+D.~E. Raiskii,
+\href{https://doi.org/10.1007/BF01093113}{Realization of all distances in
+a decomposition of the space \(\mathbb R^n\) into \(n+1\) parts},
+\emph{Math. Notes} \textbf{7} (1970), 194--196.
+
+\bibitem{ross}
+E.~Ross, \href{https://doi.org/10.55016/ojs/cdm.v9i1.62183}{The
+rigidity of periodic frameworks as graphs on a fixed torus},
+\emph{Contrib. Discrete Math.} \textbf{9} (2014), 11--45.
+\href{https://arxiv.org/abs/1202.6652}{arXiv:1202.6652}.
+
+\bibitem{ssw}
+M.~Schymura, I.~Seidel, and S.~Weltge,
+\href{https://doi.org/10.1007/s00454-023-00522-z}{Lifts for Voronoi
+cells of lattices}, \emph{Discrete Comput. Geom.} \textbf{70} (2023), 845--865.
+
+\bibitem{thomson}
+A.~Thomson and S.~Zhou,
+\href{https://arxiv.org/abs/1205.5877v3}{Frobenius circulant graphs
+of valency six, Eisenstein--Jacobi networks, and hexagonal meshes},
+\emph{European J. Combin.} \textbf{38} (2014), 61--78.
+\href{https://arxiv.org/pdf/1205.5877v3#page=10}{Example~2 in the
+arXiv version}.
+
+\bibitem{ulivelli}
+J.~Ulivelli,
+\href{https://doi.org/10.4153/S0008439521000904}{Generalization of
+Klain's theorem to Minkowski symmetrization of compact sets and related
+topics}, \emph{Canad. Math. Bull.} \textbf{66} (2023), 124--141.
+
+\bibitem{voight}
+J.~Voight, \href{https://doi.org/10.1007/978-3-030-56694-4}{Quaternion
+Algebras}, Graduate Texts in Mathematics \textbf{288}, Springer, 2021.
+
+\bibitem{vwz}
+F.~Vallentin, S.~Wei{\ss}bach, and M.~C. Zimmermann,
+\href{https://arxiv.org/abs/2407.03513}{The chromatic number of
+4-dimensional lattices}, \emph{Indag. Math.} (N.S.) \textbf{36}
+(2025), 988--1004.
+
+\bibitem{yeh}
+H.-G. Yeh and X.~Zhu,
+\href{https://doi.org/10.1016/S0012-365X(03)00242-5}{4-Colorable
+6-regular toroidal graphs}, \emph{Discrete Math.}
+\textbf{273} (2003), 261--274.
+
+\end{thebibliography}
+\end{document}
+

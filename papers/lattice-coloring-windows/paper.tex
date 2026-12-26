@@ -1,0 +1,1350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={When does a lattice proximity graph need only its clique number of colors?},pdfauthor={Alexander Tolmachev},pdfsubject={Combinatorial geometry}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert_P}
+\newcommand{\dd}{\delta_{\mathrm T}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\definecolor{ink}{rgb}{0.13,0.24,0.36}
+\definecolor{edge}{rgb}{0.05,0.43,0.35}
+\definecolor{lightink}{gray}{0.6}
+\pagestyle{plain}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}}
+\setlength{\parindent}{1.2em}
+\newcommand{\gridrow}[3]{\multiput(#1,#2)(1,0){#3}{\circle*{0.25}}}
+\title{When does a lattice proximity graph need only its clique number of colors?}
+\author{Alexander Tolmachev}
+\date{December 18, 2026 (revision 8)}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}\noindent
+Consider proximity graphs on finite unions of lattice translates, where two sites are adjacent at distances at most \(r\).
+For a norm ball with rational facet directions, equality of the chromatic and clique numbers at arbitrarily large radii characterizes translative tiling. A tile gives recurrent intervals of fixed positive width, robust under bounded perturbations.
+For irrationally rotated squares and products of identical such blocks, equality still recurs, but common witnesses have shrinking windows; the continued fraction of the slope gives the sharp subsequential exponent.
+For two or more translates of the square lattice with distinct projected phases, equality at integer coordinate thresholds is determined by the order of the phases. Precisely an affine order satisfying a divisor condition gives equality; all other orders have a positive fractional surplus bounded below independently of the integer cutoffs. In the equality cases every optimal palette is a coset partition, and there are exactly one or two such palettes. Four phases give sharper bounds and exact chromatic numbers when one coordinate cutoff is one. In higher dimensions the crossed examples give adjacent recurring bands of equality and of an additive surplus of order at least \(r^{d-2}\).
+For arbitrary norms, matching the centers of nearly optimal packings to lattice labels gives a near-surface error in the translative-packing estimate for the chromatic number. Without control on local density, there is no universal rate for the subleading error. Counts in coordinate cubes give sharp worst-case errors: a surface-order counting error permits a surface-times-logarithm coloring error, attained in a sheared maximum norm.
+For translated convex windows there is a sharp distinction: at the surface-order cubical endpoint, an axis-parallel box has surface-order error, and every other fixed convex body can have a surface-times-logarithm error. One sample realizes the sharp orders for all windows at every sufficiently large real scale. It gives sharp clique errors in every norm; the analogous chromatic conclusion is asserted only where it follows from the packing bound.
+\end{abstract}
+
+\section{The geometric question}
+Take the integer points in the plane with unit ball
+\begin{equation}\label{hex}
+ P_*=\{(x,y): |x|\le1,\ |y|\le1,\ |x+y|\le\sqrt2\}.
+\end{equation}
+This hexagon tiles the plane. Its edges have rational directions, but no rescaling makes all three displayed support values rational.
+If points within distance \(r\) must receive different colors, any set of diameter at most \(r\) gives a lower bound. Can that lower bound actually be attained? For example, we shall see that \(527\) colors are both sufficient and necessary throughout
+\(33/\sqrt2\le r<24\). The theorem shows why intervals like this recur.
+
+Choose coordinates in a basis of a full-rank lattice, so its points form \(\Z^d\), and let
+\(V=\bigcup_{j=1}^b(s_j+\Z^d)\) be a union of distinct cosets, \(1\le b<\infty\).
+Let \(P=-P\) be a compact polytope with nonempty interior. Its facets have
+\emph{rational directions} if we can write
+\begin{equation}\label{facets}
+ P=\{x:|\pair{a_i}{x}|\le h_i,\ 1\le i\le f\},\qquad
+ a_i\in\Z^d\text{ primitive},\ h_i>0 .
+\end{equation}
+Write \(\norm{x}=\max_i|\pair{a_i}{x}|/h_i\).
+For \(W\subset\R^d\), let \(G(W,r)\) have vertex set \(W\); two distinct vertices are adjacent exactly when \(\norm{x-y}\le r\). Its chromatic and clique numbers are denoted by \(\chi\) and \(\omega\).
+A \emph{displacement of size \(\rho\)} is a bijection \(F:V\to W\) with \(\sup_{x\in V}\norm{F(x)-x}\le\rho\). No regularity or periodicity of \(F\) is assumed.
+
+\begin{theorem}\label{main}
+Under \eqref{facets}, \(P\) tiles \(\R^d\) by translations if and only if
+\(\chi(G(V,r))=\omega(G(V,r))\) for arbitrarily large \(r\).
+More precisely:
+\begin{enumerate}
+\item If \(P\) tiles, there are \(\rho_0,\ell,H,R_0>0\) such that each
+\([R,R+H]\), \(R\ge R_0\), contains a closed interval \(J\) of length \(\ell\).
+There is a coloring and a clique in \(V\) of the same size, depending on \(J\), whose images under \emph{every} displacement of size \(\rho_0\) are a proper coloring and a clique of \(G(W,r)\) for every \(r\in J\).
+\item If \(P\) does not tile, then for every \(\rho<\infty\) there is \(R_\rho\) such that \(\chi(G(W,r))>\omega(G(W,r))\) for every displacement of size \(\rho\) and all \(r>R_\rho\).
+\end{enumerate}
+\end{theorem}
+
+This is an exact statement about a discrete sample. It is not a coloring result for a single forbidden distance in the whole space.
+For finite unions of planar lattice cosets in the Euclidean metric, McDiarmid and Reed \cite[Lemma~3 and Theorem~6]{MR} already round a packing basis to obtain a strict coloring (the cosets of one common sublattice) within \(O(r)\) colors of optimal; they also treat bounded displacement and find exact values for triangular graph powers. McDiarmid and M\"uller \cite{MM} identify the packing constant in dense random geometric graphs; the deterministic consequences of their arguments and a quantitative refinement are discussed in Section~\ref{transport-section}. Continuous packing bounds exclude large-radius \emph{linear} perfect codes on \(\Z^d\) with the \(\ell_p\) metric, \(d\ge2\) and \(1<p<\infty\), by Campello, Jorge, Strapasson and Costa \cite[Theorem~5.4 and Corollary~5.5]{CJSC}, and large perfect codes for the asymmetric distance on \(\Z^m\), \(m\ge3\), by Kova\v{c}evi\'c and Tan \cite[Theorem~10]{KT}. Our additional step is to round the period basis \emph{without changing the points inside a tile}. The coloring then meets the clique bound exactly, throughout intervals stable under displacement.
+
+\section{Finding a clique and a coloring at the same scale}
+The first step uses rationality only for the directions, not the offsets.
+Put \(\eta=1/(8fb)\), \(h=\max_i h_i\), and
+\(\gamma=\min\{1/4,\eta/h\}\).
+
+\begin{lemma}\label{clearance}
+For every \(u>\gamma\) there is a translate \(\xi+uP\) such that its points of \(V\) lie in the interior of \(\xi+(u-\gamma)P\), and all other points of \(V\) lie outside \(\xi+(u+\gamma)P\).
+\end{lemma}
+\begin{proof}
+Choose \(\xi\) uniformly modulo \(\Z^d\).
+Each of the \(2fb\) phases \(\pair{a_i}{\xi-s_j}\pm u h_i\) is uniform modulo one: a nonzero integer character sends Haar measure on the torus to uniform measure on the circle. The probability that any phase lies within \(\eta\) of an integer is at most \(4fb\eta=1/2\). For a translate avoiding these phases, each point in the polytope has slack greater than \(\eta\) in each facet inequality, and each point outside violates some inequality by more than \(\eta\). Now \(\gamma h_i\le\eta\).
+\end{proof}
+
+By the Venkov--McMullen theorem \cite{McM}, a translative tile \(P\) admits a lattice tiling \(P+B\Z^d\), with \(B\) invertible. Consequently
+\(\norm{Bz}\ge2\) for all nonzero \(z\in\Z^d\).
+Let \(|M|_{\max}\) be the largest absolute matrix entry. Equivalence of norms in finite dimension gives \(C>0\) such that
+\(\|EB^{-1}\|_{P\to P}\le C|E|_{\max}\) for all matrices \(E\).
+Fix \(\epsilon>0\) so small that \(e=C\epsilon<\gamma/4\).
+
+\begin{lemma}\label{round}
+Suppose \(u>\gamma\) and \(M\) is an integer matrix with
+\(|M-uB|_{\max}<\epsilon\). For every displacement of size at most \(\gamma/8\) one has
+\[
+  \chi(G(W,r))=\omega(G(W,r))=b|\det M|
+  \quad\text{throughout}\quad
+  2u-\tfrac32\gamma\le r\le 2u-\gamma .
+\]
+\end{lemma}
+\begin{proof}
+Let \(A=(M/u)B^{-1}\). Since \(\|A-I\|_{P\to P}<e/u<1\), the inverse bound
+\(\|A^{-1}\|_{P\to P}\le(1-e/u)^{-1}\) and the triangle inequality give
+\((u-e)P\subset uAP\subset(u+e)P\).
+The body \(uAP\) tiles by \(M\Z^d\), as both are linear images under \(uA\) of the original tile and period lattice.
+Take \(\xi\) from Lemma~\ref{clearance}. The points in \(V\cap(\xi+uAP)\) are exactly those in \(V\cap(\xi+uP)\), and none lies on the boundary of the former tile. This holds in every tile of the translated tiling by periodicity of \(V\). Each coset of \(M\Z^d\) in \(s_j+\Z^d\) therefore has exactly one representative in the chosen tile. These \(b|\det M|\) points have diameter at most \(2u-2\gamma\).
+
+Give every such coset its own color, using disjoint colors for different \(j\). Two distinct points of the same color have distance
+\(\norm{Mz}=u\norm{ABz}\ge 2u-2e\).
+A displacement of size \(\rho\le\gamma/8\) increases the diameter by at most \(2\rho\) and decreases this separation by at most \(2\rho\).
+The stated closed interval lies above the new diameter and strictly below the new separation.
+\end{proof}
+
+Write \(v=\operatorname{vec}(B)\in\R^{d^2}\) for the list of matrix entries.
+In the torus \(\R^{d^2}/\Z^{d^2}\), every neighborhood of zero in the closure of \(\{mv:m\in\Z\}\) is visited by \(mv\) with bounded gaps in the positive integers. Indeed, the translates of this neighborhood by nonnegative iterates cover the compact orbit closure; take a finite subcover. Lemma~\ref{round} therefore applies at integers \(u=m\) with bounded gaps. Each produces an interval of length \(\gamma/2\) ending at \(2m-\gamma\), which proves the first assertion of Theorem~\ref{main}.
+
+\section{An irrational hexagon at a concrete radius}
+For \(P_*\) in \eqref{hex}, its opposite vertical and horizontal edges are paired by translations \((2,\sqrt2-2)\) and \((\sqrt2-2,2)\); their sum pairs the diagonal edges. Let \(B\) have these periods as columns. They give a packing: for \(\|z\|_\infty\ge2\) one has \(\|Bz\|_\infty\ge\sqrt2\|z\|_\infty>2\), and the eight remaining nonzero candidates have \(P_*\)-norm at least \(2\). Since \(\det B=\operatorname{area}(P_*)=4\sqrt2-2\), the packing tiles. Multiplying the two periods by \(12\) and rounding gives
+\[
+ M=\begin{pmatrix}24&-7\\-7&24\end{pmatrix},\qquad \det M=527 .
+\]
+The following direct calculation gives a wider interval than the uniform constants of Lemma~\ref{round}. The integer points in \((1/4,1/4)+12P_*\) are exactly
+\[
+   -11\le x,y\le12,\qquad -16\le x+y\le17.
+\]
+Cutting the two corners from the \(24\)-by-\(24\) square leaves
+\(576-(1+\cdots+7)-(1+\cdots+6)=527\) sites. The coordinate differences are at most \(23\), and the difference of the sums at most \(33\); hence their diameter is at most \(33/\sqrt2\). This is attained by \((12,5)\) and \((-11,-5)\).
+
+For the matching coloring take cosets modulo \(M\Z^2\).
+If \(\|z\|_\infty\ge2\), then \(\|Mz\|_\infty\ge17\|z\|_\infty\ge34\).
+Among \(\|z\|_\infty=1\), the images of the coordinate vectors have \(P_*\)-norm \(24\), and those of \((1,1),(1,-1)\) have norms \(34/\sqrt2\) and \(31\), respectively. The shortest same-color distance is thus \(24\), proving
+\[
+  \chi(G(\Z^2,r))=\omega(G(\Z^2,r))=527
+  \qquad(33/\sqrt2\le r<24).
+\]
+
+\begin{figure}[htbp]\centering
+\begingroup\setlength{\unitlength}{4.5pt}%
+\begin{picture}(28,27)
+\color{ink}
+\gridrow{8}{2}{18}
+\gridrow{7}{3}{19}
+\gridrow{6}{4}{20}
+\gridrow{5}{5}{21}
+\gridrow{4}{6}{22}
+\gridrow{3}{7}{23}
+\gridrow{2}{8}{24}
+\gridrow{2}{9}{24}
+\gridrow{2}{10}{24}
+\gridrow{2}{11}{24}
+\gridrow{2}{12}{24}
+\gridrow{2}{13}{24}
+\gridrow{2}{14}{24}
+\gridrow{2}{15}{24}
+\gridrow{2}{16}{24}
+\gridrow{2}{17}{24}
+\gridrow{2}{18}{24}
+\gridrow{2}{19}{23}
+\gridrow{2}{20}{22}
+\gridrow{2}{21}{21}
+\gridrow{2}{22}{20}
+\gridrow{2}{23}{19}
+\gridrow{2}{24}{18}
+\gridrow{2}{25}{17}
+\color{edge}\linethickness{0.65pt}
+\put(25.25,1.25){\line(0,1){16.97056}}
+\put(25.25,18.22056){\line(-1,1){7.02944}}
+\put(18.22056,25.25){\line(-1,0){16.97056}}
+\put(1.25,25.25){\line(0,-1){16.97056}}
+\put(1.25,8.27944){\line(1,-1){7.02944}}
+\put(8.27944,1.25){\line(1,0){16.97056}}
+\end{picture}\endgroup
+\hspace{20pt}
+\begingroup\setlength{\unitlength}{11pt}%
+\begin{picture}(10,11)(-0.8,-1)
+\color{ink}\multiput(0,0)(1,0){9}{\circle*{0.18}}
+\color{ink}\multiput(0,1)(1,0){9}{\circle*{0.18}}
+\color{ink}\multiput(0,2)(1,0){8}{\circle*{0.18}}
+\color{lightink}\multiput(8,2)(1,0){1}{\circle{0.22}}
+\color{ink}\multiput(0,3)(1,0){7}{\circle*{0.18}}
+\color{lightink}\multiput(7,3)(1,0){2}{\circle{0.22}}
+\color{ink}\multiput(0,4)(1,0){6}{\circle*{0.18}}
+\color{lightink}\multiput(6,4)(1,0){3}{\circle{0.22}}
+\color{ink}\multiput(0,5)(1,0){5}{\circle*{0.18}}
+\color{lightink}\multiput(5,5)(1,0){4}{\circle{0.22}}
+\color{ink}\multiput(0,6)(1,0){4}{\circle*{0.18}}
+\color{lightink}\multiput(4,6)(1,0){5}{\circle{0.22}}
+\color{ink}\multiput(0,7)(1,0){3}{\circle*{0.18}}
+\color{lightink}\multiput(3,7)(1,0){6}{\circle{0.22}}
+\color{ink}\multiput(0,8)(1,0){2}{\circle*{0.18}}
+\color{lightink}\multiput(2,8)(1,0){7}{\circle{0.22}}
+\color{edge}\linethickness{0.65pt}
+\put(-0.3,8.25){\line(1,0){1.52056}}
+\put(1.22056,8.25){\line(1,-1){7.02944}}
+\put(8.25,1.22056){\line(0,-1){1.52056}}
+\end{picture}\endgroup
+\caption{Left: the \(527\)-point clique for \eqref{hex}. Right: the upper-right corner, enlarged. The diagonal face keeps the points with \(x+y\le17\) and removes the \(28\) open circles.}\label{fig:hex}
+\end{figure}
+
+\section{Why a nontile eventually needs extra colors}
+For any centrally symmetric convex body \(P\), let \(\dd(P)\) be its translative packing density: the supremum of upper densities of packings by translates of \(P\), with no lattice constraint on the centers.
+Write \(\delta=\dd(P)\), choose a half-open unit basis cell \(Q\), and choose \(c\) with \(Q-Q\subset cP\). No rationality of the facet directions is needed in this section.
+
+\begin{proposition}\label{non}
+For a displacement of size \(\rho\), if \(\delta<1\), then \(\chi(G(W,r))>\omega(G(W,r))\) whenever
+\[
+       r>(c+2\rho)\frac{\delta^{1/d}}{1-\delta^{1/d}} .
+\]
+\end{proposition}
+\begin{proof}
+The density of \(W\) is \(b\) in the chosen coordinates: the displacement changes counts in a large cube by no more than the number of points in a boundary collar of fixed thickness. In any finite coloring some class has upper point density at least \(b/\chi\). The translates of \((r/2)P\) centered in that class form a packing. Counting centers in cubes enlarged by a fixed boundary collar yields
+\(\chi\ge b\,\vol(P)(r/2)^d/\delta\).
+
+For a clique, pull its vertices back to \(V\). Its points \(X_j\) in each coset \(s_j+\Z^d\) have diameter at most \(r+2\rho\).
+The union \(U_j=X_j+Q\) has volume \(|X_j|\) and
+\(U_j-U_j\subset (r+2\rho+c)P\).
+The Brunn--Minkowski inequality gives \(2^d|X_j|\le\vol(U_j-U_j)\).
+Sum over \(j\) and compare with the lower bound for \(\chi\).
+\end{proof}
+To see why \(\dd(P)=1\) forces tiling, periodize a near-full packing by repeating a large cube after removing translates that touch its boundary. The additional loss tends to zero as the cube grows. Take such a packing of deficit \(o(n^{-d-1})\); averaging over its period cell gives a translate missing less than \(1/n\) in volume in the ball of radius \(n\). Along a subsequence the uniformly separated centers converge locally. An interior overlap would persist, while an uncovered point of the locally finite limit would leave a smaller ball uncovered along the subsequence. Both are impossible. This proves the second assertion of Theorem~\ref{main}.
+
+\section{Sampling the radii in an arithmetic progression}
+Theorem~\ref{main} does not imply equality at infinitely many \emph{integer} radii for the normalization at hand. An arbitrary mesh outside a countable exceptional set does work, in a stronger form.
+
+\begin{theorem}\label{mesh}
+Under \eqref{facets}, suppose \(P\) tiles. There is a countable set \(E\subset(0,\infty)\) such that for every \(t>0\) outside \(E\), each integer \(p\ge1\) and each \(j\in\{0,\ldots,p-1\}\), there are nonnegative integers \(n\) with bounded gaps for which \(\chi=\omega\) at \(r=t(j+pn)\), simultaneously for all the displacements in Theorem~\ref{main}(1).
+\end{theorem}
+\begin{proof}
+Exclude those \(t>0\) for which \(t\pair{k}{v}/2\) is a nonzero integer for some \(k\in\Z^{d^2}\). For every other \(t\) and every \(p\ge1\), the closed subgroup generated by \(ptv/2\) in the torus equals the closure \(H\) of the real line through \(v\). Indeed, by Kronecker's theorem it suffices to compare annihilating integer characters. The condition \(pt\pair{k}{v}/2\in\Z\) forces \(\pair{k}{v}=0\) by applying the exclusion to \(pk\); conversely every such \(k\) annihilates both groups.
+Put \(a=5\gamma/4\). The orbit \(t(j+pn)v/2\) visits the \(\epsilon\)-neighborhood of \(-av/2\in H\) with bounded gaps, since its shift \(tjv/2\) belongs to \(H\). Thus \(u=(t(j+pn)+a)/2\) has \(uB\) within \(\epsilon\) of an integer matrix, and \(r=2u-a\) lies in the interval of Lemma~\ref{round}. Discard finitely many small \(n\) to ensure \(u>\gamma\).
+\end{proof}
+
+\section{Irrationally rotated squares}\label{rotated-square}
+
+The rational-direction hypothesis cannot be used for a square of irrational slope.
+Here the period index exceeds the square of the guaranteed same-color separation by the square of the transverse component. That gives another way to match a coloring to a clique.
+
+Fix \(\alpha\in\R\), put \(D=\sqrt{1+\alpha^2}\), and write
+\[
+  e=(1,\alpha)/D,\qquad f=(-\alpha,1)/D,\qquad
+  \|x\|_\alpha=\max\{|\pair{e}{x}|,|\pair{f}{x}|\}.
+\]
+Thus \(Q_s=\{x:\|x\|_\alpha\le s/2\}\) is the closed square of side \(s\).
+For \(m\ge1\) use the norm
+\(\|x\|=\max_{1\le i\le m}\|x^{(i)}\|_\alpha\) on \(\R^{2m}\), where \(x^{(i)}\in\R^2\) is the \(i\)-th block. Let \(V\) be a union of \(b\) distinct cosets of \(\Z^{2m}\).
+As before, \(G(W,r)\) uses the closed distance threshold \(r\), and displacements are measured in the indicated norm. A \emph{matching pair} on a closed interval \(J\), with budget \(\rho\), consists of a coloring of \(V\) with \(K\) colors and a \(K\)-point subset of \(V\): their images under every displacement of size \(\rho\) must give a proper coloring and a clique for all \(r\in J\). A singleton \(J\) is allowed.
+
+\subsection{The determinant and the mean}
+
+\begin{theorem}\label{rot:windows}
+Choose positive integers \(q\) and integers \(p\) with
+\(|p-\alpha q|\le 1/(4\sqrt b)\).
+Put
+\[
+  A=\frac{q+\alpha p}{D},\qquad N=q^2+p^2,\qquad
+  \varepsilon_A=\frac{1}{16b A}.
+\]
+For all sufficiently large such \(q\), there is a matching pair with \(bN^m\) colors on
+\[
+  J_A=[A-3\varepsilon_A,\,A-2\varepsilon_A],
+  \qquad \rho_A=\varepsilon_A/2 .
+\]
+The right endpoints of these windows go to infinity with bounded gaps.
+\end{theorem}
+\begin{proof}
+Set \(B=(p-\alpha q)/D\), so \(N=A^2+B^2\). The integer matrix
+\(M=\begin{pmatrix}q&-p\\ p&q\end{pmatrix}\)
+has index \(N\). The coordinates of \(Mz\) in the \((e,f)\) frame are \(M'z\), with \(z\) in the standard coordinates and
+\[
+  M'=\begin{pmatrix}A&-B\\ B&A\end{pmatrix}.
+\]
+For nonzero \(z\in\Z^2\),
+\[
+  A\|z\|_2^2=\pair{z}{M'z}
+  \le \|z\|_1\|M'z\|_\infty,\qquad
+  \|z\|_2^2\ge\|z\|_1.
+\]
+Thus the same-color separation is at least \(A\) if we color each original coset by the classes of \((M\Z^2)^m\), using a distinct palette for each coset.
+
+Let \(s=A-4\varepsilon_A\). A translate of \(Q_s\) meets any one projected coset in at most \(N\) points, since the \(N\) classes of \(M\Z^2\) in that coset are \(A\)-separated. In a fixed block, count all \(b\) projected cosets with multiplicity, so that the sum of their deficits from \(N\) is a nonnegative integer. The mean count in each projected coset over translations modulo \(\Z^2\) is \(s^2\), by integration over a unit lattice cell (Blichfeldt's averaging principle \cite{Bli}). The mean total deficit is therefore
+\[
+  b(N-s^2)=bB^2+\frac12-\frac{1}{16bA^2}\le\frac9{16}<1.
+\]
+For some shift every one of the \(b\) projected cosets has exactly \(N\) points. Make this choice independently for each block. A full coset is the product of its projected cosets, and the full cosets are disjoint, so the resulting box contains \(bN^m\) points of \(V\) and has norm diameter \(s\).
+
+A displacement of size \(\varepsilon_A/2\) increases a clique distance by at most \(\varepsilon_A\) and decreases a same-color distance by at most \(\varepsilon_A\). This gives diameter at most \(A-3\varepsilon_A\) and same-color separation at least \(A-\varepsilon_A>A-2\varepsilon_A\).
+
+For irrational \(\alpha\), the \(q\)'s meeting the strict version of the approximation condition have bounded gaps: every orbit of the circle rotation by \(\alpha\) meets the open target around zero, and finitely many inverse translates of that target already cover the circle. For rational \(\alpha\) take denominator multiples. Since \(A=qD+O(1)\), the window endpoints have bounded gaps as well.
+\end{proof}
+
+The averaging step uses the defect \(N-A^2=B^2\), not control of which points lie near the boundary. This differs from the period-rounding argument of McDiarmid and Reed \cite[Lemma~3 and Theorem~6]{MR}, which yields an asymptotically optimal Euclidean coloring with an \(O(r)\) error.
+
+\subsection{An empty strip forced by a matching pair}
+
+Lachmann and Wiart \cite[Theorem~3.14 in the preprint]{LW} show, for the class of irrational planar lattices they parametrize, that the supremum of the areas of empty axis-parallel rectangles is finite exactly when the associated continued-fraction sequence is bounded. See also Bilyk, Ma, Pipher and Spencer \cite[Section~5]{BMPS} for the related reduction of rotated-rectangle discrepancy to rotations along the sides. Our use of empty rectangles starts with a graph-theoretic observation: a single additional point that is adjacent to a maximum clique would contradict the matching coloring. We include the elementary strip estimate to obtain the scale-specific bounds.
+
+For irrational \(\alpha\), let \(g_\alpha(n)\) be the length of the largest gap on \(\R/\Z\) among the first \(n\) points \(0,\alpha,\ldots,(n-1)\alpha\) of the rotation. A translated run of \(n\) points has the same largest gap.
+
+\begin{lemma}\label{rot:strip}
+In the irrational product norm under consideration, suppose \(G(V,s)\) has a \(K\)-point clique and \(G(V,t)\) has a proper coloring with \(K\) colors, where \(t\ge s\) and \(s\) is sufficiently large. Then, for an integer \(n=s/D+O_\alpha(1)\),
+\[
+  D\min\{t-s,\,1/(2D)\}\le g_\alpha(n).
+\]
+\end{lemma}
+\begin{proof}
+The clique lies in a translate of \(Q_s^m\) because its width in every one of the \(2m\) rotated coordinates is at most \(s\).
+Write \(\ell=\min\{t-s,1/(2D)\}\); the case \(\ell=0\) is immediate.
+Extend the containing box by \(\ell\) in the positive \(f\)-coordinate of the first block only. The open strip outside that face contains no point of \(V\): such a point would extend the clique to size \(K+1\) at distance threshold \(t\). Fix any one full coset. In the other blocks choose points in its projections inside the corresponding squares. This is possible for large \(s\), since each square then contains a Euclidean disk of radius greater than the covering radius of \(\Z^2\). The planar strip in the first block is therefore empty of the projection of that coset.
+
+In ordinary coordinates write this strip as \(c+\lambda e+\mu f\) with \(0<\lambda<s,\ 0<\mu<\ell\). For all vertical columns with first coordinate \(X\) satisfying
+\[
+  |\alpha|\ell<D(X-c_1)<s-|\alpha|\ell ,
+\]
+the strip contains the full open vertical segment
+\[
+  c_2+\alpha(X-c_1)<Y<c_2+\alpha(X-c_1)+D\ell .
+\]
+For \(X=x_0+j\) in the projected coset \((x_0,y_0)+\Z^2\), these are \(n=s/D+O_\alpha(1)\) consecutive columns. The fractional parts of \(c_2-y_0+\alpha(x_0+j-c_1)\) avoid the open arc \((1-D\ell,1)\); otherwise the vertical segment would contain a point of the coset. This proves the inequality.
+\end{proof}
+
+If \(p_j/q_j\) is a convergent of \(\alpha\), the first \(q_j\) orbit points are within \(1/q_j\) on the circle of the equally spaced points from \(p_j/q_j\), because \(|\alpha-p_j/q_j|<1/q_j^2\). Every circle point is within \(3/(2q_j)\) of the orbit, so \(g_\alpha(q_j)\le3/q_j\). With \(O(1)\) terms deleted this is still \(O(1/q_j)\), since only adjacent gaps can merge. In particular \(g_\alpha(n)\to0\) for any irrational \(\alpha\). For bounded partial quotients the greatest \(q_j\le n\) is comparable to \(n\), giving \(g_\alpha(n)=O(1/n)\).
+
+\begin{theorem}\label{rot:obstruction}
+Suppose \(\alpha\) is irrational. Uniformly over all matching pairs on \(J=[u,v]\) with budget \(\rho\),
+\[
+     v-u+\rho=o(1)\qquad\text{as }u\longrightarrow\infty .
+\]
+If \(\alpha\) has bounded partial quotients, this is \(O(u^{-1})\) at every large \(u\). For every irrational \(\alpha\) the bound is \(O(A_j^{-1})\) when \(|u-A_j|\le H\), where \(A_j=(q_j+\alpha p_j)/D\) and \(H\) is any fixed constant. The order of Theorem~\ref{rot:windows} is sharp at those scales.
+\end{theorem}
+\begin{proof}
+Let \(\nu>0\) be the minimum separation in \(V\), and set \(\rho'=\min\{\rho,\nu/4\}\). Moving any two vertices by at most \(\rho'\) and fixing the others is injective. At \(u\), move a clique pair apart along its joining line, by \(\rho'\) at each end. At \(v\), move a same-color pair together in the same manner; for large \(v\) the pair originally has distance greater than \(v>2\rho'\). The shared witnesses must therefore give a clique of diameter at most \(s=u-2\rho'\) and a proper coloring at \(t=v+2\rho'\).
+
+In Lemma~\ref{rot:strip}, \(g_\alpha(n)\) tends to zero, so the cap \(1/(2D)\) is inactive for all sufficiently large \(u\). Hence \(v-u+4\rho'=t-s\le g_\alpha(n)/D=o(1)\) and \(\rho'=\rho\) for all large \(u\). For bounded partial quotients, use \(n=u/D+O(1)\) in the global gap bound. If \(|u-A_j|\le H\), then \(n=q_j+O_{\alpha,H,V}(1)\) because \(A_j/D=q_j+O_\alpha(1/q_j)\). The convergent gap estimate then gives the last bound. All sufficiently large convergents satisfy the approximation hypothesis of Theorem~\ref{rot:windows}.
+\end{proof}
+
+This obstruction concerns a single pair of witnesses shared across radii and displacements. It does not rule out pointwise equality on a wider interval with different witnesses.
+
+\subsection{Larger windows and the irrationality exponent}
+\begin{proposition}\label{rot:long}
+If the continued-fraction partial quotients of \(\alpha\) are unbounded, there are matching pairs on intervals \(J\) tending to infinity with budgets \(\rho\) such that both
+\(\inf(J)\,|J|\) and \(\inf(J)\,\rho\) tend to infinity along a subsequence.
+\end{proposition}
+\begin{proof}
+Let \(p/q\) be a convergent, put \(L=\sqrt{q^2+p^2}\), and let
+\(\Delta=|\arctan\alpha-\arctan(p/q)|>0\).
+First use the rational angle \(\phi=\arctan(p/q)\).
+In each orthogonal coordinate in each block, a lattice coset projects to a single residue modulo \(1/L\), because the unit direction is \((q,p)/L\) or \((-p,q)/L\).
+With \(\delta=1/(4bL)\) the \(b\) excluded arcs of radius \(\delta\) have total length at most \(1/(2L)\). Choose the lower edge coordinate outside them, independently for each coordinate. Use side \(T=kL\), \(k\in\Z_{\ge1}\). The opposite edge clears the same residues since \(TL=kL^2\) is integral.
+
+The half-open box so placed is a fundamental domain for the direct product of the rational sublattices with period vectors \(k(q,p),k(-p,q)\). Each full coset therefore contributes \(T^{2m}\) points, all at least \(\delta\) from its coordinate boundaries. These points have diameter at most \(T-2\delta\) in the rational product norm. Coloring by the same sublattice with a distinct palette per full coset gives \(b T^{2m}\) colors with same-color separation at least \(T\).
+
+The two rotated maximum norms differ by at most the multiplicative factor \(1+\Delta\) in either direction, since the absolute row sums of the rotation matrix are at most \(|\cos\Delta|+|\sin\Delta|\le 1+\Delta\). The estimate also holds for their max products. Thus at the irrational angle the diameter is at most \(T-2\delta+T\Delta\), and the separation is at least \(T-T\Delta\). If \(T\Delta\le\delta/4\), budget \(\rho=\delta/8\) leaves a proper coloring and matching clique on
+\[
+   J=[T-3\delta/2,\,T-\delta].
+\]
+In fact the displaced diameter is at most \(T-3\delta/2\) and the displaced separation is at least \(T-\delta/2\).
+
+Use \(k=\lfloor 1/(32bL^2\Delta)\rfloor\) whenever this is positive; then \(T\Delta\le\delta/8\).
+Writing \(q=q_j\), the classical convergent bounds
+\begin{equation}\label{rot:cf}
+  \frac{1}{q_j(q_{j+1}+q_j)}<
+  |\alpha-p_j/q_j|<\frac{1}{q_j q_{j+1}}
+\end{equation}
+show that \(1/(L^2\Delta)\) is comparable to \(q_{j+1}/q_j\), with constants depending on \(\alpha\). Thus along a subsequence with the next partial quotient tending to infinity, \(k\to\infty\) and \(T\) is comparable to \(q_{j+1}\). Since \(T\delta=k/(4b)\), \(|J|=\delta/2\), \(\rho=\delta/8\), and \(\inf J\sim T\), the claim follows.
+\end{proof}
+
+\begin{corollary}\label{rot:exponent}
+For irrational \(\alpha\) and \(R>0\), let \(W(R)\) be the supremum of lengths of matching intervals with left endpoint in \([R,2R]\) and with budget zero. Let \(P(R)\) be the supremum of budgets for matching pairs at single radii in \([R,2R]\). Both are positive for large \(R\) by Theorem~\ref{rot:windows}. Put
+\[
+   \Lambda_\alpha=\limsup_{j\to\infty}\frac{\log q_{j+1}}{\log q_j}.
+\]
+Then each of the two lower limits
+\[
+  \liminf_{R\to\infty}\frac{\log(1/W(R))}{\log R},\qquad
+  \liminf_{R\to\infty}\frac{\log(1/P(R))}{\log R}
+\]
+equals \(1/\Lambda_\alpha\), with \(1/\infty=0\). Equivalently, the exponent is \(1/(\mu(\alpha)-1)\), where \(\mu(\alpha)\) is the irrationality exponent; the classical identity \(\mu(\alpha)=1+\Lambda_\alpha\) is recorded in \cite[equation~(3.3)]{HV}.
+\end{corollary}
+\begin{proof}
+For large \(R\), let \(q_j\) be the largest convergent denominator at most \(R/(2D)\).
+The proof of Theorem~\ref{rot:obstruction} uses \(n=u/D+O(1)\ge q_j\) consecutive columns, so both suprema are \(O(1/q_j)\).
+If \(\Lambda_\alpha<\infty\), then for every \(\epsilon>0\) and large \(j\),
+\(R/(2D)<q_{j+1}\le q_j^{\Lambda_\alpha+\epsilon}\). This gives a lower bound of \(1/\Lambda_\alpha\) for the asserted limits. When \(\Lambda_\alpha=\infty\), the lower bound is zero because both suprema tend to zero.
+
+If \(\Lambda_\alpha=1\), Theorem~\ref{rot:windows} gives \(W(R),P(R)\ge c/R\) for all large \(R\), using the bounded gaps of its windows.
+If \(\Lambda_\alpha>1\), choose a subsequence realizing the defining upper limit. Then \(q_{j+1}/q_j\to\infty\), and the construction of Proposition~\ref{rot:long} gives windows with left endpoint \(R_j\) comparable to \(q_{j+1}\), and both length and budget comparable to \(1/q_j\). Thus along \(R_j\) both logarithmic ratios have lower limit at most \(1/\Lambda_\alpha\), also when \(\Lambda_\alpha=\infty\).
+\end{proof}
+
+\subsection{An example with 74 colors}
+
+Take \(m=b=1\), \(V=\Z^2\), \(\alpha=\sqrt2\), and \((q,p)=(5,7)\). The period matrix has determinant \(74\); the map \((x,y)\mapsto5x+7y\bmod 74\) has exactly this period lattice as its kernel. The shortest same-color distance is \(A=(5+7\sqrt2)/\sqrt3\). A translate of \(Q_{43/5}\) centered at \((0,1/16)\) gives a wider example than the general guaranteed window. Its integral points satisfy
+\[
+  \max\bigl\{|x+\sqrt2(y-1/16)|,\,|y-1/16-\sqrt2 x|\bigr\}
+        \le 43\sqrt3/10.
+\]
+These inequalities give the following horizontal rows, with every integer between the two displayed endpoints included:
+\[
+\begin{array}{c|rrrrrr}
+y&-5&-4&-3&-2&-1&0\\ \hline
+\min x&0&-1&-3&-4&-5&-5\\
+\max x&1&2&3&3&4&5
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrrr}
+y&1&2&3&4&5&6\\ \hline
+\min x&-4&-3&-3&-2&-1&-1\\
+\max x&5&4&3&1&0&-1
+\end{array}
+\]
+There are \(74\) points. Their two projection widths are
+\((2+9\sqrt2)/\sqrt3\) and \((9+4\sqrt2)/\sqrt3\). The larger one is the diameter, giving
+\[
+ \chi(G(\Z^2,r))=\omega(G(\Z^2,r))=74
+ \qquad\left(\frac{2+9\sqrt2}{\sqrt3}\le r<
+                   \frac{5+7\sqrt2}{\sqrt3}\right).
+\]
+\begin{figure}[htbp]\centering
+\includegraphics[width=.47\linewidth]{rotated-square-figure.pdf}
+\caption{The rotated square in the example and its \(74\) lattice points. Their diameter is strictly less than the shortest distance between points whose colors agree.}
+\label{fig:rotated-square}
+\end{figure}
+
+\section{When the phase orders cross}\label{crossed-phases}
+
+An axis-aligned square tiles the plane by translations, so Theorem~\ref{main} gives recurrent intervals of optimal coloring on any finite union of square-lattice translates. It does not say that the clique number is always attained at large radii. For four translates, the orders of the sites seen along the two coordinate axes can force a gap at every integer scale, even for fractional coloring.
+
+Let \(V=\bigcup_{j=0}^{b-1}(s_j+\mathbb Z^2)\), with pairwise distinct projected residues in each coordinate modulo \(1\). Order the labels cyclically around the two phase circles. We say the orders agree if one is a cyclic permutation of the other or of its reverse. Write \(G_{r_x,r_y}(V)\) for the graph whose edges are the distinct pairs satisfying both closed bounds \(|x-x'|\le r_x\) and \(|y-y'|\le r_y\). Let \(\delta_x,\delta_y\) be the smallest cyclic gaps in the two projections; with just one site on a circle take its gap to be \(1\). The fractional chromatic number \(\chi_f\) is the infimum of total nonnegative weight assigned to independent sets so that each vertex is covered to weight at least one. For an infinite graph we use the supremum of the finite induced subgraphs' values.
+
+\begin{theorem}\label{crossed:main}
+Let \(1\le b\le4\), \(m,n\ge1\) be integers, and
+\[
+  m\le r_x<m+\delta_x,\qquad n\le r_y<n+\delta_y .
+\]
+Then \(\omega=K:=bmn+m+n+1\). If the two phase orders agree, \(\chi=K\); this covers all cases with \(b\le3\). Otherwise \(b=4\), and
+\[
+   \omega+\frac1h\ \le\ \chi_f\ \le\ \chi\
+       \le\ \omega+\min(m,n),
+\]
+Here \(h=6\) if \(m=n=1\) and \(h=5\) otherwise. The lower bound on \(\chi_f\) holds already on a finite subgraph. In particular, if \(\min(m,n)=1\) and the phase orders cross, then \(\chi=5\max(m,n)+3\).
+\end{theorem}
+
+\paragraph{Compressing the phases.}
+Cut each circle between two projected residues and replace the \(b\) ordered offsets in each cell by their ranks \(0,\ldots,b-1\): a coordinate \(u+a\) in cell \(u\) is sent to \(bu+\operatorname{rank}(a)\). Comparing a real coordinate difference with the integer cutoff \(m\) first compares integer parts; at equality the decision is the order of the two offsets. Thus the rank coordinates compare at cutoff \(bm\) instead. Also, the least possible coordinate difference strictly greater than \(m\) is at least \(m+\delta_x\): a same-phase difference is integral, while unequal phases have clockwise and counterclockwise separations at least \(\delta_x\). The identical argument applies to \(y,n\). We can therefore work with \(|x-x'|\le X=bm\), \(|y-y'|\le Y=bn\) on
+\[
+ V_\pi=\{(bu+j,bv+\pi(j)):u,v\in\mathbb Z,\ 0\le j<b\}.
+\]
+Moving the cut rotates a phase order; an axis reflection reverses it.
+
+Every clique is contained in a box of widths \(X,Y\). In the \(x\)-projection, each residue occurs at most \(m\) times except for at most one residue, which can occur \(m+1\) times. The analogous counts are \(n,n+1\) in the \(y\)-projection. Counts multiply within each phase, so the total is at most \(bmn+m+n+1\); the extra \(1\) occurs only if both bonuses go to the same phase. In particular every box with widths \(X,Y\) and lower-left corner at a site of \(V_\pi\) gives a clique of size \(K\).
+
+\paragraph{Agreeing orders.}
+Choose the cuts and reflect an axis if necessary so that \(\pi\) is the identity. Then \(V_\pi=\{(x,y)\in\mathbb Z^2:x\equiv y\pmod b\}\). The columns of
+\[
+ B=\begin{pmatrix} bm+1&1-b\\1&bn+1\end{pmatrix}
+\]
+belong to this lattice and generate a sublattice of relative index \(\det(B)/b=K\).
+No nonzero vector \(B(p,q)\) lies in the adjacency box: up to negation, if \(p,q\ge0\), use the second coordinate when \(q\ge1\) and the first when \(q=0\). For opposite signs, assume \(p>0>q\) and use the first coordinate, which is at least \(bm+1\). The cosets of this sublattice therefore give a \(K\)-coloring.
+
+This aligned palette is not new: for every \(b>1\) it also follows from the extended-box tiling method of Kolountzakis \cite[Theorem~8 and matrix~(14)]{CrossK}, with normalized extensions \(-(b-1)/(bm+1)\) and \(1/(bn+1)\), after reflecting a coordinate and changing the sign of a generator. The issue addressed next is that equality fails for a different order of the same four phases.
+
+\paragraph{Crossing orders.}
+On four labels there are three unoriented cyclic orders. After fixing \(0123\) for \(x\), rotation of those labels interchanges the two nonmatching orders for \(y\), so we may take the rank permutation \(\pi=(0,1,3,2)\).
+
+If an independent set through a fixed site \(z\) cannot meet each of \(h\) specified maximum cliques \(Q_1,\ldots,Q_h\), assign the weight \(1_{\{z\}}+\sum_i1_{Q_i}\). Its total is \(hK+1\), but any independent set has weight at most \(h\). This gives a fractional chromatic lower bound of \(K+1/h\) on the finite subgraph supporting the weights. The principle that a stable set meeting maximum cliques constrains colorings is classical; see King \cite{CrossKing}. Here the participating cliques are fixed geometrically and the obstruction concerns a prescribed site.
+
+Suppose first \(m\ge2\) and \(n\ge1\); the transposed argument covers \(m=1,n\ge2\).
+Set \(z=(2,3)\), \(X=4m\), \(Y=4n\), and take the five boxes with lower-left corners
+\[
+  A=(3,2),\quad B_0=(0,4),\quad C=(1,5),\quad
+  D=(6,3),\quad E=(5,5)
+\]
+and widths \(X,Y\). Each corner is a site, so these are maximum cliques.
+An independent set through \(z\) must meet \(A,B_0\), if at all, in points
+\[
+  a=(X+3,4i+2),\quad 0\le i\le n,\qquad
+  b_0=(4j,Y+4),\quad 0\le j\le m ,
+\]
+respectively. In the first box only its right edge is sufficiently far from \(z\); in the second box only its top edge is. If \(i,j\ge1\), the two candidate witnesses are adjacent.
+
+If \(j=0\), to meet \(C\) and avoid \(b_0=(0,Y+4)\) one must take \(x=X+1\). Avoiding \(z\) then forces \(c=(X+1,Y+5)\), which is adjacent to \(a\) if \(i\ge1\). Hence \(j=0\) forces \(i=0\).
+
+If \(i=0\), to meet \(D\) and avoid \(z\) the first coordinate must be in \([X+3,X+6]\). Those columns are within \(3\) in \(x\) of \(a=(X+3,2)\), so avoiding \(a\) requires \(y=Y+3\), forcing \(d=(X+6,Y+3)\). If \(j=0\), this is adjacent to \(c\), since \(X\ge8\). If \(j\ge2\), it is adjacent to \(b_0\). The only case left is \(i=0,j=1\). Avoiding \(b_0=(4,Y+4)\) in \(E\) then forces \(x=X+5\); every point of that column segment of \(E\) is adjacent to \(d\). This proves the five-box obstruction.
+
+When \(m=n=1\), take \(z=(4,4)\), the three boxes of widths \(4,4\) based at \((1,5),(2,7),(3,6)\), and their transposes. To avoid \(z\), a witness in the first box is \((1,9)\) or \((5,9)\). With \((1,9)\) chosen, witnesses in the second and third must have \(x>5\), forcing \((6,11)\) and \((7,10)\), which are adjacent. Hence \((5,9)\) is forced, and by transposition \((9,5)\) is forced as well. These are adjacent, giving the six-box obstruction; see Figure~\ref{fig:crossed-phases}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{crossed-phases-figure.pdf}
+\caption{Left: phases \(2,3\) reverse order between the coordinate projections.
+Right: for \(m=n=1\), the rank square with lower-left corner at the origin contains seven sites. In a seven-coloring the color of \(z=(4,4)\) would have to contain both red sites, which are adjacent.}
+\label{fig:crossed-phases}
+\end{figure}
+
+\paragraph{An explicit palette for the crossed case.}
+Put \(\ell=2m+1\), \(D_0=\ell n+m\), and \(N=2\ell n+m+1=K+n\). For a rank site \((4u+j,4v+\pi(j))\), give the color
+\[
+  u+\ell v+\gamma_j\pmod N,\qquad
+  (\gamma_0,\gamma_1,\gamma_2,\gamma_3)
+  =(0,D_0+1,D_0+m+2,m+1).
+\]
+For a same-phase edge the linear difference is nonzero and of absolute value at most \(D_0<N\). For \(j>k\) other than \((3,2)\), the permitted integer differences in the two coordinates are \([-m,m-1]\) and \([-n,n-1]\). Their linear values lie in
+\[
+  I=[-D_0,\,\ell n-m-2]
+\]
+and miss \(-m-1\), in the gap between the rows indexed by \(-1\) and \(0\).
+For \((j,k)=(1,0),(3,1)\) the consecutive representatives of \(-(\gamma_j-\gamma_k)\) enclosing \(I\) are \(-D_0-1,\ell n\); for \((j,k)=(2,0)\) they are \(-D_0-m-2,\ell n-m-1\). For \((j,k)=(3,0),(2,1)\) the only representative in \(I\) is the missing value \(-m-1\). In the inverted case \((3,2)\) the range is \(I+\ell=[-D_0+\ell,D_0-1]\), enclosed by the consecutive representatives \(-\ell n,D_0+1\). Thus the palette is proper. Interchanging the coordinate roles also gives \(K+m\) colors, proving the upper bound in Theorem~\ref{crossed:main}.
+
+\paragraph{The other sides of an integer corner.}
+If \(m-\delta_x<r_x<m\), the rank cutoff in the first coordinate is \(bm-1\); likewise \(bn-1\) if \(n-\delta_y<r_y<n\). On the lower side in both coordinates, \(\chi=\omega=bmn\): use a box clique and give each phase its own palette of integer indices modulo \(m,n\). On the lower side in \(x\) and the upper side in \(y\),
+\[
+   \chi=\omega=m(bn+1).
+\]
+A rank box with integer lower-left corner then has \(m\) representatives of each phase along \(x\) and \(n\) along \(y\), with one extra representative in one \(y\)-phase. For the upper bound, color a rank site \((bu+j,bv+\pi(j))\) by the pair \((u\bmod m,\,(bv+\pi(j))\bmod (bn+1))\).
+A same-color adjacent pair must have equal \(y\)-coordinates since their difference is at most \(bn\); this forces the same phase. Its \(x\)-difference is then a multiple of \(bm\), impossible for distinct points at distance at most \(bm-1\). Swapping the coordinates gives \(n(bm+1)\) on the other mixed side. Thus the crossed gap occurs only in the upper-right of these four local bands, not at every radius.
+
+\subsection{Two recurring bands in every dimension}
+
+\begin{proposition}\label{crossed:product}
+Fix four planar phases with crossing orders, and \(d\ge2\). There are \(c,\rho>0\) such that we may extend the phases to four translates \(V\) of \(\mathbb Z^d\), allowing independent phase offsets in the added coordinates in intervals of length less than \(c/2\), with the following conclusions. For each integer \(m\ge2\), the maximum-norm proximity graph, also after any displacement of size \(\rho\), satisfies \(\chi=\omega=4m^d\) for \(r\in[m-2c,m-c]\). For \(r\in[m+c,m+2c]\), it satisfies
+\[
+ \begin{gathered}
+   \omega=(4m^2+2m+1)(m+1)^{d-2},\\
+   \chi-\omega\ge\left\lceil\frac{(m+1)^{d-2}}{5}\right\rceil .
+ \end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+Choose \(c<\min(\delta_x,\delta_y,1/2)/4\). In either planar coordinate there are no possible distances strictly between \(m-\delta_i\) and \(m\), or strictly between \(m\) and \(m+\delta_i\). On the left band the planar rank cutoffs are \(4m-1,4m-1\). An integer-corner square of these widths in the rank sample contains exactly \(m^2\) points of each phase. Using separate palettes with both integer indices reduced modulo \(m\) gives a matching \(4m^2\)-coloring. On the right band use Theorem~\ref{crossed:main} with \(m,n=m\), including its finite five-box witness.
+
+In each extra coordinate the physical difference and the difference of the integer indices differ by less than \(c/2\) in absolute value. Thus on the left band the allowed integer-index differences satisfy \(|\Delta|\le m-1\) and on the right they satisfy \(|\Delta|\le m\). The full graph is a strong product: two distinct vertices are adjacent exactly when their projections in each of the planar and extra-index graphs are equal or adjacent. The latter has clique and chromatic numbers \(k=m^{d-2}\) on the left or \(k=(m+1)^{d-2}\) on the right, by using a rectangular clique and coordinate-remainder colors. In the product the clique number is the product of the factors' clique numbers: projections give the upper bound and products of cliques give equality. On the left the product of the proper colorings attains it.
+
+On the right, restrict to the product of the finite weighted planar witness and a \(k\)-clique in the extra indices. Repeat the planar weights in each copy. An independent set projects injectively to a planar independent set, because the other factor is a clique. Thus the weight is at most \(5\) on an independent set and totals \(k(5K+1)\). This yields the stated integer surplus.
+
+For all listed radii, each possible coordinate difference is buffered from the active threshold by more than \(c/2\); this follows from the phase gaps on the first two axes and the bound on offset spread on each new axis. A displacement of size \(\rho=c/8\) changes each coordinate difference by at most \(c/4\). Consequently it preserves the entire adjacency graph and both conclusions.
+\end{proof}
+
+For instance the four phases \((0,0)\), \((\sqrt2/10,\sqrt3/10)\), \((\sqrt3/5,\sqrt5/3)\), and \((\sqrt2/2,\sqrt7/5)\) have orders \(0123\) and \(0132\). The fractional proof works equally well with these irrational offsets: it depends on their order, not on spacing after the phase gaps are fixed. The resulting set is not a lattice, since a lattice containing \(\mathbb Z^2\) and consisting of just four of its cosets would have rational phase residues.
+
+\section{Phase orders and a divisor criterion}\label{phase-divisors}
+
+The four-phase result leaves open what can happen with more translates. The criterion is not simply that the phase orders agree. An affine reordering can also give equality, but only at slopes satisfying a divisor condition. This section classifies equality, without assuming that colorings are periodic.
+
+Use the distinct-phase hypothesis and the right-hand threshold windows from Section~\ref{crossed-phases}, now with any number \(b\ge2\) of phases. Let \(\pi\) send each horizontal rank to its vertical rank, both taken modulo \(b\). As before set \(M=bm\) and \(N=bn\), and write
+\[
+ S_\pi=\{(x,y)\in\Z^2:y\equiv \pi(x\bmod b)\pmod b\}.
+\]
+In these rank coordinates adjacency means \(|x-x'|\le M\) and \(|y-y'|\le N\) for distinct sites. The box count in Section~\ref{crossed-phases} gives \(\omega=K=bmn+m+n+1\) for every \(b\) and \(\pi\).
+
+\begin{theorem}\label{phase:divisor}
+Let \(m,n\ge1\) be integers. Then \(\chi=K\) if and only if
+\[
+   \pi(i)\equiv ai+c\pmod b,\qquad
+   1\le a\le b-1,\quad \gcd(a,b)=1,\qquad
+   a\mid(b-1)\ \ \text{or}\ \ (b-a)\mid(b-1),
+\]
+where the divisor disjunction is a condition on the affine slope \(a\). In every other case a finite induced subgraph has fractional chromatic number strictly greater than
+\[
+             K+\frac{1}{(2b+3)(4b+4)} .
+\]
+Thus for each fixed number of phases, the positive fractional surplus is bounded below independently of the two integer cutoffs and of the phase spacings.
+\end{theorem}
+
+For example, the slope \(2\) at \(b=5\) gives equality even though the two cyclic orders do not agree up to reversal. The slope \(3\) at \(b=8\) gives strict inequality although the rank sample is a lattice.
+
+\subsection{Forcing neighboring boxes}
+
+Put \(W=M+1\) and \(H=N+1\). For each \(p\in S_\pi\) let \(B_p\) be the integer rectangle
+\[
+   \bigl(p+[0,M]\times[0,N]\bigr)\cap\Z^2.
+\]
+Rectangles based at distinct sites are disjoint exactly when their anchors are nonadjacent. For any \(z\in S_\pi\), the backward box
+\[
+    D_z=S_\pi\cap\bigl(z-([0,M]\times[0,N])\bigr)
+\]
+is a \(K\)-clique. An independent set meets \(D_z\) exactly when one of its anchor rectangles covers \(z\). In a \(K\)-coloring, every color must therefore give a family of disjoint rectangles covering the sample.
+
+In fact the constraints near one rectangle already force both a right neighbor and an upper neighbor. Let \(C\subset S_\pi\) be independent, let \(p\in C\), and suppose its anchor rectangles cover the sites of
+\[
+     P(p)=p+[0,W+b-1]\times[0,H+b-1].
+\]
+Write \(i=p_x\bmod b\). In coordinates relative to \(p\), the column \(x=W\) has sites at
+\[
+     y=d,d+b,\ldots,d+N-b
+\]
+within the height of \(B_p\), where \(d\in\{1,\ldots,b-1\}\) represents \(\pi(i+1)-\pi(i)\). Any rectangle covering one of these sites must start at \(x=W\): its vertical range meets that of \(B_p\), so its horizontal range cannot meet that of \(B_p\). Its vertical origin is in \([d-N,d+N-b]\) and has residue \(d\).
+
+Suppose two different rectangles cover sites on this list. Their vertical origins differ by at least \(N+b\) by disjointness and congruence, and by at most \(2N-b\) because both are in the indicated interval. The integer rows strictly between their vertical ranges then form a nonempty gap of fewer than \(H\) rows, contained in \([0,N]\). Each such row contains a site of \(S_\pi\) in the \(b\) columns from \(W\) to \(W+b-1\), since \(\pi\) is a permutation. A rectangle covering this site meets the common horizontal range of the two boxes. Its \(H\) rows cannot fit in the gap, so it must overlap one of them. This is impossible. The single rectangle covering the list therefore has vertical origin \(d\) or \(d-b\).
+
+Denote this right neighbor by \(R(p)=p+(W,r(p))\). Interchanging the coordinate roles also forces an upper neighbor \(U(p)=p+(u(p),H)\). In particular,
+\[
+ \begin{split}
+   0<|r(p)|,|u(p)|&\le b-1,\\
+   r(p)&\equiv \pi(i+1)-\pi(i)\pmod b,\\
+   u(p)&\equiv \pi^{-1}(\pi(i)+1)-i\pmod b .
+ \end{split}
+\]
+The right move advances the horizontal phase by one. Whenever the required rectangles at \(p\) and \(R(p)\) are present, the displacement from \(U(p)\) to \(U(R(p))\) is
+\[
+       (W+u(R(p))-u(p),\,r(p)).
+\]
+The two anchors are distinct because \(r(p)\ne0\). Their vertical difference is at most \(N\) in absolute value, and the horizontal component is at least \(W-2(b-1)\ge-M\). Independence forces that component to exceed \(M\), so \(u(R(p))\ge u(p)\).
+
+\subsection{Two circuits and the divisor obstruction}
+
+Translate the rank sample by a site to put \(0\in S_\pi\). Consider the finite rectangle
+\[
+ Q=[-M,(2b+1)W+b-1]\times[-N-2b(b-1),\,2b(b-1)+H+b-1].
+\]
+Suppose an independent set \(C\) meets \(D_z\) for every \(z\in S_\pi\cap Q\). Its rectangles cover the sites in \(Q\), and one of them covers \(0\), with anchor \(p_0\in[-M,0]\times[-N,0]\). By the preceding neighbor argument force \(p_{j+1}=R(p_j)\) for \(0\le j<2b\), and \(U(p_j)\) for \(0\le j\le2b\). These steps use no information outside \(Q\): \(p_{jx}\in[-M+jW,jW]\), \(p_{jy}\in[-N-j(b-1),j(b-1)]\), and hence \(P(p_j)\subset Q\).
+
+The numbers \(u(p_j)\) are nondecreasing. Their residues are the values of \(\pi^{-1}(\pi(i)+1)-i\), with \(i\) advancing by one each step. If these residues are not all the same, during each of the two circuits of \(b\) steps there is a strict increase. The residues at the two ends of each circuit agree, so the increase is at least \(b\) per circuit. This contradicts \(|u(p_j)|\le b-1\). Thus \(\pi^{-1}(\pi(i)+1)=i+h\) for a fixed \(h\bmod b\). This phase map is a \(b\)-cycle, so \(h\) is a unit. Therefore \(\pi(i)=ai+c\bmod b\), where \(a=h^{-1}\bmod b\).
+
+Let \(a'\) be the inverse of \(a\) in \(\{1,\ldots,b-1\}\). The only possible upper offsets are \(a'\) and \(a'-b\), so \(u(p_j)=u(p_{j+1})\) for some \(j<2b\). Write \(p=p_j\), \(r=r(p)\), and \(u=u(p)\). The four rectangles from \(p,R(p),U(p),U(R(p))\) have relative anchors
+\[
+       (0,0),\qquad (W,r),\qquad (u,H),\qquad (W+u,H+r).
+\]
+If \(r,u>0\), the second and third anchors are adjacent; if \(r,u<0\), the first and fourth are adjacent. The signs must be opposite. Interchange the axes if necessary to write \(r>0\), \(u=-A<0\), with \(1\le r,A\le b-1\). The rank lattice relative to the anchor has slope \(r\bmod b\) in these coordinates, and \(rA\equiv-1\pmod b\).
+
+The four boxes enclose the integer rectangle
+\[
+                 J=[W-A,W-1]\times[H,H+r-1].
+\]
+The adjoining row below \(J\), the column on its right, the column on its left, and the row above it are occupied by the four displayed boxes, respectively. All four boxes miss \(J\). Any rectangle that meets \(J\) and extends outside it must meet one of these four occupied sides, while a \(W\)-by-\(H\) rectangle cannot fit inside \(J\). Thus no box covers any site in \(J\). The rectangle \(J\) is in \(P(p)\subset Q\), also when translated back after an axis interchange.
+
+The horizontal residues in \(J\) are \(-t\) for \(0\le t<A\), and its vertical residues are \(1,\ldots,r\). At horizontal residue \(-t\), a site is present precisely if the interval \((rt,r(t+1)]\) contains a multiple of \(b\). These intervals partition \((0,Ar]\), so \(J\) contains \(\lfloor Ar/b\rfloor\) sites. Since there can be none, the congruence \(Ar\equiv-1\pmod b\) forces \(Ar=b-1\). In the original order this says
+\[
+           a(b-a')=b-1
+           \qquad\text{or}\qquad
+           (b-a)a'=b-1 ,
+\]
+which implies one of the two stated divisibility conditions.
+
+\paragraph{A finite fractional witness.}
+Write \(s=|S_\pi\cap Q|\) and take the finite induced graph on the union of its \(s\) backward cliques. For any excluded permutation, no independent set meets them all. Weight a vertex by its number of memberships in the cliques. The total weight is \(sK\), and an independent set has weight at most \(s-1\). The side lengths of \(Q\), counting integer cells, satisfy
+\[
+    L_x=(2b+2)W+b-1<(2b+3)W,\qquad
+    L_y=4b(b-1)+2H+b-1<(4b+3)H .
+\]
+Each column has at most \(L_y/b+1\) sites, and \(H>b\), so
+\[
+     s\le L_x(L_y/b+1)<(2b+3)(4b+4)\,\frac{WH}{b}
+                        <(2b+3)(4b+4)\,K .
+\]
+Dividing by \(s-1\) gives feasible fractional-coloring dual weights, with total \(sK/(s-1)\). This proves the stated surplus.
+
+\subsection{Constructing the optimal palette}
+
+If \(a\mid(b-1)\), take \(r=a\) and \(u=-(b-1)/a\). If \((b-a)\mid(b-1)\), take \(r=a-b\) and \(u=(b-1)/(b-a)\). In both cases \(r\equiv a\), \(u\equiv a'\pmod b\), and \(ru=1-b\). After translation by a site, the rank sample is \(L=\{(x,y)\in\Z^2:y\equiv ax\pmod b\}\), and both vectors \((W,r)\), \((u,H)\) belong to \(L\). The sublattice \(\Gamma\) they generate has index
+\[
+                [L:\Gamma]=\frac{WH-ur}{b}=K.
+\]
+It has no nonzero vector in the adjacency box. Indeed, swap axes if necessary to have \(r>0>u\), and write a vector as \(k(W,r)+\ell(u,H)\). If \(k\) and \(\ell\) have the same sign or one is zero, change overall sign so both are nonnegative; \(\ell>0\) gives \(y\ge H\), while \(\ell=0\) gives \(x\ge W\). If they have opposite signs, assume \(k>0>\ell\), so \(x\ge W\). The cosets of \(\Gamma\) thus supply a proper \(K\)-coloring, completing the proof of Theorem~\ref{phase:divisor}.
+
+For \(b\ge3\), the divisors of \(b-1\) and their reflections \(b-a\) intersect only at \(1,b-1\). Indeed, one of two complementary divisors is at least \(b/2\), and no proper divisor of \(b-1\) is that large. With an arbitrary affine offset \(c\), the number of eligible labeled rank permutations is therefore \(b(2\tau(b-1)-2)\), where \(\tau\) counts positive divisors. This is a count of labelings of ranks, not of physical samples modulo isometry.
+
+\paragraph{Relation to translational tilings.}
+For affine orders, a disjoint anchor cover is a translational tiling of \(L\) by the finite template \(T=L\cap([0,M]\times[0,N])\). To see the equivalence, if two anchor boxes overlap, a corner of one belongs to both, since their side lengths agree. Such corners are in \(L\) because \(M,N\) are multiples of \(b\). Conversely, a tiling by \(T\) gives an optimal palette by assigning the same color at each relative position in every tile. This template-coloring equivalence goes back to Shapiro \cite{PhaseShapiro}; see Wijshoff and van Leeuwen \cite[Theorem~1.3]{PhaseWV}. Bhattacharya \cite[Theorem~1.1]{PhaseBha} proved that any finite translational tile of \(\Z^2\) admits a periodic tiling, and Greenfeld and Tao \cite{PhaseGT} bounded the period. Those results do not identify which templates in this family tile. The lattice used in the positive direction is the extended-rectangle lattice of Kolountzakis \cite[Theorem~8 and matrix~(14)]{CrossK}, with normalized extensions \(A/W\) and \(-r/H\) when \(r>0\) and \(u=-A\). The additional conclusion here is the affine and divisor obstruction, including for nonperiodic choices of colors.
+
+The product argument of Proposition~\ref{crossed:product} also applies to the excluded phase orders of Theorem~\ref{phase:divisor}. With the same restrictions on the added phase spreads and with equal integer cutoffs \(m\) on the first two axes, the finite right-band fractional surplus is multiplied by \((m+1)^{d-2}\), while exact equality holds on the left band. For \(b=4\), the five- and six-clique certificates give the stronger constants stated earlier.
+
+\subsection{All optimal palettes}\label{phase-palettes}
+
+The divisor criterion decides when \(K\) colors suffice. In those cases the same local box argument identifies every optimal coloring, as well as every translational complement of \(T\). Here a palette is a partition into color classes, so permuting color names does not give a new palette.
+
+\begin{theorem}\label{phase:all-palettes}
+Suppose the hypotheses and the equality condition of Theorem~\ref{phase:divisor} hold, and translate \(S_\pi\) to \(L\) as above. For each of the applicable choices
+\[
+  (r,u)=\left(a,-\frac{b-1}{a}\right)
+  \quad\text{or}\quad
+  (r,u)=\left(a-b,\frac{b-1}{b-a}\right),
+\]
+let \(\Gamma_{r,u}\) be the sublattice generated by \((W,r)\) and \((u,H)\). Every translational complement of \(T\) in \(L\) is a coset of one of these sublattices, and every such coset is a complement. Every optimal palette consists of all the cosets of a \emph{single} \(\Gamma_{r,u}\). Thus there is exactly one palette if \(a\not\equiv\pm1\bmod b\), and exactly two otherwise, including when \(b=2\).
+\end{theorem}
+
+\begin{proof}
+Let \(C\) be any translational complement, or any color class in a \(K\)-coloring. Its anchor boxes are disjoint and cover the sample. Let \(R(p)\) and \(U(p)\) be the forced right and upper neighbors of an anchor \(p\in C\). In the affine lattice, \(r(p)\in\{a,a-b\}\) and \(u(p)\in\{a',a'-b\}\) for the inverse \(a'\) of \(a\) modulo \(b\). The two orders of taking a right and an upper step give
+\[
+ U(R(p))-R(U(p))
+     =\bigl(u(R(p))-u(p),\,r(p)-r(U(p))\bigr).
+\]
+Each component is \(0\) or \(\pm b\). Since \(M,N\ge b\), distinct endpoints would be adjacent, which proves commutation. In particular \(u(R(p))=u(p)\) and \(r(U(p))=r(p)\).
+
+The anchors at the four corners are now \(p\), \(p+(W,r)\), \(p+(u,H)\), and \(p+(W+u,H+r)\), where \(r=r(p)\) and \(u=u(p)\). If \(r,u>0\), the two side neighbors are adjacent, and if \(r,u<0\), \(p\) is adjacent to the opposite corner. Thus \(r\) and \(u\) have opposite signs. Each residue has precisely one representative of each sign in the allowed range. Along a right step, the value of \(u\) therefore determines \(r\) at both ends; along an upper step, the value of \(r\) determines \(u\). Both offsets are constant along either step. The four-box hole calculation above gives \(ru=1-b\) at every anchor.
+
+The reverse steps also exist. In fact central reflection preserves \(L\), and the reflected anchor rectangles are translates by \((M,N)\) of the reflections of the original rectangles. Applying the neighbor argument to the reflected cover produces \(q=p-(W,r_*)\) with \(r_*\equiv a\bmod b\) and \(0<|r_*|<b\). Then \(R(q)\) and \(p\) have the same horizontal coordinate and their vertical difference is \(0\) or \(\pm b\), so \(R(q)=p\). The upper step has a reverse by the transposed argument. Hence \(p+\Gamma_{r,u}\subseteq C\), using both positive and negative steps. The index-\(K\) construction above shows that each \(D_z\) contains exactly one point of \(p+\Gamma_{r,u}\). Since \(z\in D_z\), no further point can belong to \(C\). Conversely, every coset meets every \(D_z\) once, so is a tiling complement.
+
+For \(a\not\equiv\pm1\bmod b\), the divisor disjunction has only one admissible choice. For \(a=1\), the two sublattices are generated by \((W,1),(1-b,H)\) and by \((W,1-b),(1,H)\), respectively. Their sum contains \((0,b)\) and \((b,0)\), by subtracting corresponding generators, and \((W,1)\) generates \(L/b\Z^2\). Thus their sum is all of \(L\). The two sublattices are distinct: otherwise \((0,b)\) would be a same-color difference. Every coset of one sublattice intersects every coset of the other, so they cannot occur as two disjoint classes in one palette. Reflection of the vertical coordinate treats \(a=b-1\).
+\end{proof}
+
+\paragraph{Fractional palettes.}
+The classification also describes all optimal fractional colorings. On the closed space of independent sets in \(\{0,1\}^{L}\), let a fractional coloring mean a finite nonnegative Borel measure \(\nu\) for which the sets containing any specified vertex have measure at least \(1\). If its total mass is \(K\), summing these inequalities over a \(D_z\) shows that \(\nu\)-almost every independent set meets \(D_z\) and that each vertex of \(D_z\) has mass exactly \(1\). The lattice is countable, so \(\nu\)-almost every set meets every \(D_z\) and is one of the classified cosets. If there is one palette, all its cosets have mass \(1\). If there are two, let their coset masses be \(\alpha_i\) and \(\beta_j\), respectively. At any vertex in the intersection of cosets \(i,j\), the mass equals \(\alpha_i+\beta_j=1\). Every such intersection is nonempty, so all \(\alpha_i\) are the same \(\lambda\), and all \(\beta_j\) equal \(1-\lambda\). Conversely, each such mixture is an optimal fractional coloring.
+
+\paragraph{One and two phases.}
+The hypothesis \(b\ge2\) is essential for rigidity. On the single lattice \(\Z^2\) with the same rectangular adjacency, start with the coordinate residues modulo \(W,H\) and independently shift the horizontal residue labels in each strip of \(H\) rows. These are proper palettes with \(WH\) colors. Fixing the shifts in the strip \(0\le y<H\) makes distinct shift sequences give distinct palettes, so there are continuum many. At \(b=2\) and \(m=n\), by contrast, the linear change \((x,y)\mapsto((x+y)/2,(y-x)/2)\) sends the centered template to a Lee ball in \(\Z^2\). Dejter \cite[Section~4]{PhaseDejter} already classifies the two corresponding perfect-code partitions, and Qureshi and Costa \cite[Theorem~1]{PhaseQCLee} classify the perfect codes on the square Lee torus. The extension here covers arbitrary eligible phase counts and unequal rectangular cutoffs; it does not claim the equal-cutoff Lee case as new.
+
+\section{How far is an ordinary coloring from the packing bound?}\label{transport-section}
+We now drop every rationality and polyhedral assumption on the unit ball \(P\).
+For a finite graph, a fractional coloring assigns nonnegative weights to independent sets so that the weights at each vertex sum to at least one; \(\chi_f\) is the infimum of the total weight. For an infinite graph we use the supremum of \(\chi_f\) over finite induced subgraphs. As usual, \(\omega\le\chi_f\le\chi\).
+
+\begin{theorem}\label{transport}
+Let \(\Lambda=A\Z^d\), where \(A\) is invertible, and fix \(b\ge1\) and \(\rho\ge0\). Give the \(b\) distinct cosets of \(\Lambda\) labels \((z,j)\) by choosing their offsets in \(A[0,1)^d\), and let \(W\) be any displacement of size \(\rho\). Write
+\[
+  \theta=b/|\det A|,\qquad v=\vol(P/2),\qquad \delta=\dd(P).
+\]
+For \(G=G(W,r)\), uniformly in the chosen offsets and displacements,
+\begin{align*}
+ \theta v r^d &\le \omega(G)\le \theta v r^d+O(r^{d-1}),\\
+ (\theta v/\delta)r^d &\le \chi_f(G)\le(\theta v/\delta)r^d+O(r^{d-1}),\\
+ (\theta v/\delta)r^d &\le \chi(G)\le(\theta v/\delta)r^d
+              +O\bigl(r^{d-1}(\log r)^{1/d}\bigr)  &&(d\ge3).
+\end{align*}
+If some densest translative packing is periodic with a finite motif, the ordinary error is \(O(r^{d-1})\). This last conclusion always holds in dimension two. In either construction one periodic coloring of the \emph{labels} works simultaneously for every allowed placement. The constants may depend on \(A,P,b,\rho\).
+\end{theorem}
+
+The leading constant is not new. McDiarmid and Reed \cite[Theorems~1, 2 and 6]{MR} obtained the Euclidean planar limit for sets of finite upper density and an \(O(r)\) error for sets with bounded cells. They asked about rates for more general sets and about other norms and dimensions; McDiarmid \cite{Frequency} also studied multiple frequency constraints in the plane. McDiarmid and M\"uller \cite{MMshort,MM} used the translative, rather than solely lattice, packing density in dense random geometric graphs. In fact their deterministic lemmas \cite[Lemmas~5.2--5.3]{MM} already give the leading limit here: for each fixed grid of their proof the rescaled counts divided by \(r^d\) tend uniformly to density times cell volume, after which the grid slack tends to zero. Their Theorem~1.7 concerns random samples. Our quantitative step is to translate a finite packing many times and match its centers to predetermined lattice labels. No rate of convergence to a periodic maximizer, or even existence of one, is assumed.
+
+\begin{proof}
+A linear change sends \(\Lambda\) to \(\Z^d\), divides \(v\) by \(|\det A|\), and preserves \(\delta\). Work in these coordinates. Put \(D=\operatorname{diam}_P([0,1]^d)\), \(H=D+\rho\), and fix \(c>0\) such that \(\lVert x\rVert_\infty\le c\norm{x}\). Divide every half-open unit cube into \(b\) measurable pieces of equal volume, one for each label. Each point of such a piece is within \(H\) of the associated site, regardless of its allowed placement. Consequently site counts in translated cubes of side \(L\) are \(bL^d+O(L^{d-1})\), uniformly as \(L\) grows.
+
+\smallskip\noindent\emph{Clique and fractional bounds.}
+Averaging counts in translates of \((r/2)P\) over expanding cubes gives \(\omega\ge b v r^d\). The union of the assigned pieces of a clique has measure \(\omega/b\) and difference body in \((r+2H)P\); Brunn--Minkowski gives \(\omega\le b v(r+2H)^d\).
+If \(N\) centers in a side-\(L\) cube are at mutual distance at least \(s\), repeating them with coordinate period \(L+cs\) gives a packing by translates of \((s/2)P\). Hence
+\begin{equation}\label{transport-box}
+ N\le (\delta/v)(L+cs)^d/s^d .
+\end{equation}
+For an induced graph on the sites in a large cube, its fractional number is at least the number of sites divided by the largest size of an independent set. Applying \eqref{transport-box} with \(s=r\) and passing to the limit gives \(\chi_f\ge b v r^d/\delta\).
+
+For the reverse inequality, nearly optimal periodic packings exist directly by cutting and repeating large cubes. More explicitly, the maximum \(\alpha(t)\) of the size of a unit-separated subset of \([0,t]^d\) satisfies \(\alpha(t)\ge (\delta/v)t^d\): tiling arbitrarily large cubes by side-\(t\) cubes bounds every possible upper packing density by \(v\alpha(t)/t^d\). Repeating such a set with coordinate period \(t+c\) loses a factor of at most \((1+c/t)^d\). For any \(\eta>0\), scale these approximants to spacing \(s=r+2H+\eta\), and choose a uniform translate modulo the period. Select each label whose piece contains a center. There is at most one center per piece, and the selected labels are independent, because distinct centers give sites at distance at least \(s-2H>r\). For a packing of intensity \(\nu\) (centers per unit volume), every label has selection probability \(\nu/b\). On any finite vertex set the distribution of the independent traces, scaled by \(b/\nu\), is a fractional coloring. Letting \(t\to\infty\), then \(\eta\downarrow0\), gives \(\chi_f\le (b v/\delta)(r+2H)^d\).
+
+\smallskip\noindent\emph{Matching a palette to its labels.}
+Assume \(d\ge3\) and \(r\) large. Take \(t=r\) and a maximizing set of \(\alpha=\alpha(t)\) unit-separated centers. Put \(M=\lfloor r/(4D)\rfloor\) and \(J=C(\log r)^{1/d}\), where the constant \(C\) is fixed below, and set
+\[
+ s=r+2(H+J)+1,\qquad S=M\left\lceil\frac{s(t+c)}{M}\right\rceil .
+\]
+Dilate the centers by \(s\) and repeat them with period \(S\) in each coordinate. Distinct centers remain at least \(s\) apart, including across boundaries: in neighboring copies one coordinate differs by at least \(S-st\ge cs\). Partition the period cube into \((S/M)^d=O(r^d)\) smaller cubes of side \(M\).
+
+Choose \(K=\lceil(1+e)bS^d/\alpha\rceil\) independent uniform translates of the packing on the period torus, each with its own color. For a fixed smaller cube \(U\), of diameter \(DM<s\), a translate hits at most once. Its probability of a hit is \(p=\alpha M^d/S^d\); conditional on a hit, the location is uniform on \(U\), by translation invariance. Write \(m=bM^d\) and take \(e=C_0\sqrt{\log r/m}\). The expected number of hits in \(U\) is at least \((1+e)m\). By the binomial lower-tail bound and the union bound, the probability of \emph{any} cube receiving fewer than \(m\) hits tends to zero for fixed sufficiently large \(C_0\).
+
+Conditional on the hit indicators for one cube, the points of the first \(m\) hitting colors, in a fixed order, are independent uniforms there. By Garc\'ia Trillos and Slep\v{c}ev \cite[Theorem~1.1]{TransportGS}, except with probability \(O(m^{-3})\) the uniform measure on \(U\) can be coupled to the equal-mass measure on these points while moving mass by at most
+\[
+ C_d M\left(\frac{\log m}{m}\right)^{1/d}
+\]
+in Euclidean distance. Here their fixed tail parameter is six; after norm comparison the bound is at most \(J\) for suitable \(C\), independent of the packing. There are \(m\) equally weighted label pieces in \(U\). Integrating the coupling over the pieces gives a fractional perfect matching to the \(m\) centers. Its positive entries support a perfect matching by Hall's theorem. For every matched pair, a point of the piece lies within \(J\) of its center, so the assigned site is within \(J+H\) under every allowed placement.
+
+The failure probabilities are per cube; independence \emph{between} cubes is not needed. Since \(m\) has order \(r^d\), the union bound leaves a positive probability that all matchings exist. Fix a choice and repeat its label assignment with period \(S\). Distinct labels of one color are matched to distinct centers of that translate, even across a period boundary. Their sites are at least \(s-2(J+H)>r\) apart. Finally,
+\[
+ K\le 1+(1+e)\frac{b v}{\delta}
+          \left[s(1+c/t)+M/t\right]^d .
+\]
+The bracket is \(r+O((\log r)^{1/d})\), and \(e r^d=O(r^{d/2}\sqrt{\log r})=O(r^{d-1})\), as required.
+
+\smallskip\noindent\emph{A fixed periodic optimum.}
+Let the unit-separated maximizing packing have \(q\) points modulo \(B\Z^d\), so \(qv/|\det B|=\delta\). Fix a positive integer \(\ell\) for which \(q\) divides \(b\ell^d\). For \(\lambda=r+C_1\) round \(\lambda B\) entrywise to a matrix \(B'\) with entries in \(\ell\Z\). In the operator norm the map \(B'(\lambda B)^{-1}\) differs from the identity by \(O(1/\lambda)\); applied to the dilated packing it leaves minimum separation at least \(\lambda-O(1)\). Round the \(q\) representatives to \(\ell\Z^d\) and use their \(B'\Z^d\)-translates; only a further constant in separation is lost. For large \(r\) the \(q\) residues are distinct. Regard them as corners of blocks of side \(\ell\). By fixing \(C_1\) sufficiently large, two different blocks in this template, including period copies, have their assigned sites at distance strictly greater than \(r\), even after displacement. Indeed each site lies within \(\ell D+\rho\) of its corner.
+
+In the group \(\ell\Z^d/B'\Z^d\) of order \(h=|\det B'|/\ell^d\), each block occurs \(q\) times among the \(h\) translates of the template. Give each translate a distinct color and repeat this entire list with fresh colors \(b\ell^d/q\) times. Each block now has exactly \(b\ell^d\) available colors, one for each label. Assign them bijectively and repeat on the period lattice. The number of colors is \(b|\det B'|/q=(bv/\delta)r^d+O(r^{d-1})\). Planar norm balls attain \(\delta\) in a lattice packing \cite{PlanarFT}, proving the remaining claim.
+\end{proof}
+
+There is a reason for assuming more than an upper density. The following elementary obstruction applies already to the Euclidean plane and to the strict inequality convention for adjacency in \cite{MR}. Here \emph{upper density} means the limit of maximal counts in translates of side-\(L\) cubes, divided by \(L^d\), as \(L\to\infty\).
+
+\begin{proposition}\label{transport-no-rate}
+Fix any norm and any positive function \(h(r)=o(r^d)\). There is a uniformly discrete, relatively dense sample \(X\) of upper density one such that
+\[
+  \frac{\chi_f(G(X,r))-(v/\delta)r^d}{h(r)}
+      \longrightarrow\infty .
+\]
+\end{proposition}
+\begin{proof}
+Choose increasing \(R_j\to\infty\) so that \(h(r)\le r^d/j^2\) for \(r\ge R_j\). In successively disjoint integer intervals of integer lengths \(L_j\ge j^2(R_{j+1}+1)\), put a point of \(T\subset\Z\) at every \(j\)th integer. Separate the intervals by gaps increasing at least as fast as \(j\). For each \(j\), deleting a finite prefix leaves gaps of at least \(j\) between consecutive points of \(T\); thus its upper density is zero. Set
+\[
+ X=\bigl(\Z\cup(T+1/2)\bigr)\times\Z^{d-1}.
+\]
+It has upper density one, is uniformly discrete, and contains \(\Z^d\). For \(R_j\le r<R_{j+1}\) a cube aligned with the \(j\)th interval contains at least \(L_j^d(1+1/j-1/L_j)\) sites. By \eqref{transport-box} its independent sets have size at most \((\delta/v)(L_j+cr)^d/r^d\). Since \(r/L_j\le j^{-2}\), the fractional number exceeds \((v/\delta)r^d\) by at least \((v/(2\delta))r^d/j\) for all sufficiently large \(j\). Division by \(h(r)\) proves the assertion.
+\end{proof}
+This rules out a single prescribed subleading rate for all upper-density samples; the obstructing sample may depend on the proposed rate. It does not show that the logarithm in Theorem~\ref{transport} is necessary for bounded displacements.
+
+\section{Sharp errors from counts in coordinate cubes}\label{discrepancy-section}
+A bounded displacement controls discrepancies on arbitrary unions of grid cells. A weaker and often more accessible datum is the number of sites in a single cube, in one fixed coordinate frame. How much does that datum tell us about the error in the packing estimate?
+
+\begin{theorem}\label{discrepancy-main}
+Fix a norm on \(\R^d\), \(d\ge2\), with unit ball \(P\), and put \(v=\vol(P/2)\), \(\delta=\dd(P)\). Suppose that a locally finite set \(X\) satisfies
+\begin{equation}\label{discrepancy-count}
+ \bigl|\#(X\cap Q)-\theta L^d\bigr|\le C L^{d-\gamma}
+\end{equation}
+for every axis-parallel half-open cube \(Q\) of side \(L\ge1\), where \(\theta>0\) and \(0<\gamma\le1\). Put
+\[
+ E_\gamma(r)=
+ \begin{cases}
+ r^{d-\gamma},&0<\gamma<1,\\
+ r^{d-1}\log r,&\gamma=1 .
+ \end{cases}
+\]
+For \(G=G(X,r)\) and \(r\ge2\), the three differences
+\[
+ \omega(G)-\theta vr^d,\qquad
+ \chi_f(G)-(\theta v/\delta)r^d,\qquad
+ \chi(G)-(\theta v/\delta)r^d
+\]
+are nonnegative and \(O(E_\gamma(r))\), uniformly in \(X\) with the stated data.
+Both orders are sharp: in each dimension there is one norm for which, for every \(\gamma\), a uniformly discrete, relatively dense example attains order \(E_\gamma(r)\) in all three differences for every sufficiently large \(r\).
+\end{theorem}
+
+\begin{proof}[Proof of the upper and lower bounds]
+The lower bounds do not require a matching. Condition \eqref{discrepancy-count} gives density \(\theta\) uniformly in large cubes. Averaging the number of points in a translate of \((r/2)P\) gives the clique bound; applying \eqref{transport-box} to independent sets in growing cubes gives the fractional bound, just as in Theorem~\ref{transport}.
+
+For the upper bounds we construct an injection into a regular grid \emph{at the scale under consideration}. Let \(M\) be a power of two with \(r/2<M\le r\), and partition space into half-open cubes of side \(M\). Choose a fixed dyadic length \(L_0\) sufficiently large that the density of every cube of side at least \(L_0\) lies between \(3\theta/4\) and \(5\theta/4\). It suffices to treat large \(r\). In one block \(B\), write \(n_Q=\#(X\cap Q)\), \(n=n_B\). For each dyadic subdivision, give every cell \(Q\) mass \(n_Q/n\), spread uniformly on \(Q\). At the root this measure is uniform on \(B\). On subdividing a parent of side \(L\ge2L_0\), its normalized child densities, relative to the constant on the parent, differ from one by \(O(L^{-\gamma})\). By the bounded-density transport estimate of Garc\'ia Trillos and Slep\v{c}ev \cite[Theorem~1.2]{TransportGS}, applied on a unit cube and rescaled, the parent and child laws can be coupled with maximal displacement \(O(L^{1-\gamma})\). The conditional densities stay between \(1/2\) and \(2\). Couple separately in each parent. At side \(L_0\), distribute the mass of each leaf equally over its points at cost at most its diameter. Composing all levels therefore couples the uniform probability on \(B\) to its empirical measure with displacement at most
+\[
+ D_M=O\left(1+\sum_{j:\,L_0\le 2^j\le M} (2^j)^{1-\gamma}\right).
+\]
+Here and below the fixed norm changes only the constants. The sum is geometric for \(\gamma<1\), giving \(D_M=O(M^{1-\gamma})\); at \(\gamma=1\) it gives \(D_M=O(\log M)\).
+
+Put \(p=\lceil M(\theta+C M^{-\gamma})^{1/d}\rceil\), \(a=M/p\). The centers of all the small cubes of side \(a\) form a single translate of \(a\Z^d\), with \(N=p^d\ge n\) slots in every block. Moreover \(a^{-d}=\theta+O(M^{-\gamma}+M^{-1})\). Coupling each subcube to its center costs \(O(a)=O(1)\). Via uniform measure on \(B\) we obtain a coupling of sites to slots, with row masses \(1/n\), column masses \(1/N\), and displacement at most \(D_M+O(1)\). For a set \(S\) of rows the positive columns neighboring it number at least \(N|S|/n\ge|S|\). Hall's theorem thus gives an injection using only positive entries. Use one such injection per block. The injections need not agree across scales and are not asserted to be bijections.
+
+An edge of \(G\) maps to a pair of grid points at distance at most \(r+2D_M+O(1)\). Apply the three estimates of Theorem~\ref{transport} on the fixed lattice \(\Z^d\) at radius \((r+2D_M+O(1))/a\). Expanding the leading terms costs \(O(r^d(M^{-\gamma}+M^{-1})+r^{d-1}(D_M+1))=O(E_\gamma(r))\). The lattice remainders are absorbed by the same bound. Increasing the uniform constants covers the bounded range of \(r\).
+\end{proof}
+
+\subsection{A sharp example in a sheared coordinate system}
+The endpoint logarithm is not an artifact of the dyadic proof. A diagonal counting window can accumulate a signed correction that cancels on coordinate squares (Figure~\ref{fig:discrepancy-axes}). In fact all three graph invariants are elementary functions of the radius in the following example.
+
+\begin{proposition}\label{discrepancy-exact}
+For \(0<\lambda<1\) and \(0<\gamma\le1\), set
+\[
+ \Phi_\gamma(u)=\int_0^{|u|}(1+t)^{-\gamma}\,dt,\qquad
+ Y_\gamma=\{(m,y): m\in\Z,\ y+\lambda\Phi_\gamma(y-m)\in\Z\}.
+\]
+In \(\R^d\) take \(X_\gamma=Y_\gamma\times\Z^{d-2}\) with norm
+\[
+ \max\bigl(|x|,|y-x|,|x_3|,\ldots,|x_d|\bigr).
+\]
+Then \eqref{discrepancy-count} holds with \(\theta=1\). For \(G=G(X_\gamma,r)\) and every \(r\ge0\), with adjacency at distances \emph{at most} \(r\),
+\begin{equation}\label{discrepancy-product}
+ \chi(G)=\chi_f(G)=\omega(G)
+ =(\lfloor r\rfloor+1)^{d-1}
+       \bigl(\lfloor r+\lambda\Phi_\gamma(r)\rfloor+1\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{discrepancy-windows.pdf}
+\caption{Two equal-area windows. In a coordinate square the signed density correction is averaged against a tent. In the clique window the lower boundary is \(y=x\), so every column accumulates the same positive correction.}\label{fig:discrepancy-axes}
+\end{figure}
+
+\begin{proof}
+Each map \(y\mapsto y+\lambda\Phi_\gamma(y-m)\) is an increasing bijection: its increments lie between \(1-\lambda\) and \(1+\lambda\) times those of \(y\). Thus the sample is uniformly discrete and relatively dense. In column \(m\), the number of sites in \([b,b+L)\) equals \(L+\lambda I(m)+O(1)\), where \(I(x)=\Phi_\gamma(b+L-x)-\Phi_\gamma(b-x)\). Since \(|I|\le L\) and \(I\) is \(2\)-Lipschitz, replacing its sum over the integers in \([a,a+L)\) by its integral costs \(O(L)\), including the two endpoints. Write \(g(u)=\operatorname{sgn}(u)(1+|u|)^{-\gamma}\), the almost-everywhere derivative of \(\Phi_\gamma\). Integrating \(g(y-x)\) over the square gives its count minus \(L^2\) as
+\[
+ \lambda\int_{\R} w_z(u)g(u)\,du+O(L),
+ \qquad w_z(u)=(L-|u-z|)_+,\quad z=b-a.
+\]
+For \(\gamma<1\) the integral is bounded in absolute value by \(L\int_{-L}^L(1+|u|)^{-\gamma}\,du=O(L^{2-\gamma})\), since the majorant is even and decreasing in \(|u|\). When \(\gamma=1\) and \(|z|>2L\), the tent support has \(|g|\le1/L\), again giving \(O(L)\). When \(|z|\le2L\), oddness gives an integral over \(0\le u\le3L\) with tent factor \(w_z(u)-w_z(-u)\). Its absolute value is at most \(\min(2u,L)\); integration against \((1+u)^{-1}\), splitting at \(L\), gives \(O(L)\). Multiplication by the lattice counts \(L+O(1)\) in the remaining coordinates proves \eqref{discrepancy-count}.
+
+Under the determinant-one shear \(u=y-x\) the norm is the maximum norm, so \(v=\delta=1\). The sample becomes the product of \(\Z^{d-1}\) and \(U_\gamma=\{u:F(u)\in\Z\}\), where \(F(u)=u+\lambda\Phi_\gamma(u)\). On the nonnegative half-line \(\Phi_\gamma\) is increasing and subadditive because its integrand is decreasing. Thus \(|t+r|\le |t|+r\) implies \(\Phi_\gamma(t+r)-\Phi_\gamma(t)\le\Phi_\gamma(r)\). Every closed interval of length \(r\) contains at most \(n=\lfloor r+\lambda\Phi_\gamma(r)\rfloor+1\) points of \(U_\gamma\), and \([0,r]\) contains exactly \(n\), since \(F(0)=0\). Color a point \(u\) by \(F(u)\bmod n\). If two distinct points shared a color and were at distance at most \(r\), their interval would contain at least \(n+1\) consecutive indexed points. The \(\Z\) factors have the analogous clique and residue coloring of size \(\lfloor r\rfloor+1\). Taking the product clique and the product coloring proves \eqref{discrepancy-product}.
+
+The excess over \(r^d\) is \(\lambda r^{d-1}\Phi_\gamma(r)+O(r^{d-1})\). For \(\gamma<1\), \(\Phi_\gamma(r)=((1+r)^{1-\gamma}-1)/(1-\gamma)\); for \(\gamma=1\), it is \(\log(1+r)\). This proves the claimed sharpness in Theorem~\ref{discrepancy-main}.
+\end{proof}
+
+The sharpness is for the class of norms, not a claim about each fixed Euclidean norm. It is already witnessed by cliques, so it leaves no integral--fractional gap in this example. Nor does it force a logarithmic loss for bounded displacements in Theorem~\ref{transport}. Laczkovich \cite{DiscrepancyLacz} distinguished arbitrary unions of grid cells from individual coordinate cubes: surface-order discrepancy on the latter need not imply bounded displacement, as noted explicitly by Cie\'sla and Sabok \cite[\S2, p.~2755, citing Laczkovich's Theorem~1.5]{DiscrepancyCS}. The full construction in that theorem was unavailable for comparison; we claim no priority for such discrepancy examples or for the dyadic transport argument. The point here is the sharp remainder for proximity coloring under \eqref{discrepancy-count}, together with its exact realization \eqref{discrepancy-product}.
+
+\section{Sharp discrepancy for translated convex windows}
+\label{simultaneous-norm-cliques}
+
+All coordinate cubes and boxes below use a single fixed coordinate
+frame. For a compact convex body \(K\subset\R^d\), consider the
+largest excess of the count in a translated dilate \(u+rK\)
+over the expected count \(\theta r^d\vol K\).
+
+\begin{theorem}\label{simultaneous-convex-windows}
+Fix \(d\ge2\) and \(0<\gamma\le1\). Suppose a locally finite set \(X\)
+satisfies
+\begin{equation}\label{simultaneous-cube-hypothesis}
+ \left|\#(X\cap Q)-\theta L^d\right|\le C L^{d-\gamma}
+\end{equation}
+for every axis-parallel half-open cube \(Q\) of side \(L\ge1\), where
+\(\theta>0\). For each compact convex body \(K\) with nonempty interior,
+put
+\[
+ e_{\gamma,K}(r)=
+ \begin{cases}
+ r^{d-\gamma},&0<\gamma<1,\\
+ r^{d-1},&\gamma=1\ \text{and \(K\) is an axis-parallel box},\\
+ r^{d-1}\log r,&\gamma=1\ \text{otherwise}.
+ \end{cases}
+\]
+Uniformly in translates \(u\) and \(r\ge2\), we have
+\[
+ \big|\#(X\cap(u+rK))-\theta r^d\vol K\big|
+ \ =\ O_{K,d,\gamma,\theta,C}(e_{\gamma,K}(r)).
+\]
+Moreover, for fixed \(d,\gamma\) there is a single Delone set
+\(X_\gamma\) satisfying \eqref{simultaneous-cube-hypothesis}
+with \(\theta=1\) such that, for every such \(K\), there are
+\(c_K>0\) and \(r_K\ge2\) with
+\[
+ \sup_{u\in\R^d}\bigl(\#(X_\gamma\cap(u+rK))-r^d\vol K\bigr)
+ \ \ge\ c_K e_{\gamma,K}(r)\qquad(r\ge r_K).
+\]
+Here \(r\) ranges over all real radii; the translating vector may
+depend on \(K\) and \(r\).
+\end{theorem}
+
+At the surface-order endpoint, the assertion has two parts: the
+axis-box versus non-box distinction for every fixed convex window,
+and one sample that attains the stated orders in all these windows
+at every sufficiently large real scale. Cie\'sla and Sabok
+\cite[\S2, p.~2755]{DiscrepancyCS} point to Laczkovich's examples
+\cite[Theorem~1.5]{DiscrepancyLacz} of surface-order cube discrepancy
+without uniform spread. We have not independently accessed the
+proof of that theorem; its reported existence assertion does not
+by itself give a sharp error for translated convex windows.
+Solomon \cite[\S4, equations (29) and (32)]{DiscrepancySolomon}
+gives a surface-times-logarithm discrepancy on a sequence of
+nonconvex substitution patches. We do not claim priority for
+discrepancy obstructions to bounded displacement, signed layers,
+the dyadic upper estimate, the subendpoint profile, or the
+Euclidean special case in isolation.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{convex-window-methods.pdf}
+\caption{Left: a cubical core leaves a thin child (schematic
+two-coordinate view). The child's short side passes unchanged
+to its own remainder. Right: signed layers on opposite sides of a
+sloping boundary patch. The vertical column near a cube face is
+truncated and does not cancel; the other column contains both
+signed pairs.}
+\label{fig:convex-window-methods}
+\end{figure}
+
+\subsection{Counting inside convex windows}
+
+We first record a convex-shell estimate. If a compact convex set
+\(K\) is contained in a coordinate cube of side \(A\), put
+\(V_h=[-h,h]^d\) and \(K\ominus V_h=\{x:x+V_h\subset K\}\).
+Then
+\begin{equation}\label{simultaneous-shell}
+ \vol(K+V_h)-\vol(K\ominus V_h)
+ \ \le\ 4dh(A+2h)^{d-1}.
+\end{equation}
+Indeed, adding \(V_h\) is successive addition of its coordinate
+segments. In each step every nonempty fiber parallel to the segment is
+an interval, whose length increases by \(2h\), and the projection has
+measure at most \((A+2h)^{d-1}\). Eroding by \(V_h\) is successive
+erosion by the same segments: each fiber loses at most \(2h\) and the
+projection has measure at most \(A^{d-1}\). Fubini gives
+\eqref{simultaneous-shell}, also when \(K\) has empty interior.
+
+For a compact convex \(K\) in a cube of side \(A\ge2\), start with a
+half-open dyadic cube of side comparable to \(A\) whose interior
+contains \(K\), and bisect it in all coordinates. Stop at a cube if
+its closure lies in \(K\) or is disjoint from \(K\), or if its side is
+one. Each cube of side \(h\) that is neither contained nor disjoint
+has closure meeting both \(K\) and its complement. It lies in the
+shell in \eqref{simultaneous-shell} with \(2h\) in place of \(h\).
+There are therefore \(O_d((1+A/h)^{d-1})\) such cubes at each scale,
+and at most \(2^d\) times the previous partial-cube count of newly
+stopped contained cubes. The remaining partial unit cubes contribute
+\(O(1)\) each to the count and to \(\theta\) times volume, by
+\eqref{simultaneous-cube-hypothesis}. Summing the contained-cube errors
+gives
+\begin{equation}\label{simultaneous-dyadic-count}
+ \big|\#(X\cap K)-\theta\vol K\big|
+ \ =\ O_{d,C,\theta}\left(
+ A^{d-1}\sum_{0\le j\le \lceil\log_2 A\rceil+2}2^{j(1-\gamma)}
+ \right).
+\end{equation}
+For translates of \(rK\) we may take \(A=O_K(r)\). This proves
+all the claimed upper bounds except the surface-order bound
+for coordinate boxes at \(\gamma=1\).
+
+Now suppose \(\gamma=1\). Consider a half-open rectangular box \(B\)
+whose shortest side is \(m\), and write \(W(B)\) for the product of
+its \(d-1\) largest side lengths. Fix an integer \(q>2d^2\).
+When \(m\ge q\), put \(s=m/q\). Split each side interval into an
+initial interval of length a multiple of \(s\) and one tail of length
+less than \(s\). The product of the initial intervals is tiled by
+\(s\)-cubes. The remaining disjoint boxes are indexed by the first
+coordinate in a nonempty tail: earlier coordinates take their initial
+intervals, that coordinate takes its tail, and later coordinates
+take their full intervals. There are at most \(d-1\) such children,
+since a shortest coordinate has no tail. Each child has its shortest
+side strictly less than \(s\); its other sides are at least \(m-s\).
+The sum of \(s^{d-1}\) over the \(s\)-cubes formed in this
+step is at most \(mW(B)/s=qW(B)\). Thus their total discrepancy
+bound is at most \(CqW(B)\).
+
+If a child is split again, its unique shortest coordinate has no
+tail and is passed unchanged to each grandchild. That coordinate,
+of length less than \(m/q\), is now one of the grandchild's
+\(d-1\) largest sides, since the grandchild has a new, strictly
+shorter tail. Each of the other \(d-2\) lengths is bounded by the
+corresponding length in \(B\), so their product is at most the
+product of the largest \(d-2\) lengths of \(B\). Thus each grandchild
+\(B''\) satisfies \(W(B'')\le W(B)/q\). In one generation \(W\) never
+increases along a branch, and in two the sum of the \(W\)'s is at
+most \((d-1)^2/q\) times the previous sum. The entire tree therefore
+has total weight \(O_d(W(B))\). It terminates when the shortest side
+is less than \(q\). Starting with \(m\ge q\), every terminal box has
+all its other sides at least one. Such a box is covered by
+\(O_d(qW)\) coordinate unit cubes and has volume at most \(qW\).
+Its discrepancy is \(O_{d,q,C,\theta}(W)\). The discrepancy of the
+starting box is consequently \(O_{d,q,C,\theta}(W(B))\).
+
+For large \(r\) the dissection applies to the half-open version
+of an axis-parallel box \(u+rK\). Its boundary is covered by
+\(O_K(r^{d-1})\) coordinate unit cubes, of bounded count by
+\eqref{simultaneous-cube-hypothesis}. Thus the closed box has
+absolute discrepancy \(O_{K,d,C,\theta}(r^{d-1})\) as required;
+bounded \(r\ge2\) are covered by increasing the constant.
+In dimension two this order also follows from Ruzsa's scale-free
+comparison of the square and rectangle discrepancies of a finite
+point set in a square \cite{DiscrepancyRuzsa}. Indeed, restrict to a
+half-open coordinate square \(Q_0\) of side \(A=O_K(r)\) enclosing the
+test rectangle. Rescale \(Q_0\) to the unit square and use the actual
+count \(N\) in \(Q_0\) for the finite-sample normalization.
+Here \(N=\theta A^2+O(A)\), and comparison with \(N/A^2\) instead
+of \(\theta\) changes the discrepancy of any subsquare by at most
+\(O(A)\). Hypothesis \eqref{simultaneous-cube-hypothesis} therefore
+bounds the unnormalized square discrepancy by \(O(A)\), also for
+side lengths below one by the unit-cube count bound. Ruzsa's
+comparison gives \(O(A)\) for rectangles, and changing the
+normalization back costs \(O(A)\).
+For \(d\ge3\), the dissection above controls the sum of the
+surface costs for real-sided boxes; it does not bound the number
+of cubes. This is different from the integer-sided tiling and
+signed representation questions considered by
+Walters \cite[\S1]{DiscrepancyWalters}.
+
+\subsection{Rounding a density once}
+
+It is useful to construct a density first and make a discrete
+sample only at the end. Let \(3/4\le\rho\le5/4\) be a measurable
+density on \(\R^d\). Use \(x_d=z\) as vertical coordinate and
+partition the horizontal space into half-open unit cubes \(U\)
+with centers \(c_U\). Define
+\[
+ F_U(z)=\int_0^z \int_U \rho(y,t)\,dy\,dt,\qquad
+ X(\rho)=\{(c_U,F_U^{-1}(j)): U\text{ a horizontal cube},\ j\in\Z\}.
+\]
+Each \(F_U\) is an increasing bijection, with slopes between
+\(3/4\) and \(5/4\) in the sense of difference quotients. The vertical
+gaps therefore lie between \(4/5\) and \(4/3\), and different
+column centers are at horizontal distance at least one. This proves
+uniform separation and relative density, the two Delone properties.
+
+Moving each \((y,z)\) to its column center \((c_U,z)\) changes the
+mass of a compact convex window \(K\) of coordinate extent at most
+\(A\) by \(O_d((1+A)^{d-1})\), by \eqref{simultaneous-shell} with
+\(h=1\) and the upper bound on \(\rho\). The same holds for a
+half-open coordinate cube by applying the shell estimate to its
+closure. Each column meets either type of window in an interval;
+its number of integer \(F_U\)-levels differs from its transported
+mass by at most two, regardless of endpoints. There are
+\(O_d((1+A)^{d-1})\) columns meeting the window. Thus
+\begin{equation}\label{simultaneous-rounding}
+ \#(X(\rho)\cap K)=\int_K\rho+O_d((1+A)^{d-1})
+\end{equation}
+uniformly over all such windows and their translations.
+
+For \(0<\gamma<1\), take
+\[
+ \rho(x)=1+\frac18 (1+x_d)^{-\gamma}\mathbf{1}_{\{x_d\ge0\}} .
+\]
+An \(L\)-cube gains at most
+\(\tfrac18 L^{d-1}\int_0^L(1+t)^{-\gamma}\,dt=O_\gamma(L^{d-\gamma})\)
+in mass. For every fixed \(K\), translate \(rK\) so that its
+vertical coordinates lie in \([r,b_Kr]\) for a fixed \(b_K>1\).
+Its mass gain is at least a constant times \(r^{d-\gamma}\).
+The error in \eqref{simultaneous-rounding} is \(O_K(r^{d-1})\),
+of lower order. This proves the assertion simultaneously for
+all convex bodies when \(0<\gamma<1\).
+
+\subsection{Signed layers near a noncoordinate face}
+
+For the rest of the proof let \(\gamma=1\). We first describe an
+elementary local property of every convex body \(K\) that is not
+an axis-parallel box. A regular boundary point is one with a unique supporting hyperplane. Such
+points are dense in the boundary of a convex body, by writing its
+boundary locally as a convex or concave graph after a rotation and
+using differentiability almost everywhere. If all regular points
+of \(K\) had coordinate normals, they would belong to the boundary
+of the smallest axis-parallel box containing \(K\). By closure,
+the entire boundary of \(K\) would lie there. A segment from an
+interior point of \(K\) to a point of the interior of that box outside
+\(K\) would contradict this. Thus a non-box \(K\) has a regular
+boundary point with at least two nonzero normal components.
+
+Use one such coordinate as vertical, reversing it if necessary,
+and denote the upper graph locally by \(z=f(y)\). The point lies
+over the interior of the projection of \(K\); otherwise a support
+hyperplane of the projection would give a second, horizontal normal.
+The fibers have positive length there: an interior point of the
+projection is the projection of an interior point of \(K\), by
+convexity. The upper and lower fiber endpoints are continuous in
+the interior of the projection. The function \(f\) is concave and
+is differentiable at the chosen point; its derivative in another
+coordinate \(i\) is nonzero. Reflect coordinate \(i\) if needed.
+On a sufficiently small axis-parallel base \(U_0\) all fibers have
+length bounded below and there is a number \(m_0>0\) such that
+\begin{equation}\label{simultaneous-slope}
+ f(y+u e_i)-f(y)\ge m_0 u
+ \quad\text{whenever }u\ge0,\ \ y,y+u e_i\in U_0 .
+\end{equation}
+Indeed, supergradients of a concave function are locally bounded
+in the interior of its domain and have closed graph there. At the
+chosen point the supergradient is unique, so all nearby
+supergradients have \(i\)th component at least \(m_0\).
+The supergradient inequality at \(y+u e_i\) gives
+\eqref{simultaneous-slope}. Only coordinate permutations and
+reflections are used to choose the frame for the actual patch.
+
+For an integer \(k\ge2\) let \(\mathcal K_k\) be the class of
+non-box convex bodies \(K\) with
+\(B_2(0,1/k)\subset K\subset B_2(0,k)\) that admit a patch as
+above with base side \(1/k\), fiber lengths at least \(4/k\),
+and \(m_0\ge1/k\). Here \(B_2\) denotes a Euclidean ball.
+Up to translation the classes cover all non-box convex bodies.
+All constants in the next construction are uniform within a class. Reflection or permutation
+does not change cubical mass estimates.
+
+Take \(K\in\mathcal K_k\), an integer \(R\ge2k\), and the dilated
+upper graph \(z=f_R(y)=Rf(y/R)\) over the dilated base \(RU_0\).
+For each dyadic \(t=1,2,4,\dots\) with \(2t\le R/k\), put density
+correction \(+a_k/t\) where \(f_R(y)-z\in[t,2t)\), and \(-a_k/t\)
+where \(z-f_R(y)\in[t,2t)\), in both cases over \(RU_0\). Here
+\(a_k=1/(8k)\), and the correction is zero elsewhere. The positive
+layers lie inside \(RK\) and the negative ones outside. They are
+disjoint up to boundaries, and \(RK\) gains mass
+\begin{equation}\label{simultaneous-layer-mass}
+ a_k(R/k)^{d-1}\bigl(1+\lfloor\log_2(R/(2k))\rfloor\bigr)
+ \ \ge\ c_{d,k}R^{d-1}\log R
+\end{equation}
+for all sufficiently large \(R\).
+
+We claim that the signed mass of this whole perturbation in any
+\(L\)-cube, \(L\ge1\), is \(O_d(L^{d-1})\), independently of
+\(k,K,R\). Layers with \(t\ge L\) contribute in absolute value at
+most \(\sum_{t\ge L}a_kL^d/t\le2a_k L^{d-1}\).
+For \(t<L\), the two intervals along a column cancel unless one
+of the vertical-coordinate endpoints of the cube is within \(2t\)
+of \(f_R(y)\). Fixing the other \(d-2\) horizontal coordinates,
+the permitted interval of the \(i\)th coordinate has length at
+most \(4kt\) per endpoint by \eqref{simultaneous-slope}. Thus the
+exceptional horizontal measure is at most \(8ktL^{d-2}\), on which
+the absolute column integral is at most \(2a_k\). Summing over
+\(t<L\) uses \(\sum_{t<L}t<2L\) and the bounded product \(ka_k\).
+This gives the claim.
+
+\subsection{Putting all tests into one sample}
+
+Choose a countable Hausdorff-dense subset of each nonempty
+\(\mathcal K_k\), with one patch as above for each representative.
+Such subsets exist since the Hausdorff space of nonempty compact
+sets in a bounded cube is separable metrizable with a countable
+base, and so is each subspace. Make one of the preceding signed
+perturbations for every representative and every integer \(R\ge2k\).
+Enumerate them as \(g_1,g_2,\dots\), each with a coordinate bounding
+box containing both its support and its full test window \(RK\).
+Translate these boxes along \(x_1\) into \(x_1>1\), with disjoint
+ordered \(x_1\)-projections. Before box \(n\), leave a gap greater
+than \(1+\sum_{j\le n}\int |g_j|\). Denote the translated
+perturbations again by \(g_j\), and set
+\[
+ \rho(x)=1+\tfrac18\mathbf{1}_{\{0\le x_d<1\}}+\sum_j g_j(x).
+\]
+At most one \(g_j\) is nonzero at any point, and
+\(3/4\le\rho\le5/4\). The nonnegative slab contributes at most
+\(L^{d-1}/8\) in an \(L\)-cube. A cube that meets the support of only
+one perturbation satisfies its bound just proved. A cube that
+meets several supports, the last of index \(n\), has side
+\(L>\sum_{j\le n}\int |g_j|\) by the gap before that box.
+Its correction from the perturbations is at most \(L\), which is at
+most \(L^{d-1}\) for \(d\ge2\) and \(L\ge1\).
+Consequently \(X_1=X(\rho)\) satisfies
+\eqref{simultaneous-cube-hypothesis} by \eqref{simultaneous-rounding}.
+
+Fix a non-box convex body \(K\) and translate it so that it
+belongs to some \(\mathcal K_k\).
+For each \(R\ge2k\) choose a previously planted representative
+\(K_R\) at Hausdorff distance at most \(1/R\) from \(K\). The common
+inradius implies both \(K_R\subset (1+k/R)K\) and
+\(K\subset (1+k/R)K_R\), because the Euclidean unit ball lies inside
+\(kK\) and \(kK_R\). Thus
+\(\lvert\vol K_R-\vol K\rvert=O_{d,k}(1/R)\).
+No other perturbation intersects the translated full window
+\(RK_R\), and the slab can only increase its mass. By
+\eqref{simultaneous-layer-mass} and \eqref{simultaneous-rounding}
+its count is at least
+\[
+ R^d\vol K_R+c_{d,k}R^{d-1}\log R-O_{d,k}(R^{d-1}).
+\]
+For real \(r\) take \(R=\lfloor r-k\rfloor\), for all large \(r\).
+Then \(RK_R\subset (R+k)K\subset rK\), since \(0\in K\).
+Also \(R^d\vol K_R=r^d\vol K+O_{d,k}(r^{d-1})\).
+The full window \(rK\) at the same translation therefore has the
+required count.
+
+It remains to see that this \emph{same} \(X_1\) is sharp for
+coordinate boxes. For every horizontal unit cube lying in \(x_1<0\)
+the entire column is unaffected by the signed perturbations,
+since \(x_1\) is horizontal (\(d\ge2\)). Its common profile is
+\[
+ F_U(z)=z+\tfrac18\min\{\max\{z,0\},1\}.
+\]
+Let \(K\) be an axis-parallel box of side lengths \(p_i>0\).
+Place \(rK\) with lower vertical endpoint \(0\), its lower horizontal
+endpoints at grid centers, and all contributing horizontal cells
+in \(x_1<0\). There are \(\lfloor rp_i\rfloor+1\ge rp_i\) choices
+in each horizontal coordinate. For \(rp_d\ge1\) the vertical number
+is \(\lfloor rp_d+1/8\rfloor+1\ge rp_d+1/8\). The count is at least
+\[
+ r^d\vol K+\tfrac18\left(\prod_{i=1}^{d-1}p_i\right)r^{d-1}.
+\]
+This concludes the proof of Theorem~\ref{simultaneous-convex-windows}.
+
+\subsection{The resulting clique errors}
+
+Let \(P\) be a norm ball, let \(v_P=\vol(P/2)\), and let \(G_P(X,r)\)
+join pairs of sites at \(P\)-distance at most \(r\).
+\begin{corollary}\label{simultaneous-norm-cliques-main}
+Under \eqref{simultaneous-cube-hypothesis}, for \(r\ge2\) one has
+\[
+ 0\le \omega(G_P(X,r))-\theta v_P r^d\le A_P e_{\gamma,P}(r),
+\]
+where \(A_P\) may depend on \(P,d,\gamma,\theta,C\).
+For the single sample \(X_\gamma\) of
+Theorem~\ref{simultaneous-convex-windows}, the excess is
+\(\Theta(e_{\gamma,P}(r))\) for every fixed \(P\) and all sufficiently
+large real \(r\).
+\end{corollary}
+
+\begin{proof}
+Any translate of \((r/2)P\) gives a clique. Averaging the count
+over growing cubes of translations gives a limiting lower average
+at least \(\theta v_P r^d\): points of \(X\) in the averaging cube
+trimmed by the coordinate radius of \((r/2)P\) contribute the full
+window volume each, and their limiting density is \(\theta\).
+The sharpness bound follows by using the window \(K=P/2\) in
+Theorem~\ref{simultaneous-convex-windows}. For the upper bound,
+the convex hull \(C_0\) of any \(r\)-clique satisfies
+\(C_0-C_0\subset rP\) and hence \(\vol C_0\le v_P r^d\) by
+Brunn--Minkowski. Since it fits in a cube of side \(O_P(r)\),
+\eqref{simultaneous-dyadic-count} gives the desired bound except
+at the coordinate-box endpoint. In that case the coordinate
+spans of a clique are at most the side lengths of \((r/2)P\),
+so a translate of that box contains it and the improved bound
+applies.
+\end{proof}
+
+The earlier sheared-coordinate example attains sharp errors for
+\(\omega,\chi_f,\chi\) together in one norm. The corollary instead
+attains sharp clique errors in every norm on a common sample.
+When the translative packing density \(\dd(P)=1\), for example
+when \(P\) tiles by translations, the leading clique and chromatic
+terms coincide. By \(\omega\le\chi_f\le\chi\) and
+Theorem~\ref{discrepancy-main}, the same \(X_\gamma\) then has
+sharp errors of order \(r^{d-\gamma}\) for \emph{both} chromatic
+numbers when \(\gamma<1\), and of order \(r^{d-1}\log r\) when
+\(\gamma=1\) and \(P\) is not an axis-parallel box. At the
+coordinate-box endpoint, the improved upper bound here concerns
+only \(\omega\). Likewise, the Euclidean clique excess is measured
+above \(v_P r^d\), not above the packing term
+\((v_P/\dd(P))r^d\) for \(\chi_f\) or \(\chi\).
+
+\section{Conclusion}
+Translative tiling and equality at a prescribed radius are different conditions. Rational facet directions allow uniform recurrence for a tile; the rotated-square examples show how arithmetic affects its robustness. Even for the axis-aligned square, a finite union of lattice translates can exhibit exact equality just before each large integer radius and a fractional chromatic gap just after it. With at least two shifts and distinct projected phases, the deciding feature on the right is an affine order with a divisor condition, rather than the sizes of the spacings. When equality holds, all optimal palettes come from one or two prescribed sublattices; there are no other translational complements of the rank template. The four-phase certificates give sharper fractional bounds than the general argument. Under surface-order cubical discrepancy, it is the orientation and shape of the counting window that decide whether a logarithm can be necessary; a single sample realizes the sharp orders for all convex windows. The clique result holds in every norm, whereas the transfer to both chromatic numbers uses equality of the packing and clique main terms. These are results about threshold adjacency on discrete samples, not a single forbidden distance in a continuous normed space.
+
+\section*{Verification}
+The four accompanying Python scripts use the standard library and check the finite illustrative examples. Run \texttt{python3 check-example.py}, \texttt{python3 check-rotated-square.py}, \texttt{python3 check-crossed-phases.py}, and \texttt{python3 check-affine-examples.py} from the \href{https://opencombgeo.github.io/verification/lattice-coloring-windows.zip}{verification archive}. The general theorems are proved analytically in the text.
+
+\section*{AI Usage}
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{Bli} H.~F.~Blichfeldt,
+\href{https://doi.org/10.1090/S0002-9947-1914-1500976-6}{A new principle in the geometry of numbers, with some applications},
+\emph{Trans. Amer. Math. Soc.} \textbf{15} (1914), 227--235.
+\bibitem{BMPS} D.~Bilyk, X.~Ma, J.~Pipher and C.~Spencer,
+\href{https://doi.org/10.1090/tran/6492}{Diophantine approximations and directional discrepancy of rotated lattices},
+\emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 3871--3897.
+\bibitem{HV} A.~N.~W.~Hone and J.~L.~Varona,
+\href{https://doi.org/10.1007/s00605-018-1244-1}{Continued fractions and irrationality exponents for modified Engel and Pierce series},
+\emph{Monatsh. Math.} \textbf{190} (2019), 501--516.
+\bibitem{LW} T.~Lachmann and J.~Wiart,
+\href{https://doi.org/10.1016/j.jco.2022.101724}{The area of empty axis-parallel boxes amidst 2-dimensional lattice points},
+\emph{J. Complexity} \textbf{76} (2023), 101724;
+\href{https://arxiv.org/abs/2109.11222}{arXiv:2109.11222}.
+\bibitem{CJSC} A.~Campello, G.~C.~Jorge, J.~E.~Strapasson and S.~I.~R.~Costa,
+\href{https://doi.org/10.1016/j.ejc.2015.11.002}{Perfect codes in the \(\ell_p\) metric}, \emph{European J. Combin.} \textbf{53} (2016), 72--85; \href{https://arxiv.org/abs/1506.02517}{arXiv:1506.02517}.
+\bibitem{KT} M.~Kova\v{c}evi\'c and V.~Y.~F.~Tan,
+\href{https://doi.org/10.1109/TIT.2017.2789292}{Codes in the space of multisets: coding for permutation channels with impairments},
+\emph{IEEE Trans. Inform. Theory} \textbf{64} (2018), 5156--5169.
+\bibitem{MR} C.~McDiarmid and B.~Reed,
+\href{https://doi.org/10.1016/S0012-365X(98)00292-1}{Colouring proximity graphs in the plane},
+\emph{Discrete Math.} \textbf{199} (1999), 123--137.
+\bibitem{MM} C.~McDiarmid and T.~M\"uller,
+\href{https://doi.org/10.1007/s00493-011-2403-3}{On the chromatic number of random geometric graphs},
+\emph{Combinatorica} \textbf{31} (2011), 423--488.
+\bibitem{Frequency} C.~McDiarmid,
+\href{https://doi.org/10.1016/S0012-365X(00)00016-9}{Frequency-distance constraints with large distances},
+\emph{Discrete Math.} \textbf{223} (2000), 227--251.
+\bibitem{MMshort} C.~McDiarmid and T.~M\"uller,
+\href{https://doi.org/10.46298/dmtcs.3440}{Colouring random geometric graphs},
+\emph{Discrete Math. Theor. Comput. Sci. Proc.}, EuroComb 2005.
+\bibitem{TransportGS} N.~Garc\'ia Trillos and D.~Slep\v{c}ev,
+\href{https://doi.org/10.4153/CJM-2014-044-6}{On the rate of convergence of empirical measures in \(\infty\)-transportation distance},
+\emph{Canad. J. Math.} \textbf{67} (2015), 1358--1383.
+\bibitem{PlanarFT} L.~Fejes T\'oth,
+\href{https://doi.org/10.1112/S0025579300010354}{On the densest packing of convex discs},
+\emph{Mathematika} \textbf{30} (1983), 1--3.
+\bibitem{DiscrepancyLacz} M.~Laczkovich,
+\href{https://doi.org/10.1112/jlms/s2-46.1.39}{Uniformly spread discrete sets in \(\R^d\)},
+\emph{J. London Math. Soc.} (2) \textbf{46} (1992), 39--57.
+\bibitem{DiscrepancyCS} T.~Cie\'sla and M.~Sabok,
+\href{https://doi.org/10.4171/JEMS/1164}{Measurable Hall's theorem for actions of abelian groups},
+\emph{J. Eur. Math. Soc.} \textbf{24} (2022), 2751--2773.
+\bibitem{DiscrepancyRuzsa} I.~Z.~Ruzsa,
+The discrepancy of rectangles and squares,
+\emph{Grazer Math. Ber.} \textbf{318} (1993), 135--140.
+\bibitem{DiscrepancyWalters} M.~Walters,
+\href{https://doi.org/10.1016/j.disc.2008.07.028}{Rectangles as sums of squares},
+\emph{Discrete Math.} \textbf{309} (2009), 2913--2921.
+\bibitem{DiscrepancySolomon} Y.~Solomon,
+\href{https://arxiv.org/abs/1111.1690v3}{A simple condition for bounded displacement},
+arXiv:1111.1690v3.
+\bibitem{McM} P.~McMullen,
+\href{https://doi.org/10.1112/S0025579300010007}{Convex bodies which tile space by translation},
+\emph{Mathematika} \textbf{27} (1980), 113--121.
+\bibitem{CrossK} M.~N.~Kolountzakis,
+\href{https://doi.org/10.37236/1352}{Lattice tilings by cubes: whole, notched and extended},
+\emph{Electron. J. Combin.} \textbf{5} (1998), \#R14.
+\bibitem{CrossKing} A.~D.~King,
+\href{https://doi.org/10.1002/jgt.20532}{Hitting all maximum cliques with a stable set using lopsided independent transversals},
+\emph{J. Graph Theory} \textbf{67} (2011), 300--305.
+\bibitem{PhaseShapiro} H.~D.~Shapiro,
+\href{https://doi.org/10.1109/TC.1978.1675122}{Theoretical limitations on the efficient use of parallel memories},
+\emph{IEEE Trans. Comput.} \textbf{C-27} (1978), 421--428.
+\bibitem{PhaseWV} H.~A.~G.~Wijshoff and J.~van Leeuwen,
+\href{https://doi.org/10.1016/S0019-9958(84)80007-8}{Arbitrary versus periodic storage schemes and tessellations of the plane using one type of polyomino},
+\emph{Inform. Control} \textbf{62} (1984), 1--25.
+\bibitem{PhaseBha} S.~Bhattacharya,
+\href{https://doi.org/10.1353/ajm.2020.0006}{Periodicity and decidability of tilings of \(\mathbb Z^2\)},
+\emph{Amer. J. Math.} \textbf{142} (2020), 255--266; \href{https://arxiv.org/abs/1602.05738}{arXiv:1602.05738}.
+\bibitem{PhaseGT} R.~Greenfeld and T.~Tao,
+\href{https://doi.org/10.19086/da.28324}{The structure of translational tilings in \(\mathbb Z^d\)},
+\emph{Discrete Anal.} (2021), Paper No.~16, 28 pp.
+\bibitem{PhaseDejter} I.~J.~Dejter,
+\href{https://ajc.maths.uq.edu.au/pdf/42/ajc_v42_p099.pdf}{Perfect domination in regular grid graphs},
+\emph{Australas. J. Combin.} \textbf{42} (2008), 99--114.
+\bibitem{PhaseQCLee} C.~M.~Qureshi and S.~I.~R.~Costa,
+\href{https://doi.org/10.14209/sbrt.2013.176}{Classifica\c{c}\~ao dos c\'odigos perfeitos bidimensionais na m\'etrica de Lee},
+\emph{XXXI Simp\'osio Brasileiro de Telecomunica\c{c}\~oes} (2013).
+\end{thebibliography}
+
+\end{document}

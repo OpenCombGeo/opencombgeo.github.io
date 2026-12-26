@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={The logarithmic unit-distance crossing penalty for ternary Hamming graphs},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The logarithmic unit-distance crossing penalty for ternary Hamming graphs}
+\author{Alexander Tolmachev}
+\date{26 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $H(d,3)$ be the ternary Hamming graph on $n=3^d$ vertices. We prove that every strict unit-segment drawing of $H(d,3)$ in the plane has at least $(\sqrt{3}/(27\pi)-o(1))dn^2$ crossing pairs. With the upper bound of Silva Filho and Pegg, this gives $\operatorname{udcr}(H(d,3))=\Theta(n^2\log n)$, resolving their conjecture on the order of the unit-distance crossing number. We also prove their stronger uniform directional-density conjecture: for $d\geq2$, every coordinate class is involved in at least $cn^2$ crossings for an absolute $c>0$. The total lower bound uses the Laplacian spectral gap to control the second moment of the sum of the coordinate-triangle indicators, and converts overlaps of these triangles into edge crossings. In particular, the total lower bound does not require the classification of faithful planar realizations as Minkowski sums. The same moment argument gives a crossing bound for regular graphs with a triangle decomposition, and a local geometric lemma on overlapping translated triangles yields the directional bound.
+\end{abstract}
+
+\section{Introduction}
+
+The Hamming graph $H(d,3)=K_3^{\square d}$ has vertex set $\{0,1,2\}^d$, with two words adjacent if they differ in exactly one coordinate. Silva Filho and Pegg~\cite{sfpg} study its planar unit-distance realizations. A \emph{faithful unit-distance drawing} represents the vertices by distinct points in the plane, with two points at distance one if and only if the corresponding vertices are adjacent, and represents every edge by a straight segment. A drawing is strict if it is in general position in the sense of~\cite[Section 11]{sfpg}: no vertex lies in the interior of a nonincident edge, no independent edges overlap in a segment of positive length, and no three edges have a common interior crossing point.
+
+We count a crossing as a transversal intersection of the interiors of two independent edges, once per unordered pair of edges. For a strict faithful unit-distance drawing $D$, write $\operatorname{cr}_u(D)$ for the number of such crossings, and let $\operatorname{udcr}(G)$ be the minimum over these drawings of the graph $G$. Silva Filho and Pegg show that $H(d,3)$ admits strict faithful unit-distance drawings and, writing $n=3^d$, prove
+\[
+ \begin{aligned}
+ \operatorname{cr}(H(d,3))&=\Theta(n^2),\\
+ \operatorname{udcr}(H(d,3))&=O(n^2\log n).
+ \end{aligned}
+\]
+Here $\operatorname{cr}$ denotes the ordinary crossing number. Their lower bound for $\operatorname{udcr}(H(d,3))$ follows from the ordinary crossing number, and they conjecture that the logarithmic factor in the upper bound is necessary~\cite[Conjecture 2 and Section 13, (P1)]{sfpg}.
+
+\begin{theorem}\label{thm:main}
+Let $n=3^d$, where $d\geq1$. For every strict unit-distance drawing $D$ of $H(d,3)$,
+\begin{equation}\label{eq:hamming}
+ \operatorname{cr}_u(D)\geq
+ \frac{4\sqrt{3}\,d^2n^2}{27\pi(4d-3)}
+ -\frac{nd}{3}-nd(d-1).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:asymptotic}
+ \liminf_{d\to\infty}
+ \frac{\operatorname{udcr}(H(d,3))}{dn^2}
+ \geq\frac{\sqrt{3}}{27\pi}.
+\end{equation}
+\end{theorem}
+
+Combining Theorem~\ref{thm:main} with the upper bound of~\cite[Theorem 8]{sfpg} settles the conjecture:
+\[
+ \operatorname{udcr}(H(d,3))=\Theta(n^2\log n).
+\]
+Thus the unit-distance constraint forces a logarithmic loss compared with the ordinary crossing number.
+
+Our lower bound does not require faithfulness: it applies to any injective straight-line realization of the graph with unit edges and the stated vertex-edge and edge-overlap restrictions. We count crossing pairs, so concurrency of several independent edges at one point would also be permitted. We do not make a claim about a degenerate model permitting vertices on nonincident edges or overlapping segments. The proof of the total lower bound does not use any information about individual coordinate classes.
+
+In fact we also settle the nontrivial form of the stronger directional conjecture of Silva Filho and Pegg~\cite[Conjecture 1]{sfpg}. If $D$ is a strict faithful drawing of $H(d,3)$, denote by $X_i(D)$ the number of crossing pairs involving at least one edge that changes coordinate $i$.
+
+\begin{theorem}\label{thm:direction}
+There is an absolute constant $c>0$ such that, for every $d\geq2$, every strict faithful drawing $D$ of $H(d,3)$, and every $i\in\{1,\ldots,d\}$,
+\[
+ X_i(D)\geq c n^2.
+\]
+More precisely, if $Y_d$ is the infimum of $\min_i X_i(D)$ over all such drawings, then
+\begin{equation}\label{eq:dirlimit}
+ \liminf_{d\to\infty}\frac{Y_d}{n^2}\geq\frac1{24300}.
+\end{equation}
+\end{theorem}
+
+The directional argument uses the authors' classification of faithful planar realizations as Minkowski sums, but the total lower bound is independent of it. Both conclusions concern strict drawings. The restriction $d\geq2$ in Theorem~\ref{thm:direction} avoids the single triangle $H(1,3)$, which has no crossings.
+
+\section{Triangle decompositions and the spectral gap}
+
+The proof of Theorem~\ref{thm:main} is an application of the following general bound. An \emph{edge decomposition into triangles} is a collection of copies of $K_3$ in a simple graph such that each edge belongs to exactly one of these triangles.
+
+\begin{theorem}\label{thm:general}
+Let $G$ be a connected $r$-regular simple graph on $n$ vertices whose edges admit a decomposition into triangles, where $r>0$. Let $\lambda$ be the smallest positive eigenvalue of its unnormalized Laplacian, and put
+\[
+ M=\frac{nr}{6},\qquad A=\frac{\sqrt{3}}{4},\qquad
+ \sigma^2=\frac{r}{2\lambda}-\frac14.
+\]
+If $G$ admits a strict straight-line unit-distance drawing $D$, then $\sigma^2>0$ and
+\begin{equation}\label{eq:general}
+ \operatorname{cr}_u(D)\geq
+ \frac{4AM^2}{9\pi\sigma^2}-M-2n\binom{r/2}{2}.
+\end{equation}
+\end{theorem}
+
+The quantity $M$ is the number of triangles in the decomposition, and $A$ is the area of each of their geometric realizations. The parameter $\sigma^2$ arises as an upper bound on the second moment of their area measure.
+
+Let $p_v\in\mathbb R^2$ be the position of vertex $v$. Translate the drawing so that $\sum_v p_v=0$. Applying the Laplacian Rayleigh inequality to the two coordinate functions gives
+\begin{equation}\label{eq:rayleigh}
+ \lambda\sum_v\|p_v\|^2
+ \leq\sum_{vw\in E(G)}\|p_v-p_w\|^2=\frac{nr}{2}.
+\end{equation}
+This is the use of the unit-length condition at the level of graph geometry.
+
+Denote the triangle decomposition by $\mathcal T$ and let $c_T$ be the centroid of the geometric triangle corresponding to $T\in\mathcal T$. Since each triangle is equilateral of side one, its vertices have squared distance $1/3$ from $c_T$, and
+\[
+ \sum_{v\in T}\|p_v\|^2=3\|c_T\|^2+1.
+\]
+Each vertex lies in precisely $r/2$ triangles, since the incident edges are partitioned into pairs by $\mathcal T$. Summing the identity over $\mathcal T$ and applying \eqref{eq:rayleigh} yields
+\begin{equation}\label{eq:centroid}
+ \frac1M\sum_{T\in\mathcal T}\|c_T\|^2
+ =\frac1n\sum_v\|p_v\|^2-\frac13
+ \leq\frac{r}{2\lambda}-\frac13.
+\end{equation}
+In particular, $r/(2\lambda)\geq1/3$ and $\sigma^2\geq1/12$.
+
+Define the nonnegative function
+\[
+ f(x)=\sum_{T\in\mathcal T}\mathbf 1_{\operatorname{int}T}(x),
+ \qquad x\in\mathbb R^2,
+\]
+which counts the number of triangle interiors covering $x$. We identify an abstract triangle $T$ with its geometric realization when taking its area or interior. Boundaries have zero area, so $\int_{\mathbb R^2}f=MA$. The mean squared distance of a uniformly random point of a unit equilateral triangle from its centroid is $1/12$. Indeed, if the centered vertices are $v_1,v_2,v_3$, then $\sum_i\|v_i\|^2=1$ and $\sum_{i\ne j}\langle v_i,v_j\rangle=-1$. The barycentric coordinates of a uniform point satisfy $\mathbb E a_i^2=1/6$ and $\mathbb E a_i a_j=1/12$ for $i\ne j$, by integration on the two-simplex. These identities give
+\[
+ \frac1A\int_T\|x-c_T\|^2\,dx=\frac16-\frac1{12}=\frac1{12}.
+\]
+Using \eqref{eq:centroid}, we obtain
+\begin{equation}\label{eq:moment}
+ \begin{aligned}
+ \int_{\mathbb R^2}\|x\|^2 f(x)\,dx
+ &=A\sum_{T\in\mathcal T}\left(\|c_T\|^2+\frac1{12}\right)\\
+ &\leq MA\sigma^2 .
+ \end{aligned}
+\end{equation}
+
+The next step converts this moment bound into an overlap bound.
+
+\begin{lemma}\label{lem:moment}
+Let $f\in L^1(\mathbb R^2)\cap L^2(\mathbb R^2)$ be nonnegative, of mass $m>0$, with
+\[
+ \int_{\mathbb R^2}\|x\|^2 f(x)\,dx\leq m s^2,\qquad s>0.
+\]
+Then
+\begin{equation}\label{eq:l2}
+ \int_{\mathbb R^2}f(x)^2\,dx\geq\frac{4m^2}{9\pi s^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is a special case of the spherical moment-entropy inequality of Lutwak, Yang and Zhang~\cite[Theorem 3]{lyz}, for which we give a short direct proof. Put $R^2=3s^2$ and let
+\[
+ h(x)=\max\{1-\|x\|^2/R^2,0\}.
+\]
+Then $\int fh\geq m(1-s^2/R^2)=2m/3$, whereas integration in polar coordinates gives $\int h^2=\pi R^2/3=\pi s^2$. The Cauchy--Schwarz inequality proves \eqref{eq:l2}.
+\end{proof}
+
+Let $P$ denote the number of unordered pairs of different triangle members of $\mathcal T$ whose interiors intersect. Each intersection has area at most $A$, and expanding the square gives
+\[
+ \begin{gathered}
+ \int_{\mathbb R^2} f(x)^2\,dx=MA\\
+ {}+2\sum_{\{T,T'\}\subseteq\mathcal T}
+       \operatorname{area}(\operatorname{int}T\cap\operatorname{int}T')\\
+ \leq A(M+2P).
+ \end{gathered}
+\]
+By Lemma~\ref{lem:moment} and \eqref{eq:moment}, this implies
+\begin{equation}\label{eq:overlap}
+ 2P\geq\frac{4AM^2}{9\pi\sigma^2}-M.
+\end{equation}
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.61\linewidth]{figure-1.pdf}
+ \caption{Two vertex-disjoint congruent triangles with overlapping interiors. In a strict drawing the boundary intersections are crossings of independent edges.}
+ \label{fig:overlap}
+\end{figure}
+
+We finish by charging triangle overlaps to graph-edge crossings. At most $n\binom{r/2}{2}$ pairs of triangles share a vertex. For any of the remaining pairs counted in $P$, the triangles have overlapping interiors, are of equal area, and have disjoint vertex sets. Neither triangle contains the other: proper containment of full-dimensional compact convex sets would give strictly different areas, whereas coinciding triangles have the same vertices.
+
+Choose a point in their common interior. The two boundary distances along rays from this point are continuous positive functions of the direction. Since neither triangle contains the other, these functions take both strict orders, so they agree in at least two distinct directions. Thus the boundaries intersect at at least two distinct points. Each point lies in the interiors of two independent edges: shared vertices have been excluded, and a vertex on the other edge would contradict strictness. The intersections are transversal because overlapping collinear segments are forbidden. This is illustrated in Figure~\ref{fig:overlap}. Two distinct intersections cannot belong to the same pair of straight edges. Moreover, every edge belongs to just one triangle, so the crossing pairs supplied by different unordered triangle pairs are distinct. Consequently,
+\[
+ \operatorname{cr}_u(D)\geq2\left(P-n\binom{r/2}{2}\right).
+\]
+Together with \eqref{eq:overlap}, this proves Theorem~\ref{thm:general}.
+
+\section{The ternary Hamming graph}
+
+For each coordinate of a word in $\{0,1,2\}^d$, fixing all the other coordinates and varying the indicated one gives three pairwise adjacent vertices. These coordinate triangles partition the edges, since adjacent words differ in a unique coordinate. There are $d3^{d-1}$ such triangles, and every vertex belongs to precisely $d$ of them. Thus $H(d,3)$ has degree $r=2d$ and $M=dn/3$.
+
+The $K_3$ Laplacian has eigenvalues $0,3,3$. The Cartesian-product Laplacian is the sum of the factor Laplacians acting in their respective coordinates; a tensor eigenbasis therefore gives eigenvalues $3j$ for $0\leq j\leq d$. In particular $\lambda=3$. This is the same spectral gap used by Silva Filho and Pegg in their bisection estimate~\cite[Lemma 2]{sfpg}; here the Rayleigh inequality controls the geometric second moment instead.
+
+Substituting $\lambda=3$ and $r=2d$ into Theorem~\ref{thm:general} gives
+\[
+ \sigma^2=\frac{4d-3}{12},\qquad M=\frac{dn}{3}.
+\]
+Hence \eqref{eq:general} is precisely \eqref{eq:hamming}. Since $n=3^d$, the subtracted terms in that bound are $o(dn^2)$, proving \eqref{eq:asymptotic} and Theorem~\ref{thm:main}. The constant $\sqrt{3}/(27\pi)\approx0.02042$ is an explicit lower constant, not a claim about the optimal coefficient.
+
+\section{Crossings between two coordinate classes}
+
+We next prove Theorem~\ref{thm:direction}. By the structure theorem of Silva Filho and Pegg~\cite[Theorem 5]{sfpg}, every faithful planar realization is, up to translation, a Minkowski sum of $d$ equilateral unit triangles. Label their vertices by the corresponding symbols and center each triangle at the origin. Write $T_i$ for the convex hull of the three vertices of the $i$th factor.
+
+We first record the local geometric observation needed to count crossings between distinct coordinate classes.
+
+\begin{lemma}\label{lem:local}
+Let $A$ and $B$ be equilateral unit triangles, with arbitrary orientations, and let $z\in\mathbb R^2$ satisfy $0<\|z\|\leq1/10$. There exist vertices $a$ of $A$ and $b$ of $B$ such that
+\begin{equation}\label{eq:local}
+ \operatorname{int}(A+b)\cap\operatorname{int}(B+a+z)
+ \ne\varnothing.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the direction of $z$ as angle zero. The inward bisectors of the vertex angles of $A$ have directions separated by $120^\circ$, as do those of $-B$. Let $\alpha,\beta\in[0,120^\circ)$ be the least nonnegative angles among the bisector directions of $A$ and $-B$, respectively. If $\alpha\leq\beta$, choose the directions with angles $\alpha$ in $A$ and $\beta-120^\circ$ in $-B$; otherwise choose $\beta$ in $-B$ and $\alpha-120^\circ$ in $A$. In either case the two directions lie on opposite sides of angle zero (allowing a direction at zero) and the difference of the chosen angles is at most $120^\circ$.
+
+Turn the positive direction through $15^\circ$ further in the positive sense and the negative direction through $15^\circ$ further in the negative sense. The resulting unit vectors $e_+,e_-$ lie strictly inside the respective vertex angle wedges, each of angle $60^\circ$, and their angles now straddle zero with separation $\theta\in[30^\circ,150^\circ]$. By the sine rule in the cone spanned by $e_+,e_-$, we can write
+\[
+ z=t_+e_++t_-e_-,\qquad
+ 0<t_+,t_-\leq\frac{\|z\|}{\sin\theta}\leq\frac15.
+\]
+Every ray strictly inside a vertex angle wedge of a unit equilateral triangle remains in its interior, after leaving the vertex, for at least the altitude $\sqrt{3}/2$. Consequently, choosing $a,b$ to be the vertices producing our selected bisectors in $A,-B$, one of the vectors $t_+e_+,t_-e_-$ lies in $\operatorname{int}(A-a)$ and the other lies in $\operatorname{int}(-B+b)$. Thus $z=x-y$ for $x\in\operatorname{int}(A-a)$ and $y\in\operatorname{int}(B-b)$. The point $x+a+b=y+a+b+z$ establishes \eqref{eq:local}.
+\end{proof}
+
+Fix distinct coordinates $i,j$, and write $A=T_i$, $B=T_j$. Let $\mathcal B$ be the set of sums obtained by choosing one vertex from each of the other $d-2$ factors. The sums are distinct: two equal sums with different choices would produce the same graph vertex after addition of the same two fixed vertices from $A$ and $B$, contradicting injectivity. Thus $|\mathcal B|=N=n/9$. Since the factors are centered and their vertices have squared norm $1/3$, the uniform distribution on $\mathcal B$ has
+\[
+ \frac1N\sum_{p\in\mathcal B}\|p\|^2=\frac{d-2}{3}.
+\]
+
+Suppose $p,p'\in\mathcal B$ are distinct and $\|p'-p\|<1/10$. By Lemma~\ref{lem:local} with $z=p'-p$, there exist vertices $a$ of $A$ and $b$ of $B$ such that the two coordinate triangles
+\[
+ A+b+p,\qquad B+a+p'
+\]
+have overlapping interiors. They share no graph vertex because their base words in the other $d-2$ coordinates are different. As in the proof of Theorem~\ref{thm:general}, their boundaries supply at least two crossing pairs, one edge from each class. Distinct unordered pairs $\{p,p'\}$ yield distinct unordered pairs of triangles: choose an arbitrary fixed ordering of the base words to decide which receives the $A$ triangle and which the $B$ triangle. The base word is then recovered from each chosen triangle. Hence these crossings can all be counted separately.
+
+Let $P_{ij}$ be the number of unordered pairs of points in $\mathcal B$ at distance less than $1/10$. To bound this number we apply Lemma~\ref{lem:moment} to the sum of the indicators of disks of radius $1/20$ centered at the points of $\mathcal B$. Each disk has area $A_0=\pi/400$. Its centroid-relative mean squared distance is $1/800$, so the sum of the indicators has mass $N A_0$ and relative second moment
+\[
+ \tau^2=\frac{d-2}{3}+\frac1{800}.
+\]
+Two disks have overlapping interiors exactly when their centers are at distance less than $1/10$. Expanding the square of the indicator sum as before, and using Lemma~\ref{lem:moment}, gives
+\[
+ 2P_{ij}\geq\frac{4A_0N^2}{9\pi\tau^2}-N
+ =\frac{N^2}{900\tau^2}-N .
+\]
+If $C_{ij}(D)$ denotes the number of crossing pairs between edges of classes $i$ and $j$, the charging argument therefore shows that
+\begin{equation}\label{eq:mixed}
+ C_{ij}(D)\geq
+ \frac{n^2}{72900((d-2)/3+1/800)}-\frac n9 .
+\end{equation}
+
+Since crossing pairs corresponding to different changes of the second coordinate count separately, $X_i(D)\geq\sum_{j\ne i}C_{ij}(D)$. Summing \eqref{eq:mixed} and dividing by $n^2$ gives the uniform bound
+\[
+ \frac{X_i(D)}{n^2}\geq
+ \frac{d-1}{72900((d-2)/3+1/800)}
+ -\frac{d-1}{9n}.
+\]
+The right-hand side tends to $1/24300$ as $d\to\infty$, proving \eqref{eq:dirlimit} and the assertion for all sufficiently large $d$.
+
+For completeness, $X_i(D)$ is positive for every $d\geq2$. Fixing all but coordinates $i,j$ gives a strict faithful drawing of $H(2,3)$, whose unit-distance crossing number is nine by~\cite[Proposition 5]{sfpg}. In a Minkowski realization of this subgraph, any two triangles of the same coordinate class are translates by a vector of length one. Their interiors are disjoint, since the diameter of either triangle is one. Hence their boundaries cannot have a transversal crossing, and edges of the same triangle do not cross. All crossing pairs in this subgraph are therefore between the two distinct coordinate classes. In particular $X_i(D)\geq1$ for every $d\geq2$. Taking a sufficiently small positive constant for the finitely many remaining dimensions completes Theorem~\ref{thm:direction}.
+
+\section{The upper bound}
+
+For completeness we give a direct verification of the known upper order in~\cite[Theorem 8]{sfpg}. The authors establish that strict faithful Minkowski-sum drawings exist for every $d$. For any such drawing let $X_i$ be a uniformly chosen vertex of its $i$th centered equilateral unit triangle, independently for each $i$, and put $S=\sum_{i=1}^dX_i$. Uniform words of the Hamming graph give exactly this random vertex position. The key is a concentration estimate at a fixed geometric scale that is uniform in the orientations of the triangles.
+
+Each $X_i$ has mean zero and covariance $I_2/6$. Let $\phi_i(\xi)=\mathbb E\exp(i\langle \xi,X_i\rangle)$ be its characteristic function and $X'_i$ an independent copy. For $\|\xi\|\leq1$ one has $|\langle \xi,X_i-X'_i\rangle|\leq1$. Using $1-\cos t\geq t^2/4$ on $[-1,1]$ yields
+\[
+ |\phi_i(\xi)|^2
+ =\mathbb E\cos\langle \xi,X_i-X'_i\rangle
+ \leq1-\frac{\|\xi\|^2}{12}.
+\]
+It follows from independence that
+\begin{equation}\label{eq:fourier}
+ \begin{gathered}
+ \left|\mathbb E\exp(i\langle \xi,S\rangle)\right|
+ \leq\exp(-d\|\xi\|^2/24),\\
+ \|\xi\|\leq1.
+ \end{gathered}
+\end{equation}
+
+To convert \eqref{eq:fourier} into a concentration estimate, set
+\[
+ g(y)=\prod_{j=1}^2\left(\frac{\sin(y_j/4)}{y_j/4}\right)^2,
+\]
+with each factor interpreted as one at zero. This is a nonnegative function, at least $1/2$ whenever $\|y\|\leq2$, since $\sin t/t\geq23/24$ for $|t|\leq1/2$. It is also the characteristic function of a vector with independent coordinates, each the sum of two independent uniform variables on $[-1/4,1/4]$. The density $w$ of that vector is supported in $[-1/2,1/2]^2$ and bounded above by four. Thus for any $x\in\mathbb R^2$, by Fubini's theorem and \eqref{eq:fourier},
+\[
+ \begin{aligned}
+ \mathbb P(\|S-x\|\leq2)
+ &\leq2\mathbb E g(S-x)\\
+ &\leq8\int_{\mathbb R^2}\exp(-d\|\xi\|^2/24)\,d\xi\\
+ &=\frac{192\pi}{d}.
+ \end{aligned}
+\]
+Every disk of radius two consequently contains $O(n/d)$ vertices of a faithful Minkowski-sum drawing. This is the concentration estimate underlying~\cite[Lemma 3]{sfpg}, here obtained directly without a lattice assumption.
+
+If an edge is crossed by another unit segment, the endpoints of the latter are within distance two of either endpoint of the former, using the path through the crossing point. All such crossing edges are incident to $O(n/d)$ vertices, each of degree $2d$, so a fixed edge crosses at most $O(n)$ other edges. Summing over the $dn$ edges and dividing by two gives
+\[
+ \operatorname{udcr}(H(d,3))=O(dn^2).
+\]
+The new total and directional lower bounds answer the two asymptotic conjectures of~\cite{sfpg}. We have not determined the optimal leading constant or the exact unit-distance crossing number in any of the previously unresolved fixed dimensions.
+
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{99}
+
+\bibitem{lyz}
+E. Lutwak, D. Yang and G. Zhang, Moment-entropy inequalities for a random vector, \emph{IEEE Trans. Inform. Theory} \textbf{53} (2007), 1603--1607.
+\href{https://doi.org/10.1109/TIT.2007.892780}{doi:10.1109/TIT.2007.892780}.
+
+\bibitem{sfpg}
+H. C. Silva Filho and E. Pegg Jr., The crossing number and the unit-distance crossing number of the Hamming graphs $H(d,3)=K_3^{\square d}$, and their realizations over many coordinate fields (2026).
+\href{https://arxiv.org/abs/2609.13757v3}{arXiv:2609.13757v3}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{calc}
+\definecolor{ink}{HTML}{223644}
+\definecolor{teal}{HTML}{246D62}
+\definecolor{lightteal}{HTML}{DBEEE7}
+\definecolor{amber}{HTML}{A6572D}
+\definecolor{quiet}{HTML}{64757E}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ every node/.style={text=ink,font=\small,inner sep=2pt}]
+\ifdefined\ocgstacked
+  \path[use as bounding box] (0,-4.68) rectangle (5.85,4.23);
+\else
+  \path[use as bounding box] (0,-.09) rectangle (11.98,4.23);
+\fi
+\node[anchor=west,font=\small\sffamily\bfseries] at (.03,3.98) {(a) Reference switch points};
+\coordinate (EI) at (.53,.53);
+\coordinate (EJ) at (5.20,.53);
+\coordinate (EK) at (2.86,3.49);
+\fill[lightteal] (EI)--(EJ)--(EK)--cycle;
+\draw[quiet,line width=.9pt] (EI)--(EJ)--(EK)--cycle;
+\foreach \V/\L in {EI/i,EJ/j,EK/k} {
+  \fill[ink] (\V) circle (1.6pt);
+  \node[anchor=south,yshift=2pt] at (\V) {\(e_{\L}\)};
+}
+\foreach \A/\B in {EI/EJ,EJ/EK,EK/EI} {
+  \fill[quiet] ($(\A)!.4!(\B)$) circle (1.35pt);
+  \fill[quiet] ($(\A)!.6!(\B)$) circle (1.35pt);
+}
+\coordinate (P) at ($(EI)!.4!(EJ)$);
+\fill[amber] (P) circle (2.5pt);
+\node[anchor=north,text=amber,yshift=-3pt] at (P) {\(p\)};
+\node[text=quiet] at (2.88,1.51) {\(\Delta\)};
+\ifdefined\ocgstacked
+  \def\ocgxshift{0cm}\def\ocgyshift{-4.57cm}
+\else
+  \def\ocgxshift{6.13cm}\def\ocgyshift{0cm}
+\fi
+\begin{scope}[xshift=\ocgxshift,yshift=\ocgyshift]
+  \node[anchor=west,font=\small\sffamily\bfseries] at (.03,3.98) {(b) A switch neighborhood};
+  \begin{scope}[shift={(2.72,1.94)},x=1.38cm,y=1.18cm]
+    \begin{scope}
+      \clip (-1.60,-1.23) rectangle (1.58,1.30);
+      \fill[lightteal] (-1.5,1.5) .. controls (-.70,1.20) and (.50,0) .. (1.5,-1.5)
+            -- (1.65,-1.71) -- (-1.70,-1.71) -- (-1.70,1.70) -- cycle;
+      \draw[teal,line width=1.35pt] (-1.5,1.5) .. controls (-.70,1.20) and (.50,0) .. (1.5,-1.5);
+      \draw[quiet,densely dashed,line width=.75pt] (-1.52,1.52)--(1.37,-1.37);
+      \draw[amber,line width=.95pt] (.43,-1.23)--(.43,1.30) (-1.6,.33)--(1.58,.33);
+    \end{scope}
+    \fill[ink] (0,0) circle (1.55pt);
+    \node[anchor=north east] at (.01,-.02) {\(p\)};
+    \node[anchor=west,text=teal] at (-1.45,-.66) {\(K\)};
+    \draw[quiet,line width=.45pt] (1.09,-1.09)--(1.38,-.88);
+    \node[anchor=west,text=quiet] at (1.39,-.88) {\(x_k=0\)};
+    \node[anchor=south,text=amber] at (.43,1.30) {central threshold};
+    \node[anchor=south west,text=amber,font=\footnotesize] at (.55,.33) {corner threshold};
+    \draw[quiet!85,line width=.55pt,->] (-1.61,-1.30)--(1.67,-1.30);
+    \draw[quiet!85,line width=.55pt,->] (-1.61,-1.30)--(-1.61,1.37);
+    \node[anchor=west,text=quiet] at (1.65,-1.30) {\(x_i\)};
+    \node[anchor=east,text=quiet] at (-1.65,1.24) {\(x_j\)};
+  \end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

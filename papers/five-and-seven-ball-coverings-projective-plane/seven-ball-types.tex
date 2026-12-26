@@ -1,0 +1,49 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{lmodern}
+\definecolor{plane}{HTML}{075D59}
+\definecolor{ink}{HTML}{162E34}
+\definecolor{aux}{HTML}{526970}
+\definecolor{accent}{HTML}{B35629}
+\newcommand{\Stellar}{
+\begin{scope}[scale=1.55]
+\path[use as bounding box] (-.94,-.77) rectangle (.94,1.09);
+\node[text=aux,font=\sffamily\scriptsize] at (0,1.01) {Stellar split};
+\draw[accent,line width=.97pt] (-.60,.31)--(0,.15)--(.60,.31) (0,.15)--(0,-.50);
+\foreach \x/\y in {-.60/.31,.60/.31,0/-.50,0/.15}{\fill[accent] (\x,\y) circle[radius=1.80pt];}
+\foreach \x/\y in {-.64/-.42,.64/-.42,0/.67}{\fill[plane] (\x,\y) circle[radius=1.80pt];}
+\end{scope}}
+\newcommand{\Nonstellar}{
+\begin{scope}[scale=1.55]
+\path[use as bounding box] (-.95,-.77) rectangle (.95,1.09);
+\node[text=aux,font=\sffamily\scriptsize] at (0,1.01) {Nonstellar split};
+\draw[accent,line width=.97pt] (-.22,.55)--(-.63,.15)--(-.20,-.26) (.24,.35)--(.69,.35);
+\foreach \x/\y/\n/\a in {-.63/.15/x/east,-.22/.55/t/south,-.20/-.26/z/north,.24/.35/b/south,.69/.35/d/south}{
+  \fill[accent] (\x,\y) circle[radius=1.80pt];
+  \node[anchor=\a,text=ink,inner sep=2.6pt] at (\x,\y) {\(\scriptstyle\n\)};
+}
+\foreach \x/\y in {.18/-.46,.69/-.42}{\fill[plane] (\x,\y) circle[radius=1.80pt];}
+\end{scope}}
+\newcommand{\Cubemosaic}{
+\begin{scope}[scale=1.55]
+\path[use as bounding box] (-.94,-.77) rectangle (.94,1.09);
+\node[text=aux,font=\sffamily\scriptsize] at (0,1.01) {Cube mosaic};
+\draw[accent,line width=.97pt] (0,.57)--(-.49,-.18)--(.49,-.18)--cycle;
+\foreach \x/\y/\n/\a in {0/.57/u_1/south,-.49/-.18/u_2/east,.49/-.18/u_3/west}{
+  \fill[accent] (\x,\y) circle[radius=1.80pt];
+  \node[anchor=\a,text=ink,inner sep=2.6pt] at (\x,\y) {\(\scriptstyle\n\)};
+}
+\foreach \x/\y in {-.68/.48,.68/.48,-.35/-.51,.35/-.51}{\fill[plane] (\x,\y) circle[radius=1.80pt];}
+\end{scope}}
+\begin{document}
+\begin{tikzpicture}
+\ifdefined\ocgstacked
+  \Stellar
+  \begin{scope}[yshift=-3.02cm]\Nonstellar\end{scope}
+  \begin{scope}[yshift=-6.04cm]\Cubemosaic\end{scope}
+\else
+  \Stellar
+  \begin{scope}[xshift=3.74cm]\Nonstellar\end{scope}
+  \begin{scope}[xshift=7.48cm]\Cubemosaic\end{scope}
+\fi
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{needspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Illumination bounds for randomized online covering}
+\author{Alexander Tolmachev}
+\date{25 December 2026}
+\hypersetup{pdftitle={Illumination bounds for randomized online covering},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We show that the illumination number of a convex body is a lower
+bound on the competitive ratio of randomized online covering by
+translates of that body, even against an oblivious adversary.
+The bound holds for finite inputs of a common prescribed length
+whose offline optimum is one. In particular, the optimal randomized
+competitive ratio for unit covering in the maximum norm is exactly
+\(2^d\) in dimension \(d\). This answers two questions of
+Dumitrescu and T\'oth. The proof uses a measure-zero property of
+translations covered by fewer copies than the illumination number.
+For cubes we also give an explicit finite distribution yielding
+the bound, with only \(O(2^d/\varepsilon)\) requests for a relative
+error of \(\varepsilon\).
+\end{abstract}
+
+\section{Introduction}
+
+In online unit covering, points arrive sequentially and must be
+covered by unit balls, whose positions are irrevocable. The
+objective is to minimize their number. Unlike unit clustering,
+covering does not permit the ball of an existing cluster to move.
+Chan and Zarrabi-Zadeh \cite{CZ} showed that the optimal randomized
+covering ratio on the line is two, whereas clustering admits a
+smaller ratio.
+
+Dumitrescu and T\'oth \cite{DT} proved the exact deterministic
+competitive ratio \(2^d\) for covering in the maximum norm in
+\(\mathbb R^d\). Questions 3 and 4 in Section 6 of \cite{DT}
+ask whether randomization permits an \(o(2^d)\) ratio and whether
+a superlinear lower bound holds against oblivious adversaries.
+We prove that randomization cannot improve the deterministic ratio.
+
+More generally, consider covering by translates of a fixed convex
+body \(K\subset\mathbb R^d\), \(d\ge1\). Dumitrescu, Ghosh and
+T\'oth \cite[Theorem 4]{DGT} gave the illumination number
+\(I(K)\) as a lower bound for deterministic algorithms when \(K\)
+is centrally symmetric. We extend that bound to randomized
+algorithms and arbitrary convex bodies.
+
+For a finite nonempty sequence \(\sigma\) of points, write
+\(\operatorname{OPT}(\sigma)\) for the least number of translates
+of \(K\) covering its points. An online algorithm maintains a
+cover of the points seen so far, adding translates irrevocably.
+Write \(A(\sigma)\) for its cost, the number of translates selected.
+We allow proactive selections and several selections at a single
+request. The randomized competitive ratio is
+\[
+  \sup_\sigma \frac{\mathbb E A(\sigma)}
+                      {\operatorname{OPT}(\sigma)},
+\]
+where the sequence is fixed independently of the algorithm's
+randomness.
+
+The illumination number is the least integer \(m\) for which
+\(K\) is covered by \(m\) smaller positive homothetic copies of itself.
+Equivalently, it is the least \(m\) for which
+\[
+                    K\subset\bigcup_{i=1}^m(v_i+\operatorname{int}K).
+\]
+Indeed, after moving the origin into the interior of \(K\), a
+smaller positive copy is contained in the interior of the
+corresponding translate. Conversely, compactness allows a finite
+cover by interior translates to be shrunk to smaller positive
+homothets, with a common scaling factor.
+
+\Needspace{10\baselineskip}
+\begin{theorem}\label{thm:main}
+Let \(K\subset\mathbb R^d\) be any convex body. For every \(\eta>0\)
+there is a finitely supported distribution on input sequences of
+the same finite length, each with offline optimum one, such that
+every deterministic online algorithm has expected cost at least
+\(I(K)-\eta\) on this distribution. The same holds for randomized
+algorithms with independent random coins, even when the input
+length and the distribution are known in advance.
+
+Consequently, every randomized algorithm against oblivious
+adversaries has competitive ratio at least \(I(K)\).
+The lower bound also holds when an additive constant is allowed in
+the competitive guarantee.
+\end{theorem}
+
+\begin{corollary}\label{cor:cube}
+For every \(d\ge1\), the optimal randomized competitive ratio of
+online unit covering in \((\mathbb R^d,\|\cdot\|_\infty)\)
+is exactly \(2^d\). In particular, the answers to Questions 3
+and 4 of \cite{DT} are negative and affirmative, respectively.
+\end{corollary}
+
+For \(d=1\) this is the result of \cite[Theorem 1]{CZ}.
+The upper bound in all dimensions and the deterministic lower
+bound are known from \cite{DT}. The new part of the corollary
+is the randomized lower bound for \(d\ge2\).
+
+By reflection, this covering problem is equivalent to online
+piercing of translates of a fixed convex body \cite{DJKS}, so our
+lower bound applies to the continuous fixed-scale piercing model
+as well. The bound does not address lattice restrictions
+\cite{DT} and \cite{DS}, recourse, or unit clustering.
+
+\section{A measure-zero lemma}
+
+We write \(|S|\) for Lebesgue measure of a measurable set
+\(S\subset\mathbb R^d\).
+
+\begin{lemma}\label{lem:null}
+Let \(m<I(K)\), and let \(U\) be the union of \(m\) fixed closed
+translates of \(K\). The set
+\[
+                C=\{z\in\mathbb R^d:z+K\subset U\}
+\]
+has Lebesgue measure zero.
+\end{lemma}
+
+\begin{proof}
+The case \(m=0\) is immediate. Assume \(m>0\). The set \(C\) is
+closed and bounded. Suppose that \(|C|>0\), and take a Lebesgue
+density-one point \(z\) of \(C\).
+Fix \(x\in K\), and choose an open Euclidean ball \(B(y,r)\)
+contained in the interior of \(K\). For \(0<s<1\), convexity
+gives
+\[
+ B(z-s(y-x),sr)\subset z+x-\operatorname{int}K.
+\]
+The ball on the left lies in \(B(z,Ms)\), where
+\(M=\|y-x\|_2+r\), and has volume a fixed positive multiple
+of \(s^d\). Since \(z\) is a density-one point of \(C\), this
+ball meets \(C\) for sufficiently small \(s>0\).
+Thus \(z+x=c+k\) for some \(c\in C\) and \(k\in\operatorname{int}K\).
+Consequently,
+\[
+                    z+x\in c+\operatorname{int}K\subset\operatorname{int}U.
+\]
+As \(x\in K\) was arbitrary, we have \(z+K\subset\operatorname{int}U\).
+By compactness, there exists \(\delta>0\) such that
+\(z+(1+\delta)K\subset U\).
+Rescaling about \(z\) gives a cover of \(K\) by \(m\) smaller
+positive homothets with factor \(1/(1+\delta)<1\).
+This contradicts \(m<I(K)\).
+\end{proof}
+
+The lemma is stronger than the observation that the feasible
+translation set has empty interior. The measure-zero conclusion
+will allow us to choose the input independently of the algorithm.
+
+\section{The hidden translate}
+
+Assume \(0\in\operatorname{int}K\), and fix \(r>0\) such that
+\(rB_2^d\subset K\), where \(B_2^d\) is the closed Euclidean unit
+ball. Choose \(Z\) uniformly in \([0,1)^d\). The value of \(Z\) is
+hidden from the algorithm. Its level-\(t\) dyadic approximation is
+\[
+                  a_t=2^{-t}\lfloor 2^t Z\rfloor,
+\]
+where the floor is taken coordinatewise. Put
+\(\varepsilon_t=\sqrt d\,2^{-t}/r\) and fix \(t_0\) so that
+\(\varepsilon_t<1\) for \(t\ge t_0\).
+For each \(t\ge t_0\), fix a nonempty finite ordered
+\(2^{-t}\)-net \(E_t\) of \(K\) in Euclidean distance.
+At stage \(t\), the input consists of all the points of the
+ordered set
+\[
+       P_t(Z)=a_t+(1-\varepsilon_t)E_t.
+\]
+All these points belong to \(Z+K\), since
+\(a_t-Z\in\varepsilon_t K\) and
+\[
+         \varepsilon_t K+(1-\varepsilon_t)K=K.
+\]
+As \(t\) tends to infinity, the union of stage sets is dense
+in \(Z+K\). Every finite prefix therefore has offline optimum
+one. The sequence of all points up to stage \(t\) depends only
+on the level-\(t\) dyadic cell containing \(Z\).
+The number of points in every stage is deterministic; repeated
+requests are allowed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.88\linewidth]{figure-1.pdf}
+\caption{The hidden translate construction. The points revealed
+in successive finer approximations lie inside a single translate
+of a convex body (left). For the explicit cube construction of
+Section 5, each interval expands randomly to one side;
+a uniformly chosen vertex is revealed at each stage (right).}
+\label{fig:example}
+\end{figure}
+
+By Lemma~\ref{lem:null}, any fixed family of fewer than
+\(I(K)\) translates covers the hidden translate with
+probability zero, even conditional on a finite dyadic cell.
+It remains to make this observation uniform at a finite,
+known input length.
+
+\section{A finite oblivious adversary}
+
+Put \(h=I(K)\) and \(R=[0,1]^d+K\). Every request lies in \(R\).
+Call a translate relevant if it meets \(R\); its translation
+vector belongs to the compact set \(R-K\).
+
+Fix a stage \(t\) and a level-\(t\) dyadic cell \(D\).
+For \(0<m<h\), let \(v=(v_1,\ldots,v_m)\in(R-K)^m\)
+be a tuple of relevant translation vectors and put
+\(U(v)=\bigcup_{i=1}^m(v_i+K)\). For \(L\ge t\), define
+\[
+ F_L(v)=\mathbb P_{Z\in D}
+ \left(\bigcup_{s=t_0}^L P_s(Z)\subset U(v)\right),
+\]
+where the subscript denotes the uniform distribution on \(D\).
+
+For fixed \(L\), there are only finitely many possible stage
+prefixes. The condition that a fixed prefix is covered by
+\(U(v)\) is closed in \(v\): for each of its finitely many points,
+membership in at least one of the translated compact sets is a
+finite union of closed conditions. Thus \(F_L\), a finite weighted
+sum of indicators of these closed conditions, is upper
+semicontinuous. Also, the functions decrease pointwise with
+\(L\). Because the stage points are dense in \(Z+K\) and
+\(U(v)\) is closed, Lemma~\ref{lem:null} gives
+\[
+                       F_L(v)\longrightarrow 0.
+\]
+For any \(\gamma>0\), the sets \(\{v:F_L(v)\ge\gamma\}\) are
+closed, nested subsets of the compact space \((R-K)^m\) and
+have empty intersection. Hence one of them is empty.
+It follows that the convergence to zero is uniform in \(v\).
+
+There are only finitely many level-\(t\) cells and integers \(m<h\).
+Given \(\gamma>0\), we may therefore choose a deterministic
+\(L>t\) such that \(F_L(v)<\gamma\) simultaneously for every
+cell, tuple, and \(m<h\), including the vacuous case \(m=0\).
+
+Now consider any deterministic online algorithm. Conditional
+on a level-\(t\) cell, its entire history and its current
+relevant translates are fixed. If it has fewer than \(h\) relevant
+translates at stage \(t\), the conditional probability of adding
+no further relevant translate by stage \(L\) is at most
+\(\gamma\): otherwise the fixed tuple already present at
+stage \(t\) would cover the whole stage-\(L\) prefix.
+
+Starting at \(t_0\), choose \(h\) successive phase endpoints
+\[
+                   t_0<t_1<\cdots<t_h
+\]
+by applying this construction at each step.
+With probability at least \(1-h\gamma\), every phase that starts
+with fewer than \(h\) relevant translates adds at least one.
+At the final stage the algorithm then has at least \(h\) translates.
+Consequently,
+\[
+              \mathbb E A\ge h(1-h\gamma).
+\]
+The phase endpoints depend on \(K\) and \(\gamma\), not on the
+algorithm. All resulting inputs have the same finite length, and
+the input distribution has finite support, since it is determined
+by the level-\(t_h\) cell of \(Z\).
+
+This bound holds uniformly for deterministic policies, including
+ones that know the length and distribution. Fixing the independent
+coins of a randomized policy and then averaging gives the same
+bound for that policy. Taking \(\gamma<\eta/h^2\) proves the
+finite-distribution assertion of Theorem~\ref{thm:main}.
+
+To account for additive constants, take \(M\) independent
+copies of this distribution in translated regions at pairwise
+distance greater than the Euclidean diameter of \(K\), and serve
+them in succession. A single translate of \(K\) cannot meet two
+of these regions, and the offline optimum is exactly \(M\).
+Conditional on the earlier blocks, the proof just given applies
+to the next block, even if some relevant translates were selected
+in advance. Summing the relevant selection counts gives
+\[
+                         \mathbb E A\ge M(h-\eta).
+\]
+No inequality of the form
+\(\mathbb E A\le\rho\operatorname{OPT}+c\) can hold for all inputs
+with \(\rho<h\) and fixed \(c\), since \(\eta\) may be arbitrarily
+small and \(M\) arbitrarily large.
+This completes the proof of Theorem~\ref{thm:main}.
+
+For the cube \(K=[0,1]^d\), the illumination number is \(2^d\):
+two distinct vertices cannot belong to a common translate of
+the open cube, and \(2^d\) half-size closed cubes cover \(K\).
+The fixed half-open unit grid strategy opens the associated
+closed unit cube on the first arrival in each grid cell.
+Any translate of \(K\) meets at most \(2^d\) grid cells, so the
+number of occupied grid cells is at most \(2^d\) times the offline
+optimum. This proves Corollary~\ref{cor:cube}.
+
+\section{An explicit cubical distribution}
+
+The preceding proof uses compactness to choose the length of the
+input. For the maximum norm we give a direct finite construction
+with an explicit length bound.
+
+\begin{theorem}\label{thm:finite}
+For every positive integer \(T\) there exists a finite oblivious
+distribution on input sequences of \(T\) requests in \(\mathbb R^d\),
+each covered by one unit cube, for which every randomized online
+unit covering algorithm in the maximum norm has expected cost at least
+\[
+                         \frac{T}{2+T2^{-d}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Start with \(Q_0=[0,1/2]^d\). Write
+\(q_t=2^{-1-2t}\) for \(t\ge0\). At step \(t\ge1\), increase
+each coordinate interval of \(Q_{t-1}\) on one of its two sides
+by \(q_{t-1}-q_t\), choosing the side by an independent fair
+coin. This produces a nested cube \(Q_t\) of side length
+\(1-q_t\). Serve a uniformly random vertex \(p_t\) of \(Q_t\),
+independent of the expansion choices.
+The offline optimum after \(T\) requests is one.
+
+Consider a unit cube \(U\) selected after step \(s\), and
+condition on all the choices through that step, including the
+algorithm's independent coins. In a given coordinate, there
+are \(2^k\) equally likely left endpoints of the interval of
+\(Q_{s+k}\), corresponding to \(k\) successive expansion choices.
+Any two of these endpoints are separated by more than
+\(q_{s+k}\). Indeed, if the first differing expansion occurred
+at step \(j\), where \(s<j\le s+k\), the separation is at least
+\[
+       \begin{aligned}
+ (q_{j-1}-q_j)-(q_j-q_{s+k})
+    &=2q_j+q_{s+k}\\
+    &>q_{s+k}.
+\end{aligned}
+\]
+Here we used \(q_{j-1}=4q_j\); the second term bounds the
+effect of all later choices.
+
+Both endpoints of a coordinate interval of \(Q_{s+k}\) can
+lie in the corresponding unit interval of \(U\) only when
+the left endpoint lies in a fixed interval of length
+\(q_{s+k}\).
+This happens with probability at most \(2^{-k}\). Otherwise
+at most one endpoint is in that unit interval. The coordinate
+of a uniformly random vertex therefore lies in the interval
+of \(U\) with probability at most \((1+2^{-k})/2\).
+By independence across coordinates,
+\[
+     \mathbb P(p_{s+k}\in U)
+       \le c_k:=2^{-d}(1+2^{-k})^d.
+\]
+
+Let \(m_s\) be the number of cubes selected at step \(s\)
+(including \(m_0\) selected before the first request), and
+put \(A=\sum_{s=0}^T m_s\).
+A request not contained in any previously selected cube
+requires at least one new cube.
+By the conditional estimate and a union bound, the expected
+number of requests covered by previously selected cubes is
+at most
+\[
+                    \mathbb E A\sum_{k=1}^T c_k.
+\]
+Thus \(T\le\mathbb E A(1+\sum_{k=1}^T c_k)\).
+The excess over \(2^{-d}\) has summable series:
+\[
+ \begin{aligned}
+ \sum_{k\ge1}(c_k-2^{-d})
+   &=2^{-d}\sum_{j=1}^d\frac{\binom dj}{2^j-1}\\
+   &\le 1-2^{-d}<1.
+ \end{aligned}
+\]
+In particular \(1+\sum_{k=1}^T c_k\le2+T2^{-d}\).
+The claimed lower bound follows. All the random choices
+are made independently of the online policy, and the input
+distribution has finite support.
+\end{proof}
+
+For example, choosing \(T\ge 2^{d+1}/\varepsilon\) for
+\(0<\varepsilon<1\) gives an expected cost of at least
+\((1-\varepsilon)2^d\) while the offline optimum remains one.
+Thus the exact randomized lower bound does not require the
+nonconstructive compactness step in the cubical case.
+
+\Needspace{18\baselineskip}
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument,
+checked the cited scope, and drafted this note within OpenCombGeo.
+
+\begin{thebibliography}{99}
+
+\bibitem{CZ}
+T. M. Chan and H. Zarrabi-Zadeh,
+A randomized algorithm for online unit clustering,
+\emph{Theory Comput. Syst.} \textbf{45} (2009), 486--496.
+\href{https://doi.org/10.1007/s00224-007-9085-7}{DOI}.
+
+\bibitem{DT}
+A. Dumitrescu and C. D. T\'oth,
+Online unit clustering and unit covering in higher dimensions,
+\emph{Algorithmica} \textbf{84} (2022), 1213--1231.
+\href{https://doi.org/10.1007/s00453-021-00916-6}{DOI};
+\href{https://arxiv.org/abs/1708.02662v3}{author's version}.
+
+\bibitem{DGT}
+A. Dumitrescu, A. Ghosh and C. D. T\'oth,
+Online unit covering in Euclidean space,
+\emph{Theoret. Comput. Sci.} \textbf{809} (2020), 218--230.
+\href{https://doi.org/10.1016/j.tcs.2019.12.010}{DOI}.
+
+\bibitem{DJKS}
+M. De, S. Jain, S. V. Kallepalli and S. Singh,
+Online geometric covering and piercing,
+\emph{Algorithmica} \textbf{86} (2024), 2739--2765.
+\href{https://doi.org/10.1007/s00453-024-01244-1}{DOI}.
+
+\bibitem{DS}
+M. De and S. Singh,
+Online hitting of unit balls and hypercubes in \(\mathbb R^d\)
+using points from \(\mathbb Z^d\),
+\emph{Theoret. Comput. Sci.} \textbf{992} (2024), 114452.
+\href{https://doi.org/10.1016/j.tcs.2024.114452}{DOI}.
+
+\end{thebibliography}
+\end{document}

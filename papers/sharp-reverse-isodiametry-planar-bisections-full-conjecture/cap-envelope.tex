@@ -1,0 +1,72 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{lmodern,tikz,amsmath}
+\definecolor{ink}{HTML}{22343B}
+\definecolor{green}{HTML}{17665A}
+\definecolor{clay}{HTML}{A14E2D}
+\definecolor{blue}{HTML}{305D83}
+\definecolor{mint}{HTML}{DDEEE8}
+\definecolor{warm}{HTML}{F7E5D6}
+\definecolor{pale}{HTML}{E5EFF7}
+\newcommand{\coords}{%
+ \coordinate (P) at (0,0);
+ \coordinate (L) at (-1,1);
+ \coordinate (R) at (1,1);
+ \coordinate (Pa) at (-.8,.4);
+ \coordinate (Pb) at (.65,.45);
+ \coordinate (Pc) at (0,1.3);
+}
+\newcommand{\outerpath}{(-.4,0)--(.2,0)--(1.1,.9)--(.7,1.3)--(-.7,1.3)--(-1.2,.8)--cycle}
+\newcommand{\capspanel}{%
+ \node[panel] at (2.92,3.55) {A\quad Area inside \(K\)};
+ \begin{scope}[shift={(2.92,.43)},x=1.97cm,y=1.97cm]
+  \coords
+  \fill[ink!5] (P)--(R)--(L)--cycle;
+  \fill[mint] (P)--(Pa)--(L)--cycle;
+  \fill[pale] (P)--(R)--(Pb)--cycle;
+  \fill[warm] (L)--(R)--(Pc)--cycle;
+  \draw[ink!50,densely dashed,line width=.70pt] \outerpath;
+  \draw[ink!65,line width=.62pt] (P)--(R)--(L)--cycle;
+  \draw[ink,line width=.92pt] (P)--(Pb)--(R)--(Pc)--(L)--(Pa)--cycle;
+  \fill[green] (Pa) circle (1.40pt);
+  \fill[blue] (Pb) circle (1.40pt);
+  \fill[clay] (Pc) circle (1.40pt);
+  \node[label,anchor=east,text=green] at (-.87,.39) {\(p_a\)};
+  \node[label,anchor=west,text=blue] at (.71,.43) {\(p_b\)};
+  \node[label,above=2pt,text=clay] at (Pc) {\(p_c\)};
+  \node[font=\large] at (0,.64) {\(\Delta\)};
+  \node[label,text=green] at (-.59,.48) {\(a\)};
+  \node[label,text=blue] at (.53,.46) {\(b\)};
+  \node[label,text=clay] at (0,1.12) {\(c\)};
+ \end{scope}
+}
+\newcommand{\cutpanel}{%
+ \node[panel] at (2.92,3.55) {B\quad Diameter in \(F\)};
+ \begin{scope}[shift={(2.92,.43)},x=1.97cm,y=1.97cm]
+  \fill[mint] (-.4,0)--(.2,0)--(.89,.69)--(-1.09,.69)--cycle;
+  \fill[pale] (-1.09,.69)--(.89,.69)--(1.1,.9)--(.7,1.3)--(-.7,1.3)--(-1.2,.8)--cycle;
+  \draw[ink,line width=.92pt] \outerpath;
+  \draw[ink!75,densely dashed,line width=.86pt] (-1.36,.69)--(1.13,.69);
+  \node[label,anchor=west] at (1.145,.69) {\(t=q\)};
+  \draw[green,line width=1.12pt] (-.27,.10)--(.65,.59);
+  \draw[blue,line width=1.12pt] (-.99,.91)--(.64,1.21);
+  \foreach \p in {(-.27,.10),(.65,.59)}{\fill[green] \p circle (1.4pt);}
+  \foreach \p in {(-.99,.91),(.64,1.21)}{\fill[blue] \p circle (1.4pt);}
+ \end{scope}
+}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,line cap=round,line join=round,
+   label/.style={font=\small,inner sep=0pt},
+   panel/.style={font=\sffamily\bfseries,inner sep=0pt}]
+\ifdefined\ocgMobile
+ \path[use as bounding box] (0,0) rectangle (5.91,7.88);
+ \begin{scope}[shift={(0,3.98)}]\capspanel\end{scope}
+ \draw[ink!22,line width=.55pt] (.34,3.93)--(5.56,3.93);
+ \cutpanel
+\else
+ \path[use as bounding box] (0,0) rectangle (12.09,3.92);
+ \capspanel
+ \draw[ink!22,line width=.55pt] (5.96,.28)--(5.96,3.57);
+ \begin{scope}[shift={(6.07,0)}]\cutpanel\end{scope}
+\fi
+\end{tikzpicture}
+\end{document}

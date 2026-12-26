@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Quadratic chromatic bounds for disjointness\\graphs of affine lines}
+\author{Alexander Tolmachev}
+\date{26 December 2026}
+\hypersetup{pdftitle={Quadratic chromatic bounds for disjointness graphs of affine lines},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(G\) be the disjointness graph of a finite family of full affine lines in \(\mathbb R^d\), where both skew and distinct parallel lines are adjacent. We improve the dimension-independent bound of Pach, Tardos and T\'oth from \(\chi(G)\le\omega(G)^3\) to \(\chi(G)\le\omega(G)^2\). The proof is constructive: from exact line coordinates one obtains in polynomial time a clique of size \(q\) and a proper coloring with at most \(q^2\) colors. The main ingredient is a local selection lemma that controls parallel classes of lines meeting a common transversal.
+\end{abstract}
+
+\section{Main result}
+
+For a finite family \(\mathcal L\) of distinct full affine lines, denote by \(G(\mathcal L)\) the graph on \(\mathcal L\) in which two vertices are adjacent if their lines are disjoint. Write \(\chi(G)\), \(\omega(G)\) and \(\alpha(G)\) for the chromatic number, the clique number and the independence number, respectively.
+
+For lines in the plane, disjointness is equivalent to parallelism, so the graph is a disjoint union of cliques and \(\chi(G)=\omega(G)\). In higher dimensions, Pach, Tardos and T\'oth \cite[Theorem 2, arXiv v2]{PTT} proved two dimension-independent bounds. For affine lines in \(\mathbb R^d\), \(d\ge3\), they obtained \(\chi(G)\le\omega(G)^3\). For projective lines, their upper bound is quadratic. They observed that these bounding functions are unlikely to be optimal. In the affine case their proof first passes to projective space and then separates parallel lines, which costs an additional factor of \(\omega(G)\). We show that this factor can be avoided.
+
+\begin{theorem}\label{thm:main}
+Let \(\mathcal L\) be a finite family of full affine lines in \(\mathbb R^d\), where \(d\ge2\). Then
+\[
+ \chi(G(\mathcal L))\le\omega(G(\mathcal L))^2.
+\]
+Moreover, given an exact representation of the family, one can find in polynomial time a clique of size \(q\) and a proper coloring with at most \(q^2\) colors. For rational coordinates the running time is polynomial in the input bit length; for arbitrary real coordinates it is measured in the exact arithmetic and incidence model.
+\end{theorem}
+
+We retain the point--plane decomposition around a line and the maximal-clique grouping from \cite[Claim 7 and proof of Theorem 2, arXiv v2]{PTT}, but deal with parallel pairs locally by a new selection rule.
+
+\section{Lines through a common transversal}
+
+\begin{lemma}\label{lem:local}
+Suppose every member of a finite family \(\mathcal A\) meets a distinguished member \(\ell\in\mathcal A\). One can find in polynomial time a pairwise disjoint subfamily of size \(s\ge1\) and a proper coloring of \(G(\mathcal A)\) with at most \(2s-1\) colors.
+\end{lemma}
+
+\begin{proof}
+If \(\mathcal A=\{\ell\}\), take \(s=1\). Otherwise, for each \(m\in\mathcal A\setminus\{\ell\}\) let \(p=m\cap\ell\) and \(P=\operatorname{aff}(\ell\cup m)\). The point \(p\) and the two-dimensional plane \(P\) are uniquely determined. Denote the distinct planes obtained in this way by \(P_1,\ldots,P_t\).
+
+Two distinct planes containing \(\ell\) intersect precisely in \(\ell\). Thus lines in different planes meet if and only if their intersection points with \(\ell\) agree. In a single plane, two distinct lines are disjoint if and only if they have the same direction. This last distinction is not needed in the projective setting.
+
+For each represented direction \(\delta\) in \(P_i\), let
+\[
+ A_{i,\delta}=\{m\cap\ell:\ m\subset P_i,\ \operatorname{dir}(m)=\delta\},
+\]
+where \(m\) ranges over \(\mathcal A\setminus\{\ell\}\). Here \(\operatorname{dir}(m)\) denotes the one-dimensional linear subspace parallel to \(m\). All sets in this collection are nonempty. Within a fixed plane and direction, each point of \(A_{i,\delta}\) corresponds to exactly one line.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.76\textwidth]{figure-1.pdf}
+\caption{Two planes containing the transversal \(\ell\), shown schematically. Choosing one direction per plane produces sets of points on \(\ell\). Lines chosen at distinct points in those directions form a disjoint family.}
+\label{fig:transversal}
+\end{figure}
+
+Choose one direction set \(A_i=A_{i,\delta_i}\) in each plane. Among such choices, seek a local maximum of the pair
+\begin{equation}\label{eq:potential}
+ \left(\left|\bigcup_{i=1}^t A_i\right|,\ \sum_{i=1}^t|A_i|\right)
+\end{equation}
+in lexicographic order, under replacements of a single \(A_i\). Start with an arbitrary choice and make improving replacements until none is possible. If \(N=|\mathcal A|-1\), both components of \eqref{eq:potential} are integers between \(0\) and \(N\). At most \((N+1)^2\) improving steps are possible, and all alternative sets can be tested in polynomial time. We need only this local optimality, not a global maximum.
+
+For the resulting choice put
+\[
+ S=\bigcup_{i=1}^t A_i,\qquad s=|S|.
+\]
+For every \(p\in S\), choose one index \(i\) with \(p\in A_i\) and the corresponding line through \(p\) of direction \(\delta_i\). The chosen lines are pairwise disjoint: lines in one plane are parallel at distinct points of \(\ell\), and lines in different planes cannot meet away from \(\ell\). They provide a clique of size \(s\ge1\).
+
+To color the entire family, define
+\[
+ S_{-i}=\bigcup_{j\ne i}A_j,\qquad
+ u_i=|A_i\setminus S_{-i}|.
+\]
+Local optimality of the first component implies
+\[
+ |A_{i,\delta}\setminus S_{-i}|\le u_i
+\]
+for every represented direction \(\delta\) in \(P_i\). Indeed, replacing \(A_i\) changes the cardinality of the union from \(|S_{-i}|+u_i\) to \(|S_{-i}|+|A_{i,\delta}\setminus S_{-i}|\). Consequently, if
+\[
+ M_i=\max_{\delta}|A_{i,\delta}\setminus S|,
+\]
+then
+\begin{equation}\label{eq:sum}
+ \sum_{i=1}^t M_i\le\sum_{i=1}^t u_i\le s.
+\end{equation}
+The second inequality holds because the sets \(A_i\setminus S_{-i}\) are pairwise disjoint subsets of \(S\).
+
+For any subset \(T\) of the represented points of \(\ell\), assign one color to all lines through each \(p\in T\), with distinct colors for distinct points. This is proper, since lines through \(p\) intersect. In each plane the remaining disjointness graph is a disjoint union of cliques indexed by direction. Using separate palettes for the planes, and none of the point colors, gives a proper coloring with at most
+\begin{equation}\label{eq:colors}
+ |T|+\sum_{i=1}^t\max_{\delta}|A_{i,\delta}\setminus T|
+\end{equation}
+colors. The line \(\ell\) is isolated in \(G(\mathcal A)\), so it can reuse an existing color. If \(\sum_i M_i\le s-1\), taking \(T=S\) in \eqref{eq:colors} finishes the proof.
+
+It remains to consider equality in both inequalities of \eqref{eq:sum}. Then the selected sets \(A_i\) are pairwise disjoint, and \(M_i=u_i=|A_i|\) for every \(i\). Take any \(p\in S\) and set \(T=S\setminus\{p\}\). We claim that none of the residual maxima \(M_i\) increases. Otherwise, in some plane a direction set \(A'\) contains \(p\) and satisfies
+\[
+ |A'\setminus S|=M_i=|A_i|.
+\]
+If \(p\in A_i\), then \(p\notin S_{-i}\). It follows that \(|A'\setminus S_{-i}|>|A_i|\), so replacing \(A_i\) by \(A'\) would increase the union, a contradiction. If \(p\notin A_i\), then \(p\in S_{-i}\). Local optimality gives
+\[
+ |A_i|=|A'\setminus S|\le|A'\setminus S_{-i}|\le|A_i|.
+\]
+Thus the replacement preserves the union cardinality. However, \(A'\) contains \(p\) as well as \(|A_i|\) points outside \(S\), so \(|A'|>|A_i|\). This increases the second component of \eqref{eq:potential}, again a contradiction.
+
+We conclude that \(T=S\setminus\{p\}\) in \eqref{eq:colors} gives at most \(s-1+\sum_i M_i=2s-1\) colors. All steps are polynomial-time operations on the finite incidence sets.
+\end{proof}
+
+\section{Combining the local colorings}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume first that \(\mathcal L\) is nonempty. Greedily choose an inclusion-maximal pairwise disjoint subfamily \(\ell_1,\ldots,\ell_k\). Partition \(\mathcal L\) according to the first such line that a member meets:
+\[
+ \mathcal L_i=\{m\in\mathcal L:\ i=\min\{j:m\cap\ell_j\ne\varnothing\}\}.
+\]
+These families are nonempty, since \(\ell_i\in\mathcal L_i\); they partition \(\mathcal L\) by maximality. Applying Lemma~\ref{lem:local} to each \(\mathcal L_i\) gives a clique \(C_i\) of size \(s_i\ge1\) and a coloring with at most \(2s_i-1\) colors.
+
+By the definition of \(\mathcal L_i\), the union of \(C_i\) with \(\{\ell_1,\ldots,\ell_{i-1}\}\) is pairwise disjoint. Set
+\[
+ q=\max_{1\le i\le k}(i-1+s_i).
+\]
+This construction supplies a clique of size \(q\), and \(k\le q\le\omega(G(\mathcal L))\). In particular \(s_i\le q-i+1\). Use separate palettes for the local colorings. The total number of colors is at most
+\begin{align*}
+ \sum_{i=1}^k(2s_i-1)&\le\sum_{i=1}^k(2q-2i+1)\\
+ &=q^2-(q-k)^2\le q^2.
+\end{align*}
+This proves the inequality and gives the promised clique and coloring.
+
+Line intersections, equality of intersection points, and equality of plane spans and directions are tested by exact linear algebra. The greedy grouping and local selection require polynomially many such operations and finite set comparisons. For rational input the linear systems have polynomial bit complexity by rational Gaussian elimination. The output clique and coloring are verifiable by pairwise incidence tests.
+
+The empty family has the empty coloring and certificate. If an indexed collection contains coincident physical lines, they are nonadjacent twins and can be collapsed, then colored identically after the construction. This does not change either graph invariant.
+\end{proof}
+
+\section{Comparison with earlier estimates}
+
+Theorem~\ref{thm:main} gives the asymmetric estimate
+\[
+ |\mathcal L|\le\alpha(G(\mathcal L))\,\omega(G(\mathcal L))^2.
+\]
+The corresponding symmetric exponent \(1/3\), however, is known: Cardinal, Payne and Solomon \cite[Theorems 3.7 and 3.8, arXiv v2]{CPS} proved a Ramsey-type bound of order \(|\mathcal L|^{1/3}\) for affine lines in three-space and a stronger, essentially square-root bound in the projective setting.
+
+Pach, Tardos and T\'oth \cite[Theorem 8, arXiv v2]{PTT} constructed affine disjointness graphs for which \(\chi(G)/\omega(G)\) is unbounded, and projective examples with \(\chi(G)=2\omega(G)-1\). A stronger affine lower bound is an immediate consequence of Tomon's construction \cite[Theorem 1.1 and the following paragraph, arXiv v2]{Tomon24}. Indeed, he obtains triangle-free \emph{intersection} graphs \(H\) of \(n\) lines for arbitrarily large \(n\) in \(\mathbb R^3\) with \(\alpha(H)=O(n^{14/15})\). Their complements \(G\) satisfy
+\[
+ \chi(G)\ge n/2,\qquad \omega(G)=\alpha(H)=O(n^{14/15}).
+\]
+Hence \(\chi(G)\ge c\omega(G)^{15/14}\) for an absolute \(c>0\). This polynomial lower estimate follows from the earlier examples, not from a new construction.
+
+Tomon's more recent large-girth construction \cite[Theorem 1.7 and Lemma 8.1(2), arXiv v2]{Tomon26} also implies an unbounded chromatic-to-clique ratio for projective disjointness graphs. In the line representation of that lemma, the directions are \((1,a-\lambda b,b-\lambda c)\) for distinct triples \((a,b,c)\). For a finite configuration a generic \(\lambda\) makes these directions distinct, so projective completion introduces no further intersections. Taking girth greater than three, the independence-number estimate for the intersection graph gives a ratio of order at least \(\log n/(\log\log n)^2\) for its complement. The polynomial lower bound from \cite{Tomon24}, with its parallel classes, does not transfer by the same argument. The optimal affine exponent remains undetermined; we make no assertion about segments.
+
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{99}
+\bibitem{PTT}
+J. Pach, G. Tardos and G. T\'oth, Disjointness graphs of segments in the space,
+\emph{Combin. Probab. Comput.} \textbf{30} (2021), 498--512.
+\href{https://doi.org/10.1017/S0963548320000504}{DOI: 10.1017/S0963548320000504};
+\href{https://arxiv.org/abs/1704.01892v2}{arXiv:1704.01892v2}.
+
+\bibitem{CPS}
+J. Cardinal, M. Payne and N. Solomon, Ramsey-type theorems for lines in 3-space,
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{18}(3) (2016), no.~14.
+\href{https://arxiv.org/abs/1512.03236v2}{arXiv:1512.03236v2}.
+
+\bibitem{Tomon24}
+I. Tomon, Coloring lines and Delaunay graphs with respect to boxes,
+\emph{Random Structures Algorithms} \textbf{64}(3) (2024).
+\href{https://doi.org/10.1002/rsa.21193}{DOI: 10.1002/rsa.21193};
+\href{https://arxiv.org/abs/2301.10129v2}{arXiv:2301.10129v2}.
+
+\bibitem{Tomon26}
+I. Tomon, Geometric triangle-free graphs of large chromatic number,
+preprint (2026).
+\href{https://arxiv.org/abs/2610.03517v2}{arXiv:2610.03517v2}.
+\end{thebibliography}
+\end{document}

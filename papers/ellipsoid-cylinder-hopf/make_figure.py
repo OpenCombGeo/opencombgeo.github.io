@@ -1,0 +1,28 @@
+from datetime import datetime, timezone
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'pdf.fonttype':42})
+fig,ax=plt.subplots(figsize=(4.8,3.8))
+t=1/np.sqrt(2)
+a=np.sort(np.append(np.linspace(0,1,1600),t))
+b=np.sqrt(1-a*a)
+t=1/np.sqrt(2)
+ax.fill_between(a,0,b,where=a<=t,color='#9abac1',alpha=.82)
+ax.fill_between(a,0,np.minimum(b,t),color='#e5c597',alpha=.76)
+ax.plot(a,b,color='#333333',lw=1.5)
+ax.axvline(t,ls='--',color='#376976',lw=1.05)
+ax.axhline(t,ls='--',color='#9a6b27',lw=1.05)
+ax.plot([t],[t],'o',ms=4,color='#303030')
+ax.text(.22,.80,r'$C_1$',color='#25525b',fontsize=12,weight='bold')
+ax.text(.82,.22,r'$C_2$',color='#77501a',fontsize=12,weight='bold')
+ax.text(.23,.27,r'$C_1\cap C_2$',color='#414244',fontsize=11)
+ax.set(xlim=(0,1.05),ylim=(0,1.05),aspect='equal',xlabel=r'$a$',ylabel=r'$b$')
+ax.set_xticks([0,t,1],['0',r'$1/\sqrt{2}$','1'])
+ax.set_yticks([0,t,1],['0',r'$1/\sqrt{2}$','1'])
+ax.spines[['top','right']].set_visible(False)
+fig.tight_layout(pad=.5)
+stamp=datetime(2026,12,26,tzinfo=timezone.utc)
+fig.savefig('figure-1.pdf',metadata={'CreationDate':stamp,'ModDate':stamp})
+fig.savefig('figure-1.png',dpi=180,metadata={'Software':'OpenCombGeo figure generator'})

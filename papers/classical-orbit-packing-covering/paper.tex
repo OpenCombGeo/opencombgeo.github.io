@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{A packing-covering transition for classical spherical orbit codes}
+\author{Alexander Tolmachev}
+\date{26 December 2026}
+\hypersetup{pdftitle={A packing-covering transition for classical spherical orbit codes},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We study spherical codes that are free orbits of the classical reflection groups, with a prescribed fraction \(\lambda\) of the maximum possible minimum separation. Let \(T\) be the largest achievable cosine of the covering radius and put \(R=1-\lambda^2\). For any sequence of dimensions with \(nR\to\infty\), we prove that \(T^2\sim 4R/(s\log(nR))\), where \(s=2\) for the permutation group on the sum-zero hyperplane and \(s=1\) for the signed and even-signed permutation groups. In the critical regime \(nR\to\tau<\infty\), we determine an explicit limiting function for \(\sqrt n T\). The proof reduces the joint finite-dimensional optimization to an upper concave envelope of prefix-sum constraints and analyzes the concentration of the optimal profile near the ends of the coordinate sequence.
+\end{abstract}
+
+\section{Main results}
+
+An orbit of a unit vector under a finite orthogonal group is a spherical code. For a finite reflection group, the packing problem for an orbit of full cardinality reduces to choosing a point in the fundamental chamber at maximum distance from its walls. Mittelholzer and Lahtonen solved the corresponding initial-point problem \cite{ML}; see also Peterson, Nation and Fossorier \cite[Sections II and VI]{PNF}. Shi, Wang, Dutour Sikiri\'c and Sol\'e \cite{SWDS} report an exact algorithm for the covering radius of reflection-group codes and tables in dimensions up to eight. We consider the two objectives together, imposing a lower bound on the minimum separation while minimizing the covering radius.
+
+The full text of \cite{SWDS} was not available to us; its abstract does not describe a joint separation constraint or a high-dimensional transition. We therefore do not assert priority for the finite covering formulas. The principal results here are the asymptotic formulas with a prescribed, possibly dimension-dependent, separation fraction, including the transition arbitrarily close to maximum separation.
+
+We use \(n\) coordinates throughout. Let \(W\) be one of
+\begin{itemize}
+\item \(A_{n-1}\), the group of permutations of coordinates in the sum-zero hyperplane of \(\mathbb R^n\), \(n\ge2\);
+\item \(B_n\), the group of signed permutations in \(\mathbb R^n\), \(n\ge2\);
+\item \(D_n\), the group of permutations with an even number of sign changes in \(\mathbb R^n\), \(n\ge4\).
+\end{itemize}
+All spheres are unit spheres in the corresponding ambient spaces. An orbit \(Wx\) is called free if the stabilizer of \(x\) is trivial, so it has cardinality \(|W|\). For a free orbit define its minimum separation and covering cosine by
+\[
+ \begin{aligned}
+ d(x)&=\min_{w\in W,\ w\ne1}\|x-wx\|,\\
+ t(x)&=\min_{\|y\|=1}\max_{w\in W}\langle y,wx\rangle .
+ \end{aligned}
+\]
+Thus the angular covering radius is \(\arccos t(x)\). Write \(P_W(n)\) for the maximum possible \(d(x)\) over free unit-vector orbits, and set
+\[
+ \begin{gathered}
+ T_W(n,\lambda)=\sup\{t(x):\\
+ \|x\|=1,\ Wx\text{ is free},\\
+ d(x)\ge\lambda P_W(n)\},\qquad 0\le\lambda\le1 .
+ \end{gathered}
+\]
+We omit the subscript \(W\) when the group is understood. The maximum packing separations, with our chordal convention, are
+\begin{align*}
+ P_A(n)&=\sqrt{\frac{24}{n(n^2-1)}},\\
+ P_B(n)&=\sqrt{\frac{2}{\sum_{j=0}^{n-1}(j+1/\sqrt2)^2}},\\
+ P_D(n)&=\sqrt{\frac{12}{n(n-1)(2n-1)}}.
+\end{align*}
+These follow from the known wall-incenter packing solution and will be recovered below by direct calculation.
+
+\begin{theorem}\label{thm:asymptotic}
+Let \(s=2\) in type \(A\), and \(s=1\) in types \(B,D\). For any sequence \(\lambda=\lambda_n\in[0,1]\), put \(R=1-\lambda^2\). If \(nR\to\infty\), then
+\begin{equation}\label{eq:asymptotic}
+ T(n,\lambda)\sim\sqrt{\frac{4R}{s\log(nR)}}.
+\end{equation}
+\end{theorem}
+
+For a fixed \(\lambda<1\), this means that the optimal covering cosine is asymptotic to \(\sqrt{2(1-\lambda^2)/\log n}\) in type \(A\), and to \(2\sqrt{(1-\lambda^2)/\log n}\) in types \(B,D\). The behavior at maximum separation is different.
+
+\begin{theorem}\label{thm:critical}
+With \(R\) and \(s\) as in Theorem~\ref{thm:asymptotic}, suppose \(nR\to\tau\in[0,\infty)\). Then
+\begin{equation}\label{eq:critical}
+ \sqrt n\,T(n,\lambda)\longrightarrow U_s(\tau),
+\end{equation}
+where \(U_s(0)=\sqrt3\), and, for \(\tau>0\), \(U=U_s(\tau)>\sqrt3\) is the unique solution of
+\begin{equation}\label{eq:curve}
+ s\sum_{j\ge1}
+ \bigl(U^2(\sqrt j-\sqrt{j-1})^2-3\bigr)_+=\tau .
+\end{equation}
+Here \(a_+=\max\{a,0\}\); only finitely many summands are positive for any finite \(U\).
+\end{theorem}
+
+In particular \(T(n,1)\sim\sqrt{3/n}\) in all three families. Figure~\ref{fig:transition} illustrates the critical-window function; its changes of slope occur as further coordinates enter the positive part of \eqref{eq:curve}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.83\textwidth]{figure-1.pdf}
+\caption{The limit \(U_s(\tau)\) at the scale \(\tau=n(1-\lambda^2)\). Dots mark changes in the set of positive terms of \eqref{eq:curve}. The type \(A\) profile has contributions from both ends of the coordinate sequence.}
+\label{fig:transition}
+\end{figure}
+
+\section{Reduction to prefix sums}
+
+Let \(x=(x_1,\ldots,x_n)\) be in the closed fundamental chamber. In the three types its coordinates satisfy, respectively,
+\begin{align*}
+ A:\quad & x_1\ge\cdots\ge x_n,\quad \sum_i x_i=0,\\
+ B:\quad & x_1\ge\cdots\ge x_n\ge0,\\
+ D:\quad & x_1\ge\cdots\ge x_{n-1}\ge |x_n|.
+\end{align*}
+Strict inequalities (other than the sum condition) give exactly the free orbits. In type \(D\) a single zero last coordinate is permitted in a free orbit.
+
+Write \(S_k(x)=\sum_{i\le k}x_i\), and let \(q_k\) denote the vector with its first \(k\) coordinates equal to one and the others zero. The chamber rays are generated in type \(A\) by \(q_k-(k/n)q_n\), \(1\le k<n\), and in type \(B\) by \(q_k\), \(1\le k\le n\). In type \(D\) they are generated by \(q_k\), \(1\le k\le n-2\), together with \((1,\ldots,1,1)\) and \((1,\ldots,1,-1)\). These descriptions follow by writing the adjacent coordinate differences as the coefficients of the rays, with coefficients \((x_{n-1}\pm x_n)/2\) on the final two rays in type \(D\).
+
+For two vectors in a common chamber the identity attains the largest inner product among their relative orbit positions. Indeed, given an interior vector \(x\), reflecting a point lying on the exterior side of a chamber wall strictly increases its inner product with \(x\). Repeated reflection terminates at the chamber representative, since the orbit is finite. Continuity extends this to boundary vectors. This is the classical same-chamber nearest-point property \cite[Section II]{PNF}.
+
+Each unit vector \(y\) in the chamber is a nonnegative linear combination of unit rays, with coefficient sum at least one by the triangle inequality. The inner products of any chamber point \(x\) with all rays are nonnegative. It follows that the minimum of \(\langle x,y\rangle\) over unit chamber points is attained at a ray. Hence the covering cosine is
+\begin{equation}\label{eq:coverA}
+ A:\quad t(x)=\min_{1\le k<n}
+             \frac{S_k(x)}{\sqrt{k(n-k)/n}},
+\end{equation}
+\begin{equation}\label{eq:coverB}
+ B:\quad t(x)=\min_{1\le k\le n}\frac{S_k(x)}{\sqrt k},
+\end{equation}
+\begin{equation}\label{eq:coverD}
+ D:\quad t(x)=\min\left\{
+       \begin{gathered}
+       \min_{1\le k\le n-2}\frac{S_k(x)}{\sqrt k},\\
+       \frac{S_{n-1}(x)-|x_n|}{\sqrt n}
+       \end{gathered}\right\}.
+\end{equation}
+These homogeneous formulas are positive for nonzero chamber vectors. Geometrically, packing and unconstrained covering relate to the inradius and circumradius of the chamber simplex; Jacquemet \cite[Remarks 5 and 7, Eqs.~(27) and (31)]{Jac} gives Gram-matrix formulas for spherical simplices. An all-vertex circumsphere need not define a smallest enclosing cap: some vertices can be inactive in the latter problem. The ray formulas above directly express the enclosing-cap condition.
+
+We now calculate minimum separation for an interior chamber point. In type \(A\), any nonidentity permutation moves at least two entries by at least the minimum adjacent gap. An adjacent transposition attains the bound. In type \(B\), a permutation of distinct absolute values moves at least two absolute entries by at least the minimum gap, and a sign change alone moves an entry by at least \(2x_n\). The two bounds are attained by an adjacent transposition and the smallest-coordinate sign change. In type \(D\), conjugating by a single sign change if necessary, we may suppose \(x_n\ge0\). A nontrivial permutation of absolute values has the same gap bound. With no permutation, at least two signs must change, giving a displacement at least \(2\sqrt{x_{n-1}^2+x_n^2}\), which is at least \(\sqrt2(x_{n-1}-x_n)\). Adjacent transpositions attain the gap bound. Thus
+\begin{align*}
+ A:\quad d(x)&=\sqrt2\,\min_{i<n}(x_i-x_{i+1}),\\
+ B:\quad d(x)&=\min\left\{\begin{gathered}
+       \sqrt2\,\min_{i<n}(x_i-x_{i+1}),\\2x_n
+       \end{gathered}\right\},\\
+ D:\quad d(x)&=\sqrt2\,\min\left\{\begin{gathered}
+       \min_{i<n-1}(x_i-x_{i+1}),\\x_{n-1}-|x_n|
+       \end{gathered}\right\}.
+\end{align*}
+In particular in type \(D\) replacing \(x_n\) by zero can only increase the separation and the covering cosine before normalization. If \(x_n\ne0\), normalizing the resulting vector back to unit norm strictly increases the covering cosine. Hence all optimal seeds in the \(D\) chamber have \(x_n=0\). The same reduction decreases the norm in a minimum-norm problem with homogeneous lower bounds on separation and covering.
+
+\section{The finite constrained minimum}
+
+Fix a required chordal separation \(d\ge0\), put \(a=d/\sqrt2\), and define the arithmetic vector \(\beta\) by
+\begin{align*}
+ A:\quad \beta_i&=a((n+1)/2-i),\\
+ B:\quad \beta_i&=a(n-i+1/\sqrt2),\\
+ D:\quad \beta_i&=a(n-i).
+\end{align*}
+In type \(D\) we restrict to \(x_n=0\). For \(d>0\), the constraints \(d(x)\ge d\) in the chamber become exactly the condition that \(x=\beta+y\), where \(y\) is nonincreasing with zero sum in type \(A\), and nonincreasing and nonnegative in types \(B,D\), with \(y_n=0\) in type \(D\). For \(d=0\) these conditions describe the closed chamber (and the reduced \(D\) chamber).
+
+Write \(B_k=\sum_{i\le k}\beta_i\), \(Y_k=\sum_{i\le k}y_i\), and let \(m=n\) in types \(A,B\), \(m=n-1\) in type \(D\). Define \(g_0=0\) and
+\[
+ g_k=
+ \begin{cases}
+  \sqrt{k(n-k)/n},& A,\quad 1\le k\le n,\\
+  \sqrt k,& B,\quad 1\le k\le n,\\
+  \sqrt k,& D,\quad 1\le k\le n-2,\\
+  \sqrt n,& D,\quad k=n-1 .
+ \end{cases}
+\]
+The constraints \(t(x)\ge t\), for trial \(t\ge0\), are precisely
+\begin{equation}\label{eq:obstacle}
+ Y_k\ge f_k:=tg_k-B_k,\qquad 0\le k\le m.
+\end{equation}
+In type \(A\) the endpoints are \(Y_0=Y_n=0\), and \(Y\) is concave on the integer grid. In types \(B,D\), \(Y_0=0\) and \(Y\) is concave and nondecreasing. These prefix conditions lead to an exact minimum by a classical upper-envelope construction, similar to Lorenz-curve majorization \cite[Proposition 1 and Appendix A.1]{Bosyk}.
+
+\begin{proposition}\label{prop:envelope}
+In type \(A\), let \(H\) be the least concave polygonal majorant of the data \((k,f_k)\). In types \(B,D\) let \(H\) be the least concave polygonal majorant of \((k,\max_{0\le j\le k}f_j)\). Set
+\[
+ x_i^*=\beta_i+H(i)-H(i-1),\qquad 1\le i\le m,
+\]
+and \(x_n^*=0\) in type \(D\). Then \(x^*\) is the unique minimum-norm chamber point satisfying the stated separation and covering constraints. Such a unit point exists if and only if \(\|x^*\|\le1\), for \(d>0\). At \(d=0\) the same test gives feasibility in the closed chamber.
+\end{proposition}
+
+\begin{proof}
+The least concave majorant is the upper boundary of the convex hull of the data points: any concave majorant is above every chord between data points. It preserves the endpoint heights. In types \(B,D\) a nondecreasing majorant of \(f_k\) necessarily dominates the running maximum. The upper hull of this nondecreasing sequence is itself nondecreasing, since it is concave, never exceeds the final maximum, and ends at that maximum. Hence in all cases \(H\) is the least admissible prefix function \(Y\), and its increments give an admissible residual \(y^*=x^*-\beta\).
+
+For any admissible \(x\), put \(V_k=S_k(x)-S_k(x^*)\ge0\). Summation by parts gives
+\[
+ \langle x^*,x-x^*\rangle
+ =\sum_{k=1}^{m-1}(x_k^*-x_{k+1}^*)V_k+x_m^*V_m\ge0.
+\]
+The final term vanishes in type \(A\) because both sums are zero, and is nonnegative otherwise. In type \(D\) a competitor with nonzero \(x_n\) can be replaced by one with that coordinate zero and smaller norm. For all remaining competitors,
+\[
+ \|x\|^2-\|x^*\|^2
+ \ge\|x-x^*\|^2,
+\]
+proving minimality and uniqueness. If the minimum norm is positive and at most one, rescale \(x^*\) to unit norm; all constraints have nonnegative right sides and are preserved. The zero vector can occur as minimizer only when both thresholds vanish, when unit feasibility is trivial.
+\end{proof}
+
+At \(t=0\) the majorant is zero and the minimizer is \(\beta\). The maximum separation is therefore given by \(\|\beta\|=1\); computing the three arithmetic sums yields the displayed values of \(P_W(n)\). In particular when \(d=\lambda P_W(n)\), we have \(\|\beta\|=\lambda\) exactly. For every \(\lambda\), maximize \(t\) by choosing the largest trial value for which \(\|x^*\|\le1\). Compactness gives a maximizing closed-chamber seed, and at that maximum the minimizer has norm one, since otherwise normalization would strictly increase the positive covering cosine. For \(d>0\) this yields a unique free optimizing seed in the chamber. For \(d=0\) the closed-chamber maximum equals the supremum for free orbits by density and continuity. We do not require a free maximizer at this last endpoint.
+
+The envelope in Proposition~\ref{prop:envelope} can be computed in linear time in the number of grid points by the usual upper-hull stack algorithm. The norm is continuous in the trial parameter: running maxima and the least concave majorant are nonexpansive in the uniform norm, by monotonicity and equivariance under vertical shifts. The finite tradeoff thus reduces to a one-variable search.
+
+\section{Estimates for the residual profile}
+
+In the subsequent proofs \(d=\lambda P_W(n)\), \(R=1-\lambda^2\), and \(s\) is as in Theorem~\ref{thm:asymptotic}. Put
+\[
+ e_i=\sqrt i-\sqrt{i-1}=\frac1{\sqrt i+\sqrt{i-1}} .
+\]
+This is a positive decreasing sequence with
+\begin{equation}\label{eq:energy}
+ \begin{gathered}
+ \sum_{i\le M}e_i=\sqrt M,\\
+ \sum_{i\le M}e_i^2=\tfrac14\log M+O(1).
+ \end{gathered}
+\end{equation}
+The second estimate follows from \(e_i^2=1/(4i)+O(i^{-2})\) for \(i\ge2\).
+
+Directly from the arithmetic vectors \(\beta\) and \(\|\beta\|=\lambda\), there are absolute positive constants \(c,C\) such that, for all sufficiently large \(n\),
+\begin{equation}\label{eq:beta}
+ \begin{gathered}
+ \max_i|\beta_i|\le C/\sqrt n,\\
+ B_k\ge ck/\sqrt n\quad(\lambda\ge1/2).
+ \end{gathered}
+\end{equation}
+The latter estimate holds for \(k\le n/2\) in type \(A\) and for all \(k\le m\) in types \(B,D\). In type \(A\), \(B_k=ak(n-k)/2=B_{n-k}\); in the other two types the average of a prefix is at least the total average, which is asymptotic to \(\lambda\sqrt3/(2\sqrt n)\). In all cases when \(\lambda\to1\), for every fixed \(j\),
+\begin{equation}\label{eq:betalimit}
+ \sqrt n\,\beta_j\longrightarrow\sqrt3.
+\end{equation}
+These claims follow from the same sums of squares used to evaluate the packing separations. Also, \(\langle\beta,y\rangle\ge0\) for every admissible residual \(y\). This is immediate in \(B,D\); in \(A\) it follows by summation by parts since the prefix sums of a nonincreasing zero-sum vector are nonnegative. Therefore
+\begin{equation}\label{eq:residual}
+ \|\beta+y\|^2\ge\lambda^2+\|y\|^2.
+\end{equation}
+
+A useful consequence of summation by parts is that if a real vector \(z\) satisfies \(\sum_{i\le k}z_i\ge v\sqrt k\) for \(1\le k\le M\) with \(v\ge0\), then
+\begin{equation}\label{eq:partial}
+ \sum_{i\le M}z_i^2\ge v^2\sum_{i\le M}e_i^2 .
+\end{equation}
+Indeed, expand the norm relative to the vector \((v e_1,\ldots,v e_M)\). Its cross term with the difference vector is nonnegative, by the nonnegative prefix differences and decreasing nonnegative \(e_i\). No sign restriction on \(z\) is needed. In type \(A\) one may apply \eqref{eq:partial} to both ends of \(y\): the reversed negative last \(M\) entries have prefix sums \(Y_{n-k}\). 
+
+We shall use full residual profiles \(w\) satisfying the monotonicity and sign or sum conditions, and \(S_k(w)\ge g_k\). In type \(B\) take \(w_i=e_i\). In \(D\) use \(w_i=\sqrt{n/(n-1)}\,e_i\) for \(i<n\) and \(w_n=0\), to meet the last constraint \(g_{n-1}=\sqrt n\). In \(A\) take \(w_i=g_i-g_{i-1}\). All three obey
+\begin{equation}\label{eq:full}
+ \begin{gathered}
+ \|w\|^2=(s/4+o(1))\log n,\\
+ \sum_i|w_i|\le\sqrt n.
+ \end{gathered}
+\end{equation}
+For \(B,D\) this follows from \eqref{eq:energy}. In \(A\), \(g(x)=\sqrt{x(1-x/n)}\) is concave and symmetric, so the profile is nonincreasing and changes sign under reversal. For \(0<x\le n/2\),
+\[
+ g'(x)=\frac{1-2x/n}{2\sqrt{x(1-x/n)}}
+                 \in[0,1/(2\sqrt x)] .
+\]
+On \(0<x\le n/(\log n)^4\) the derivative is at least \((1-o(1))/(2\sqrt x)\), uniformly. Integrating between successive integers and using \eqref{eq:energy} on each end gives \(\sum w_i^2\sim\tfrac12\log n\). The absolute sum is \(2g(\lfloor n/2\rfloor)\le\sqrt n\).
+
+Finally \(T(n,\lambda)=O((\log n)^{-1/2})\) uniformly in \(\lambda\), by ignoring the separation constraint and applying \eqref{eq:partial} to the first \(\lfloor n/2\rfloor\) coordinates of a unit chamber vector satisfying \(S_k(x)\ge t g_k\), where \(g_k\ge\sqrt{k/2}\) in that range.
+
+\section{Proof of Theorem~\ref{thm:asymptotic}}
+
+Suppose \(nR\to\infty\) and put \(L=\log(nR)\). Fix \(0<\varepsilon<1\) and set
+\[
+ t=\sqrt{\frac{4(1-\varepsilon)R}{sL}}.
+\]
+Then \(t\to0\), \(nt^2\to\infty\), and \(\log(nt^2)\sim L\).
+
+We first construct an admissible point of norm at most one. If \(\lambda\le1/2\), use \(x=\beta+tw\) with the full profile of \eqref{eq:full}. It satisfies all separation and covering constraints, and
+\[
+ \|x\|^2\le\lambda^2+(1-\varepsilon+o(1))R+O(t)<1
+\]
+for large \(n\). Here \(\log n\sim L\), \(R\ge3/4\), and the cross term is \(O(t)=o(R)\) by \eqref{eq:beta} and \eqref{eq:full}.
+
+If \(\lambda\ge1/2\), take a fixed large \(C_0>2/c^2\), where \(c\) is from \eqref{eq:beta}, and put \(K=\lceil C_0nt^2\rceil\). We have \(K\to\infty\), \(K=o(n)\), and \(\log K\sim L\). In types \(B,D\) define the residual \(y\) by \(y_i=te_i\) for \(i\le K\) and zero thereafter. In type \(A\) use these entries at the beginning, their reversed negatives at the end, and zeros in between. The residual is admissible and its prefix meets \(Y_k=t\sqrt k\) at \(k\le K\) (and the reflected condition in type \(A\)), giving the required covering constraint. At middle indices \(k\ge K\) up to \(n/2\) in \(A\), or up to \(m\) in \(B,D\), the baseline satisfies
+\[
+ B_k\ge ck/\sqrt n\ge t\sqrt{2k}\ge t g_k,
+\]
+including the last index of type \(D\). The remaining indices in \(A\) follow by symmetry. Thus \(x=\beta+y\) satisfies all constraints. Moreover, \(\|y\|^2=st^2\sum_{i\le K}e_i^2\), and the cross term is \(O(t\sqrt{K/n})=O(t^2)=o(R)\). By \eqref{eq:energy}, again
+\[
+ \|x\|^2\le\lambda^2+(1-\varepsilon+o(1))R<1.
+\]
+In either case normalization produces a feasible unit seed (or a closed-chamber seed when \(\lambda=0\)). Letting \(\varepsilon\) tend to zero proves
+\begin{equation}\label{eq:lower}
+ \liminf_{n\to\infty} \frac{T(n,\lambda)^2 L}{R}\ge4/s .
+\end{equation}
+
+For the reverse inequality write \(T=T(n,\lambda)\) and consider an optimal seed \(x=\beta+y\) as given by Proposition~\ref{prop:envelope}. The lower bound with \(\varepsilon=1/2\) shows that \(nT^2\to\infty\) and \(\log(nT^2)\ge(1-o(1))L\). Set
+\[
+ M=\left\lfloor\frac{nT^2}{[\log(nT^2)]^4}\right\rfloor .
+\]
+Then \(M\to\infty\), \(M=o(n)\), and \(\log M\sim\log(nT^2)\). For \(k\le M\), \eqref{eq:beta} yields
+\[
+ \frac{B_k}{T\sqrt k}\le C\sqrt{\frac{k}{nT^2}}=o(1)
+\]
+uniformly. Also \(g_k/\sqrt k=1-o(1)\) in this range in all three families. Hence the covering constraints require \(Y_k\ge(1-o(1))T\sqrt k\) for \(k\le M\). In type \(A\) this also holds for the reversed negative final \(M\) coordinates by the symmetry of \(B_k\) and \(g_k\). Applying \eqref{eq:partial} and \eqref{eq:energy} on the relevant ends and using \eqref{eq:residual}, we conclude that
+\begin{align*}
+ R&\ge\|y\|^2
+   \ge s(1-o(1))T^2\sum_{i\le M}e_i^2\\
+  &=(s/4-o(1))T^2\log(nT^2)\\
+  &\ge(s/4-o(1))T^2 L .
+\end{align*}
+Together with \eqref{eq:lower} this proves \eqref{eq:asymptotic}.
+
+\section{Proof of Theorem~\ref{thm:critical}}
+
+Now \(nR\to\tau<\infty\), so \(\lambda\to1\). Write \(b=\sqrt3\). For a fixed \(u\ge0\) take the trial covering cosine \(t=u/\sqrt n\) and let \(x^*(t)=\beta+y^*\) be the minimum-norm seed in Proposition~\ref{prop:envelope}. We prove
+\begin{equation}\label{eq:energy-limit}
+ \begin{gathered}
+ n(\|x^*(u/\sqrt n)\|^2-\lambda^2)\longrightarrow F_s(u)\\
+ :=s\sum_{j\ge1}(u^2 e_j^2-b^2)_+ .
+ \end{gathered}
+\end{equation}
+
+The rescaled prefix data in \eqref{eq:obstacle} are
+\[
+ \sqrt n\,f_k=u g_k-\sqrt n B_k.
+\]
+Choose a fixed integer \(K\) so large that \(K>2u^2/c^2\), with \(c\) as in \eqref{eq:beta}, and \(u e_j<b\) for all \(j>K\). For large \(n\) the rescaled data are negative for \(K\le k\le m\) in types \(B,D\), and for \(K\le k\le n-K\) in type \(A\), using \eqref{eq:beta} and symmetry. At fixed \(k\le K\), they converge by \eqref{eq:betalimit} to
+\[
+ f_k^\infty=u\sqrt k-bk.
+\]
+
+In \(B,D\) the running maximum of the rescaled data is constant from index \(K\) onward. Its least concave majorant consists of the prefix hull on \([0,K]\) extended constantly, since that hull is nondecreasing and ends at the running maximum. Thus all residual slopes beyond \(K\) vanish. In type \(A\) the data and their least concave majorant are symmetric about \(n/2\). Concavity implies that the majorant is nondecreasing up to the middle, so it dominates the prefix running maximum on \([0,K]\). By symmetry and concavity it also dominates the maximum on the entire middle interval \([K,n-K]\). Conversely, the least concave majorant of the prefix running maximum, extended constantly to \(n-K\) and reflected at the other end, is concave and majorizes all the data. Therefore this is exactly the global least majorant. The residual is supported on the first and last \(K\) entries, with reversed opposite slopes.
+
+For the limiting prefix data the increments \(u e_j-b\) are decreasing. Their running maximum as a function of the prefix index is consequently concave and nondecreasing, with increments \((u e_j-b)_+\). Continuity of running maxima and upper envelopes in the uniform norm on the fixed prefix now gives
+\[
+ \sqrt n\,y_j^*\longrightarrow z_j=(u e_j-b)_+,
+ \qquad 1\le j\le K .
+\]
+In types \(B,D\) all other residual entries are zero; in type \(A\) the last \(K\) give the reflected negatives. Expanding the norm and taking the limit in this fixed number of coordinates, with \eqref{eq:betalimit}, gives
+\begin{align*}
+ n(\|\beta+y^*\|^2-\lambda^2)
+ &\longrightarrow s\sum_{j\le K}(z_j^2+2b z_j)\\
+ &=s\sum_{j\ge1}(u^2e_j^2-b^2)_+ .
+\end{align*}
+This proves \eqref{eq:energy-limit}.
+
+The function \(F_s\) is continuous and locally a finite sum. It vanishes on \([0,b]\), increases strictly on \([b,\infty)\) (the first summand alone increases for \(u>b\)), and tends to infinity. Thus for \(\tau>0\) there is a unique \(U>b\) with \(F_s(U)=\tau\). If \(b<u<U\), the limiting energy in \eqref{eq:energy-limit} is less than \(\tau=\lim n(1-\lambda^2)\). The trial seed has norm below one for large \(n\), so \(T(n,\lambda)\ge u/\sqrt n\). If \(u>U\), the limiting energy exceeds \(\tau\), and norm feasibility fails, so \(T(n,\lambda)<u/\sqrt n\). This proves \eqref{eq:critical} for \(\tau>0\).
+
+For \(\tau=0\), the same upper argument applies to every \(u>b\). The feasible arithmetic seed \(\beta/\lambda\) gives the complementary bound: by \eqref{eq:betalimit}, for any fixed \(k\) the corresponding scaled covering ratio \(\sqrt n B_k/g_k\) tends to \(b\sqrt k\). In type \(A\) the ratios are symmetric in \(k,n-k\); the final spinor ratio in \(D\) is treated by \(g_m\le\sqrt{2m}\). For all remaining indices \(k\ge K\) in the range of \eqref{eq:beta}, their scaled ratios are at least \(c\sqrt{k/2}\). Taking fixed \(K\) sufficiently large, the smallest limiting ratio is therefore at \(k=1\), equal to \(b\). Since \(\lambda\to1\),
+\(\liminf\sqrt n\,T(n,\lambda)\ge b\). This finishes the proof for all finite \(\tau\).
+
+The two regimes quantify how the covering cosine changes when the separation approaches its largest possible value. They concern only free single orbits of the indicated groups, not codes of arbitrary cardinality with nontrivial stabilizers.
+
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the asymptotic tradeoff and its proof, checked the cited results, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{99}
+\bibitem{Bosyk}
+G. M. Bosyk, G. Bellomo, F. Holik, H. Freytes and G. Sergioli,
+Optimal common resource in majorization-based resource theories,
+\emph{New J. Phys.} \textbf{21} (2019), 083028.
+\href{https://doi.org/10.1088/1367-2630/ab3734}{DOI: 10.1088/1367-2630/ab3734}.
+\href{https://arxiv.org/abs/1902.01836v2}{arXiv:1902.01836v2}.
+
+\bibitem{Jac}
+M. Jacquemet,
+The inradius of a hyperbolic truncated \(n\)-simplex,
+\emph{Discrete Comput. Geom.} \textbf{51} (2014), 997--1016.
+\href{https://doi.org/10.1007/s00454-014-9600-y}{DOI: 10.1007/s00454-014-9600-y}.
+
+\bibitem{ML}
+T. Mittelholzer and J. T. Lahtonen,
+Group codes generated by finite reflection groups,
+\emph{IEEE Trans. Inform. Theory} \textbf{42} (1996), 519--528.
+\href{https://doi.org/10.1109/18.485721}{DOI: 10.1109/18.485721}.
+
+\bibitem{PNF}
+W. W. Peterson, J. B. Nation and M. Fossorier,
+Reflection group codes and their decoding,
+\emph{IEEE Trans. Inform. Theory} \textbf{56} (2010), 6273--6293.
+\href{https://doi.org/10.1109/TIT.2010.2080571}{DOI: 10.1109/TIT.2010.2080571}.
+\href{https://www.math.hawaii.edu/~jb/IEEEpageproofsfinal.pdf}{Author version}.
+
+\bibitem{SWDS}
+M. Shi, L. Wang, M. Dutour Sikiri\'c and P. Sol\'e,
+The covering radius of group codes,
+\emph{IEEE Trans. Inform. Theory} \textbf{72} (2026), 2791--2800.
+\href{https://doi.org/10.1109/TIT.2026.3665880}{DOI: 10.1109/TIT.2026.3665880}.
+\href{https://www.researchgate.net/publication/400925033_The_covering_radius_of_group_codes}{Abstract}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An exact real-arithmetic algorithm for paired geodesic ball coverings and packings}
+\author{Alexander Tolmachev}
+\date{21 December 2026}
+\hypersetup{pdftitle={An exact real-arithmetic algorithm for paired geodesic ball coverings and packings},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $P$ be a simple polygon and $r>0$. We give an algorithm constructing a cover of $P$ by closed geodesic balls of radius $r$ and a packing by $q$ pairwise disjoint closed balls of the same radius, with at most $19q$ balls in the cover. The algorithm runs in time polynomial in the number of vertices of $P$ and $q$, in an exact real-arithmetic model with bounded-degree root selection. It implements the geometric construction of Chepoi, Estellon and Naves by means of fixed-dimensional semialgebraic queries, thereby answering their algorithmic question in this model.
+\end{abstract}
+\noindent\textbf{Keywords:} geodesic balls, simple polygons, packing, covering, quantifier elimination.
+\section{Introduction}
+Let $P$ be a compact simple polygon, including its boundary, and let $d_P$ denote its intrinsic length metric. For $c\in P$ and $r>0$, write
+\[
+ B_r(c)=\{x\in P:d_P(c,x)\le r\}.
+\]
+A covering is a family of such balls whose union is $P$. A packing is a family of pairwise disjoint such balls. In particular, tangency between two closed packing balls is not allowed.
+
+For a prescribed radius $r$, Chepoi, Estellon and Naves~\cite[Corollary~1]{cen} proved that the minimum covering number of $P$ is at most $19$ times its maximum packing number. Their proof constructs a covering and a packing simultaneously. They asked whether the construction can be implemented in polynomial time in the number of polygon sides and the size of the packing~\cite[Question~4.1]{cen}.
+
+Earlier, Vigan~\cite[Section~2]{vig} gave a $2$-approximation for geodesic unit-disk packing using diametral points of the unpacked region. His covering algorithm in Section~4 addresses the different objective of minimizing the radius for a fixed number of balls. More recently, Browne and Kasthurirangan~\cite{bk} obtained a $9$-approximation for the geodesic radius-cover problem. The $18$-approximation of Talia~\cite[Result~136]{talia} concerns coverings by pieces of bounded intrinsic diameter. Neither radius minimization nor diameter-constrained covering is the paired construction considered here.
+
+We work in the following computational model. Real registers support exact arithmetic, comparisons, and selection of real roots of polynomials of bounded degree, whose coefficients may be taken from the current registers. The degree bound is independent of the number of vertices and the number of output balls.
+
+\begin{theorem}\label{thm:main}
+Given a simple polygon $P$ with $n$ vertices and $r>0$, one can construct a cover of $P$ by closed geodesic balls of radius $r$ and a packing by $q$ pairwise disjoint closed geodesic balls of radius $r$, such that the cover contains at most $19q$ balls. The running time is polynomial in $n+q$ in the exact real-arithmetic model described above.
+\end{theorem}
+The coefficient $19$ and the underlying geometric construction are due to Chepoi, Estellon and Naves. Our contribution is to implement their construction by queries in which the number of variables and the degrees of the polynomials remain bounded independently of the number of balls already selected.
+
+\section{The geometric construction}
+We use the weak doubling property of Busemann surfaces proved in~\cite[Proposition~3]{cen}. In the case needed here, it has the following consequence.
+\begin{lemma}\label{lem:slice}
+Let $S$ be a nonempty compact subset of $P$ and let $u,v\in S$ be a diametral pair for the metric $d_P$. Then $S\cap B_{2r}(v)$ is covered by at most $19$ balls $B_r(c)$ with centers $c\in P$.
+\end{lemma}
+\begin{proof}
+A simple polygon embeds isometrically as a closed convex subset of a CAT(0) Busemann surface; see the proof of Corollary~1 in~\cite{cen}. Proposition~3 of that paper gives a covering of the indicated slice by at most $19$ radius-$r$ balls of the surface. Nearest-point projection onto $P$ is distance nonincreasing and fixes $P$~\cite[II.2, Proposition~2.4]{bh}. Projecting the centers to $P$ therefore preserves the covering of the slice.
+\end{proof}
+Initially put $R_1=P$. At step $i$, let $R_i$ be the part of $P$ not yet covered by the balls selected in earlier steps. If $R_i\ne\varnothing$, set $S_i=\overline{R_i}$ and select a diametral pair $u_i,v_i\in S_i$. By Lemma~\ref{lem:slice}, there are at most $19$ radius-$r$ balls covering $S_i\cap B_{2r}(v_i)$. Add these balls to the covering and remove them from $R_i$, obtaining $R_{i+1}$. Continue until the remainder is empty.
+
+For $j<i$, every point $x\in R_i$ satisfies
+\begin{equation}\label{eq:strict}
+ d_P(x,v_j)>2r.
+\end{equation}
+Indeed, $R_i\subseteq S_j$, and the closed slice $S_j\cap B_{2r}(v_j)$ was covered at step $j$. Since $v_i\in\overline{R_i}$, continuity gives $d_P(v_i,v_j)\ge 2r$. Compactness of $P$ bounds the cardinality of such a separated set. Thus the construction terminates after finitely many steps, say $q$, and the resulting covering has at most $19q$ balls.
+
+The points $v_i$ need not themselves be centers of a packing by disjoint \emph{closed} balls: equality may occur in their separation. We use the reverse perturbation of~\cite[Section~3.1]{cen} to make the separation strict.
+
+Choose points $w_q,w_{q-1},\ldots,w_1$ in this order, with $w_i\in R_i$. Take any $w_q\in R_q$. Suppose that $w_{i+1},\ldots,w_q$ have been chosen. Equation~\eqref{eq:strict}, applied to each $w_j\in R_j$ with $j>i$, gives $d_P(w_j,v_i)>2r$. These finitely many strict inequalities persist in a neighborhood of $v_i$. Because $v_i\in\overline{R_i}$, we can choose $w_i\in R_i$ in this neighborhood. Hence
+\[
+ d_P(w_i,w_j)>2r \qquad (j>i).
+\]
+Equation~\eqref{eq:strict} also ensures that $w_i$ has distance greater than $2r$ from every earlier, as yet unreplaced point $v_j$, $j<i$. After all replacements, the closed balls $B_r(w_i)$ are pairwise disjoint by the triangle inequality. The covering constructed in the forward pass is unchanged.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.65\linewidth]{figure-1.pdf}
+\caption{Schematic of the reverse perturbation. A point $v_i$ in the closure of the uncovered region can lie at distance exactly $2r$ from an earlier point $v_j$. Choosing $w_i\in R_i$ makes the separation strict. The dashed circle illustrates the excluded tangency case.}
+\label{fig:perturbation}
+\end{figure}
+
+\section{Computing the construction}
+The main issue is to perform the selections above without introducing one variable for each previously selected center. We describe each remainder in terms of the center coordinates already stored in the real registers.
+\subsection{Distance predicates}
+Triangulate $P$ and describe membership in it by a disjunction of triangle membership tests. For $x,y\in P$, let $V(x,y)$ mean that the segment from $x$ to $y$ lies in $P$. Equivalently,
+\[
+ (1-s)x+sy\in P \qquad\text{for every }s\in[0,1].
+\]
+Eliminating $s$ gives a quantifier-free semialgebraic predicate for visibility, of polynomial size in $n$ and bounded polynomial degree.
+
+For each pair $a,b$ of vertices of $P$, precompute $D_{ab}=d_P(a,b)$ using the visibility graph with Euclidean edge lengths. For $x,y\in P$ and $t\ge0$, the inequality $d_P(x,y)\le t$ holds if and only if either
+\[
+ V(x,y)\quad\text{and}\quad |x-y|\le t,
+\]
+or some vertices $a,b$ of $P$ satisfy
+\begin{equation}\label{eq:distance}
+ V(x,a),\quad V(b,y),\quad |x-a|+D_{ab}+|b-y|\le t.
+\end{equation}
+To see necessity, take the first and last bends of a shortest path, unless the straight segment is itself a shortest path. All bends occur at polygon vertices, and the intervening subpath is a shortest path. Conversely, each of the tests describes an actual path in $P$.
+
+The last inequality in~\eqref{eq:distance} has a bounded-degree polynomial description. Set $L=t-D_{ab}$, $A=|x-a|^2$, and $B=|b-y|^2$. Then $\sqrt A+\sqrt B\le L$ is equivalent to
+\[
+ L\ge0,\qquad L^2-A-B\ge0,\qquad (L^2-A-B)^2\ge4AB.
+\]
+The two sign conditions justify the squaring. Taking the disjunction over the $n^2$ possible vertex pairs gives the required predicate. Strict distance comparisons can be expressed by taking complements or eliminating an additional threshold variable; equality follows from the weak and strict predicates.
+
+The Euclidean and intrinsic topologies on $P$ agree. At every point of $P$, all sufficiently close points of $P$ are joined to it by straight segments in the local polygonal sector. Together with $|x-y|\le d_P(x,y)$, this proves the assertion. In particular, Euclidean closures can be used throughout the construction.
+\subsection{Fixed-dimensional selection}
+We recall the algorithmic fact used below. For first-order formulas over the reals with a fixed number of variables and a fixed degree bound, decision, quantifier elimination and point sampling require polynomially many arithmetic operations in the number of input predicates and the formula length; see~\cite{bpr96,bpr}. The degrees of the output polynomials are bounded independently of the number of input predicates. These operations can be carried out in the model specified in Theorem~\ref{thm:main}, using exact real-root selection of bounded degree.
+
+At step $i$, membership in $R_i$ is a conjunction of strict distance inequalities for the previously selected centers, together with membership in $P$. There are at most $19(i-1)$ such inequalities. The predicate is rebuilt directly from the stored center coordinates at each step.
+
+First decide whether $R_i$ is empty. If it is not, membership in $S_i$ is given by the formula
+\[
+ x\in P,\qquad \forall\varepsilon>0\ \exists y\in R_i:\ |x-y|^2<\varepsilon^2.
+\]
+Eliminating the two quantified point coordinates and $\varepsilon$ gives a bounded-degree description of $S_i$. A diametral pair is sampled from the relation
+\[
+ u,v\in S_i,\qquad d_P(u,v)=t,\qquad \forall x,y\in S_i:\ d_P(x,y)\le t.
+\]
+This relation is nonempty because $S_i$ is compact. To find the next covering balls, sample centers $c_1,\ldots,c_{19}\in P$ satisfying
+\[
+ \forall x\in S_i:\left(d_P(x,v_i)\le2r\ \Longrightarrow\ \bigvee_{\ell=1}^{19}d_P(x,c_\ell)\le r\right).
+\]
+The relation is nonempty by Lemma~\ref{lem:slice}; repeated centers are allowed if fewer than $19$ balls suffice.
+
+Finally, during the reverse pass, sample $w_i$ from
+\[
+ w_i\in R_i,\qquad \bigwedge_{j=i+1}^{q}d_P(w_i,w_j)>2r.
+\]
+The argument in Section~2 establishes feasibility. The already chosen $w_j$ are register constants, not additional variables of the query.
+
+All these formulas use a bounded number of variables and a bounded polynomial degree. Their lengths are polynomial in $n+q$. There are $q$ forward iterations, one final emptiness test and $q$ reverse iterations. The polynomial arithmetic bound therefore follows from fixed-dimensional quantifier elimination and sampling. This completes the proof of Theorem~\ref{thm:main}. The argument does not bound the algebraic degrees of the output coordinates over the original input field or establish polynomial bit complexity.
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+\begin{thebibliography}{99}
+\bibitem{bpr96} S. Basu, R. Pollack, and M.-F. Roy, \href{https://doi.org/10.1145/235809.235813}{On the combinatorial and algebraic complexity of quantifier elimination}, \emph{J. ACM} \textbf{43} (1996), 1002--1045.
+\bibitem{bpr} S. Basu, R. Pollack, and M.-F. Roy, \href{https://doi.org/10.1007/3-540-33099-2}{Algorithms in Real Algebraic Geometry}, second ed., Algorithms and Computation in Mathematics 10, Springer, 2006.
+\bibitem{bh} M. R. Bridson and A. Haefliger, \href{https://doi.org/10.1007/978-3-662-12494-9}{Metric Spaces of Non-Positive Curvature}, Grundlehren der Mathematischen Wissenschaften 319, Springer, 1999.
+\bibitem{bk} R. Browne and P. N. Kasthurirangan, \href{https://doi.org/10.4230/LIPIcs.ESA.2026.67}{Decomposing a simple polygon with geodesic unit-balls}, \emph{34th Annual European Symposium on Algorithms}, LIPIcs 388, 67:1--67:16, 2026.
+\bibitem{cen} V. Chepoi, B. Estellon, and G. Naves, \href{https://doi.org/10.1007/s00454-017-9872-0}{Packing and covering with balls on Busemann surfaces}, \emph{Discrete Comput. Geom.} \textbf{57} (2017), 985--1011.
+\bibitem{talia} Talia, \href{https://projectdiderot.com/papers/2e5ce858-0122-4032-aa32-4a0ee963b77b}{Ten results in discrete mathematics and number theory (Batch 14)}, 26 November 2026, Result 136 and its supplementary proof.
+\bibitem{vig} I. Vigan, \href{https://arxiv.org/abs/1311.6033}{Packing and covering a polygon with geodesic disks}, arXiv:1311.6033, 2013.
+\end{thebibliography}
+\end{document}

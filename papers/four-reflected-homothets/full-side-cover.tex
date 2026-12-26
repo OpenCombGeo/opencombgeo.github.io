@@ -1,0 +1,85 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{223644}
+\definecolor{teal}{HTML}{246D62}
+\definecolor{lightteal}{HTML}{DBEEE7}
+\definecolor{amber}{HTML}{A6572D}
+\definecolor{lightamber}{HTML}{FAEBDA}
+\definecolor{indigo}{HTML}{4B6397}
+\definecolor{lightindigo}{HTML}{E8EDFA}
+\definecolor{quiet}{HTML}{64757E}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ every node/.style={text=ink,font=\small,inner sep=2pt}]
+\ifdefined\ocgstacked
+  \path[use as bounding box] (0,-5.01) rectangle (5.85,4.52);
+\else
+  \path[use as bounding box] (0,-.09) rectangle (11.98,4.52);
+\fi
+\def\ratio{.8}
+\pgfmathsetmacro{\tipheight}{11/18}
+\pgfmathsetmacro{\baseheight}{5/12}
+\pgfmathsetmacro{\tipoffset}{-.1}
+\pgfmathsetmacro{\midoffset}{-.2-\tipheight+1.8*\baseheight}
+\pgfmathsetmacro{\loffset}{-.2-\baseheight}
+\pgfmathsetmacro{\roffset}{.2+.8*\baseheight}
+\newcommand{\target}{(-1,0)--(1,0)--(0,1)--(-.2,1)--cycle}
+\newcommand{\copypath}[2]{({#2-\ratio},#1)--({#2+\ratio},#1)
+ --({#2+.16},{#1-\ratio})--(#2,{#1-\ratio})--cycle}
+\node[anchor=west,font=\small\sffamily\bfseries] at (.03,4.28) {(a) A full side and nested slices};
+\begin{scope}[shift={(2.67,.59)},x=1.86cm,y=3.19cm]
+  \draw[quiet!85,densely dashed,line width=.70pt] (-1,0) rectangle (1,1);
+  \fill[lightteal] \target;
+  \draw[teal,line width=.9pt] \target;
+  \draw[teal,line width=1.42pt] (-1,0)--(1,0);
+  \draw[quiet!65,densely dashed,line width=.55pt] (0,.026)--(0,.98);
+  \draw[teal,-{Latex[length=2.15pt]},line width=.73pt] (0,.48)--(-.616,.48);
+  \draw[indigo,-{Latex[length=2.15pt]},line width=.73pt] (0,.48)--(.52,.48);
+  \node[anchor=south,text=teal] at (-.345,.49) {\(f_-(t)\)};
+  \node[anchor=south,text=indigo] at (.235,.49) {\(f_+(t)\)};
+  \node[text=teal] at (.24,.22) {\(K\)};
+  \node[anchor=west,text=quiet] at (1.04,1) {\(t=1\)};
+  \node[anchor=west,text=quiet] at (1.04,0) {\(t=0\)};
+  \node[anchor=north,text=teal] at (0,-.015) {full side};
+\end{scope}
+\ifdefined\ocgstacked
+  \def\ocgxshift{0cm}\def\ocgyshift{-4.92cm}
+\else
+  \def\ocgxshift{6.13cm}\def\ocgyshift{0cm}
+\fi
+\begin{scope}[xshift=\ocgxshift,yshift=\ocgyshift]
+  \node[anchor=west,font=\small\sffamily\bfseries] at (.03,4.28) {(b) Matching two slice widths};
+  \begin{scope}[shift={(2.60,.59)},x=1.66cm,y=3.19cm]
+    \begin{scope}
+      \clip (-1.46,0) rectangle (1.42,1.00);
+      \filldraw[fill=lightteal,fill opacity=.72,draw=teal!85,line width=.65pt]
+        \copypath{\baseheight}{\loffset};
+      \filldraw[fill=lightindigo,fill opacity=.76,draw=indigo!82,line width=.65pt]
+        \copypath{\baseheight}{\roffset};
+      \filldraw[fill=lightamber,fill opacity=.53,draw=amber!85,line width=.79pt]
+        \copypath{\tipheight}{\midoffset};
+    \end{scope}
+    \begin{scope}
+      \clip (-1.46,\tipheight) rectangle (1.42,1.00);
+      \filldraw[fill=lightteal!68!white,draw=teal!63,line width=.70pt]\copypath{1}{\tipoffset};
+    \end{scope}
+    \draw[quiet,line width=.95pt] \target;
+    \draw[quiet!70,densely dashed,line width=.60pt] (-.60,\tipheight)--(1.11,\tipheight);
+    \draw[quiet!65,densely dashed,line width=.60pt] (.59,\baseheight)--(1.40,\baseheight);
+    \fill[teal] ({-1+.8*\tipheight},\tipheight) circle (1.55pt)
+                ({1-\tipheight},\tipheight) circle (1.55pt);
+    \fill[amber] ({-1+.8*\baseheight},\baseheight) circle (1.4pt)
+                 ({1-\baseheight},\baseheight) circle (1.4pt);
+    \node[anchor=south west,text=quiet] at (1.11,\tipheight) {\(p\)};
+    \node[anchor=north west,text=quiet] at (1.40,\baseheight) {\(b\)};
+    \node[text=teal] at (-.085,.84) {tip};
+    \node[text=amber] at (-.015,.52) {middle};
+    \node[text=teal] at (-.665,.145) {left};
+    \node[text=indigo] at (.625,.145) {right};
+    \node[anchor=north,text=quiet] at (1.02,-.015) {\(x\)};
+  \end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Asymptotically optimal cyclic Grassmannian packings and coverings}
+\author{Alexander Tolmachev}
+\date{26 December 2026}
+\hypersetup{pdftitle={Asymptotically optimal cyclic Grassmannian packings and coverings},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(q\) be a fixed prime power and let \(2\le t<m\) be fixed integers. We prove that the Grassmannian of \(m\)-dimensional subspaces of \(\mathbb F_q^n\) admits a \(t\)-packing and a \(t\)-covering, both invariant under the normalizer of a Singer subgroup, whose cardinalities are asymptotic to the classical packing bound as \(n\to\infty\). The packing is contained in the covering. In particular, both bounds are asymptotically attained by cyclic families, answering a question of Blackburn and Etzion in the fixed-block-dimension regime. The proof uses a quotient incidence hypergraph: a uniform extension estimate for subspaces without quadratic or Frobenius-ratio collisions gives small relative codegrees, and a hypergraph matching yields the packing. Exceptional short orbits are then handled separately in the covering.
+\end{abstract}
+
+\section{Main result}
+
+Let \(q\) be a prime power, and write \(\mathrm{Gr}_q(n,r)\) for the Grassmannian of \(r\)-dimensional subspaces of \(\mathbb F_q^n\). Its cardinality is the Gaussian coefficient
+\[
+ \binom nr_q=\prod_{j=0}^{r-1}\frac{q^{n-j}-1}{q^{r-j}-1}.
+\]
+A collection of \(m\)-subspaces is a \(t\)-packing if every \(t\)-subspace is contained in at most one member, and a \(t\)-covering if every \(t\)-subspace is contained in at least one member. The packing condition is equivalent to minimum subspace distance at least \(2(m-t+1)\), where the distance between \(m\)-subspaces \(U,V\) is \(2m-2\dim(U\cap V)\). In particular, if
+\[
+ B_n=\frac{\binom nt_q}{\binom mt_q},
+\]
+then a \(t\)-packing has at most \(B_n\) members and a \(t\)-covering has at least \(B_n\).
+
+Identify the ambient vector space with \(F=\mathbb F_{q^n}\), and put \(Q=q^n\). A family is cyclic if it is invariant under multiplication by the nonzero elements of \(F\), equivalently under a primitive multiplier. Since multiplication by elements of \(\mathbb F_q^*\) fixes every subspace, the acting projective Singer group is \(G=F^*/\mathbb F_q^*\). We will use the larger group
+\[
+ H=(F^*/\mathbb F_q^*)\rtimes\operatorname{Gal}(F/\mathbb F_q),
+ \qquad |H|=\frac{n(Q-1)}{q-1}.
+\]
+Its elements act by \(x\mapsto a x^{q^i}\), where \(a\in F^*\), \(i\) is taken modulo \(n\), and multipliers differing by a scalar in \(\mathbb F_q^*\) induce the same projective action. This is the projective image of the normalizer of a Singer subgroup in \(\mathrm{GL}(n,q)\); see \cite[Theorem 2]{BEOVW}.
+
+For fixed block dimension and strength, Blackburn and Etzion \cite[Theorems 1 and 2]{BE} established that \(B_n\) is asymptotically attainable both for unrestricted packings and for unrestricted coverings. They subsequently asked \cite[Section IV, p.~6609]{BE} whether the same is true for cyclic families. We answer both questions simultaneously for \(t\ge2\), with the stronger normalizer symmetry.
+
+\begin{theorem}\label{thm:main}
+Fix a prime power \(q\) and integers \(2\le t<m\). As \(n\to\infty\) through all integers, there are \(H\)-invariant \(t\)-packings \(\mathcal P_n\) and \(H\)-invariant \(t\)-coverings \(\mathcal C_n\) of \(m\)-subspaces such that \(\mathcal P_n\subseteq\mathcal C_n\) and
+\begin{equation}\label{eq:main}
+ |\mathcal P_n|=(1-o(1))B_n,\qquad
+ |\mathcal C_n|=(1+o(1))B_n.
+\end{equation}
+\end{theorem}
+
+Consequently, \(B_n\) is also asymptotically attained by cyclic families, and the same holds for the iterated Johnson and Sch\"onheim bounds, which are sandwiched between the corresponding optimum and \(B_n\). The case \(t=m\) is trivial, while \(t=1\) requires a qualification given in Section~\ref{sec:endpoint}.
+
+There are substantial algebraic constructions of cyclic subspace codes already. Castello and Santonastaso \cite[Theorem 4.6]{CS} give asymptotically optimal codes with \(t=2\), \(n=3^e m\), and fixed \(e\ge2\), as \(m\) or \(q\) tends to infinity. That regime differs from the one here. Their exact size formula \cite[Theorem 3.10]{CS} for the family with \(n=3^e m\) also shows that, even when \(e\to\infty\) with \(q,m\) fixed, its size divided by \(q^{2(n-m)}\) is
+\[
+ \prod_{j=1}^e(1-q^{-3^j m}).
+\]
+In this regime, \(B_n/q^{2(n-m)}\) tends to \(((1-q^{-m})(1-q^{1-m}))^{-1}>1\). See also Kurz \cite[Appendix, pp.~148--149]{Kurz} for the comparison with lifted rank-metric codes. Theorem~\ref{thm:main} is an existence result rather than an explicit algebraic construction.
+
+The quotient by a prescribed automorphism group is classical in design theory: the Kramer--Mesner method was applied to subspace codes by Kohnert and Kurz \cite{KK} and to \(q\)-packings by Braun and Reichelt \cite[Theorem 1]{BR}. Braun et al.\ \cite[Section 3]{BEOVW} used the normalizer of a Singer subgroup in the construction of a \(q\)-Steiner system. Normalizer orbit codes were also studied by Bardestani and Iranmanesh \cite{BI}, for which we could consult only the abstract, and semilinear single-orbit codes appear in \cite[Section 7]{CGPZ}. The additional ingredient needed for the asymptotic problem is a sufficiently uniform, sparse incidence structure after taking orbits.
+
+\section{Subspaces with free and separated orbits}
+
+We begin with a condition on an \(r\)-subspace \(U\subset F\), for \(r\ge2\). Call \(U\) good if the following two properties hold:
+\begin{itemize}
+ \item[(i)] for a basis \(u_1,\dots,u_r\) of \(U\), no nonzero formal homogeneous quadratic in \(\mathbb F_q[X_1,\dots,X_r]\) vanishes at \((u_1,\dots,u_r)\);
+ \item[(ii)] for each \(1\le i<n\), and for any \(a,b,c,d\in U\) with each of the pairs \((a,b)\) and \((c,d)\) linearly independent over \(\mathbb F_q\),
+ \[
+  a d^{q^i}\ne b c^{q^i}.
+ \]
+\end{itemize}
+Property (i) says that the products \(u_j u_k\), \(j\le k\), are linearly independent over \(\mathbb F_q\). It is the max-span Sidon-space condition of Roth, Raviv and Tamo \cite[Lemma 20 and Theorem 31 in the author version]{RRT}. Their factorization argument establishes the scalar-multiplication case of the following lemma. The relation in (ii) extends the separation to Frobenius translates; the use of ratios and their Frobenius classes as orbit invariants is classical \cite[Lemma 6]{BEOVW}.
+
+Both properties are independent of the chosen basis: for (i) this follows by an invertible linear substitution of formal polynomials. Both are preserved by \(H\), since a field multiplier scales the corresponding relation by a nonzero factor, and a Frobenius map raises it to a field-automorphism power. Also, every subspace of a good subspace of dimension at least two is good; for (i) one can extend a basis.
+
+\begin{lemma}\label{lem:separation}
+If \(U\) is good and \(h\) is a nonidentity element of \(H\), then \(\dim(U\cap hU)\le1\). In particular, the orbit of \(U\) under \(H\) has cardinality \(|H|\).
+\end{lemma}
+
+\begin{proof}
+Suppose first that \(h\) is multiplication by \(a\notin\mathbb F_q^*\). If the intersection has dimension at least two, there exist independent \(c,d\in U\) such that \(e=ac\) and \(f=ad\) belong to \(U\). Express these four vectors as \(\mathbb F_q\)-linear forms in a basis of \(U\). The equality \(cf=de\) becomes a formal polynomial identity by (i). The linear forms representing \(c,d\) are irreducible and not associates. Thus the form representing \(c\) divides that representing \(e\), and likewise the form for \(d\) divides that for \(f\). The identity forces a common scalar in \(\mathbb F_q^*\), contrary to \(a\notin\mathbb F_q^*\).
+
+If \(h\) acts by \(x\mapsto a x^{q^i}\) with \(i\ne0\) modulo \(n\), an intersection of dimension at least two gives independent pairs \(e,f\in U\) and \(c,d\in U\) such that \(e=a c^{q^i}\) and \(f=a d^{q^i}\). It follows that \(e d^{q^i}=f c^{q^i}\), contradicting (ii). Hence a good subspace, having dimension at least two, has trivial stabilizer in \(H\).
+\end{proof}
+
+The following estimate is conditional on an arbitrary fixed good subspace. This uniformity, rather than only the abundance of good subspaces globally, is important for the degrees in the quotient. For ordinary Sidon spaces, Roth, Raviv and Tamo \cite[Lemma 50, Appendix B in the author version]{RRT} previously bounded the exceptional vectors in a one-dimensional extension.
+
+\begin{lemma}\label{lem:extension}
+Fix \(r\ge2\). If \(T\) is a good \(s\)-subspace with \(2\le s\le r\), or if \(s=0\) and \(T=\{0\}\), then the fraction of \(r\)-subspaces containing \(T\) that are good is
+\[
+ 1-O_{q,r}(nQ^{-1/2}).
+\]
+The estimate is uniform over the allowed \(T\).
+\end{lemma}
+
+\begin{proof}
+The case \(s=r\) is immediate. Otherwise fix a basis \(t_1,\dots,t_s\) of \(T\), empty when \(s=0\), and choose \(r-s\) new elements \(y_1,\dots,y_{r-s}\) independently and uniformly from \(F\). The probability of a linearly independent extended tuple is
+\[
+ \prod_{j=s}^{r-1}(1-q^j/Q)=1-O_{q,r}(Q^{-1}).
+\]
+Every \(r\)-subspace containing \(T\) arises from the same number of independent extensions of this basis, namely \(\prod_{j=s}^{r-1}(q^r-q^j)\).
+
+For property (i), consider a nonzero homogeneous quadratic in \(r\) variables, with coefficients in \(\mathbb F_q\). Specialize the first \(s\) variables to \(t_1,\dots,t_s\). The resulting polynomial in the \(y_j\) is nonzero. Indeed, any nonzero coefficient of a quadratic monomial in the new variables remains nonzero. If there is no such term but there is a linear term in a new variable, its coefficient is a nonzero linear combination of the independent \(t_j\). Otherwise the polynomial depends only on the first \(s\) variables and its value is nonzero by property (i) of \(T\). For \(s=0\), nonvanishing is simply the original assumption. The elementary polynomial zero bound over \(F\) gives probability at most \(2/Q\) for each relation: a nonzero polynomial of total degree \(d\) in \(k\) variables over \(F\) has at most \(dQ^{k-1}\) zeros in \(F^k\). There are at most \(q^{r(r+1)/2}\) quadratics to consider. This argument also applies in characteristic two, since the polynomials are formal.
+
+For (ii), it suffices to check \(1\le i\le\lfloor n/2\rfloor\). Indeed, raising a relation \(ad^{q^i}=bc^{q^i}\) to the \(q^{n-i}\)-th power gives \(d a^{q^{n-i}}=c b^{q^{n-i}}\), of the same form after interchanging the pairs. For each such \(i\), let \(A,B,C,D\) be \(\mathbb F_q\)-linear forms in the \(r\) variables with each pair \((A,B)\), \((C,D)\) independent. We must exclude the zeros of
+\begin{equation}\label{eq:poly}
+ A D^{q^i}-B C^{q^i}.
+\end{equation}
+We show that this polynomial remains nonzero after specializing the first \(s\) variables.
+
+Denote the specialized affine-linear polynomials over \(F\) by \(A',B',C',D'\). Every one of them is nonzero: a nonconstant form has a nonzero new-variable coefficient, while a nonzero constant specialization follows from the independence of the \(t_j\). Moreover, if at least one member of a pair of independent forms specializes to a nonconstant polynomial, the two specializations are not associates. If both are nonconstant and proportional over \(F\), comparison of a nonzero new-variable coefficient forces the proportionality scalar to be in \(\mathbb F_q^*\); independence of the \(t_j\) then forces proportional original forms. If exactly one is nonconstant, the assertion is immediate.
+
+Suppose that \(A'(D')^{q^i}=B'(C')^{q^i}\) as a polynomial identity. If either \(A'\) or \(B'\) is nonconstant, comparison of the multiplicities of its irreducible linear factor on the two sides gives different residues modulo \(q^i\): one is \(1\), the other is \(0\). This is impossible by unique factorization. If \(A',B'\) are constants and one of \(C',D'\) is nonconstant, the nonassociate linear factors of the latter pair similarly preclude equality. If all four are constants, the original forms involve only the fixed basis variables, and the two independent pairs in \(T\) violate (ii) of \(T\). For \(s=0\) the last case cannot occur. This proves the claimed nonvanishing.
+
+The total degree after specialization in \eqref{eq:poly} is at most \(1+q^i\), so the probability of its vanishing is at most
+\[
+ \frac{1+q^i}{Q}\le 2Q^{-1/2}.
+\]
+There are at most \(q^{4r}\) choices of the four forms, and at most \(n/2\) values of \(i\). Summing these bounds shows that the probability of any forbidden relation in (i) or (ii) is \(O_{q,r}(nQ^{-1/2})\). Conditioning on independent extensions gives the desired uniform fraction.
+\end{proof}
+
+\section{The quotient incidence hypergraph}
+
+Put
+\[
+ R=\binom mt_q,\qquad D_n=\binom{n-t}{m-t}_q,\qquad
+ M_n=|H|.
+\]
+For \(r,a\) fixed, \(\binom{n-a}{r}_q=\Theta(Q^r)\), by the Gaussian coefficient formula. Thus \(R\) is fixed and \(D_n=\Theta(Q^{m-t})\to\infty\).
+
+Consider a multihypergraph \(\mathcal H_n\) whose vertices are the \(H\)-orbits of good \(t\)-subspaces. For every \(H\)-orbit of good \(m\)-subspaces, include one hyperedge, consisting of the \(t\)-orbits represented by the \(t\)-subspaces of any one member \(U\). By heredity, every one of these \(t\)-subspaces is good. Moreover, distinct \(t\)-subspaces of \(U\) belong to different \(H\)-orbits: otherwise \(U\cap hU\) would contain a \(t\)-subspace for some nonidentity \(h\in H\), contrary to Lemma~\ref{lem:separation}. Thus each hyperedge has exactly \(R\) distinct vertices. Two different \(m\)-orbits may induce the same set of vertices; they are retained as separate edge copies.
+
+Write \(v_n\) for the number of vertices of \(\mathcal H_n\). By Lemmas~\ref{lem:separation} and \ref{lem:extension},
+\begin{equation}\label{eq:vertices}
+ v_n=(1-O(nQ^{-1/2}))\binom nt_q/M_n .
+\end{equation}
+
+\begin{lemma}\label{lem:degrees}
+Every vertex of \(\mathcal H_n\) has degree between \((1-O(nQ^{-1/2}))D_n\) and \(D_n\). The maximum codegree of two distinct vertices is \(O(nQ^{m-t-1})=o(D_n)\), with multiplicities counted.
+\end{lemma}
+
+\begin{proof}
+Fix a good \(t\)-subspace \(T\). There is a bijection between incident edge copies at its orbit \([T]\) and the good \(m\)-subspaces containing \(T\). In fact, any incidence gives a translate containing \(T\). There cannot be two such members of one \(m\)-orbit, by Lemma~\ref{lem:separation}. Therefore the degree is the number of good \(m\)-subspaces containing \(T\), and the degree bounds follow from Lemma~\ref{lem:extension}.
+
+Now take representatives \(T,S\) of two different vertices. Their codegree is at most the number, with possible overcount, of \(m\)-subspaces containing \(T+hS\) for some \(h\in H\). Split the count according to whether \(T\cap hS\) is trivial. If it is trivial, then \(\dim(T+hS)=2t\). There are \(M_n=O(nQ)\) choices of \(h\), and each gives at most \(\binom{n-2t}{m-2t}_q\) extensions, or none if \(m<2t\). This contributes \(O(nQ^{m-2t+1})\) when \(m\ge2t\).
+
+Otherwise write \(h\) in the form \(x\mapsto a x^{q^i}\). A nonzero point of the intersection gives \(u=a v^{q^i}\) with \(u\in T\setminus\{0\}\) and \(v\in S\setminus\{0\}\). For each \(i\) there are at most \((q^t-1)^2\) possible multipliers \(a=u/v^{q^i}\). Since \([T]\ne[S]\), the two \(t\)-subspaces are distinct and their sum has dimension at least \(t+1\). The number of \(m\)-extensions of such a sum is at most \(\binom{n-t-1}{m-t-1}_q\). Summing over the \(O(n)\) possible \(h\) of this kind gives \(O(nQ^{m-t-1})\). As \(t\ge2\), the former contribution is at most of this order as well. Finally \(n/Q\to0\), so the codegree bound is \(o(D_n)\).
+\end{proof}
+
+\section{Packing and covering}
+
+We use Kahn's asymptotic list-edge-coloring theorem \cite{Kahn}: for fixed maximum edge size, if a hypergraph has maximum degree at most \(D\to\infty\) and maximum pair-codegree \(o(D)\), then its edge chromatic index is at most \((1+o(1))D\). The theorem applies to multihypergraphs, counting edge copies in each degree and codegree; see \cite[Theorem 2.4 and the subsequent discussion]{KKKMO}. This is the list-coloring extension of the earlier hypergraph matching and edge-coloring results used in unrestricted subspace packing.
+
+By Lemma~\ref{lem:degrees}, the edge copies of \(\mathcal H_n\) can be colored with at most \((1+o(1))D_n\) colors. The degree sum gives
+\[
+ R |E(\mathcal H_n)|=(1-O(nQ^{-1/2}))D_n v_n .
+\]
+A largest color class is therefore a matching of size at least \((1-o(1))v_n/R\). It has at most \(v_n/R\) members. For each of its edges, take the entire corresponding \(m\)-orbit, and call the resulting collection \(\mathcal P_n\). Distinct members within one orbit have intersection dimension at most one. Members from different selected orbits cannot contain a common \(t\)-subspace, because its orbit would be a vertex shared by two matched edges. Thus \(\mathcal P_n\) is an \(H\)-invariant packing. Since the selected \(m\)-orbits have full length \(M_n\), \eqref{eq:vertices} gives
+\[
+ |\mathcal P_n|=(1-o(1))M_n v_n/R
+               =(1-o(1))B_n.
+\]
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.69\linewidth]{figure-1.pdf}
+ \caption{A schematic quotient incidence matrix. Select columns with disjoint supports; the remaining orbit rows are covered afterward. For clarity the depicted column size is three, rather than the actual size \(R\).}
+ \label{fig:quotient}
+\end{figure}
+
+It remains to cover the \(t\)-subspaces missed by \(\mathcal P_n\). The packing contains \(R|\mathcal P_n|\) different \(t\)-subspaces, so the uncovered set has \(o(\binom nt_q)\) members. Because the packing is invariant under \(H\), this set is a union of orbits. For each uncovered orbit, choose a representative \(t\)-subspace and an arbitrary \(m\)-subspace containing it; add the entire \(m\)-orbit. This is the orbit version of the ordinary packing-to-covering completion of Blackburn and Etzion \cite{BE}. The possible short lengths of the exceptional orbits must be accounted for.
+
+First, the good uncovered \(t\)-orbits have length \(M_n\), so completing each adds at most as many \(m\)-subspaces as the number of \(t\)-subspaces in that orbit. The total additional cost from good orbits is consequently \(o(\binom nt_q)\).
+
+For an arbitrary \(t\)-subspace \(T\), not necessarily good, fix a nonzero \(v\in T\). For each \(i\), a multiplier \(a\) satisfying \(aT^{q^i}=T\) sends \(v^{q^i}\) to a nonzero vector of \(T\). There are at most \((q^t-1)/(q-1)\) possible projective multipliers. Thus
+\[
+ |\operatorname{Stab}_H(T)|\le \frac{n(q^t-1)}{q-1}.
+\]
+Every \(t\)-orbit has size at least \(M_n(q-1)/(n(q^t-1))\). Each such orbit can be covered by adding at most \(M_n\) blocks. By Lemma~\ref{lem:extension} there are only \(O(nQ^{-1/2}\binom nt_q)\) bad \(t\)-subspaces in total. Completion for the bad orbits therefore requires at most
+\[
+ O\left(n^2 Q^{-1/2}\binom nt_q\right)
+   =o\left(\binom nt_q\right)
+\]
+additional blocks. This estimate treats short orbits separately rather than charging the worst stabilizer to all uncovered subspaces.
+
+The enlarged family \(\mathcal C_n\) is a covering and contains \(\mathcal P_n\). Its size is at most \(|\mathcal P_n|+o(\binom nt_q)=(1+o(1))B_n\), since \(R\) is fixed. The incidence lower bound gives \(|\mathcal C_n|\ge B_n\). This proves Theorem~\ref{thm:main}.
+
+The same edge coloring also partitions the good \(m\)-subspaces into \((1+o(1))D_n\) invariant packings, most of which have size asymptotic to \(B_n\). Indeed, every color class lifts to a packing of at most \(M_n v_n/R\) blocks. The degree sum shows that the sum of all class sizes is \((1-o(1))D_n M_n v_n/R\); hence the mean normalized deficit tends to zero, and all but \(o(D_n)\) classes have normalized deficit tending to zero.
+
+\section{The strength-one endpoint}\label{sec:endpoint}
+
+For \(1\)-packings the requirement of cyclic symmetry changes the problem. The group \(G\) acts transitively on the \(1\)-subspaces. Consequently any nonempty cyclic \(1\)-packing is a spread, which requires \(q^m-1\) to divide \(q^n-1\), or equivalently \(m\mid n\). If \(m\mid n\), the scalar orbit of \(\mathbb F_{q^m}\) is such a spread, with size \((q^n-1)/(q^m-1)\). Otherwise there is no nonempty cyclic \(1\)-packing.
+
+For cyclic \(1\)-coverings the transitivity implies that every nonempty orbit of \(m\)-subspaces covers every \(1\)-subspace, so the minimum covering consists of a shortest orbit. Let \(g=\gcd(n,m)\). The scalar stabilizer subfield of a nonzero \(m\)-subspace \(U\) is
+\[
+ \{a\in F:aU\subseteq U\}=\mathbb F_{q^d}
+\]
+for some \(d\mid g\). Indeed the set is closed under the field operations, and multiplication by any nonzero member maps \(U\) bijectively to itself. Thus \(U\) is a vector space over this subfield, forcing \(d\mid m\). The orbit size is \((q^n-1)/(q^d-1)\). These orbit-size and spread facts are classical; see Gluesing-Luerssen, Morrison and Troha \cite[Corollaries 3.8, 3.13 and 4.2 in the arXiv version]{GLMT}. Taking \(U\) to be an \((m/g)\)-dimensional \(\mathbb F_{q^g}\)-linear subspace of \(F\) attains \(d=g\). Hence the minimum cyclic \(1\)-cover has cardinality
+\[
+ \frac{q^n-1}{q^g-1}.
+\]
+Its ratio to the covering bound is \((q^m-1)/(q^g-1)\), which is bounded away from one when \(m>1\) and \(m\nmid n\). This explains why the nontrivial strength range in Theorem~\ref{thm:main} begins at \(t=2\).
+
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{99}
+\bibitem{BE}
+S. R. Blackburn and T. Etzion, The asymptotic behavior of Grassmannian codes, \emph{IEEE Trans. Inform. Theory} \textbf{58} (2012), 6605--6609.
+\href{https://doi.org/10.1109/TIT.2012.2207370}{DOI: 10.1109/TIT.2012.2207370}; \href{https://etzion.net.technion.ac.il/files/2016/02/P88.pdf}{author PDF}.
+
+\bibitem{BEOVW}
+M. Braun, T. Etzion, P. R. J. \"Osterg{\aa}rd, A. Vardy and A. Wassermann, Existence of \(q\)-analogs of Steiner systems, \emph{Forum Math. Pi} \textbf{4} (2016), e7.
+\href{https://doi.org/10.1017/fmp.2016.5}{DOI: 10.1017/fmp.2016.5}; \href{https://arxiv.org/abs/1304.1462}{arXiv:1304.1462}.
+
+\bibitem{CS}
+C. Castello and P. Santonastaso, Asymptotically optimal cyclic subspace codes, preprint, 2025.
+\href{https://arxiv.org/abs/2507.09290v1}{arXiv:2507.09290v1}.
+
+\bibitem{Kurz}
+S. Kurz, Constructions and bounds for subspace codes, revised preprint, 21 December 2026.
+\href{https://arxiv.org/abs/2112.11766v4}{arXiv:2112.11766v4}.
+
+\bibitem{KK}
+A. Kohnert and S. Kurz, Construction of large constant dimension codes with a prescribed minimum distance, in \emph{Mathematical Methods in Computer Science}, Lecture Notes in Comput. Sci., vol.~5393, Springer, 2008, pp.~31--42.
+\href{https://arxiv.org/abs/0807.3212}{arXiv:0807.3212}.
+
+\bibitem{BR}
+M. Braun and J. Reichelt, \(q\)-analogs of packing designs, \emph{J. Combin. Designs} \textbf{22} (2014), 306--321.
+\href{https://arxiv.org/abs/1212.4614v1}{arXiv:1212.4614v1}.
+
+\bibitem{BI}
+F. Bardestani and A. Iranmanesh, Cyclic orbit codes with the normalizer of a Singer subgroup, \emph{J. Sci. Islamic Republic of Iran} \textbf{26} (2015), 49--55.
+
+\bibitem{CGPZ}
+C. Castello, H. Gluesing-Luerssen, O. Polverino and F. Zullo, Quasi-optimal cyclic orbit codes, \emph{Des. Codes Cryptogr.} \textbf{94} (2026), article 33.
+\href{https://doi.org/10.1007/s10623-025-01751-4}{DOI: 10.1007/s10623-025-01751-4}.
+
+\bibitem{RRT}
+R. M. Roth, N. Raviv and I. Tamo, Construction of Sidon spaces with applications to coding, \emph{IEEE Trans. Inform. Theory} \textbf{64} (2018), 4412--4422.
+\href{https://doi.org/10.1109/TIT.2017.2766178}{DOI: 10.1109/TIT.2017.2766178}; \href{https://ronny.cswp.cs.technion.ac.il/wp-content/uploads/sites/54/2017/11/sidon.pdf}{author version (2017)}.
+
+\bibitem{Kahn}
+J. Kahn, Asymptotically good list-colorings, \emph{J. Combin. Theory Ser. A} \textbf{73} (1996), 1--59.
+\href{https://doi.org/10.1006/jcta.1996.0001}{DOI: 10.1006/jcta.1996.0001}.
+
+\bibitem{KKKMO}
+D. Y. Kang, T. Kelly, D. K\"uhn, A. Methuku and D. Osthus, Graph and hypergraph colouring via nibble methods: A survey, in \emph{Proceedings of the 8th European Congress of Mathematics}, EMS Press, 2023, pp.~771--823.
+\href{https://doi.org/10.4171/8ECM/11}{DOI: 10.4171/8ECM/11}.
+
+\bibitem{GLMT}
+H. Gluesing-Luerssen, K. Morrison and C. Troha, Cyclic orbit codes and stabilizer subfields, \emph{Adv. Math. Commun.} \textbf{9} (2015), 177--197.
+\href{https://doi.org/10.3934/amc.2015.9.177}{DOI: 10.3934/amc.2015.9.177}; \href{https://arxiv.org/abs/1403.1218v1}{arXiv:1403.1218v1}.
+\end{thebibliography}
+\end{document}

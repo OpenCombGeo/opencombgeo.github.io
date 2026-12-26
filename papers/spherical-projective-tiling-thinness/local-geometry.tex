@@ -1,0 +1,61 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{lmodern,tikz,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{22343B}
+\definecolor{green}{HTML}{17665A}
+\definecolor{clay}{HTML}{A14E2D}
+\definecolor{steel}{HTML}{31566E}
+\definecolor{mint}{HTML}{DDEEE8}
+\definecolor{warm}{HTML}{F7E5D6}
+\definecolor{bluepale}{HTML}{E4EFF7}
+\newcommand{\junction}{%
+  \node[anchor=west,font=\sffamily\bfseries] at (.20,3.55) {A\quad T-junction};
+  \coordinate (L) at (.23,1.67);
+  \coordinate (R) at (4.72,1.67);
+  \coordinate (V) at (2.31,1.67);
+  \coordinate (J) at (2.84,.22);
+  \fill[mint] (L)--(R)--(4.29,3.04)--(.62,2.96)--cycle;
+  \fill[warm] (L)--(V)--(J)--(.67,.37)--cycle;
+  \fill[bluepale] (V)--(R)--(4.52,.40)--(J)--cycle;
+  \draw[ink!60,line width=.66pt] (L)--(.62,2.96)--(4.29,3.04)--(R)--(4.52,.40)--(J)--(.67,.37)--(L);
+  \draw[ink,line width=1.1pt] (L)--(R) (V)--(J);
+  \draw[green,line width=.79pt] (2.92,1.67) arc[start angle=0,end angle=180,radius=.61];
+  \draw[clay,line width=.79pt] (1.73,1.67) arc[start angle=180,end angle=290,radius=.58];
+  \draw[steel,line width=.79pt] (2.90,1.67) arc[start angle=0,end angle=-70,radius=.59];
+  \fill[ink] (V) circle (2.0pt);
+  \node[font=\small,anchor=south west,inner sep=2pt] at (V) {\(v\)};
+  \node[font=\small,text=green] at (2.31,2.52) {\(\pi\)};
+  \node[font=\small,text=clay] at (1.62,1.07) {\(\pi a_i\)};
+  \node[font=\small,text=steel] at (3.17,1.16) {\(\pi a_j\)};
+}
+\newcommand{\sector}{%
+  \node[anchor=west,font=\sffamily\bfseries] at (.18,3.55) {B\quad Convex corner};
+  \coordinate (P) at (.92,.56);
+  \begin{scope}[shift={(P)}]
+  \fill[bluepale] (0,0)--(13:2.96) arc[start angle=13,end angle=53,radius=2.96]--cycle;
+  \draw[steel!72,line width=.78pt,dashed] (13:2.96) arc[start angle=13,end angle=53,radius=2.96];
+  \draw[steel!75,line width=.80pt] (0,0)--(13:3.13) (0,0)--(53:3.13);
+  \filldraw[fill=mint,draw=green!88!black,line width=.95pt] (0,0)--(13:2.40)--(25:2.67)--(40:2.56)--(53:1.75)--cycle;
+  \draw[ink!65,line width=.73pt,-{Stealth[length=2.2mm]}] (0,0)--(32:2.95);
+  \draw[clay,line width=.84pt] (13:.70) arc[start angle=13,end angle=53,radius=.70];
+  \node[font=\small,anchor=north,text=clay] at (1.10,.15) {\(\pi a_i\)};
+  \node[font=\small,anchor=south west,inner sep=1pt,text=steel] at (2.66,1.57) {\(D\)};
+  \fill[ink] (0,0) circle (1.9pt);
+  \node[font=\small,anchor=north east,inner sep=2pt] at (0,0) {\(p\)};
+  \end{scope}
+}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,text=ink,font=\sffamily]
+\ifdefined\ocgMobile
+  \path[use as bounding box] (0,0) rectangle (4.97,7.88);
+  \begin{scope}[shift={(0,4.03)}]\junction\end{scope}
+  \draw[ink!22,line width=.52pt] (.25,3.95)--(4.72,3.95);
+  \sector
+\else
+  \path[use as bounding box] (0,0) rectangle (10.49,3.80);
+  \junction
+  \draw[ink!22,line width=.52pt] (5.14,.20)--(5.14,3.13);
+  \begin{scope}[shift={(5.49,0)}]\sector\end{scope}
+\fi
+\end{tikzpicture}
+\end{document}

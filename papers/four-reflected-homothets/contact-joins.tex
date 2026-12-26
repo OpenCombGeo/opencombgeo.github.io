@@ -1,0 +1,71 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{calc}
+\definecolor{ink}{HTML}{223644}
+\definecolor{teal}{HTML}{246D62}
+\definecolor{lightteal}{HTML}{DCEEE8}
+\definecolor{lightamber}{HTML}{F6DFCC}
+\definecolor{amber}{HTML}{A6572D}
+\definecolor{quiet}{HTML}{60717A}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ every node/.style={text=ink,font=\small,inner sep=2pt}]
+\ifdefined\ocgstacked
+ \path[use as bounding box] (0,-4.75) rectangle (5.70,4.27);
+\else
+ \path[use as bounding box] (0,0) rectangle (11.75,4.27);
+\fi
+\node[anchor=west,font=\small\sffamily\bfseries] at (.03,4.03) {(a) The contact envelope};
+\begin{scope}[shift={(2.75,.65)}]
+\coordinate (E1) at (-1.85,0); \coordinate (E2) at (1.85,0);
+\coordinate (E3) at (0,2.82); \coordinate (G) at (barycentric cs:E1=1,E2=1,E3=1);
+\coordinate (Q1) at (barycentric cs:E1=-1,E2=11,E3=11);
+\coordinate (Y12) at (barycentric cs:E1=-11,E2=121,E3=10);
+\coordinate (Y13) at (barycentric cs:E1=-11,E2=10,E3=121);
+\coordinate (Q2) at (barycentric cs:E1=11,E2=-1,E3=11);
+\coordinate (Y21) at (barycentric cs:E1=121,E2=-11,E3=10);
+\coordinate (Y23) at (barycentric cs:E1=10,E2=-11,E3=121);
+\coordinate (Q3) at (barycentric cs:E1=11,E2=11,E3=-1);
+\coordinate (Y31) at (barycentric cs:E1=121,E2=10,E3=-11);
+\coordinate (Y32) at (barycentric cs:E1=10,E2=121,E3=-11);
+\filldraw[fill=lightteal,draw=teal!63,line width=.75pt] (G)--(E2)--(Y12)--(Q1)--cycle;
+\filldraw[fill=lightamber,draw=amber,line width=.75pt] (G)--(E3)--(Y13)--(Q1)--cycle;
+\filldraw[fill=lightteal,draw=teal!63,line width=.75pt] (G)--(E1)--(Y21)--(Q2)--cycle;
+\filldraw[fill=lightteal,draw=teal!63,line width=.75pt] (G)--(E3)--(Y23)--(Q2)--cycle;
+\filldraw[fill=lightteal,draw=teal!63,line width=.75pt] (G)--(E1)--(Y31)--(Q3)--cycle;
+\filldraw[fill=lightteal,draw=teal!63,line width=.75pt] (G)--(E2)--(Y32)--(Q3)--cycle;
+\draw[quiet!90,densely dashed,line width=.54pt] (E1)--(E2)--(E3)--cycle;
+\foreach \p in {E1,E2,E3,Q1,G}{\fill[ink] (\p) circle(1.05pt);}
+\node[below left] at (E1) {\(e_1\)}; \node[below right] at (E2) {\(e_2\)};
+\node[above left] at (E3) {\(e_3\)}; \node[below left] at (G) {\(g\)};
+\node[right] at (Q1) {\(q_1\)};
+\end{scope}
+\ifdefined\ocgstacked
+ \def\shiftx{0cm}\def\shifty{-4.53cm}
+\else
+ \def\shiftx{5.92cm}\def\shifty{0cm}
+\fi
+\begin{scope}[xshift=\shiftx,yshift=\shifty]
+\node[anchor=west,font=\small\sffamily\bfseries] at (.03,4.03) {(b) One split sector};
+% An affine drawing in the (y_2,y_3) plane: x=.68+6.6 y_2, y=4y_3-.6.
+\coordinate (g) at ({.68+6.6/3},{4/3-.6});
+\coordinate (e) at (.68,3.4);
+\coordinate (y) at ({.68+6.6/12},{4*121/120-.6});
+\coordinate (q) at ({.68+6.6*11/21},{4*11/21-.6});
+\coordinate (x) at ($(q)!.18469218!(y)$);
+\filldraw[fill=lightteal,draw=teal,line width=.80pt] (g)--(x)--(q)--cycle;
+\filldraw[fill=lightamber,draw=amber,line width=.80pt] (g)--(e)--(y)--(x)--cycle;
+\draw[ink,line width=.88pt] (g)--(e)--(y)--(q)--cycle;
+\draw[teal,line width=.95pt] (g)--(x);
+\foreach \p in {g,e,y,q,x}{\fill[ink] (\p) circle (1.3pt);}
+\node[below left] at (g) {\(g\)}; \node[left] at (e) {\(e_3\)};
+\node[above right] at (y) {\(Y_{13}\)}; \node[right] at (q) {\(q_1\)};
+\node[above right] at (x) {\(x\)};
+\filldraw[fill=lightteal,draw=teal] (.42,.18) rectangle (.70,.36);
+\node[anchor=west,font=\footnotesize\sffamily] at (.78,.27) {central copy};
+\filldraw[fill=lightamber,draw=amber] (2.66,.18) rectangle (2.94,.36);
+\node[anchor=west,font=\footnotesize\sffamily] at (3.02,.27) {third copy};
+\end{scope}
+\end{tikzpicture}
+\end{document}

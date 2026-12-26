@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={The half-diameter subset bound for planar sets of at least 22 points},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\title{The half-diameter subset bound for planar sets of at least 22 points}
+\author{Alexander Tolmachev}
+\date{13 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $g_n$ be the least possible size of a largest half-diameter subset of an
+$n$-point set in the Euclidean plane. We prove that $g_n=\lceil n/7\rceil$
+for every $n\ge22$. Among $n\ge2$ only $14$ and $21$ remain undetermined here;
+the classical answer at $7$ is $2$. An explicit integer configuration
+exhibits $g_{28}=4$. Forbidden-distance matchings on a perturbed shell
+give the construction. An arc-count argument supplies the infinite
+family, and exact algebraic certificates supply the smaller orders.
+\end{abstract}
+
+
+\section{Introduction and prior work}
+For $n\ge2$, normalize the diameter of the set of $n$ distinct points
+to one, and call a subset with diameter at most $1/2$ a half-diameter
+subset. In the notation of Dumitrescu and Lángi \cite{DL}, the extremal
+quantity considered here is $g_n=g(n,(1/2,1])$. Their Theorem 16 gives
+the lower bound $g_n\ge \lceil n/7\rceil$ from Lenz's seven-piece
+covering theorem \cite{Lenz}; their Conjecture 21 proposes
+$g_n\ge n/6-O(1)$.
+
+Bezdek and Henderschedt \cite[Theorem~3 and Section~3, Example~2]{BH} studied the number $N_n(1/4)$ of points that a radius-$1/4$ disk is guaranteed to cover. Their first version \cite[Theorem~5]{BHv1} claimed $N_n(1/4)=\lceil n/7\rceil$ for all $n\ne7$. The revised version \cite{BH} establishes equality off multiples of seven and leaves the alternatives $k$ or $k+1$ at $n=7k$ beyond $n=7$ (see also their Question~2). Their Example~2 for $n=7k-1$ already uses $6k-1$ equally spaced outer points and $k$ points in a small central cluster. When $n=7k$, a closed arc of angle $\pi/3$ of the regular $6k$-gon can contain $k+1$ vertices. A quarter-radius disk has diameter $1/2$, but the converse containment need not hold, so their upper bound is not by itself an upper bound for $g_n$. Our construction attains the Lenz lower bound for $g_{7k}$ for every $k\ge4$, and hence establishes $N_{7k}(1/4)=k$ for those orders in the range left open in the revised version.
+
+For the upper bound in \href{https://arxiv.org/html/2610.24803v2\#S5}{Theorem~16},
+Dumitrescu and Lángi put small clusters at the vertices and center of a
+regular pentagon. These six cluster centers give the $k=1$ instance of the
+configuration of Bezdek and Henderschedt just described. The following observation gives the half-diameter bound for that existing configuration. An odd regular $(6k-1)$-gon of diameter one together with
+$k$ distinct sites very close to its center gives $7k-1$ sites
+with no half-diameter subset of size $k+1$. The polygon's radius is
+strictly greater than $1/2$, so every distance between the center
+cluster and a polygon vertex is greater than $1/2$ if the cluster is
+small enough. A half-diameter subset of the polygon fits an arc shorter
+than $\pi/3$: unwrap about one of its points; the extremes span less than
+$2\pi/3<\pi$ and so their shorter separation is less than $\pi/3$.
+Such an arc holds at most $k$ vertices. Deleting points while retaining a
+diameter pair yields $g_n\le \lfloor n/7\rfloor+1$ for every $n\ge2$.
+This refutes the proposed asymptotic fraction and leaves a finite gap of
+one only at multiples of seven. The seven-point case itself is classical
+\cite{BE}. We close the gap at all but two orders, namely 14 and 21.
+
+
+\begin{theorem}
+For every $n\ge22$, $g_n=\lceil n/7\rceil$. For $n\ge2$ not
+divisible by seven the same equality holds. At $n=7$ one has $g_7=2$,
+and the remaining possibilities are $g_{14}\in\{2,3\}$ and
+$g_{21}\in\{3,4\}$.
+\end{theorem}
+
+\section{An exact 28-point example}
+The standalone integer checker (\texttt{check-28.cjs}) contains
+24 cyclically ordered shell sites and four inner sites. Let $D_2$
+be the greatest squared distance, $1000000001320345954$, and scale
+by $1/\sqrt{D_2}$. The checker verifies $4d^2>D_2$ in the unscaled
+coordinates for all 204 shell pairs of cyclic minor step at least four.
+It constructs a perfect matching of each cyclic four-block to the four
+inner sites using the same strict inequality; all 96 matched
+pairs thereby checked are forbidden as well.
+
+For any admissible subset containing a shell site, unwrap its shell
+indices about that site. All other selected indices are at most three
+steps in either direction. The extremes differ by at most six steps,
+less than half the cycle, so they in turn differ by at most three.
+Thus the shell lies in one four-block. The matching to the four inner
+sites partitions the eight candidates into four forbidden pairs, allowing
+at most four sites. The inner-only case is immediate. The example is not
+claimed to be the least failure of the one-point refinement.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.85\textwidth]{half-diameter-28-figure.pdf}
+\caption{The 28-point witness. One block of four shell points is highlighted.
+The right panel enlarges the four inner points and shows a matching of
+forbidden pairs.}
+\end{figure}
+
+\section{A geometric realization of the forbidden graphs}
+
+Fix an odd $k\ge3$. Let $u_i$ have angle $2\pi i/(6k)$ for $i$ modulo $6k$, and let $x_j$ have angle $2\pi(12j+1)/(12k)$ for $j$ modulo $k$, all unit vectors. Choose cutoffs $r_i$ periodic modulo 6, of the form $(r_0,r_1,r_2,k-r_0,k-r_1,k-r_2)$ with $1\le r_i<k$. Let $a_i$ be the midpoint between ranks $r_i$ and $r_i+1$ of the projections $u_i\cdot x_j$ in increasing order. Equivalently, rank the minor residues of $2i-12j-1$ modulo $12k$ in \emph{decreasing} order. They are distinct: equality with opposite residues would imply $2(2i-1)\equiv12(j+j')\pmod{12k}$, impossible modulo four, while equality with the same residue gives $j=j'$ modulo $k$. The resulting selected edges are those with $a_i>u_i\cdot x_j$. The graph is invariant under the joint shift $(i,j)\mapsto(i+6,j+1)$, and $a_{i+3k}=-a_i$ by oddness of $k$ and complementary ranks.
+
+In each residue class $\ell$ modulo $k$, the cutoff data are an antipodal six-tuple. Write
+\[
+a_{\ell+mk}=u_{\ell+mk}\cdot v_\ell+(-1)^m b_\ell .
+\]
+This is possible since the first three directions satisfy $u_\ell-u_{\ell+k}+u_{\ell+2k}=0$: set $b_\ell=(a_\ell-a_{\ell+k}+a_{\ell+2k})/3$, solve the first two independent projection equations, and use antipodality for the last three. If necessary perturb each zero $b_\ell$ slightly to be nonzero, keeping all selected inequalities strict. Interpret $a_i$ henceforth as the offset after that perturbation. For sufficiently small $t>0$, set
+\[
+p_{\ell+mk}=(1/2+t(-1)^m b_\ell)u_{\ell+mk}+t v_\ell,\qquad q_j=t x_j .
+\]
+Antipodal shell points in the same residue class have distance exactly one; all other pair distances are strictly less than one by continuity. The squared length of a shell chord of minor step $k$ is $1/4+3t^2b_\ell^2$. Longer minor steps are already strictly too long at $t=0$. A selected shell-to-center edge has squared length $1/4+t(a_i-u_i\cdot x_j)+O(t^2)>1/4$. Thus every half-diameter subset is confined to a cyclic $k$-block of shell labels together with the central sites, by the unwrapping argument above (the extrema are at most $2(k-1)<3k$ steps apart).
+
+
+\section{Strict Hall and the infinite family}
+If each cyclic $k$-block has a perfect matching to the $k$ centers in the selected graph, the matched-pair bound gives $g_{7k}=k$. It suffices to check the six starts modulo 6. A stronger condition, \emph{strict Hall}, says every proper nonempty subset $S$ of a block has $|N(S)|\ge|S|+1$. To certify it, use a perfect matching to index the right-hand sites by the left-hand ones. Draw $i\to j$ if left label $i$ is adjacent to the center matched to $j$. Strong connectivity then supplies an arc out of every proper nonempty $S$, in addition to the matched partners within $S$.
+
+If the base has strict Hall and $m\ge1$, let $j=km+r$ with $|r|\le m$. Replace each site by a very small cloud of $m$ distinct points, changing the size to $m+r$ at all six shell sites of one residue class modulo $k$ and at one center. Empty clouds are allowed. Each block contains exactly one changed shell cloud, giving $j$ shell points in the block and $j$ center points in total. The strict Hall slack of at least $m$ for a proper nonempty set of shell labels loses at most $|r|$ under the same-sign changes, so Hall holds with these multiplicities. More explicitly, any subset of individual shell points uses some original shell labels, has demand no larger than their total multiplicity, and sees every point of each neighboring center cloud. The full label set has equal capacities and the empty set is trivial. All forbidden distances stay strict after a final normalization to diameter one by continuity. The resulting $7j$-point set therefore has no half-diameter subset of size $j+1$.
+
+
+In the midpoint construction, the $r_i$ lowest projections are
+consecutive center labels: they are the $r_i$ directions nearest the
+antipode. For fixed $i\bmod 6$, each successive occurrence in a shell
+block translates that arc by one center position. Sort the six types
+by increasing sizes $R_j$, $0\le j<6$, and let $H_j$ be the number of
+rows of type $j$ in the block. The following prefix condition suffices:
+\[
+ R_j\ge\delta+\sum_{s<j}H_s,\qquad
+ \delta=1\ \text{for ordinary Hall},\quad
+ \delta=2\ \text{for strict Hall}.
+\]
+Indeed, in an arc of $L$ labels choose the last type $j$ whose arc fits.
+It contributes at most $L-R_j+1$ starts and earlier types contribute
+at most their row counts. The total is at most $L+1-\delta$. For a
+proper neighborhood apply this count to each of its components; any
+one row's connected arc lies in a single component. A full neighborhood
+already has $k$ labels, enough for ordinary Hall and for strict Hall
+on every proper row subset.
+
+For the usual midpoint ranks, take the first three cutoffs to be
+$\lfloor k/12\rfloor,\lfloor k/4\rfloor,\lfloor5k/12\rfloor$ and the
+last three their complements. For $k=12q+t$ with $t$ odd between
+one and eleven, the sorted sizes are $(2j+1)q+\rho_j$, where
+\[
+(\rho_0,\ldots,\rho_5)=
+(0,\lfloor t/4\rfloor,\lfloor5t/12\rfloor,
+ t-\lfloor5t/12\rfloor,t-\lfloor t/4\rfloor,t).
+\]
+Each type occurs $2q+\lfloor t/6\rfloor$ times plus at most one bonus,
+with $t\bmod6$ bonuses in consecutive types in the original cyclic
+order. It suffices that
+$q\ge\max_j(\delta+j\lfloor t/6\rfloor+\min(j,t\bmod6)-\rho_j)$.
+For $\delta=2$ these six maxima in order are $(3,3,2,3,3,2)$; subtract
+one for $\delta=1$. The remaining ordinary cases $k=19,21$ use
+first-three cutoffs $(1,5,8)$ and $(1,12,5)$, respectively. The
+remaining strict cases $k=31,33$ use $(2,8,13)$ and $(2,19,8)$.
+At 19 and 31 there is only one bonus, so the prefix inequalities are
+immediate. At 21 and 33 the first three sorted types are
+$\{0,2,4\}$, so at most two of the three consecutive bonuses lie
+among them; the other prefixes use the generic bound. Consequently
+ordinary Hall holds at every odd $k\ge17$, and strict Hall at every
+odd $k\ge29$. With $m=1$ the previous lift covers every even
+$k\ge28$ as well. Two thinnings of base 29 cover $k=24,26$:
+delete shell residues and the same number of center labels, then
+verify that every original block has a forbidden matching after
+the deletion. The data are recorded below.
+
+\section{Projection-level cutoffs and the smaller orders}
+For the small-order certificates we allow any $k$ in the list below
+and allow the center angle $2\pi(12j+e_j)/(12k)$ to depend on a
+specified integer $e_j$. For the first $3k$ shell positions choose the
+radial cutoff $a_i$ to be a projection level itself. Set the opposite
+cutoff to $-a_i$ and include all center labels with
+$u_i\cdot x_j\le a_i$, including ties. The six-tuple decomposition and
+shell chord proof remain unchanged, provided each $b_\ell\ne0$.
+For a selected pair the exact squared distance is
+\[
+ \tfrac14+t(a_i-u_i\cdot x_j)+t^2\|v_\ell+(-1)^m b_\ell u_i-x_j\|^2
+ \qquad(i=\ell+mk).
+\]
+When the first-order term vanishes, a nonzero tangential component of
+the last vector suffices. With $\theta$ the oriented angle from
+$u_i$ to $x_j$, that test is
+\[
+ a_{i+k}+a_{i+2k}-\sqrt3\sin\theta\ne0.
+\]
+Indeed $\sqrt3\,u_i^\perp=u_{i+k}+u_{i+2k}$ and the alternating terms
+on those rows cancel. For the opposite row the tangential component
+changes sign. This lets two opposite shell rows use the same boundary
+center, which is not possible with a strictly intermediate cutoff.
+
+The exact small-order verifier (\texttt{check-small-orders.cjs})
+orders projections using minor integer residues modulo $12k$. It
+tests $b_\ell\ne0$ and all tangential terms by reducing integer
+polynomials modulo $\Phi_{12k}$, using
+$\sqrt3\sin\theta=\cos(\theta-\pi/3)-\cos(\theta+\pi/3)$.
+It then finds every block matching. It certifies
+$k=4,\ldots,16,18,20,22$. Together with the ordinary odd bases
+and the lift this covers every $k\ge4$. For $n$ not divisible by seven
+the odd-polygon construction from the introduction already attains
+$\lceil n/7\rceil$. At $n=7$, Bateman and Erd\H{o}s \cite{BE}
+guarantee a pair at half diameter, and the upper bound in the
+introduction gives $g_7=2$. This proves the theorem.
+
+\section*{Reproducibility}
+The three accompanying source files, \texttt{check-28.cjs},
+\texttt{check-small-orders.cjs}, and \texttt{check-tail.cjs}, verify the
+integer witness, small-order algebraic certificates, and the two
+thinnings of base 29. Each runs directly with Node.js, for example
+\texttt{node check-28.cjs}. The tail checker also verifies the stated
+finite ranges of the ordinary and strict Hall certificates.
+For $k=24$ delete shell residues $2,12,15,27,28$ and center labels
+$1,3,9,17,23$; for $k=26$ delete shell residues $6,17,21$ and
+center labels $0,9,14$. The code requires Node.js and no external packages.
+
+\section*{AI Usage}
+OpenAI Dot developed the argument, checked it, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{9}
+\bibitem{BE}
+P.~Bateman and P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1951-03.pdf}{Geometrical extrema suggested by a lemma of Besicovitch},
+\emph{American Mathematical Monthly} 58 (1951), 306--314.
+\bibitem{BHv1}
+A.~Bezdek and O.~Henderschedt,
+On a generalized hexagonal dart board problem,
+\href{https://arxiv.org/abs/2407.03553v1}{arXiv:2407.03553v1} (2024).
+\bibitem{BH}
+A.~Bezdek and O.~Henderschedt,
+Shrinking the Jung radius: Maximizing partial coverage of finite point sets,
+\href{https://arxiv.org/abs/2407.03553v2}{arXiv:2407.03553v2} (2025; first version 2024).
+\bibitem{DL}
+A.~Dumitrescu and Z.~L\'angi,
+Avoiding Distances, \href{https://arxiv.org/abs/2610.24803v2}{arXiv:2610.24803v2}.
+\bibitem{Lenz}
+H.~Lenz, \href{https://doi.org/10.1007/BF01900521}
+{\"Uber die Bedeckung ebener Punktmengen durch solche kleineren Durchmessers},
+\emph{Archiv der Mathematik} 7 (1956), 34--40.
+\end{thebibliography}
+
+\end{document}
