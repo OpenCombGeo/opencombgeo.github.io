@@ -28,13 +28,14 @@
         let inGroup=0;
         for(const entry of entries){
           const v=entry.dataset;
-          entry.hidden=!(v.search.toLocaleLowerCase().includes(term)&&(!a.value||a.value===v.area)&&(!f.value||f.value==='pdf'||f.value==='html'||(f.value==='archive'&&v.package==='1')));
+          entry.hidden=!(v.search.toLocaleLowerCase().includes(term)&&(!a.value||(v.topics?JSON.parse(v.topics):[v.area]).includes(a.value))&&(!f.value||f.value==='pdf'||f.value==='html'||(f.value==='archive'&&v.package==='1')));
           if(!entry.hidden)inGroup++;
         }
         visible+=inGroup;const section=group.closest('.topic-group');if(section)section.hidden=!inGroup;
       }
       previous=s.value;
       for(const btn of d.querySelectorAll('[data-topic]'))btn.setAttribute('aria-pressed',String(btn.dataset.topic===a.value));
+      for(const link of d.querySelectorAll('[data-topic-link]')){if(link.dataset.topicLink===a.value)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');}
       if(count)count.textContent=visible+' research result'+(visible===1?'':'s');
       if(empty)empty.hidden=!!visible;
       if(updateURL){const url=new URL(location.href);for(const [k,v] of [['area',a.value],['sort',s.value==='newest'?'':s.value],['format',f.value],['q',q.value.trim()]]){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);}history.replaceState(null,'',url);}

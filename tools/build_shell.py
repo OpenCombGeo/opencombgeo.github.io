@@ -17,7 +17,14 @@ ROOT=Path(sys.argv[1]).resolve()
 PROJECT='OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry'
 BASE='https://opencombgeo.github.io'
 PAGES={'':'Home','results':'Results','preprints':'Preprints','library':'Library','verify':'Verification','about':'About'}
-AREAS=['Euclidean partitions','Diameter graphs & Borsuk Problem','Chromatic numbers','Flat torus partitions','Other quotient spaces']
+# The explicit registry owns display labels and cross-topic memberships. Stable
+# primary areas and old ?area= links are retained; each manuscript has one slug.
+TOPIC_REGISTRY=json.loads((ROOT/'tools/topic_registry.json').read_text(encoding='utf-8'))
+TOPIC_ROWS=TOPIC_REGISTRY['topics']
+AREAS=[row['id'] for row in TOPIC_ROWS]
+if TOPIC_REGISTRY.get('schema')!=1 or len(AREAS)!=len(set(AREAS)) or any(not isinstance(x,str) or not x.strip() for x in AREAS):raise ValueError('Invalid topic registry')
+ADDITIONAL_MEMBERSHIPS=TOPIC_REGISTRY.get('additional_memberships',{})
+if not isinstance(ADDITIONAL_MEMBERSHIPS,dict):raise ValueError('Invalid topic membership registry')
 def e(value):return escape(str(value),quote=True)
 def within(p):
     p=p.resolve()
@@ -49,6 +56,11 @@ for arg in args:
     c=json.loads(within(ROOT/arg).read_text(encoding='utf-8'));c['slug']=slug;c['day']=date.fromisoformat(c['date'])
     for key in ('title','author','area','question','answer'):
         if not isinstance(c[key],str) or not c[key].strip():raise ValueError('Missing card field '+key)
+    if c['area'] not in AREAS:raise ValueError('Unknown primary topic: '+c['area'])
+    extras=c.get('topics',[])
+    curated=ADDITIONAL_MEMBERSHIPS.get(slug,[])
+    if any(not isinstance(v,list) or any(not isinstance(a,str) or a not in AREAS for a in v) for v in (extras,curated)):raise ValueError('Unknown additional topic for '+slug)
+    c['all_topics']=list(dict.fromkeys([c['area'],*extras,*curated]))
     for key in ('pdf','reader','figure'):artifact(c[key])
     if c['author']!='Alexander Tolmachev':raise ValueError('Unreviewed author')
     for h in c.get('prior_work',[]):
@@ -75,6 +87,7 @@ for c in cards:
     primary.setdefault('historical_editions',[]).append(c)
 cards=[c for c in cards if 'historical_of' not in c]
 if not cards:raise ValueError('Supply at least one approved card')
+if not set(ADDITIONAL_MEMBERSHIPS).issubset(seen):raise ValueError('Topic membership references an unselected slug')
 if changed_notes is not None and not changed_notes.issubset(seen):raise ValueError('Changed slug outside selection')
 cards.sort(key=lambda c:(-c['day'].toordinal(),c['title'].casefold()))
 
@@ -83,16 +96,19 @@ cards.sort(key=lambda c:(-c['day'].toordinal(),c['title'].casefold()))
 from html.parser import HTMLParser
 from collections import Counter
 
-AREALABEL=dict(zip(AREAS,('Euclidean partitions & coverings','Diameter graphs & Borsuk Problem','Chromatic numbers','Flat torus geometry','Other quotient spaces')))
-DESCRIPTIONS=dict(zip(AREAS,('Smaller-diameter pieces, covering densities, and local obstructions.','Geometric realizability and smaller-diameter color classes.','Forbidden distances, chromatic bounds, and exact colorings.','Diameter partitions and isodiametric problems on periodic surfaces.','Projective and other identified spaces with their intrinsic distances.')))
+AREALABEL={row['id']:row['label'] for row in TOPIC_ROWS}
+DESCRIPTIONS={row['id']:row['description'] for row in TOPIC_ROWS}
 METHODS=(('Find a question','Start from a published problem or a gap between known bounds. Keep the prior work and history visible.'),('Develop an argument','Seek a proof, a counterexample, or a method that applies beyond one numerical case.'),('Check the evidence','Separate correctness from novelty. When a proof uses a computation, provide an exact replay where available.'))
 LEAD1='We use AI to investigate open problems in combinatorial geometry, including diameter partitions, distance graphs, colorings, packings and coverings.'
 LEAD2='Our research also explores connections with metric geometry, coding theory and related fields.'
 ORIGIN='https://github.com/OpenCombGeo/opencombgeo.github.io'
 COUNT=len(cards)
-AREAS=AREAS+sorted({c['area'] for c in cards}-set(AREAS))
-groups=defaultdict(list)
-for c in cards: groups[c['area']].append(c)
+# Primary groups retain a unique paper listing. Memberships drive search and
+# topic counts; summing topic counts can exceed the number of distinct papers.
+groups=defaultdict(list);members=defaultdict(list)
+for c in cards:
+    groups[c['area']].append(c)
+    for ar in c['all_topics']:members[ar].append(c)
 import hashlib
 from math_markup import approved_render,candidates
 MATH_SPANS=json.loads(within(ROOT/'tools/card_math_spans.json').read_text())['reviewed_spans']
@@ -148,7 +164,11 @@ def status(c):
     return 'Significance: '+(str(c['significance'])+'/5' if 'significance'in c else 'Unscored')
 def dat(c):
     terms=' '.join(c[k]for k in ('title','question','answer','area'))
-    return f'data-entry data-title="{e(c["title"])}" data-area="{e(c["area"])}" data-date="{e(c["date"])}" data-significance="{c.get("significance","")}" data-package="{int(bool(c["archive_link"]))}" data-search="{e(terms)}"'
+    extra=''
+    if len(c['all_topics'])>1:
+        terms+=' '+' '.join(area_label(ar) for ar in c['all_topics'][1:])
+        extra=' data-topics="'+e(json.dumps(c['all_topics'],ensure_ascii=False,separators=(',',':')))+'"'
+    return f'data-entry data-title="{e(c["title"])}" data-area="{e(c["area"])}" data-date="{e(c["date"])}" data-significance="{c.get("significance","")}" data-package="{int(bool(c["archive_link"]))}" data-search="{e(terms)}"'+extra
 def layout(route,title,content,slug=None):
     prefix='../../' if slug else ('../' if route else './')
     path='notes/'+slug+'/' if slug else route+('/'if route else '')
@@ -167,7 +187,8 @@ def layout(route,title,content,slug=None):
 <a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap top-inner">{a(prefix,'OpenCombGeo','brand')}<nav aria-label="Main navigation">{links}</nav></div></header>
 <main id="content" class="{cls}">{content}</main><footer><div class="wrap foot"><span>OpenCombGeo</span>{a(prefix+'about/','About the project')}</div></footer><script defer src="{prefix}assets/shell.js"></script>'''+(f'<script defer src="{prefix}assets/math-reading.js"></script>' if slug or '<math ' in content else '')+'</body></html>\n'
 def badges(c,prefix):
-    return f'<div class="card-kicker"><button type="button" class="topic-badge" data-card-area="{e(c["area"])}">{e(area_label(c["area"]))}</button><span class="card-date">Result date: {time(c)}</span></div>'
+    buttons=''.join(f'<button type="button" class="topic-badge" data-card-area="{e(ar)}">{e(area_label(ar))}</button>' for ar in c['all_topics'])
+    return f'<div class="card-kicker">{buttons}<span class="card-date">Result date: {time(c)}</span></div>'
 def result_card(c):
     pre='../';slug=c['slug'];n=note(pre,c); hist=history(c,pre)
     qa=''.join(f'<div class="fact{(" card-answer"if label=="Answer" else "")}"><dt>{label}</dt><dd class="prose">{rich(c[key])}</dd></div>'for key,label in [('question','Question'),('answer','Answer')])
@@ -180,7 +201,7 @@ def section_heading(id,label,more,url):
     return f'<div class="home-section-head"><h2 id="{id}">{e(label)}</h2>{a(url,more)}</div>'
 def home():
     prefix='./'
-    topic_links=''.join(f'<a class="folio-topic" href="{e(area_url(prefix,area))}"><h3>{e(area_label(area))}</h3><p>{e(DESCRIPTIONS.get(area,area))}</p><span>View results</span></a>'for area in AREAS if area in groups)
+    topic_links=''.join(f'<a class="folio-topic" href="{e(area_url(prefix,area))}"><h3>{e(area_label(area))}</h3><p>{e(DESCRIPTIONS.get(area,area))}</p><span>View results</span></a>'for area in AREAS if area in members)
     rank=sorted((c for c in cards if 'significance'in c),key=lambda c:(-c['significance'],-c['day'].toordinal(),c['title'].casefold()))[:5]
     ranked=''.join(f'<li data-result-id="{c["slug"]}" data-significance="{c["significance"]}"><div><span class="home-topic">{e(area_label(c["area"]))}</span><h3>{math_a(note(prefix,c)+"#main-result",c["title"])}</h3></div><span class="home-significance">Significance <strong>{c["significance"]}/5</strong></span></li>'for c in rank)
     fresh=''.join(f'<li data-article-date="{c["date"]}"><div><p class="home-paper-meta"><span class="home-topic">{e(area_label(c["area"]))}</span>{time(c)}</p><h3>{math_a(location(prefix,c,"reader"),c["title"])}</h3></div><a class="pill" href="{e(location(prefix,c,"pdf"))}" aria-label="PDF: {e(c['title'])}">PDF</a></li>'for c in cards[:5])
@@ -190,8 +211,8 @@ def home():
 <section class="home-rank" aria-labelledby="home-significance">{section_heading('home-significance','Most significant results','See all by significance','./results/?sort=significance')}<p class="home-section-note">Ranked by the catalogue’s {a('./about/#significance','editorial significance')}; most recent first when scores match.</p><ol class="home-paper-list home-ranked-list">{ranked}</ol></section>
 <section class="home-library" aria-labelledby="home-papers">{section_heading('home-papers','Recent articles','All preprints','./preprints/')}<ul class="home-paper-list">{fresh}</ul></section>'''
 def controls(topic_buttons=False,route='results'):
-    opt=''.join(f'<option value="{e(ar)}">{e(area_label(ar))}</option>'for ar in AREAS if ar in groups)
-    tabs=('<div class="tabs" aria-label="Filter by topic">'+''.join(f'<button type="button" data-topic="{e(ar)}" aria-pressed="{str(not ar).lower()}">{e(area_label(ar) if ar else "All topics")}</button>'for ar in ['']+[ar for ar in AREAS if ar in groups])+'</div>') if topic_buttons else ''
+    opt=''.join(f'<option value="{e(ar)}">{e(area_label(ar))}</option>'for ar in AREAS if ar in members)
+    tabs=('<div class="tabs" aria-label="Filter by topic">'+''.join(f'<button type="button" data-topic="{e(ar)}" aria-pressed="{str(not ar).lower()}">{e(area_label(ar) if ar else "All topics")}</button>'for ar in ['']+[ar for ar in AREAS if ar in members])+'</div>') if topic_buttons else ''
     query='<div><label for="query">Search</label><input id="query" type="search" placeholder="Title, topic, or keyword" autocomplete="off"></div>'
     area=f'<div{" hidden" if route=="results" else ""}><label for="area">Topic</label><select id="area"><option value="">All topics</option>{opt}</select></div>'
     if route=='results':
@@ -211,7 +232,7 @@ def results():
 def themed_catalog(is_library):
     h='Reading library' if is_library else 'Preprints'
     default='Research manuscripts, grouped by subject. Each topic keeps PDF manuscripts and HTML proof notes together. Manuscript sources stay in the GitHub repository.' if is_library else 'Research manuscripts. Search by title, subject, or keyword. For proof notes and supporting materials, browse the separate reading library.'
-    nav=''.join(f'<li><a href="#topic-{AREAS.index(ar)}">{e(area_label(ar))} <small>{len(groups[ar])}</small></a></li>'for ar in AREAS if ar in groups)
+    nav=''.join(f'<li><a href="?area={quote(ar,safe="")}#all-materials" data-topic-link="{e(ar)}">{e(area_label(ar))} <small>{len(members[ar])}</small></a></li>'for ar in AREAS if ar in members)
     chunks=[]
     for ar in AREAS:
         if ar not in groups:continue
@@ -221,7 +242,7 @@ def themed_catalog(is_library):
     actions=(action('../preprints/','Browse preprints',True)+' '+action('../verify/','Verification & replay')+' '+action(ORIGIN,'GitHub')) if is_library else (action('../citations/','Manuscript citations',True)+' '+action('../library/','Reading library')+' '+action('../verify/','Verification & replay'))
     form=controls(route='library' if is_library else 'preprints')
     editorial_note='' if is_library else '<p class="quiet">Browse the main manuscripts. Previous editions and related proofs are linked from each project’s History.</p>'
-    return f'<section class="library-hero"><p class="eyebrow">{"Reading edition" if is_library else "Manuscripts"}</p><h1 class="page-title">{h}</h1><p class="page-intro">{default}</p><div class="link-buttons">{actions}</div><nav aria-label="Topics"><ul class="topic-index">{nav}</ul></nav></section>{form}{editorial_note}{count()}{empty()}<div id="all-materials">{"".join(chunks)}</div>'
+    return f'<section class="library-hero"><p class="eyebrow">{"Reading edition" if is_library else "Manuscripts"}</p><h1 class="page-title">{h}</h1><p class="page-intro">{default}</p><div class="link-buttons">{actions}</div><nav aria-label="Topics"><ul class="topic-index">{nav}</ul></nav><p class="quiet">A manuscript may belong to more than one topic; each is listed only once.</p></section>{form}{editorial_note}{count()}{empty()}<div id="all-materials">{"".join(chunks)}</div>'
 # Copy only the abstract and AI-disclosure paragraphs of the selected public
 # manuscript. Keep literal MathML and TeX annotations; no executable markup, IDs
 # or URLs are copied from any reader. Unknown markup leaves the pointer to the
@@ -261,7 +282,7 @@ def result_note(c):
     scope=section('scope','Scope',extra.get('scope',''))
     outline='<ul class="proof-outline">'+''.join('<li>'+raw_a(r+'#'+x['id'],x['html'])+'</li>'for x in extra.get('proof_outline',[]))+'</ul>' if extra.get('proof_outline') else ''
     method=section('method','How the proof works',extra.get('method','')+outline)
-    return f'''<header class="result-hero"><p class="eyebrow">{a(area_url(pre,c["area"]),area_label(c["area"]))}</p><h1 class="page-title">{rich(c["title"])}</h1><p class="reading-subtitle">{e(c["author"])} · {time(c)}</p><div class="link-buttons">{action(r,"Read the proof",True)} {action(p,"PDF")} {action("#verification","Verification")} {(action("#history","History") if hi else "")} {action("#citation","How to cite")}</div></header>
+    return f'''<header class="result-hero"><p class="eyebrow">{' · '.join(a(area_url(pre,ar),area_label(ar)) for ar in c['all_topics'])}</p><h1 class="page-title">{rich(c["title"])}</h1><p class="reading-subtitle">{e(c["author"])} · {time(c)}</p><div class="link-buttons">{action(r,"Read the proof",True)} {action(p,"PDF")} {action("#verification","Verification")} {(action("#history","History") if hi else "")} {action("#citation","How to cite")}</div></header>
 <section class="note-block" id="question"><h2>The question</h2><p>{rich(c["question"])}</p></section>
 <section class="note-block" id="main-result"><h2>Main result</h2><p>{rich(c["answer"])}</p></section>
 {improvement}
