@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\title{The worst-case diameter of faithful integer-distance representations}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={The worst-case diameter of faithful integer-distance representations},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+A faithful integer-distance representation of a graph places its vertices in the plane so that adjacency is equivalent to being at a positive integer distance. Although every finite graph has such a representation, the necessary diameter can be large. We prove that the maximum, over graphs of order $n$, of the smallest representation diameter is $\exp(\Theta(n\log n))$. The upper bound uses Gaussian rotations to encode all nonedges incident to each vertex by a single split prime and yields points on a circle. For the lower bound, a small set of common neighbors prescribed to all remaining vertices leads to high-degree radical surfaces. We use bounds for rational points on curves, together with a description of the possible low-degree projections of these surfaces. Counting the graphs that can be represented below the proposed diameter gives the result even when collinear triples are allowed.
+\end{abstract}
+
+\section{Main result}\label{main-result}
+Let $G$ be a finite simple graph. A \emph{faithful integer-distance representation} of $G$ is an injective map $f:V(G)\to\R^2$ such that
+\[
+  uv\in E(G)\quad\Longleftrightarrow\quad
+  \|f(u)-f(v)\|_2\in\Z_{>0}.
+\]
+An integer-distance representation exists with all the images on a circle, by a theorem of Maehara, Ota and Tokushige~\cite{mot}. In particular the infimum
+\[
+ D(G)=\inf_f\operatorname{diam} f(V(G))
+\]
+is finite, where the infimum ranges over the faithful representations just defined. Solymosi~\cite[Section 4, Problem (2)]{solymosi} asks about the minimum diameter of a representation of a given graph, imposing the additional condition that no three images are collinear. We study the extremal version of this quantitative problem. Set
+\[
+ D_*(n)=\max_{|V(G)|=n} D(G).
+\]
+
+\begin{theorem}\label{thm:diameter}
+There exist absolute constants $c,C>0$ such that, for all sufficiently large $n$,
+\begin{equation}\label{eq:main}
+ \exp(cn\log n)\leq D_*(n)\leq\exp(Cn\log n).
+\end{equation}
+The same assertion holds with the extra requirement that every representation lie on a circle, and consequently also if collinear triples are forbidden.
+\end{theorem}
+
+The complete graph has special arithmetic structure, and estimates for the minimum diameter of noncollinear integer-distance sets in~\cite{harborth,gip} have order $n^{\Theta(\log\log n)}$. They do not give the worst-case bound~\eqref{eq:main}. The lower bound here uses a prescribed clique of common neighbors and a variable bipartite graph on the other vertices; in general these remaining points are not an integer-distance set. Thus the rational-point method of Greenfeld, Iliopoulou and Peluse~\cite{gip} requires a different use of the distance equations. Instead of selecting new anchors from the projected curves, we retain all the prescribed anchors at once. Only low-degree components of the lifted surface need a geometric classification, whereas the high-degree components can be counted directly.
+
+\section{Encoding nonedges by split primes}\label{upper}
+Write the vertices as $1,\ldots,n$. Let $p_1,\ldots,p_n$ be the first $n$ rational primes congruent to $1$ modulo $4$. Choose a Gaussian prime $\pi_j$ over each $p_j$ so that $p_j=\pi_j\overline{\pi_j}$, and write $M=\prod_jp_j$. By the prime number theorem for this progression~\cite{davenport}, $\log M=O(n\log n)$.
+
+For each vertex $v$ define
+\[
+ r_{vj}=
+ \begin{cases}
+  1,&v=j,\\
+  -1,&v\ne j,\ vj\notin E(G),\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+Consider the unit complex numbers and the planar points
+\[
+ u_v=\prod_{j=1}^n\left(\frac{\pi_j}{\overline{\pi_j}}\right)^{r_{vj}},
+ \qquad z_v=\frac{M}{2}u_v^2.
+\]
+Distinct vertices give distinct points: the valuation of $u_v/u_w$ at $\pi_v$, for $v\ne w$, is $1-r_{wv}\ne0$. All points are on the circle of radius $M/2$. For a pair of vertices put $s_j=r_{vj}-r_{wj}$ and $u=u_v/u_w$. Since $|u|=1$,
+\begin{equation}\label{eq:chord}
+ |z_v-z_w|=M|\operatorname{Im}u|,\qquad
+ \operatorname{Im}u=\frac{u-u^{-1}}{2i}.
+\end{equation}
+The imaginary part is rational. If $s_j\ne0$, the valuations of $u$ and $u^{-1}$ at either Gaussian prime over $p_j$ are distinct, and the valuation of their difference is $-|s_j|$. Division by $2i$ preserves this valuation. Since the resulting number is rational, the same statement holds for its usual $p_j$-adic valuation. If $s_j=0$, there is no denominator at $p_j$. No other primes occur in the denominator of $\operatorname{Im}u$: the real and imaginary coordinates of $u$ have denominators supported on the odd $p_j$'s. Hence
+\[
+ |z_v-z_w|\in\Z_{>0}\quad\Longleftrightarrow\quad
+ |r_{vj}-r_{wj}|\leq1\quad\text{for all }j.
+\]
+For an adjacent pair all differences are at most one, whereas for a nonedge $vw$ the $v$th coordinate gives opposite signs. This proves faithfulness and the upper bound in Theorem~\ref{thm:diameter}. It groups the Gaussian chord-denominator obstructions from~\cite{mot} by vertex stars rather than by individual pairs. There is also no angular restriction requiring the use of high powers of the primes.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.90\linewidth]{figure-1.pdf}
+ \caption{One split prime per vertex suffices. A column of the ternary matrix forbids exactly the pairs between its positive vertex and its negative entries. The circle representation multiplies the corresponding prime factors to implement all these exclusions.}
+ \label{fig:stars}
+\end{figure}
+
+\section{Curves in a radical surface}\label{curves}
+We recall the rational-point estimates that will be used. The height $H(P)$ of a rational projective point $P$ is the maximum absolute value of its primitive integral homogeneous coordinates. For distinct rational anchors $(a_j,b_j)$, none the origin, and a squarefree positive integer $m$, let $X_t$ denote the affine variety
+\begin{equation}\label{eq:surface}
+ d_j^2=(x-a_j)^2+m(y-b_j)^2,\quad 1\leq j\leq t.
+\end{equation}
+Greenfeld, Iliopoulou and Peluse~\cite[Lemma 3.1]{gip} show that its projective closure is an irreducible surface of degree $2^t$, defined over $\Q$. Their Theorems 2.2 and 2.3, based on the estimates of Castryck, Cluckers, Dittmann and Nguyen~\cite{ccdn}, give the following bounds with explicit dependence on the ambient dimension. If $V\subset\mathbb P^h$ is an irreducible surface of degree $d$ defined over $\Q$, then a hypersurface of degree at most
+\begin{equation}\label{eq:surfacebound}
+ O\left(h^{175h^2/\sqrt d}d^{7/2+3h^2/\sqrt d}
+            H^{3/(2\sqrt d)}\right)
+\end{equation}
+contains all its rational points of height at most $H$, but not $V$ itself. If $W\subset\mathbb P^h$ is an irreducible curve of degree $d$ defined over $\Q$, then
+\begin{equation}\label{eq:curvebound}
+ \big|\{P\in W(\Q):H(P)\leq H\}\big|
+ \leq O\left(h^{200h^2/d}d^{4(1+h^2/d)}H^{2/d}\right).
+\end{equation}
+The constants in these inequalities are absolute.
+
+We next show why it is important to distinguish curves of different degrees \emph{before} projecting the surface onto the physical plane. In physical coordinates $(x,Y)=(x,\sqrt m\,y)$, regard the anchors $A_j=(a_j,\sqrt m\,b_j)$ as fixed real points.
+
+\begin{lemma}\label{lem:projection}
+Let $L,k,t$ be positive integers satisfying
+\[
+ 2^k>L,\qquad
+ t>L^2+k(2L+1),\qquad t>2(4+5k)+2.
+\]
+For an irreducible curve $W$ of degree less than $L$ in the projective closure of~\eqref{eq:surface}, the real physical points arising from its affine chart number at most $L^2$, except possibly when its projected closure is a real line or circle containing at least $t-4-5k$ anchors. There is at most one such physical line or circle for the entire anchor set.
+\end{lemma}
+
+\begin{proof}
+Ignore curves with no affine points. Project $W$ onto the physical plane by the linear map in homogeneous coordinates. If the projection is a point, there is nothing to prove. Otherwise its affine closure is an irreducible curve $C$ of degree $e$ no greater than the degree of $W$. Indeed projection does not increase degree, by intersection with generic pullbacks of lines. If $C$ is not invariant under complex conjugation in the physical coordinates, its real points belong to its intersection with the distinct conjugate curve, so their number is at most $e^2$ by B\'ezout's theorem.
+
+Assume that $C$ is invariant under that conjugation, and put
+\[
+ u=x+iY,\quad v=x-iY,\qquad
+ u_j=a_j+i\sqrt m\,b_j,\quad v_j=\overline{u_j}.
+\]
+The real anchors have pairwise distinct $u_j$'s and pairwise distinct $v_j$'s. The functions whose square roots occur in~\eqref{eq:surface} become
+\[
+ q_j=(u-u_j)(v-v_j).
+\]
+Since $C$ is irreducible it is defined by a complex irreducible polynomial $F(u,v)$. If one coordinate is constant on $C$, the real locus contains at most one point. Otherwise both variable degrees of $F$ are positive. They agree by real invariance, which exchanges $u$ and $v$ and conjugates coefficients. When both equal one, $F$ has the form
+\[
+ a uv+b u+c v+d_0 .
+\]
+After a scalar multiplication the coefficients satisfy $a,d_0\in\R$ and $c=\bar b$. Its real locus is a line or circle, or is empty or a single point. Thus in the remaining case that $C$ is neither a line nor a circle, the polynomial in $v$ on a generic vertical fiber has degree at least two.
+
+There are at most $e^2$ values $u=u_j$ at which that polynomial loses degree or has a multiple root: the first event is controlled by its leading coefficient of degree at most $e$, and the second by the intersection of $F$ with its nonzero partial derivative $F_v$, of degree at most $e-1$. There is no common curve component because $F$ is irreducible in characteristic zero. Also every vertical or horizontal line meets $C$ in at most $e$ points, since $C$ is not such a line.
+
+Select $k$ anchors greedily, excluding these bad vertical values. After choosing an anchor indexed by $i$, also exclude any further anchor $j$ for which either $(u_i,v_j)$ or $(u_j,v_i)$ belongs to $C$. This excludes at most $2e$ further indices for each chosen index because the $u_j$'s and $v_j$'s are distinct. The numerical hypotheses permit $k$ choices since $e<L$.
+
+For every chosen $j$ the fiber $u=u_j$ has at least two distinct simple roots in $v$, so there is a point $(u_j,v_*)$ on $C$ with $v_*\ne v_j$. It satisfies $v_*\ne v_i$ for all other chosen anchors by the exclusions. Consequently at that point the meromorphic function $q_j$ has a simple zero, and every other chosen $q_i$ is nonzero. Here $u-u_j$ is a local coordinate because $F_v\ne0$.
+
+These simple zeros prove that the selected $q_j$ are independent in the multiplicative group of the function field $\C(C)$ modulo squares: any product of a nonempty subcollection has odd valuation at the selected point corresponding to one factor. By the elementary multiquadratic extension theorem in characteristic zero, the field generated by their square roots over $\C(C)$ has degree $2^k$. All these roots are functions on $W$ because $W$ lies in the surface with the \emph{whole} list of prescribed anchors. It follows that
+\[
+ [\C(W):\C(C)]\geq2^k .
+\]
+The degree of a generic fiber of this projection cannot exceed the projective degree of $W$: intersect with the pullback of a generic nonconstant linear coordinate section of $C$, a hyperplane section of $W$. The function field extension is separable, so its degree is the number of points of a generic fiber. Thus the degree of $W$ is at least $2^k$, a contradiction.
+
+If $C$ is a real line or circle, the same argument works by selecting anchors \emph{outside} $C$. The generic vertical fiber has just one simple root in this case, but if an anchor is outside $C$ this root cannot be $v_j$. We may take $e\leq2$, so more than $4+5k$ outside anchors would allow all $k$ choices above and give the same contradiction. Hence at least $t-4-5k$ anchors are on $C$. Two distinct real lines or circles have at most two common points, and the last numerical hypothesis rules out two curves each containing that many anchors.
+\end{proof}
+
+The use of simple branch points to obtain large degree for a radical lift is already present in~\cite[Lemmas 4.2--4.4]{gip}. The point of Lemma~\ref{lem:projection} is different: we have no freedom to choose anchors from the points being counted, so all the anchored projections must be taken simultaneously. The lemma classifies only low-degree curves lying upstairs, and its anchor requirement depends on the low-degree cutoff $L$, not on the much larger degree of the covering hypersurface.
+
+\section{Counting common integer-distance neighbors}\label{counting}
+Fix a large integer $n$ and a positive constant $c$ to be chosen later. In this section set
+\begin{equation}\label{eq:parameters}
+ N=\left\lfloor e^{cn\log n}\right\rfloor,\quad
+ t=\left\lceil(\log n)^4\right\rceil,\quad
+ L=\lfloor\log n\rfloor,\quad k=\left\lceil\log_2(2L)\right\rceil .
+\end{equation}
+For all sufficiently large $n$ these integers satisfy Lemma~\ref{lem:projection}. Take $t$ distinct nonzero real anchors of the form $(a_j,b_j\sqrt m)$ in $[-N,N]^2$, with $a_j,b_j\in\Q$ and $m$ squarefree and positive. Suppose we have a fixed positive integer $Q\leq O(N^b)$ for an absolute constant $b$. We count possible real positions $(x,y\sqrt m)$ in $[-N,N]^2$ with $x,y\in Q^{-1}\Z$ and positive integer distances at most $N$ to all these anchors. One obtains a rational point
+\[
+ [x:y:1:d_1:\cdots:d_t]
+\]
+on the surface~\eqref{eq:surface} whose height is $O(N^{b+1})$. Distinct positions give distinct such points.
+
+Apply~\eqref{eq:surfacebound} with $h=t+2$ and $d=2^t$. The logarithm of the degree bound is
+\[
+ O\left(t+\frac{t^3}{2^{t/2}}+
+                \frac{\log N}{2^{t/2}}\right)=O(t).
+\]
+Its hypersurface does not contain the surface. By B\'ezout's degree bound, the sum of degrees of the irreducible components of their intersection is $\exp(O(t))$. Each component is a curve or point. The coefficients of the surface and hypersurface are rational. If a curve is not defined over $\Q$, it has a distinct algebraic Galois conjugate of the same degree, and any rational point on it also belongs to this conjugate. Such a curve of degree $d$ contributes at most $d^2$ rational points by the usual intersection bound for distinct curves. (Components of the rational algebraic intersection are defined over algebraic numbers; invariance under all Galois conjugations implies descent to $\Q$.)
+
+Consider now a curve component defined over $\Q$ with degree $d\geq L$. The logarithm of its rational-point bound~\eqref{eq:curvebound} is
+\[
+ O\left(t^3+\frac{\log N}{L}\right)
+\]
+uniformly, because $h=t+2$ and $\log d=O(t)$. Summing over these components and adding the non-rationally defined ones and the point components preserves this order. The remaining curves have degree less than $L$, and Lemma~\ref{lem:projection} bounds their projected real points except for the unique exceptional line or circle. We have therefore proved the following estimate.
+\begin{lemma}\label{lem:candidates}
+For the anchors and ranges specified above, the number of possible positions outside a possible exceptional line or circle is
+\begin{equation}\label{eq:bound-out}
+ \exp\left(O\left(t^3+\frac{\log N}{L}\right)\right).
+\end{equation}
+The exceptional line or circle, if it exists, contains at least $t-4-5k$ of the anchors and is uniquely determined by them. All constants are uniform in the anchor positions and in $m$.
+\end{lemma}
+The estimate is useful even though the degrees of the covering hypersurface or some of its component curves can be very large. Only the curves of degree less than $L$ were involved in the branch-point argument.
+
+We will use Lemma~\ref{lem:candidates} with anchors that themselves form an integer-distance set. In that case the exceptional circle can also be handled by a divisor estimate. Suppose it contains three distinct anchors $A,B,C$ and has diameter $R$ (not necessarily comparable to $N$). To a point $P$ on the circle associate a unit vector $w_P$ determined up to sign, by halving its angular parameter on the circle. Chord lengths are
+\[
+ |P-Q|=R|\det(w_P,w_Q)|.
+\]
+Set $a=|A-B|$, a positive integer at most $N$. The vectors $w_A,w_B$ are independent. If the distances of $P$ to both anchors are integers at most $N$, we can write
+\[
+ w_P=(s/a)w_A+(r/a)w_B
+\]
+with integers $s,r$ of absolute value at most $N$, by Cramer's rule applied to the two determinants. The third anchor $C$ has such integers $s_0,r_0$, both nonzero, and hence the unit-length condition implies
+\[
+ g=\langle w_A,w_B\rangle
+   =\frac{a^2-s_0^2-r_0^2}{2s_0r_0}.
+\]
+Write $g=p/q$ in lowest terms, with $q>0$ and $|p|<q\leq2N^2$. The unit-length equation for $w_P$ becomes
+\[
+ (qs+pr)^2+(q^2-p^2)r^2=q^2a^2 .
+\]
+For positive integers $D,K$, the number of integer solutions of $X^2+DY^2=K$ is at most $6\tau(K)$, uniformly in $D$, where $\tau$ is the positive divisor function. Indeed $X+Y\sqrt{-D}$ is an algebraic integer in an imaginary quadratic field and generates an integral ideal of norm $K$. There are at most $\tau(K)$ integral ideals of this norm, by the prime splitting alternatives, and at most six generators of any one such principal ideal of fixed norm. Here $q^2a^2\leq4N^6$. The classical maximal-order bound for $\tau$~\cite{hardy} therefore gives at most
+\begin{equation}\label{eq:divisor}
+ \exp\left(O\left(\frac{\log N}{\log\log N}\right)\right)
+\end{equation}
+possible circle positions. This is a two-anchor variant of the arithmetic estimates for concyclic integer-distance sets in~\cite{bat,gip}; we have not assumed integral distances among all the positions being counted. If the exceptional curve is instead a line, every candidate on that line is at integer signed distance from one anchor lying on the line. Hence these candidates form a clique in the integer-distance graph and there are at most $2N+1$ possible positions.
+
+\section{Counting graphs and the lower bound}\label{lower}
+We now construct a large family of labeled graphs. Let $A_0=\{a_0,a_1,\ldots,a_t\}$ be a fixed clique. Add a vertex $z$ adjacent to $a_0,a_1$ and nonadjacent to the remaining clique vertices. The remaining $n-t-2$ vertices, denoted by $B$, are divided into two nearly equal fixed labeled independent sets. Every pair of vertices from the two sets can independently be an edge or a nonedge. Join all vertices of $B$ to every vertex in $A_0\cup\{z\}$. With $n_0=n-t-2$, this yields exactly
+\begin{equation}\label{eq:allgraphs}
+ 2^{\lfloor n_0^2/4\rfloor}
+\end{equation}
+different labeled graphs.
+
+Suppose that one such graph has a faithful planar representation of diameter at most $N$. We use the labels also for the image points. Normalize by an isometry so that $a_0=(0,0)$ and $a_1=(a,0)$ for an integer $a\in[1,N]$. Each other clique point and $z$ lies at positive integer distances at most $N$ from $a_0,a_1$, and hence is one of at most $2N^2$ positions, obtained by intersecting the two circles. There are thus at most $N(2N^2)^{t+1}$ choices for the entire normalized anchor configuration.
+
+For any such configuration we find a third anchor $c_0$ not on the line $a_0a_1$. If the clique is not collinear, choose $c_0$ from it. Otherwise $z$ is not on the line: a point of the line at integer distance from $a_0$ would have integer distance to all the other clique points, contradicting the nonedge to $a_2$. In this case take $c_0=z$. In both cases its distances to $a_0,a_1$ are positive integers at most $N$. Subtracting the squared distance equations gives
+\[
+ c_0=\left(\frac{u}{2a},\,\frac{v\sqrt m}{2a}\right),
+ \qquad u,v\in\Z,\ v\ne0,\quad m\in\Z_{>0}\text{ squarefree}.
+\]
+Moreover $|u|,|v|\sqrt m\leq2aN$ and $m\leq4a^2N^2$. Every vertex of $B$ is at integer distances to all these three points. Its physical coordinates are $(s/(2a),Y)$ for an integer $s$, and its inner product with $c_0$ is in $\frac12\Z$ by the cosine identity. For some integer $w$ this gives
+\[
+ \frac{su}{4a^2}+\frac{Yv\sqrt m}{2a}=\frac w2,
+ \qquad
+ \frac{Y}{\sqrt m}=\frac{2a^2w-su}{2avm}.
+\]
+Thus all possible positions of the vertices of $B$ lie in a common lattice specified by $x,y\in Q^{-1}\Z$ in the physical coordinates $(x,y\sqrt m)$, with $Q=2a|v|m=O(N^b)$ for an absolute $b$. The clique positions have rational coordinates in these same scaled coordinates: this follows from the same calculation when $c_0$ belongs to the clique, and is immediate when all clique points are collinear. This elementary distance-subtraction argument supplies the height condition for common neighbors without requiring them to form an integer-distance set.
+
+We apply Lemma~\ref{lem:candidates} with the $t$ anchors $a_1,\ldots,a_t$. By~\eqref{eq:bound-out} and~\eqref{eq:divisor}, the number of possible positions for $B$, outside the exceptional line if one occurs, is at most
+\[
+ K=\exp\left(O\left(t^3+\frac{\log N}{L}
+                       +\frac{\log N}{\log\log N}\right)\right).
+\]
+The exceptional circle has already been included in this bound. On the exceptional line at most two vertices of $B$ are possible in a \emph{faithful} representation: those on the line form a clique while $G[B]$ is bipartite. If the line occurs, we may choose their labels and locations in at most a constant times $(n+1)^2(2N+1)^2$ ways. This bound also suffices if fewer than two are placed on a line or if there is no exceptional line. Finally, each coordinate tuple determines the entire represented graph. An upper bound for the number of graphs from~\eqref{eq:allgraphs} with a faithful representation of diameter at most $N$ is consequently
+\[
+ O\left(N(2N^2)^{t+1}(n+1)^2(2N+1)^2(K+1)^{n_0}\right).
+\]
+The logarithm of this bound is at most $C_0 c n^2+o(n^2)$ for an absolute $C_0$: with the parameters~\eqref{eq:parameters}, $t^3=o(n)$, $t\log N=o(n^2)$, and both $\log N/L$ and $\log N/\log\log N$ are $(c+o(1))n$. Choose a fixed $c>0$ so small that $C_0c<(\log2)/8$. On the other hand, the logarithm of~\eqref{eq:allgraphs} is $(\log2)n^2/4+o(n^2)$. Not every graph of the family admits a representation of diameter at most $N$, proving the lower bound of Theorem~\ref{thm:diameter}. The argument allowed collinear triples throughout. Combined with the concyclic upper construction it proves the same order under either of the two extra geometric requirements.
+
+The conclusion is an extremal bound over graphs, not an estimate of $D(G)$ for each individual graph. In particular it neither determines the optimal constant in $\log D_*(n)$ nor addresses the more restrictive problem forbidding four concyclic images, or the problem of faithful rational-distance graphs.
+ 
+\OCGAIusage
+OpenAI Dot (GPT-6.2 Astra, Max reasoning) developed the argument, checked the cited scope, and drafted this note within OpenCombGeo. Alexander Tolmachev directs the project and curates its results.
+
+\begin{thebibliography}{99}
+\bibitem{bat}
+G.~Bat-Ochir, \href{https://doi.org/10.1016/j.dam.2018.07.004}{On the number of points with pairwise integral distances on a circle}, \emph{Discrete Appl. Math.} 254 (2019), 17--32.
+\bibitem{ccdn}
+W.~Castryck, R.~Cluckers, P.~Dittmann and K.~H.~Nguyen, \href{https://doi.org/10.2140/ant.2020.14.2261}{The dimension growth conjecture, polynomial in the degree and without logarithmic factors}, \emph{Algebra Number Theory} 14 (2020), 2261--2294.
+\bibitem{davenport}
+H.~Davenport, \href{https://link.springer.com/book/9780387950976}{Multiplicative Number Theory}, 3rd ed., Springer (2000).
+\bibitem{gip}
+R.~Greenfeld, M.~Iliopoulou and S.~Peluse, \href{https://arxiv.org/abs/2401.10821v3}{On integer distance sets}, arXiv:2401.10821v3 (2025).
+\bibitem{harborth}
+H.~Harborth, A.~Kemnitz and M.~M\"oller, \href{https://doi.org/10.1007/BF02189331}{An upper bound for the minimum diameter of integral point sets}, \emph{Discrete Comput. Geom.} 9 (1993), 427--432.
+\bibitem{hardy}
+G.~H.~Hardy and E.~M.~Wright, \emph{An Introduction to the Theory of Numbers}, 5th ed., Clarendon Press (1979).
+\bibitem{mot}
+H.~Maehara, K.~Ota and N.~Tokushige, \href{https://doi.org/10.1006/jcta.1997.2826}{Every graph is an integral distance graph in the plane}, \emph{J. Combin. Theory Ser. A} 80 (1997), 290--294.
+\bibitem{solymosi}
+J.~Solymosi, \href{https://doi.org/10.1007/s00373-024-02841-1}{Integral and rational graphs in the plane}, \emph{Graphs Combin.} 40 (2024), Article 107.
+\end{thebibliography}
+\end{document}
