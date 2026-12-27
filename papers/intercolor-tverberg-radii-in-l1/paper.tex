@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Inter-color Tverberg radii in the Manhattan norm}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={Inter-color Tverberg radii in the Manhattan norm},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $r$ color classes in a real $L_1$ space each contain $k$ points. We prove that they admit a partition into $k$ transversals whose arithmetic centroids $c_i$ satisfy $\norm{c_i-z}_1\le (r+1)M_i/(2r)$ about one center, where $M_i$ is the mean distance within the $i$th transversal. With the lower bound of OpenAI Codex and Davis, this gives the sharp order $1/r$ for the excess of the inter-color Tverberg radius over one half, uniformly for $k\ge4$. The proof rounds a Hilbert-space center in the classical cut representation of the Manhattan metric. For the different normalization by within-color diameter, we give an exact finite minimax formula and prove that, for every odd $k\ge5$, two colors already give a strictly smaller radius than one.
+\end{abstract}
+
+\section{One center for the centroids}\label{main-result}
+Consider $r$ color classes $Q_1,\ldots,Q_r$, each with $k$ indexed points in a real normed space $X$. A complete system of transversals is a partition into $k$ rows $P_1,\ldots,P_k$, each containing one site of every color. We seek a closed ball meeting every $\conv P_i$ and put no restriction on the dimension. How small a radius can one guarantee?
+
+There are two different answers to this question, depending on the scale. Write $D=\max_j\diam Q_j$ for the maximum \emph{within-color} diameter, and, when $r\ge2$, write $D'$ for the maximum distance between sites of \emph{different} colors. Let $R_c(X,k,r)$ and $R'_c(X,k,r)$ be the infima of the constants multiplying $D$ and $D'$, respectively, that give a suitable ball for every input. The center need not be in the convex hull of all sites. We allow repeated sites with distinct labels; all constants below are unchanged if the input sites must be distinct. The case $k=1$ requires radius zero.
+
+Polyanskii~\cite[Section 5.3]{poly} asked about the half-radius bound in these two settings. Barabanshchikova, Ivanov and Polyanskii~\cite{bip} posed the problem of determining the constants and solved the Hilbert-space case. For comparison, their inter-color constant in $\ell_2$ is $1/\sqrt{2r}$. In $\ell_1$, even a positive lower bound independent of the number of colors occurs in the standard-coordinate construction of Ivanov and Kadets~\cite[Theorem 5.1]{ik}. OpenAI Codex and Davis~\cite[Theorem 4.1]{davis} determined precisely when $R'_c(\ell_1,k,r)=1/2$: it holds for $k=2,3$ and fails for every $k\ge4$. We determine the order of the excess in the latter case.
+
+\begin{theorem}\label{thm:main}
+Let $r,k\ge2$ and let $X=L_1(\Omega,\mu)$ be real. Choose any complete system of transversals for which exchanging two sites of one color cannot increase the sum of all unordered within-row distances. Write $c_i$ for the arithmetic centroid of $P_i$ and $M_i$ for the mean distance over its $\binom r2$ unordered pairs. Some $z\in X$ satisfies
+\begin{equation}\label{eq:local}
+ \norm{c_i-z}_1\le\frac{r+1}{2r}\,M_i\qquad(1\le i\le k).
+\end{equation}
+In particular $R'_c(X,k,r)\le (r+1)/(2r)$.
+\end{theorem}
+Such a system always exists, since the number of assignments is finite. Each $M_i$ is bounded by $D'$, and a ball containing all the $c_i$ meets all the corresponding hulls. The individual budgets in~\eqref{eq:local} can be smaller than the bound in terms of $D'$; a row whose sites all coincide forces $z=c_i$.
+
+\begin{corollary}\label{cor:order}
+For all $k\ge4$ and $r\ge2$,
+\begin{equation}\label{eq:order}
+ \frac1{10r}\ \le\ R'_c(\ell_1,k,r)-\frac12\ \le\ \frac1{2r}.
+\end{equation}
+The same holds in $L_1([0,1])$. For each fixed $r\ge2$ one also has $\liminf_{k\to\infty}R'_c(\ell_1,k,r)\ge2^{1/r-1}$.
+\end{corollary}
+The lower bound uniform in $k$ is a consequence of~\cite{davis}; Section~\ref{sec:lower} gives the calculation and a separate example for the limit inferior. We do not obtain the optimal coefficient of $1/r$, nor the exact finite inter-color constant for $k\ge4$.
+
+The proof represents each site by its threshold indicators. Their squared Hilbert distances are the original Manhattan distances. Although the representation is not affine, a scalar rounding inequality turns one Hilbert center into a common center for the original centroids.
+
+For the within-color normalization, the number of colors and the size of each class play different roles. Our earlier note~\cite{ocg} gives $R_c(\ell_1,k,r)=(k-1)/k$ for even $k$, and $(k-1)/(k+1)$ for odd $k$ when $r\ge k$. For odd $k\ge5$ and $r\le\lfloor k/2\rfloor$ the latter value is strictly exceeded. OpenAI Codex and Davis~\cite[Theorem 3.4]{davis} give the odd one-color value $(k-2)/(k-1)$ and a bound strictly below it for large $r$. We prove strict decrease already from one to two colors, by a finite formula for the within-color problem (Sections~\ref{sec:game} and~\ref{sec:jung}).
+
+\section{Rounding the Hilbert center}\label{sec:round}
+Fix measurable representatives $x$ of all the input sites. Let $m(\omega)=\min_x x(\omega)$ and $b(\omega)=\max_x x(\omega)$. In the product of $\Omega$ with the real line, use the layer domain
+\[
+ E=\{(\omega,t): m(\omega)<t\le b(\omega)\},\qquad d\nu=d\mu\,dt.
+\]
+It has finite mass: $\int_\Omega(b-m)\,d\mu\le2\sum_x\norm{x}_1$. If $\mu$ is not $\sigma$-finite, restrict first to the union of the finite-measure sets $\{|x|\ge1/N\}$ over all input sites and positive integers $N$. The sites and our eventual center vanish off this union.
+
+Write $F_x(\omega,t)=\mathbf1_{\{t\le x(\omega)\}}$ on $E$. Integrating the interval between two thresholds gives
+\[
+ \norm{F_x-F_y}_{L_2(E)}^2=\norm{x-y}_1,\qquad
+ x(\omega)=m(\omega)+\int_{m(\omega)}^{b(\omega)}F_x(\omega,t)\,dt .
+\]
+This is the classical cut representation of the $L_1$ metric; see Deza and Laurent~\cite{dl}. Set $A_i=r^{-1}\sum_{x\in P_i}F_x$. At a layer where exactly $u$ entries of $P_i$ equal one, exactly $u(r-u)$ unordered pairs are separated. Therefore
+\[
+ V_i:=\int_E A_i(1-A_i)\,d\nu
+ =\frac1{r^2}\sum_{\{x,y\}\subset P_i}\norm{x-y}_1
+ =\frac{r-1}{2r}M_i .
+\]
+All pair sums in this proof are over labels, so repetitions cause no difficulty.
+
+The chosen assignment locally maximizes the sum of the squared Hilbert distances within the rows. The Hilbert ball theorem of Barabanshchikova, Ivanov and Polyanskii~\cite[Theorem 4.1 and Remark 4.2 in the preprint]{bip} applies in the finite-dimensional span of the $F_x$. It gives a common point $B$ such that
+\begin{equation}\label{eq:hilbert}
+ \norm{A_i-B}_{L_2(E)}^2\le\frac{V_i}{r-1}\qquad(1\le i\le k).
+\end{equation}
+Clip $B$ pointwise to $[0,1]$. This cannot increase its distances to the $[0,1]$-valued $A_i$.
+
+For $0\le s\le1/2$ put $Q(s)=2s^2$, and for $1/2\le s\le1$ put $Q(s)=1-2(1-s)^2$. The scalar estimate is
+\begin{equation}\label{eq:round}
+ |a-Q(s)|\le a(1-a)+2(a-s)^2\qquad(0\le a,s\le1).
+\end{equation}
+For $s\le1/2$, subtracting $a-2s^2$ or $2s^2-a$ from the right-hand side gives $(a-2s)^2$ or $a(a+2-4s)$, respectively. Both are nonnegative. Replacing $s,a$ by $1-s,1-a$ handles the other half. The coefficient $2$ in this scalar inequality cannot be improved with any choice of $Q$: testing $a=0,1$ at $s=1/2$ proves this. It does not follow that the coefficient in~\eqref{eq:local} is sharp.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=.84\linewidth]{figure-1.pdf}
+\caption{Left: the scalar rounding map. Right: bounds for the inter-color radius as the number of colors grows. The two solid bounds hold for every $k\ge4$; the dashed lower bound is for the limit inferior as $k\to\infty$ at fixed $r$. Only integer values of $r$ are relevant.}
+\label{fig:round}
+\end{figure}
+
+Define the center in the original space by
+\[
+ z(\omega)=m(\omega)+\int_{m(\omega)}^{b(\omega)}Q(B(\omega,t))\,dt .
+\]
+It is measurable and lies pointwise between $m$ and $b$, so it is integrable. The centroid $c_i$ is recovered by the same integral with $A_i$ in place of $Q(B)$. Integrating~\eqref{eq:round} and then using~\eqref{eq:hilbert} gives
+\[
+ \norm{c_i-z}_1\le \int_E |A_i-Q(B)|\,d\nu
+ \le V_i+\frac{2V_i}{r-1}=\frac{r+1}{2r}M_i .
+\]
+This proves Theorem~\ref{thm:main}. The construction uses the full space of integrable functions; it need not return a center in an arbitrary linear subspace.
+
+For the same swap optimizer the balls about $c_i$ of smaller radii $M_i/2$ already intersect \emph{pairwise} in every Banach space, by~\cite[Theorem 6.1 and its proof in the preprint]{bip}. In $L_1$ any three such balls meet. Indeed, the pointwise median of their three centers, say $v$, lies on a metric segment between each pair. The three distances from $v$ to the centers thus add pairwise to the respective center distances. At most one exceeds its prescribed radius. If one does, move $v$ on the ordinary segment toward that center by precisely the excess; the two remaining constraints follow from the pairwise inequalities. No such deduction gives joint intersection for arbitrarily many rows.
+
+\section{Two lower bounds under the inter-color normalization}\label{sec:lower}
+Theorem 4.1 of OpenAI Codex and Davis~\cite{davis} gives the lower bound $1/[2(1-\delta)]$, where
+\[
+ a=\lfloor k/2\rfloor,\quad s=\min(r,a),\quad m_0=\lfloor a/s\rfloor,\quad
+ \delta=\frac{(s-1)m_0}{(r-1)k}.
+\]
+Suppose $k\ge4$. If $r\le a$, then $\delta=m_0/k\ge a/(2rk)\ge1/(5r)$. If $r>a$, then $\delta=(a-1)/[(r-1)k]\ge1/(5r)$ as well. Since $1/[2(1-\delta)]\ge1/2+\delta/2$, this proves the lower half of~\eqref{eq:order}. The equality of the constants of $\ell_1$ and $L_1([0,1])$ for these finite inputs is recorded in~\cite[Remark 4.2]{davis}; finite step-function blocks are contractively complemented, and finite families can be approximated simultaneously by step functions.
+
+For the last assertion of Corollary~\ref{cor:order}, take $kr$ independent Bernoulli variables of parameter $p=1-2^{-1/r}$ on their finite product space and regard the indicator functions as sites. This finite weighted $L_1$ embeds as a coordinate block of $\ell_1$ with a contractive projection. Every pair of distinct sites is at distance $2p(1-p)$.
+
+Fix any system of transversals and any representative $y_i\in\conv P_i$ for each row. Each $y_i$ is nonnegative, bounded by one, and has expectation $p$, irrespective of the convex coefficients. Clip any proposed center $o$ to $[0,1]$ coordinatewise. At each sample let $N$ be the number of rows containing a one. Rows missing a one contribute $o$ to the sum of distances, and on every other row $|y_i-o|\ge y_i-o$. Thus
+\[
+ \sum_i |y_i-o|\ge \sum_i y_i-(2N-k)_+ .
+\]
+Here $u_+=\max(u,0)$. The hit events for distinct rows are independent, with probability $1-(1-p)^r=1/2$. Symmetry and Cauchy--Schwarz give $\mathbb E(2N-k)_+\le\sqrt{k}/2$. At least one representative therefore has $L_1$ distance at least $p-1/(2\sqrt{k})$ from $o$. Dividing by $2p(1-p)$ and taking the limit inferior in $k$ yields $2^{1/r-1}$. The sparse-cut lower construction of~\cite{davis} forbids more than half of the rows from having a one in any coordinate. Here such coordinates occur, but their average excess is small. This last estimate is not asserted to be uniform in growing $r$.
+
+\section{A finite cut game for the within-color radius}\label{sec:game}
+Return to the normalization by $D=\max_j\diam Q_j$; here $r\ge1$. Write $[k]=\{1,\ldots,k\}$ and $\Delta_k$ for its probability simplex. Let $\mathcal C_k$ contain exactly one side of each nontrivial unordered cut of $[k]$. For $p\in\Delta_k$, let $p(S)=\sum_{i\in S}p_i$. Define
+\begin{align*}
+ W_k&=\left\{w\in\mathbb R_{\ge0}^{\mathcal C_k}:
+       \sum_{S\text{ separates } i,h}w_S\le1\quad(i\ne h)\right\},\\
+ g_w(p)&=\sum_{S\in\mathcal C_k}w_S\min\{p(S),1-p(S)\}.
+\end{align*}
+Each cut separates some pair, so $W_k$ is compact. A permutation $\pi$ assigns the original labels of a color to row positions; write $(\pi p)_i=p_{\pi(i)}$ for the resulting weights on its original labels. Let $\mathfrak S_k$ denote the permutation group.
+
+\begin{theorem}\label{thm:game}
+For all $k\ge2$ and $r\ge1$,
+\begin{equation}\label{eq:game}
+ R_c(\ell_1,k,r)=
+ \max_{w^1,\ldots,w^r\in W_k}
+ \min_{\pi_1,\ldots,\pi_r\in\mathfrak S_k}
+ \max_{p\in\Delta_k}
+ \min_{1\le j\le r}g_{w^j}(\pi_j p).
+\end{equation}
+The same formula holds in $L_1([0,1])$. Its right-hand side is attained by a finite-dimensional configuration if repeated indexed sites are allowed.
+\end{theorem}
+All operations on the right are finite or involve compact sets given by polynomial inequalities over the rationals. Real quantifier elimination therefore determines a real algebraic value for each fixed $k,r$. This is an exact characterization, not an efficient algorithm or a closed form.
+
+\begin{proof}
+Normalize $D\le1$. In each coordinate of a single color, sort the values and attach the length of each positive gap to the cut of labels that it separates. Sum the lengths corresponding to the same unoriented cut. The resulting $w$ belongs to $W_k$ because the distance between two sites is the sum of the weights separating them. A weighted median minimizes the weighted sum of absolute deviations in one coordinate: a gap contributes its length times the smaller probability mass on its two sides. Consequently
+\begin{equation}\label{eq:median}
+ \min_z\sum_i p_i\norm{x_i-z}_1=g_w(p).
+\end{equation}
+The minimum is attainable in the coordinate order box between the pointwise minimum and maximum of the sites. In $\ell_1$ this box is norm compact: its coordinate tails are uniformly bounded by those of the summable envelope $\sum_i|x_i|$.
+
+Fix the permutations and enumerate the sites in row order as $x_{ji}$. If one uses the \emph{same} vector of convex coefficients $t\in\Delta_r$ in every row, then the representatives $\sum_j t_j x_{ji}$ about the center $\sum_j t_j z_j$ have radii bounded row by row by $\sum_j t_j\norm{x_{ji}-z_j}_1$. Minimize the maximum of these upper bounds. In each term use $h_j=t_jz_j$, where $z_j$ lies in its color's compact order box. These constraints on $(t,h)$ define a compact convex set, also when a coefficient vanishes. The maximum over rows equals the maximum over $p\in\Delta_k$ of
+\[
+ \sum_{i,j}p_i\norm{t_jx_{ji}-h_j}_1 .
+\]
+This is continuous, convex in $(t,h)$ and affine in $p$. Sion's theorem~\cite{sion} interchanges minimum and maximum. At fixed $p$, formula~\eqref{eq:median} minimizes each spatial term; minimizing the resulting linear function of $t$ picks the least expensive color. Thus the certificate equals $\max_{p\in\Delta_k}\min_j g_{w^j}(\pi_jp)$. Taking the best assignment proves the upper bound in~\eqref{eq:game}.
+
+For the converse, realize each $w^j$ by the binary coordinate vectors $(w^j_S\mathbf1_{\{i\in S\}})_{S\in\mathcal C_k}$ and translate the whole color so that its first site is zero. Its vectors $x_{ji}$ now have norm at most one. Give every color a separate $\ell_1$ block for these vectors. Introduce one further copy of $\ell_1^r$, in which all sites of color $j$ have coordinate $2e_j$, with $e_j$ the $j$th standard unit vector. Distances within a color have not changed.
+
+Fix any assignment and again index every color by row. Suppose a row representative has coefficients $\lambda_i=(\lambda_{ij})_j\in\Delta_r$, and the extra coordinate of a proposed center is $2u$. Take $t\in\Delta_r$ minimizing $\norm{t-u}_1$. For every row,
+\[
+ \sum_j\norm{\lambda_{ij}x_{ji}-t_jx_{ji}}_1
+ \le\norm{\lambda_i-t}_1\le2\norm{\lambda_i-u}_1 .
+\]
+The right-hand side is the old distance contribution from the extra coordinate. Replacing all $\lambda_i$ by this same $t$, and resetting the extra center to $2t$, cannot increase any distance. Conversely common weights are permitted. Because the spatial blocks are disjoint, the best common-weight radius is exactly the separable certificate just computed; a center in each block can be clipped to the scaled order box. This proves the reverse inequality. The game has a maximum by continuity in the cut weights and compactness. If distinct sites are required, add to each one a separate positive coordinate of size $\varepsilon$. Projection shows that the required absolute radius does not fall, whereas $D$ increases by at most $2\varepsilon$; let $\varepsilon\downarrow0$. Repetitions likewise leave the inter-color bounds unchanged. The zero-diameter case under the within-color normalization is immediate: all rows then have the same hull. The assertion for $L_1([0,1])$ follows by the finite-step approximation and projection argument above.
+\end{proof}
+
+\section{Why two colors improve the odd one-color value}\label{sec:jung}
+\begin{theorem}\label{thm:drop}
+If $k\ge5$ is odd, then for every $r\ge2$,
+\[
+ R_c(\ell_1,k,r)<R_c(\ell_1,k,1)=\frac{k-2}{k-1}.
+\]
+\end{theorem}
+\begin{proof}
+Write $k=2a+1$ and $J=(k-2)/(k-1)$. Choose the smaller side of each cut; it has at most $a$ labels. Given $w\in W_k$, put $t_i=\sum_{S\ni i}w_S$ and let $p^{(l)}$ be uniform on $[k]\setminus\{l\}$. Every smaller side has probability at most $1/2$ under $p^{(l)}$. Hence $g_w(p^{(l)})=\sum_i p^{(l)}_it_i$. It is at most $J$: any one of the $k-1$ retained sites is a trial center at distance at most one from all the others. Define $I(w)=\{l:g_w(p^{(l)})=J\}$.
+
+For any $p$, evaluation at site $i$ in~\eqref{eq:median} gives $g_w(p)\le1-p_i$. If $g_w(p)\ge J$ then all $p_i\le1/(k-1)$. On this capped simplex put $h_l=1-(k-1)p_l$. These nonnegative numbers sum to one and $p=\sum_l h_lp^{(l)}$. Every smaller side still has mass at most $1/2$, so $g_w$ is linear on the capped simplex. It follows that $g_w(p)\le J$ everywhere and that equality holds precisely on the convex hull of the $p^{(l)}$ with $l\in I(w)$. The cap and one-point deletion decomposition come from the single-color argument of~\cite[Theorem 3.4]{davis}, which also gives an example attaining $J$. Balanced cuts and deletion of contacts also occur in recent bounds for the Jung constant in fixed ambient dimension~\cite{tt}; here the dimension is unrestricted.
+
+We claim that $|I(w)|\le2$. Fix $l\in I(w)$ and let $K=[k]\setminus\{l\}$. For any site in $K$, the average of its distances to $K$ is at least the minimum $J$ and at most $J$ by the diameter bound. Thus the sites in $K$ are mutually at unit distance and each is a coordinatewise median for the uniform distribution on $K$. In any positive cut coordinate nonconstant on $K$, both endpoint values occur among minimizing sites. That cut must split the $2a$ labels in $K$ equally: its smaller side in $[k]$ has size $a$ and omits $l$. A positive coordinate constant on $K$ can only have smaller side $\{l\}$.
+
+If $l,l'\in I(w)$ are distinct, no singleton cut is possible, since $a\ge2$; all positive smaller sides omit both $l$ and $l'$. If three such labels existed, deleting any one would leave two identical site vectors in the unit-distance set $K$, a contradiction. This proves the claim.
+
+For two colors, permute the row labels so that the images of their sets $I(w^1),I(w^2)$ are disjoint, possible since $k\ge5$. No $p$ can attain $J$ for both: its nonempty set of indices $l$ with $h_l>0$ would have to belong to both images. For this assignment the maximum of the smaller cost over the compact simplex is strictly less than $J$. The game takes this conclusion from individual configurations to a uniform strict inequality, since the outer maximum in~\eqref{eq:game} is attained. Additional colors can be ignored in choosing the hull representatives. This proves the theorem.
+\end{proof}
+The argument does not give a closed value for the intermediate odd cases, or a numerical size for the strict gap. The inter-color bound~\eqref{eq:order} concerns a different scale and is uniform even when $k$ grows with $r$.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{bip} P.~Barabanshchikova, G.~Ivanov and A.~Polyanskii, \href{https://doi.org/10.1007/s00493-026-00219-w}{Tight colorful no-dimensional Tverberg theorem}, Combinatorica \textbf{46} (2026), article 25. Theorem numbers cited here refer to \href{https://arxiv.org/abs/2408.05814v3}{arXiv:2408.05814v3}.
+\bibitem{davis} OpenAI Codex and C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/5d27f8588884/results/polyanskii-banach-tverberg}{Colorful no-dimensional Tverberg constants in Banach spaces}, 27 December 2026, Theorems 3.4 and 4.1 and Remark 4.2.
+\bibitem{dl} M.~Deza and M.~Laurent, \href{https://doi.org/10.1007/978-3-642-04295-9}{Geometry of Cuts and Metrics}, Algorithms and Combinatorics \textbf{15}, Springer, Berlin, 1997.
+\bibitem{ik} G.~Ivanov and V.~Kadets, \href{https://arxiv.org/abs/2607.04093}{Optimality of no-dimensional bounds in Banach spaces}, arXiv:2607.04093 (2026).
+\bibitem{poly} A.~Polyanskii, \href{https://arxiv.org/abs/2506.13451}{No-dimensional Tverberg-type problems}, arXiv:2506.13451 (2025).
+\bibitem{sion} M.~Sion, \href{https://doi.org/10.2140/pjm.1958.8.171}{On general minimax theorems}, Pacific J. Math. \textbf{8} (1958), 171--176.
+\bibitem{ocg} A.~Tolmachev, \href{https://opencombgeo.github.io/preprints/colorful-tverberg-l1.pdf}{The colorful Tverberg radius in $\ell_1$ and $\ell_\infty$}, OpenCombGeo, 25 December 2026.
+\bibitem{tt} trureturing, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.html}{Ambient Jung constants and cubic gaps in real $\ell_1$}, mathematical blueprint, 2026, Theorems 1.3--1.4.
+\end{thebibliography}
+\end{document}
