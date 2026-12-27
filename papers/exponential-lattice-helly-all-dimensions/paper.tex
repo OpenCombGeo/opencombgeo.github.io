@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{mathtools}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Helly numbers of exponential lattices in all dimensions}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={Helly numbers of exponential lattices in all dimensions},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We prove that the Helly number of the exponential lattice $\{a^n:n\in\N\}^d$ is finite for every real $a>1$ and every dimension $d$. This answers the higher-dimensional question of Ambrus, Balko, Frankl, Jung and Nasz\'odi, whose three-dimensional case was recently formally proved on the Jig problem board. Our explicit bound is $O_d((1+1/\log a)^{d-1})$. In dimension two this removes the logarithmic factor in the previously known asymptotic upper bound as $a$ tends to one. The argument combines an induction on affine sections with transitive permutation colorings and an integer interpolation lemma for strongly separated exponent matrices. We also characterize the exponential product sets with different coordinate bases that have finite Helly number: all ratios of logarithms of the bases must be rational.
+\end{abstract}
+\noindent\textbf{Keywords:} Helly number, exponential lattice, empty polytope, product set.\\
+\textbf{MSC 2020:} 52A35, 52C07, 05D10.
+
+\section{Introduction}
+
+For a set $S\subset\R^d$, its Helly number $h(S)$ is the least positive integer $H$ such that a finite family of convex sets has a common point in $S$ whenever every subfamily of at most $H$ members has a common point in $S$. We put $h(S)=\infty$ when no such integer exists. Classical Helly's theorem gives $h(\R^d)=d+1$, while Doignon's theorem gives $h(\mathbb Z^d)=2^d$.
+
+For a real $a>1$ and an integer $d\ge1$, write
+\[
+ L_d(a)=\{a^n:n\in\N\}^d,\qquad H_d(a)=h(L_d(a)).
+\]
+Unlike ordinary lattices, these sets are not invariant under translations. Even the finiteness of their Helly numbers was not immediate. Motivated by a question of Dillon \cite{Dillon}, Ambrus, Balko, Frankl, Jung and Nasz\'odi \cite{ABFJN} obtained finite upper bounds in the plane and determined $H_2(a)=5$ for $a\ge2$ and $H_2(a)=7$ for $(1+\sqrt5)/2\le a<2$. They asked whether finiteness holds in higher dimensions. Arun and Dillon \cite[Section 5]{AD} subsequently recorded the three-dimensional case as Problem 1 and improvement of the planar asymptotic bounds as Problem 2. They proved that, for $a>1$,
+\begin{equation}\label{eq:prior}
+ H_2(a)\le 2\left\lceil\log_a\frac{a}{a-1}\right\rceil+3,\qquad
+ H_d(a)\ge\binom{k+d-1}{d-1},
+ \quad k=\left\lfloor\sqrt{\frac1{a-1}}\right\rfloor.
+\end{equation}
+In particular the planar upper bound is of order $x\log x$ for $a=1+1/x$ as $x\to\infty$.
+
+The Jig problem board \cite{Jig} records a kernel-checked proof of finiteness for $d=3$, verified in September 2026. Its formal proof \emph{Staircase.lean} uses a homogeneous zero exponent, transitive coloring by the relative orders of increments, and a nearly diagonal matrix construction in three dimensions. It gives a finite bound of the form $(6K)^{3^{16}}$ when $a^K\ge4$. The stated problem and its formal resolution concern dimension three, not arbitrary dimension.
+
+We establish finiteness in every dimension and a smaller exponent in the dependence on the base as it tends to one. The homogeneous-coordinate, transitive-coloring and staircase ideas have precise antecedents in \cite{Jig}; our argument adds a dimension-reducing analysis of bounded strips of relative exponents, uses strict permutation colors, and replaces the dimension-specific determinant step by an integer interpolation and positive linear-system argument valid in every dimension. The same result yields a complete characterization for exponential product sets with different bases.
+
+\section{Main results}
+
+\begin{theorem}\label{thm:main}
+For every $d\ge1$ and $a>1$, the number $H_d(a)$ is finite. More precisely, $H_1(a)=2$, and for $d\ge2$ put
+\[
+ M=\lceil\log_a 3\rceil,\qquad s_d=\binom{d+1}{2}.
+\]
+Then
+\begin{equation}\label{eq:recurrence}
+ H_d(a)\le d^{(d+1)!/2}
+ \bigl(1+s_d(4M-1)H_{d-1}(a)\bigr).
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:asymptotic}
+ H_d(a)=O_d\left(\left(1+\frac1{\log a}\right)^{d-1}\right).
+\end{equation}
+\end{theorem}
+
+For $d=2$, the recurrence gives $H_2(a)\le192\lceil\log_a3\rceil-40$. Thus $H_2(1+1/x)=O(x)$ as $x\to\infty$, improving the asymptotic upper bound in \eqref{eq:prior} and answering Problem 2 of \cite{AD} by an upper-bound improvement. The bound is not intended to compete with the known exact values at bases bounded away from one. The lower bound in \eqref{eq:prior} and our upper bound do not yet have matching asymptotic orders.
+
+For mixed bases we obtain the following characterization.
+
+\begin{theorem}\label{thm:mixed}
+Let $a_1,\ldots,a_d>1$ be real numbers and
+\[
+ S(a_1,\ldots,a_d)=\prod_{i=1}^d\{a_i^n:n\in\N\}.
+\]
+Then
+\begin{equation}\label{eq:rational}
+ h(S(a_1,\ldots,a_d))<\infty
+ \quad\Longleftrightarrow\quad
+ \frac{\log a_i}{\log a_j}\in\Q
+ \text{ for all }i,j.
+\end{equation}
+If $a_i=b^{k_i}$ for $b>1$ and positive integers $k_i$, and $\ell=\lcm(k_1,\ldots,k_d)$, then
+\begin{equation}\label{eq:mixed}
+ h(S(a_1,\ldots,a_d))
+ \le \left(\prod_{i=1}^d\frac{\ell}{k_i}\right) H_d(b^\ell).
+\end{equation}
+\end{theorem}
+
+Ambrus et al.\ \cite[Theorem 6]{ABFJN} proved the equivalence in dimension two. In higher dimensions the necessity follows directly from that theorem; the sufficiency uses Theorem~\ref{thm:main}.
+
+\section{Empty polytopes and affine sections}
+
+We use the characterization of Hoffman \cite{Hoffman}; see also \cite[Proposition 1]{ABFJN}. For a discrete set $S$, the Helly number equals the supremum of cardinalities of finite sets $V\subset S$ in convex position such that
+\[
+ \conv V\cap S=V.
+\]
+We call such a set empty in $S$. The characterization includes polytopes of dimension less than $d$. The sets considered here are closed and discrete, because each compact set meets only finitely many of the coordinate powers. Every subset of an empty set is empty: no vertex removed from a set in convex position can belong to the convex hull of the remaining vertices. In dimension one, consecutive powers give an empty two-point set, and no set of cardinality three is in convex position. Hence $H_1(a)=2$.
+
+Let $V$ be empty in $L_d(a)$. At a point $v\in V$, denote the exponent of its $i$th coordinate by $n_i(v)$ for $1\le i\le d$, and set $n_0(v)=0$. This additional exponent will correspond to the homogeneous coordinate. For $0\le i<j\le d$ define
+\[
+ f_{ij}(v)=n_i(v)-n_j(v).
+\]
+
+\begin{lemma}\label{lem:levels}
+For every integer $C$ and every pair $0\le i<j\le d$,
+\[
+ |\{v\in V:f_{ij}(v)=C\}|\le H_{d-1}(a).
+\]
+\end{lemma}
+\begin{proof}
+If $i=0$, coordinate $j$ is fixed to a power of $a$. Deleting it gives an affine isomorphism of the level's convex hull onto its projection, and a lattice point in that projection lifts to a lattice point of the original set.
+
+Otherwise the level lies in the affine subspace with equation $v_i=a^C v_j$. Delete coordinate $i$ and use the inverse map that restores it by this equation. A point of $L_{d-1}(a)$ in the projected convex hull lifts to a point of the original convex hull. Its restored coordinate is $a^{C+n}$ with $n\in\N$; the exponent $C+n$ is an integer and is nonnegative, since every coordinate of every point in the convex hull is at least one. Thus the inverse sends any projected lattice point in the hull back into $L_d(a)$.
+
+In both cases the level is a subset of $V$ and hence empty. The affine isomorphism preserves its convex position, and the lifting property proves that its projection is empty in $L_{d-1}(a)$. Apply Hoffman's characterization.
+\end{proof}
+
+This relative-coordinate slicing, rather than only slicing by single coordinates, is essential for the induction.
+
+\section{Separated chains of exponents}
+
+Assume inductively that $H_{d-1}(a)<\infty$, and let $M=\lceil\log_a3\rceil$. Join two distinct vertices $u,v$ of an empty set $V$ when
+\[
+ |f_{ij}(u)-f_{ij}(v)|<2M
+\]
+for at least one of the $s_d$ pairs of indices. For each fixed $v$ and each pair, the neighboring vertices are on at most $4M-1$ integer levels of $f_{ij}$. By Lemma~\ref{lem:levels}, the maximum degree is at most $s_d(4M-1)H_{d-1}(a)$. Greedy coloring of this graph, or successive deletion of a vertex and its neighbors, gives an independent subset $W$ with
+\begin{equation}\label{eq:independent}
+ |W|\ge\frac{|V|}{1+s_d(4M-1)H_{d-1}(a)}.
+\end{equation}
+For an ordered pair of distinct points of $W$, all $d+1$ increments of the homogeneous exponent vector differ from one another by at least $2M$ in absolute value.
+
+We order $W$ by increasing $n_1$, which has distinct values on $W$ by the separation for $f_{01}$. Color a pair $u<v$ by the permutation that lists the increments
+\[
+ \delta_i=n_i(v)-n_i(u),\qquad 0\le i\le d
+\]
+in increasing order. The order is strict, and $\delta_0=0<\delta_1$. Thus there are at most $(d+1)!/2$ colors. This coloring is transitive: if the pairs $u<v$ and $v<w$ have the same color, their coordinate increments add, so $u<w$ has the same color.
+
+In a transitive coloring with $r$ colors, if every monochromatic chain has at most $d$ vertices, there can be at most $d^r$ vertices. Indeed, associate to each vertex the $r$ lengths of maximal monochromatic chains ending there, one length for each color. All entries lie between $1$ and $d$. For $u<v$, the entry of the tuple corresponding to the color of $uv$ strictly increases, since a chain ending at $u$ may be extended by $v$. The tuples are therefore distinct.
+
+It remains to show that $W$ cannot contain a monochromatic chain of $d+1$ vertices. The following lemma is the dimension-independent step.
+
+\section{Integer staircase interpolation}
+
+\begin{lemma}\label{lem:staircase}
+Let $v_0,\ldots,v_d\in L_d(a)$, and write $n_{j,i}$ for the exponent in homogeneous coordinate $i$ of vertex $v_j$. Suppose a common renumbering of the coordinates, including the homogeneous coordinate, makes
+\begin{equation}\label{eq:monge}
+ (n_{k,l}-n_{j,l})-(n_{k,i}-n_{j,i})\ge2M
+ \qquad(j<k,\ i<l).
+\end{equation}
+Here $M=\lceil\log_a3\rceil$. Then these points are affinely independent and their simplex contains a point of $L_d(a)$ in its interior.
+\end{lemma}
+\begin{proof}
+Let $h$ denote the index of the homogeneous coordinate after the renumbering, so $n_{j,h}=0$ for every $j$.
+
+Choose integers $q_0,\ldots,q_d$ by prescribing their adjacent differences:
+\begin{equation}\label{eq:intervals}
+ \begin{split}
+ n_{i,i+1}-n_{i,i}+M &\le q_{i+1}-q_i\\
+ &\le n_{i+1,i+1}-n_{i+1,i}-M,\quad 0\le i<d.
+ \end{split}
+\end{equation}
+These intervals are nonempty by \eqref{eq:monge}, and their endpoints are integers. The differences determine the $q_i$ up to a common additive integer. Choose it so that $q_h=0$.
+
+For $i>j$, summing the lower bounds in \eqref{eq:intervals} gives
+\[
+ q_i-q_j\ge\sum_{k=j}^{i-1}(n_{k,k+1}-n_{k,k}+M)
+ \ge n_{j,i}-n_{j,j}+M(i-j).
+\]
+The second inequality follows from \eqref{eq:monge}, since each difference between adjacent coordinate exponents increases with vertex index. Similarly, for $i<j$ the upper bounds give
+\[
+ q_j-q_i\le\sum_{k=i}^{j-1}(n_{k+1,k+1}-n_{k+1,k}-M)
+ \le n_{j,j}-n_{j,i}-M(j-i).
+\]
+Combining both inequalities yields
+\begin{equation}\label{eq:offdiag}
+ n_{j,i}+q_j-n_{j,j}-q_i\le -M|i-j|
+ \qquad(i\ne j).
+\end{equation}
+In particular, applying \eqref{eq:offdiag} with $j=h$ shows that
+\[
+ q_i\ge n_{h,i}+M|i-h|\ge M\qquad(i\ne h).
+\]
+All physical target exponents are therefore nonnegative integers, even if the homogeneous coordinate lies in the middle of the order.
+
+Let $B$ be the augmented vertex matrix, with entry $B_{ij}=a^{n_{j,i}}$ in row $i$ and column $j$. Consider
+\[
+ A_{ij}=a^{-q_i}B_{ij}a^{q_j-n_{j,j}}.
+\]
+The diagonal entries of $A$ equal one, and \eqref{eq:offdiag} gives $0<A_{ij}\le a^{-M|i-j|}$ off the diagonal. Figure~\ref{fig:staircase} illustrates this scaling. Writing $A=I+E$, where $I$ is the identity matrix, we have $E\ge0$ entrywise, with zero diagonal, and
+\[
+ r:=\|E\|_\infty
+ \le 2\sum_{k=1}^d3^{-k}<1,
+\]
+where the matrix norm is the maximum row sum of absolute values.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\textwidth]{figure-1.pdf}
+ \caption{One staircase in dimension four with base three and homogeneous row of rank two. The matrices consist of exponents before and after the row and column scalings. The resulting scaled entries are powers of three, with diagonal one and off-diagonal entries $3^{-(i-j)^2}$. The labels $q_i$ give the target exponents.}
+ \label{fig:staircase}
+\end{figure}
+
+The map $z\mapsto\one-Ez$ sends the cube $[0,1]^{d+1}$ into $[1-r,1]^{d+1}$ and is a contraction in the maximum norm. Its fixed point $z$ is strictly positive and satisfies $Az=\one$. Put
+\[
+ \lambda_j=a^{q_j-n_{j,j}}z_j>0.
+\]
+Undoing the scalings gives
+\begin{equation}\label{eq:combo}
+ \sum_{j=0}^d\lambda_j a^{n_{j,i}}=a^{q_i}
+ \qquad(0\le i\le d).
+\end{equation}
+For $i=h$, both the homogeneous matrix entries and the target entry equal one. This proves $\sum_j\lambda_j=1$. The physical coordinates of the point in \eqref{eq:combo} are powers of $a$ with nonnegative integer exponents.
+
+Since $\|E\|_\infty<1$, the matrix $A=I+E$ is invertible, and so is $B$ by its diagonal scalings. Thus the original points are affinely independent. Strict positivity of all $\lambda_j$ places the constructed lattice point in the interior of their simplex.
+\end{proof}
+
+We apply Lemma~\ref{lem:staircase} to any monochromatic chain with $d+1$ vertices in $W$. Their common color provides the coordinate order, and the independence of $W$ gives \eqref{eq:monge} for every pair of chain vertices. An interior lattice point of their simplex is impossible: if it belongs to $V$ it is not an extreme point of $\conv V$, and if it does not belong to $V$ it violates emptiness. Hence every monochromatic chain has at most $d$ vertices, and the transitive coloring gives $|W|\le d^{(d+1)!/2}$.
+
+Together with \eqref{eq:independent}, this proves \eqref{eq:recurrence}. Induction from dimension one establishes finiteness in all dimensions. The estimate \eqref{eq:asymptotic} follows by induction from $M\le1+\log3/\log a$. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Different coordinate bases}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+If $\log a_i/\log a_j$ is irrational for some pair of indices, the planar characterization in \cite[Theorem 6]{ABFJN} gives arbitrarily large empty vertex sets in the product of those two coordinate progressions. Place them in the affine coordinate plane in $\R^d$ where the other coordinates equal one. Any lattice point of $S(a_1,\ldots,a_d)$ in their convex hull must itself lie in this plane. Hence the embedded sets remain empty, and their cardinalities are unbounded. Hoffman's characterization proves infiniteness.
+
+Conversely, if every ratio is rational, there is a real $b>1$ and positive integers $k_i$ such that $a_i=b^{k_i}$. For example, take $\log b=\log a_1/Q$ with $Q$ a common denominator of all ratios $\log a_i/\log a_1$. Let $\ell=\lcm(k_1,\ldots,k_d)$ and $m_i=\ell/k_i$. Decompose each exponent uniquely as
+\[
+ n_i=r_i+m_i t_i,\qquad 0\le r_i<m_i,\quad t_i\in\N.
+\]
+Then the product $S(a_1,\ldots,a_d)$ is the disjoint union of $\prod_i m_i$ sets, each an invertible diagonal image of $L_d(b^\ell)$: for a fixed choice of residues, multiply its $i$th coordinate by $b^{k_i r_i}$.
+
+Partition a finite empty vertex set in $S$ by these constituent sets. Each part is empty relative to its own grid, since the convex hull of that part is contained in the original hull and no removed vertex belongs to it. Applying the inverse diagonal map and Theorem~\ref{thm:main} bounds each part by $H_d(b^\ell)$. Summing gives \eqref{eq:mixed}, and finishes the proof.
+\end{proof}
+
+\section{Concluding remarks}
+
+The common-base estimate is uniform over all $a>1$ with a constant depending on $d$. For fixed dimension, combining it with the lower bound in \eqref{eq:prior} gives, as $x\to\infty$,
+\[
+ c_d x^{(d-1)/2}\le H_d(1+1/x)\le C_d x^{d-1}
+\]
+for suitable positive constants $c_d,C_d$. Determining the correct exponent remains open. Finiteness for mixed bases is sensitive to irrationality of their logarithmic ratios; the bound \eqref{eq:mixed} is not uniform over rational approximations to irrational ratios.
+
+\OCGAIusage
+OpenAI's GPT-6.2 Astra (December 2026) assisted in developing and independently checking the proofs, literature comparison, and language editing. The author is responsible for the mathematical results.
+
+\begin{thebibliography}{9}
+\bibitem{ABFJN}
+G. Ambrus, M. Balko, N. Frankl, A. Jung and M. Nasz\'odi,
+On Helly numbers of exponential lattices,
+\emph{European J. Combin.} 116 (2024), 103884.
+\href{https://doi.org/10.1016/j.ejc.2023.103884}{DOI};
+\href{https://arxiv.org/abs/2301.04683}{arXiv}.
+\bibitem{AD}
+S. Arun and T. Dillon,
+Improved Helly numbers of product sets,
+\emph{Contributions Discrete Math.} 21 (2026), no.~2.
+\href{https://doi.org/10.55016/zy66q768}{DOI};
+\href{https://arxiv.org/abs/2409.07262v2}{arXiv}.
+\bibitem{Dillon}
+T. Dillon,
+Discrete quantitative Helly-type theorems with boxes,
+\emph{Adv. Appl. Math.} 129 (2021), 102217.
+\href{https://doi.org/10.1016/j.aam.2021.102217}{DOI}.
+\bibitem{Hoffman}
+A. J. Hoffman,
+Binding constraints and Helly numbers,
+\emph{Ann. New York Acad. Sci.} 319 (1979), 284--288.
+\href{https://doi.org/10.1111/j.1749-6632.1979.tb32803.x}{DOI}.
+\bibitem{Jig}
+Jig problem board, Problem 5: Helly number of the three-dimensional exponential lattice.
+Formal proof \emph{Staircase.lean}, contributors identified on the board as woshuajolk, savcab, davidtsong and gtokman (2026).
+\href{https://jig.so/p/5}{Problem and proof record};
+\href{https://jig.so/api/artifacts/efa2abf1-35bf-4d90-a778-3d11e6dff1fd/source}{Lean source};
+\href{https://github.com/WoshuaJolk/jig-verifier/actions/runs/34164175275}{Closing verification, 7 September 2026}.
+\end{thebibliography}
+\end{document}

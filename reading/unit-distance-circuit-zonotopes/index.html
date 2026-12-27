@@ -1,0 +1,667 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2026-12-27"><title>Unit-distance avoidance in circuit zonotopes</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><h1 class="title">Unit-distance avoidance in circuit zonotopes</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">27 December 2026</p><div class="abstract" id="abstract"><p class="abstract-title">Abstract</p><p>When the unit ball is a linear image of a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(d+1)</annotation></semantics></math>-cube
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>,
+the maximum density of a measurable set avoiding distance one is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">2^{-d}</annotation></semantics></math>,
+attained by a periodic set. The ordinary, measurable and finite-subgraph
+fractional chromatic numbers are all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>.
+This proves the Bachoc–Robins conjecture for every such projection,
+including the irregular rhombic-dodecahedral type in dimension three. A
+single family of finite graphs witnesses the bounds for every full
+circuit. The proof counts the overlap of binary cubes based at the
+points of a lattice independent set.</p>
+</div><nav aria-label="Article sections"><a href="../../notes/unit-distance-circuit-zonotopes/">Result overview</a><a href="#main-result">Main result</a><a href="../../preprints/unit-distance-circuit-zonotopes.pdf">PDF</a><a href="#citation">How to cite</a></nav></header><div class="article-reader-body reading-body"><h2 id="main-result">1. A density problem for tiles</h2>
+<p>A regular rhombic dodecahedron tiles three-space. If it is the unit
+ball of a norm, translates of a half-sized tile give a set of density
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math>
+avoiding distance one; no measurable set can do better [<a href="#ref-bbmp">1</a>]. What happens if the lengths of its four
+generating segments are changed independently? The tile persists, but
+the equal-length symmetry used to locate a discrete unit-distance
+obstruction does not. We show that the same density bound persists as
+well.</p>
+<p>For a centrally symmetric convex body
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>−</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P=-P</annotation></semantics></math>
+with interior in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(P)</annotation></semantics></math>
+for the graph on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>
+joining points whose difference lies on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\partial P</annotation></semantics></math>.
+For a measurable independent set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+use upper Banach density
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>δ</mi><mo accent="true">¯</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>limsup</mo><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><mspace width="0.222em"></mspace><munder><mo>sup</mo><mrow><mi>t</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow></munder><mfrac><mrow><mo>vol</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>R</mi><mo>,</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\overline\delta(A)=\limsup_{R\to\infty}\ \sup_{t\in\mathbb R^d}
+  \frac{\operatorname{vol}(A\cap(t+[-R,R]^d))}{(2R)^d}.</annotation></semantics></math>
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m_1(P)</annotation></semantics></math>
+for the supremum over such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+The sharp values also hold with centered cubes. The numbers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>χ</mi><mi mathvariant="normal">m</mi></msub><annotation encoding="application/x-tex">\chi_{\mathrm{m}}</annotation></semantics></math>
+denote ordinary and measurable chromatic numbers. The
+<em>finite-subgraph fractional chromatic number</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mi mathvariant="normal">f</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msubsup><annotation encoding="application/x-tex">\chi_{\mathrm{f}}^{\mathrm{fin}}</annotation></semantics></math>
+is the supremum of the fractional chromatic numbers of finite induced
+subgraphs. On a finite graph a fractional coloring covers each vertex by
+independent sets of total weight at least one, minimizing the sum of
+their nonnegative weights.</p>
+<div id="thm:main" class="theorem">
+<p><strong>Theorem 1</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d\geq1</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>:</mo><msup><mi>ℝ</mi><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>→</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\pi:\mathbb R^{d+1}\to\mathbb R^d</annotation></semantics></math>
+be surjective and linear. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P=\pi([-1/2,1/2]^{d+1})</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>d</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>χ</mi><mi mathvariant="normal">f</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>χ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>χ</mi><mi mathvariant="normal">m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>d</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">m_1(P)=2^{-d},\qquad
+ \chi_{\mathrm{f}}^{\mathrm{fin}}(G(P))=\chi(G(P))=\chi_{\mathrm{m}}(G(P))=2^d .</annotation></semantics></math>
+There is a periodic Borel coloring in which each of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+colors has density
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">2^{-d}</annotation></semantics></math>.
+The same conclusions hold for Cartesian products of such unit balls and
+parallelotopes, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+the sum of the factor dimensions.</em></p>
+</div>
+<p>A <em>parallelohedron</em> is a convex polytope that tiles space by
+translation. The Bachoc–Robins conjecture asserts that the maximum
+density avoiding distance one in its norm is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">2^{-d}</annotation></semantics></math> [<a href="#ref-bbmp">1</a>]. Chilakamarri obtained the ordinary chromatic
+number for parallelogram and centrally symmetric hexagon norms in the
+plane [<a href="#ref-chil">3</a>]. Bachoc, Bellitto, Moustrou and Pêcher
+proved the density conjecture for all planar parallelohedra and the
+Voronoi cells of the root lattices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>d</mi></msub><annotation encoding="application/x-tex">A_d</annotation></semantics></math>;
+they also obtained the ordinary, not only the measurable, chromatic
+number in these cases [<a href="#ref-bbmp">1, Theorems 3 and 4,
+Corollary 2</a>]. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>d</mi></msub><annotation encoding="application/x-tex">A_d</annotation></semantics></math>
+cell is the projection along the all-ones vector onto its perpendicular
+hyperplane. Moustrou treated further cases, including hexagonal
+prisms [<a href="#ref-mous">4, Chapter 4</a>]. Bellitto listed the
+nonregular rhombic-dodecahedral type among the still missing
+three-dimensional cases [<a href="#ref-bell">2, §7.3.2, p. 186</a>].</p>
+<p>The unit ball in the theorem is the sum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d+1</annotation></semantics></math>
+centered segments with vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_i=\pi(e_i)</annotation></semantics></math>.
+When every coordinate of the kernel direction is nonzero, every proper
+subfamily of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding="application/x-tex">g_i</annotation></semantics></math>
+is linearly independent; such a family is called a <em>circuit</em>. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\geq2</annotation></semantics></math>,
+the edge vectors of its zonotope recover the generators up to sign and
+permutation. Indeed, one exposes an edge parallel to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding="application/x-tex">g_i</annotation></semantics></math>
+by a functional orthogonal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding="application/x-tex">g_i</annotation></semantics></math>
+but to no other generator. Conversely every edge is obtained in this
+way, as distinct generators are not parallel. Thus the absolute
+coefficients of the single relation among the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding="application/x-tex">g_i</annotation></semantics></math>,
+up to a common factor and permutation, are invariants of the affine
+type. In particular the direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,1,2)</annotation></semantics></math>
+gives a tile not affinely equivalent to the equal-weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>3</mn></msub><annotation encoding="application/x-tex">A_3</annotation></semantics></math>
+cell.</p>
+<p>In dimension three the parallelohedra of rhombic-dodecahedral type
+are precisely the zonotopes with four generating directions in general
+position: the four edge zones give the four segments, and no three of
+their directions are coplanar [<a href="#ref-bell">2, §1.4, Proposition
+1.59 and its construction</a>]. Thus the theorem covers this entire
+type. It does not settle the elongated-dodecahedral and
+truncated-octahedral types in general, or the conjecture for all
+parallelohedra.</p>
+<p>The proof counts lattice points before projecting them. If two labels
+differ in several coordinates by one step, with at least one increase
+and one decrease, their projected points have unit distance, regardless
+of the lengths of the generators. Hence a set avoiding unit distance can
+use only coordinatewise comparable labels in any small lattice cube. The
+neighboring labels form chains, and adding the binary cube to a chain
+has an exactly computable cost.</p>
+<h2 id="sec:foot">2. Counting the binary footprints</h2>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>d</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=d+1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">C=\{0,1\}^m</annotation></semantics></math>.
+Define a graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>m</mi></msub><annotation encoding="application/x-tex">D_m</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℤ</mi><mi>m</mi></msup><annotation encoding="application/x-tex">\mathbb Z^m</annotation></semantics></math>
+by joining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">y-x\in\{-1,0,1\}^m</annotation></semantics></math>
+has both signs. Call distinct lattice points <em>close</em> if their
+maximum coordinate difference in absolute value is at most one. A close
+pair in an independent set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>m</mi></msub><annotation encoding="application/x-tex">D_m</annotation></semantics></math>
+is comparable in the coordinatewise partial order. The
+<em>footprint</em> at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is the finite set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x+C</annotation></semantics></math>,
+not the solid cube.</p>
+<div id="lem:foot" class="lemma">
+<p><strong>Lemma 2</strong>. <em>For a finite independent set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>m</mi></msub><annotation encoding="application/x-tex">D_m</annotation></semantics></math>,
+each connected component of its graph of close pairs is a chain. In its
+increasing order every consecutive pair is close. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+be the number of components, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>e</mi></msub><annotation encoding="application/x-tex">h_e</annotation></semantics></math>
+count the coordinates changed in a consecutive step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+of one of these chains. Then
+<span id="eq:foot" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mi>e</mi></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><msub><mi>h</mi><mi>e</mi></msub></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:foot}
+ |S+C|=2^{m-1}(|S|+c)+
+       \sum_e\bigl(2^{m-1}-2^{m-h_e}\bigr).</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|S+C|\geq 2^{m-1}|S|</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> All lower close neighbors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+belong to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x-C</annotation></semantics></math>.
+Two of them are close to each other, hence comparable. If this list is
+nonempty it has a largest member
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(x)</annotation></semantics></math>.
+The upper close neighbors likewise have a smallest member
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(x)</annotation></semantics></math>
+whenever the list is nonempty. These choices are reciprocal: if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=s(x)</annotation></semantics></math>,
+a lower close neighbor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+larger than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+would lie strictly between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+and so would be a smaller upper close neighbor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">p(z)=x</annotation></semantics></math>;
+reversing the order gives the converse. The successive pairs form
+disjoint ascending paths. Every close pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>&lt;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y&lt;x</annotation></semantics></math>
+lies on one such path: follow successors from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>;
+each successive point is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and stays close to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+until the path reaches it. These paths are therefore exactly the
+components.</p>
+<p>Insert the points of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+in increasing order of coordinate sum, breaking ties arbitrarily. A
+footprint meeting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x+C</annotation></semantics></math>
+at its insertion must come from a lower close neighbor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.
+For all such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≤</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\leq p(x)\leq x</annotation></semantics></math>.
+Coordinate by coordinate,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>⊆</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">(y+C)\cap(x+C)\ \subseteq\ (p(x)+C)\cap(x+C).</annotation></semantics></math>
+The right-hand side already occurs among the old footprints, and so is
+the entire overlap. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(x)</annotation></semantics></math>
+differ in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+coordinates this overlap has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mi>h</mi></mrow></msup><annotation encoding="application/x-tex">2^{m-h}</annotation></semantics></math>
+points. Each initial point gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>m</mi></msup><annotation encoding="application/x-tex">2^m</annotation></semantics></math>
+new points; each subsequent step gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>−</mo><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><msub><mi>h</mi><mi>e</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">2^m-2^{m-h_e}</annotation></semantics></math>.
+Summing these contributions and using that there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">|S|-c</annotation></semantics></math>
+steps gives <a href="#eq:foot" data-reference-type="eqref" data-reference="eq:foot">(1)</a>. ◻</p>
+</div>
+<figure id="fig:foot">
+<img src="figure-1.png" alt="Three two-dimensional footprints contribute four, two and three new lattice points. An oblique projection of the four-dimensional cube has twelve parallelogram facets."><figcaption>Figure 1. Left: in two dimensions an axial step shares two footprint
+points and a diagonal step shares one. Right: the sum of four centered
+segments with vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><msub><mi>e</mi><mn>2</mn></msub><mo>,</mo><msub><mi>e</mi><mn>3</mn></msub><mo>,</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><msub><mi>e</mi><mn>2</mn></msub><mo>+</mo><msub><mi>e</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">e_1,e_2,e_3,-(e_1+e_2+e_3)/2</annotation></semantics></math>.</figcaption>
+</figure>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>L</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>L</mi><msup><mo stretchy="false" form="postfix">}</mo><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">F_L=\{1,\ldots,L\}^m</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L\geq1</annotation></semantics></math>,
+the footprints of its points fit in a box of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><annotation encoding="application/x-tex">(L+1)^m</annotation></semantics></math>
+points. Lemma <a href="#lem:foot" data-reference-type="ref" data-reference="lem:foot">2</a> gives
+<span id="eq:finite" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>F</mi><mi>L</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>χ</mi><mi mathvariant="normal">f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>F</mi><mi>L</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>L</mi><mrow><mi>L</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:finite}
+ \alpha(D_m[F_L])\leq \frac{(L+1)^m}{2^{m-1}},\qquad
+ \chi_{\mathrm{f}}(D_m[F_L])\geq
+               2^{m-1}\left(\frac{L}{L+1}\right)^m .</annotation></semantics></math><span class="equation-tag">(2)</span></span>
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+denotes the largest size of an independent set; the fractional bound
+follows by summing the covering constraint over all vertices. The
+parities of the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>
+coordinates give a proper
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{m-1}</annotation></semantics></math>-coloring
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>m</mi></msub><annotation encoding="application/x-tex">D_m</annotation></semantics></math>:
+a mixed-sign step must change at least one of these coordinates. Thus
+the fractional lower bounds converge to the ordinary chromatic number,
+and the integer threshold is already attained by a finite graph whenever
+the last expression in <a href="#eq:finite" data-reference-type="eqref" data-reference="eq:finite">(2)</a> exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{m-1}-1</annotation></semantics></math>.
+The size bound is not intended to be optimal. In the case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=4</annotation></semantics></math>,
+one may take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">L=30</annotation></semantics></math>.</p>
+<h2 id="sec:transfer">3. From mixed steps to unit distances</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ker</mo><mi>π</mi><mo>=</mo><mi>ℝ</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\ker\pi=\mathbb Rh</annotation></semantics></math>.
+Changing signs of the cube coordinates, we may suppose that the entries
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+are nonnegative. Assume first that they are strictly positive. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">\delta\in\{-1,0,1\}^m</annotation></semantics></math>
+has both signs, then
+<span id="eq:boundary" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>∂</mi><mi>P</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:boundary}
+                         \pi(\delta/2)\in\partial P .</annotation></semantics></math><span class="equation-tag">(3)</span></span>
+Indeed,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\delta/2</annotation></semantics></math>
+lies in the cube, but no point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>t</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\delta/2+t h</annotation></semantics></math>
+lies in its interior: the coordinates with values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-1/2</annotation></semantics></math>
+impose opposite strict inequalities on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+Every interior point of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+has an interior lift. To see this for a nonzero point, push it a little
+farther out on its ray while remaining in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+lift that point to the closed cube, and scale the lift back. The origin
+itself has lift zero. This proves <a href="#eq:boundary" data-reference-type="eqref" data-reference="eq:boundary">(3)</a>.</p>
+<p>It follows that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x\mapsto\pi(x/2)</annotation></semantics></math>
+is a graph homomorphism from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>m</mi></msub><annotation encoding="application/x-tex">D_m</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(P)</annotation></semantics></math>.
+Points not joined by an edge may have the same image, and the whole
+image need not be discrete. Neither issue affects a coloring: any
+coloring of the finite image pulls back to one of the source, also for
+fractional colorings. Applying <a href="#eq:finite" data-reference-type="eqref" data-reference="eq:finite">(2)</a>
+and then sending
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+to infinity gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>χ</mi><mi mathvariant="normal">f</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\chi_{\mathrm{f}}^{\mathrm{fin}}(G(P))\geq2^{m-1}</annotation></semantics></math>.</p>
+<p>Now let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+be a measurable independent set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(P)</annotation></semantics></math>.
+For every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">z\in\mathbb R^d</annotation></semantics></math>
+the labels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msub><mi>F</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">x\in F_L</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>+</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">z+\pi(x/2)\in A</annotation></semantics></math>
+form an independent set, even when some image points coincide. Hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><msub><mi>F</mi><mi>L</mi></msub></mrow></munder><msub><mn>𝟏</mn><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>+</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><mi>/</mi><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{x\in F_L}\mathbf{1}_A(z+\pi(x/2))
+                 \leq (L+1)^m/2^{m-1}.</annotation></semantics></math>
+Integrate over a cube of side
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math>
+and divide by its volume. For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+the difference between the average of each translated indicator and that
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>𝟏</mn><mi>A</mi></msub><annotation encoding="application/x-tex">\mathbf{1}_A</annotation></semantics></math>
+is bounded by the relative measure of a symmetric difference of two
+cubes. This tends to zero as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+increases, uniformly in the center. There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mi>m</mi></msup><annotation encoding="application/x-tex">L^m</annotation></semantics></math>
+summands. Taking the supremum in the center and the upper limit in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>δ</mi><mo accent="true">¯</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msup><mn>2</mn><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\overline\delta(A)\leq
+                  2^{-(m-1)}(1+1/L)^m .</annotation></semantics></math>
+Now let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+increase. This proves the density upper bound in the full circuit case.
+Bachoc and coauthors also obtained density upper bounds by transferring
+discrete independence estimates [<a href="#ref-bbmp">1</a>]; the point
+here is that the same lattice graph survives every full circuit
+projection.</p>
+<h2 id="sec:tiling">4. A common tiling lattice</h2>
+<p>Identify the target with the hyperplane
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">H=\{x:\sum_i x_i=0\}</annotation></semantics></math>,
+using projection along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Λ</mi><mo>=</mo><mi>H</mi><mo>∩</mo><msup><mi>ℤ</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">\Lambda=H\cap\mathbb Z^m</annotation></semantics></math>.
+The positive coordinates of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+ensure that this identification is defined. The tiling lattice in this
+model does not depend on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.</p>
+<div id="lem:tile" class="lemma">
+<p><strong>Lemma 3</strong>. <em>The translates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">P+\lambda</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>Λ</mi></mrow><annotation encoding="application/x-tex">\lambda\in\Lambda</annotation></semantics></math>,
+cover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and have disjoint interiors.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> An interior overlap would put a nonzero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>Λ</mi></mrow><annotation encoding="application/x-tex">\lambda\in\Lambda</annotation></semantics></math>
+in the interior of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>−</mo><mi>P</mi><mo>=</mo><mn>2</mn><mi>P</mi></mrow><annotation encoding="application/x-tex">P-P=2P</annotation></semantics></math>,
+so some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mi>t</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\lambda+t h</annotation></semantics></math>
+would have all coordinates strictly between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.
+A nonzero integer vector of coordinate sum zero has both a coordinate at
+least one and a coordinate at most minus one. The two requirements on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+are incompatible.</p>
+<p>For covering, fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">y\in H</annotation></semantics></math>
+and round the coordinates of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>+</mo><mi>t</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">y+t h</annotation></semantics></math>
+to nearest integers. As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+increases, their sum rises from negative to positive. At a simultaneous
+half-integer tie, one can round each tied coordinate independently up or
+down. Every integer between the two one-sided sums is therefore
+attainable. Some choice of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+and of the tied roundings produces an integer vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+of sum zero. The difference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>+</mo><mi>t</mi><mi>h</mi><mo>−</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">y+t h-\lambda</annotation></semantics></math>
+is in the closed cube, and its projection is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">y-\lambda</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>P</mi><mo>+</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">y\in P+\lambda</annotation></semantics></math>. ◻</p>
+</div>
+<p>Boundaries matter: distance one must be avoided everywhere, not
+merely almost everywhere. Choose a vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">v\in H</annotation></semantics></math>
+not parallel to any facet. In each translate retain a point if moving it
+slightly in direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+enters that tile’s interior. The resulting half-open polytopes form a
+Borel partition: from any point, a sufficiently short positive ray lies
+in the interior of exactly one incident tile. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+for the half-open cell centered at the origin. For any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">a,b\in T</annotation></semantics></math>,
+a common small translation moves both to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>int</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\operatorname{int}P</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>∈</mo><mo>int</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a-b\in\operatorname{int}(2P)</annotation></semantics></math>.</p>
+<p>Use the half-sized tiles
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>λ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T/2+\lambda/2</annotation></semantics></math>,
+and give one color to each coset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Λ</mi><annotation encoding="application/x-tex">\Lambda</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>Λ</mi></mrow><annotation encoding="application/x-tex">\tfrac{1}{2}\Lambda</annotation></semantics></math>.
+Points in the same half-tile have distance less than one. Centers of
+different half-tiles of the same color differ by a nonzero element of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Λ</mi><annotation encoding="application/x-tex">\Lambda</annotation></semantics></math>,
+of norm at least two by Lemma <a href="#lem:tile" data-reference-type="ref" data-reference="lem:tile">3</a>. The
+difference of their offsets has norm less than one, so the two points
+have distance strictly greater than one. This proves the upper bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+for the measurable and ordinary chromatic numbers. Each color is
+periodic and occupies exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">2^{-d}</annotation></semantics></math>
+of a lattice period. This also supplies the matching density lower
+bound.</p>
+<h2 id="sec:products">5. Products and zero coordinates</h2>
+<p>If some coordinates of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+vanish, the quotient splits as the product of a full circuit quotient
+and a cube: the coordinate axes outside the support are unaffected by
+projection. If the support has size one, only a zero generator is
+discarded, and the result is a parallelotope. The unit ball of a
+maximum-metric product is precisely the product of the unit balls. Its
+periodic upper coloring and density lower bound follow by taking
+products of the color classes. To prove the bounds in the other
+direction one must also rule out independent sets that do not split as
+products.</p>
+<p>Use the auxiliary graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>m</mi></msub><annotation encoding="application/x-tex">D_m</annotation></semantics></math>
+in each full circuit factor. In an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>-dimensional
+cube factor use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℤ</mi><mi>s</mi></msup><annotation encoding="application/x-tex">\mathbb Z^s</annotation></semantics></math>
+with all close pairs joined; the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>x</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x\mapsto x/2</annotation></semantics></math>
+takes edges to unit distances in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>s</mi></msup><annotation encoding="application/x-tex">[-1/2,1/2]^s</annotation></semantics></math>.
+Independent sets there have disjoint binary footprints, of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>s</mi></msup><annotation encoding="application/x-tex">2^s</annotation></semantics></math>
+each. In the product label lattice join a pair when it is close in all
+coordinates and is an edge in at least one block. Under the product map
+the distances in every block are at most one and at least one is equal
+to one, so this is again a graph homomorphism to the unit-distance
+graph.</p>
+<p>Here is the counting step for two blocks. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>
+for their binary cubes. For each finite independent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+in the product and each lattice point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+in the second block, let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>z</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mrow><mtext mathvariant="normal">some </mtext><mspace width="0.333em"></mspace></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>S</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> has </mtext><mspace width="0.333em"></mspace></mrow><mi>z</mi><mo>∈</mo><mi>y</mi><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">B_z=\{x:\text{some }(x,y)\in S\text{ has }z\in y+C_2\}.</annotation></semantics></math>
+The set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>z</mi></msub><annotation encoding="application/x-tex">B_z</annotation></semantics></math>
+is independent in the first block, since the second coordinates of any
+two witnesses lie in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>−</mo><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">z-C_2</annotation></semantics></math>
+and differ by at most one in every coordinate. Each fiber
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>x</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S_x=\{y:(x,y)\in S\}</annotation></semantics></math>
+is independent in the second block. If the block dimensions of the
+target are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">d_1,d_2</annotation></semantics></math>,
+summing the two footprint inequalities in turn gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>×</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>∑</mo><mi>z</mi></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>B</mi><mi>z</mi></msub><mo>+</mo><msub><mi>C</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><msup><mn>2</mn><msub><mi>d</mi><mn>1</mn></msub></msup><munder><mo>∑</mo><mi>z</mi></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>B</mi><mi>z</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mn>2</mn><msub><mi>d</mi><mn>1</mn></msub></msup><munder><mo>∑</mo><mi>x</mi></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mi>x</mi></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><msup><mn>2</mn><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub></mrow></msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{split}
+ |S+(C_1\times C_2)|
+  &amp;=\sum_z |B_z+C_1|
+    \ \geq\ 2^{d_1}\sum_z|B_z|\\
+  &amp;=2^{d_1}\sum_x|S_x+C_2|
+    \ \geq\ 2^{d_1+d_2}|S|.
+ \end{split}</annotation></semantics></math> Iterating and applying the
+finite-box and averaging arguments from Sections <a href="#sec:foot" data-reference-type="ref" data-reference="sec:foot">2</a> and <a href="#sec:transfer" data-reference-type="ref" data-reference="sec:transfer">3</a> proves Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a>.</p>
+<p>More generally, suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is a product as in Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a>, of dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+is any nonempty metric space. For its own unit-distance graph we write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(Y)</annotation></semantics></math>.
+Then
+<span id="eq:prod" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>χ</mi><mi mathvariant="normal">f</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><msub><mo>×</mo><mi>∞</mi></msub><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>d</mi></msup><msubsup><mi>χ</mi><mi mathvariant="normal">f</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:prod}
+ \chi_{\mathrm{f}}^{\mathrm{fin}}(G(X\times_\infty Y))
+             =2^d\chi_{\mathrm{f}}^{\mathrm{fin}}(G(Y)).</annotation></semantics></math><span class="equation-tag">(4)</span></span>
+The argument extends the product method of [<a href="#ref-ft">5</a>] to
+these new factors. For the lower bound take a finite subset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>⊆</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">V\subseteq Y</annotation></semantics></math>
+and optimal dual fractional weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w(y)\geq0</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>:
+the sum of weights on each independent set is at most one, and their
+total is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>χ</mi><mi mathvariant="normal">f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>V</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\chi_{\mathrm{f}}(G(Y)[V])</annotation></semantics></math>.
+Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>L</mi></msub><annotation encoding="application/x-tex">F_L</annotation></semantics></math>
+in the full label lattice of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+of dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+with product binary cube
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+Lift any independent subset of the image times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>⊂</mo><msub><mi>F</mi><mi>L</mi></msub><mo>×</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">S\subset F_L\times V</annotation></semantics></math>.
+Each fiber
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>y</mi></msub><annotation encoding="application/x-tex">S_y</annotation></semantics></math>
+has footprint size at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>d</mi></msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">2^d|S_y|</annotation></semantics></math>.
+At a fixed footprint point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>-coordinates
+of the occupied fibers form an independent set, since all their
+witnessing labels lie in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>−</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">z-C</annotation></semantics></math>
+and their
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>-distances
+are at most one. Thus
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>d</mi></msup><munder><mo>∑</mo><mrow><mi>y</mi><mo>∈</mo><mi>V</mi></mrow></munder><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>S</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>M</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">2^d\sum_{y\in V} w(y)|S_y|\leq (L+1)^M .</annotation></semantics></math>
+Weight each image vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u,y)</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w(y)</annotation></semantics></math>
+times the number of labels mapping to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.
+After normalization the last inequality gives a feasible fractional dual
+of total weight at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>d</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>M</mi></msup><msub><mo>∑</mo><mrow><mi>y</mi><mo>∈</mo><mi>V</mi></mrow></msub><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2^d(L/(L+1))^M\sum_{y\in V}w(y)</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+tend to infinity and take the supremum over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.
+For the reverse inequality combine the ordinary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>-coloring
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+with a fractional coloring on the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>-projection
+of a finite vertex set. The product of two independent color classes is
+independent in the maximum metric, proving <a href="#eq:prod" data-reference-type="eqref" data-reference="eq:prod">(4)</a>.</p>
+<p>The overlap formula can be iterated for disjoint blocks. It gives no
+corresponding estimate for dependencies whose supports overlap.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>OpenAI’s GPT Astra 6.2 Max assisted with the proofs, finite checks
+and exposition. The author is responsible for the mathematical
+results.</p>
+<h2 id="references">References</h2><ol><li id="ref-bbmp"><p>C. Bachoc, T. Bellitto, P. Moustrou and A. Pêcher, <a
+href="https://doi.org/10.1007/s00454-019-00113-x">On the density of sets
+avoiding parallelohedron distance 1</a>, <em>Discrete Comput. Geom.</em>
+<strong>62</strong> (2019), 497–524.</p>
+</li><li id="ref-bell"><p>T. Bellitto, <a
+href="https://perso.lip6.fr/Thomas.Bellitto/thesis.pdf">Walks,
+transitions and geometric distances in graphs</a>, Ph.D. thesis,
+Université de Bordeaux, 2018.</p>
+</li><li id="ref-chil"><p>K. B. Chilakamarri, <a
+href="https://doi.org/10.1007/BF00181411">Unit-distance graphs in
+Minkowski metric spaces</a>, <em>Geom. Dedicata</em> <strong>37</strong>
+(1991), 345–356.</p>
+</li><li id="ref-mous"><p>P. Moustrou, <a
+href="https://theses.hal.science/tel-01677284">Geometric distance
+graphs, lattices and polytopes</a>, Ph.D. thesis, Université de
+Bordeaux, 2017.</p>
+</li><li id="ref-ft"><p>A. Tolmachev, <a
+href="https://opencombgeo.github.io/reading/fractional-max-metric-products/">Fractional
+coloring of maximum-metric products</a>, OpenCombGeo (25 December
+2026).</p>
+</li></ol><section id="citation" class="cite-panel"><h2>How to cite</h2><p class="cite-entry">Alexander Tolmachev. <em>Unit-distance avoidance in circuit zonotopes</em>. OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry, 27 December 2026. <a href="https://opencombgeo.github.io/preprints/unit-distance-circuit-zonotopes.pdf">https://opencombgeo.github.io/preprints/unit-distance-circuit-zonotopes.pdf</a></p><details class="cite-disclosure"><summary>Standalone BibTeX</summary><pre>@misc{tolmachev-2026-unit-distance-circuit-zonotopes,
+  author = {Tolmachev, Alexander},
+  title = {{Unit-distance avoidance in circuit zonotopes}},
+  year = {2026},
+  date = {2026-12-27},
+  howpublished = {{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}},
+  url = {https://opencombgeo.github.io/preprints/unit-distance-circuit-zonotopes.pdf}
+}</pre></details><h3>Project citation</h3><p class="cite-entry">Alexander Tolmachev, ed. <em>OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</em>. <a href="https://opencombgeo.github.io/">https://opencombgeo.github.io/</a></p><details class="cite-disclosure"><summary>Collection BibTeX</summary><pre>@misc{opencombgeo,
+  title = {{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}},
+  editor = {Tolmachev, Alexander},
+  year = {2026},
+  url = {https://opencombgeo.github.io/}
+}</pre></details></section></div></main></body></html>
