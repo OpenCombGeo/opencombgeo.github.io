@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{The maximum number of geometric permutations of congruent balls}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={The maximum number of geometric permutations of congruent balls},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+A line through a family of balls orders them up to reversal. We prove that four non-overlapping unit balls in three dimensions cannot admit both orders $ABCD$ and $ACDB$, resolving a conjecture of Ha, Cheong, Goaoc and Yang. Consequently the maximum number of geometric permutations of $n$ congruent balls in any dimension at least two is exactly two for every $n\ge4$. If two orders occur, they differ, after a choice of orientations, by a single adjacent interchange. The proof is computer-assisted. Starting from the known reduction to two pinned common tangents, we express all four centers in six bounded variables. A homogeneous inequality excludes a degenerating family near perpendicular, intersecting axes. An integer interval calculation covers the remaining parameter boxes. The complete verifier, including the output for every sign choice, accompanies the paper.
+\end{abstract}
+
+\section{The four-ball obstruction}
+
+A \emph{line transversal} meets every member of a family. When the members are disjoint convex bodies, an orientation of the line orders them; the order and its reverse define one \emph{geometric permutation}. We follow the convention of Ha, Cheong, Goaoc and Yang \cite{hcgy} for non-overlapping balls: their interiors are disjoint, and a line tangent to two balls at their common contact point does not induce an order. Tangency to an individual ball is allowed.
+
+Congruent balls admit very few orders. For disks, Asinowski and coauthors \cite{ahkt} obtained the bound of two from four disks onwards. Katchalski, Suri and Zhou \cite{ksz} established a constant upper bound independent of dimension. Cheong, Goaoc and Na \cite{cgn} reduced the bound to three and to two for at least nine balls. Ha, Cheong, Goaoc and Yang \cite{hcgy} showed that seven balls suffice. They identified two orders on four labels whose incompatibility would settle the remaining cases. Their Appendix B formulates the question as a real algebraic decision problem, but their algebraic computations did not decide it.
+
+\begin{theorem}\label{thm:main}
+Four non-overlapping unit balls in $\RR^3$ do not admit oriented line transversals in both orders $ABCD$ and $ACDB$.
+\end{theorem}
+
+\begin{corollary}\label{cor:orders}
+For every $d\ge2$ and $n\ge4$, the maximum number of geometric permutations of $n$ non-overlapping congruent balls in $\RR^d$ is two. Any two distinct geometric permutations of such a family can be oriented so that they differ by exactly one adjacent interchange.
+\end{corollary}
+
+The new cases of the numerical upper bound are four, five and six balls in dimensions at least three. Theorem~\ref{thm:main} is Conjecture~1 of \cite{hcgy}; their Conjecture~2 is its equivalent formulation for pinned lines. The threshold of four is necessary: three unit disks centered at the vertices of an equilateral triangle of side two allow each disk to be the middle one. The result counts orders, not individual lines, and makes no assertion for balls of varying radii.
+
+\begin{proof}[Proof of Corollary~\ref{cor:orders} from Theorem~\ref{thm:main}]
+For four balls, project each line to a three-dimensional space containing the centers, preserving the order \cite[Lemma~8]{hcgy}; a planar configuration may instead be embedded in that space. After the incompatible pair of Theorem~\ref{thm:main} and its relabelings are removed, the four-label compatibility list in \cite[Fig.~2 and proof of Theorem~1]{hcgy} leaves only $ACBD$, $ABDC$ and $BACD$ as possible alternatives to $ABCD$, up to reversal.
+
+Fix orientations of two orders on all $n$ balls. On any four labels their inversion count is therefore either at most one or at least five. Two four-element subsets sharing three labels must select the same alternative: on their common triple the first alternative gives at most one inversion and the second at least two. All four-element subsets are connected by replacements of a single label. Reversing the second order if necessary, every four-element restriction has at most one inversion. Two different inverted pairs would fit in a single four-element subset. There is thus at most one inversion altogether, which must be adjacent. Two different single adjacent interchanges of a fixed order yield orders at inversion distance two from each other; reversal replaces two by $\binom{n}{2}-2\ge4$. Thus three distinct geometric permutations cannot occur.
+
+For sharpness take disks with centers $(0,-1)$, $(0,1)$, and $(3j,0)$ for $1\le j\le n-2$. The lines $y=\pm\varepsilon x$, where $0<\varepsilon<1/(3n)$, meet every disk in a nondegenerate interval and interchange the first two in the left-to-right order (Figure~\ref{fig:orders}). Although the two disks touch, neither transversal is tangent to them there. If strictly disjoint closed balls are required, increase the two vertical distances from the origin from $1$ to any number strictly between $1$ and $\sqrt{1+\varepsilon^2}$. The same lines still meet all interiors, and the construction embeds in every higher dimension.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.90\linewidth]{figure-1.pdf}
+\caption{Two possible orders for four disks. At right, the necessary order of the four signed transverse normals of a pinned line; their overall orientation may be reversed.}\label{fig:orders}
+\end{figure}
+
+\section{Contact normals at the two lines}
+
+A family \emph{pins} a transversal if it is isolated in the space of transversals. By Lemma~10 and Theorems~13 and~14 of \cite{hcgy}, a counterexample to Theorem~\ref{thm:main} would yield one in which both lines are tangent to all four balls and each is pinned by the four but not by three of them. We use this reduction as given. The following sign rule records which transverse normals are compatible with a minimal pin.
+
+\begin{lemma}\label{lem:pin}
+Let $n_i,n_j,n_k,n_l$ be the unit vectors from a pinned line to the centers, expressed in the common oriented transverse plane, with contacts in order $i,j,k,l$. For a minimal four-ball pin all six ordered pair determinants of
+\begin{equation}\label{eq:pin}
+ n_j,\quad -n_i,\quad -n_l,\quad n_k
+\end{equation}
+are nonzero and have the same sign.
+\end{lemma}
+\begin{proof}
+Write $\xi_b$ for the contact coordinate of ball $b$. An infinitesimal transverse displacement of a line is affine in that coordinate. The four screen inequalities therefore have rows $(n_b,\xi_b n_b)$, up to a common sign or invertible change of coordinates. In a minimal pin they have no simultaneous strict solution, and any three rows are independent \cite[proof of Theorem~14]{hcgy}; see also \cite{acgr} for screen coordinates. Separation gives positive numbers $\lambda_b$ with
+\[
+ \sum_b\lambda_b n_b=0,\qquad \sum_b\lambda_b\xi_b n_b=0.
+\]
+Indeed, a nonnegative dependence must use all four rows. No two $n_b$ are parallel: projection onto their common perpendicular would force the other two projected normals to vanish, by the distinct contact coordinates and the two displayed relations. All four rows would then span a space of dimension at most two.
+
+Subtracting $\xi_l$ and $\xi_i$ times the first relation from the second puts $-n_i$ and $-n_l$ strictly inside the cone spanned by $n_j,n_k$. Write $-n_i=a n_j+b n_k$, $-n_l=e n_j+f n_k$ with all coefficients positive. Subtraction at $\xi_j$ expresses $n_i$ as a positive combination of $n_k,n_l$, whence $b/a<f/e$. This orders the two interior rays as in \eqref{eq:pin}.
+\end{proof}
+
+Orient the first line in order $ABCD$ and the second in order $ACDB$. For a stabbed triple the oriented vector from its first center to its last makes angle less than $\pi/4$ with the line \cite[Lemma~4]{hcgy}, an estimate from \cite{cgn}. The triple $A,C,D$ has the same order on both lines, so their angle $\theta$ is less than $\pi/2$. The vector from $B$ to $D$ makes angle less than $\pi/4$ with the first line, by the triple $B,C,D$, and greater than $\pi/2$ with the second. Hence
+\begin{equation}\label{eq:angle}
+ \pi/4<\theta<\pi/2,\qquad c=\cos\theta,\quad s=\sin\theta .
+\end{equation}
+
+Take the closest points of the lines to be $(0,0,\delta)$ and $(0,0,-\delta)$, where $\delta\ge0$; for intersecting lines take their intersection as the origin. Put $a_0=\cos(\theta/2)$ and $b_0=\sin(\theta/2)$. Their directed unit vectors are $(a_0,b_0,0)$ and $(a_0,-b_0,0)$. For a center $(x_i,y_i,z_i)$ let
+\[
+ u_i=b_0x_i+a_0y_i,\quad v_i=b_0x_i-a_0y_i,\qquad C_i=z_i+\delta,\quad E_i=\delta-z_i .
+\]
+In transverse coordinates the two normals are $(-v_i,-E_i)$ and $(u_i,C_i)$. Tangency and projection onto the two lines give
+\begin{equation}\label{eq:coords}
+ u_i^2+C_i^2=v_i^2+E_i^2=1,\qquad
+ X_i=u_i+cv_i,\qquad Y_i=cu_i+v_i ,
+\end{equation}
+where $X_i/s$ and $Y_i/s$ are the respective axial contact coordinates. Positivity of the dependence in each transverse plane gives $\max_i z_i\ge\delta$ and $\min_i z_i\le-\delta$. But $|z_i|\le1-\delta$, so $0\le\delta\le1/2$.
+
+\section{Six variables and their necessary inequalities}
+
+Put $k=1-\delta$. Each $z_i$ is represented by a variable $t_i\in[0,1]$ via
+\begin{equation}\label{eq:param}
+ a_i=kt_i,\quad b_i=k(1-t_i),\quad C_i=1-2a_i,\quad E_i=1-2b_i.
+\end{equation}
+Indeed, $t_i=(1-C_i)/(2k)$ and $C_i+E_i=2\delta$. Introduce independent signs $\sigma_i,\tau_i\in\{-1,1\}$ and set
+\[
+ u_i=2\sigma_i\sqrt{a_i(1-a_i)},\qquad v_i=2\tau_i\sqrt{b_i(1-b_i)}.
+\]
+Thus $c,\delta,t_A,t_B,t_C,t_D$ and $256$ sign choices cover all configurations; zeros may be represented twice.
+
+\paragraph{Pin orientation.}
+For either transverse circle use $w_i\in[-\pi,\pi]$ with $\sin(w_i/2)=\epsilon_i\sqrt{f_i}$. Use $(f,\epsilon)=(b,\tau)$ on the first circle and $(a,\sigma)$ on the second. A fixed reflection or negation of the plane has no effect on the common-sign test in Lemma~\ref{lem:pin}. If $\epsilon_i=\epsilon_j$, the weak sign of $\sin(w_j-w_i)$ is that of $\epsilon_i(f_j-f_i)$. For opposite signs, it is $\epsilon_j$ when $f_i+f_j<1$ and $-\epsilon_j$ when $f_i+f_j>1$. These follow from monotonicity on each half-circle and from $|w_i|+|w_j|=\pi$ exactly when $f_i+f_j=1$. At an endpoint a weak sign may actually be zero; a putative minimal pin has no zero pair determinant. A box can therefore be discarded as soon as the determined weak signs, corrected for the two minus signs in \eqref{eq:pin}, rule out both strict orientations.
+
+\paragraph{Separation and order.}
+In the first order every pair $i$ before $j$ satisfies
+\begin{equation}\label{eq:first}
+ X_j-X_i\ \ge\ s\sqrt{(v_i+v_j)^2+(E_i+E_j)^2}.
+\end{equation}
+The squared distance between centers is the squared axial separation plus the squared difference of transverse normals. For unit normals $p,q$, $4-\|p-q\|^2=\|p+q\|^2$, which proves \eqref{eq:first}. In the second order one obtains
+\begin{equation}\label{eq:second}
+ Y_j-Y_i\ \ge\ s\sqrt{(u_i+u_j)^2+(C_i+C_j)^2}.
+\end{equation}
+If at least one ball lies between $i$ and $j$, the triple-angle bound gives two further lower bounds for the axial separation: $\sqrt2$, since the center distance is at least two, and the length of the transverse difference. For instance, on the first line
+\[
+ X_j-X_i\ \ge\ s\max\{\sqrt2,\sqrt{(v_i-v_j)^2+(E_i-E_j)^2}\}.
+\]
+It is harmless here to weaken strict inequalities.
+
+\section{A boundary where pair tests lose their margin}
+
+When $c$ and $\delta$ both tend to zero, some separation and order bounds approach equality together. Subdividing boxes that meet this boundary does not by itself distinguish equality in the closed box from a possible interior configuration. We retain a homogeneous comparison between $c$ and $\delta$ before subdivision.
+
+Consider the sign choice, in label order $A,B,C,D$,
+\begin{equation}\label{eq:chart}
+ \sigma=(-,-,+,+),\qquad \tau=(-,+,-,+).
+\end{equation}
+Write $R_i=|u_i|$, $L_i=|v_i|$. Use, in order, the four pairs $(l,h)=(A,B),(D,C),(A,C),(D,B)$; their numbering below refers to this list, not to contact order. For the first two set $H=R_l+R_h$, $J=L_l+L_h$, and interchange $H,J$ for the last two. For each pair define, when $H,J>0$,
+\[
+ Z=z_h-z_l,\qquad D=s\sqrt{1+(Z/J)^2},\qquad p_e=\frac{Z}{HD},\quad g_e=\frac JD.
+\]
+Also put $x=z_A+z_B$, $y=z_C+z_D$, $m=z_A+z_C$, and $n=z_B+z_D$, so $x+y=m+n$.
+
+\begin{lemma}\label{lem:boundary}
+Suppose \eqref{eq:chart} holds, all $H,J$ are positive and $|p_e|<1$ for $1\le e\le4$. Then $\delta>0$ and, with $r=4p_4/g_4$,
+\begin{equation}\label{eq:radial}
+ 0<c/\delta\le r,\qquad U\le (c/\delta)V ,
+\end{equation}
+where
+\begin{align*}
+ U&=2\left(\frac{1-p_1}{1+p_1}+\frac{1-p_2}{1+p_2}
+             +\frac{1+p_3}{1-p_3}+\frac{1-p_4}{1+p_4}\right),\\
+ V&=\frac{g_1}{1+p_1}+\frac{g_2}{1+p_2}
+             +\frac{g_3}{1-p_3}-\frac{g_4}{1+p_4}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Write $T=z_l+z_h$. By subtracting squares in \eqref{eq:coords},
+\[
+ R_l-R_h=\frac{Z(T+2\delta)}{R_l+R_h},\qquad
+ L_l-L_h=\frac{Z(T-2\delta)}{L_l+L_h}.
+\]
+For the pair $A,B$ the left side of \eqref{eq:first} is $R_A-R_B+c(L_A+L_B)$ and its right side is $D|x-2\delta|$. Division by $D$ gives the first of the following inequalities. Use \eqref{eq:first} also for $C$ before $D$, and \eqref{eq:second} for $A$ before $C$ and $D$ before $B$. Substitution gives respectively
+\begin{align*}
+ |x-2\delta|&\le p_1(x+2\delta)+cg_1,&
+ |y-2\delta|&\le p_2(y+2\delta)+cg_2,\\
+ |m+2\delta|&\le p_3(m-2\delta)+cg_3,&
+ |n+2\delta|&\le-p_4(n-2\delta)-cg_4.
+\end{align*}
+The last inequality gives $cg_4\le4p_4\delta$ since $-p_4(n+2\delta)-|n+2\delta|\le0$. Both $c$ and $g_4$ are positive, so $\delta=0$ is impossible. Lower-bound $x,y$ using the negative sides of their absolute values; upper-bound $m,n$ using the positive sides of theirs. All divisors $1\pm p_e$ are positive. Adding and using $x+y=m+n$ yields $\delta U\le cV$, as claimed.
+\end{proof}
+
+This lemma is used only when its denominators are bounded away from zero. It gives a strict exclusion on boxes adjacent to a singular limit without dividing by the possibly zero lower endpoints of $c$ or $\delta$. The sign chart in this section accounts for most nodes in the certificate; the other charts need no division of this kind.
+
+\section{The finite certificate}
+
+We describe the entire computational part of the proof. The
+\href{https://opencombgeo.github.io/verification/geometric-permutations-of-congruent-balls.zip}{verification archive}
+contains the standalone source \texttt{verify.cpp}, the complete output \texttt{exact-output.txt}, their checksums, and reproduction instructions. The verifier applies the preceding necessary conditions to closed boxes; it does not sample points.
+
+\begin{lemma}\label{lem:finite}
+No choice of the eight signs and of
+\[
+ 0<c<1/\sqrt2,\qquad 0\le\delta\le1/2,\qquad (t_A,t_B,t_C,t_D)\in[0,1]^4
+\]
+satisfies the strict pin orientations, all pair and triple bounds, and the necessary condition of Lemma~\ref{lem:boundary} wherever that lemma is used.
+\end{lemma}
+\begin{proof}
+Use the integer scale $S=2^{32}$. Each interval is a closed pair of integer endpoints divided by $S$. The root box of each sign chart has endpoints as in the statement, except that the interval for $c$ is enlarged to $[0,\lceil S/\sqrt2\rceil/S]$. All additions and subtractions use endpoint bounds. Products use the four endpoint products, rounded outwards; divisions are by intervals with positive lower endpoint. For a square the lower bound is zero if its interval contains zero. Square roots use integer floor and ceiling roots. For $2\sqrt{f(1-f)}$ the minimum is attained at an endpoint and the maximum at an endpoint or at $1/2$. Signs and extrema are applied before testing an inequality. These rules enclose the corresponding expressions even when several occurrences of a variable are dependent.
+
+At a node, first check both orders in Lemma~\ref{lem:pin}. For chart \eqref{eq:chart}, use Lemma~\ref{lem:boundary} only if each $H,J$ has lower bound at least $1/4$, every $p_e$ lies strictly between $-31/32$ and $31/32$, and each $g_e$ has positive lower bound. If $r_{\mathrm{hi}}<0$ or
+\[
+ U_{\mathrm{lo}}>\max(0,r_{\mathrm{hi}})\,\max(0,V_{\mathrm{hi}}),
+\]
+the box contains no admissible point. In particular this test is sound when the box touches $c=\delta=0$: an actual witness must still have $c>0$. Finally test \eqref{eq:first}, \eqref{eq:second} and the nonconsecutive bounds for all six pairs in both orders. A pair test rejects only when the upper bound on the ordered gap is strictly less than the lower bound on its required size.
+
+If no test rejects a box, split the coordinate of greatest weighted width, with weights $(10,13,16,16,16,16)$ in the displayed order and ties resolved by first index. Split at the integer lower rounding of the midpoint. Both closed children contain that midpoint and their union is the parent. An unsplittable interval or an exceeded depth guard terminates the program with an error, not a certificate. Products of signed 64-bit endpoints are taken in signed 128-bit arithmetic, and conversions of rounded endpoints are range-checked. The program uses no floating-point operations.
+
+The completed recursion gave the following numbers of leaves: $228\,122$ by pin orientation, $420\,684$ by Lemma~\ref{lem:boundary}, and $2\,356\,785$ by a pair or triple bound. There were no undecided leaves. The $256$ roots generated $6\,010\,926$ nodes, with maximum depth $58$; indeed $2(3\,005\,591)-256=6\,010\,926$. Each leaf rules out the whole of its box, and the children cover their parent. Induction back to every root proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A counterexample gives two minimal four-ball pinnings. Equations \eqref{eq:angle}--\eqref{eq:param} put their centers in one of the compact sign charts. Lemma~\ref{lem:pin}, the separation and triple inequalities, and Lemma~\ref{lem:boundary} all hold there, contradicting Lemma~\ref{lem:finite}.
+\end{proof}
+
+\OCGAIusage
+OpenAI's GPT-6.2 Astra assisted with developing and checking the proof, implementing the interval verification and editing the exposition. The author takes responsibility for the mathematical content.
+
+\begin{thebibliography}{99}
+\bibitem{acgr} B. Aronov, O. Cheong, X. Goaoc and G. Rote. \href{https://doi.org/10.1007/s00454-010-9288-6}{Lines pinning lines}. \emph{Discrete Comput. Geom.} \textbf{45} (2011), 230--260.
+\bibitem{ahkt} A. Asinowski, M. Katchalski, A. Holmsen and H. Tverberg. \href{https://doi.org/10.1007/978-3-642-55566-4_7}{Geometric permutations of large families of translates}. In \emph{Discrete and Computational Geometry: The Goodman--Pollack Festschrift}, Algorithms and Combinatorics \textbf{25} (2003), 157--176.
+\bibitem{cgn} O. Cheong, X. Goaoc and H.-S. Na. \href{https://doi.org/10.1016/j.comgeo.2004.08.003}{Geometric permutations of disjoint unit spheres}. \emph{Comput. Geom.} \textbf{30} (2005), 253--270.
+\bibitem{hcgy} J.-S. Ha, O. Cheong, X. Goaoc and J. Yang. \href{https://doi.org/10.1016/j.comgeo.2015.12.003}{Geometric permutations of non-overlapping unit balls revisited}. \emph{Comput. Geom.} \textbf{53} (2016), 36--50.
+\bibitem{ksz} M. Katchalski, S. Suri and Y. Zhou. \href{https://doi.org/10.1007/s00454-002-2828-y}{A constant bound for geometric permutations of disjoint unit balls}. \emph{Discrete Comput. Geom.} \textbf{29} (2003), 161--173.
+\end{thebibliography}
+\end{document}

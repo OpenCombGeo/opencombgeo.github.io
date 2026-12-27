@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\vol}{\operatorname{vol}_d}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Eventual inclusion monotonicity of random polytope volumes}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={Eventual inclusion monotonicity of random polytope volumes},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(F_n(K)\) denote the expected volume of the convex hull of \(n\) independent uniformly distributed points in a convex body \(K\subset\mathbb R^d\). We prove that for each dimension \(d\) there is an integer \(N_d\), independent of the body, such that \(F_n\) is strictly increasing under inclusion whenever \(n\ge N_d\). This answers a question of Rademacher from 2012. More precisely, for a positive constant \(a_d\), we have \(F_n(L)-F_n(K)\ge a_d(\vol(L)-\vol(K))\) for all convex bodies \(K\subset L\) and all \(n\ge N_d\). We give explicit constants with \(\log N_d=O(d^2\log(d+1))\). The argument compares the uniform volume gain from adding a prescribed boundary point with the smaller expected gain from adding another uniform point. It also establishes eventual inclusion monotonicity for each fixed real volume moment, including inverse moments in the opposite direction and the logarithmic moment.
+\end{abstract}
+
+\section{Introduction}
+
+The volume of a random polytope is a classical object of stochastic geometry; see, for example, the survey of B\'ar\'any~\cite{Barany}. For a convex body \(K\) and independent uniform points \(X_1,\ldots,X_n\) in \(K\), write
+\[
+ P_n(K)=\conv\{X_1,\ldots,X_n\},\qquad F_n(K)=\E\vol(P_n(K)).
+\]
+It is known that the expected volume tends to \(\vol(K)\) as the sample size increases. A different question is whether increasing the underlying convex body also increases the expected volume for a fixed sample size.
+
+For \(n=d+1\), this is Meckes's question about the expected volume of a random simplex. Rademacher~\cite{Rademacher} proved monotonicity in dimensions one and two and disproved it in dimensions at least four. The missing three-dimensional case was subsequently settled in the negative by Kunis, Reichenwallner and Reitzner~\cite{KRR}. Higher moments also need not be monotone for this sample size~\cite{RR}. Rademacher~\cite[Section 4, question (1)]{Rademacher} asked whether there is a threshold depending only on the dimension beyond which inclusion monotonicity holds for every pair of convex bodies. Beermann and Reitzner~\cite[Section 2]{BR} reiterated this open question.
+
+We answer the dimension-only threshold question affirmatively. In fact, a quantitative form of monotonicity holds.
+
+\begin{theorem}\label{thm:main}
+For every \(d\ge2\), there exist explicit constants \(a_d>0\) and \(N_d\in\mathbb N\) such that for every \(n\ge N_d\) and all convex bodies \(K\subseteq L\subset\mathbb R^d\),
+\begin{equation}\label{eq:main}
+ F_n(L)-F_n(K)\ge a_d\bigl(\vol(L)-\vol(K)\bigr).
+\end{equation}
+One may take \(a_d=\tfrac12(8192d^3)^{-d}\) and \(N_d\) as in \eqref{eq:threshold}; in particular, \(\log N_d=O(d^2\log(d+1))\).
+\end{theorem}
+
+The constants here are sufficient thresholds, not proposed optimal ones. In dimension one, the corresponding assertion follows directly from the expected range of uniform points on an interval, which is its length times \((n-1)/(n+1)\).
+
+For a boundary point \(x\in\partial K\), let
+\[
+ F_n^x(K)=\E\vol\bigl(\conv(\{x\}\cup P_{n-1}(K))\bigr).
+\]
+Our proof has two parts. First, the expected increase when a prescribed boundary point is added to the sample has order at least \(\vol(K)/n\), uniformly over all bodies and boundary points. Second, the expected increase from adding another independent uniform point is \(o(\vol(K)/n)\), uniformly over bodies in a fixed dimension. The comparison yields the required boundary inequality, and Rademacher's Crofton variation formula converts it into inclusion monotonicity.
+
+\section{A uniform gain from a boundary point}
+
+We begin with an elementary estimate for an anchored random simplex. A stronger, classical estimate follows from the Busemann random simplex inequality, as recorded by Rademacher~\cite[Lemma 9]{Rademacher}. We include a self-contained, less sharp argument to make the dimension dependence explicit.
+
+\begin{lemma}\label{lem:affine}
+If \(C\subset\mathbb R^d\) is a convex body, \(d\ge2\), and \(f:C\to\mathbb R\) is affine, then for every \(y\in C\)
+\[
+ \E |f(Y)|\ge\frac{|f(y)|}{16d},
+\]
+where \(Y\) is uniform in \(C\).
+\end{lemma}
+\begin{proof}
+Put \(M=\max_C|f|\), and assume \(M>0\). Changing the sign of \(f\) if necessary, choose \(y_*\in C\) with \(f(y_*)=M\). If the set
+\[
+ A=\{z\in C: |f(z)|\le M/(4d)\}
+\]
+has relative volume at most \(1/2\), then the expected absolute value is at least \(M/(8d)\). Otherwise the homothety \(z\mapsto (1-1/d)z+y_*/d\) sends \(A\) into \(C\) and into the region \(f\ge 3M/(4d)\). Its image has relative volume at least \((1-1/d)^d/2\ge1/8\). The claimed bound follows in this case as well.
+\end{proof}
+
+\begin{lemma}\label{lem:anchored-simplex}
+Let \(C\subset\mathbb R^d\), \(d\ge2\), be a convex body and \(x\in\mathbb R^d\) arbitrary. If \(Y_1,\ldots,Y_d\) are independent uniform points in \(C\), then
+\begin{equation}\label{eq:simplex}
+ \E\vol(\conv\{x,Y_1,\ldots,Y_d\})\ge
+ \frac{\vol(C)}{(32d^2)^d}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose \(y_1,\ldots,y_d\in C\) maximizing
+\[
+ D=|\det(y_1-x,\ldots,y_d-x)|.
+\]
+This maximum is positive since \(C\) is full-dimensional. Cramer's rule, together with the maximality of \(D\), implies that each coefficient in the expansion of \(z-x\), \(z\in C\), in the basis \((y_i-x)_{i=1}^d\) has absolute value at most one. Hence \(\vol(C)\le2^d D\).
+
+When every column but one is fixed, the determinant of the \(d\) vectors \(Y_i-x\) is an affine function of the remaining point. Applying Lemma~\ref{lem:affine} repeatedly, and replacing these points one at a time by the chosen \(y_i\), gives
+\[
+ \E|\det(Y_1-x,\ldots,Y_d-x)|\ge\frac{D}{(16d)^d}.
+\]
+Divide by \(d!\), and use \(D\ge2^{-d}\vol(C)\) and \(d!\le d^d\).
+\end{proof}
+
+\begin{lemma}[Boundary increment]\label{lem:boundary}
+Put \(b_d=(8192d^3)^{-d}\). For every convex body \(K\subset\mathbb R^d\), every \(x\in\partial K\), and every \(n\ge2d\),
+\begin{equation}\label{eq:anchor}
+ F_n^x(K)-F_{n-1}(K)\ge \frac{b_d}{n}\vol(K).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(t(z)\) be the nonnegative height on \(K\) measured from a supporting hyperplane at \(x\), so that \(t(x)=0\). Choose \(h>0\) such that the cap
+\[
+ C=K\cap\{z:t(z)\le h\}
+\]
+has volume \(d\vol(K)/n\). Such a cap exists by continuity of its volume as a function of height. Let \(x'\in K\) satisfy \(t(x')=h\). Define
+\[
+ C_0=K\cap\{z:t(z)\le h/(2d)\},
+ \qquad
+ C'=(1-1/d)C+x'/d.
+\]
+Both sets lie in \(C\). They are disjoint, since every point of \(C'\) has height at least \(h/d\). Moreover, \(\vol(C')\ge\vol(C)/4=d\vol(K)/(4n)\).
+
+Consider the event that exactly \(d\) of the \(n-1\) independent samples lie in \(C'\), and all other samples avoid \(C_0\cup C'\). With \(p=\vol(C')/\vol(K)\) and \(q=\vol(C_0)/\vol(K)\), its probability is
+\begin{equation}\label{eq:event}
+ \binom{n-1}{d}p^d(1-p-q)^{n-1-d}
+ \ge (8e^2)^{-d}.
+\end{equation}
+Indeed, \(p\ge d/(4n)\), \(p+q\le d/n\), and \(n\ge2d\) imply that \(\binom{n-1}{d}\ge(n/(2d))^d\) and \((1-d/n)^n\ge e^{-2d}\).
+
+On this event, the original hull avoids \(C_0\). Conditional on the indices of the \(d\) points \(Y_i\) in \(C'\), these points are independent and uniform in \(C'\). The enlarged hull contains the simplex \(S=\conv\{x,Y_1,\ldots,Y_d\}\). Its homothetic copy with center \(x\) and ratio \(1/(2d)\) lies entirely in \(C_0\), so its volume is a lower bound for the gain. Figure~\ref{fig:cap} illustrates this construction.
+
+By \eqref{eq:simplex} and \eqref{eq:event}, the expected gain is at least
+\[
+ (8e^2)^{-d}(2d)^{-d}\frac{\vol(C')}{(32d^2)^d}
+ \ge \frac{d}{4}(512e^2d^3)^{-d}\frac{\vol(K)}{n}
+ \ge \frac{b_d\vol(K)}{n}.
+\]
+This proves the assertion, including when \(x\) lies in the relative interior of a flat facet.
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.72\textwidth]{figure-1.pdf}
+ \caption{The shallow cap \(C_0\) contains no original sample points. The simplex with vertex \(x\) and the sampled points in \(C'\) contributes its scaled copy inside \(C_0\) to the enlarged hull.}
+ \label{fig:cap}
+\end{figure}
+
+\section{A uniform upper bound for the random increment}
+
+The following inequality uses only Carath\'eodory's theorem and sampling without replacement; it will be useful because the missing volume at half the sample size tends uniformly to zero.
+
+\begin{lemma}[Deletion comparison]\label{lem:deletion}
+For every \(n\ge2\) and \(m=\lfloor n/2\rfloor\),
+\begin{equation}\label{eq:deletion}
+ n\bigl(F_n(K)-F_{n-1}(K)\bigr)
+ \le2(d+1)\bigl(\vol(K)-F_m(K)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a realization of \(n\) points. Write \(P=P_n(K)\), and let \(P^{(-i)}\) be the hull after deletion of the point indexed by \(i\). For \(y\in K\) define the set of essential indices
+\[
+ I_y=\{i:y\in P\setminus P^{(-i)}\}.
+\]
+If \(y\in P\), Carath\'eodory's theorem gives a subset of at most \(d+1\) sample indices whose hull contains \(y\); every index in \(I_y\) must belong to this subset. Thus \(|I_y|\le d+1\).
+
+Choose a uniformly random \(m\)-subset \(J\) of all \(n\) indices and denote its hull by \(P_J\). If \(I_y\ne\varnothing\), the probability of omitting any fixed index in \(I_y\) is \(1-m/n\ge1/2\). On that event \(y\notin P_J\). We conclude, also when \(I_y\) is empty, that
+\[
+ |I_y|\le 2(d+1)\Prob_J(y\notin P_J).
+\]
+Integrating over \(y\in K\) bounds the sum of the \(n\) volume losses on deletion by \(2(d+1)\E_J\vol(K\setminus P_J)\). Taking the expectation over the original sample proves \eqref{eq:deletion}, because every deletion has the distribution of \(P_{n-1}(K)\) and \(P_J\) has the distribution of \(P_m(K)\).
+\end{proof}
+
+Uniform smallness of the missing volume is already a consequence of classical random polytope results, in particular the extremal inequality of Groemer~\cite{Groemer}. The next elementary estimate suffices to obtain explicit constants without using a sharp missing-volume asymptotic.
+
+\begin{lemma}\label{lem:missing}
+For \(0<\varepsilon<1/2\) and \(m\ge1\),
+\begin{equation}\label{eq:missing}
+ \frac{\vol(K)-F_m(K)}{\vol(K)}
+ \le 2d\varepsilon+
+ (1+4d/\varepsilon)^d
+ \exp\bigl[-m(\varepsilon/(2d))^d\bigr].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By affine normalization using John's ellipsoid, assume \(B^d\subseteq K\subseteq dB^d\), with \(B^d\) the unit ball centered at zero. This does not change the volume ratio. Let \(\mathcal N\) be a Euclidean \(\varepsilon/(2d)\)-net of the unit sphere with \(|\mathcal N|\le(1+4d/\varepsilon)^d\).
+
+Write \(h_K(u)=\max_{z\in K}\langle u,z\rangle\) for the support function. For \(u\in\mathcal N\), choose a point \(z_u\) attaining this maximum. The homothetic copy \((1-r)z_u+rK\), \(r=\varepsilon/(2d)\), lies in the cap \(\langle u,z\rangle\ge h_K(u)-\varepsilon\) and has relative volume \(r^d\). The probability that all \(m\) samples avoid this cap is at most \(\exp(-mr^d)\).
+
+If every net cap contains a sample, then \(h_{P_m}(u)\ge h_K(u)-\varepsilon\) on \(\mathcal N\). Both support functions are \(d\)-Lipschitz on the unit sphere. Consequently the inequality \(h_{P_m}\ge h_K-2\varepsilon\ge(1-2\varepsilon)h_K\) holds on the entire sphere, the latter step using \(h_K\ge1\). This shows that \(P_m\) contains \((1-2\varepsilon)K\), so its relative missing volume is at most \(2d\varepsilon\). The probability that some net cap is not hit is bounded by the second term on the right of \eqref{eq:missing}. On failure the missing volume is at most \(\vol(K)\), proving the estimate.
+\end{proof}
+
+In particular the relative deficit \((\vol(K)-F_m(K))/\vol(K)\) tends to zero uniformly over all \(d\)-dimensional convex bodies. To make the threshold explicit, set
+\begin{equation}\label{eq:threshold}
+ \begin{split}
+ \varepsilon_d&=\frac{b_d}{16d(d+1)},\\
+ M_d&=\left\lceil
+  \left(\frac{2d}{\varepsilon_d}\right)^d
+  \left[d\log\left(1+\frac{4d}{\varepsilon_d}\right)
+   +\log\left(\frac{8(d+1)}{b_d}\right)\right]
+  \right\rceil,\qquad
+ N_d=\max\{2d,2M_d\}.
+ \end{split}
+\end{equation}
+For \(n\ge N_d\), use \(m=\lfloor n/2\rfloor\) in \eqref{eq:missing}. The relative deficit is at most \(b_d/[4(d+1)]\). Lemmas~\ref{lem:boundary} and \ref{lem:deletion} now give
+\begin{equation}\label{eq:boundary-gap}
+ F_n^x(K)-F_n(K)\ge\frac{b_d\vol(K)}{2n},
+ \qquad x\in\partial K.
+\end{equation}
+The expression for \(b_d\) and \eqref{eq:threshold} give the asserted logarithmic order of growth of \(N_d\).
+
+\section{Monotonicity under inclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We use the usual Crofton variation formula~\cite[Proposition 16]{Rademacher}. Fix a convex body \(C\), a unit vector \(u\), and put \(C_t=C\cap\{z:\langle u,z\rangle\ge t\}\). Let \(A_t\) denote the \((d-1)\)-dimensional volume of the slice \(D_t=C\cap\{z:\langle u,z\rangle=t\}\). On any compact cutting interval for which \(C_t\) remains full-dimensional, the domain integral of the symmetric function \(\vol(\conv\{z_1,\ldots,z_n\})\) over \(C_t^n\) and the volume \(\vol(C_t)\) are absolutely continuous. Differentiating the integral by slicing one variable at a time, and then dividing by \(\vol(C_t)^n\), gives, almost everywhere where \(A_t>0\),
+\begin{equation}\label{eq:crofton}
+ \frac{d}{dt}F_n(C_t)=\frac{nA_t}{\vol(C_t)}
+ \left(F_n(C_t)-\frac1{A_t}\int_{D_t}F_n^x(C_t)\,dx\right).
+\end{equation}
+Here \(dx\) is \((d-1)\)-dimensional measure on the slice. Every point of \(D_t\) is a boundary point of \(C_t\). The bound \eqref{eq:boundary-gap} therefore shows that, for \(n\ge N_d\), the derivative in \eqref{eq:crofton} is at most \(-b_d A_t/2\). Since \(\frac{d}{dt}\vol(C_t)=-A_t\), integration gives the comparison \eqref{eq:main} whenever the smaller body is obtained by cutting the larger one with a half-space and has nonempty interior.
+
+For general \(K\subseteq L\), take a countable dense set of directions and intersect \(L\) successively with the corresponding supporting half-spaces of \(K\). The resulting nested bodies contain \(K\) and have intersection \(K\). Their volumes converge to \(\vol(K)>0\); the expectations \(F_n\) converge to \(F_n(K)\) by dominated convergence of the defining integrals on \(L^n\). Apply the half-space comparison at each step, sum the inequalities, and pass to the limit. This proves \eqref{eq:main} without a regularity assumption on either boundary.
+\end{proof}
+
+The proof concerns inclusion of the underlying bodies, with the sample size fixed and sufficiently large. It is not a statement about monotonicity of expected face numbers as the sample size changes, nor does it contradict the previously established counterexamples for random simplices. The lower bound in \eqref{eq:main} also gives strictness for distinct convex bodies, since proper inclusion of full-dimensional convex bodies implies a strict inequality of their volumes.
+
+\section{Power moments and the logarithmic moment}
+
+The boundary increment argument also gives eventual monotonicity of every fixed positive or negative volume moment, and of the logarithmic moment. We use the increasing functions
+\[
+ \psi_p(t)=
+ \begin{cases}
+ (t^p-1)/p, & p\ne0,\\
+ \log t, & p=0,
+ \end{cases}
+ \qquad t>0.
+\]
+Their derivatives are \(t^{p-1}\), which are positive for every real \(p\).
+
+\begin{theorem}\label{thm:moments}
+Fix \(d\ge2\) and \(p\in\mathbb R\). There exist \(N(d,p)\) and \(a(d,p)>0\) such that for every \(n\ge N(d,p)\) and all convex bodies \(K\subseteq L\subset\mathbb R^d\), the expectations below are finite and satisfy
+\begin{equation}\label{eq:moments}
+ \E\psi_p(\vol(P_n(L)))-\E\psi_p(\vol(P_n(K)))
+ \ge a(d,p)\bigl(\psi_p(\vol(L))-\psi_p(\vol(K))\bigr).
+\end{equation}
+The threshold and the positive lower constant can be chosen uniformly for \(p\) in any fixed compact interval of \(\mathbb R\).
+\end{theorem}
+
+For \(p>0\), this means that the positive moment of volume is increasing under inclusion. For \(p<0\), the corresponding inverse-volume moment is decreasing. The case \(p=0\) is the inclusion comparison for expected logarithmic volume. The threshold may depend on \(p\); we make no assertion of stochastic dominance.
+
+We need a uniform estimate on very small volumes to treat the singular functions in Theorem~\ref{thm:moments}. Set \(U_m=\vol(P_m(K))/\vol(K)\).
+
+\begin{lemma}\label{lem:small}
+For each \(q>0\), there are constants \(C_{d,q},c_d>0\) such that for all sufficiently large \(m\), uniformly over all convex bodies \(K\subset\mathbb R^d\),
+\begin{equation}\label{eq:small}
+ \E\bigl[U_m^{-q}\mathbf 1_{\{U_m<1/2\}}\bigr]
+ \le C_{d,q}e^{-c_dm}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize again by \(B^d\subseteq K\subseteq dB^d\). Let \(\kappa_j\) be the volume of the \(j\)-dimensional Euclidean unit ball. Slicing the containing ball shows that a uniform point in \(K\) is within distance \(t\) of any affine hyperplane with probability at most \(D_dt\), where \(D_d=2\kappa_{d-1}d^{d-1}/\kappa_d\). The same bound holds for every proper affine subspace, by taking a hyperplane containing it.
+
+For \(d+1\) independent uniform points \(Z_0,\ldots,Z_d\), the simplex volume equals
+\[
+ \frac{1}{d!}\prod_{j=1}^d
+ \operatorname{dist}(Z_j,\operatorname{aff}\{Z_0,\ldots,Z_{j-1}\})
+\]
+almost surely. If this volume is at most \(s\vol(K)\), at least one of the \(d\) factors is at most \((d!\kappa_d d^d s)^{1/d}\). Conditioning in order on the preceding points and using the hyperplane bound shows that the probability of this event is at most \(\min\{1,E_d s^{1/d}\}\), with \(E_d=\max\{1,dD_d(d!\kappa_d d^d)^{1/d}\}\).
+
+Partition the \(m\) samples into \(r=\lfloor m/(d+1)\rfloor\) disjoint blocks of \(d+1\) points, ignoring a possible remainder. If \(U_m\le s\), every block simplex has relative volume at most \(s\). Independence gives
+\[
+ \Prob(U_m\le s)\le\min\{1,E_d s^{1/d}\}^{r}.
+\]
+Put \(s_0=(2E_d)^{-d}\). For \(r/d>q\), integration of the lower tail gives
+\[
+ \begin{split}
+ \E[U_m^{-q}\mathbf 1_{\{U_m\le s_0\}}]
+ &=s_0^{-q}\Prob(U_m\le s_0)
+   +q\int_0^{s_0}s^{-q-1}\Prob(U_m\le s)\,ds\\
+ &\le s_0^{-q}2^{-r}\left(1+\frac{q}{r/d-q}\right).
+ \end{split}
+\]
+On \(s_0<U_m<1/2\) the inverse power is bounded by \(s_0^{-q}\). The probability of \(U_m<1/2\) decays exponentially in \(m\), uniformly over \(K\), by the net argument of Lemma~\ref{lem:missing} with \(\varepsilon=1/(8d)\): success in hitting all the net caps implies \(U_m\ge3/4\). Combining the two estimates proves \eqref{eq:small}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moments}]
+Fix \(K\), a boundary point \(x\), and normalize all hull volumes by \(\vol(K)\). Let \(U\) be the normalized volume of the hull of \(n-1\) independent uniform points, and let \(V\) and \(W\) be the new volumes after adding an independent uniform point and \(x\), respectively. Thus \(U\le V,W\le1\).
+
+Write
+\[
+ \ell_p=\min\{1,2^{1-p}\},\qquad u_p=\max\{1,2^{1-p}\}.
+\]
+On \(\{U\ge1/2\}\) the derivative of \(\psi_p\) lies between \(\ell_p\) and \(u_p\) throughout the relevant range. Lemma~\ref{lem:boundary} gives \(\E(W-U)\ge b_d/n\), and \(0\le W-U\le1\). Since \(\Prob(U<1/2)\) is exponentially small, for all sufficiently large \(n\)
+\[
+ \E[\psi_p(W)-\psi_p(U)]\ge\frac{\ell_p b_d}{2n}.
+\]
+The increment is nonnegative on the exceptional event \(\{U<1/2\}\), which justifies discarding that event in the lower bound.
+
+For the increment from the uniform point, the mean value theorem bounds it on \(\{U\ge1/2\}\) by \(u_p(V-U)\). On the exceptional event it is at most \(\psi_p(1)-\psi_p(U)\). For \(p>0\) this latter quantity is bounded; for inverse powers and the logarithm its expected contribution is exponentially small by Lemma~\ref{lem:small}. More generally, over a compact interval of parameters \(p\), one can fix a sufficiently large \(q>0\) and use
+\[
+ \psi_p(1)-\psi_p(U)=\int_U^1 t^{p-1}\,dt
+ \le U^{-q}/q.
+\]
+It follows from Lemmas~\ref{lem:deletion} and \ref{lem:missing} that \(\E[\psi_p(V)-\psi_p(U)]=o(1/n)\), uniformly over \(K\) in fixed dimension and over \(p\) in compact intervals. Thus, for all sufficiently large \(n\), the anchored expectation minus the unanchored expectation, in normalized volumes, is at least \(\ell_p b_d/(4n)\).
+
+For the original volumes, the same difference is at least \(\ell_p b_d\vol(K)^p/(4n)\), since \(\psi_p(Ta)-\psi_p(Tb)=T^p(\psi_p(a)-\psi_p(b))\), also for \(p=0\).
+
+Finally apply the half-space variation argument in \eqref{eq:crofton} with the symmetric integrand \(\psi_p(\vol(\conv\{z_1,\ldots,z_n\}))\) in place of volume. For \(p\le0\) this function can be unbounded, but it is integrable on \(C^n\) for sufficiently large \(n\) by Lemma~\ref{lem:small}. The domain integral over \(C_t^n\) is absolutely continuous: partition tuples according to the index attaining the minimum height (ties have measure zero), and apply Fubini to that height. This yields exactly the same boundary derivative almost everywhere, with the respective anchored and unanchored transformed expectations. All the anchored integrals are finite since the hull with a fixed point contains the hull of the other \(n-1\) samples.
+
+The derivative is at most \(-\ell_p b_d A_t\vol(C_t)^{p-1}/4\). Integration, using \(\frac{d}{dt}\psi_p(\vol(C_t))=-A_t\vol(C_t)^{p-1}\), proves \eqref{eq:moments} for a half-space cut with \(a(d,p)=\ell_p b_d/4\). The same nested supporting half-spaces and dominated convergence as in the proof of Theorem~\ref{thm:main} give the result for general inclusion. In the singular cases, domination follows from integrability on the initial body \(L^n\). All bounds are uniform on compact parameter intervals as asserted.
+\end{proof}
+
+
+\OCGAIusage
+OpenAI's GPT-6.2 Astra was used in developing the argument, checking the proofs, and preparing the manuscript. The mathematical claims are stated with their precise hypotheses and with attribution to the earlier results.
+
+\begin{thebibliography}{99}
+\bibitem{Barany}
+I.~B\'ar\'any, Random points and lattice points in convex bodies, \emph{Bull. Amer. Math. Soc.} \textbf{45} (2008), 339--365.
+\href{https://doi.org/10.1090/S0273-0979-08-01210-X}{DOI}.
+\bibitem{BR}
+M.~Beermann and M.~Reitzner, Monotonicity of functionals of random polytopes, in \emph{Discrete Geometry and Convexity: In Honour of Imre B\'ar\'any}, Alfred R\'enyi Institute of Mathematics, Budapest, 2017, 23--28.
+\href{https://arxiv.org/abs/1706.08342}{arXiv:1706.08342}.
+\bibitem{Groemer}
+H.~Groemer, On the mean value of the volume of a random polytope in a convex set, \emph{Arch. Math.} \textbf{25} (1974), 86--90.
+\href{https://doi.org/10.1007/BF01238645}{DOI}.
+\bibitem{KRR}
+S.~Kunis, B.~Reichenwallner and M.~Reitzner, Random approximation of convex bodies: monotonicity of the volumes of random tetrahedra, \emph{Discrete Comput. Geom.} \textbf{59} (2018), 1--10.
+\href{https://doi.org/10.1007/s00454-017-9914-7}{DOI}.
+\bibitem{Rademacher}
+L.~Rademacher, On the monotonicity of the expected volume of a random simplex, \emph{Mathematika} \textbf{58} (2012), 77--91.
+\href{https://doi.org/10.1112/S0025579311002063}{DOI}.
+\bibitem{RR}
+B.~Reichenwallner and M.~Reitzner, On the monotonicity of the moments of volumes of random simplices, \emph{Mathematika} \textbf{62} (2016), 949--958.
+\href{https://arxiv.org/abs/1601.07295}{arXiv:1601.07295}.
+\end{thebibliography}
+\end{document}
