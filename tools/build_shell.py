@@ -102,7 +102,28 @@ cards=[c for c in cards if 'historical_of' not in c]
 if not cards:raise ValueError('Supply at least one approved card')
 if not (set(ADDITIONAL_MEMBERSHIPS)|set(PRIMARY_OVERRIDES)).issubset(seen):raise ValueError('Topic membership references an unselected slug')
 if changed_notes is not None and not changed_notes.issubset(seen):raise ValueError('Changed slug outside selection')
-cards.sort(key=lambda c:(-c['day'].toordinal(),c['title'].casefold()))
+# Keep the scholarly date separate from the order in which the public catalogue
+# received a manuscript. A batch has one rank, stable across subsequent edits.
+# New slugs must be explicitly named in the current release's changed-notes
+# set; they all receive the next rank. Atomic replacement also protects a
+# hard-linked previous staging snapshot.
+publication_path=ROOT/'tools/publication_order.json'
+publication=json.loads(publication_path.read_text(encoding='utf-8'))
+ranks=publication.get('batch_by_slug',{})
+if publication.get('schema')!=1 or not isinstance(ranks,dict) or any(not re.fullmatch(r'[a-z0-9-]+',k) or type(v) is not int or v<1 for k,v in ranks.items()):
+    raise ValueError('Invalid publication order registry')
+missing={c['slug'] for c in cards}-set(ranks)
+if missing:
+    if changed_notes is None or not missing.issubset(changed_notes):
+        raise ValueError('New publication ranks require an explicit release batch')
+    batch=max(ranks.values(),default=0)+1
+    ranks.update({slug:batch for slug in sorted(missing)})
+    pending=publication_path.with_suffix('.json.tmp')
+    pending.write_text(json.dumps(publication,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+    pending.replace(publication_path)
+for c in cards:c['publication_batch']=ranks[c['slug']]
+def newest_key(c):return (-c['day'].toordinal(),-c['publication_batch'],c['title'].casefold(),c['slug'])
+cards.sort(key=newest_key)
 
 # The presentation is shared by the public catalogue and result overviews.
 # Manuscript HTML, PDFs, TeX, figures and reproducibility archives are never rewritten.
@@ -181,7 +202,7 @@ def dat(c):
     if len(c['all_topics'])>1:
         terms+=' '+' '.join(area_label(ar) for ar in c['all_topics'][1:])
         extra=' data-topics="'+e(json.dumps(c['all_topics'],ensure_ascii=False,separators=(',',':')))+'"'
-    return f'data-entry data-title="{e(c["title"])}" data-area="{e(c["area"])}" data-date="{e(c["date"])}" data-significance="{c.get("significance","")}" data-package="{int(bool(c["archive_link"]))}" data-search="{e(terms)}"'+extra
+    return f'data-entry data-title="{e(c["title"])}" data-area="{e(c["area"])}" data-date="{e(c["date"])}" data-publication-batch="{c["publication_batch"]}" data-significance="{c.get("significance","")}" data-package="{int(bool(c["archive_link"]))}" data-search="{e(terms)}"'+extra
 def layout(route,title,content,slug=None):
     prefix='../../' if slug else ('../' if route else './')
     path='notes/'+slug+'/' if slug else route+('/'if route else '')
@@ -215,7 +236,7 @@ def section_heading(id,label,more,url):
 def home():
     prefix='./'
     topic_links=''.join(f'<a class="folio-topic" href="{e(area_url(prefix,area))}"><h3>{e(area_label(area))}</h3><p>{e(DESCRIPTIONS.get(area,area))}</p><span>View results</span></a>'for area in PRIMARY_AREAS if area in members)
-    rank=sorted((c for c in cards if 'significance'in c),key=lambda c:(-c['significance'],-c['day'].toordinal(),c['title'].casefold()))[:5]
+    rank=sorted((c for c in cards if 'significance'in c),key=lambda c:(-c['significance'],*newest_key(c)))[:5]
     ranked=''.join(f'<li data-result-id="{c["slug"]}" data-significance="{c["significance"]}"><div><span class="home-topic">{e(area_label(c["area"]))}</span><h3>{math_a(note(prefix,c)+"#main-result",c["title"])}</h3></div><span class="home-significance">Significance <strong>{c["significance"]}/5</strong></span></li>'for c in rank)
     fresh=''.join(f'<li data-article-date="{c["date"]}"><div><p class="home-paper-meta"><span class="home-topic">{e(area_label(c["area"]))}</span>{time(c)}</p><h3>{math_a(location(prefix,c,"reader"),c["title"])}</h3></div><a class="pill" href="{e(location(prefix,c,"pdf"))}" aria-label="PDF: {e(c['title'])}">PDF</a></li>'for c in cards[:5])
     return f'''<section class="home-thesis" aria-labelledby="home-title"><h1 id="home-title"><span class="home-brand">OpenCombGeo:</span> AI-Assisted Mathematical<br class="home-break"> Research in Combinatorial Geometry</h1><p class="home-byline">Directed and curated by {a('./about/#author-title','Alexander Tolmachev')} · <span data-result-count>{COUNT} research results</span></p><p class="home-lead">{LEAD1}<br class="home-lead-break"> {LEAD2}</p><div class="link-buttons">{action('./results/','Browse results',True)} {action('./preprints/','Read preprints')}</div></section>
@@ -242,7 +263,7 @@ def empty():
 def count():
     return f'<p id="visible-count" class="quiet" aria-live="polite">{COUNT} research results</p>'
 def results():
-    return f'''<section class="hero"><p class="eyebrow">OpenCombGeo</p><h1>Research results</h1><p class="lead">Questions from the literature, precise answers, and evidence you can check. The focus is partitions into parts of smaller diameter, diameter graphs, Borsuk’s problem, and closely related questions.</p><div class="hero-links">{a('#catalog','Browse results')} {a('../preprints/','Browse preprints')}</div></section><section id="catalog" class="catalog" aria-labelledby="catalog-title"><div class="section-top"><div><p class="eyebrow">Research index</p><h2 id="catalog-title">Research results</h2></div>{count()}</div><div id="catalogue-tools">{controls(True)}</div><p class="quiet">{a('../about/#significance','How significance is rated')}</p><div id="results" class="card-list">{''.join(result_card(c) for c in cards)}</div>{empty()}<noscript><p>All entries are shown in date order. Enable JavaScript to search, filter, or change the order.</p></noscript></section><p class="return-row" id="about"><a href="../about/">About the project and how to read the catalogue</a></p>'''
+    return f'''<section class="hero"><p class="eyebrow">OpenCombGeo</p><h1>Research results</h1><p class="lead">Questions from the literature, precise answers, and evidence you can check. The focus is partitions into parts of smaller diameter, diameter graphs, Borsuk’s problem, and closely related questions.</p><div class="hero-links">{a('#catalog','Browse results')} {a('../preprints/','Browse preprints')}</div></section><section id="catalog" class="catalog" aria-labelledby="catalog-title"><div class="section-top"><div><p class="eyebrow">Research index</p><h2 id="catalog-title">Research results</h2></div>{count()}</div><div id="catalogue-tools">{controls(True)}</div><p class="quiet">{a('../about/#significance','How significance is rated')}</p><div id="results" class="card-list">{''.join(result_card(c) for c in cards)}</div>{empty()}<noscript><p>All entries are shown by result date and, within each date, by publication batch. Enable JavaScript to search, filter, or change the order.</p></noscript></section><p class="return-row" id="about"><a href="../about/">About the project and how to read the catalogue</a></p>'''
 def themed_catalog(is_library):
     h='Reading library' if is_library else 'Preprints'
     default='Research manuscripts, grouped by subject. Each topic keeps PDF manuscripts and HTML proof notes together. Manuscript sources stay in the GitHub repository.' if is_library else 'Research manuscripts. Search by title, subject, or keyword. For proof notes and supporting materials, browse the separate reading library.'

@@ -17,8 +17,10 @@
         const xx=x.dataset.significance,yy=y.dataset.significance, diff=(yy===''?-1:Number(yy))-(xx===''?-1:Number(xx));
         if(diff)return diff;
       }
-      const cmp=x.dataset.date.localeCompare(y.dataset.date)*(s.value==='oldest'?1:-1);
-      return cmp||x.dataset.title.localeCompare(y.dataset.title);
+      const direction=s.value==='oldest'?1:-1;
+      const cmp=x.dataset.date.localeCompare(y.dataset.date)*direction;
+      const batch=(Number(x.dataset.publicationBatch||0)-Number(y.dataset.publicationBatch||0))*direction;
+      return cmp||batch||x.dataset.title.localeCompare(y.dataset.title)||x.id.localeCompare(y.id);
     }
     let previous='';
     function refresh(updateURL=false){
