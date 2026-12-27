@@ -1,0 +1,949 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2026-12-27"><title>Common generators for nearby convex hulls</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/common-generators-for-nearby-convex-hulls/">Result overview</a><a href="../../results/">All results</a><a href="../../preprints/common-generators-for-nearby-convex-hulls.pdf">PDF</a><a href="#main-result">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Common generators for nearby convex hulls</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">27 December 2026</p><div class="abstract" id="abstract"><p class="abstract-title">Abstract</p><p>Two polygons can be close in Hausdorff distance even when their
+vertices are not. We ask how well several such hulls can be described by
+actual vertices which lie near a vertex of every member of the family.
+For sets in a Hilbert ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>,
+the sharp worst-case error is asymptotic to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>R</mi><mn>2</mn></msup><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">(R^2\delta)^{1/3}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+is the greatest distance between their hulls. Two staggered grids on a
+parabola attain the leading constant. Higher-dimensional grids give the
+sharp order for arbitrary norms and the transition between the
+dimension-dependent and dimension-free bounds in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>p</mi></msub><annotation encoding="application/x-tex">\ell_p</annotation></semantics></math>.
+In a Banach space the error tends uniformly to zero if and only if the
+space is superreflexive; two finite clouds suffice to test this. We
+deduce the equivalences concerning uniform dentability and uniform
+smoothability asked for by Tingley, and determine the sharp order of the
+depth of a narrow slice inside a prescribed cap.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="vertices-that-describe-the-same-shape">1. Vertices that describe
+the same shape</h2>
+<p>The vertices of a square do not record a point halfway along its
+upper edge. Raising that point slightly makes it a vertex of a nearby
+pentagon, without bringing it close to a vertex of the square. A useful
+comparison must therefore allow some vertices to be discarded. We
+require that those retained still approximate the whole shape.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>P</mi><mi>M</mi></msub></mrow><annotation encoding="application/x-tex">P_1,\ldots,P_M</annotation></semantics></math>
+be nonempty finite point sets in a real normed space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+all in a ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R&gt;0</annotation></semantics></math>.
+Translate its center to zero. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>i</mi></msub><mo>=</mo><mo>conv</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">K_i=\operatorname{conv}P_i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mo>⋃</mo><mi>i</mi></msub><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">W=\bigcup_iP_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo>conv</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">K=\operatorname{conv}W</annotation></semantics></math>.
+For the Hausdorff distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>H</mi></msub><annotation encoding="application/x-tex">d_H</annotation></semantics></math>,
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><munder><mo>max</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msub><mi>d</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>i</mi></msub><mo>,</mo><msub><mi>K</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>max</mo><mi>i</mi></munder><msub><mi>d</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>,</mo><msub><mi>K</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\delta=\max_{i,j}d_H(K_i,K_j)=\max_i d_H(K,K_i).</annotation></semantics></math>
+The second equality follows because distance to a convex set is convex.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r\ge0</annotation></semantics></math>
+form two sets
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>r</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>W</mi><mo>:</mo><mo>dist</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>r</mi><mspace width="0.222em"></mspace><mrow><mtext mathvariant="normal">for all </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mi>r</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mo>vert</mo><mi>K</mi><mo>:</mo><mo>dist</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mo>vert</mo><msub><mi>K</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>r</mi><mspace width="0.222em"></mspace><mrow><mtext mathvariant="normal">for all </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S_r=\{x\in W:\operatorname{dist}(x,P_i)\le r\ \text{for all }i\},\qquad
+ V_r=\{x\in\operatorname{vert}K:\operatorname{dist}(x,\operatorname{vert}K_i)\le r\ \text{for all }i\}.</annotation></semantics></math>
+Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mo>*</mo></msub><annotation encoding="application/x-tex">e_*</annotation></semantics></math>
+to be the least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><mo>conv</mo><msub><mi>S</mi><mi>r</mi></msub><mo>+</mo><mi>r</mi><msub><mi>B</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">K\subset\operatorname{conv}S_r+rB_X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><mo>conv</mo><msub><mi>V</mi><mi>r</mi></msub><mo>+</mo><mi>r</mi><msub><mi>B</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">K\subset\operatorname{conv}V_r+rB_X</annotation></semantics></math>,
+respectively. The hull of the empty set is empty. The minima exist by
+finiteness, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≤</mo><msub><mi>e</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">e\le e_*</annotation></semantics></math>.
+The points being matched are input points, not centers placed between
+two clouds. When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta=0</annotation></semantics></math>,
+all vertices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+belong to every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math>,
+the finite form of Milman’s converse to the Krein–Milman theorem.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R=1</annotation></semantics></math>
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega_X(t)</annotation></semantics></math>
+for the supremum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+over all such families with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\delta\le t</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Ω</mi><mi>X</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega_X^*(t)</annotation></semantics></math>
+for the analogous supremum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mo>*</mo></msub><annotation encoding="application/x-tex">e_*</annotation></semantics></math>.
+The number of points and the number of clouds are unrestricted.</p>
+<span id="main-result"></span><div id="thm:main" class="theorem">
+<p><strong>Theorem 1</strong>. <em>In any real Hilbert space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+of dimension at least two,
+<span id="eq:hilbert" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>t</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><mrow><msub><mi>Ω</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>t</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><mrow><msubsup><mi>Ω</mi><mi>H</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup></mfrac><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:hilbert}
+ \lim_{t\downarrow0}\frac{\Omega_H(t)}{t^{1/3}}
+ =\lim_{t\downarrow0}\frac{\Omega_H^*(t)}{t^{1/3}}=1.</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+For a ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mo>*</mo></msub><annotation encoding="application/x-tex">e_*</annotation></semantics></math>
+is at most the positive root of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>3</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mi>δ</mi><mo>+</mo><mn>2</mn><mi>R</mi><mi>δ</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">r^3=R^2\delta+2R\delta r</annotation></semantics></math>.
+The lower asymptotic in <a href="#eq:hilbert" data-reference-type="eqref" data-reference="eq:hilbert">(1)</a>
+already holds for two planar polygons.</em></p>
+</div>
+<p>The rate concerns the vertices needed to approximate the hull, not
+the Hausdorff distance between full vertex sets. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dim</mo><mi>X</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\dim X=1</annotation></semantics></math>,
+the two envelopes both equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(t,2)</annotation></semantics></math>:
+match left endpoints and right endpoints separately; two singletons give
+the reverse bound. In higher dimensions there is generally no linear
+estimate.</p>
+<p>The proof uses a supporting functional with a small convex penalty.
+It produces a vertex which is almost as high as we wish in one
+direction, and which all the individual hulls must approach in another
+direction. The two errors have different orders. A grid with alternate
+vertices assigned to different clouds shows that the balance between
+them cannot be improved.</p>
+<p>There are related qualitative results for individual vertices and for
+exposed parts of a body. Goberna, Todorov and Vera de Serio [<a href="#ref-GTV">4, Theorem 3.4</a>] proved lower semicontinuity of the
+extreme-point mapping under appropriate finite-dimensional set
+convergence. Balashov and Polovinkin [<a href="#ref-BP">2, Sections
+7–8</a>] studied exposure by containing balls and generation by their
+strongly extreme points for a different convexity operation. Robust
+vertex enumeration under perturbations of the points also has an
+established theory; separation parameters for individual vertices play
+an important role there [<a href="#ref-AKZ">1</a>]. Here only the hulls
+are assumed close. Tingley’s localized slice theorem [<a href="#ref-Tingley">11, Lemma 2.1</a>] already implies a qualitative
+upper bound in superreflexive spaces. We give that implication
+explicitly in Section 5.</p>
+<h2 id="a-support-estimate-in-two-directions">2. A support estimate in two
+directions</h2>
+<p>For a bounded set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>sup</mo><mrow><mi>z</mi><mo>∈</mo><mi>C</mi></mrow></msub><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_C(u)=\sup_{z\in C}u(z)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+is a linear functional. The following comparison keeps the norm that
+measures the error separate from the quadratic function used in the
+proof.</p>
+<div id="lem:quadratic" class="lemma">
+<p><strong>Lemma 2</strong>. <em>Suppose on the span of the points there
+is a Euclidean norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>⋅</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|\cdot|</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msqrt><mi>A</mi></msqrt><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|z\|\le |z|\le\sqrt A\|z\|</annotation></semantics></math>.
+For each unit functional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha&gt;0</annotation></semantics></math>
+there is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mo>vert</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">x\in\operatorname{vert}K</annotation></semantics></math>
+such that
+<span id="eq:trade" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>α</mi><mi>A</mi><msup><mi>R</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>max</mo><mi>i</mi></munder><mo>dist</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mo>vert</mo><msub><mi>K</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mi>δ</mi><mi>/</mi><mi>α</mi><mo>+</mo><mn>2</mn><mi>A</mi><mi>R</mi><mi>δ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:trade}
+ h_K(u)-u(x)\le\alpha A R^2,\qquad
+ \max_i\operatorname{dist}(x,\operatorname{vert}K_i)^2\le\delta/\alpha+2A R\delta .</annotation></semantics></math><span class="equation-tag">(2)</span></span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Maximize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u(z)+\alpha |z|^2</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.
+Convexity permits a maximizing vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>u</mi><mo>+</mo><mn>2</mn><mi>α</mi><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo>,</mo><mi>⋅</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">v=u+2\alpha\langle x,\cdot\rangle</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>≤</mo><mi>α</mi><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>∈</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha\|z-x\|^2\le\alpha|z-x|^2\le v(x-z)\qquad(z\in K).</annotation></semantics></math>
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>h</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(x)=h_K(v)</annotation></semantics></math>.
+For a vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>
+maximizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>i</mi></msub><annotation encoding="application/x-tex">K_i</annotation></semantics></math>
+the right side is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msub><mo stretchy="false" form="postfix">∥</mo><mo>*</mo></msub><mo>≤</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>α</mi><mi>A</mi><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta\|v\|_*\le\delta(1+2\alpha AR)</annotation></semantics></math>.
+Comparing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+with a maximizer of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+gives the first inequality in <a href="#eq:trade" data-reference-type="eqref" data-reference="eq:trade">(2)</a>. ◻</p>
+</div>
+<p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>r</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha=r/(A R^2)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+is the positive root of
+<span id="eq:cubic" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>3</mn></msup><mo>=</mo><mi>A</mi><msup><mi>R</mi><mn>2</mn></msup><mi>δ</mi><mo>+</mo><mn>2</mn><mi>A</mi><mi>R</mi><mi>δ</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:cubic}
+ r^3=A R^2\delta+2A R\delta r .</annotation></semantics></math><span class="equation-tag">(3)</span></span> For each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+of norm one, <a href="#eq:trade" data-reference-type="eqref" data-reference="eq:trade">(2)</a> supplies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msub><mi>V</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">x\in V_r</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>h</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">u(x)\ge h_K(u)-r</annotation></semantics></math>.
+Separation gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><mo>conv</mo><msub><mi>V</mi><mi>r</mi></msub><mo>+</mo><mi>r</mi><msub><mi>B</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">K\subset\operatorname{conv}V_r+rB_X</annotation></semantics></math>.
+Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A=1</annotation></semantics></math>
+proves the upper part of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a>. The same
+argument applies to the restriction of ambient functionals to the finite
+span, regardless of the dimension of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.</p>
+<h2 id="staggered-grids-and-the-dimension-transition">3. Staggered grids
+and the dimension transition</h2>
+<p>Here and below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>≍</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">F\asymp G</annotation></semantics></math>
+means two inequalities with positive absolute multiplicative constants;
+a subscript allows dependence only on the indicated parameter. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mi>D</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>sup</mo><mrow><mo>dim</mo><mi>X</mi><mo>=</mo><mi>D</mi></mrow></msub><msub><mi>Ω</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega_D(t)=\sup_{\dim X=D}\Omega_X(t)</annotation></semantics></math>
+and use the same convention for the starred envelope.</p>
+<div id="thm:dimension" class="theorem">
+<p><strong>Theorem 3</strong>. <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">D\ge2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;t\le1</annotation></semantics></math>,
+<span id="eq:dimension" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mi>D</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≍</mo><msubsup><mi>Ω</mi><mi>D</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≍</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:dimension}
+ \Omega_D(t)\asymp\Omega_D^*(t)\asymp\min\{1,(Dt)^{1/3}\}.</annotation></semantics></math><span class="equation-tag">(4)</span></span>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">D\to\infty</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>t</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Dt\to0</annotation></semantics></math>,
+then both envelopes divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">(Dt)^{1/3}</annotation></semantics></math>
+tend to one.</em></p>
+</div>
+<div id="lem:grid" class="lemma">
+<p><strong>Lemma 4</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>N</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m,N\ge1</annotation></semantics></math>
+be integers,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>a</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">h=a/N</annotation></semantics></math>.
+In
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mo>ℓ</mo><mi>p</mi><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msubsup><annotation encoding="application/x-tex">\ell_p^{m+1}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">1\le p\le\infty</annotation></semantics></math>,
+two finite vertex sets can have exactly
+<span id="eq:grid" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mfrac><msup><mi>h</mi><mn>3</mn></msup><mrow><mi>m</mi><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>e</mi><mo>=</mo><msub><mi>e</mi><mo>*</mo></msub><mo>=</mo><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:grid}
+ \delta=\frac{h^3}{ma^2},\qquad e=e_*=h .</annotation></semantics></math><span class="equation-tag">(5)</span></span>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p\ge2</annotation></semantics></math>
+the examples lie in the unit ball when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mi>m</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">a=m^{-1/p}</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">p=\infty</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Take the grid of step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>a</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>m</mi></msup><annotation encoding="application/x-tex">[-a,a]^m</annotation></semantics></math>
+and lift each node
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+to height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(z)=h(1-|z|_2^2/(ma^2))</annotation></semantics></math>.
+Assign the nodes to two sets according to the parity of the sum of their
+integer grid indices. Include all the corners of the box in both. The
+tangent plane to the strictly concave graph exposes each lifted point,
+so these points really are vertices.</p>
+<p>Every noncorner node has two neighbors in some coordinate direction,
+both in the other set. The midpoint of the lifted neighbors lies exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mn>3</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h^3/(ma^2)</annotation></semantics></math>
+below it. On the other hand, the cloud missing the central node has no
+point above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><msup><mi>h</mi><mn>3</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h-h^3/(ma^2)</annotation></semantics></math>.
+This proves the first equality of <a href="#eq:grid" data-reference-type="eqref" data-reference="eq:grid">(5)</a>. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">r&lt;h</annotation></semantics></math>
+distinct grid projections are too far apart to match. Only corners are
+shared, their hull is horizontal, and the central point has height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+Conversely this horizontal box is present for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+and the whole body is within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+of it.</p>
+<p>For finite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p\ge2</annotation></semantics></math>
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s=|z|_2^2/(ma^2)</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>p</mi></msup><mo>=</mo><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">a^p=1/m</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mi>a</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|z_i|/a\le1</annotation></semantics></math>,
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>p</mi></msup><mo>≤</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">\sum_i|z_i|^p\le s</annotation></semantics></math>.
+Also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo>≤</mo><mn>1</mn><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">f(z)^p\le1-s</annotation></semantics></math>.
+For the maximum norm all coordinates have absolute value at most
+one. ◻</p>
+</div>
+<figure id="fig:sets">
+<img src="figure-1.png" alt="Two polylines on a staggered parabolic grid have common endpoints; a binary tree illustrates alternating levels and shared terminal points."><figcaption>Figure 1. Two obstructions. On the left the grids have the same
+endpoints but no other matched vertices below the grid spacing. On the
+right each parent lies one height step above the midpoint of two points
+of the other color; only the lowest level is shared. The tree is
+schematic.</figcaption>
+</figure>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=a=1</annotation></semantics></math>
+the grid is in the Hilbert unit disk. Choosing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msup><mi>t</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">N=\lceil t^{-1/3}\rceil</annotation></semantics></math>
+proves the lower limit in <a href="#eq:hilbert" data-reference-type="eqref" data-reference="eq:hilbert">(1)</a>. For Theorem <a href="#thm:dimension" data-reference-type="ref" data-reference="thm:dimension">3</a> the symmetric form of John’s
+ellipsoid theorem [<a href="#ref-John">7</a>] gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">A=D</annotation></semantics></math>
+in <a href="#eq:cubic" data-reference-type="eqref" data-reference="eq:cubic">(3)</a>. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Dt\le1</annotation></semantics></math>
+its upper root at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R=1</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2(Dt)^{1/3}</annotation></semantics></math>;
+otherwise use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mo>*</mo></msub><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">e_*\le2</annotation></semantics></math>.
+Conversely take the maximum norm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=D-1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="prefix">⌈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">⌉</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">N=\max\{1,\lceil(mt)^{-1/3}\rceil\}</annotation></semantics></math>.
+This proves <a href="#eq:dimension" data-reference-type="eqref" data-reference="eq:dimension">(4)</a>. When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>t</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Dt\to0</annotation></semantics></math>
+the cubic root divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">(Dt)^{1/3}</annotation></semantics></math>
+tends to one, and rounding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+costs a factor tending to one. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>D</mi><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(D-1)/D\to1</annotation></semantics></math>,
+the constants match in the asserted joint limit.</p>
+<p>The lower bound in <a href="#eq:hilbert" data-reference-type="eqref" data-reference="eq:hilbert">(1)</a> persists when the two
+clouds must be negatives of each other. Indeed let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>,</mo><msub><mi>A</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">A_0,A_1</annotation></semantics></math>
+be the staggered planar clouds of Lemma <a href="#lem:grid" data-reference-type="ref" data-reference="lem:grid">4</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><msub><mi>A</mi><mi>j</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_j=A_j+(0,h)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>T</mi><mn>0</mn></msub><mo>∪</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>T</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P=T_0\cup(-T_1)</annotation></semantics></math>.
+The clouds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>−</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P,-P</annotation></semantics></math>
+have discrepancy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mn>3</mn></msup><annotation encoding="application/x-tex">h^3</annotation></semantics></math>
+by the same height and midpoint tests at the top and bottom. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">r&lt;h</annotation></semantics></math>
+only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>±</mi><mn>1</mn><mo>,</mo><mi>±</mi><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\pm1,\pm h)</annotation></semantics></math>
+match: the top and bottom groups are separated by at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">2h</annotation></semantics></math>.
+The apex of the combined hull lies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+above the rectangle on these four points. Rescaling by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">(1+4h^2)^{-1/2}</annotation></semantics></math>
+fits the example in the unit disk without changing the limiting
+coefficient. Conversely for any finite orthogonal group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+preserving a ball around zero, the sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">gP</annotation></semantics></math>
+have pairwise hull distance at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>max</mo><mi>g</mi></msub><msub><mi>d</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mn>0</mn></msub><mo>,</mo><mi>g</mi><msub><mi>K</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max_g d_H(K_0,gK_0)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>0</mn></msub><mo>=</mo><mo>conv</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">K_0=\operatorname{conv}P</annotation></semantics></math>.
+Their
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>r</mi></msub><annotation encoding="application/x-tex">V_r</annotation></semantics></math>
+is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+Thus the upper bound furnishes a symmetric family of actual orbit points
+whenever the hull is approximately symmetric.</p>
+<h2 id="power-bounds-and-two-finite-tests">4. Power bounds and two finite
+tests</h2>
+<p>Suppose the modulus of convexity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msup><mi>ϵ</mi><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">c\epsilon^q</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">q\ge2</annotation></semantics></math>:
+unit vectors at distance at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>
+have midpoint norm at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>c</mi><msup><mi>ϵ</mi><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">1-c\epsilon^q</annotation></semantics></math>.
+We recall the elementary passage to a convex penalty. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">\Phi(x)=\|x\|^q</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo stretchy="false" form="postfix">∥</mo><mo>≥</mo><mi>b</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">a=\|x\|\ge b=\|y\|</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">d=\|x-y\|</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>−</mo><mi>Φ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>c</mi><mi>′</mi><msup><mi>d</mi><mi>q</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\Phi(x)+\Phi(y)}2-\Phi\!\left(\frac{x+y}2\right)\ge c' d^q .</annotation></semantics></math>
+Indeed when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>≥</mo><mi>d</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a-b\ge d/2</annotation></semantics></math>,
+the scalar inequality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mi>q</mi></msup><mo>+</mo><msup><mi>b</mi><mi>q</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">(a^q+b^q)/2-((a+b)/2)^q\ge((a-b)/2)^q</annotation></semantics></math>
+suffices. It follows by differentiating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>−</mo><msup><mi>A</mi><mi>q</mi></msup><mo>−</mo><msup><mi>B</mi><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">((A+B)^q+(A-B)^q)/2-A^q-B^q</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>A</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">B\in[0,A]</annotation></semantics></math>.
+Otherwise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mi>a</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">b&gt;a/3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mi>/</mi><mi>a</mi><mo>−</mo><mi>y</mi><mi>/</mi><mi>b</mi><mo stretchy="false" form="postfix">∥</mo><mo>≥</mo><mi>d</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x/a-y/b\|\ge d/(2a)</annotation></semantics></math>.
+Splitting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mi>/</mi><mi>a</mi><mo>+</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>a</mi><mo>+</mo><mi>y</mi><mi>/</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x+y=(a-b)x/a+b(x/a+y/b)</annotation></semantics></math>
+lowers the midpoint norm below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m=(a+b)/2</annotation></semantics></math>
+by at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>b</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">c b(d/(2a))^q</annotation></semantics></math>.
+Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mi>q</mi></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup><mo>≥</mo><msup><mi>m</mi><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>s</mi></mrow><annotation encoding="application/x-tex">m^q-(m-s)^q\ge m^{q-1}s</annotation></semantics></math>.
+The zero case is immediate.</p>
+<p>A supporting functional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+can be chosen with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><msub><mo stretchy="false" form="postfix">∥</mo><mo>*</mo></msub><mo>≤</mo><mi>q</mi><msup><mi>R</mi><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\|g\|_*\le qR^{q-1}</annotation></semantics></math>
+on the ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>:
+multiply a norming functional by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">q\|x\|^{q-1}</annotation></semantics></math>
+and use zero at the origin. Applying its support inequality at the
+midpoint gives
+<span id="eq:deficit" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mi>q</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mi>c</mi><mi>′</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:deficit}
+ \Phi(y)-\Phi(x)-g(y-x)\ge c_0\|y-x\|^q,\qquad c_0=2c'&gt;0 .</annotation></semantics></math><span class="equation-tag">(6)</span></span>
+Maximize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>α</mi><mi>Φ</mi></mrow><annotation encoding="application/x-tex">u+\alpha\Phi</annotation></semantics></math>
+at a vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+in Lemma <a href="#lem:quadratic" data-reference-type="ref" data-reference="lem:quadratic">2</a> by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>α</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">u+\alpha g</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mi>α</mi><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mi>q</mi></msup><mo>≤</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi>q</mi><msup><mi>R</mi><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c_0\alpha\|x-y_i\|^q\le\delta(1+\alpha qR^{q-1})</annotation></semantics></math>,
+while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>α</mi><msup><mi>R</mi><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">h_K(u)-u(x)\le\alpha R^q</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>≤</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">0&lt;\delta\le R</annotation></semantics></math>
+choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><msup><mi>R</mi><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mi>/</mi><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">\alpha=R^{1-q}(\delta/R)^{1/(q+1)}</annotation></semantics></math>.
+We obtain
+<span id="eq:power" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mo>*</mo></msub><mo>≤</mo><mi>C</mi><mi>R</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mi>/</mi><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">\label{eq:power}
+ e_*\le C R(\delta/R)^{1/(q+1)}</annotation></semantics></math><span class="equation-tag">(7)</span></span> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+depending only on the power-convexity parameters.</p>
+<div id="thm:lp" class="theorem">
+<p><strong>Theorem 5</strong>. <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">D\ge2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;t\le1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>p</mi><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">2\le p&lt;\infty</annotation></semantics></math>,
+both envelopes on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mo>ℓ</mo><mi>p</mi><mi>D</mi></msubsup><annotation encoding="application/x-tex">\ell_p^D</annotation></semantics></math>
+are comparable, with constants depending only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+to
+<span id="eq:cross" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mo stretchy="false" form="prefix">{</mo><msup><mi>D</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3</mn></mrow></msup><msup><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:cross}
+ \min\{D^{(1-2/p)/3}t^{1/3},\ t^{1/(p+1)}\}.</annotation></semantics></math><span class="equation-tag">(8)</span></span>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1&lt;p\le2</annotation></semantics></math>
+both are comparable to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">t^{1/3}</annotation></semantics></math>
+uniformly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+In infinite-dimensional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>p</mi></msub><annotation encoding="application/x-tex">\ell_p</annotation></semantics></math>
+the sharp order is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">}</mo><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">t^{1/(\max\{2,p\}+1)}</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The classical moduli of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>p</mi></msub><annotation encoding="application/x-tex">L_p</annotation></semantics></math>
+have power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">q=\max\{2,p\}</annotation></semantics></math>
+[<a href="#ref-Hanner">5</a>], so <a href="#eq:power" data-reference-type="eqref" data-reference="eq:power">(7)</a>
+applies in every dimension. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p\ge2</annotation></semantics></math>,
+Euclidean comparison gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>D</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A=D^{1-2/p}</annotation></semantics></math>
+in <a href="#eq:cubic" data-reference-type="eqref" data-reference="eq:cubic">(3)</a>; this supplies the other upper
+bound when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">At\le1</annotation></semantics></math>,
+the only range where it is needed.</p>
+<p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M=D-1</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≤</mo><msup><mi>M</mi><mrow><mi>−</mi><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">t\le M^{-1-1/p}</annotation></semantics></math>,
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">m=M</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mi>m</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">a=m^{-1/p}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>m</mi><mrow><mi>−</mi><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup><mi>/</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">N=\lceil(m^{-1-1/p}/t)^{1/3}\rceil</annotation></semantics></math>
+in Lemma <a href="#lem:grid" data-reference-type="ref" data-reference="lem:grid">4</a>. The mesh
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+is at least half of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>m</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mi>p</mi></mrow></msup><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">(m^{1-2/p}t)^{1/3}</annotation></semantics></math>.
+Otherwise take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msup><mi>t</mi><mrow><mi>−</mi><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo stretchy="false" form="postfix">⌉</mo><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">m=\lceil t^{-p/(p+1)}\rceil\le M</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msup><mi>m</mi><mrow><mi>−</mi><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\delta=m^{-1-1/p}\le t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msup><mi>m</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup><mo>≥</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup><msup><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">h=m^{-1/p}\ge2^{-1/p}t^{1/(p+1)}</annotation></semantics></math>.
+This second construction works in infinite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>p</mi></msub><annotation encoding="application/x-tex">\ell_p</annotation></semantics></math>
+without restriction on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1&lt;p\le2</annotation></semantics></math>
+the planar example with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=a=1</annotation></semantics></math>
+is contained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>B</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">2B_X</annotation></semantics></math>.
+Rescaling by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+gives the matching lower bound. ◻</p>
+</div>
+<div id="thm:characterization" class="theorem">
+<p><strong>Theorem 6</strong>. <em>For a real Banach space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Ω</mi><mi>X</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Omega_X^*(t)\to0</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is superreflexive. The same equivalence holds for the weaker error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+tested only on two finite clouds, each consisting of the vertices of its
+own hull.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By the Enflo–Pisier renorming theorem [<a href="#ref-Pisier">9</a>], a superreflexive space admits an equivalent
+norm with a power-type modulus of convexity. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="postfix">∥</mo><mi>⋅</mi><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>⋅</mi><mo stretchy="false" form="postfix">∥</mo><mi>′</mi><mo>≤</mo><mi>b</mi><mo stretchy="false" form="postfix">∥</mo><mi>⋅</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">a\|\cdot\|\le\|\cdot\|'\le b\|\cdot\|</annotation></semantics></math>,
+then radii and discrepancies in the primed norm are bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">bR</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">b\delta</annotation></semantics></math>,
+respectively, while a conclusion on distances transfers back at cost
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">1/a</annotation></semantics></math>.
+Vertices do not change. Equation <a href="#eq:power" data-reference-type="eqref" data-reference="eq:power">(7)</a>
+proves sufficiency.</p>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is not superreflexive. Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub><mo>∈</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">e_0\in X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>∈</mo><msup><mi>X</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">L\in X^*</annotation></semantics></math>
+of norm one with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L(e_0)=1</annotation></semantics></math>.
+The hyperplane
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mo>ker</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">Y=\ker L</annotation></semantics></math>
+is not superreflexive: an equivalent uniformly convex norm on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+would give one on its direct sum with a real line. The projection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>↦</mo><mi>z</mi><mo>−</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">z\mapsto z-L(z)e_0</annotation></semantics></math>
+has norm at most two.</p>
+<p>Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta=1/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">m=2^n</annotation></semantics></math>.
+By James’s finite triangular-matrix theorem [<a href="#ref-James">6</a>], in the form of [<a href="#ref-Baudier">3,
+Theorem 1.2</a>], there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\ldots,x_m</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>Y</mi></msub><annotation encoding="application/x-tex">B_Y</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>f</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">f_1,\ldots,f_m</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><msup><mi>Y</mi><mo>*</mo></msup></msub><annotation encoding="application/x-tex">B_{Y^*}</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">f_k(x_j)=\theta</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">k&lt;j</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f_k(x_j)=0</annotation></semantics></math>
+otherwise. For each dyadic interval
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+in the ordered leaves let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>I</mi></msub><annotation encoding="application/x-tex">z_I</annotation></semantics></math>
+be the average of its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>j</mi></msub><annotation encoding="application/x-tex">x_j</annotation></semantics></math>.
+Distinct nodes are at distance at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta/2</annotation></semantics></math>.
+For disjoint intervals use a functional with its cut between them. For
+nested intervals cut at the middle of the larger one: it has mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta/2</annotation></semantics></math>
+and its proper descendant has mean zero or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.
+These separated dyadic averages are classical; compare [<a href="#ref-LR">8, Corollary 3.3</a>].</p>
+<p>The additional coordinate distinguishes levels without losing the
+separation. At depth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>I</mi></msub><mo>=</mo><msub><mi>z</mi><mi>I</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>l</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v_I=z_I+(1-l/n)e_0</annotation></semantics></math>.
+These points have norm at most two and are pairwise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\theta/4</annotation></semantics></math>-separated,
+by projection onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>.
+Color levels alternately and put all terminal leaves in both clouds.
+Each missing parent is within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math>
+of the other hull, because it lies exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">e_0/n</annotation></semantics></math>
+above its children’s midpoint. But at radius less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\theta/4</annotation></semantics></math>
+only the leaves match, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+separates their hull from the root by one. Rescaling by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta\le1/(2n)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">e\ge1/16</annotation></semantics></math>.
+Deleting nonvertices from both clouds leaves their hulls unchanged and
+can only increase the error. This proves necessity. ◻</p>
+</div>
+<h2 id="uniformly-deep-slices-in-prescribed-caps">5. Uniformly deep slices
+in prescribed caps</h2>
+<p>For nonempty closed bounded convex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">K\subset X</annotation></semantics></math>
+and a unit functional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>s</mi><mo>;</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>z</mi><mo>∈</mo><mi>K</mi><mo>:</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>h</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S(u,s;K)=\{z\in K:u(z)\ge h_K(u)-s\}.</annotation></semantics></math>
+Tingley [<a href="#ref-Tingley">11</a>] calls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+<em>uniformly dentable</em> if, for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon&gt;0</annotation></semantics></math>,
+every nonempty closed convex subset of the unit ball has a slice of
+diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>
+and a depth bounded below uniformly in the subset. His Corollary 1.5
+gives this property for superreflexive spaces. Immediately afterwards he
+asks whether superreflexivity is equivalent to uniform dentability, or
+to the dual geometric property he calls uniform smoothability.</p>
+<div id="cor:tingley" class="corollary">
+<p><strong>Corollary 7</strong>. <em>A real Banach space is uniformly
+dentable in Tingley’s sense if and only if it is superreflexive. Uniform
+smoothability in his sense gives the same class.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Tingley’s localization lemma [<a href="#ref-Tingley">11, Lemma 2.1</a>] places a narrow, uniformly deep
+slice inside each prescribed cap of sufficient depth. For precision,
+given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ϵ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\epsilon&lt;1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><msub><mi>B</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">K\subset B_X</annotation></semantics></math>,
+apply it to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math>
+with threshold
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">h_{K/2}(u)-\epsilon/2</annotation></semantics></math>
+and parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\epsilon/4</annotation></semantics></math>.
+The threshold is strictly between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.
+Returning to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+gives some depth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math>
+independent of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>,</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">K,u</annotation></semantics></math>
+and a slice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>s</mi><mo>;</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊂</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>ϵ</mi><mo>;</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(v,s;K)\subset S(u,\epsilon;K)</annotation></semantics></math>
+of diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\epsilon/2</annotation></semantics></math>.</p>
+<p>Apply this to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo>conv</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">K=\operatorname{conv}W</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>≤</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">\delta\le s</annotation></semantics></math>,
+the slice contains a maximizing vertex of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+and one of every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>i</mi></msub><annotation encoding="application/x-tex">K_i</annotation></semantics></math>.
+The former therefore lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>ϵ</mi></msub><annotation encoding="application/x-tex">V_\epsilon</annotation></semantics></math>
+and has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>-value
+at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">h_K(u)-\epsilon</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Ω</mi><mi>X</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\Omega_X^*(s)\le\epsilon</annotation></semantics></math>.
+Theorem <a href="#thm:characterization" data-reference-type="ref" data-reference="thm:characterization">6</a> implies superreflexivity,
+and Tingley’s Corollary 1.5 supplies the converse.</p>
+<p>By Tingley’s Theorems 3.7 and 4.9, uniform smoothability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is equivalent to weak-star uniform dentability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mo>*</mo></msup><annotation encoding="application/x-tex">X^*</annotation></semantics></math>.
+The latter implies ordinary uniform dentability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mo>*</mo></msup><annotation encoding="application/x-tex">X^*</annotation></semantics></math>
+by his Theorem 1.6(1), so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mo>*</mo></msup><annotation encoding="application/x-tex">X^*</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+are superreflexive. Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is superreflexive, so is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mo>*</mo></msup><annotation encoding="application/x-tex">X^*</annotation></semantics></math>.
+Its uniform dentability is also weak-star uniform dentability since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is reflexive. This proves the second equivalence. ◻</p>
+</div>
+<p>This argument uses the one-body approximation theorem of Tingley, not
+a new proof of his sufficient condition. Finite dentability defined by
+iterated slice removals and the super-Radon–Nikodým property are
+classical characterizations of superreflexivity [<a href="#ref-LR">8</a>, <a href="#ref-PisierBook">10</a>]; they are not
+the definition used in Corollary <a href="#cor:tingley" data-reference-type="ref" data-reference="cor:tingley">7</a>.</p>
+<p>There is also a sharp quantitative version of the localization step.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L_X(\epsilon)</annotation></semantics></math>
+be the supremum of the depths
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math>
+such that, for each nonempty closed convex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><msub><mi>B</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">K\subset B_X</annotation></semantics></math>
+and unit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>s</mi><mo>;</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊂</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>ϵ</mi><mo>;</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(v,s;K)\subset S(u,\epsilon;K)</annotation></semantics></math>
+has diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>.
+Take zero if there is no such depth. The condition concerns a slice
+<em>inside a prescribed cap</em>, not merely the existence of a small
+slice somewhere on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.</p>
+<div id="thm:slices" class="theorem">
+<p><strong>Theorem 8</strong>. <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">D\ge2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>p</mi><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">2\le p&lt;\infty</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ϵ</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">0&lt;\epsilon&lt;1/4</annotation></semantics></math>,
+<span id="eq:depth" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><msubsup><mo>ℓ</mo><mi>p</mi><mi>D</mi></msubsup></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>≍</mo><mi>p</mi></msub><mo>max</mo><mo stretchy="false" form="prefix">{</mo><msup><mi>D</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mi>ϵ</mi><mn>3</mn></msup><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>ϵ</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:depth}
+ L_{\ell_p^D}(\epsilon)\asymp_p
+ \max\{D^{-(1-2/p)}\epsilon^3,\ \epsilon^{p+1}\}.</annotation></semantics></math><span class="equation-tag">(9)</span></span>
+The infinite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>p</mi></msub><annotation encoding="application/x-tex">\ell_p</annotation></semantics></math>
+value has order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ϵ</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\epsilon^{p+1}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p\ge2</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1&lt;p\le2</annotation></semantics></math>
+the order is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ϵ</mi><mn>3</mn></msup><annotation encoding="application/x-tex">\epsilon^3</annotation></semantics></math>,
+in both finite dimension at least two and infinite dimension. Over all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-dimensional
+norms the infimum has order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ϵ</mi><mn>3</mn></msup><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">\epsilon^3/D</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The lower estimates must also hold when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+is not compact. Under <a href="#eq:deficit" data-reference-type="eqref" data-reference="eq:deficit">(6)</a> take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>ϵ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha=\epsilon/(8(q+1))</annotation></semantics></math>
+and choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">x\in K</annotation></semantics></math>
+within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta&gt;0</annotation></semantics></math>
+of maximizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>α</mi><mi>Φ</mi></mrow><annotation encoding="application/x-tex">u+\alpha\Phi</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mi>u</mi><mo>+</mo><mi>α</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">v_0=u+\alpha g</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>v</mi><mn>0</mn></msub><msub><mo stretchy="false" form="postfix">∥</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">v=v_0/\|v_0\|_*</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mi>q</mi><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>v</mi><mn>0</mn></msub><msub><mo stretchy="false" form="postfix">∥</mo><mo>*</mo></msub><mo>≤</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">1-\alpha q\le\|v_0\|_*\le1+\alpha q</annotation></semantics></math>,
+this is well-defined. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>s</mi><mo>;</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z\in S(v,s;K)</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mi>α</mi><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mi>q</mi></msup><mo>≤</mo><msub><mi>v</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>η</mi><mo>≤</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>η</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c_0\alpha\|z-x\|^q\le v_0(x-z)+\eta\le s(1+\alpha q)+\eta .</annotation></semantics></math>
+Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><mi>α</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϵ</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s=c_0\alpha(\epsilon/4)^q/(2(1+\alpha q))</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>≤</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>ϵ</mi><mi>/</mi><mn>8</mn><mo>,</mo><msub><mi>c</mi><mn>0</mn></msub><mi>α</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϵ</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\eta\le\min\{\epsilon/8,c_0\alpha(\epsilon/4)^q/2\}</annotation></semantics></math>.
+Then the slice is within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\epsilon/4</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>α</mi><mo>+</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">h_K(u)-u(x)\le\alpha+\eta</annotation></semantics></math>.
+This gives the prescribed inclusion, the diameter bound, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>c</mi><msup><mi>ϵ</mi><mrow><mi>q</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">L_X(\epsilon)\ge c\epsilon^{q+1}</annotation></semantics></math>.
+With the quadratic penalty of Lemma <a href="#lem:quadratic" data-reference-type="ref" data-reference="lem:quadratic">2</a> the same
+argument gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>c</mi><msup><mi>ϵ</mi><mn>3</mn></msup><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">L_X(\epsilon)\ge c\epsilon^3/A</annotation></semantics></math>:
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>ϵ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha=\epsilon/(8A)</annotation></semantics></math>,
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>≤</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\Phi\le A</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>X</mi></msub><annotation encoding="application/x-tex">B_X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><msub><mo stretchy="false" form="postfix">∥</mo><mo>*</mo></msub><mo>≤</mo><mn>2</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">\|g\|_*\le2A</annotation></semantics></math>.</p>
+<p>Conversely, if a depth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+works in the definition, the maximizing-vertex argument in Corollary <a href="#cor:tingley" data-reference-type="ref" data-reference="cor:tingley">7</a> gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Ω</mi><mi>X</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\Omega_X^*(s)\le\epsilon</annotation></semantics></math>.
+Thus a two-cloud example with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>&gt;</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">e&gt;\epsilon</annotation></semantics></math>
+and discrepancy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">L_X(\epsilon)\le t</annotation></semantics></math>.
+In Lemma <a href="#lem:grid" data-reference-type="ref" data-reference="lem:grid">4</a> take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>D</mi><mo>−</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="prefix">⌊</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mi>p</mi></mrow></msup><mo stretchy="false" form="postfix">⌋</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">m=\min\{D-1,\lfloor(2\epsilon)^{-p}\rfloor\}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mi>m</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">a=m^{-1/p}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>a</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">N=\lfloor a/(2\epsilon)\rfloor</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ϵ</mi><mo>≤</mo><mi>h</mi><mo>≤</mo><mn>4</mn><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">2\epsilon\le h\le4\epsilon</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msup><mi>h</mi><mn>3</mn></msup><mi>/</mi><msup><mi>m</mi><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\delta=h^3/m^{1-2/p}</annotation></semantics></math>,
+which gives the upper bound in <a href="#eq:depth" data-reference-type="eqref" data-reference="eq:depth">(9)</a>. In
+infinite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>p</mi></msub><annotation encoding="application/x-tex">\ell_p</annotation></semantics></math>
+omit the restriction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≤</mo><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\le D-1</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1&lt;p\le2</annotation></semantics></math>
+use the planar grid in the ball of radius two and scale it down by two,
+taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">N=\lfloor1/(4\epsilon)\rfloor</annotation></semantics></math>.
+Finally John gives the universal lower estimate with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">A=D</annotation></semantics></math>;
+the maximum-norm grid with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=D-1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">N=\lfloor1/(2\epsilon)\rfloor</annotation></semantics></math>
+gives the reverse estimate. All assertions follow. ◻</p>
+</div>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>OpenAI’s GPT Astra assisted with mathematical exploration, proof
+checking, and preparation of the manuscript. The author is responsible
+for the statements and their presentation.</p>
+<h2 id="references">References</h2><ol><li id="ref-AKZ"><p>P. Awasthi, B. Kalantari and Y. Zhang, <a
+href="https://proceedings.mlr.press/v84/awasthi18a.html">Robust vertex
+enumeration for convex hulls in high dimensions</a>, Proc. Machine
+Learning Research <strong>84</strong> (2018), 1387–1396.</p>
+</li><li id="ref-BP"><p>M. V. Balashov and E. S. Polovinkin, <a
+href="https://doi.org/10.1070/SM2000v191n01ABEH000447"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>-strongly
+convex subsets and their generating sets</a>, Sb. Math.
+<strong>191</strong> (2000), 25–60.</p>
+</li><li id="ref-Baudier"><p>F. Baudier, <a
+href="https://doi.org/10.1007/s00013-007-2108-4">Metrical
+characterization of super-reflexivity and linear type of Banach
+spaces</a>, Arch. Math. <strong>89</strong> (2007), 419–429.</p>
+</li><li id="ref-GTV"><p>M. A. Goberna, M. I. Todorov and V. N. Vera de Serio, <a
+href="https://doi.org/10.1137/050632476">On the stability of
+convex-valued mappings and their relative boundary and extreme points
+set mappings</a>, SIAM J. Optim. <strong>17</strong> (2006),
+147–158.</p>
+</li><li id="ref-Hanner"><p>O. Hanner, <a href="https://doi.org/10.1007/BF02589410">On the
+uniform convexity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mi>p</mi></msup><annotation encoding="application/x-tex">L^p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mo>ℓ</mo><mi>p</mi></msup><annotation encoding="application/x-tex">\ell^p</annotation></semantics></math></a>,
+Ark. Mat. <strong>3</strong> (1956), 239–244.</p>
+</li><li id="ref-James"><p>R. C. James, <a
+href="https://doi.org/10.2140/pjm.1972.41.409">Super-reflexive spaces
+with bases</a>, Pacific J. Math. <strong>41</strong> (1972),
+409–419.</p>
+</li><li id="ref-John"><p>F. John, <a
+href="https://doi.org/10.1007/978-3-0348-0439-4_9">Extremum problems
+with inequalities as subsidiary conditions</a>, in <em>Studies and
+Essays Presented to R. Courant on His 60th Birthday</em>, Interscience,
+1948, 187–204.</p>
+</li><li id="ref-LR"><p>G. Lancien and M. Raja, <a
+href="https://doi.org/10.5802/aif.3488">Nonlinear aspects of super
+weakly compact sets</a>, Ann. Inst. Fourier <strong>72</strong> (2022),
+1305–1328.</p>
+</li><li id="ref-Pisier"><p>G. Pisier, <a href="https://doi.org/10.1007/BF02760337">Martingales
+with values in uniformly convex spaces</a>, Israel J. Math.
+<strong>20</strong> (1975), 326–350.</p>
+</li><li id="ref-PisierBook"><p>G. Pisier, <a
+href="https://doi.org/10.1017/CBO9781316480588">Martingales in Banach
+Spaces</a>, Cambridge University Press, 2016.</p>
+</li><li id="ref-Tingley"><p>D. Tingley, <a href="https://doi.org/10.1216/rmjm/1181072674">Uniform
+dentability, uniform smoothability and approximations to convex
+sets</a>, Rocky Mountain J. Math. <strong>22</strong> (1992),
+1565–1587.</p>
+</li></ol><section id="citation" class="cite-panel"><h2>How to cite</h2><p class="cite-entry">Alexander Tolmachev. <em>Common generators for nearby convex hulls</em>. OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry, 27 December 2026. <a href="https://opencombgeo.github.io/preprints/common-generators-for-nearby-convex-hulls.pdf">https://opencombgeo.github.io/preprints/common-generators-for-nearby-convex-hulls.pdf</a></p><details class="cite-disclosure"><summary>Standalone BibTeX</summary><pre>@misc{tolmachev-2026-common-generators-for-nearby-convex-hulls,
+  author = {Tolmachev, Alexander},
+  title = {{Common generators for nearby convex hulls}},
+  year = {2026},
+  date = {2026-12-27},
+  howpublished = {{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}},
+  url = {https://opencombgeo.github.io/preprints/common-generators-for-nearby-convex-hulls.pdf}
+}</pre></details><h3>Project citation</h3><p class="cite-entry">Alexander Tolmachev, ed. <em>OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</em>. <a href="https://opencombgeo.github.io/">https://opencombgeo.github.io/</a></p><details class="cite-disclosure"><summary>Collection BibTeX</summary><pre>@misc{opencombgeo,
+  title = {{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}},
+  editor = {Tolmachev, Alexander},
+  year = {2026},
+  url = {https://opencombgeo.github.io/}
+}</pre></details></section></div></main></body></html>

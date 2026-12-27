@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{The sharp order of diametral-ball depth in Hilbert space}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={The sharp order of diametral-ball depth in Hilbert space},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Among the closed balls that have pairs of an $n$-point Hilbert set as diameters, some point lies in at least $c n^{5/3}$, where $c>0$ is independent of dimension. An earlier construction gives an upper bound of $(1+o(1))n^{5/3}$. Thus the largest number of edges guaranteed in a Tverberg graph has order $n^{5/3}$, answering the order-of-growth question in Polyanskii's Open Problem~19. The lower bound comes from translating a geometric median along random signed sums of directions to the data. A triangle identity deals with unequal distances from the median, and a multiscale estimate forces either a deep translate or small correlation mass in most rows of the direction Gram matrix. We also prove a tradeoff between the depth of a geometric median and the maximum depth.
+\end{abstract}
+
+\section{The edge-count problem}\label{main-result}
+Let $P=\{x_1,\ldots,x_n\}$ be a set of distinct points in a real Hilbert space. For $i\ne j$ let $B_{ij}$ be the closed ball with diameter $x_i x_j$. Write
+\[
+ D(z)=\#\{i<j:z\in B_{ij}\},\qquad M(P)=\max_z D(z).
+\]
+The maximum exists because the depth takes only finitely many integer values. It can be taken in the affine hull of $P$: orthogonal projection onto that hull cannot increase the distance to the center of any $B_{ij}$.
+
+A graph on $P$ is a \emph{Tverberg graph} if its edge balls have a common point. Its maximum possible number of edges is exactly $M(P)$. Every sample point lies in all $n-1$ incident balls. Barabanshchikova and Polyanskii~\cite[Theorem 1]{tree} showed, more specifically, that a maximum-sum spanning tree is a Tverberg graph. Polyanskii~\cite[Open Problem 19]{poly} asked for the largest edge count guaranteed on every $n$-point set of $\ell_2$ and conjectured quadratic growth. This conjecture was disproved in~\cite[Theorem 1]{upper} by a construction using a symplectic polarity. Its examples bound the guaranteed count from above by $(1+o(1))n^{5/3}$. We prove the converse in order of magnitude.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $c>0$ such that $M(P)\ge c n^{5/3}$ for every set $P$ of $n\ge2$ points in a real Hilbert space. Consequently
+\begin{equation}\label{eq:order}
+ \min_{P\subset\ell_2,\ |P|=n} M(P)=\Theta(n^{5/3}).
+\end{equation}
+\end{theorem}
+The dimension is allowed to grow with the number of points. In each fixed dimension the guaranteed count is quadratic: the selection theorem of Chazelle et al.~\cite[Theorem 2.2(i)]{select}, applied to all pairs in generic coordinates, covers a point by a positive fraction of the opposite-corner boxes. Each box lies in the ball on the same diameter. The selection constant depends on dimension. In statistics, the proportion of unordered sample pairs whose ball contains a query point is the empirical spherical depth of Elmore, Hettmansperger and Xuan~\cite{spherical}. Equation~\eqref{eq:order} determines the order of its worst-case maximum as the dimension varies, not a leading constant or an exact finite value.
+
+\smallskip
+\noindent\textit{Where the exponent comes from.}
+Center the directions to the data at a geometric median. If no point has high depth, only a small fraction of the entries in the direction Gram matrix are negative. The median condition balances positive and negative mass in each row. We will improve a bound $B$ on this mass for many rows to a bound proportional to $\theta\sqrt B$, where $\theta=M(P)/n^2$. After iteration, most rows have mass of order at most $\theta^2$. Yet every such row still has its unit diagonal entry. Testing this last correlation gives $n\theta^3\ge c$.
+
+\section{A pair of opposite translations}\label{sec:shift}
+Work in the finite-dimensional affine hull of $P$. Let $g$ minimize $\sum_i\|x_i-g\|$; this continuous function is coercive. Put $X_i=x_i-g$, $r_i=\|X_i\|$ and $v_i=X_i/r_i$ for the \emph{regular} labels $r_i>0$. We can choose vectors of norm at most one with $\sum_i v_i=0$: when all labels are regular this is the gradient equation. If $g=x_a$, the one-sided directional derivatives give $\|\sum_{i\ne a}v_i\|\le1$, so take $v_a=-\sum_{i\ne a}v_i$. Define
+\begin{equation}\label{eq:mass}
+ G_{ih}=\ip{v_i}{v_h},\qquad L_i=\frac1n\sum_h(G_{ih})_-=\frac1n\sum_h(G_{ih})_+,\qquad
+ \theta=\frac{M(P)}{n^2}.
+\end{equation}
+Here $u_+=\max(u,0)$ and $u_-=\max(-u,0)$. A regular row has $1/n\le L_i\le1$ because $G_{ii}=1$. The ball test is
+\begin{equation}\label{eq:test}
+ z\in B_{ij}\quad\Longleftrightarrow\quad \ip{x_i-z}{x_j-z}\le0 .
+\end{equation}
+Thus there are at most $2D(g)\le2\theta n^2$ strictly negative ordered entries, including any involving an exceptional label. All $L_i$ and all correlations below are computed in this original matrix, even after labels have been set aside.
+
+The next estimate measures how many rows have large absolute correlations at a prescribed height. For $0<t\le1$ write $\mu_i(t)=n^{-1}\#\{h:|G_{ih}|\ge t\}$. Throughout, $C$ denotes an absolute positive constant, which may increase from line to line.
+
+\begin{lemma}\label{lem:capture}
+Let $S$ contain at least $n/2$ regular labels, with $L_i\le B$ for $i\in S$, where $1/n\le B\le1$. Suppose $0<\delta\le1/16$ and $\delta n\ge8$. Let $J$ be the $\lceil\delta n\rceil$ shortest radii in $S$, breaking ties arbitrarily, and set $b=32B/\delta$. Whenever $0<t\le1$ and $t^2\ge256b$, put $k=\lfloor t^2/(128b)\rfloor$. Then
+\begin{equation}\label{eq:capture}
+ \frac1n\sum_{i\in S\setminus J}\min\{1,k\mu_i(t)\}\le\frac{C\theta}{\delta^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $R=\max_{j\in J}r_j>0$. Call a pair weak if $G_{uv}\le b$. By~\eqref{eq:mass}, each row of $S$ has at most $nB/b=\delta n/32$ partners that are not weak. For each $i\in S\setminus J$, at least $|J|^2/2$ ordered pairs $(j,l)\in J^2$ have distinct entries and all three pairs $ij,il,jl$ weak: the three excluded proportions are at most $1/32$ each and the diagonal accounts for $1/|J|\le1/8$.
+
+Choose $k$ distinct labels uniformly from all $n$ labels, then take $W$ to be the sum of their vectors with independent random signs. This is possible since $t^2/(256b)\le k\le n$. For a given $i$, the probability that a selected label $h$ has $|G_{ih}|\ge t$ is at least $1-(1-\mu_i(t))^k\ge(1-e^{-1})\min\{1,k\mu_i(t)\}$. Given a selected set with such a label, fix all signs except its sign. At least one choice makes $|\ip{v_i}{W}|\ge t$. Conditional on the selected set, $\E\|W\|^2\le k$. The probability, over the signs, that both $|\ip{v_i}{W}|\ge t$ and $\|W\|^2\le8k$ therefore exceeds $1/3$.
+
+Now fix an outcome with $\|W\|^2\le8k$, and take a focal label $i\in S\setminus J$ with $|\ip{v_i}{W}|\ge t$. For each of its allowed pairs $(j,l)$ the identity
+\begin{equation}\label{eq:triangle}
+ 2X_i=(X_i+X_j)+(X_i+X_l)-(X_j+X_l)
+\end{equation}
+gives an edge $uw$ of this triple with $|\ip{X_u+X_w}{W}|\ge2r_it/3$. All three edges satisfy $r_ur_w\le r_iR$, since $r_j,r_l\le R\le r_i$. Consider the two points $z_\pm=g\pm(aRt/k)W$, with $a=1/24$. Choose the sign that subtracts the absolute projection from the ball test. Weakness of the edge and $R^2\le r_iR$ give
+\[
+ \min_{z\in\{z_+,z_-\}}\ip{x_u-z}{x_w-z}
+ \le r_iR\left[b-\left(\frac{2a}{3}-8a^2\right)\frac{t^2}{k}\right]\le0.
+\]
+The last step uses $2a/3-8a^2=1/72$ and $k\le t^2/(128b)$. Thus each allowed triple supplies an edge covered by one of the same two centers. An edge within $J$ occurs in at most $2n$ triples, and for a cross edge the focal label is fixed, again giving at most $2n$ triples. There are at most $2M(P)$ covered edges. Therefore the number of qualifying focal labels is at most $8n M(P)/|J|^2$. Count only outcomes with $\|W\|^2\le8k$ and average over the selected labels and their signs. The probability bound above proves~\eqref{eq:capture}.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{Two steps in the proof. Left: even when two pair sums nearly cancel in projection, the third is large by~\eqref{eq:triangle}; the signs of both translates are available. Right: ignoring absolute constants and trimming costs, successive bounds on the row mass have exponents tending to two.}\label{fig:idea}
+\end{figure}
+
+\section{Reducing the row mass}\label{sec:trim}
+A common bound for most rows must be recovered after testing many correlation heights. The following trimming cost will let us repeat this operation without losing a positive fraction of the labels.
+
+\begin{lemma}\label{lem:trim}
+Under the size and mass assumptions of Lemma~\ref{lem:capture}, there is a subset $S'\subseteq S$ such that
+\begin{align*}
+ |S\setminus S'|&\le\bigl[3\delta+C\theta\delta^{-2}(1+\log n)\bigr]n,\\
+ L_i&\le\min\{1,C\delta^{-5/2}\theta\sqrt B\}\qquad(i\in S').
+\end{align*}
+\end{lemma}
+\begin{proof}
+First set aside $J$. For each dyadic height $t=2^{-h}$, $h\ge0$, with $t^2\ge256b$, discard every remaining row with $k\mu_i(t)\ge1$, where $k$ is chosen as in Lemma~\ref{lem:capture}. The number of discarded labels is at most $C\theta\delta^{-2}n$ per height. Since $b\ge1/n$, there are at most $C(1+\log n)$ tested heights. Denote the retained set by $U$. At each tested height the minimum in~\eqref{eq:capture} equals $k\mu_i(t)$ for $i\in U$. In particular, if
+\[
+ F(t)=n^{-2}\#\{(i,h):i\in U,\ G_{ih}\le-t\},
+\]
+then $F(t)\le C\theta b/(\delta^2t^2)$ at such heights. The same bound with a larger constant holds at all $32\sqrt b\le t\le1$: a dyadic height in $(t/2,t]$ qualifies. For every $t>0$ we also have $F(t)\le2\theta$ by the negative-entry count at $g$. Integrating the tail yields
+\[
+ \frac1n\sum_{i\in U}L_i=\int_0^1 F(t)\,dt
+ \le 64\theta\sqrt b+\int_0^\infty
+ \min\left\{2\theta,\frac{C\theta b}{\delta^2 t^2}\right\}\,dt
+ \le C\theta\sqrt b/\delta .
+\]
+If $32\sqrt b>1$, the first term alone suffices. Discarding at most another $\delta n$ exceptional rows by Markov's inequality bounds every remaining row by $C\theta\sqrt b/\delta^2$. Substitute $b=32B/\delta$ and use $|J|\le\delta n+1$. This gives both conclusions.
+\end{proof}
+
+\section{The diagonal test}\label{sec:diagonal}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We may assume $n$ is sufficiently large and $\theta\le n^{-1/3}$; otherwise the claimed lower bound follows after reducing $c$. Set
+\[
+ N=\lceil\log_2\log(e^2n)\rceil,\qquad \delta_j=2^{j-N}/128\quad(1\le j\le N).
+\]
+Start with the regular labels and $B_0=1$. The smallest $\delta_j$ is at least an absolute positive constant divided by $\log(e^2 n)$. Thus $\delta_j n\ge8$ and $C\theta\delta_j^{-2}(1+\log n)\le\delta_j$ in every step, for large $n$. As $4\sum_j\delta_j<1/16$, repeated applications of Lemma~\ref{lem:trim} leave more than $9n/10$ rows. Each surviving row has mass at least $1/n$, so each successive ceiling $B_j$ lies in the permitted range. It satisfies
+\begin{equation}\label{eq:iteration}
+ B_j\le C\theta\delta_j^{-5/2}\sqrt{B_{j-1}} .
+\end{equation}
+Iterating gives
+\[
+ B_N\le(C\theta)^{2(1-2^{-N})}
+  \prod_{j=1}^N\delta_j^{-(5/2)2^{-(N-j)}}\le C'\theta^2 .
+\]
+Indeed, with $h=N-j$ the logarithm of the product is at most $(5/2)\sum_{h\ge0}2^{-h}(\log128+h\log2)$, an absolute constant. Also $\theta\ge(n-1)/n^2$, so $\theta^{-2^{1-N}}$ stays bounded by the choice of $N$. The increasing trimming fractions in~\eqref{eq:iteration} prevent a logarithmic loss at the final scale.
+
+Apply Lemma~\ref{lem:capture} to the surviving rows with $\delta=1/32$, $b=1024B_N$ and $t=1$. If $256b>1$, then $B_N\le C'\theta^2$ already bounds $\theta$ below by an absolute positive constant. Otherwise $k\ge1/(256b)$. Every regular row has $\mu_i(1)\ge1/n$ from its diagonal. More than $n/2$ labels survive outside $J$, and $k\le n$, so~\eqref{eq:capture} gives
+\[
+ C\theta\ge \frac{k}{2n}\ge\frac{c_0}{nB_N}\ge\frac{c_1}{n\theta^2}.
+\]
+This proves $M(P)=n^2\theta\ge c n^{5/3}$. For the finitely many smaller $n$ use $M(P)\ge n-1$. The upper bound for~\eqref{eq:order} is the previously published construction~\cite[Theorem 1]{upper}.
+\end{proof}
+
+\section{When the geometric median is shallow}\label{sec:median}
+The sharp universal bound does not require the geometric median itself to be deep. A separate estimate quantifies what a particularly shallow median forces elsewhere.
+
+\begin{proposition}\label{prop:trade}
+For any geometric median $g$ of $P$, there is an absolute $c>0$ such that $(D(g)+n)M(P)\ge c n^3$.
+\end{proposition}
+\begin{proof}
+Let $m=D(g)$. Ordered sums satisfy $\sum_{i,h}|G_{ih}|\le4m$ by row balance and the negative-entry count. Consequently $\sum_i K_i\le4m$, where $K_i=\sum_hG_{ih}^2$. Fix $t=1/256$, $\eta=2^{-23}$ and $A=2^{-48}$, and assume $n\ge16$. Among the regular labels take disjoint smallest and largest groups $S$ and $L$, of size at least $n/3$ each, with $r_j\le R\le r_i$ for $j\in S$, $i\in L$ and some $R>0$. Put $k=\lfloor An^2/(m+n)\rfloor$. If $k=0$, then $m+n>An^2$ and $M(P)\ge n-1$ suffices. Otherwise set $q=k/n\le1/16$.
+
+Call a label good if $qK_i\le\eta$. At most $4qm/\eta\le4An/\eta$ labels are not good. At most $16km/t\le16An^2/t$ ordered pairs in the full matrix have $|G_{ij}|>t/(4k)$. Hence at least $(n/3-4An/\eta)^2-16An^2/t\ge n^2/16$ pairs in $L\times S$ are good at both labels and satisfy $|G_{ij}|\le t/(4k)$.
+
+Take independent Bernoulli variables $I_h$ of mean $q$. Put $W=\sum_h I_h v_h$ and $z=g+(tR/k)W$. For a good pair $(i,j)$ as above, condition on $I_i=1$. Then $W=(1-q)v_i+Z$ with $Z=\sum_{h\ne i}(I_h-q)v_h$. For $l=i,j$ the centered scalar $\ip{Z}{v_l}$ has variance at most $qK_l\le\eta$. Each differs from zero by at most $1/16$ except on an event of probability at most $256\eta$. Moreover the conditional second moment of $W$ is at most $1+k$, so $\|W\|^2>32k$ has probability at most $1/16$. It follows that with conditional probability at least $1/2$,
+\[
+ \ip{W}{v_i}\ge1/2,\qquad |\ip{W}{v_j}|\le1/8,\qquad \|W\|^2\le32k .
+\]
+On this event
+\[
+ \frac{\ip{x_i-z}{x_j-z}}{r_i r_j}
+ =G_{ij}-\frac{tR}{kr_j}
+ \left(\ip{W}{v_i}+\frac{r_j}{r_i}\ip{W}{v_j}-\frac{tR}{kr_i}\|W\|^2\right)\le0.
+\]
+Indeed the parentheses are at least $1/2-1/8-32t=1/4$, while $R/r_j\ge1$. Each of the chosen pairs is counted with probability at least $q/2$, and the disjoint groups never count the same unordered edge twice. Therefore $M(P)\ge\E D(z)\ge nk/32\ge An^3/[64(m+n)]$. Reduce $c$ for $n<16$.
+\end{proof}
+In particular, if the median lies in at most a constant times $n$ diametral balls, some center lies in a positive fraction of all the balls. The uniform exponent in Theorem~\ref{thm:main} concerns the worst case over sets, without this extra hypothesis.
+
+\OCGAIusage
+An OpenAI model assisted with the mathematical arguments, proof checking and language editing. The author takes responsibility for the mathematical content.
+
+\begin{thebibliography}{99}
+\bibitem{select} B. Chazelle, H. Edelsbrunner, L. J. Guibas, J. E. Hershberger, R. Seidel and M. Sharir, \href{https://doi.org/10.1137/S0097539790179919}{Selecting heavily covered points}, \emph{SIAM J. Comput.} \textbf{23} (1994), 1138--1151.
+\bibitem{spherical} R. T. Elmore, T. P. Hettmansperger and F. Xuan, \href{https://doi.org/10.1090/dimacs/072/07}{Spherical data depth and a multivariate median}, in \emph{Data depth: robust multivariate analysis, computational geometry and applications}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. \textbf{72} (2006), 87--101.
+\bibitem{tree} P. Barabanshchikova and A. Polyanskii, \href{https://doi.org/10.1016/j.disc.2023.113694}{Intersecting diametral balls induced by a geometric graph II}, \emph{Discrete Math.} \textbf{347} (2024), 113694.
+\bibitem{poly} A. Polyanskii, \href{https://arxiv.org/abs/2506.13451}{No-dimensional Tverberg-type problems}, arXiv:2506.13451 (2025).
+\bibitem{upper} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/quadratic-tverberg-graph-counterexample.pdf}{A counterexample to the quadratic Tverberg graph conjecture}, \emph{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 26 December 2026.
+\end{thebibliography}
+\end{document}

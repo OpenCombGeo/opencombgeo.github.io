@@ -1,0 +1,25 @@
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon
+import numpy as np
+a=1/(2*np.sqrt(3))
+V=np.array([[-.5,-a],[0,-2*a],[.5,-a],[.5,a],[0,2*a],[-.5,a]])
+fig,ax=plt.subplots(figsize=(6,3.0))
+ax.add_patch(Polygon(V,closed=True,facecolor='#e6eef1',edgecolor='#355c75',lw=1.6))
+ax.add_patch(Polygon(V+[1,0],closed=True,facecolor='#f6eadb',edgecolor='#a27545',lw=1.4))
+ax.plot([.5,.5],[-a,a],lw=3.1,c='#ad713e',solid_capstyle='round')
+ax.scatter([0,1,.5],[0,0,.13],s=[30,30,23],c=['#355c75','#a27545','#343434'],zorder=4)
+ax.text(-.06,-.10,'$0$',fontsize=12,ha='center')
+ax.text(1.06,-.10,'$v$',fontsize=12,ha='center')
+ax.text(.51,.21,'$x_0$',fontsize=11,ha='left')
+ax.plot([0,.5,1],[0,.13,0],ls='--',c='#777777',lw=1)
+ax.text(-.26,.31,'$V$',fontsize=14,c='#355c75')
+ax.text(1.18,.34,'$V+v$',fontsize=13,c='#a27545')
+ax.annotate('$F_v$',xy=(.5,-a/2),xytext=(.24,-.42),arrowprops=dict(arrowstyle='-',color='#ad713e'),fontsize=12,color='#ad713e')
+ax.annotate('',xy=(1.34,.66),xytext=(.13,.66),arrowprops=dict(arrowstyle='->',lw=1.6,color='#355c75'))
+ax.text(.73,.71,'normal resonance',ha='center',fontsize=11,color='#355c75')
+ax.set_xlim(-.60,1.60);ax.set_ylim(-.63,.88);ax.set_aspect('equal');ax.axis('off')
+fig.tight_layout(pad=.4)
+fig.savefig('figure-1.pdf',bbox_inches='tight',pad_inches=.05)
+fig.savefig('figure-1.png',dpi=180,bbox_inches='tight',pad_inches=.05)

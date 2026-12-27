@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\title{The Riesz energy threshold and Fourier spectrum of flat tori}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={The Riesz energy threshold and Fourier spectrum of flat tori},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $d\ge2$ and let $\R^d/\Lambda$ be any Euclidean flat torus with its intrinsic distance. Among probability measures, normalized Haar measure minimizes the signed Riesz energy of exponent $s<d$ if and only if $s\ge d-2$, and the minimizer is then unique. In this range the energy excess is equivalent to the squared Sobolev norm of order $-(d-s)/2$; in particular this settles the Fourier coefficient question of Lu and Steinerberger for the intrinsic Riesz kernel. We determine the exact high-frequency lower limit of the rescaled coefficients at the critical exponent using the facet masses of the Voronoi cell. Below threshold there are infinitely many negative coefficients, but in the range $-1<s<d-2$ the positive coefficients have lattice density one, with a quantitative estimate. At the cut locus we also identify a square-root-in-time heat correction that precludes the uniform linear-in-time estimate for the pure intrinsic kernel.
+\end{abstract}
+
+\section{The equilibrium threshold}\label{main-result}
+Let $\Lambda$ be a full-rank lattice in $\R^d$, $d\ge2$, and let $T=\R^d/\Lambda$ with the quotient metric
+\[
+ \rho(x,y)=\min_{v\in\Lambda}|x-y-v|.
+\]
+Write $m$ for its normalized Haar measure, $V$ for the centered Voronoi cell, $W=|V|$ for the volume of that cell, and $\Lambda^*=\{\xi\in\R^d:\xi\cdot v\in\Z\text{ for all }v\in\Lambda\}$ for the dual lattice. For $s<d$ define
+\[
+ K_s(x)=
+ \begin{cases}
+  \operatorname{sgn}(s)\rho(x,0)^{-s},&s\ne0,\\
+  -\log\rho(x,0),&s=0 .
+ \end{cases}
+\]
+The value at the origin is understood by continuity in the extended real line. The energy of a Borel probability measure $\mu$ is
+\[
+ I_s(\mu)=\iint_{T\times T} K_s(x-y)\,d\mu(x)\,d\mu(y).
+\]
+Since $s<d$, Haar measure has finite energy. For a finite measure $\mu$ put $\widehat\mu(\xi)=\int e^{-2\pi i\xi\cdot x}d\mu(x)$. The Fourier coefficients of the even, integrable kernel are real and are given by
+\[
+ a_s(\xi)=\frac{1}{W}\int_V K_s(x)\cos(2\pi\xi\cdot x)\,dx .
+\]
+On $V$ the kernel is the ordinary radial Euclidean kernel.
+
+Damelin and Nathe~\cite[Proposition 5.2 and Theorem 5.1]{DN} prove that Haar measure minimizes the Riesz energy for $d-2\le s<d$ on the standard product torus by a subharmonicity argument. For $s> d-2$ they also show that all minimizing measures have full support. Ye Zhou~\cite[Theorem 1.1 and Section 3]{Zhou} proves that Haar measure fails to maximize any positive power of intrinsic distance on every full-rank flat torus of dimension at least two. His proof detects the jump of the radial derivative at a Voronoi facet by frequencies approaching its normal with a locked Fourier phase. That method already gives the negative-type obstruction for continuous distance powers. We use a related Green identity that is also applicable to the singular Riesz and logarithmic kernels. It gives the missing singular instability range, the strict equilibrium assertion, and precise quantitative spectral estimates.
+
+Lu and Steinerberger~\cite[Section 1.6, question (1)]{LS} asked for a Fourier lower bound of order $(1+|\xi|^{d-s})^{-1}$ for the pure Riesz kernel on the torus. The following theorem answers their Fourier question. The distinct heat smoothing assumption of their theorem needs care for the nonsmooth intrinsic kernel; we address it in Section~\ref{sec:heat}.
+
+\begin{theorem}\label{thm:phase}
+Haar measure minimizes $I_s$ if and only if $d-2\le s<d$. In this range it is the unique minimizer, and there are constants $0<c<C<\infty$ depending only on $\Lambda$ and $s$ such that
+\begin{equation}\label{eq:symbol}
+ c|\xi|^{s-d}\le a_s(\xi)\le C|\xi|^{s-d}
+ \qquad(0\ne\xi\in\Lambda^*).
+\end{equation}
+For $s<d-2$ there are infinitely many negative coefficients, so Haar measure is not even a local minimizer among smooth strictly positive densities.
+\end{theorem}
+
+\begin{corollary}\label{cor:sobolev}
+For $d-2\le s<d$ and every Borel probability measure $\mu$,
+\begin{equation}\label{eq:energy}
+ I_s(\mu)-I_s(m)=\sum_{0\ne\xi\in\Lambda^*}a_s(\xi)|\widehat\mu(\xi)|^2
+ \asymp_{\Lambda,s}\sum_{0\ne\xi\in\Lambda^*}|\xi|^{s-d}|\widehat\mu(\xi)|^2,
+\end{equation}
+including the value $+\infty$. Thus the energy excess is comparable to the squared homogeneous Sobolev norm of order $-(d-s)/2$ of $\mu-m$. In particular, the Wasserstein distance $W_1(\mu,m)$ is bounded by a constant times $\sqrt{I_s(\mu)-I_s(m)}$.
+\end{corollary}
+The power one half in the last bound is optimal. The assertions concern equilibrium of probability measures and the exact geodesic kernel, not the classification of discrete energy minimizers or the periodized Riesz kernels considered in~\cite{HSS}. We do not classify non-Haar minimizers below threshold.
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.72\linewidth]{figure-1.pdf}
+ \caption{Two nearest lattice sites meet across a paired Voronoi facet. Frequencies approaching the facet's normal with even lattice pairing lock the Fourier phase on the facet, while tangential oscillation suppresses the other facet contributions.}\label{fig:facet}
+\end{figure}
+
+\section{A Green identity at the pole}\label{sec:green}
+The Voronoi cell is a bounded full-dimensional convex polytope containing a neighborhood of the origin. A facet $F_v$ associated with a nonzero lattice vector $v$ lies in the plane $x\cdot v=|v|^2/2$. Translation by $-v$ identifies $F_v$ with $F_{-v}$, and $|x|=|x-v|$ there. There are finitely many facets and at least two nonparallel normal directions.
+
+Let $f_s(r)$ denote the radial kernel, so that $K_s(x)=f_s(|x|)$ on $V$. At a facet with outward normal $\nu=v/|v|$,
+\[
+ \partial_\nu K_s(x)=\frac{|v|}{2|x|}f_s'(|x|)<0 .
+\]
+The classical Laplacian off the origin is
+\begin{equation}\label{eq:laplace}
+ \Delta K_s=
+ \begin{cases}
+  \operatorname{sgn}(s)s(s+2-d)|x|^{-s-2},&s\ne0,\\
+  -(d-2)|x|^{-2},&s=0 .
+ \end{cases}
+\end{equation}
+For $\xi\ne0$ put $q=2\pi|\xi|$ and $\psi(x)=1-\cos(2\pi\xi\cdot x)$.
+
+\begin{lemma}\label{lem:green}
+For all $s<d$ and $0\ne\xi\in\Lambda^*$,
+\begin{equation}\label{eq:green}
+ q^2 W a_s(\xi)=\int_V (\Delta K_s)\psi\,dx
+                  -\int_{\partial V}\partial_\nu K_s\,\psi\,dS .
+\end{equation}
+The volume integral on the right is the ordinary integral of the classical Laplacian off the origin multiplied by $\psi$.
+\end{lemma}
+\begin{proof}
+Apply Green's second identity to $V\setminus B(0,\varepsilon)$. The integrals of $K_s\partial_\nu\psi$ on paired facets cancel, by periodicity of $\psi$ and its gradient and the matching values of $K_s$. On the small sphere, $\psi=O(q^2\varepsilon^2)$ and $\nabla\psi=O(q^2\varepsilon)$. Both boundary terms tend to zero since $s<d$ (the logarithm contributes at most an extra factor of $|\log\varepsilon|$). The volume integrand involving $\Delta K_s$ is integrable for the same reason. Since $\Delta\psi=q^2\cos(2\pi\xi\cdot x)$, the identity follows by taking the limit.
+\end{proof}
+
+For $s\ge d-2$ both terms on the right of \eqref{eq:green} are nonnegative. The boundary term is strictly positive: if $\psi$ vanished almost everywhere on every facet, continuity would make it identically zero on every open facet. The vector $\xi$ would have to be normal to every facet, contrary to boundedness of $V$ in dimension at least two. This includes the logarithmic endpoint when $d=2$.
+
+For $s>d-2$, change variables $y=qx$ and put $e=\xi/|\xi|$. The interior term is
+\[
+ s(s+2-d)q^{s+2-d}
+ \int_{qV}|y|^{-s-2}(1-\cos(e\cdot y))\,dy .
+\]
+The integral tends uniformly in $e$ to the corresponding integral on $\R^d$. Indeed, $qV$ contains an expanding ball, the integrand is bounded by $|y|^{-s}/2$ near zero and by $2|y|^{-s-2}$ at infinity, and the full-space integral is rotation invariant. The surface term in \eqref{eq:green} stays bounded. Hence
+\begin{equation}\label{eq:above}
+ \lim_{|\xi|\to\infty} q^{d-s}W a_s(\xi)
+ =s(s+2-d)\int_{\R^d}|y|^{-s-2}(1-\cos y_1)\,dy>0 .
+\end{equation}
+This establishes \eqref{eq:symbol} above the critical exponent, since every nonzero coefficient is strictly positive.
+
+\section{The critical and subcritical spectra}\label{sec:threshold}
+At $s=d-2$, including the logarithm in two dimensions, put
+\[
+ M_v=-2\int_{F_v}\partial_\nu K_s\,dS,\qquad
+ M=\sum_{v\in\mathcal R_+}M_v ,
+\]
+where $\mathcal R_+$ contains one representative of each opposite facet pair. Every $M_v$ is positive. Since the classical Laplacian vanishes off the pole, the divergence theorem on $V\setminus B(0,\varepsilon)$ and the radial derivative on the small sphere give $M=(d-2)|\mathbb S^{d-1}|$ for $d\ge3$ and $M=2\pi$ for $d=2$.
+
+\begin{theorem}\label{thm:critical}
+At the critical exponent the exact high-frequency lower limit is
+\begin{equation}\label{eq:liminf}
+ \liminf_{|\xi|\to\infty}(2\pi|\xi|)^2 W a_{d-2}(\xi)
+ =M-\max_{v\in\mathcal R_+}M_v>0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:green},
+\[
+ q^2 W a_s(\xi)=M-\sum_{v\in\mathcal R_+} B_v(\xi),\qquad
+ B_v(\xi)=-2\int_{F_v}\partial_\nu K_s\cos(2\pi\xi\cdot x)\,dS .
+\]
+Each $|B_v|\le M_v$. The Riemann--Lebesgue lemma on the affine span of a facet implies $B_v(\xi)\to0$ if the tangential projection of $\xi$ has norm tending to infinity. Along any diverging sequence choose a subsequence on which the unit directions converge. All but at most one pair have normals nonparallel to the limiting direction, and thus their oscillatory integrals tend to zero. This proves the claimed lower bound. It is positive because there are at least two distinct normal pairs.
+
+For the converse use the phase-locking recurrence from Zhou~\cite[Section 3]{Zhou}. For any relevant $v$ there are $t_j\to\infty$ and $\xi_j\in2\Lambda^*$ such that $|\xi_j-t_jv|\to0$. To see this, compare integer multiples of $v$ modulo $2\Lambda^*$ in increasingly fine partitions of the compact quotient. The pigeonhole principle gives positive return times with error tending to zero. If these times remain bounded along a subsequence, some positive integer is an exact return, and we take its multiples. Otherwise take an unbounded subsequence. For $x\in F_v$ write $x=v/2+y$, $y\perp v$. Since $\xi_j\cdot v/2\in\Z$, the cosines converge uniformly to one on $F_v$. The contributions on all nonparallel facets tend to zero. Consequently $B_v(\xi_j)\to M_v$, and selecting a pair of largest mass establishes equality in \eqref{eq:liminf}.
+\end{proof}
+The formula also proves \eqref{eq:symbol} at the critical exponent: the rescaled coefficients are bounded above by $2M$, have a strictly positive lower limit, and the remaining finitely many nonzero ones are positive.
+
+We next show necessity of the threshold. In the range $s<d-2$, the classical $\Delta K_s$ is integrable on $V$ and its integral is the total outward flux over $\partial V$, as the inner-sphere flux tends to zero. Substitute this in \eqref{eq:green} to obtain
+\begin{equation}\label{eq:sub}
+ q^2 W a_s(\xi)=-\int_V\Delta K_s\cos(2\pi\xi\cdot x)\,dx
+ +\int_{\partial V}\partial_\nu K_s\cos(2\pi\xi\cdot x)\,dS .
+\end{equation}
+Along the even recurrence sequence approaching a facet normal $v$, the volume integral tends to zero by the Riemann--Lebesgue lemma on $\R^d$. The other facets vanish by tangential oscillation, while the paired facets contribute the strictly negative limit
+\[
+ \lim_{j\to\infty} (2\pi|\xi_j|)^2 W a_s(\xi_j)
+ =2\int_{F_v}\partial_\nu K_s\,dS<0 .
+\]
+For $s<0$ this is exactly the continuous-power assertion of Zhou~\cite[Theorem 1.1]{Zhou} with the sign reversed. For the singular range $0\le s<d-2$, it follows here by the cancelling test at the pole and the integrable Laplacian in \eqref{eq:sub}. With a negative coefficient, the density $1+\epsilon\cos(2\pi\xi\cdot x)$ has energy
+\[
+ I_s(m)+\epsilon^2 a_s(\xi)/2
+\]
+by Fourier orthogonality and Fubini's theorem. For arbitrarily small nonzero $\epsilon$ this is a strictly positive smooth density with smaller energy, which completes the negative part of Theorem~\ref{thm:phase}.
+
+\section{Energy and quantitative uniqueness}\label{sec:energy}
+We justify \eqref{eq:energy} for arbitrary probability measures in the positive spectral range. Take a nonnegative symmetric smooth probability approximate identity $\eta_\varepsilon$ supported in a quotient ball of radius $\varepsilon$ and bounded by $O(\varepsilon^{-d})$. For $\mu_\varepsilon=\mu*\eta_\varepsilon$, the identity follows from the Fourier series of its smooth density, with an additional factor $|\widehat\eta_\varepsilon(\xi)|^2$ in each summand. All summands are nonnegative by the preceding sections. Since these factors tend to one and are at most one, the sums tend to the asserted full sum, including infinity.
+
+On the integral side, the double-convolved kernel tends pointwise to $K_s$ off zero and tends to infinity at zero. After adding a fixed constant the kernel and its convolutions are nonnegative. If $\rho(x,0)>4\varepsilon$, all translated arguments in the convolution have distance at least $\rho(x,0)/2$ by the triangle inequality. If $\rho(x,0)\le4\varepsilon$, the double-convolution density is $O(\varepsilon^{-d})$ and the kernel is integrated over a ball of radius $6\varepsilon$ about zero. The resulting bound is $O(\varepsilon^{-s})$ for $s>0$ and $O(1+|\log\varepsilon|)$ for the logarithm. In both cases the convolved kernels are therefore bounded above by a constant times the integrable majorant $1+\rho(x,0)^{-s}$, or $1+\log^+(1/\rho(x,0))$ respectively, whenever $I_s(\mu)<\infty$ and the argument is integrated against $\mu\times\mu$. Dominated convergence gives the required identity. If the energy is infinite, Fatou's lemma gives divergence of the smoothed energies, and hence of the nonnegative Fourier series. The Fourier series formula and \eqref{eq:symbol} prove Corollary~\ref{cor:sobolev} and the positive direction of Theorem~\ref{thm:phase}. Equality of energy forces every nonzero Fourier moment to vanish, so $\mu=m$ by density of trigonometric polynomials.
+
+For the Wasserstein assertion, a smooth $1$-Lipschitz test function $u$ satisfies
+\[
+ \sum_{\xi\ne0}(2\pi|\xi|)^2|\widehat u(\xi)|^2
+ =\int_T|\nabla u|^2\,dm\le1 .
+\]
+Since $0<(d-s)/2\le1$, its homogeneous Sobolev norm of order $(d-s)/2$ is bounded independently of $u$. Cauchy--Schwarz in the Fourier sum bounds $|\int u\,d(\mu-m)|$ by a constant times the square root of the energy excess. Convolution approximates every $1$-Lipschitz test uniformly without increasing the Lipschitz constant. The duality formula for $W_1$ proves the assertion. For a fixed frequency, the sinusoidal density perturbation used above has energy excess proportional to $\epsilon^2$ and Wasserstein distance at least $|\epsilon|/(4\pi|\xi|)$ by the cosine Lipschitz test. The square-root order is consequently sharp.
+
+\section{Sparsity of nonpositive frequencies}\label{sec:sparse}
+Although the negative sequences prevent minimization below threshold, in a large subcritical range almost every Fourier frequency has positive coefficient.
+
+\begin{theorem}\label{thm:sparse}
+Let $-1<s<d-2$ and $\lambda=(s+1)/(d-1)$. Then
+\begin{equation}\label{eq:sparse}
+ \#\{\xi\in\Lambda^*:0<|\xi|\le R,\ a_s(\xi)\le0\}
+ =O_{\Lambda,s}(R^{d-\lambda}).
+\end{equation}
+In particular the positive coefficients have lattice density one.
+\end{theorem}
+\begin{proof}
+We first record a Fourier estimate on the fixed Voronoi polytope. Suppose every normalized edge direction $u$ of $V$ satisfies $|\xi\cdot u|\ge H\ge1$. On an $m$-dimensional face, $m>0$, the projected frequency has norm at least $H$, as this face contains an edge. For a smooth density $g$ on the face with bounded derivatives through order $d$, the Fourier integral is $O(H^{-m})$. Indeed, integrate by parts on the affine span along the projected unit direction. Each step brings a factor at most $(2\pi H)^{-1}$ and gives boundary integrals on faces of dimension $m-1$ and an interior integral of a directional derivative. Iterate the interior integration $m$ times, and use induction on the face dimension for each boundary integral, starting with point evaluations. The derivative bounds are uniform over unit directions.
+
+In particular, for a fixed exponent $\tau<d$ the smooth normal derivative on each facet gives
+\[
+ |D_\tau(\xi)|\le C_{\Lambda,\tau}H^{-(d-1)},\qquad
+ D_\tau(\xi)=\int_{\partial V}\partial_\nu K_\tau\cos(2\pi\xi\cdot x)\,dS .
+\]
+For $-1<s<d-2$ we have $0<s+2<d$. By \eqref{eq:laplace} and \eqref{eq:sub},
+\[
+ W a_s(\xi)=q^{-2}\bigl(c_s W a_{s+2}(\xi)+D_s(\xi)\bigr),
+\]
+where $c_s=|s|(d-2-s)>0$ when $s\ne0$ and $c_0=d-2>0$ in the logarithmic case. Repeat this identity until $\sigma=s+2k\ge d-2$, with $k$ minimal. Every preceding step has positive $c_{s+2j}$. Since $\sigma<d$, \eqref{eq:symbol} gives a uniform lower bound for $W a_\sigma$ of order $q^{\sigma-d}$. Substituting back gives a positive leading lower bound of order $q^{s-d}$ minus a sum of errors bounded by constant multiples of
+\[
+ q^{-2(j+1)}|D_{s+2j}(\xi)|,\qquad 0\le j<k.
+\]
+
+On a shell $R/2\le|\xi|\le R$, take the frequency constraint
+\[
+ |\xi\cdot u|\ge L R^{1-\lambda}
+ \quad\text{for every normalized edge direction }u,
+\]
+with a fixed large $L$. Here $0<\lambda<1$. The face estimates bound each $D_{s+2j}$ by a constant times $L^{-(d-1)}R^{s+2-d}$. The first error after multiplication by $q^{-2}$ is thus at most a constant times $L^{-(d-1)}R^{s-d}$, and subsequent errors are smaller by corresponding even powers of $R$. Take $L$ sufficiently large. All frequencies satisfying the constraint have strictly positive coefficient. The remaining frequencies lie in a finite union of slabs of width $2LR^{1-\lambda}$ intersected with the radius-$R$ ball. Counting fundamental parallelepipeds of $\Lambda^*$ that meet this region gives $O_\Lambda(R^{d-1}(R^{1-\lambda}+1))=O(R^{d-\lambda})$. Sum dyadic shells up to $R$ to obtain \eqref{eq:sparse}.
+\end{proof}
+The theorem does not assert that the exponent in this counting bound is optimal. No density statement is made here for $s\le-1$.
+
+\section{The separate heat hypothesis}\label{sec:heat}
+On the standard torus, Theorem~\ref{thm:phase} answers the Fourier coefficient question in Lu and Steinerberger~\cite[Section 1.6, question (1)]{LS}: for $0<s<d$ their two-sided Fourier condition (2) holds if and only if $s\ge d-2$. The zero coefficient is finite and positive, so adding it does not change the estimate. The related work of Hare and Roginskaya~\cite{HR03,HR04} concerns Fourier energy formulas with comparison or smooth periodic substitutes, rather than the precise spectrum of the intrinsic kernel.
+
+Their separate heat smoothing assumption requires a distinction. In its uniform classical form, the short-time upper estimate of order $t\rho^{-s-2}$ in Lemma 1 of~\cite{LS} is false for the intrinsic kernel. The local fold across a Voronoi facet gives a term of order $\sqrt t$. The following calculation works on every lattice.
+
+\begin{theorem}\label{thm:heat}
+Let $0<s<d$, $x_0\in\operatorname{relint}F_v$, $r_0=|x_0|$ and $\nu=v/|v|$. Put $x_t=x_0-t\nu$ and let $H_t=\exp(t\Delta)$ denote the torus heat semigroup. Then
+\begin{equation}\label{eq:heat}
+ (H_t K_s)(x_t)-K_s(x_t)
+   =\frac{s|v|}{\sqrt\pi}r_0^{-s-2}\sqrt t+O(t)
+ \quad\text{as }t\downarrow0 .
+\end{equation}
+In particular, even at points in the interior of a Voronoi cell there is no uniform upper bound for this difference of order $t\rho(x_t,0)^{-s-2}$.
+\end{theorem}
+\begin{proof}
+At $x_0$ precisely the sites $0,v$ are nearest, and other sites have a strict gap. Therefore for sufficiently small $z$ the intrinsic kernel is the maximum of $|x_0+z|^{-s}$ and $|x_0-v+z|^{-s}$. Taylor expansion of these two functions gives
+\[
+ K_s(x_0+z)
+ =r_0^{-s}-s r_0^{-s-2}(x_0-v/2)\cdot z
+  +\frac{s|v|}{2}r_0^{-s-2}|\nu\cdot z|+O(|z|^2).
+\]
+The heat semigroup on the quotient is the expectation under addition of a Euclidean Gaussian $Z_t$ of covariance $2tI$, interpreted periodically. At $x_t$ use $z=Z_t-t\nu$. The Gaussian tails outside a fixed small chart contribute $o(t)$ even for the singular kernel: on the fundamental cell the periodized Gaussian tail is uniformly $O(t^{-d/2}e^{-c/t})$, while $K_s$ is integrable. The Taylor linear term has expectation $O(t)$ and the remainder is also $O(t)$. Moreover,
+\[
+ \mathbb E|\nu\cdot Z_t-t|
+ =2\sqrt{t/\pi}+O(t).
+\]
+Since $K_s(x_t)=K_s(x_0)+O(t)$, this proves \eqref{eq:heat}. The intrinsic distance to the origin and the classical Laplacian stay bounded away from singularity at these interior points. Hence the positive square-root term violates the uniform linear-in-time estimate, including the double heat smoothing version after replacing $t$ by $2t$.
+\end{proof}
+Consequently the Fourier criterion is settled, but the original heat hypothesis cannot simply be inferred by transplanting the Euclidean calculation across the cut locus. We do not claim that the discrete regularity theorem of Lu and Steinerberger applies unchanged to the pure intrinsic kernel, nor answer their other question concerning discrete energy propagation.
+
+\OCGAIusage
+An OpenAI model assisted with the mathematical arguments, proof checking and language editing. The author takes responsibility for the mathematical content.
+
+\begin{thebibliography}{99}
+\bibitem{HR03} K. E. Hare and M. Roginskaya, \href{https://doi.org/10.1090/S0002-9939-02-06826-0}{A Fourier series formula for energy of measures with applications to Riesz products}, \emph{Proc. Amer. Math. Soc.} \textbf{131} (2003), 165--174.
+\bibitem{HR04} K. E. Hare and M. Roginskaya, \href{https://doi.org/10.1090/S0002-9939-03-07238-1}{The energy of signed measures}, \emph{Proc. Amer. Math. Soc.} \textbf{132} (2004), 397--406.
+\bibitem{HSS} D. P. Hardin, E. B. Saff, B. Z. Simanek and Y. Su, \href{https://doi.org/10.1093/imrn/rnw049}{Next order energy asymptotics for Riesz potentials on flat tori}, \emph{Int. Math. Res. Not.} (2017), 3529--3556.
+\bibitem{LS} J. Lu and S. Steinerberger, \href{https://arxiv.org/abs/1710.08010v2}{Riesz energy on the torus: regularity of minimizers}, arXiv:1710.08010v2 (2018).
+\bibitem{DN} S. B. Damelin and J. Nathe, \href{https://arxiv.org/abs/2410.01489v4}{Subharmonic kernels and energy minimizing measures, with applications to the flat torus}, arXiv:2410.01489v4 (2026).
+\bibitem{Zhou} Y. Zhou, \href{https://arxiv.org/abs/2609.05622v1}{Distance energies and negative type of flat tori}, arXiv:2609.05622v1 (2026).
+\end{thebibliography}
+\end{document}
