@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ex}{\operatorname{ex}}
+\title{A polynomial surplus for realizable distance orders on the line}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={A polynomial surplus for realizable distance orders on the line},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+A graph is realizable on the line if each strict total order of its edges can be induced by their lengths in some placement of the vertices. We prove that a disjoint union of $k$ even cycles is realizable on the line when each cycle has length at least $4k(k+1)$. Consequently a connected graph on $n$ vertices with $n+4^{-1/3}n^{1/3}-O(1)$ edges can be realizable on the line. This improves the previously known logarithmic surplus above $n$. The proof uses signed prefix sums and disjoint intervals of the prescribed edge order to ensure simultaneous positive solutions of all cycle-closure equations.
+\end{abstract}
+
+\section{An extremal problem for distance orders}\label{main-result}
+Let $G$ be a finite simple graph. Following Maldonado, Mart\'inez-Sandoval, Raggi and Rold\'an-Pensado~\cite{mmrr}, call $G$ realizable in $\R$ if, for every strict total order of its edges, there exists an injective placement $f:V(G)\to\R$ such that the lengths $|f(u)-f(v)|$ of the edges $uv$ increase in the given order. Let $\ex_{\R}(n)$ denote the largest number of edges of an $n$-vertex graph realizable in $\R$.
+
+The recent paper~\cite[Theorem 1.5]{mmrr} proves
+\[
+ n+\frac{\log n}{\log 3}-O(\log\log n)
+ \ \le\ \ex_{\R}(n)\
+ \le\ n+\frac{2n}{\log n}+O\left(\frac{n}{\log^2 n}\right).
+\]
+All logarithms are natural. Problem 6.1 of~\cite{mmrr} asks for the size of the surplus over $dn$ for graphs realizable in $\R^d$. For $d=1$ the lower bound above uses Theorem 1.4: realizability of $k$ disjoint cycles of length $2\cdot3^{k-1}+2$.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge1$. The disjoint union of any $k$ even cycles of lengths at least $4k(k+1)$ is realizable in $\R$.
+\end{theorem}
+\begin{theorem}\label{thm:surplus}
+If $4k^2(k+1)\le n$, there is a connected $n$-vertex graph realizable in $\R$ with $n+k-1$ edges. In particular,
+\[
+ \ex_{\R}(n)\ge n+4^{-1/3}n^{1/3}-O(1).
+\]
+\end{theorem}
+
+The earlier signed-cycle argument uses scalar balancing~\cite[Section 5.2]{mmrr}. We treat simultaneous balancing as a positive gap problem. Reserving one interval for each cycle makes the convex hull of signed prefix sums contain the origin in its interior. This gives polynomial rather than exponential cycle lengths.
+
+\section{Signed prefix sums}\label{sec:prefix}
+Fix $k$ disjoint even cycles, with numbers of edges $K_1,\ldots,K_k$, each at least $4k(k+1)$. Let $e_1,\ldots,e_m$ be the edges of these cycles in an arbitrary prescribed increasing order. Label each position by its cycle, an integer in $\{1,\ldots,k\}$, and write $L=k+1$.
+
+\begin{lemma}\label{lem:signs}
+There are signs $\sigma_j\in\{-1,1\}$, $1\le j\le m$, with zero total on every cycle, such that the vectors
+\[
+ C_j=\left(\sum_{\substack{h\le j\\e_h\ \text{in cycle }i}}\sigma_h\right)_{i=1}^{k},
+ \qquad 1\le j<m,
+\]
+have the origin in the interior of their convex hull in $\R^k$.
+\end{lemma}
+
+\begin{proof}
+First reserve pairwise disjoint consecutive intervals of positions, one for each cycle, so that the interval assigned to cycle $i$ contains exactly $4L$ occurrences of its label. To do so, start at the first unprocessed position and scan until some cycle that has not yet been assigned an interval occurs for the $4L$-th time in the current interval. End the interval there and assign it to that cycle. Repeat at the next position. In each previously selected interval a still unassigned cycle has fewer than $4L$ occurrences. Thus, after $a<k$ intervals, it has at least $K_i-a(4L-1)\ge4L$ occurrences beyond them. The procedure succeeds for all cycles.
+
+For any cycle $i$, assign alternating signs $+,-,+,-,\ldots$ to its occurrences outside its own interval, in their original relative order, continuing after the interval without restarting. Their number $K_i-4L$ is even, so their total is zero and their prefix signed sums are either zero or one. To its $4L$ reserved occurrences assign $L$ plus signs, then $2L$ minus signs, then $L$ plus signs. These also sum to zero. At times outside its own interval the cumulative signed sum of cycle $i$ is still either zero or one.
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=.90\linewidth]{figure-1.pdf}
+ \caption{An example of the signed prefix sums for three cycles. Each shaded interval is reserved for its indicated cycle; within it that coordinate reaches both a positive and a negative excursion, while the other coordinates stay between zero and one.}\label{fig:windows}
+\end{figure}
+
+Consider the two gaps immediately after the $L$-th and $3L$-th reserved occurrences of cycle $i$. They lie inside its interval, before the end of the sequence, and the respective vectors have $i$-th coordinates $L+b_i$ and $-L+b_i$, where $b_i\in\{0,1\}$ is the cumulative signed sum just before its interval. Every other coordinate of either vector belongs to $\{0,1\}$, because the intervals are disjoint.
+
+Given any nonzero $w\in\R^k$, choose $i$ with $|w_i|=\max_h |w_h|=\|w\|_\infty$. Of the two vectors just identified, choose the one whose large signed excursion is opposite to the sign of $w_i$. Its scalar product with $w$ is at most
+\[
+ -L|w_i|+k\|w\|_\infty=-\|w\|_\infty<0.
+\]
+Applying the same argument to $-w$ gives a vector with strictly positive scalar product. No hyperplane through the origin can therefore place all $C_j$ in one of its closed half-spaces. The separation theorem gives the conclusion.
+\end{proof}
+
+\section{Positive lengths and the extremal construction}\label{sec:lengths}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the signs and vectors from Lemma~\ref{lem:signs}. We need strictly increasing positive lengths $\ell_1,\ldots,\ell_m$ with zero signed sum on each cycle. Set $B=\sum_{j=1}^{m-1} C_j$. Since the origin is interior to the convex hull of these vectors, for sufficiently large $M$ we can write
+\[
+ -B/M=\sum_{j=1}^{m-1}\lambda_j C_j,\qquad
+ \lambda_j\ge0,\quad\sum_{j=1}^{m-1}\lambda_j=1.
+\]
+Then the gaps $\delta_j=1+M\lambda_j$ are strictly positive and satisfy
+\begin{equation}\label{eq:gaps}
+ \sum_{j=1}^{m-1}\delta_j C_j=0.
+\end{equation}
+Define $\ell_1=1$ and $\ell_{j+1}=\ell_j+\delta_j$. For cycle $i$, let $a_h=\sigma_h$ if $e_h$ belongs to that cycle and $a_h=0$ otherwise. Its total sign sum is zero. Summing by parts,
+\[
+ \sum_{h=1}^m a_h\ell_h
+ =-\sum_{j=1}^{m-1}\delta_j\sum_{h=1}^j a_h
+ =-\sum_{j=1}^{m-1}\delta_j(C_j)_i=0
+\]
+by~\eqref{eq:gaps}.
+
+Choose a traversal direction for each cycle. Starting from an arbitrary point on the line, move by $\sigma_h\ell_h$ whenever edge $e_h$ is traversed, in the traversal order of that cycle rather than the prescribed length order. The zero signed sum ensures that the last edge returns to the starting point. The resulting placement has the required strict edge-length order. Some vertices may coincide; as observed in the earlier cycle-closure argument~\cite[Lemma 5.1]{mmrr}, a sufficiently small independent perturbation of all vertex positions removes every coincidence without changing any of the finitely many strict inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:surplus}]
+Use $k$ cycles of common length $4k(k+1)$ and connect them by $k-1$ bridges arranged in a tree of cycles. Attach $n-4k^2(k+1)$ additional vertices as leaves. The number of vertices is $n$, and the number of edges is $n+k-1$.
+
+To realize an arbitrary order of all these edges, first solve the restricted order on the cycle edges using Theorem~\ref{thm:main}. Choose positive lengths for the other edges in the indicated open gaps of the chosen cycle lengths, including the intervals below the smallest and above the largest. Any finite number of distinct lengths in a gap is possible. Translate entire cycles along the line recursively, moving away from a root cycle along the tree, to give the bridges exactly these lengths, and place the leaves at the chosen distances from their neighbors. The bridges impose no further closure equations. Finally perturb the vertex positions as before to make them distinct. This is the bridge principle used in~\cite[Observation 2.1]{mmrr}.
+
+Choose $k$ largest with $4k^2(k+1)\le n$. For large $n$ this gives
+\[
+ k=4^{-1/3}n^{1/3}-O(1),
+\]
+since $x^3\le x^2(x+1)<(x+1)^3$ for $x\ge1$. The stated lower bound follows.
+\end{proof}
+
+The exponent $1/3$ is not known to be optimal. The known upper surplus remains of order at most $n/\log n$. The minimum sufficient cycle length is also undetermined.
+
+\OCGAIusage
+OpenAI's language models assisted with the mathematical arguments, literature searches, proof checks and editing. The author is responsible for the results and their presentation.
+\begin{thebibliography}{99}
+\bibitem{mmrr}
+G. L. Maldonado, L. Mart\'inez-Sandoval, M. Raggi and E. Rold\'an-Pensado,
+\href{https://arxiv.org/abs/2608.15853v3}{Disconnected graphs and extremal bounds for realizable distance orders},
+arXiv:2608.15853v3 (2026).
+\end{thebibliography}
+\end{document}
