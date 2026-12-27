@@ -22,9 +22,13 @@ PAGES={'':'Home','results':'Results','preprints':'Preprints','library':'Library'
 TOPIC_REGISTRY=json.loads((ROOT/'tools/topic_registry.json').read_text(encoding='utf-8'))
 TOPIC_ROWS=TOPIC_REGISTRY['topics']
 AREAS=[row['id'] for row in TOPIC_ROWS]
-if TOPIC_REGISTRY.get('schema')!=1 or len(AREAS)!=len(set(AREAS)) or any(not isinstance(x,str) or not x.strip() for x in AREAS):raise ValueError('Invalid topic registry')
+PRIMARY_AREAS=[row['id'] for row in TOPIC_ROWS if row.get('kind')=='area']
+TAGS=[row['id'] for row in TOPIC_ROWS if row.get('kind')=='tag']
+if TOPIC_REGISTRY.get('schema')!=2 or len(AREAS)!=len(set(AREAS)) or len(PRIMARY_AREAS)+len(TAGS)!=len(AREAS) or any(not isinstance(x,str) or not x.strip() for x in AREAS):raise ValueError('Invalid topic registry')
+PRIMARY_OVERRIDES=TOPIC_REGISTRY.get('primary_overrides',{})
 ADDITIONAL_MEMBERSHIPS=TOPIC_REGISTRY.get('additional_memberships',{})
-if not isinstance(ADDITIONAL_MEMBERSHIPS,dict):raise ValueError('Invalid topic membership registry')
+QUERY_ALIASES=TOPIC_REGISTRY.get('query_aliases',{})
+if any(not isinstance(v,dict) for v in (PRIMARY_OVERRIDES,ADDITIONAL_MEMBERSHIPS,QUERY_ALIASES)) or any(ar not in PRIMARY_AREAS for ar in PRIMARY_OVERRIDES.values()) or any(ar not in AREAS for ar in QUERY_ALIASES.values()):raise ValueError('Invalid topic registry overrides or aliases')
 def e(value):return escape(str(value),quote=True)
 def within(p):
     p=p.resolve()
@@ -56,7 +60,9 @@ for arg in args:
     c=json.loads(within(ROOT/arg).read_text(encoding='utf-8'));c['slug']=slug;c['day']=date.fromisoformat(c['date'])
     for key in ('title','author','area','question','answer'):
         if not isinstance(c[key],str) or not c[key].strip():raise ValueError('Missing card field '+key)
-    if c['area'] not in AREAS:raise ValueError('Unknown primary topic: '+c['area'])
+    # Editorial reclassification is separate from the immutable manuscript card.
+    c['area']=PRIMARY_OVERRIDES.get(slug,c['area'])
+    if c['area'] not in PRIMARY_AREAS:raise ValueError('New card requires a reviewed primary topic: '+c['area'])
     extras=c.get('topics',[])
     curated=ADDITIONAL_MEMBERSHIPS.get(slug,[])
     if any(not isinstance(v,list) or any(not isinstance(a,str) or a not in AREAS for a in v) for v in (extras,curated)):raise ValueError('Unknown additional topic for '+slug)
@@ -87,7 +93,7 @@ for c in cards:
     primary.setdefault('historical_editions',[]).append(c)
 cards=[c for c in cards if 'historical_of' not in c]
 if not cards:raise ValueError('Supply at least one approved card')
-if not set(ADDITIONAL_MEMBERSHIPS).issubset(seen):raise ValueError('Topic membership references an unselected slug')
+if not (set(ADDITIONAL_MEMBERSHIPS)|set(PRIMARY_OVERRIDES)).issubset(seen):raise ValueError('Topic membership references an unselected slug')
 if changed_notes is not None and not changed_notes.issubset(seen):raise ValueError('Changed slug outside selection')
 cards.sort(key=lambda c:(-c['day'].toordinal(),c['title'].casefold()))
 
@@ -201,7 +207,7 @@ def section_heading(id,label,more,url):
     return f'<div class="home-section-head"><h2 id="{id}">{e(label)}</h2>{a(url,more)}</div>'
 def home():
     prefix='./'
-    topic_links=''.join(f'<a class="folio-topic" href="{e(area_url(prefix,area))}"><h3>{e(area_label(area))}</h3><p>{e(DESCRIPTIONS.get(area,area))}</p><span>View results</span></a>'for area in AREAS if area in members)
+    topic_links=''.join(f'<a class="folio-topic" href="{e(area_url(prefix,area))}"><h3>{e(area_label(area))}</h3><p>{e(DESCRIPTIONS.get(area,area))}</p><span>View results</span></a>'for area in PRIMARY_AREAS if area in members)
     rank=sorted((c for c in cards if 'significance'in c),key=lambda c:(-c['significance'],-c['day'].toordinal(),c['title'].casefold()))[:5]
     ranked=''.join(f'<li data-result-id="{c["slug"]}" data-significance="{c["significance"]}"><div><span class="home-topic">{e(area_label(c["area"]))}</span><h3>{math_a(note(prefix,c)+"#main-result",c["title"])}</h3></div><span class="home-significance">Significance <strong>{c["significance"]}/5</strong></span></li>'for c in rank)
     fresh=''.join(f'<li data-article-date="{c["date"]}"><div><p class="home-paper-meta"><span class="home-topic">{e(area_label(c["area"]))}</span>{time(c)}</p><h3>{math_a(location(prefix,c,"reader"),c["title"])}</h3></div><a class="pill" href="{e(location(prefix,c,"pdf"))}" aria-label="PDF: {e(c['title'])}">PDF</a></li>'for c in cards[:5])
@@ -212,9 +218,11 @@ def home():
 <section class="home-library" aria-labelledby="home-papers">{section_heading('home-papers','Recent articles','All preprints','./preprints/')}<ul class="home-paper-list">{fresh}</ul></section>'''
 def controls(topic_buttons=False,route='results'):
     opt=''.join(f'<option value="{e(ar)}">{e(area_label(ar))}</option>'for ar in AREAS if ar in members)
-    tabs=('<div class="tabs" aria-label="Filter by topic">'+''.join(f'<button type="button" data-topic="{e(ar)}" aria-pressed="{str(not ar).lower()}">{e(area_label(ar) if ar else "All topics")}</button>'for ar in ['']+[ar for ar in AREAS if ar in members])+'</div>') if topic_buttons else ''
+    def topic_button(ar):return f'<button type="button" data-topic="{e(ar)}" aria-pressed="{str(not ar).lower()}">{e(area_label(ar) if ar else "All topics")}</button>'
+    tabs=('<div class="tabs main-topic-tabs" aria-label="Filter by topic">'+''.join(topic_button(ar) for ar in ['']+[ar for ar in PRIMARY_AREAS if ar in members])+'</div>') if topic_buttons else ''
+    if topic_buttons and any(ar in members for ar in TAGS):tabs+='<div class="tabs subtopic-tabs" aria-label="Filter by subtopic"><span class="quiet">Subtopics:</span>'+''.join(topic_button(ar) for ar in TAGS if ar in members)+'</div>'
     query='<div><label for="query">Search</label><input id="query" type="search" placeholder="Title, topic, or keyword" autocomplete="off"></div>'
-    area=f'<div{" hidden" if route=="results" else ""}><label for="area">Topic</label><select id="area"><option value="">All topics</option>{opt}</select></div>'
+    area=f'<div{" hidden" if route=="results" else ""}><label for="area">Topic</label><select id="area" data-aliases="{e(json.dumps(QUERY_ALIASES,ensure_ascii=False,separators=(chr(44),chr(58))))}"><option value="">All topics</option>{opt}</select></div>'
     if route=='results':
         formats='<div><label for="format">Evidence</label><select id="format"><option value="">All manuscripts</option><option value="archive">With verification package</option></select></div>'
         order='<div><label for="sort">Order</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="significance">Highest significance</option><option value="topic">By topic</option><option value="title">Title</option></select></div>'

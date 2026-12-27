@@ -3,7 +3,7 @@
   const d=document, q=d.getElementById('query'), a=d.getElementById('area'), s=d.getElementById('sort'), f=d.getElementById('format');
   if(q && a && s && f){
     const params=new URLSearchParams(location.search);
-    const legacy={e:'Euclidean partitions',b:'Diameter graphs & Borsuk Problem',c:'Chromatic numbers',t:'Flat torus partitions',q:'Other quotient spaces'};
+    const legacy=a.dataset.aliases?JSON.parse(a.dataset.aliases):{};
     function setOption(el,val){if([...el.options].some(o=>o.value===val))el.value=val;}
     setOption(a,legacy[params.get('area')]||params.get('area')||'');
     setOption(s,params.get('sort')==='importance'?'significance':params.get('sort')||'newest');
