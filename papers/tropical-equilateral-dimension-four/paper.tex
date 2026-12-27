@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\etr}{e_{\mathrm{tr}}}
+\newcommand{\dtr}{d_{\mathrm{tr}}}
+\title{Equilateral sets in the four-dimensional tropical norm}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={Equilateral sets in the four-dimensional tropical norm},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We establish the first previously open case of Swanepoel's conjecture on equilateral sets in the tropical variation norm: the maximum cardinality in dimension four is ten. More strongly, every equilateral set in this dimension with at least eight points is contained in a ball of radius half its common distance, and seven points need not have this property. Our proof gives a finite reduction in arbitrary dimension by using difference-constraint polytopes and preserving opposite supporting-facet contacts under parameter specialization. In dimension four the resulting denominator bound is six; a complete integer enumeration gives the sharp cardinality and the structural threshold. We include a standalone verifier.
+\end{abstract}
+
+\section{Main results}\label{main-result}
+For $n\ge1$, the tropical variation norm is the norm on the quotient $\R^{n+1}/\R\mathbf 1$ given by
+\[
+ \|x\|_{\mathrm{tr}}=\max_{0\le i\le n}x_i-\min_{0\le i\le n}x_i .
+\]
+Here $\mathbf 1$ denotes the all-one vector; a quotient vector can be represented uniquely with coordinate $x_0=0$. Let $\etr(n)$ be the largest size of a set of points of pairwise equal positive distance in this norm. For instance, the indicator vectors of all $k$-subsets of an $(n+1)$-element set have pairwise tropical distance two, as their difference has at least one entry $1$ and one entry $-1$. With $k=\lfloor (n+1)/2\rfloor$, this gives
+\[
+ \etr(n)\ge \binom{n+1}{\lfloor(n+1)/2\rfloor}.
+\]
+In 2007 Swanepoel~\cite[Conjecture 26]{swanepoel} conjectured equality for all $n$, having established the bound for equilateral sets on a sphere of radius half their common distance. He noted that the conjecture holds in dimension two and, by the classification of Sch\"urmann and Swanepoel~\cite{ss}, in dimension three. Rosenmann~\cite[Conjecture 6.6]{rosenmann} revisited this question in 2026, including a ten-point construction in dimension four.
+
+\begin{theorem}\label{thm:main}
+In the four-dimensional tropical variation norm, $\etr(4)=10$. Moreover, every equilateral set of at least eight points and common distance $r$ is contained in a ball of radius $r/2$. This threshold is sharp: there is a seven-point equilateral set that cannot be contained in a ball of radius half its common distance.
+\end{theorem}
+
+Every equilateral set with at least eight points therefore lies on the boundary of the ball of radius $r/2$ supplied by the theorem. By the equality case of Swanepoel's spherical result, all equilateral sets of cardinality ten are, up to translation and a common scaling, the indicator vectors of the two-element subsets or the three-element subsets of a five-element set.
+
+Our result concerns the first previously open dimension of the equilateral conjecture, not the conjecture in every dimension. The structural conclusion is about a ball of radius half the mutual distance. It is not a classification of arbitrary-radius circumspheres; the previously reported six-point maximal-by-inclusion example in~\cite{nonspherical} addresses that different question.
+
+The proof reduces equilateral configurations in arbitrary dimensions to finitely many parameter and vertex graphs. The dimension-four calculation is performed entirely with integer arithmetic; it involves neither numerical geometric optimization nor a search over a prescribed coordinate precision.
+
+\section{A difference-constraint model}
+An equilateral set is finite: after translating any of its points to the origin and scaling its diameter to one, it is a separated subset of a compact norm ball. We work with an equilateral set $X$ of common distance one and representatives $x_0=0$. For distinct indices $i,j$ set
+\[
+ m_{ij}=\max_{x\in X}(x_i-x_j).
+\]
+The diameter condition implies $m_{ij}+m_{ji}\le1$. For each unordered pair of indices choose numbers $c_{ij},c_{ji}$ such that
+\[
+ c_{ij}\ge m_{ij},\qquad c_{ji}\ge m_{ji},\qquad
+ c_{ij}+c_{ji}=1.
+\]
+The points of $X$ lie in the polytope cut out by $x_i-x_j\le c_{ij}$. If $x,y\in X$ are distinct, then some ordered index pair $(i,j)$ satisfies
+\[
+ (x_i-x_j)-(y_i-y_j)=1.
+\]
+It follows from the width-one constraint that $x$ and $y$ attain the opposite endpoints of that constraint.
+
+Translate every nonbase coordinate by $-c_{i0}$. In the new coordinates $-1\le x_i\le0$, and the bounds for pairs $(i,0)$ and $(0,i)$ become $0$ and $1$, respectively. For any two nonbase indices the new difference bounds still have sum one. If an upper bound is greater than one, replace it by one and the opposite upper bound by zero; if it is less than zero, replace it by zero and the opposite bound by one. These replacements retain every point: a diminished bound was above one, whereas all differences of the new nonbase coordinates lie in $[-1,1]$. They also retain every opposite contact chosen to witness a distance, since a constraint with an endpoint outside $[-1,1]$ cannot have both endpoints attained.
+
+Finally translate all nonbase coordinates by $1$. Thus, for some parameter vector $B=(b_{ij})_{1\le i<j\le n}$ in the cube $[0,1]^{\binom n2}$, the translated set lies in
+\begin{equation}\label{eq:polytope}
+ P_B=\{y\in\R^n:0\le y_i\le1,\ 
+                 b_{ij}-1\le y_i-y_j\le b_{ij}\ (i<j)\}.
+\end{equation}
+We always use $y_0=0$ when computing the tropical norm. Conversely every pair of points in $P_B$ is at distance at most one, and their distance equals one exactly when they attain opposite endpoints of at least one of the displayed intervals, including a coordinate interval $0\le y_i\le1$.
+
+\begin{lemma}\label{lem:vertices}
+Every equilateral set of common distance one contained in $P_B$ can be replaced by an equilateral set of vertices of $P_B$ of the same size, preserving one chosen opposite contact for each pair.
+\end{lemma}
+\begin{proof}
+Choose one witness contact for every pair of points. At each point consider the face given by all the associated tight equalities. This face is nonempty and contains a vertex of the compact polytope $P_B$. Move that point to such a vertex. Simultaneously making these choices for every point retains each selected opposite contact. Hence each pair remains distinct and at distance one.
+\end{proof}
+
+\section{A finite denominator reduction}
+Write $k=\binom n2$. Consider the complete graph on the $n$ nonbase indices, with its edges ordered by increasing index. For a simple path, or a simple cycle of length at least three, let its signed direction be the vector in $\{0,1,-1\}^k$ that records its traversed edges with sign $1$ for traversal in increasing-index order and sign $-1$ otherwise. We identify a direction with its negative and denote the resulting set by $\mathcal S_n$. Define $D_n$ to be the maximum absolute determinant of a matrix whose $k$ rows are chosen from $\mathcal S_n$. Row signs do not affect the absolute determinant.
+
+\begin{theorem}\label{thm:finite}
+Let $n\ge2$. Suppose there is an equilateral set of size $m$ in the tropical variation norm in dimension $n$. Then there is a parameter $B^*$ for which all coordinates have a common denominator $d\le D_n$ and the vertex graph of $P_{B^*}$, joining pairs at distance one, contains a clique of size $m$. Every vertex of $P_{B^*}$ has coordinates in $(1/d)\Z^n$. In addition, the directions in $\mathcal S_n$ whose dot products with $B^*$ are integers span $\R^k$.
+\end{theorem}
+
+\begin{proof}
+Start with the model~\eqref{eq:polytope}, choose opposite contacts for all pairs, and apply Lemma~\ref{lem:vertices}. A vertex of $P_B$ must have active constraint normals spanning $\R^n$. Indeed, otherwise a nonzero vector annihilating the tight normals yields sufficiently small positive and negative displacements remaining feasible, contrary to extremality. This argument also applies if $P_B$ has smaller affine dimension.
+
+Each of the tight normals is a coordinate difference, where a single-coordinate normal can be viewed using the base index zero. Their graph on $\{0,\ldots,n\}$ is connected if and only if they span $\R^n$: the common kernel is constant on every component, with the constant on the base component fixed to zero. Consequently at every replacement vertex we can choose a spanning tree of tight constraints. Each tree equality has an integer constant term and involves at most one parameter with coefficient $1$ or $-1$. Traversing the tree from the base index expresses the vertex as an affine function $Y_a(B)$ of the parameters, with integer coefficients, where $a$ indexes the replacement vertices.
+
+Allow the parameters to vary to $B'$ and take the set $\mathcal Q$ of those $B'\in[0,1]^k$ such that each $Y_a(B')$ belongs to $P_{B'}$ and every selected contact remains tight at its two respective endpoints. This is a compact rational polytope containing the original $B$. For all $B'\in\mathcal Q$ the points $Y_a(B')$ remain equilateral, and the original chosen trees remain active, so they are vertices of $P_{B'}$.
+
+We identify the normals of the linear constraints on $\mathcal Q$. Substituting a tree expression for $y_i-y_j$ and comparing it to the constraint on edge $ij$ uses the simple tree path from $i$ to $j$ and the closing edge. If the closing edge is already part of the tree, the normal is zero. Otherwise the resulting simple cycle either avoids the base, giving a signed cycle on the nonbase indices, or passes through the base, giving a signed simple path after dropping its two constant-coefficient base edges. The right-hand sides are integers in all cases. Box constraints for the parameters give single-edge directions in $\mathcal S_n$.
+
+Take any extreme point $B^*$ of $\mathcal Q$. Its active normals span $\R^k$ by the same extremality argument. Thus $AB^*=z$ for some invertible integer matrix $A$ whose rows, up to signs, belong to $\mathcal S_n$, and whose right-hand side $z$ is integral. By Cramer's rule, $B^*$ has a common denominator dividing $|\det A|\le D_n$, and the active row directions have integer dot products with $B^*$. Applying the tree characterization of vertices to $P_{B^*}$ also gives the claimed coordinate denominators. This proves the theorem.
+\end{proof}
+
+By Hadamard's inequality,
+\[
+ D_n\le n^{\binom n2/2},
+\]
+since a signed path or cycle has at most $n$ nonzero entries. Theorem~\ref{thm:finite} therefore gives an effective finite reduction depending only on the dimension. The fact that rational and integer coordinates suffice for tropical equilateral cardinality was established by Rosenmann~\cite[Proposition 6.2]{rosenmann}; the reduction here bounds a common denominator in terms of a specific small arrangement in parameter space, and preserves opposite contacts throughout specialization.
+
+\section{Exact enumeration in dimension four}
+For $n=4$ the six parameter coordinates are ordered as $(12,13,14,23,24,34)$. There are $37$ directions in $\mathcal S_4$: six paths of length one, twelve of length two, twelve of length three, four triangles and three four-cycles, each counted up to reversal. The attached verifier generates the directions directly from permutations of the four nonbase indices.
+
+The following table gives the absolute-determinant counts for all $\binom{37}{6}=2\,324\,784$ six-row subsets, computed using fraction-free elimination. Its maximum determinant is $6$.
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+Absolute determinant & 0 & 1 & 2 & 3 & 4 & 5 & 6\\\hline
+Count & 1,195,252 & 918,626 & 185,524 & 17,607 & 7,100 & 360 & 315
+\end{tabular}
+\end{center}
+
+We enumerate all integral tuples $a=(a_{ij})$ with $0\le a_{ij}\le d$, for denominators $1\le d\le6$, and consider $B=a/d$. The total number of tuples is $184\,819$. We discard repetitions by requiring that the greatest common divisor of $d$ and the six coordinates of $a$ equal one. By Theorem~\ref{thm:finite} it is sufficient to keep parameters for which the rows $s\in\mathcal S_4$ with $s\cdot a$ divisible by $d$ span $\R^6$. The determinant computation makes this test exact over the field of seven elements: all nonzero maximal minors have absolute value between one and six. The numbers of primitive parameters that pass the rank test are as follows.
+\begin{center}
+\begin{tabular}{c|rrrrrr|r}
+Denominator & 1 & 2 & 3 & 4 & 5 & 6 & Total\\\hline
+Parameters & 64 & 237 & 472 & 716 & 384 & 630 & 2,503
+\end{tabular}
+\end{center}
+There is no symmetry reduction; every parameter that passes these tests is retained.
+
+For each parameter, the coordinates of the vertices of the scaled polytope $dP_B$ are integers between $0$ and $d$. Enumerate these grid points, rejecting any point violating a difference inequality. For a feasible point, construct the graph of its tight edges on the five indices (including the base). The point is a vertex if and only if this graph is connected, by the argument in Theorem~\ref{thm:finite}. For each resulting vertex, record two bit masks, one for its tight upper bounds and one for its tight lower bounds. Two vertices are adjacent exactly when they have opposite tight bounds for some one of the ten coordinate-pair intervals. This gives the exact vertex graph.
+
+The maximum clique size of each such graph is determined by the following search. Maintain a clique and a set of candidates adjacent to every vertex in it. Select the least-index candidate, delete it from the candidate set, and recurse after adjoining it to the clique, retaining only candidates adjacent to the new vertex. Continue with the remaining candidates in increasing order. The only pruning is to stop when the current clique size plus the number of remaining candidates is at most the largest size already obtained. Thus every clique that could improve the maximum is examined by an exhaustive integer search.
+
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+Maximum clique size & 2 & 3 & 4 & 5 & 6 & 7 & 10\\\hline
+Number of parameters & 54 & 976 & 656 & 726 & 40 & 50 & 1
+\end{tabular}
+\end{center}
+The largest vertex graph has 62 vertices. The single parameter with clique number at least eight is
+\begin{equation}\label{eq:half}
+ b_{ij}=1/2\qquad(1\le i<j\le4).
+\end{equation}
+The verifier checks this property separately for every graph whose computed clique number is at least eight.
+
+All checks can be reproduced with the supplied C++17 program \texttt{verify\_tropical4.cpp}. It generates all data internally and contains explicit runtime checks for the determinant and parameter counts, clique maxima and the property~\eqref{eq:half}. It does not use a numerical solver. The exact output and instructions are included in the verification archive.
+
+\section{Cardinality and the half-radius threshold}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound ten follows from the indicator construction, and Theorem~\ref{thm:finite} with the exhaustive enumeration gives the upper bound ten.
+
+To prove the structural statement, start with any equilateral set $X$ of size at least eight, normalized as in Section 2, and use the parameter polytope $\mathcal Q$ in the proof of Theorem~\ref{thm:finite}. The original parameter $B$ belongs to $\mathcal Q$. Every extreme point $B^*$ of $\mathcal Q$ satisfies the finite denominator and rank conditions used in the enumeration, and its vertex graph contains an equilateral set of the original size. Consequently, every extreme point of $\mathcal Q$ must be the same parameter~\eqref{eq:half}, by the enumeration. The compact polytope $\mathcal Q$ is the convex hull of its extreme points, so the original parameter $B$ is precisely~\eqref{eq:half}.
+
+Notice that this conclusion concerns the bounding polytope of the original set, not just of the replacement vertices. For the parameter~\eqref{eq:half}, the inequalities $0\le y_i\le1$ and $|y_i-y_j|\le1/2$ describe exactly the tropical ball of radius $1/2$ centered at the quotient vector $(0,1/2,1/2,1/2,1/2)$. Every point of the original normalized $X$ therefore lies in that ball. Undoing translations and scaling proves the half-radius assertion.
+
+For sharpness consider the following seven points, with coordinates in order $0,1,2,3,4$:
+\begin{equation}\label{eq:seven}
+\begin{gathered}
+ (0,0,0,0,1),\quad(0,0,0,1,0),\quad(0,0,1,0,0),\\
+ (0,0,1,2,2),\quad(0,0,2,1,2),\quad(0,0,2,2,1),\\
+ (0,2,2,2,2).
+\end{gathered}
+\end{equation}
+All pairs have tropical distance two; the verifier checks the 21 pairs. If a quotient vector $z$ were the center of a ball of radius one containing this set, then for every ordered pair of coordinates $i,j$ it would satisfy
+\[
+ z_i-z_j\le1-\max_{x\in X}(x_j-x_i).
+\]
+For the directed cycle of indices $0,1,2,0$, these bounds become
+\[
+ z_0-z_1\le-1,\qquad z_1-z_2\le-1,\qquad z_2-z_0\le1.
+\]
+Their sum contradicts zero on the left. Hence no radius-one ball contains the seven-point set.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.60\linewidth]{figure-1.pdf}
+\caption{The seven-point witness~\eqref{eq:seven}, displayed as its coordinate matrix. The three indicated coordinate indices give an inconsistent cycle of radius-one center constraints. The color scale indicates coordinate values, not distances.}
+\label{fig:seven}
+\end{figure}
+
+For completeness, the half-radius sphere classification gives a description of the ten-point configurations. Normalize the center to zero and the radius to one, and choose each vector representative with minimum coordinate zero and maximum coordinate one. For each point $x$ let $A_x$ be its set of coordinates equal to one, and $B_x$ its set equal to zero. The distance-two condition for distinct $x,y$ means
+\[
+ A_x\cap B_y\ne\varnothing,\qquad
+ A_y\cap B_x\ne\varnothing.
+\]
+Consequently any choices $A_x\subseteq T_x\subseteq[5]\setminus B_x$ form an antichain, as in Swanepoel's proof~\cite[Proposition 25]{swanepoel}. Equality in Sperner's theorem~\cite{sperner} requires the entire second or entire third level in the five-element Boolean lattice. Indeed, the LYM inequality confines equality to the two middle levels, whose inclusion graph is connected and regular. Any nonempty proper subset of the second level then has strictly more neighbors in the third level than its own size, by degree counting and connectedness. If a point had a coordinate strictly between zero and one, altering just its choice of $T_x$ in that coordinate would give two ten-element antichains differing in a single set of different sizes, which is impossible by the equality description. Therefore all points are indicator vectors of sets in one middle level.
+
+\OCGAIusage
+This work used OpenAI language models for mathematical exploration, the development and checking of the proof and its exact verifier, and preparation of the manuscript. The mathematical responsibility for the result remains with the author.
+
+\begin{thebibliography}{99}
+\bibitem{swanepoel} K. J. Swanepoel, The local Steiner problem in finite-dimensional normed spaces, \emph{Discrete Comput. Geom.} 37 (2007), 419--442. \href{https://arxiv.org/abs/math/0603616}{arXiv:math/0603616}.
+\bibitem{ss} A. Sch\"urmann and K. J. Swanepoel, Three-dimensional antipodal and norm-equilateral sets, \emph{Pacific J. Math.} 228 (2006), 349--370. \href{https://arxiv.org/abs/math/0506240}{arXiv:math/0506240}.
+\bibitem{rosenmann} A. Rosenmann, On the chromatic number and equilateral dimension of $\R^n$ with the tropical norm, preprint (2026). \href{https://arxiv.org/abs/2606.16642v2}{arXiv:2606.16642v2}.
+\bibitem{nonspherical} A. Tolmachev, A tropical equilateral set without a circumsphere, OpenCombGeo, 25 December 2026. \href{https://opencombgeo.github.io/preprints/tropical-nonspherical-equilateral.pdf}{OpenCombGeo: nonspherical example}.
+\bibitem{sperner} E. Sperner, Ein Satz \"uber Untermengen einer endlichen Menge, \emph{Math. Z.} 27 (1928), 544--548.
+\end{thebibliography}
+\end{document}
