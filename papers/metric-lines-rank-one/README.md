@@ -2,7 +2,7 @@
 
 Alexander Tolmachev, 25 December 2026.
 
-The paper proves the Chen–Chvátal conjecture on finite subsets of round spheres and the compact rank-one projective spaces, gives an exact dichotomy on the circle, and characterizes equality in the incidence lower bound. The classical incidence and closure-line theorems are credited separately.
+The paper proves the Chen–Chvátal conjecture on finite subsets of round spheres and the compact rank-one projective spaces, uses Jirásek and Klavík’s weighted-cycle theorem for the circle case, and characterizes equality in the incidence lower bound. The classical incidence and closure-line theorems are credited separately.
 
 ## Reproduction
 
