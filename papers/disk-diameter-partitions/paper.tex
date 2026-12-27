@@ -1,0 +1,1759 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{booktabs,mathtools}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\allowdisplaybreaks[2]
+\graphicspath{{figures/}}
+\title{Small-diameter partitions of the disk: six exact values and bounds for sixteen pieces}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={Small-diameter partitions of the disk: six exact values and bounds for sixteen pieces},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(d_k(D)\) be the least possible largest piece diameter for a
+partition of the disk \(D\) of diameter one into \(k\) sets.
+We give exact values for \(9\le k\le14\) and the bounds
+\(0.2937<d_{16}(D)\le0.29635\).
+A common boundary assignment forces a radial region whose tips
+must be covered by the pieces not assigned boundary arcs. Opposite-pair
+averaging and Fourier estimates control the nine-, ten- and
+eleven-piece cases; short cycles and forced interface points
+give the subsequent obstructions. For sixteen parts a center
+obstruction rules out twelve assigned boundary arcs; a construction
+with freely placed anchors gives the upper bound. We also describe
+optimal closed boundary data for several of the exact cases.
+\end{abstract}
+
+\section{Introduction and main values}
+Partitioning a planar set into pieces of smaller diameter is a central
+problem in combinatorial geometry. The disk is itself an important
+test case: every lower bound for it is a lower bound for the
+corresponding worst-case problem over planar diameter-one sets.
+An attaining disk construction, in contrast, need not work for
+other planar sets. Here \(D=\{x\in\mathbb R^2:|x|\le1/2\}\) has center \(O\), and
+\[
+ d_k(D)=\inf\left\{\max_{1\le i\le k}\diam P_i:
+   D=\bigcup_{i=1}^{k}P_i\right\},
+\]
+where the sets are arbitrary, not necessarily closed or connected.
+The infimum is unchanged by requiring a partition: assign points
+in an intersection to one of their containing sets and split nonempty
+sets if needed. The compact-cover argument in Section~\ref{sec:core}
+shows that finite covers attain the infimum.
+
+Filimonov \cite{fil}, Dembi\'nski and Lassak \cite{DL}, and Tolmachev,
+Protasov and Voronov \cite{TPV} used circle-based and forced-point
+arguments to bound these quantities. We use a common boundary-arc
+reduction throughout. A previously published radial-core equivalence
+\cite{radial}, originally used to determine \(d_{15}(D)\), provides
+the exact link between the boundary piece assignment and the remaining
+inner region. The exact value of \(d_{15}(D)\) in that paper is not a
+new result of this manuscript.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{crrll}
+\toprule
+\(k\) & Earlier lower & Earlier upper & Disk value or interval & Proof \\ \midrule
+9  & .3826 & .4047 & \(0.3879073040\ldots\) & Theorem~\ref{thm:nine}\\
+10 & .3665 & .3896 & \(0.37476221418\ldots\) & Theorem~\ref{thm:ten}\\
+11 & .3535 & .3732 & \(0.36653839397300\ldots\) & Theorem~\ref{thm:eleven}\\
+12 & .3420 & .3532 & \(\sin(\pi/9)=0.342020143325\ldots\) & Theorem~\ref{thm:twelve}\\
+13 & .3333 & .3419 & \(0.33489269753597\ldots\) & Theorem~\ref{thm:disk13-value}\\
+14 & .3090 & .3263 & \(0.3199724437060159\ldots\) & Theorem~\ref{thm:fourteen-value}\\
+16 & .2817 & .3035 & \(0.2937<d_{16}(D)\le0.29635\) & Theorem~\ref{thm:sixteen}\\
+\bottomrule
+\end{tabular}
+\caption{Comparison with the entries reported to four places in
+\cite[Table~1]{TPV}: the lower bounds use disk witnesses, and the
+upper bounds concern all planar diameter-one sets. The exact
+disk value in the twelve-piece row attains the previously identified
+threshold, not a strict inequality there. The exact characterizations
+appear in the indicated theorems; see \cite{radial} for the separate
+published fifteen-piece value.}
+\end{table}
+
+\paragraph{Version history.}
+This manuscript consolidates earlier dated results: the nine- and
+ten-piece arguments (15 December 2026), the eleven-piece argument
+(16 December, revised 17 December), the twelve-, thirteen- and
+fourteen-piece arguments (17 December), including the nine-piece
+boundary-trace refinement (17 December), and the sixteen-piece
+bounds (21 December 2026). The present date refers to consolidation,
+not to a new date of discovery for those results.
+
+\section{A common boundary reduction}\label{sec:core}
+We recall and specialize the radial-core equivalence from
+\cite{radial}. The boundary and tip constraints we use below are
+also rooted in the earlier forced-point arguments of \cite{DL,TPV}.
+
+
+
+Covers by at most \(k\) sets give the same diameter infimum as partitions into \(k\) sets: assign each point to the first set containing it, then subdivide nonempty parts if necessary. Conversely a partition is a cover. Intersecting the sets of a cover with \(D\) and closing them preserves the diameter cap. An optimal compact cover exists. Indeed, pad the covers of a minimizing sequence with duplicate nonempty labels and take a simultaneous Hausdorff limit. The nonempty compact subsets of \(D\) form a compact hyperspace, diameter is continuous, and each point of \(D\) has zero distance to the finite union of the limiting sets.
+
+Let \(0<d<1/2\) be the cap, \(A=2\arcsin d\), and \(\ell=1/2-d\). Put \(u(t)=(\cos t,\sin t)\) and \(B(t)=u(t)/2\). Angular distances are smaller circular distances unless real lifts are specified.
+
+\begin{lemma}\label{lem:core}
+Every compact cover at cap \(d\) yields an assignment of positive consecutive arcs with widths \(a_i\leq A\) summing to \(2\pi\), one arc to each selected member. If \(m\) members receive arcs, the other members cover a compact radial core \(K\). Conversely, given such widths and a cover of \(K\) at cap \(d\), the \(m\) arcs can be covered by \(m\) convex sets at cap \(d\) that, together with \(K\), cover \(D\).
+\end{lemma}
+
+To define \(K\), write \(a_i=\theta_{i+1}-\theta_i\) for the widths in successive angular lifts, extended with \(\theta_{i+m}=\theta_i+2\pi\). For each \(t\), let \(b(t)\) be the minimum, over the assigned arcs, of the greater of the angular distances from \(t\) to the arc's two endpoints. Set
+\begin{equation}\label{eq:radial}
+\begin{gathered}
+ R(b)=\frac{\cos b-\sqrt{4d^2-\sin^2b}}2,\\
+ F(t)=R(b(t))u(t),\\
+ K=\{r u(t):0\leq r\leq R(b(t))\}.
+\end{gathered}
+\end{equation}
+The phase \(b(t)\) is continuous and belongs to \([0,A]\). The function \(R\) is the smaller root in \(r\) of
+\[
+ r^2-r\cos b+1/4-d^2=0.
+\]
+The discriminant on \([0,A]\) is at least \(4d^4\), and
+\begin{equation}\label{eq:Rdiff}
+ (\log R)'(b)=\frac{\sin b}{\sqrt{4d^2-\sin^2b}} .
+\end{equation}
+In particular \(R\) is increasing and convex, and \(R(b)\geq R(0)=\ell\). The core contains the centered disk of radius \(\ell\).
+
+For reference, here are the forward details of Lemma~\ref{lem:core}; the convex completion is proved in Section~\ref{sec:completion}. A nonempty compact angular trace with all smaller circular distances at most \(L<2\pi/3\) lies in a closed interval of width at most \(L\) with both endpoints attained. To see this, lift the trace about one of its points into \([-L,L]\). If the separation of its attained extremes were larger than \(L\), it would lie strictly between \(L\) and \(2\pi-L\), a contradiction. On \(\partial D\) this argument applies with \(L=A\) by the chord formula. Filling the resulting boundary arc of a member preserves the cap: for \(x\) in the member, the endpoint unit directions \(v\) satisfy \(x\cdot v\geq |x|^2+1/4-d^2>0\). An intermediate unit direction is a positive linear combination of the endpoint directions with coefficient sum at least one, so it satisfies the same bound. Distances within the filled arc are at most \(d\).
+
+Choose an inclusion-minimal circle subcover of the filled arcs. A singleton cannot be essential, since the complement of the other closed arcs is open. No selected arc contains another. Hence the selected starts and ends strictly increase in cyclic lifts, and each end reaches the next start. Assign to each selected member the consecutive arc up to the next start. On the ray at \(t\), each selected member has a boundary endpoint at separation at least \(b(t)\). For \(r<R(b(t))\), the distance to that endpoint is greater than \(d\), by the quadratic in \eqref{eq:radial}. The remaining closed members cover the interior of \(K\) and therefore \(K\). An unselected member may still meet \(\partial D\).
+
+We use the chart endpoints \(\psi_i=(\theta_{i-1}+\theta_{i+1})/2\), the mid-angles \(\mu_i=(\theta_i+\theta_{i+1})/2\), and the points \(Q_i=F(\psi_i)\), \(M_i=F(\mu_i)\). The chart \(J_i=[\psi_i,\psi_{i+1}]\) has length at most \(A\), contains \(\mu_i\), and satisfies
+\begin{equation}\label{eq:phase}
+ b(t)=a_i/2+|t-\mu_i|\qquad(t\in J_i).
+\end{equation}
+For \(t\leq\mu_i\) the displayed phase is \(\theta_{i+1}-t\). The open interval of that half-width about \(t\) extends from no earlier than \(\theta_{i-1}\) to \(\theta_{i+1}\) and contains at most one cut. Thus no other assigned arc can have both ends strictly closer to \(t\). The length of this interval is less than \(\pi\), so the assertion also applies to an arc whose endpoint lifts cross the choice of origin. Reflecting gives the other half. Let \(b_i=(a_{i-1}+a_i)/2\) be the phase of \(Q_i\); for \(2\leq k\leq m-2\), summing widths gives
+\begin{equation}\label{eq:gap}
+ \psi_{i+k}-\psi_i
+   =b_i+b_{i+k}+\sum_{j=i+1}^{i+k-2}a_j .
+\end{equation}
+The tips are distinct because their successive angular gaps equal
+\((a_{i-1}+a_{i+1})/2>0\). For any two of them at directed angular
+gap \(\gamma\), projection along the difference of the two unit
+directions gives
+\[
+ |Q_i-Q_j|\ge (R(b_i)+R(b_j))\sin(\gamma/2).
+\]
+The same bound applies to any two radial points with respective
+radii \(r,s\), with \(R(b_i)+R(b_j)\) replaced by \(r+s\).
+More generally, if every selected member has a boundary witness
+at angular distance at least \(b\in[0,A]\) from a given ray, the
+other closed members contain the point at radius \(R(b)\) on that
+ray, by the same quadratic and closure argument. In the lower-bound
+arguments we may use the proposed threshold to estimate distances
+even if a cover at a slightly smaller cap is under consideration;
+in that case keep the actual arcs from that smaller-cap cover. An assigned tip belongs to
+some unselected closed piece; selecting a containing piece as a
+label does not assert disjointness of the closed pieces.
+
+\subsection{Convex completion of the radial core}\label{sec:completion}
+For completeness, we recall the reverse implication of Lemma~\ref{lem:core}, proved in \cite[Sections~1--2]{radial}. For each \(i\), let \(H_i\) be the convex hull of its assigned circle arc and \(F(J_i)\). By \eqref{eq:phase} each point of \(F(J_i)\) is at distance \(d\) from the farther angular endpoint of the assigned arc and at distance at most \(d\) from the other. The positive-dot-product argument of Section~\ref{sec:core} extends this to all points of the arc.
+
+It remains to check the diameter of \(F(J_i)\). Let \(s=A/2\) and \(\tau=a_i/2\). Enlarge this front to both offsets \(|x|\leq s\) about \(\mu_i\) with phase \(\tau+|x|\). Each half is a radius-\(d\) circular arc centered at the opposite boundary endpoint. Its points lie in \(D\), since \(R(b)\leq R(A)=1/2-2d^2<1/2\). From a fixed point of \(D\), a farthest point on one half-front occurs at an endpoint: relative to the center of that half-front, both direction arguments range within the open inward half-plane, and the distance increases with their absolute angular difference. If the fixed point is the center, the distance is constant. Maximizing over the two arguments thus reduces the diameter check to the midpoint and the two extreme ends.
+
+The two extreme ends have common radius \(R(\tau+s)\leq1/2\) and angular separation \(2s\), so their distance is at most \(d\). For a midpoint-to-end pair, the direction of the chord vector from the common circle center makes angle
+\[
+ \lambda(b)=\arcsin\!\bigl(\sin b/(2d)\bigr)-b
+\]
+with its inward radius, where \(b\) is the phase measured from that center's ray. To obtain the formula, resolve the chord of length \(d\) perpendicular to the ray \(u(b)\); its normal component is \(\sin b/2\). The smaller root gives \(0\leq \lambda(b)+b<\pi/2\). Differentiation gives
+\[
+ \lambda'(b)\geq0,\qquad
+ \lambda''(b)=\frac{(1-4d^2)\sin b}{(4d^2-\sin^2 b)^{3/2}}\geq0 .
+\]
+Hence the direction difference is at most \(\lambda(2s)-\lambda(s)=\pi/3-2s\), and this chord on a radius-\(d\) circle has length at most \(d\). Taking the convex hull preserves diameter, so \(\operatorname{diam} H_i\leq d\).
+
+For coverage, follow the \(i\)-th boundary arc from \(B(\theta_i)\) to \(B(\theta_{i+1})\), join to \(Q_{i+1}\), return along \(F(J_i)\), and close the loop at \(B(\theta_i)\). This loop lies in \(H_i\). Adding the \(m\) loops and the positive radial-front loop leaves just the boundary circle as a chain. A point of \(D\) outside \(K\) and all \(H_i\) would give winding zero for each summand (contract the first loops in their convex hulls and the radial loop in \(K\)), but winding one for the boundary circle. This proves coverage.
+
+
+\section{Nine pieces: opposite-pair averaging}\label{sec:nine}
+
+The candidate proposed in the 2021 question of Vosatorp~\cite{Vos} is
+the upper end of the bracket
+\(\bigl[\sin(\pi/8),(\sqrt7-1)/(3\sqrt2)\bigr]\).
+The lower endpoint appears as a disk lower bound in \cite[Table~1]{TPV}.
+The proof below retains the individual exclusion radii and averages
+four opposite-index pairs.
+
+\begin{theorem}\label{thm:nine}
+For the closed disk \(D\) of radius \(1/2\),
+\[
+ d_9(D)=d_*:=\frac{\sqrt7-1}{3\sqrt2}=0.3879073040\ldots .
+\]
+The same value is a lower bound for the worst-case nine-piece problem
+for planar sets of diameter one, since the disk is an admissible set.
+We do not establish a matching upper bound for that general problem.
+\end{theorem}
+
+\subsection{The eight starting angles}
+It suffices to exclude a cover with \(0.3875\le d<d_*\), by
+monotonicity. Set \(\alpha=\pi/4\), \(a=2\arcsin d=\alpha+\delta\).
+We use \(0<\delta<0.012\), \(d_*<0.388\), and
+\(0.099<c:=1/4-d^2<0.1\).
+For instance, \(\sin(\pi/8+0.006)>0.388\) follows from
+\(\sin(\pi/8)>0.38268\), \(\cos(\pi/8)>0.92387\), and
+\(\cos t\ge1-t^2/2,\ \sin t\ge t-t^3/6\) at \(t=0.006\).
+
+For the boundary-trace conclusion we use the actual extreme points of each trace, before any filling. A piece containing the origin misses the boundary. The boundary
+trace of each remaining closed piece is contained in an arc of
+length at most \(a\), with endpoints in the trace: take an anchor
+at angle zero, put all other angles in \([-a,a]\), and use
+\(2a<\pi\) and the chord bound on the two extremes.
+Since \(7a<2\pi\), precisely eight pieces meet the boundary.
+Their hull arcs cover the circle.
+
+Let \(\theta_0,\dots,\theta_7\) be their starts in cyclic order,
+extended by \(\theta_{i+8}=\theta_i+2\pi\), and put
+\(\Delta_i=\theta_{i+1}-\theta_i\).
+Every gap is at most \(a\), since a point in a larger gap beyond
+all previous starts plus \(a\) would be uncovered. Thus each gap
+is at least \(2\pi-7a=\alpha-7\delta>0\). Two consecutive gaps
+sum to more than \(a\). Hence the arc from \(\theta_i\) reaches
+at least \(\theta_{i+1}\): earlier starts cannot cover a point just
+before \(\theta_{i+1}\), and later starts cannot yet contribute.
+
+Write
+\[
+ \psi_i=(\theta_{i-1}+\theta_{i+1})/2,\qquad
+ b_i=(\Delta_{i-1}+\Delta_i)/2,\qquad e_i=b_i-\alpha .
+\]
+From every boundary arc there is an angle at circular distance
+at least \(b_i\) from \(\psi_i\). All pieces other than \(i\) have their starts outside the open minor
+arc \((\theta_{i-1},\theta_{i+1})\). Piece \(i\) has its end outside:
+its end lies between \(\theta_{i+1}\) and \(\theta_i+a\), before
+\(\theta_{i-1}+2\pi\). Each witness is an actual point of the trace.
+The nonnegative deficits \(a-\Delta_i\) sum to \(8\delta\), so
+\(\alpha-3\delta\le b_i\le\alpha+\delta\). Also \(\sum_{i=0}^7e_i=0\).
+
+\subsection{A convex exclusion radius}
+Define \(R(b)\) as the smaller positive root of
+\[
+ f(r):=r+c/r=\cos b.
+\]
+Throughout the above interval for \(b\),
+\(0.69<\cos b<0.74\): use
+\(\cos(\alpha+t)=2^{-1/2}(\cos t-\sin t)\) for
+\(-0.036\le t\le0.012\) and the elementary sine and cosine bounds.
+Since \(f(0.17)>0.74\), \(f(0.21)<0.69\), and \(0.21<\sqrt c\),
+\[
+ 0.17<R(b)<0.21,\qquad
+ R''(b)=\frac{\cos b+(2c/R(b)^3)R'(b)^2}{c/R(b)^2-1}
+ >\frac14.
+\]
+For the last inequality, \(\cos b>0.69\) and
+\(c/R(b)^2-1<0.1/0.17^2-1<2.5\) suffice.
+
+For a point at radius \(0<r<R(b_i)\) on ray \(\psi_i\), the cosine
+rule requires each boundary point in its piece to have an angle
+within distance strictly less than \(b_i\): the cosine of its angular
+separation must be at least \(f(r)>\cos b_i\).
+If \(f(r)>1\), no boundary point can qualify. Otherwise the permitted
+angular interval has length less than \(\pi\). If it contains both
+actual endpoints of a hull arc of length at most \(a<\pi\), it
+contains that whole short arc. This contradicts the preceding
+section. All such interior points therefore belong to the one piece
+that misses the boundary.
+
+\subsection{Four pairs absorb the angular loss}
+Write \(y_i=\theta_{i+4}-\theta_i-\pi\), so that
+\(y_{i+4}=-y_i\). For \(i=0,1,2,3\) set
+\[
+ \eta_i=\psi_{i+4}-\psi_i-\pi=\tfrac12(y_{i-1}+y_{i+1}),\qquad
+ b_{i+4}-b_i=\tfrac12(y_{i+1}-y_{i-1}).
+\]
+The cross terms satisfy
+\(\sum_{i=0}^3 y_{i-1}y_{i+1}=0\):
+the summands at \(i\) and \(i+2\), for \(i=0,1\), cancel.
+Consequently
+\[
+ \sum_{i=0}^3\eta_i^2
+ =\sum_{i=0}^3(b_{i+4}-b_i)^2
+ \le 2\sum_{i=0}^7 e_i^2 .
+\]
+Let \(L_i\) be the separation between the two limiting points
+of radii \(R(b_i)\) and \(R(b_{i+4})\) on their respective rays.
+Projecting their difference onto the bisector of the first ray
+and the reversed second ray gives
+\[
+ L_i\ \ge\ (R(b_i)+R(b_{i+4}))\cos(\eta_i/2)
+ \ \ge\ R(b_i)+R(b_{i+4})-\frac{0.21}{4}\eta_i^2.
+\]
+Taylor's inequality at \(\alpha\), with \(R''>1/4\) and the
+zero sum of the \(e_i\), now gives
+\[
+ \sum_{i=0}^3 L_i
+ \ge 8R(\alpha)+
+    \left(\frac18-\frac{0.21}{2}\right)\sum_{i=0}^7e_i^2
+ \ge 8R(\alpha).
+\]
+In particular some \(L_i\ge2R(\alpha)>d\).
+Indeed, \(d/2<\sqrt c\) and
+\(f(d/2)=1/(2d)-3d/2>\cos\alpha\), with equality at \(d=d_*\).
+Move both limiting points slightly inward. Their separation
+remains greater than \(d\), and both have to be in the central
+piece, a contradiction.
+
+\subsection{Matching cover}
+Take the center disk of radius \(r_0=d_*/2\) and eight closed
+annular sectors of angle \(\alpha\) and radii in \([r_0,1/2]\).
+These sets cover \(D\). Within a sector the squared distance is
+maximized over angles at separation \(\alpha\), and is separately
+convex in the two radii, so it suffices to check endpoint radii.
+The two equal-radius distances are \(\sin(\pi/8)\) and
+\(d_*\sin(\pi/8)\), both less than \(d_*\), and the mixed squared
+distance is \(1/4+r_0^2-r_0\cos\alpha=d_*^2\).
+The center disk also has diameter \(d_*\). This realizes the bound
+proposed by \cite{Vos}. No uniqueness of the partition is asserted.
+
+\IfFileExists{figures/nine-disk-exact-figure.pdf}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/nine-disk-exact-figure.pdf}
+\caption{Left: the center piece and eight boundary pieces can achieve
+the candidate diameter. Right: for arbitrary boundary starts, four
+pairs of almost opposite limiting points suffice; convexity of the
+exclusion radii absorbs their angular mismatch. The right-hand
+distances and deviations are schematic.}
+\end{figure}}{}
+
+\subsection{Boundary traces at equality}\label{sec:nine-disk-traces}
+
+Put \(a_*=2\arcsin d_*\) and
+\[
+  \delta_*=a_*-\alpha
+  =\arccos\!\left(\frac{1+2\sqrt7}{9}\right)-\frac{\pi}{4}.
+\]
+
+\begin{proposition}\label{prop:nine-disk-traces}
+In every optimal nine-piece cover by closed subsets of \(D\), the
+eight nonempty boundary traces are consecutive closed arcs.
+Starting at a suitable join, their angular widths alternate
+between \(\alpha+s\) and \(\alpha-s\), for some
+\(0\le s\le\delta_*\). Every \(s\) in this interval occurs.
+\end{proposition}
+
+\begin{proof}
+The estimates in the lower-bound argument also hold at \(d=d_*\).
+The limiting points on the rays \(\psi_i\) lie in the remaining
+closed piece. Thus \(\sum_{i=0}^3 L_i\le 4d_*=8R(\alpha)\).
+The coefficient \(1/8-0.21/2=1/50\) in the opposite-pair bound
+forces \(e_i=0\) for every \(i\). Hence
+\(\Delta_{i-1}+\Delta_i=2\alpha\), so the gaps have the form
+\(\Delta_i=\alpha+s_i\), where \(s_i=(-1)^i s\).
+Since \(\Delta_i\le a_*\), both signs give \(|s|\le\delta_*\).
+A cyclic shift lets us take \(s\ge0\). We also have
+\(\psi_{i+4}=\psi_i+\pi\).
+
+We show that the enclosing arc with start \(\theta_i\) ends at
+\(\theta_{i+1}\). If it goes farther, take \(t>0\) so small that
+\(\theta_{i+1}+2t\) precedes both its end and \(\theta_{i+2}\),
+and \(t<\delta_*\). In the cyclic lift starting at
+\(\theta_{i-1}\), every boundary piece has a trace point outside
+\((\theta_{i-1},\theta_{i+1}+2t)\). Use its start for pieces other
+than \(i,i+1\). For \(i\) use the actual end of its enclosing
+arc, and for \(i+1\) use its end, which reaches at least
+\(\theta_{i+2}\). Both ends lie before
+\(\theta_{i-1}+2\pi\), since their angles are at most
+\(\theta_{i+1}+a_*\).
+The same radius argument therefore puts a tip of radius
+\(R(\alpha+t)\) on the ray \(\psi_i+t\) in the central piece.
+Its squared distance from the old tip on the ray
+\(\psi_{i+4}=\psi_i+\pi\) is
+\[
+  R(\alpha+t)^2+r_0^2+2r_0 R(\alpha+t)\cos t,
+  \qquad r_0=R(\alpha)=d_*/2 .
+\]
+At \(t=0\) this equals \(d_*^2\), and its derivative there is
+\(4r_0 R'(\alpha)>0\): indeed \(f'(R(\alpha))<0\) and
+\(f'(R(\alpha))R'(\alpha)=-\sin\alpha\).
+This contradicts the diameter bound.
+Thus there are no overhangs. Each open arc
+\((\theta_i,\theta_{i+1})\) belongs to just one enclosing arc
+and must be covered by its piece, which also contains the
+endpoints by closedness. The enclosing arcs are therefore
+the actual boundary traces.
+
+Conversely, choose starts with gaps \(\alpha+s_i\) for any
+\(s\in[0,\delta_*]\). For piece \(i\) take the convex hull of the
+outer arc \([\theta_i,\theta_i+\alpha+s_i]\) at radius \(1/2\)
+and the inner arc \([\theta_i+s_i,\theta_i+\alpha]\) at radius
+\(r_0\). Add the closed disk of radius \(r_0\).
+The maximum angle between one point of each of these two arcs
+is \(\alpha\), so their mixed distances are at most \(d_*\)
+by the mixed-distance calculation in the matching cover.
+Outer--outer distances are at most
+\(\sin((\alpha+s_i)/2)\le \sin(a_*/2)=d_*\), and all
+inner--inner distances are at most \(2r_0=d_*\).
+These bounds persist in the convex hulls.
+
+To see that the hulls cover the annulus, join the outer point
+at angle \(\theta_i\) to the inner point at angle
+\(\psi_i=\theta_i+s_i\). Each segment stays in the angular
+sector between its two endpoint rays, and the gap between
+successive sectors is \(\alpha-|s|>0\), including across the
+seam. Along a segment directed from the inner endpoint outward,
+the squared radius has positive initial derivative
+\(2r_0(\tfrac12\cos s-r_0)\) and nonnegative second derivative.
+Indeed \(|s|\le\delta_*<\alpha\) and
+\(r_0<1/(2\sqrt2)\). Each intermediate circle therefore
+meets the segments once each, in the same cyclic order.
+They cut the annulus into regions, each bounded by its two
+arcs and the two joining segments. A region is contained
+in the convex hull of its boundary, since every linear
+functional attains its maximum over the region on that
+boundary. Hence the designated hull covers each region.
+Strict convexity of \(D\) ensures that each hull meets
+\(\partial D\) in precisely its prescribed outer arc.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/nine-disk-boundary-traces.pdf}
+\caption{Left: the annular regions for the endpoint \(s=\delta_*\).
+Right: two consecutive regions in angular coordinates, with the
+offset \(s\) exaggerated. The two arc widths are exchanged between
+the inner and outer circles.}
+\label{fig:nine-disk-boundary-traces}
+\end{figure}
+
+For an optimal cover by sets that are not closed, apply the
+proposition to their closures. Each open arc still belongs to
+its designated original piece, since its points are in no
+other closure. At the joins, either adjacent piece may contain
+the endpoint (one of them in a partition). The proposition
+does not classify how the pieces meet in the interior of \(D\).
+
+\section{Ten pieces: a nine-cycle Fourier estimate}\label{sec:ten}
+\begin{theorem}\label{thm:ten}
+Set \(\alpha=2\pi/9\) and \(K=2\sin(2\alpha)=2\cos(\pi/18)\). For the disk \(D\) of radius \(1/2\),
+\[
+ d_{10}(D)=d_*=\frac{K}{2(\cos\alpha+\sqrt{\cos^2\alpha+K^2-1})}.
+\]
+Moreover, for every optimal closed cover, the nine boundary traces are consecutive arcs of angle \(2\pi/9\). The theorem does not determine the corresponding universal upper bound for arbitrary planar sets of diameter one.
+\end{theorem}
+
+Tolmachev and Protasov \cite[Table~1]{TP} reported the disk lower bound
+\(0.3667\) to four decimal places, while \cite[Section~4]{TPV} obtained
+the explicit bound \(0.366538\) using angular exclusion. In contrast
+to the even cycle in Section~\ref{sec:nine}, the number of boundary
+pieces here is odd. The lower bound controls all four-step angular
+separations together.
+
+\subsection{Construction}
+Write \(q=d_*/K\). Put a regular nonagon of circumradius \(q\) at the center, with vertices \(q u(i\alpha)\) where \(u(\theta)=(\cos\theta,\sin\theta)\). For each \(i\), take the convex hull of its side from \(q u(i\alpha)\) to \(q u((i+1)\alpha)\) and the outer arc between the same rays. On any ray between these angles, the portion up to the side is in the nonagon and the portion from that side to the circumference is in the outer hull.
+
+The central diameter is \(Kq=d_*\), and each outer arc has diameter \(\sin(\alpha/2)<d_*\). A mixed distance from an inner vertex to a point on the outer arc has angle at most \(\alpha\), so its square is at most \(1/4+q^2-q\cos\alpha=d_*^2\); the equality follows from \((K^2-1)q^2+q\cos\alpha=1/4\). Convex hull preserves diameter, so this is a ten-piece cover.
+
+\IfFileExists{figures/ten-disk-exact-figure.pdf}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/ten-disk-exact-figure.pdf}
+\caption{A regular nonagon and nine boundary pieces attain the bound. For arbitrary boundary starts, a pair four indices apart among the nine forced tips gives the obstruction. The angles in the right-hand panel illustrate the notation.}
+\end{figure}}{}
+
+\subsection{Boundary starts and forced interior tips}
+Consider a closed cover of diameter bound \(d\) at or just below \(d_*\). Put
+\[
+a=2\arcsin d,\qquad \delta=a-\alpha,\qquad c=1/4-d^2.
+\]
+We have \(8a<2\pi\) and \(a-9\delta>0\). The piece containing the origin misses the boundary. A nonempty boundary footprint is contained in an arc of span at most \(a\), with endpoints in the footprint: lift all angles relative to an anchored footprint point into \([-a,a]\), then use \(2a<\pi\) and the chord bound on the two extremes. Since \(8a<2\pi\), exactly nine footprints are nonempty.
+
+List their enclosing arcs by cyclic starts \(\theta_i\), and lift by \(\theta_{i+9}=\theta_i+2\pi\). Each gap \(\Delta_i=\theta_{i+1}-\theta_i\) is at most \(a\), since the arcs cover the circle. The total deficit \(\sum_i(a-\Delta_i)=9\delta\) shows that the gaps are positive and that each pair of consecutive gaps sums to at least \(2a-9\delta>a\). Thus each arc reaches the next start: an earlier start cannot cover a point just before that next start, and a later start cannot yet contribute.
+
+Set
+\[
+ \psi_i=\tfrac12(\theta_{i-1}+\theta_{i+1}),\quad
+ b_i=\tfrac12(\Delta_{i-1}+\Delta_i),\quad e_i=b_i-\alpha.
+\]
+Then \(-7\delta/2\le e_i\le\delta\), and \(\sum_i e_i=0\). Every boundary piece has an actual footprint point outside the open short arc \((\theta_{i-1},\theta_{i+1})\): take its start except for piece \(i\), for which the endpoint suffices. For \(r<R(b_i)\), where \(R(b)\) is the small root of \(r^2-r\cos b+c=0\), the point \(r u(\psi_i)\) has squared distance at least \(1/4+r^2-r\cos b_i>d^2\) from the respective witness in every boundary piece. The remaining piece therefore contains the tip \(R(b_i)u(\psi_i)\) by closure.
+
+\subsection{Averaging over the nine four-step pairs}
+Set \(x_i=\Delta_i-\alpha\), \(H_i=\psi_{i+4}-\psi_i-4\alpha\), with the same lifted convention, and let \(S\) be the forward cyclic shift. Then
+\[
+ e=\tfrac12(I+S^{-1})x,\qquad
+ H=\tfrac12(I+S+S^2+S^3)(S^{-1}+S)x=(I+S^2)^2e.
+\]
+In particular \(\sum_i H_i=0\). On the mean-zero modes of the nine-cycle, the norm of the last operator is \(4\cos^2(\pi/9)<3.54\): the eigenvalue modulus for the \(j\)-th mode is \(4\cos^2(2\pi j/9)\) for \(j=1,\ldots,8\).
+
+Write \(R_i=R(b_i)\), \(R_0^{\mathrm{ref}}=R(\alpha)\), \(s=\sin(2\alpha)\) and \(p=\cos(2\alpha)>0\). The distance \(L_i\) between tips \(i\) and \(i+4\) is bounded below by
+\[
+ (R_i+R_{i+4})\sin(2\alpha+H_i/2)
+ \ \ge\ (R_i+R_{i+4})(s+pH_i/2-H_i^2/8),
+\]
+by projection onto the normalized difference of the two unit ray vectors and Taylor's bound for sine. In the numerical interval for \(b\) above, use
+\[
+ R(b)\ge R_0^{\mathrm{ref}}+R'(\alpha)(b-\alpha)+0.50(b-\alpha)^2,
+ \quad |R(b)-R_0^{\mathrm{ref}}|\le0.42|b-\alpha|,\qquad R(b)<0.220.
+\]
+Their justification is given below. Summing and using the zero sums, the Cauchy--Schwarz inequality and \(\|H\|_2<3.54\|e\|_2\) if \(e\ne0\), we obtain
+\[
+ \sum_i L_i\ \ge\ 18sR_0^{\mathrm{ref}}
+ +\left(s-p(0.42)(3.54)-0.220(3.54)^2/4\right)\sum_i e_i^2.
+\]
+The coefficient exceeds \(0.037\). At \(d=d_*\) the small root \(R(\alpha)\) is \(q\), so \(2s R_0^{\mathrm{ref}}=d_*\). The small root strictly decreases as \(d\) increases (differentiate the quadratic on the small-root branch). Thus for \(d<d_*\) sufficiently close to \(d_*\), at least one of the nine distances exceeds \(d\). Excluding a left neighborhood suffices by monotonicity of feasibility.
+
+\subsection{Endpoints and boundary traces}
+For the stated interval in \(b\) the small-root formula is smooth, positive, and increasing. Fixing \(d\), its second derivative is
+\[
+ R''=\frac{R^3+cR}{c-R^2}+
+       \frac{2c\sin^2 b\,R^3}{(c-R^2)^3}.
+\]
+This follows by implicit differentiation of \(R+c/R=\cos b\). Each term is positive and increasing in \(b\), since \(R<\sqrt c\) and \(0<b<\pi/2\). Hence the secant slope from \(\alpha\) is at most its right-end value, and the tangent remainder divided by \((b-\alpha)^2\) is at least its left-end value by the integral Taylor formula. At \(d=d_*\), the right-end radius is \(<0.219107\), the right-end secant is \(<0.411052\), and the left-end remainder quotient is \(>0.546040\). These strict bounds, \(8a<2\pi\), and \(a-9\delta>0\) can be checked by directed rational intervals, using Machin's formula and the Taylor bounds for sine and cosine. The accompanying \texttt{checkers/ten-disk-exact-replay.cjs} verifies these constants; there is no geometric search or discretization. The weaker constants used above persist by continuity for \(d\) just below \(d_*\).
+
+At equality, the positive coefficient forces \(e_i=0\) for each \(i\). Thus \(x_{i-1}=-x_i\); odd cyclic length gives \(x=0\). If the arc starting at \(\theta_i\) extends strictly past \(\theta_{i+1}\), take a small \(t>0\) and use the arc \((\theta_{i-1},\theta_{i+1}+2t)\) centered at \(\psi_i+t\). All boundary pieces have an actual footprint witness outside it: use starts other than \(i,i+1\), the extended endpoint for \(i\), and the endpoint reaching \(\theta_{i+2}\) for \(i+1\). Endpoints used here lie before \(\theta_{i-1}+2\pi\), so the argument holds also at the angular seam. The central piece contains the tip at radius \(R(\alpha+t)>q\) on this shifted ray. Its angular separation from the old tip \(i+5\) decreases from \(5\alpha>\pi\) towards \(\pi\), and its distance from that tip strictly increases (the angle remains obtuse, so an increased radius also increases distance). At \(t=0\) this distance was already \(d_*\), a contradiction. Each enclosing arc thus ends at the next start. Its interior is covered by no other enclosing arc, so its whole interior and endpoints belong to the actual trace. No uniqueness for the interior pieces is asserted.
+
+\section{Eleven pieces: obstruction and optimal boundary regimes}\label{sec:eleven}
+\begin{theorem}\label{thm:eleven}
+The least maximum diameter \(d_{11}(D)\) over eleven-set covers
+of the radius-\(1/2\) disk \(D\) is the unique \(d\) in
+\((0.36653,0.36655)\) satisfying \(8d^2\sqrt{1-d^2}=1\).
+\end{theorem}
+The lower bound \(0.353553\) for the disk in \cite[Section~4.2]{TPV}
+already uses a nine-cycle of forced tips; its Table~1 gives \(0.3732\)
+as a universal planar upper bound. The exact cover below uses nine
+selected boundary arcs, rather than ten.
+
+\subsection{Parameters and forced tips}
+Let \(t\) be the root of
+\[
+ f(t)=1-32t+96t^2-64t^3=0
+\]
+in \((0.0347985367220740,0.0347985367220744)\), and put
+\(u=\arcsin\sqrt t\), \(A=4u\), \(d=\sin(2u)\).
+The displayed equation is \(8d^2\cos(2u)=1\).
+The interval for \(d\) in the theorem separates this root, since
+\(8d^2\sqrt{1-d^2}\) increases there.
+Set
+\[
+ R(b)=\frac{\cos b-\sqrt{4d^2-\sin^2b}}2 \quad(0\le b\le A).
+\]
+It is the smaller root of \(r^2-r\cos b+1/4-d^2=0\).
+Its logarithmic derivative is \(\sin b/\sqrt{4d^2-\sin^2b}\),
+hence \(R\) increases and is strictly convex. The discriminant is
+positive, even at \(A=2\arcsin d\).
+A useful identity is
+\[
+ R(\pi/2-5u)=\sin u. \tag{11.1}
+\]
+Indeed, with \(z=\sin u\), multiply
+\(z^2-z\sin(5u)+1/4-d^2=0\) by four and expand; this gives \(f(t)=0\).
+The smaller-root inequality \(2z<\sin(5u)\) follows from the same
+parameter bracket.
+
+Apply Lemma~\ref{lem:core} to a cover at cap \(d\).
+The selected count is \(m=9\) or \(10\), since \(8A<2\pi\) and a
+piece containing the origin cannot meet the boundary. In the notation
+of that lemma the remaining \(11-m\) closed pieces contain the tips
+\(R(b_i)e^{i\psi_i}\), where we identify the plane with \(\mathbb C\).
+The projection bound of Section~\ref{sec:core} applies.
+
+\subsection{Lower bound with nine selected arcs}
+Put \(T=9A-2\pi\), the sum of the deficits \(A-a_i\).
+For a step-four pair let \(v\) be the combined deficit of
+its four endpoint widths \(a_{i-1},a_i,a_{i+3},a_{i+4}\).
+Its gap is at least \(4A-T+v/2\), because the two intervening
+full widths spend at most \(T-v\) in deficit. The gap is
+at most \(4A<\pi\). Its mean endpoint half-sum is \(A-v/4\).
+Projection and convexity give the lower estimate
+\[
+ F(v)=2R(A-v/4)\sin((4A-T+v/2)/2).
+\]
+On \(0\le v\le T\) this decreases: the cotangent at the sine
+argument is less than \(0.35\), whereas \(R'/R>0.58\) at
+the radius argument, which is above \(0.63\).
+At \(v=T\) the radius argument is \(\pi/2-5u\),
+and the sine is \(\cos u\).
+Thus \(F(v)\ge F(T)=2\sin u\cos u=d\).
+All step-four pairs are prohibited at a smaller diameter.
+They form a nine-cycle, impossible for the two remaining pieces.
+
+\subsection{Lower bound with ten selected arcs}
+Put \(\alpha=\pi/5\), \(H=A-\alpha>0\), and \(x_i=a_i-\alpha\)
+in cyclic order modulo ten, and write \(\avg_i\) for the
+arithmetic mean over those indices. Decompose
+\[
+ y_i=(x_i+x_{i+5})/2,\qquad z_i=(x_i-x_{i+5})/2.
+\]
+Thus \(y\) has period five and mean zero, and \(z_{i+5}=-z_i\).
+From the upper bounds on \(x_i\) and \(x_{i+5}\) we get
+\(|z_i|\le H-y_i\), and therefore \(\avg_i|z_i|\le H\).
+Let \(m_i=(y_{i-1}+y_i)/2\), \(v_i=(z_{i-1}+z_i)/2\), and
+\(s_i=(\psi_{i+5}-\psi_i-\pi)/2\) using forward lifts.
+The opposite radii are \(R(\alpha+m_i\pm v_i)\);
+both gaps are at most \(5A\), so \(|s_i|\le 5H/2\). The complementary
+gaps also give \(s_{i+5}=-s_i\).
+A one-piece cover of the tips would imply
+\[
+ \frac{R(\alpha+m_i+v_i)+R(\alpha+m_i-v_i)}{2R(\alpha)}
+ \le \frac{d}{2R(\alpha)}\sec s_i . \tag{11.2}
+\]
+
+Here is the quantitative averaging estimate. On the full interval
+\(b\in[\alpha-4H,A]\) we have
+\[
+ \frac{R(b)}{R(\alpha)}\ge
+ 1+\frac{R'(\alpha)}{R(\alpha)}(b-\alpha)+1.5(b-\alpha)^2.
+ \tag{11.3}
+\]
+This covers all half-sums, since any pair of widths leaves eight
+widths at most \(A\). To check (11.3), \(R''\) is increasing:
+\(R'/R\ge0\), \((\log R)''=4d^2\cos b/(4d^2-\sin^2b)^{3/2}\)
+is positive and increasing on this interval, and
+\(R''=R((\log R)'^2+(\log R)'')\).
+The derivative of the displayed \((\log R)''\) has the sign of
+\(\sin b(3\cos^2b-(4d^2-\sin^2b))\), nonnegative here.
+The normalized Taylor remainder coefficient, written as the
+integral of \(R''(\alpha+s(b-\alpha))(1-s)/R(\alpha)\),
+therefore takes its minimum at \(b=\alpha-4H\).
+The exact interval replay bounds the coefficient there above
+\(1.6112\). Averaging the left side of (11.2) using (11.3) gives at
+least \(1+1.5\avg_i(m_i^2+v_i^2)\).
+
+To bound its right side, the gap recurrence is
+\(s_{i+1}-s_i=-(z_{i-1}+z_{i+1})/2\).
+Let \(h(-1)^i\) be the alternating Fourier component of \(z\).
+Then \(|h|\le \avg_i|z_i|\le H\), and
+\(s_i=-h(-1)^i/2+\sigma_i\) with \(\sigma\) orthogonal to the
+alternating vector. For an antiperiodic frequency \(\omega\ne\pi\),
+the ratio of the absolute multipliers from \(z\) to \(s\)
+and from \(z\) to \(v\) is \(|\cot\omega|\): the former is
+\(|\cos\omega|/(2|\sin(\omega/2)|)\), the latter
+\(|\cos(\omega/2)|\). The frequencies up to sign are
+\(\pi/5,3\pi/5,\pi\). Hence by Parseval
+\(\avg_i\sigma_i^2\le2\avg_i v_i^2\).
+On \([-5H/2,5H/2]\) the second derivative of the secant is
+at most \(1.27\). Expand around \(-h(-1)^i/2\); the linear terms
+cancel by orthogonality. This gives
+\[
+ \avg_i\sec s_i\le \sec(H/2)+1.27\avg_i v_i^2 .
+\]
+Finally \(d/(2R(\alpha))<1\) and
+\(2R(\alpha)\cos(H/2)>d\), so the averaged right side of (11.2)
+is strictly below \(1+1.27\avg_i v_i^2\), a contradiction.
+This excludes ten selected arcs even at the asserted diameter.
+
+\subsubsection{Optimum with ten selected arcs}
+Let \(d_{\mathrm{alt}}=0.36738979821878\ldots\) be the root of
+\[
+  2R_d(\alpha)\cos(\arcsin d-\alpha/2)=d
+\]
+in \((0.36738979821,0.36738979823)\), where the subscript
+records the dependence of \(R\) on the diameter parameter.
+The replay brackets the root. Both factors on the left are
+positive and decreasing on this interval, so it is unique.
+At \(d=d_{\mathrm{alt}}\), the same radius and secant estimates
+hold (as checked by the replay), and the baseline in (11.2) is
+\(2R(\alpha)\cos(H/2)=d_{\mathrm{alt}}\).
+A smaller maximum diameter would give strict inequality in (11.2),
+contradicting its average. At equality the two quadratic bounds
+force every \(m_i,v_i\) to vanish. The period-five sequence \(y\)
+must then vanish, and \(z\) must alternate with amplitude \(H\);
+a smaller amplitude would make the averaged baseline strict.
+
+For attainment, alternate the arc widths \(\alpha+H,\alpha-H\).
+Let \(B_i=\tfrac12e^{i\theta_i}\) and \(Q_i=R(\alpha)e^{i\psi_i}\).
+The outer pieces are the convex hulls of the corresponding arcs
+together with \(Q_i,Q_{i+1}\); the last piece is the convex hull of
+all ten tips. Distances within an arc are at most \(d_{\mathrm{alt}}\).
+The tip-to-endpoint angles in an outer piece are at most \(\alpha\),
+and the angle \(\alpha\) gives distance \(d_{\mathrm{alt}}\) by
+the definition of \(R\). All intermediate arc points are no
+farther from either tip, since the dot products with both endpoint
+directions are positive. Consecutive tip gaps alternate between
+\(\alpha-H\) and \(\alpha+H\); five steps give the angle
+\(\pi\pm H\), while four or fewer give angles at most \(4\alpha\).
+Thus the tip diameter is \(2R(\alpha)\cos(H/2)=d_{\mathrm{alt}}\).
+
+The connector \(Q_iB_i\) stays in the angular interval between
+\(\psi_i\) and \(\theta_i\), of length \(H\) on the side of the
+longer adjacent arc. These intervals are disjoint because
+\(2H<\alpha+H\). Also \(R(\alpha)<\tfrac12\cos\alpha<
+\tfrac12\cos H\), so the projection of \(B_i\) onto the
+\(Q_i\)-ray exceeds \(R(\alpha)\).
+Each connector therefore stays outside the tip polygon except
+at its initial vertex. The connectors cut the annulus into
+cells, each bounded by a boundary arc, two connectors and a
+tip edge. Each closed cell lies in the convex hull of its boundary,
+so the stated pieces cover the disk.
+
+\subsection{Attaining cover with nine boundary pieces}
+Define \(S=\pi-14u\), which lies in \((0,A)\). Take consecutive
+boundary arcs of widths
+\[
+ (A,A,A,A,S,A,A,A,S)
+\]
+starting at angle zero, and call their joins \(B_i\) for \(0\le i<9\).
+They sum to \(2\pi\). Put \(Q_i\) at the nearer intersection of
+the radius-\(d\) circles about \(B_{i-1},B_{i+1}\), and \(P_i\)
+at the nearer intersection for \(B_i,B_{i+1}\). The \(i\)-th
+outer piece is the convex hull of its closed arc and \(Q_i,P_i,Q_{i+1}\).
+The two inner pieces are convex hulls of the origin and the two
+chains of the zigzag \(Q_0,P_0,\ldots,Q_8,P_8\) cut at \(P_0,P_3\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.71\textwidth]{figures/eleven-disk-figure.pdf}
+\caption{Nine boundary pieces and two inner ones before taking
+convex hulls. Gold marks the two shorter arcs. The highlighted
+chord has length \(d\).}
+\end{figure}
+
+For coverage the replay checks that each \(P_i\)-ray lies strictly
+in its corresponding arc, the \(Q_i\)-ray lies strictly between
+the neighboring \(P\)-rays, and the connector \(Q_iB_i\) points to
+the right of both adjacent directed inner edges. These imply
+the zigzag is radially simple, and each connector is in its
+own sector: both \(B_i\) and \(Q_i\) lie between adjacent \(P\)-rays.
+The determinant signs prevent the connector from crossing either zigzag edge
+in that sector, so it lies outside the zigzag except at \(Q_i\).
+The disjoint connectors cut the annulus between the zigzag and
+the disk boundary into nine cells. The \(i\)-th cell is bounded
+by its circular arc, its two connectors and the path
+\(Q_i,P_i,Q_{i+1}\). The closed cell lies in the convex hull of
+its boundary: a linear function attains its maximum there on
+the boundary. The inner polygon is a union of triangles from the
+origin to consecutive zigzag vertices, each contained in one of
+the two central hulls.
+
+For the diameter, distances within each arc are bounded by its
+endpoint chord, and the positive dot products with both arc
+ends imply that the farthest point on the arc from any designated
+inner vertex is an endpoint. The critical endpoint distances
+are \(d\) by the defining circles. We detail the five equalities
+between central vertices. The saturated-tip radius is
+\(q=R(A)=1/2-2d^2\); the mixed-tip radius is \(z=\sin u\) by (11.1).
+The pairs \(Q_4Q_8,Q_5Q_0,Q_4Q_0\) have both radii \(z\)
+and directed gap \(\pi\pm2u\); their chord is \(2z\cos u=d\).
+The pairs \(Q_4Q_7,Q_6Q_0\) have radii \(z,q\) and gap
+\(\pi/2+3u\). Their squared distance differs from \(d^2\) by
+\(z^2+q^2+2zq\sin(3u)-d^2=f(t)/4=0\).
+The other central distances and the strict outer distances
+are bounded by rational intervals in the replay (159 comparisons;
+maximum strict squared upper endpoint less than \(0.125326\)
+versus \(d^2>0.134350\)). Since convex hull preserves diameter,
+this gives an attaining cover and finishes the proof.
+
+The proof also forces nine selected boundary arcs at equality,
+with at least five arcs saturated. Indeed if all step-four
+pairs were strictly too long their nine-cycle would still give
+a contradiction. A step-four pair of distance at most \(d\)
+requires equality in \(F(v)\ge F(T)\), so its four endpoint
+widths account for the entire deficit. This does not assert
+that the attaining construction is unique.
+
+\paragraph{Exact replay.}
+The companion script \texttt{checkers/eleven-disk-exact-replay.cjs} runs as
+\texttt{node eleven-disk-exact-replay.cjs} with no dependencies.
+It checks root brackets, Fourier and Taylor constants, the
+angular order and connector signs, and the strict distances.
+The reduction to arbitrary covers and the annular-cell
+argument are proved above, not formalized by the script.
+
+\section{Twelve pieces: a sharp threshold and forced triples}\label{sec:twelve}
+
+Dembi\'nski and Lassak \cite{DL} used forced interior points for the
+diameter-one disk at cap \(1/3\). Tolmachev, Protasov and Voronov
+\cite[Section~4.2 of the arXiv version]{TPV} identified the threshold
+\(\sin(\pi/9)\) in their forced-point argument. Their strict
+lower bound at this value does not hold: the nine-boundary,
+three-inner-piece construction below attains the threshold.
+\begin{theorem}\label{thm:twelve}
+$d_{12}(D)=\sin(\pi/9)=0.342020143325\ldots$.
+In any optimal cover the closures of nine selected pieces contain
+nine consecutive closed boundary arcs of angle $2\pi/9$. The closures
+of the other three pieces contain three disjoint triples of consecutive
+forced tips, one triple in each closure.
+\end{theorem}
+
+\subsection{Construction}
+We use degrees for the angles in the proof. Put
+$d=\sin20^\circ$, $c=\cos20^\circ$, $p=\cos80^\circ$ and
+$q=\cos40^\circ-\tfrac12=1/(4c)$. Use $u(t)=(\cos t,\sin t)$.
+At angles $40i^\circ$ on the outer circle mark boundary joins. In
+the interior put $Q_i=q u(40i^\circ)$ and
+$P_i=p u((40i+20)^\circ)$, with indices modulo nine. Join
+$Q_i,P_i,Q_{i+1}$ in that order. The outer piece for arc $i$ is the
+convex hull of that arc and its three inner vertices $Q_i,P_i,Q_{i+1}$.
+Divide the region inside the zigzag by the rays through $P_2,P_5,P_8$;
+take the convex hull of each of the three resulting closed regions.
+Between two consecutive rays through zigzag vertices, every ray
+meets their inner chord exactly once, since the angular gap is
+$20^\circ$. The radial segment from the origin to that chord lies
+in a central region. The segment from the chord to the boundary
+circle is in the outer hull for the corresponding arc: both its
+endpoints are in that convex set. Thus the pieces cover the disk.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.54\textwidth]{figures/twelve-disk-exact-figure.pdf}
+\caption{Nine $40^\circ$ arcs, a zigzag through the tips and midpoints,
+and three central pieces. The marked chords in one central piece
+have length $\sin20^\circ$. The drawing shows the partition before
+taking any convex hulls.}
+\end{figure}
+
+For an outer piece, the farthest point on its circle arc from any of
+its three inner vertices is at an endpoint. The largest possible
+angular differences for a tip and a midpoint are $40^\circ$ and
+$20^\circ$ respectively. Both corresponding distances are exactly $d$:
+\[
+ \tfrac14+q^2-q\cos40^\circ
+ =\tfrac14+p^2-pc
+ =d^2.
+\]
+Indeed $\tfrac14-d^2=q/2$, $q-\cos40^\circ=-1/2$ and
+$p(c-p)=\cos80^\circ\cos40^\circ=q/2$.
+Arc-to-arc distances are at most $d$. Inner-to-inner distances in an
+outer piece are at most $q<d$, since both radii lie in $[0,q]$ and both
+directions lie in an interval of width $40^\circ$ (maximize the squared
+distance on the radius box). Convex hull preserves diameter.
+
+Each central region is the union of triangles from the origin to
+its consecutive zigzag edges. Thus its convex hull is the hull of
+the origin and its zigzag vertices. Relative to the direction of
+the middle tip, the cut midpoints are at $\pm60^\circ$; the three tips are at
+$-40^\circ,0^\circ,40^\circ$ and the other midpoints at $\pm20^\circ$.
+Tip-to-tip distances are at most $2q\sin40^\circ=d$.
+Midpoint-to-midpoint distances are at most $\sqrt3\,p<d$, since
+$p=\sin10^\circ$. Tip-to-midpoint distances are at most the value at
+$100^\circ$, whose square is $q^2+(1+2q)p^2=d^2$. To check the
+last identity, insert $p=1+c-2c^2$ and $q=2c^2-3/2$; subtracting
+$1-c^2$ gives $(8c^3-6c-1)(2c^3-2c^2-c/2+3/4)=0$.
+Distances to the center are at most $q$. Thus every piece has diameter
+at most $d$.
+
+\subsection{Arbitrary covers at the threshold}
+Apply Lemma~\ref{lem:core} to the closed cover at threshold
+\(d=\sin20^\circ\), using degrees for its angular parameters.
+The selected count \(m\) is 9, 10 or 11: eight arcs of width at
+most \(40^\circ\) cannot cover the circle and the piece containing
+the center cannot meet it. The original unselected closed pieces
+contain all the forced tips \(R(b_i)u(\psi_i)\). The radius and
+chord formula of Section~\ref{sec:core} apply at this threshold.
+
+Two tips with angular separation $\phi$ on a directed arc have
+distance at least $(R(b_i)+R(b_j))\sin(\phi/2)$, by projection
+onto the difference of the ray unit vectors. In particular,
+if both directed gaps are at least $120^\circ$ and the average
+of $b_i,b_j$ is at least $30^\circ$, their distance is at least
+$\sqrt3 R(30^\circ)>d$. For the strict inequality one may use
+$d<0.3422$ (from $\pi<22/7$ and the alternating sine Taylor bound),
+$\cos30^\circ<0.867$, and $R(30^\circ)>0.198$. The last bound
+follows by checking the quadratic is positive at $0.198$ to the
+left of its vertex: its value there exceeds
+\[0.198^2-0.198\cdot0.867+1/4-0.3422^2>0.\]
+Also $3\cdot0.198^2>0.3422^2$.
+
+If $m=10$, take any pair $i,i+4$. The two directed gaps are at
+most $4\cdot40^\circ$ and $6\cdot40^\circ$: the tip gap over $k$
+steps has four endpoint half-widths and $k-2$ full widths.
+Both gaps are therefore at least $120^\circ$. The four widths
+in $b_i+b_{i+4}$ leave six others, so their sum before halving
+is at least $360^\circ-6\cdot40^\circ=120^\circ$.
+Every step-four pair has distance greater than $d$. These edges
+form two five-cycles on the ten tips, which cannot be covered by the
+two remaining pieces: assigning a color for a containing piece
+would give a proper two-coloring.
+
+If $m=11$, use a step-five pair with average of $b_i,b_{i+5}$
+at least $360^\circ/11$; such a pair exists by averaging. Both
+gaps are at least $120^\circ$, since their upper bounds are
+$5\cdot40^\circ$ and $6\cdot40^\circ$. The two tips have distance
+greater than $d$, impossible in the one remaining piece.
+
+Thus $m=9$, and the nine assigned arcs must have width exactly
+$40^\circ$. If the original diameters were smaller than $d$, the
+chord bound would require each width to be strictly smaller;
+equivalently, apply the arc selection with that smaller width cap
+and use the same threshold-$d$ exclusions. At equality, the nine
+forced tips are the vertices of a regular nonagon of circumradius $q$.
+Two tips three or four cyclic steps apart have distance greater than
+$d$. A set avoiding such pairs contains at most three tips, and any
+three are consecutive: relative to a chosen tip, the other indices
+are among $-2,-1,1,2$ and have pairwise cyclic distance at most two.
+The three unselected closures therefore contain three disjoint
+consecutive triples.
+
+An unselected closure that contains a triple can meet the boundary
+circle only on the middle tip's ray. Indeed the angles from a boundary
+point to both extreme tips must be at most $40^\circ$ to keep distances
+at most $d$, and the extremes are $80^\circ$ apart. Each selected
+footprint lies in its assigned arc: its spanning arc contains that
+$40^\circ$ interval and cannot be wider. Hence the closure of each selected original piece contains the
+full assigned boundary arc: the open arc is covered there by no
+other selected closure except possibly at the middle-tip rays of
+the three unselected closures, and those finitely many exceptional
+angles are obtained by taking limits. For nonclosed original pieces
+only this closure conclusion is asserted.
+
+The closure qualification for the triples is necessary. For example,
+in the attaining construction assign each tip to its corresponding
+outer piece, which already contains it, rather than to an inner piece.
+Give outer pieces priority at the other overlaps. Each outer piece
+retains its open boundary arc, and a sufficiently small disk about
+the origin misses all outer hulls and meets the interior of each
+central sector. Hence no part is empty, the partition is still optimal,
+and no original inner part contains a forced tip. The theorem does
+not assert uniqueness of the interfaces.
+
+\section{Thirteen pieces: the step-three equality and boundary parameters}\label{sec:thirteen}
+Dembi\'nski and Lassak \cite{DL} excluded thirteen pieces of
+diameter \(1/3\) for the disk, and showed fourteen pieces at that
+diameter suffice for every planar diameter-one set.
+The upper bound \(0.3419\) in \cite[Table~1]{TPV} concerns
+the universal planar problem, not the exact disk value.
+
+\begin{theorem}\label{thm:disk13-value}
+Let \(t\) be the root of \(1-13t+40t^2-32t^3=0\) in
+\((0.11215,0.11216)\). Then
+\[
+ d_{13}(D)=\sqrt t=0.33489269753597\ldots .
+\]
+\end{theorem}
+
+\subsection{Constants and forced points}
+Put \(d=\sqrt t\), \(A=2\arcsin d\), \(c=\cos A=1-2t\), and
+\[
+ R(b)=\frac{\cos b-\sqrt{4t-\sin^2b}}2,\qquad 0\le b\le A .
+\]
+In this range the discriminant is positive. In radians,
+\[
+ \frac{R'(b)}{R(b)}=\frac{\sin b}{\sqrt{4t-\sin^2b}}.
+\]
+The logarithmic derivative is nonnegative and strictly increasing, so \(R\) is increasing and strictly convex. With
+\(b_*=\pi/2-3A/2\) the defining cubic gives the key identity
+\[
+ R(b_*)=\frac{d}{2c}.
+ \tag{13.1}
+\]
+Indeed the candidate solves \(r^2-r\cos b_*+1/4-t=0\) after multiplication
+by \(4c^2\), using \(\cos b_*=\sin(3A/2)=d(3-4t)\).
+It is the smaller root by \(d/(2c)<\cos b_*/2\).
+
+Apply Lemma~\ref{lem:core} to the cover at cap \(d\). There are
+\(10\le m\le12\) selected arcs, since \(9A<2\pi\) and the piece
+containing the origin cannot meet the boundary. With the notation
+of the lemma, the other \(13-m\) closed pieces cover all the
+distinct tips \(Y_i=R(b_i)e^{i\psi_i}\). The projection bound and
+the directed gap identities in Section~\ref{sec:core} apply.
+
+\subsection{The lower bound}
+First suppose that all piece diameters are strictly smaller than \(d\).
+
+\emph{Ten selected arcs.} For a step of three write \(B=b_i+b_{i+3}\)
+and \(\gamma=a_{i+1}\), so \(\phi=B+\gamma\) and
+\(2B+\gamma\ge2\pi-5A\). Since \(\phi\le3A<\pi\), the chord is at least
+\[
+ 2R\!\left(\frac{2\pi-5A-\gamma}{4}\right)
+   \sin\!\left(\frac{2\pi-5A+\gamma}{4}\right).
+\]
+On the feasible interval of \(\gamma\le A\) this decreases: \(R'/R>1.22\)
+at the radius argument, which is at least \(b_*>0.5462\), whereas
+the cotangent of the sine argument is below \(1.16\) (its argument is
+above \(0.717\)). At \(\gamma=A\) the expression is \(2R(b_*)c=d\).
+For a step of four, the two gaps are at least \(2\pi-6A\) and
+the mean endpoint half-sum is at least \(b_*\), since the four
+constituting widths leave six widths of at most \(A\).
+This gives a chord at least \(2R(b_*)\sin(3A)>d\).
+Any four vertices of a decagon contain a pair at cyclic distance
+three or four. For example, if one is 0, the others lie in
+\(\{1,2,5,8,9\}\); if 5 is used none of the other four is available,
+and if not, any three of \(\{1,2,8,9\}\) include a forbidden pair.
+Three pieces cannot cover ten tips if each contains at most three.
+
+\emph{Eleven selected arcs.} A circle of radius \(0.16744636\) about
+the origin has diameter greater than \(d\) and meets at least three
+pieces. Indeed two closed sets of diameter smaller than the circle's
+cannot cover it: any overlap would leave the antipode uncovered,
+and a disjoint closed cover of this connected circle is impossible.
+At most two pieces are unselected. Consequently at least one selected
+piece meets that inner circle. Its assigned outer arc has width less
+than \(0.274\) radians: if it contains a point of radius \(r=0.16744636\),
+any of its outer points is within angular distance
+\(\arccos((1/4+r^2-t)/r)<0.137\) of that point's ray.
+Number this short arc 10 and number the other arcs 0 through 9.
+The total deficit of the other arcs from width \(A\) is
+\[
+ E=\sum_{i=0}^9(A-a_i)<10A-2\pi+0.274<0.821 .
+\]
+For a pair of tips from 1 through 9 at cyclic distance four or
+five, the four widths contributing to the two endpoint half-sums
+are distinct and all belong to arcs 0 through 9. Hence the mean endpoint half-sum
+exceeds \(A-E/4>0.477\), so its radius is greater than \(0.200\).
+For a step of five (in either direction), both angular gaps
+are at least \(2\pi-6A\), giving a chord greater than
+\(2(0.200)(0.887)>d\).
+For a forward step of four from a tip \(i\) to \(i+4\) with
+\(1\le i\le5\), all six widths in the formula are among the ten
+non-short arcs. Put \(e=2A-b_i-b_{i+4}\). The four endpoint widths
+spend \(2e\) of the deficit, so the gap is at least \(4A-E+e\),
+and at most \(4A<\pi\). If \(e\le0.2\), the mean endpoint
+half-sum exceeds \(0.5829\), and the half-gap sine exceeds \(0.81\).
+This gives a chord greater than \(2(0.226)(0.81)>d\).
+If \(e\ge0.2\), the sine exceeds \(0.86\), giving a chord greater
+than \(2(0.200)(0.86)>d\). Therefore the tips
+\(1,7,2,8,3,9,5,1\) form a seven-cycle of prohibited pairs.
+Two remaining pieces cannot cover them.
+
+\emph{Twelve selected arcs.} A step-six pair has mean endpoint
+half-sum at least \(2\pi/12\) for some choice of starting tip, by
+averaging. Both angular gaps are at least \(2\pi-6A\), so the chord
+is greater than \(2(0.209)(0.887)>d\), impossible in the one remaining
+piece. This proves the lower bound. All numerical comparisons used
+above are strict and are enclosed by rational Taylor intervals in
+the accompanying replay; the step-three equality is (13.1).
+
+The same argument gives a partial rigidity statement at equality.
+The eleven- and twelve-arc exclusions were strict, so the selected
+list has ten arcs. One inner piece must take four distinct tips,
+which include a step-three pair (step four is still forbidden).
+For that pair every inequality in the step-three estimate must
+be an equality. Strict decrease forces \(\gamma=A\), and the five
+complementary arc widths must all equal \(A\). Strict convexity of
+\(R\) forces the two endpoint half-sums to equal \(b_*\).
+Thus at least six assigned arcs are saturated, and the four other widths
+form two pairs, each summing to \(2b_*=\pi-3A\). This is a condition
+on the selected arcs, not a uniqueness statement for the cover.
+
+\subsection{An attaining construction}
+We identify the plane with the complex numbers, and put \(L=\pi-3A\).
+The boundary arcs, in order, have widths
+\[
+ (w,A,A,A,A,A,w,L-w,A,L-w).
+ \tag{13.2}
+\]
+To specify \(w\), use a frame in which the first arc ends at
+\(B_1=1/2\). Set
+\[
+ P=\tfrac32t+i(-\tfrac12+\tfrac92t-4t^2),\qquad
+ w=-2\arg P .
+\]
+The root bracket gives \(0<w,L-w<A\) (approximately \(w=30.3475^\circ\)).
+The first arc begins at \(B_0=e^{-iw}/2\) and the ten widths sum
+to \(2\pi\).
+
+For outer boundary joins \(B_i\), let \(Q_i\) be the nearer-to-origin
+intersection of the two radius-\(d\) circles about \(B_{i-1},B_{i+1}\).
+For any two such centers \(B,B'\) on \(\partial D\), put
+\(M=(B+B')/2\). Their nearer intersection is
+\[
+ M\left(1-\sqrt{\frac{t+|M|^2-1/4}{|M|^2}}\right).
+\]
+The formula follows from the perpendicular bisector and
+\(|B-B'|^2/4=1/4-|M|^2\). The center angle is at most \(2A<\pi\),
+so \(M\ne0\); also \(|B-B'|\le\sin A<2d\), so the square root is
+defined. Define \(P_i\) in the same way from \(B_i,B_{i+1}\), except
+that \(P_0=P\) and \(P_6=e^{5iA}\overline P\). These satisfy the same
+endpoint constraints: \(B_0\) is the reflection of \(B_1\) in \(OP\),
+\(|P-B_1|=d\), and \(z\mapsto e^{5iA}\overline z\) reflects the
+whole configuration, exchanging arcs 0 and 6.
+
+The ten boundary pieces are the convex hulls of their respective
+closed boundary arcs together with \(Q_i,P_i,Q_{i+1}\). The three
+inner pieces are the convex hulls of the origin and the three chains
+of the polygon \(Q_0,P_0,\ldots,Q_9,P_9\) cut at \(P_0,P_3,P_6\).
+
+Here is why these hulls cover the disk. The replay checks that each
+\(P_i\) is strictly between the rays of \(B_i,B_{i+1}\), and that
+\(Q_i\) is strictly between the rays of \(P_{i-1},P_i\).
+The zigzag polygon therefore meets each ray from the origin in
+exactly one boundary point. Its interior is covered by the triangles
+from the origin to its edges, each of which is in one of the three
+inner hulls.
+
+The connector \(Q_iB_i\) is entirely in the sector between the rays of
+\(P_{i-1},P_i\), and the replay checks that it points to the right
+of both directed edges of the zigzag in that sector. Hence it can
+meet neither edge away from \(Q_i\), and it remains in the annulus
+between the zigzag and \(\partial D\). The connectors lie in disjoint
+open sectors, so they cut this annulus into regions bounded by an
+outer arc, two connectors, and the corresponding chain
+\(Q_i,P_i,Q_{i+1}\). Each region lies in the convex hull of its
+boundary, so the corresponding boundary piece covers it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.71\textwidth]{figures/thirteen-disk-figure.pdf}
+\caption{Ten boundary pieces and three inner ones before taking convex
+hulls. The chord between the first and last tips of the four-tip
+inner piece has length \(d\).}
+\end{figure}
+
+For an outer piece the farthest point of its arc from an inner
+vertex is attained at one of the endpoints, as follows from the
+positive endpoint dot products (checked in the replay) and the
+normalized convex combination argument. The arc's endpoint chord
+is at most \(d\) by (13.2). The far endpoint distances to \(Q_i,Q_{i+1}\)
+and both endpoint distances to \(P_i\) equal \(d\); the remaining
+tests are strict.
+
+For the tight central pairs put \(J=Q_3\) and \(K=Q_7\).
+The half-sum geometry and (13.1) give
+\[
+ J=(c-1/2)e^{2iA},\qquad K=(d/(2c))e^{i(\pi/2+7A/2)}.
+\]
+The cubic gives \((\sin A)/2=1-7t+8t^2\). Their coordinates are
+\[
+ J=(t/2,\ 1/2-5t/2+4t^2),\qquad
+ K=(-1+17t/2-8t^2,\ -1/2+7t/2-4t^2).
+\]
+Direct reduction by the cubic gives
+\[
+ |J-K|^2=2t,\qquad P=\tfrac12(J+K-i(J-K)),\qquad |P-B_1|^2=t.
+\]
+Thus \(P_0\) is at distance \(d\) from \(Q_3,Q_7\); reflection
+gives the distances from \(P_6\) to \(Q_4,Q_0\).
+The angle gap from \(Q_7\) to \(Q_0\) is \(\pi-2A\); both radii
+are \(d/(2c)\), so this chord also equals \(d\).
+All other inner-piece vertex pairs are strictly shorter: the
+same rational replay checks these and the strict outer-piece
+pairs, 146 checks in total, with squared upper endpoint less
+than \(0.103\). Convex hull preserves diameter, so this cover attains \(d\).
+
+\subsection{All optimal boundary data}
+\label{sec:boundary-data}
+The attaining construction is not isolated. We now determine every
+possible list of consecutive assigned arc widths at the optimum.
+The conclusion concerns the lists obtained by the filling and
+selection procedure above, not a classification of all interiors.
+
+\begin{theorem}\label{thm:disk13-boundary}
+Use \(A,L,w,P\) from the attaining construction. Up to reversing
+or cyclically shifting the order, the assigned boundary widths of
+an optimal thirteen-piece cover are precisely
+\[
+  (x,A,A,A,A,A,y,L-y,A,L-x),\qquad L-A\le x,y\le w .
+\]
+Every pair in this closed square occurs. In the normalization
+\(B_1=1/2\), the points \(P\) and \(e^{5iA}\overline P\) are
+forced common points of the respective adjacent inner pieces
+after taking closures.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/disk13-rigidity.pdf}
+\caption{Left: the boundary-width list and its two forced interface points.
+Right: the parameter square. The highlighted point illustrates a single pair.}
+\end{figure}
+
+\begin{proof}
+At equality there are ten selected pieces. Steps four and five
+are forbidden among tips on the same inner piece: the step-four
+argument also applies to step five, since both of its gaps are
+at least \(2\pi-5A>2\pi-6A\), and its endpoint half-sums use
+four distinct widths. Thus the cyclic distance within one inner
+piece is at most three. After fixing one tip, the remaining
+indices lift into \([-3,3]\); since the lifted span is at most six,
+cyclic distance at most three forces ordinary span at most three.
+Some inner piece takes at least four tips, necessarily four
+consecutive ones. Label these \(Q_7,Q_8,Q_9,Q_0\).
+Here \(Q_i=Y_i\) is the forced tip at join \(i\).
+
+Equality for the step-three pair \(Q_7,Q_0\) forces
+\(a_1=\dots=a_5=a_8=A\) and \(a_6+a_7=a_9+a_0=L\).
+This gives the displayed parametrization with
+\(L-A\le x,y\le A\). Among tips 1 through 6 no step-three
+pair is possible: in each of \((1,4),(2,5),(3,6)\) at least
+one endpoint half-sum equals \(A>b_*\), contradicting the
+equality condition. The remaining two inner pieces must
+therefore take tips \(1,2,3\) and \(4,5,6\), respectively.
+Call the three inner pieces \(U,V,W\) in the order of the
+blocks \(7,8,9,0\), \(1,2,3\), \(4,5,6\).
+
+In the frame \(B_1=1/2\), the points \(J=Q_3\), \(K=Q_7\)
+and \(Q_4\) are independent of \(x,y\), since their defining
+neighboring joins are fixed. The same algebra as in the
+attaining construction gives
+\[
+ |P-J|=|P-K|=|P-B_1|=d,\qquad |P-Q_4|>d .
+\]
+Every selected outer piece other than 0 contains a boundary
+point strictly farther than \(d\) from \(P\): use a join among
+\(B_2,\ldots,B_9\). Their arguments lie in \([A,2\pi-L]\), so their circular distance from \(\arg P=-w/2\) is at least \(\min(A+w/2,L-w/2)>w/2\). These strict exclusions, including exclusion from
+\(W\), persist in a neighborhood of \(P\).
+
+If \(x>w\), then the distance from \(P\) to \(B_0\) also
+exceeds \(d\), so piece 0 is excluded there as well.
+Put \(v=(1,-1)\). Both \((P-J)\cdot v\) and
+\((P-K)\cdot v\) are strictly positive. Thus
+\(P+\varepsilon v\) is farther than \(d\) from both \(J\)
+and \(K\) for small positive \(\varepsilon\), leaving this
+interior point of the disk uncovered. Hence \(x\le w\).
+Regardless of \(x\), the direction \(v=(-1,-1)\) has
+positive scalar product with \(P-B_1\) and \(P-J\).
+The corresponding points near \(P\) can be covered only
+by \(U\), so \(P\in U\) by closure. Similarly \(v=(-1,5)\)
+has positive scalar product with \(P-B_1\) and \(P-K\),
+giving \(P\in V\). These signs are immediate from the
+coordinates above and are also checked in the replay.
+Reflection \(z\mapsto e^{5iA}\overline z\) exchanges the two
+parameters, so \(y\le w\) and \(e^{5iA}\overline P\in U\cap W\).
+
+Conversely, take any \(x,y\) in the asserted interval. Apply
+the attaining construction with these boundary widths, keeping
+\(P_0=P\) and \(P_6=e^{5iA}\overline P\) fixed; all other
+vertices are defined by the same nearer-intersection rules.
+Now \(w/2<L-A\le x\le w\), so \(P\) is on an interior
+ray of arc 0 and \(|P-B_0|\le d\), since the angular
+gap to \(B_0\) is \(x-w/2\le w/2\).
+The reflected statement holds at arc 6. All five central
+equalities remain unchanged. The remaining strict comparisons,
+angle orders and connector signs are checked uniformly by
+the accompanying rational interval replay: it covers
+\[
+  (\cos x,\cos y)\in
+  [\cos w,-\cos(4A)]^2
+\]
+by nine closed boxes, bounding each positive sine by the
+square root of one minus the squared cosine. Across the
+boxes all \(9\cdot146\) strict distance comparisons have
+squared upper endpoint less than \(0.107849<t\).
+Thus the same coverage and diameter arguments apply for
+every parameter pair. The boundary traces are precisely
+the prescribed arcs, since every other defining vertex
+lies strictly inside the disk and each boundary point of
+the disk is extreme. This proves sufficiency.
+\end{proof}
+
+
+\paragraph{Replaying the numerical comparisons.}
+The proof separates exact geometric identities from strict
+inequalities. The script \texttt{checkers/thirteen-disk-exact-replay.cjs} reduces the identities modulo the
+defining cubic and proves the strict inequalities with outward
+rounded rational intervals. It uses Taylor bounds for the
+trigonometric estimates in the lower bound; the upper-bound replay
+uses only arithmetic and square roots. The same interval tests
+cover the entire parameter square in Theorem~\ref{thm:disk13-boundary}.
+The geometric reduction and the covering argument are analytic,
+not machine-formalized.
+
+\section{Fourteen pieces: neighboring blocks and closed traces}\label{sec:fourteen}
+
+
+\begin{theorem}\label{thm:fourteen-value}
+The number \(d_{14}(D)\) is the unique \(d\in(0,1)\) satisfying
+\[
+d\left(\sqrt 3+\sqrt{\frac{1+d}{1-d}}\right)=1.
+\]
+In particular, \(d_{14}(D)=0.3199724437060159\ldots\).
+\end{theorem}
+
+This value is a lower bound for the corresponding supremum over all planar sets of diameter one. We do not obtain a universal upper bound. Dembi\'nski and Lassak~\cite{DL} showed that fourteen sets of diameter \(1/3\) suffice in the plane and that thirteen do not suffice even for the disk. Filimonov~\cite[Theorem 5 and Table 3]{fil} obtained the lower bound \(\sin(\pi/10)\) for the universal fourteen-piece problem. Tolmachev, Protasov and Voronov~\cite[Table 1]{TPV} list the planar bounds \(0.3090\) and \(0.3263\), in rounded form.
+
+The difficulty is not just to fit the boundary arcs together. Each join of consecutive arcs forces an interior point that the boundary pieces cannot cover on their own. We call these points tips. Two groups of three tips may each have small diameter and still leave a point between the groups uncovered. Ruling out this arrangement determines which tips the inner pieces must contain.
+
+Throughout, \(d\) denotes the root in Theorem~\ref{thm:fourteen-value}. The left side of the equation is strictly increasing from zero to infinity. Put
+\[
+A=2\arcsin d,\qquad C=\frac{\pi-A}{4},\qquad L=2C-A.
+\]
+Thus \(A\) is the largest possible angle of a boundary arc of diameter \(d\). All angles are in radians.
+
+\begin{theorem}\label{thm:fourteen-widths}
+Apply the boundary assignment in Section~\ref{sec:core} to an optimal cover. There are ten assigned arcs. Up to cyclic labeling, their widths satisfy
+\[
+\begin{gathered}
+a_3=a_8=A,\qquad a_9+a_0=a_1+a_2=2C,\\
+a_4+a_5=a_6+a_7=2C.
+\end{gathered}
+\]
+The first member of each of the four pairs can be chosen independently in \([L,A]\), and all such choices occur. The four remaining pieces take alternating blocks of three and two tips.
+\end{theorem}
+
+The statement about blocks refers to assigning each tip to one remaining closed piece containing it. The theorem classifies the assigned widths, not the interiors of the pieces.
+
+\subsection{Boundary arcs and forced points}\label{14:boundary}
+
+Apply Lemma~\ref{lem:core} to a cover at cap \(d\). Write
+\(x_i=A-a_i\) and \(E=\sum_i x_i=mA-2\pi\), with \(m\) selected
+arcs; \(B_i=u(\theta_i)/2\), and use the tips \(Q_i\) of the
+lemma. Call the unselected pieces inner pieces.
+
+We have \(10\le m\le11\). Indeed, \(9A<2\pi\). On the other
+hand every piece meeting the boundary misses the circle of radius
+\(0.18\), since \(0.32>d\). Two closed pieces do not suffice on
+this circle: connectedness would force a common point, whose
+antipode could belong to neither. At least three pieces are
+therefore unselected.
+
+Assign each tip to one inner piece that contains it. For two indices whose cyclic distance is at least \(m-7\), both directed gaps are at least \((m-7)A-E=2\pi-7A\). The four distinct endpoint widths spend at most \(E\), so the mean of the two half-sums is at least \(A-E/4\). Convexity and projection give
+\[
+|Q_i-Q_j|\ge 2R(A-E/4)\sin((2\pi-7A)/2)>0.32
+\]
+for both possible values of \(m\). Thus each inner piece receives tips within at most \(m-7\) consecutive positions. Indeed, relative to a member of its group the indices lift into \([-(m-8),m-8]\). Since \(3(m-8)<m\), the ordinary span is at most \(m-8\).
+
+\subsection{Why the longer blocks cannot be neighbors}\label{14:barrier}
+
+\noindent \textbf{Eleven assigned arcs.} There are three inner pieces, each taking at most four tips. The assignment consists of consecutive blocks of lengths four, four and three. To see this, the two full blocks occupy four consecutive positions each. If separated on both sides, the three remaining positions could not fit in four consecutive positions. Label the blocks \(0,\ldots,3\), \(4,\ldots,7\) and \(8,\ldots,10\).
+
+Each quartet must spend more than \(0.55\) in deficit on the five widths incident to its tips. Otherwise, if its four endpoint widths spend \(v\), the gap of its end tips is at least \(3A-0.55+v/2\) and at most \(3A<\pi\). For \(v\le0.30\) their distance is at least
+\[
+2R(A-0.075)\sin((3A-0.55)/2)>0.32 .
+\]
+For \(v>0.30\) it is at least
+\[
+2R(A-0.55/4)\sin((3A-0.55+0.15)/2)>0.32 .
+\]
+Both bounds are impossible.
+
+The widths incident to \(Q_0\) are disjoint from those of the second quartet, and likewise for \(Q_7\) and the first quartet. Hence \(b_0,b_7>A-(E-0.55)/2>0.485\). On the circle of radius \(0.18\) take the midpoint direction of the forward gap from \(\psi_0\) to \(\psi_7\). The opposite gap is at most \(4A\), so each angular separation from the two ends is at least \(\pi-2A>1.838\). The cosine law with radii \(0.18,R(0.485)\) and angle \(1.838\) gives a distance greater than \(0.32\). These lower bounds are valid since the angle is obtuse. In either direction the separation from \(Q_9\) is at least \(1.838+2A-E/2>2.69\). As \(b_9\ge A-E/2>0.21\), the same test with \(R(0.21)\) and angle \(2.69\) excludes its piece too. No piece covers the chosen point.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/fourteen-disk-figure.pdf}
+\caption{Left: an illustrative pair of adjacent triples. Each fits, yet both miss \(Z\). Right: an optimal cover before convexification, with all four pairs split equally. The dashed equilateral triangle has vertices \(B_1,Q_0,Q_2\).}
+\label{fig:fourteen-disk-figure}
+\end{figure}
+
+\noindent \textbf{Ten assigned arcs.} At least two inner pieces receive triples. Suppose two triples are adjacent, say \(0,1,2\) and \(3,4,5\). Each of the remaining pieces receives at least one tip among \(6,\ldots,9\). Write \(v_j=x_{j-1}+x_j\) for \(j=0,5\) and put \(S=v_0+v_5\le E<0.231\). The five-step gap complementary to \(G=\psi_5-\psi_0\) spends at least \(S/2\). Consequently
+\[
+\pi-(E-S)/2\le G\le5A.
+\]
+Set \(\alpha(v)=\pi/2+v-E/2\). Since \(\alpha(v_0)+\alpha(v_5)=\pi+S-E\le G\), choose
+\[
+\psi_0+\alpha(v_0)\le\phi\le\psi_5-\alpha(v_5).
+\]
+Both separations from the end rays exceed \(1.45\) and are smaller than \(\pi\), as \(5A-1.45<\pi\).
+
+Consider the additional point
+\[
+Z=r u(\phi),\qquad r=R((A-E+S)/2).
+\]
+The inner pieces must cover it. Indeed, arcs \(1,2,3\) each have width at least \(A-E+S\), so at least one endpoint is at angular distance \((A-E+S)/2\) or more from \(\phi\). For arcs \(0,4\) take witnesses at \(\theta_0,\theta_5\), respectively. All other arcs have a witness on the complementary interval from \(\theta_5\) to \(\theta_0+2\pi\). As \(|\theta_j-\psi_j|\le E/2\) for \(j=0,5\), every such witness has separation greater than \(1.45-E/2>A/2\). The ray argument and closedness of the finite union now give the assertion.
+
+For each tip \(6,\ldots,9\), both directed separations from \(\phi\) exceed \(1.45+A-E/2>1.98\): in either direction one passes at least one successive gap beyond an end ray. Each half-sum exceeds \(0.535\). With \(r\ge0.18\) the cosine law gives distance greater than \(0.32\), excluding the remaining two pieces.
+
+Finally take either \(j=0,5\), and put \(v=v_j\) and \(q=|Q_j|\). We use the affine bounds
+\[
+\begin{aligned}
+q&=R(A-v/2)\ge 0.284-0.22v=:Q(v),\\
+r&\ge R((A-E+v)/2)\ge 0.185+0.044v=:U(v).
+\end{aligned}
+\]
+Indeed the two functions of \(v\) are convex. Their tangents at \(0.13\) dominate the stated lines at both \(0\) and \(0.231\), by the derivative formula in Section~\ref{sec:core}. Also \(\sin(v-E/2)\ge v-0.116\) by the cubic Taylor error bound. Since the angular separation is at least \(\alpha(v)\),
+\[
+\begin{aligned}
+|Z-Q_j|^2&\ge q^2+r^2+2qr(v-0.116)\\
+&\ge Q(v)^2+U(v)^2+2Q(v)U(v)(v-0.116)>0.32^2 .
+\end{aligned}
+\]
+The second inequality holds because the quadratic increases in either radius on \([0.18,0.30]^2\). For the last, subtract \(0.32^2\) to obtain
+\[
+0.00029172+0.002943328v-0.00382624v^2-0.01936v^3 .
+\]
+This polynomial is concave and positive at both ends of \([0,0.231]\). Thus neither triple can take \(Z\). This contradiction rules out adjacent triples.
+
+\subsection{The sharp obstruction}\label{14:sharp}
+
+Two nonadjacent triples use disjoint sets of four endpoint widths. One triple therefore spends at most \(E/2\) on those widths. Its endpoint half-sums have mean \(b\ge A-E/8=C\). Since the gap of its end tips is \(2b\), their distance is at least \(2R(b)\sin b\ge2R(C)\sin C\).
+
+Now \(d=\cos(2C)\), so the equation of Theorem~\ref{thm:fourteen-value} gives \(d\cot C=1-\sqrt3\,d\). The point
+\[
+\frac{d}{2\sin C}\,u(C)=\left(\frac{1-\sqrt3\,d}{2},\frac d2\right)
+\]
+is at distance \(d\) from \((1/2,0)\). As \(d/(2\sin C)<\cos C/2\), its radius is the smaller root \(R(C)\). Hence \(2R(C)\sin C=d\). No cover can have all diameters strictly below \(d\).
+
+Equality forces each triple to spend exactly \(E/2\) and its two endpoint half-sums to equal \(C\), by strict convexity. A third triple is impossible, since each pair of triples would use disjoint sets of widths. The two gaps between the triples must each have two tips. Otherwise a single tip opposite a gap of three would have no available partner: all three would be at cyclic distance at least four. Thus we may label the triples \(0,1,2\) and \(5,6,7\). The four endpoint sums and the two unused widths now give precisely the equations in Theorem~\ref{thm:fourteen-widths}. In particular, \(B_1,B_6\) are antipodal, and both \(B_1,Q_0,Q_2\) and \(B_6,Q_5,Q_7\) form equilateral triangles of side \(d\).
+
+\subsection{Realizing every split}\label{14:construction}
+
+Choose the four splits in Theorem~\ref{thm:fourteen-widths} arbitrarily. Rotate so that \(\theta_1=0\). Then \(\theta_3=2C\), \(\theta_4=\pi-2C\), and the three corresponding angles five indices later differ by \(\pi\). In particular, \(Q_0,Q_2\) have angles \(-C,C\) and radius \(R(C)\), while \(Q_5=-Q_0\) and \(Q_7=-Q_2\). No symmetry of the remaining tips is assumed.
+
+Put \(p=\sin(2C)=\sqrt{1-d^2}\). In the cyclic chain of the ten tips insert four points:
+\[
+\begin{array}{c|c}
+\text{After} & \text{Point}\\ \hline
+Q_2 & P=(d/2,p/2-d)\\
+Q_4 & P''=(-d/2,p/2-d)\\
+Q_7 & -P=(-d/2,d-p/2)\\
+Q_9 & P'=(d/2,d-p/2)
+\end{array}
+\]
+For each \(i\) take the convex hull of its closed outer arc, \(Q_i,Q_{i+1}\) and the inserted point between them, if any. For each of the four chains between successive insertions take the convex hull of the chain, including both ends, and \(O\).
+
+\noindent \textbf{Coverage.} Traverse each outer arc from \(B_i\) to \(B_{i+1}\), continue to \(Q_{i+1}\), follow the chain backwards to \(Q_i\) and return to \(B_i\). Close each inner chain, in forward order, with two radial segments to \(O\). Every segment is traversed twice in opposite directions, leaving just the positively oriented circle. For any interior point off these finitely many segments the sum of winding numbers is one, so at least one curve has nonzero winding there. Its convex hull contains the point, since a curve in an open half-plane avoiding that point has winding number zero. Closure gives the whole disk. This argument does not require the chains to be simple.
+
+\noindent \textbf{Boundary distances.} For each \(i\), \(Q_i\) lies at distance \(d\) from both \(B_{i-1}\) and \(B_{i+1}\) by definition. Thus its distance to \(B_i\) is at most \(d\) by the intervening arc argument of Section~\ref{sec:core}. Also \(B_3=(d/2,p/2)\), so \(|P-B_3|=d\). Write \(\lambda\) for the angle of \(P\). We have \(0.76<\lambda<0.77\) and \(0.22<|P|<0.23\). Since \(\theta_2\in[L,A]\), its separation from \(\lambda\) is less than \(0.18\). Consequently
+\[
+|P-B_2|^2<1/4+0.23^2-0.22\cos(0.18)<d^2 .
+\]
+The family of splits is invariant under either coordinate reflection, even though a given member need not be. Reflection therefore gives all other insertion-to-boundary tests. For every inner vertex a farthest point on the assigned arc is an endpoint.
+
+\noindent \textbf{Interior distances.} All tip radii are below \(0.30\). Consecutive tips have angular separation at most \(A<\pi/3\), so their distance is below \(0.30\): maximize the squared chord on the rectangle of allowed radii, using convexity in each variable. The only other tip pairs in a common hull are the two equilateral base pairs already considered. The distances between insertions in a common hull are \(|P-P''|=d\) and \(|P-P'|=p-2d<d\) or their reflections.
+
+The remaining tight pairs are \(Q_0,P\) and \(Q_2,P'\) and their half-turn images. Indeed,
+\[
+\begin{aligned}
+4\big(|Q_0-P|^2-d^2\big)
+&=\big(1-(1+\sqrt3)d\big)^2+(p-d)^2-4d^2\\
+&=2\big((1-\sqrt3\,d)(1-d)-dp\big)=0,
+\end{aligned}
+\]
+using \(d\cot C=1-\sqrt3\,d\) and \(\cot C=p/(1-d)\).
+
+All remaining insertion-to-tip angles are below \(1.15\). For \(P\) against \(Q_1,Q_2\) use \(|\psi_1|\le A-C<0.029\) and \(\psi_2=C\). For \(P,P''\) against \(Q_3,Q_4\) use
+\[
+\pi/2-A/2\le \psi_3,\psi_4\le\pi/2+A/2 .
+\]
+These bounds follow by averaging the neighboring boundary angles. The separation is at most \(\pi/2+A/2-0.76<1.15\). Reflection covers the other cases. Since \(\cos(1.15)>0.40\), the squared chord is at most \(0.30^2\) by checking the corners of \([0,0.30]\times[0,0.23]\).
+
+Convex hulls preserve diameter. Finally, strict convexity of the disk implies that each outer hull meets the boundary exactly in its assigned arc, because all added vertices are interior. Thus every split occurs under the assignment of Section~\ref{sec:core}. This completes the proof of Theorems~\ref{thm:fourteen-value} and~\ref{thm:fourteen-widths}.
+
+\subsection{The actual closed boundary traces}\label{14:closed-traces}
+
+Theorem~\ref{thm:fourteen-widths} concerns one choice of consecutive assigned arcs. We now allow the shortest arcs containing the actual traces to overlap. A trace of a closed piece is compact, but it need not be an arc or even connected. The classification below describes the traces jointly; it imposes no uniqueness on the interiors.
+
+Write \(B(t)=u(t)/2\) for the boundary point at angle \(t\), and put \(\delta=A-C\). We use increasing angular lifts and add \(2\pi\) when an index increases by ten.
+
+\begin{theorem}\label{thm:fourteen-traces}
+In an optimal fourteen-set cover exactly ten pieces meet the circle, and the same ten meet it after taking closures in \(D\). When all pieces are closed, let \(F_i\) be the angular trace of the \(i\)th such piece and \(E_i\) the shortest closed arc containing \(F_i\). Up to a common rotation and cyclic ordering, all possibilities are as follows. Set
+\[
+\begin{gathered}
+\alpha_0=-C,\quad\alpha_1=0,\quad\alpha_2=C,\\
+\alpha_3=2C,\quad\alpha_4=\pi-2C,\\
+\alpha_{i+5}=\alpha_i+\pi\quad(0\le i\le4).
+\end{gathered}
+\]
+Independently choose nonempty closed intervals \(J_i=[\ell_i,r_i]\) in \([\alpha_i-\delta,\alpha_i+\delta]\) at indices \(i=0,2,5,7\). At the six other indices put \(J_i=\{\alpha_i\}\). Then
+\[
+E_i=[\ell_i,r_{i+1}],\qquad E_{i-1}\cap E_i=J_i,\qquad K_i=[r_i,\ell_{i+1}].
+\]
+There are no other intersections of distinct arcs. For these \(E_i\), the possible joint traces are exactly the closed subsets \(F_i\subseteq E_i\) that contain both endpoints of \(E_i\) and together cover the circle. In particular, each \(F_i\) contains \(K_i\). All choices of the \(E_i\) themselves are realized by compact convex pieces; all qualifying \(F_i\) are realized by compact pieces.
+\end{theorem}
+
+Thus for arbitrary, not necessarily closed sets the description of \(F_i\) applies to the traces of their closures, not necessarily to the traces before closure. The number of pieces meeting the circle, in contrast, is the same before and after closure.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/fourteen-disk-overlaps.pdf}
+\caption{Left: the admissible overlap windows at four joins; the other six are fixed. Right: an enlarged example at one overlap, with both endpoint rays shared. Each segment of the fan is assigned to at least one of the two neighboring pieces by the membership of its boundary endpoint. Neither closed trace need fill the overlap alone.}
+\label{fig:fourteen-disk-overlaps}
+\end{figure}
+
+\noindent \textbf{Only ten pieces meet the circle.} Close the pieces, complete their boundary arcs and select a minimal circle subcover as in Section~\ref{sec:core}. Theorem~\ref{thm:fourteen-widths} gives ten selected pieces. For one consecutive assignment, rotate to \(\theta_1=0\) and label the inner blocks \(0,\ldots,2\), \(3,4\), \(5,\ldots,7\) and \(8,9\). The two extreme tip angles of each block strictly straddle the corresponding direction \(0,\pi/2,\pi,3\pi/2\) within an open right angle on each side. The first and third blocks have angles \(\pm C\) and \(\pi\pm C\). For the second, \(\psi_3=(\theta_2+\theta_4)/2<\pi/2\) and \(\psi_4=(\theta_3+\theta_5)/2>\pi/2\), using \(\theta_2\le A\), \(\theta_5\ge\pi-A\) and \(A<2C\). Both angles lie in \((0,\pi)\). The same bounds shifted by \(\pi\) apply to the fourth block, without requiring the free cuts to be antipodal.
+
+The endpoint tip radii are at least \(T=R(C)\). For the two pairs this follows from \(b_i\ge(A+L)/2=C\), and for the triples the endpoint radii equal \(T\). On any of the four distinguished rays, take the point of radius \(0.18\). For each of the other three blocks, at least one extreme tip makes an angle of at least \(\pi/2\) with that ray. Its squared distance to the point is at least \(0.18^2+T^2>d^2\): indeed \(T^2=d^2/(2(1-d))>0.07\) since \(d>0.319\), whereas \(d<0.32\). The ten selected pieces cannot reach this point either because they contain boundary points. Consequently the point belongs to the inner piece of its own block. Each of the four inner pieces thus contains a point of radius \(0.18\) and cannot meet the circle. Completion added no boundary point to a piece with empty closed trace. Finally, nine traces of angular span at most \(A\) could not cover the circle before closure. All ten pieces already met it.
+
+\noindent \textbf{The possible completed arcs.} List the ten \(E_i\) by their increasing starts \(\ell_i\), and write their ends as \(r_{i+1}\). These are increasing as well by noncontainment. Coverage requires \(\ell_i\le r_i\); minimality requires \(r_i<\ell_{i+1}\), since otherwise the neighbors of \(E_i\) together cover it. In particular only successive arcs can intersect, and every independent choice of cuts \(\theta_i\in[\ell_i,r_i]\) gives a valid consecutive assigned cover. Theorem~\ref{thm:fourteen-widths} applies to each such choice: the ray arguments use endpoints of assigned arcs inside the pieces, whether or not those endpoints are extreme points of a trace.
+
+For each cut vector, some cyclic labeling satisfies
+\[
+\begin{gathered}
+\theta_4-\theta_3=\theta_9-\theta_8=A,\\
+\theta_1-\theta_{-1}=\theta_3-\theta_1=\theta_6-\theta_4=\theta_8-\theta_6=2C.
+\end{gathered}
+\]
+In the product of the cut intervals one labeling works throughout. In fact, a finite union of proper affine subspaces of the affine hull cannot cover the box's relative interior: multiply a nonzero affine form vanishing on each proper subspace and use that a nonzero polynomial cannot vanish on an open set. Hence one labeling's equations hold identically on the box. Each of their six coordinates must be fixed, because its interval varies independently of the other coordinates. Rotation to \(\theta_1=0\) gives precisely the six fixed \(\alpha_i\). The width restrictions of Theorem~\ref{thm:fourteen-widths} put the remaining cuts in \([\alpha_i-\delta,\alpha_i+\delta]\). The open interior of \(K_i\) is contained in no other completed arc, so is included in \(F_i\); closedness gives all of \(K_i\). Both endpoints of \(E_i\) belong to \(F_i\) by compactness.
+
+\noindent \textbf{Constructing the covers.} For any prescribed intervals \(J_i\) set
+\[
+b_i^*=\frac{r_{i+1}-\ell_{i-1}}2,\qquad
+\psi_i^*=\frac{r_{i+1}+\ell_{i-1}}2,\qquad Q_i^*=R(b_i^*)u(\psi_i^*).
+\]
+Use the insertions of Section~\ref{14:construction}, writing \(X_2=P\), \(X_4=P''\), \(X_7=-P\), \(X_9=P'\) and adjoining no \(X_i\) at the other positions. Let \(H_i\) be the convex hull of \(B(E_i)\), \(Q_i^*,Q_{i+1}^*\) and \(X_i\) when present. Its diameter is at most \(d\). Indeed, it is the outer hull for one admissible choice of cuts in Section~\ref{14:construction}: use
+\[
+(\theta_{i-1},\theta_i,\theta_{i+1},\theta_{i+2})=(\ell_{i-1},\ell_i,r_{i+1},r_{i+2}).
+\]
+Each of the four inner hulls (a block of tips, its two bounding insertions and \(O\)) also comes from one such choice. Only the following free cuts matter for those hulls:
+\[
+\begin{array}{c|c}
+\text{Block} & \text{Free cuts}\\ \hline
+0,1,2 & \theta_0=\ell_0,\ \theta_2=r_2\\
+3,4 & \theta_2=\ell_2,\ \theta_5=r_5\\
+5,6,7 & \theta_5=\ell_5,\ \theta_7=r_7\\
+8,9 & \theta_7=\ell_7,\ \theta_{10}=r_{10}
+\end{array}
+\]
+The choices may differ between hulls. No simultaneous cut vector is needed to certify their diameters.
+
+One cannot simply remove unwanted boundary points from \(H_i\) and retain compactness. Instead form \(H_i^0\) using \(K_i\) in place of \(E_i\) and keeping all its other vertices. For a closed subset \(S\subseteq J_i\) let \(W_i(S)\) be the compact fan \(\bigcup_{t\in S}[Q_i^*,B(t)]\), empty when \(S\) is empty. The entire fan \(W_i(J_i)\) is in both \(H_{i-1}\) and \(H_i\). Take as the actual outer piece
+\[
+\begin{gathered}
+H_i^0\cup W_i(F_i\cap J_i)\\
+{}\cup W_{i+1}(F_i\cap J_{i+1}).
+\end{gathered}
+\]
+This is a compact subset of \(H_i\). The strict convexity of \(D\) ensures its trace is exactly \(F_i\): each tip and insertion is strictly inside \(D\), and all the selected boundary points occur in the core or the fans. In the union with its neighbors the whole fan is present at each join, since the two traces jointly cover that overlap.
+
+The core hulls, full fans and four inner hulls cover \(D\). To see this, orient each core contour along the circle from \(B(r_i)\) to \(B(\ell_{i+1})\), then go to \(Q_{i+1}^*\), back along the tip chain to \(Q_i^*\), and return to \(B(r_i)\). Orient each fan contour from \(Q_i^*\) to \(B(\ell_i)\), along the circle to \(B(r_i)\), and back to the apex. Orient the inner contours as in Section~\ref{14:construction}. All internal directed edges cancel, and the outer arcs give one positive circuit. A point outside these compact pieces lies off the contours. Each core and inner contour has winding zero there by convexity. A fan contour also has winding zero, since it contracts linearly to its apex inside the fan. This contradicts winding one at any missed interior point; the circle is covered by hypothesis. Singleton overlaps give backtracking fan contours and cause no exception. The original convex hulls \(H_i\), with these same four inner hulls, give the convex realization of the completed arcs. This proves Theorem~\ref{thm:fourteen-traces}.
+
+\subsection{Checking the constants}\label{14:checking}
+
+The proof uses only strict numerical comparisons apart from the displayed contact identities. They can be checked using
+\[
+\begin{gathered}
+0.31997244370601590603<d<0.31997244370601590604,\\
+0.65140080349279<A<0.65140080349280.
+\end{gathered}
+\]
+The accompanying Python replay in the checker directory uses outward-rounded rational intervals, Taylor bounds and integer square roots. It also checks the cyclic assignments, the contact identities, the cancellation of directed edges and the affine angle bounds at all sixteen corners of the split box. The closed-trace theorem reuses these estimates; its extra radius comparison is the rational inequality in Section~\ref{14:closed-traces}. The replay does not replace the geometric argument.
+
+\section{Sixteen pieces: center obstructions and free anchors}\label{sec:sixteen}
+
+
+A small-diameter partition of a disk has two demands: it must dispose of the boundary, and it must still cover the center. For sixteen pieces there are two possible counts in a natural boundary-arc reduction. The tighter construction below uses eleven boundary pieces and five inner pieces. We show that the other count, twelve boundary pieces and four inner pieces, cannot be optimal.
+
+Filimonov's concentric-circle argument gives
+\(d_{16}(D)\geq\sin(\pi/11)=0.2817325\ldots\)
+\cite[Theorem~5 and Table~3]{fil}. The \(0.3035\) upper bound tabulated
+in \cite[Table~1]{TPV} concerns all planar diameter-one sets.
+
+\begin{theorem}\label{thm:sixteen}
+For the diameter-one disk,
+\[
+  \frac{2937}{10000}<d_{16}(D)\leq\frac{5927}{20000}.
+\]
+Suppose a cover of \(D\) by at most sixteen sets has largest diameter at most \(2967/10000\). It is impossible to assign twelve consecutive positive-length arcs covering \(\partial D\) to twelve distinct members so that each member contains its assigned arc. In the reduction of Section~\ref{sec:core}, every such cover has eleven assigned arcs and at most five remaining members.
+\end{theorem}
+
+The last assertion counts assigned arcs, not all members of the original cover that touch \(\partial D\). In particular an optimal cover has an eleven-arc reduction, but we do not determine the optimum within that regime.
+
+Dembi\'nski and Lassak \cite[pp.~519--522]{DL} used the ends of boundary arcs to force interior points in their lower bound at cap \(1/3\); see also \cite[\S\,4.2]{TPV}. The radial core of \cite{radial} retains the entire region forced by the endpoints. Here the core must be analyzed in two ways. With twelve assigned arcs, four actual seams in the inner cover force a tip of radius greater than the cap into each inner member. With eleven assigned arcs, four of the inner members miss a small disk about the center, and the remaining member cannot cover that disk. The upper construction keeps the center in one piece but frees the joining points of the inner pieces from their frontier rays.
+
+The following chord bound will be used twice. Two radial points of radii \(r,s\) at smaller separation \(\delta\) have distance at least \((r+s)\sin(\delta/2)\), by projection along the difference of the unit directions (and trivially for \(\delta=0\)). For \(d\leq0.2967\), on the radius-\(\ell\) circle or on the frontier \(F\), each cap-\(d\) angular trace therefore has pairwise separation at most
+\[
+ L=2\arcsin\!\bigl(d/(2\ell)\bigr).
+\]
+For \(d\leq 0.2967\), the inequalities \(10A<2\pi\) and \(3L<2\pi\) hold by monotonicity and the endpoint checks in Section~\ref{sec:checks}. At least eleven widths are needed, and at least four inner members are needed to cover the radius-\(\ell\) circle. Thus a sixteen-cover has either eleven or twelve assigned arcs.
+
+\subsection{Center obstructions}\label{sec:lower}
+
+
+\subsubsection{Twelve arcs and four inner members}
+
+We work at \(d=0.2967\). The same prescribed assignment, if feasible at any smaller cap, would also be feasible at this cap.
+
+The four inner traces on \(F\) have short angular hulls of width at most \(L\). All four hulls are essential to cover the angle circle. In cyclic lifts let \(\sigma_j,\tau_j\) be their starts and ends. The starts and ends each strictly increase, and \(\tau_j\geq \sigma_{j+1}\). Put \(g=2\pi-3L\) and \(E_4=4L-2\pi\). All four start gaps lie in \([g,L]\); the sum of their overlaps \(\tau_j-\sigma_{j+1}\) is at most \(E_4\). Since \(E_4<g\), no three hulls overlap: \(\tau_j<\sigma_{j+2}\). On \([\sigma_j,\tau_{j-1}]\) only the two neighboring \emph{actual} traces can cover the interval. Each meets one of its endpoints, and each is closed. Connectedness of the interval gives a shared angle \(t_j\), also when the overlap is a singleton. This does not assume the traces themselves are connected.
+
+The seam gaps \(\delta_j=t_{j+1}-t_j\) are at most \(L\) and sum to \(2\pi\), so they are at least \(g>A\). The seams thus lie in distinct charts, choosing either chart at a tie. The two endpoints of each seam gap share an inner member. The chord bound and convexity of \(R\) give
+\begin{equation}\label{eq:H}
+\begin{gathered}
+ \delta_j\leq H\!\left(\frac{b(t_j)+b(t_{j+1})}{2}\right),\\
+ H(b)=2\arcsin\!\bigl(d/(2R(b))\bigr).
+\end{gathered}
+\end{equation}
+The angular allowance \(H\) is decreasing and concave. For the concavity, write \(m_0=(\log R)'\) and \(\vartheta=H/2\). Then
+\[
+ H''=2\tan\vartheta\,(\sec^2\vartheta\,m_0^2-m_0').
+\]
+Here \(\sec^2\vartheta\leq16/7\) since \(d\leq .3\) and \(R\geq .2\). For \(b>0\), differentiating \eqref{eq:Rdiff} gives
+\[
+ \frac{m_0'}{m_0^2}
+ =\frac{4d^2\cos b}{\sin^2 b\sqrt{4d^2-\sin^2 b}}
+ \geq\frac{3\sqrt3(1-2d^2)}{4d}>\frac{16}{7}.
+\]
+The first inequality uses \(\cos b\geq1-2d^2\) and the maximum of \(x\sqrt{4d^2-x}\) at \(x=8d^2/3\). At \(b=0\), \(m_0=0\) and \(m_0'>0\). Jensen's inequality in \eqref{eq:H} gives \(H(\bar b)\geq\pi/2\) for the mean phase \(\bar b\) of the four seams. Thus \(\bar b\leq b_*\), where \(R(b_*)=d/\sqrt2\). Write \(R(b_c)=d\). The expressions for \(b_*,b_c\) and the scalar inequalities used next are in Section~\ref{sec:checks}.
+
+For \(t_j\in J_{i_j}\) let \(v_j=t_j-\mu_{i_j}\), and call the other eight charts nonseam charts. Summing \eqref{eq:phase} at the four seams gives
+\begin{equation}\label{eq:budget}
+\begin{gathered}
+ \sum_j|v_j|+\frac12\sum_{\text{nonseam}}(A-a_i)\leq W,\\
+ W=4b_*-\pi+4A .
+\end{gathered}
+\end{equation}
+In cyclic lifts, let \(i=i_j\) and \(i'=i_{j+1}\) be the successive seam-chart indices. The midpoint gap is exactly
+\[
+ \mu_{i'}-\mu_i=\frac{a_i+a_{i'}}{2}+\sum_{i<k<i'}a_k .
+\]
+Thus \eqref{eq:phase} bounds the seam gap by
+\[
+ \delta_j\leq b(t_j)+b(t_{j+1})+\sum_{i<k<i'}a_k .
+\]
+If at most one chart intervened, the gap would be at most \(4b_*+A<g\). Consequently each gap has exactly two nonseam charts.
+
+The tip between these two charts has phase at least \(A-W>b_c\), by \eqref{eq:budget}. It is at angular distance at least \((A-2W)/2>E_4\) from each bounding seam: the gap from the tip to the relevant end of either seam chart includes half of one intervening width. Since the entire overlap on either side has width at most \(E_4\), the tip is in only one angular hull, namely the hull between the two seams. The corresponding member thus contains a point of radius greater than \(d\). Each of the four members misses the origin, which belongs to \(K\). This contradiction rules out the prescribed twelve-arc regime.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.90\linewidth]{figures/center-obstruction.pdf}
+\caption{Part of the angular order in the twelve-arc argument. The adjacent actual frontier traces share \(t_j\), but need not fill their angular hulls. The tip between the two intervening nonseam charts is beyond both overlaps and is forced into the middle member. The widths in the drawing are schematic.}
+\label{fig:center}
+\end{figure}
+
+\subsubsection{Eleven arcs and five inner members}
+
+Now take \(d=0.2937\). Put \(e_i=A-a_i\) and \(E=\sum_i e_i=11A-2\pi\). If two tips are separated by at least three indices in both directions, \eqref{eq:gap} gives both directed gaps at least \(3A-E\). Their mean phase is at least \(A-E/4\), since their four incident widths are distinct. Their distance is therefore at least
+\begin{equation}\label{eq:three-index}
+ 2R(A-E/4)\sin((3A-E)/2)>d.
+\end{equation}
+Assign each tip to one inner member containing it. Within a group, lift the indices around any one group index into \([-2,2]\). A spread of three or four is still forbidden modulo eleven by \eqref{eq:three-index}. Thus each group has at most three tips, and any triple is consecutive. Since there are eleven tips and at most five labels, a triple must occur.
+
+For a consecutive triple, let \(\beta\) be the mean phase of its extremes. Their angular gap equals \(2\beta\) by \eqref{eq:gap}, and \(\beta=A-\frac14\sum_{\text{four}}e_i\), where the four widths are those incident to the two extremes. By the chord bound their distance is at least \(2R(\beta)\sin\beta\), increasing in \(\beta\). The check at \(B_0=0.53881\) gives \(2R(B_0)\sin B_0>d\). Thus every triple uses more deficit than \(D_0=4(A-B_0)\) among its four widths.
+
+Two assigned triples have disjoint tip indices. Their four-width supports are disjoint unless the triple blocks are adjacent, in which case they have exactly one width in common. The disjoint case is impossible since \(2D_0>E\). In the adjacent case write \(e\) for the shared deficit; then \(0.184<2D_0-E<e\leq E<0.275\). One of the triples uses nonshared deficit \(n\leq(E-e)/2\). Its extreme phases have the form \(A-u/2,\ A-(e+v)/2\), with \(u,v\geq0\) and \(u+v=n\). Their mean \(\beta\) and half-difference \(\eta\) satisfy
+\begin{equation}\label{eq:unequal}
+\begin{gathered}
+ \beta\geq A-(E+e)/8,\\
+ \eta\geq (3e-E)/8>0.
+\end{gathered}
+\end{equation}
+For \(R_\pm=R(\beta\pm\eta)\) the exact squared chord is
+\begin{equation}\label{eq:C}
+\begin{split}
+ C(\beta,\eta)={}&(R_++R_-)^2\sin^2\beta\\
+                 &+(R_+-R_-)^2\cos^2\beta .
+\end{split}
+\end{equation}
+This expression is nondecreasing separately in \(\beta,\eta\) on the phase strip \(0\leq\beta-\eta\leq\beta+\eta\leq A\). Both the radius sum and the nonnegative radius difference are nondecreasing in each variable by monotonicity and convexity of \(R\). When \(\beta\) varies, the trigonometric weights add a nonnegative derivative because the squared sum exceeds the squared difference. We may first decrease \(\eta\) and then decrease \(\beta\) to the lower bounds used in Section~\ref{sec:checks}; this stays in the phase strip. On each of the four stated intervals for \(e\), the lower bounds in \eqref{eq:unequal} give \(C>d^2\). Thus a second assigned triple is impossible.
+
+Exactly one triple and four pairs are now required. Rotate the indices so that the triple is \(0,1,2\), with support widths \(10,0,1,2\). The only other tips incident to those widths are \(3,10\), and they cannot be in one pair by \eqref{eq:three-index}. Each pair therefore contains a tip both of whose defining widths lie outside the triple's support. All these outside widths have total deficit less than \(E-D_0\). Such a tip has radius at least
+\[
+ R\!\left(A-\frac{E-D_0}{2}\right)>0.3074 .
+\]
+Each of the four pair members misses the closed centered disk of radius \(0.3074-0.2937=0.0137\). That disk is contained in the core and so must lie in the triple member. But an extreme triple tip has phase at least \(A-E/4\) and radius greater than \(0.2806\). Its distance to the antipodal point of the centered disk exceeds \(0.2806+0.0137>d\), a contradiction.
+
+Both possible arc counts have now been excluded at \(d=0.2937\). The compact-cover attainment established in Section~\ref{sec:core} makes the lower bound strict. Notice that the five labels were assigned only the eleven tips in the last argument; the physical members could overlap elsewhere and their traces need not be consecutive.
+
+\subsection{A cover with freely placed anchors}\label{sec:upper}
+
+In an eleven-arc construction, one may try joining the inner pieces on the rays of their frontier seams. Allowing these joining points to move requires a coverage argument because the resulting regions need not be radial sectors.
+
+\begin{lemma}\label{lem:winding}
+Divide the radial frontier into five consecutive arcs by seams \(S_j=F(t_j)\), \(j=0,\ldots,4\), with angular gaps less than \(\pi\). Let \(V_j\) be the endpoints \(S_j,S_{j+1}\) and all midpoints \(M_i\) and tips \(Q_i\) strictly between them. Choose any five points \(P_j\). The hulls of
+\[
+ V_0\cup\{P_0,\ldots,P_4\}
+ \quad\text{and}\quad
+ V_j\cup\{P_j,P_{j+1}\}\quad(1\leq j\leq4)
+\]
+cover \(K\), with anchor indices taken modulo five.
+\end{lemma}
+
+\begin{proof}
+Join consecutive points in the \(V_j\)-chains in increasing angular order. Between consecutive points on one chain the frontier is a smaller-root arc of a circle of radius \(d\) centered at one fixed disk endpoint, by \eqref{eq:phase}. The chord lies in that radius-\(d\) disk. On each ray between its ends the chord reaches a radius at least the smaller-root radius. Since each chord is in its angular wedge, the resulting outer polygon surrounds \(K\).
+
+Follow each polygonal \(V_j\)-chain, go from its end to \(P_{j+1}\), back to \(P_j\), and return to its start. The resulting loop lies in the \(j\)-th hull. The sum of the five oriented loops and the loop through the anchors in index order equals the outer polygon as a chain: every joining segment cancels. The anchor loop is contained in hull \(0\), even if the anchors are not cyclically ordered. If a point of \(K\) were outside all the hulls, it would not lie on the polygon; the latter has winding one there, whereas each of the six loops has winding zero by contraction within its respective convex hull. This is impossible.
+\end{proof}
+
+For a fixed frontier choice with \(\operatorname{diam} V_j\leq d\), put \(L_j=\bigcap_{v\in V_j}\overline B(v,d)\). If we restrict the anchors to \(\overline B(0,d/2)\), their feasibility separates into five independent conditions
+\begin{equation}\label{eq:lenses}
+ P_j\in L_0\cap L_{j-1}\cap L_j\cap\overline B(0,d/2).
+\end{equation}
+All the required anchor--vertex distances follow from these intersections, and all anchor--anchor distances are at most \(d\). For fixed frontier data each intersection is a finite family of disks and can be tested by triples using Helly's theorem. The small-radius condition is for this separated feasibility test, not for Lemma~\ref{lem:winding}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/free-anchors.pdf}
+\caption{The construction at cap \(0.29635\). Left: eleven boundary arcs and the radial core, with the five frontier seams. Right: an enlarged view of the anchors. The dashed rays contain \(S_2\) and \(S_4\), not their anchors. In particular \(P_2\) is displaced from the ray of \(S_2\) by \(18.42^\circ\). The connecting segments are the ones canceled in Lemma~\ref{lem:winding}; they are not asserted to be boundaries of disjoint pieces.}
+\label{fig:free}
+\end{figure}
+
+In the following data, degrees denote exact rational multiples of \(\pi/180\). Starting from \(\theta_0=0\), take the eleven widths
+\[
+ (s,t,t,s,a,b,c,h,c,b,a),
+ \qquad h=360^\circ-2(s+t+a+b+c).
+\]
+Start with the midpoint rays \(0,3,5,7,9\), and add the angular offsets \((u,-u,v,0,-v)\) to obtain the five seam rays. To obtain the anchor directions, add \((0,0,w,0,-w)\) to those rays; the radii are \((x,x,y,z,y)\). The first column below is the desired cover. The second gives a cover at cap \(0.2964\) with the anchors on their respective rays.
+\[
+\begin{array}{c|r|r}
+ & \text{Free anchors} & \text{On-ray anchors}\\ \hline
+ d&0.29635&0.2964\\
+ s&31.63&32.33510\\
+ t&30.61&30.13580\\
+ a&34.47&34.48245\\
+ b&34.23&33.20519\\
+ c&32.32&33.30545\\
+ h&33.48&33.07202\\
+ u&10.54&11.48399\\
+ v&-8.41&-10.45129\\
+ w&-18.42&0\\
+ x&0.06361&0.0437325\\
+ y&0.02628&0.0174897\\
+ z&0.01541&0.0144935
+\end{array}
+\]
+The seams bound one three-tip chain and four two-tip chains. Section~\ref{sec:checks} verifies the arc widths and all within-hull distances. The five hulls and the completion from Lemma~\ref{lem:core} give a sixteen-cover and therefore a sixteen-piece partition.
+
+For the free-anchor data, \(P_2\) cannot be moved onto its seam ray while keeping the same frontier chains and joining pattern. It must remain within \(d\) of \(Q_1\) from the central chain and \(Q_5\) from the first two-tip chain. On the ray \(u(t_2)\), both distances at radius \(r_0=0.022\) exceed \(d\), and
+\[
+ Q_1\cdot u(t_2)<0,\qquad
+ Q_5\cdot u(t_2)>r_0 .
+\]
+Thus the squared distance to \(Q_1\) excludes all \(r\geq r_0\), while that to \(Q_5\), which decreases on \([0,r_0]\), excludes all \(r\leq r_0\). This is an obstruction for these fixed frontier data, not for every possible on-ray construction.
+
+\subsection{When anchors are forced}\label{sec:conditional}
+
+A converse to the winding construction holds when entire frontier arcs are assigned and intersections of noncentral members are restricted. Suppose compact sets \(E_0,\ldots,E_4\) cover \(K\) at cap \(d\), and every closed frontier arc from \(S_j\) to \(S_{j+1}\) is contained in \(E_j\). Assume \(E_i\cap E_j\cap K=\varnothing\) whenever \(1\leq i<j\leq4\) and \(j-i\geq2\). Then for \(j=1,2,3\) there is a point in \(E_0\cap E_j\cap E_{j+1}\cap K\). Choosing these points and the two seams incident to \(E_0\) gives all the anchors in Lemma~\ref{lem:winding}, with the same cap and without a small-radius restriction.
+
+Indeed, if such a triple intersection is empty, take small relative open neighborhoods \(U_i\) of \(E_i\cap K\) in \(K\), preserving the missing triple and the forbidden pairs by compactness. A partition of unity subordinate to the \(U_i\), for example the normalized positive parts of a fixed distance threshold minus the distances to \(E_i\cap K\), maps \(K\) to their geometric nerve. On \(\partial K\) this map is homotopic to the cycle \(0\to1\to2\to3\to4\to0\): near a seam cross the corresponding edge in a neighborhood in both sets, and elsewhere use the assigned vertex. The straight homotopy stays in the simplex of neighborhoods containing the point in question. The edge \(j,j+1\) lies in no nerve triangle: the only possible third vertex is \(0\), and that triple is missing. Map this edge once around a circle, sending its endpoints and the complement of its interior to one point. No higher simplex is incident to the edge, so this is a continuous map of the nerve. Its composite with the boundary cycle has winding one, contrary to extension across \(K\).
+
+We do not know that the hypotheses of this converse hold for arbitrary candidates near \(0.29635\). In particular, assigning tips to an inner member does not assign that member a whole consecutive frontier arc. The anchor conditions therefore do not yet give a matching lower bound.
+
+\subsection{Scalar checks and reproducibility}\label{sec:checks}
+
+
+The supplementary programs \texttt{checkers/check-lower.py} and \texttt{checkers/check-upper.py} use only integer and rational arithmetic for their tests. The arguments of sine and cosine are first restricted to short intervals; alternating Taylor tails give lower and upper bounds, and a rational Machin enclosure supplies \(\pi\). Square roots are enclosed by scaled integer square roots. The programs use no numerical search or sampling to certify coverage.
+
+At \(d=0.2967\) the definitions \(R(b_*)=d/\sqrt2\), \(R(b_c)=d\) give
+\[
+\begin{gathered}
+ \cos b_*=\frac{1-2d^2}{2\sqrt2 d},\\
+ \cos b_c=\frac{1}{4d}.
+\end{gathered}
+\]
+These are the smaller roots since \(d^2<1/6\) and \(d^2<1/8\), respectively. The strict enclosures are
+\[
+\begin{array}{c|rr}
+ &\text{lower}&\text{upper}\\ \hline
+ A &0.602470&0.602471\\
+ L &1.635794&1.635796\\
+ b_*&0.190970&0.190971\\
+ b_c&0.568699&0.568701
+\end{array}
+\]
+and imply \(10A<2\pi,\ 3L<2\pi,\ E_4<g,\ A+4b_*<g,\ (A-2W)/2>E_4,\ A-W>b_c\).
+
+At \(d=0.2937\) we use \(0.59619051<A<0.59619052\). Direct rational bounds in \eqref{eq:radial} verify \eqref{eq:three-index}, the triple deficit test at \(B_0\), and the radius bounds \(R(A-(E-D_0)/2)>0.3074\) and \(R(A-E/4)>0.2806\). For the adjacent triples, use the lower \(\eta\) bound in \eqref{eq:unequal} at the left endpoint of each interval and the lower \(\beta\) bound at the right endpoint. These points are in the phase strip. Evaluating \eqref{eq:C} gives strict lower bounds (rounded down here):
+\[
+\begin{array}{c|c}
+ \text{interval for }e & \text{lower bound on }C\\ \hline
+ {[0.184,0.207]}&0.0871488\\
+ {[0.207,0.230]}&0.0868295\\
+ {[0.230,0.253]}&0.0868193\\
+ {[0.253,0.275]}&0.0872222
+\end{array}
+\]
+All four exceed \(d^2=0.08625969\).
+
+For either upper construction the replay checks \(\sin(a_i/2)<d\), seam order and chart membership, and \(0<|P_j|\leq d/2\). It builds each \(V_j\) from \eqref{eq:radial} and \eqref{eq:phase} and checks all \(66+4\cdot28=178\) within-hull vertex pairs by the cosine law. The least squared slack in the first construction exceeds \(0.00000269\); it is strictly positive in the on-ray construction as well. The same replay checks the four signed comparisons for the on-ray obstruction at radius \(r_0\). Its tip index starts at the preceding midpoint, so entry \(i\) refers to \(Q_{i+1}\) in the text.
+
+
+
+
+\OCGAIusage
+OpenAI's GPT Astra models (December 2026) assisted in developing
+the earlier mathematical arguments, independent verification, and
+preparation of this consolidated manuscript. The author is
+responsible for the mathematical results.
+
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{DL} M. Dembi\'nski and M. Lassak,
+\emph{Covering plane sets with sets of three times less diameter},
+Demonstratio Math. \textbf{18} (1985), 517--526.
+\href{https://doi.org/10.1515/dema-1985-0211}{doi:10.1515/dema-1985-0211}.
+\bibitem{fil} V. P. Filimonov, \emph{Covering planar sets},
+Sbornik: Mathematics \textbf{201} (2010), 1217--1248.
+\href{https://doi.org/10.1070/SM2010v201n08ABEH004110}{doi:10.1070/SM2010v201n08ABEH004110}.
+\bibitem{TP} A. Tolmachev and D. Protasov,
+\emph{Covering planar sets}, Doklady Mathematics \textbf{104} (2021), 196--199.
+\href{https://doi.org/10.1134/S1064562421040141}{doi:10.1134/S1064562421040141}.
+\bibitem{TPV} A. D. Tolmachev, D. S. Protasov and V. A. Voronov,
+\emph{Coverings of planar and three-dimensional sets with subsets of smaller diameter},
+Discrete Applied Mathematics \textbf{320} (2022), 270--281.
+\href{https://doi.org/10.1016/j.dam.2022.06.016}{doi:10.1016/j.dam.2022.06.016};
+\href{https://arxiv.org/abs/2210.12394}{arXiv:2210.12394}.
+\bibitem{radial} A. Tolmachev, \emph{Radial cores and the exact fifteen-piece diameter of a disk},
+OpenCombGeo, version 4, 17 December 2026.
+\href{https://opencombgeo.github.io/preprints/disk-radial-core.pdf}{Article}.
+\bibitem{Vos} Vosatorp,
+\href{https://math.stackexchange.com/questions/4045836/dividing-a-disk-of-diameter-1-into-pieces-of-smaller-diameter}{Dividing a disk of diameter 1 into pieces of smaller diameter},
+Mathematics Stack Exchange, 2 March 2021.
+\end{thebibliography}
+\end{document}
