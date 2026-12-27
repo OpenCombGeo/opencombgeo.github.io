@@ -1,0 +1,30 @@
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+fig, ax = plt.subplots(figsize=(11.6, 4.65))
+ax.set(xlim=(0, 11.6), ylim=(0, 4.65))
+ax.axis('off')
+def box(x,y,w,h,t,fc='#f2f6f7',ec='#4c6a73',fs=10):
+    p=FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.075,rounding_size=0.09',fc=fc,ec=ec,lw=1.1,zorder=3)
+    ax.add_patch(p);ax.text(x+w/2,y+h/2,t,ha='center',va='center',fontsize=fs,color='#203942',zorder=4,linespacing=1.22)
+def arr(x,y,X,Y,label=None,dx=0,dy=0):
+    ax.add_patch(FancyArrowPatch((x,y),(X,Y),arrowstyle='-|>',mutation_scale=12,lw=1.15,color='#6a7c84',zorder=2))
+    if label: ax.text((x+X)/2+dx,(y+Y)/2+dy,label,ha='center',va='center',fontsize=8.5,color='#5a6570',bbox=dict(fc='white',ec='none',pad=.5))
+box(.2,3.8,2.4,.58,'Irreducible orthogonal group',fc='#e9eff3')
+box(3.35,3.8,4.0,.58,'All abelian normal subgroups scalar?')
+box(8.15,3.8,3.0,.58,'Quartic invariant or\nunitary reduction',fc='#e7f2e7',ec='#5c7d61')
+arr(2.6,4.09,3.35,4.09)
+arr(7.35,4.09,8.15,4.09,'no',dy=.22)
+box(3.35,2.8,4.0,.58,'Normal generating class modulo scalars\nwith size polynomial in dimension')
+arr(5.35,3.8,5.35,3.38,'yes',dx=.3)
+box(3.65,1.77,3.4,.58,'Nonscalar symmetric part\nof a product of length ≤ 3?')
+arr(5.35,2.8,5.35,2.35)
+box(.35,.55,3.55,.65,'High even moments\nof a centered quadratic form',fc='#e7f2e7',ec='#5c7d61')
+box(7.72,.55,3.5,.65,'Complex / quaternionic algebra\n→ bounded-index unitary subgroup',fc='#e7f2e7',ec='#5c7d61')
+arr(3.65,2.01,2.15,1.2,'yes',dy=.17)
+arr(7.05,2.01,9.43,1.2,'no',dy=.17)
+ax.text(5.8,.12,'All terminal cases give a nonconstant invariant of uniformly bounded degree.',ha='center',fontsize=10,color='#344c53')
+fig.tight_layout(pad=.4)
+fig.savefig('figure-1.pdf',bbox_inches='tight',pad_inches=.05)
+fig.savefig('figure-1.png',dpi=180,bbox_inches='tight',pad_inches=.05)

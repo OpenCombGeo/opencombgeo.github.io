@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Sharp radii for Tverberg partitions with prescribed quotas}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={Sharp radii for Tverberg partitions with prescribed quotas},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For every pair of integers $n\ge k\ge2$ we determine the least radius of a ball guaranteed to meet the convex hulls of all parts of a $k$-partition of $n$ Hilbert-space points of diameter one. A balanced partition suffices, and a regular simplex attains the bound. If the sizes are prescribed, sufficiently large parts can have zero weight in the radius formula. More generally, suppose that each part must take a prescribed number of points of each color, with only the individual color diameters bounded. We characterize the entire set of radius vectors about one center by inequalities on a probability simplex. The upper bound comes from a pairwise exchange estimate; separated orthogonal simplices give the converse. For proportional quotas the same inequalities are sharp over complete CAT(0) spaces with closed geodesic convex hulls.
+\end{abstract}
+
+\section{A ball meeting every part}\label{main-result}
+For a finite set of diameter one in a Hilbert space, a ball can meet all the convex hulls of a partition without containing any of the original sites. How small a radius can one guarantee if the set has $n$ sites and there must be $k$ nonempty parts? Let $R(n,k)$ be the least such radius that works for every input, with no bound on the ambient dimension. Polyanskii~\cite[Open Problem 3]{poly} poses the question for every real average part size $n/k\ge1$ for which $n$ is an integer.
+
+\begin{theorem}\label{thm:main}
+Let $n=ak+s$, where $n\ge k\ge2$, $0\le s<k$, and put $h=k-s$. Then
+\begin{equation}\label{eq:free}
+ R(n,k)^2=
+ \begin{cases}
+ (h-1)/(2ah), & h\ge2a+2,\\[2pt]
+ \bigl(h/a+s/(a+1)-(k-2)^2/n\bigr)/8, & h<2a+2 .
+ \end{cases}
+\end{equation}
+One can use $h$ parts of size $a$ and $s$ parts of size $a+1$, and the ball can contain their centroids. Even if the sizes and the hit points in the hulls are free, the vertices of a regular unit-edge $(n-1)$-simplex require this radius.
+\end{theorem}
+
+Adiprasito, B\'ar\'any, Mustafa and Terpai~\cite{abmt} proved a bound of the right order and used a regular simplex for the lower bound. Choudhary and Mulzer~\cite[Theorem 1.1(i)]{cm} gave an efficient construction even for prescribed sizes, with a larger radius. For equal-size parts, the exact constant already follows from the sharp colorful theorem of Barabanshchikova, Ivanov and Polyanskii~\cite{bip}: group the $n=ak$ sites arbitrarily into $a$ colors of size $k$ and take disjoint transversals. Together with the simplex lower bound this gives $R(ak,k)^2=(k-1)/(2ak)$. Theorem~\ref{thm:main} determines the nondivisible case as well. If $s>0$ and $h\ge2a+2$, the larger parts do not determine the answer.
+
+\paragraph{Quotas and individual radii.} Work in a real Hilbert space. Color $c$ consists of $N_c\ge1$ indexed sites, possibly with repetitions, of diameter at most $D_c\ge0$. There is no bound on distances between colors. Fix nonnegative integers $q_{ci}$ with row sums $N_c$ and nonzero column sums; part $i$ must take exactly $q_{ci}$ sites of color $c$. A nonnegative vector $(r_1,\ldots,r_k)$ is \emph{feasible} if every input admits such a partition and a point $z$ with $B(z,r_i)$ meeting the convex hull of part $i$ for every $i$. We use closed balls. Write $\Delta_k$ for the simplex of probability vectors on the $k$ parts and $C$ for the set of colors present in every part.
+
+\begin{theorem}\label{thm:quotas}
+Suppose $k\ge2$, $C\ne\varnothing$ and $D_c>0$ for every $c\in C$. For $p\in\Delta_k$ put
+\[
+ b_c(p)=D_c^2\sum_{i=1}^k\frac{p_i(1-p_i)}{q_{ci}},\qquad
+ H(p)=\left(\sum_{c\in C}\frac{1}{b_c(p)}\right)^{-1},
+\]
+with $H(p)=0$ at the vertices of $\Delta_k$. The exact feasibility criterion is
+\begin{equation}\label{eq:criterion}
+ 2\sum_{i=1}^k p_i r_i^2\ \ge\ H(p)\qquad (p\in\Delta_k).
+\end{equation}
+In particular the least common squared radius is $\frac12\max_{p\in\Delta_k}H(p)$. If $C$ is empty no finite vector is feasible. If some common color has diameter budget zero, radius zero suffices.
+\end{theorem}
+
+If $k=1$ the unique nonempty part needs no positive radius. In the canonical colorful problem $q_{ci}=1$, the sharp common-radius bound with unequal color diameters is already in~\cite{bip}, as is the use of quadratic functionals optimized under exchanges. Their bounds using the actual enclosing radii can also be stronger on individual inputs. The quantities in~\eqref{eq:criterion} use only the diameters and allow unequal prescribed counts and unequal hitting radii.
+
+The proof assigns the colors one at a time. At each step a single exchange inequality bounds every pair of updated representatives simultaneously. Choosing their common color weights by minimax accounts for different part radii; separating the color classes forces the same weights in the converse.
+
+The uncolored and proportional cases attain their bounds on finite Euclidean configurations. For general quotas we prove sharpness as a worst-case supremum, not necessarily a finite maximum. Section~\ref{sec:cat} extends proportional quotas, but not an arbitrary quota matrix, to complete CAT(0) spaces.
+
+\section{An exchange estimate and a common center}\label{sec:exchange}
+Fix a probability vector $w$ on $C$. We first produce one point $y_i$ in each output hull with the simultaneous bounds
+\begin{equation}\label{eq:pair}
+ \norm{y_i-y_j}^2\le
+ \frac12\sum_{c\in C}w_c^2D_c^2
+       \left(\frac1{q_{ci}}+\frac1{q_{cj}}\right)
+ \qquad(i\ne j).
+\end{equation}
+Colors outside $C$ and colors of weight zero may be assigned arbitrarily to their allotted slots. Start the partial representatives $A_i$ at zero. At a positive-weight color $c$, abbreviate $\lambda=w_c$ and $q_i=q_{ci}$. For an allocation of that color let $\mu_i$ be the mean of the sites assigned to $i$. Among the finitely many allocations choose one minimizing
+\begin{equation}\label{eq:objective}
+ \Phi=\sum_i q_i\norm{2A_i+\lambda\mu_i}^2.
+\end{equation}
+Only nondecrease under single swaps is needed. Swap $x$ in $i$ with $y$ in $j$, and write $A_{ij}=A_i-A_j$ and $\mu_{ij}=\mu_i-\mu_j$. Expanding the change gives
+\[
+ 2\lambda\ip{2A_{ij}+\lambda\mu_{ij}}{x-y}
+ \le \lambda^2(1/q_i+1/q_j)\norm{x-y}^2 .
+\]
+Average independently over the two blocks. Their mean difference is $\mu_{ij}$ and all the cross distances are at most $D_c$. Hence
+\[
+ 4\lambda\ip{A_{ij}}{\mu_{ij}}+2\lambda^2\norm{\mu_{ij}}^2
+ \le\lambda^2(1/q_i+1/q_j)D_c^2 .
+\]
+The left side is twice the increase in squared separation when $A_i$ is replaced by $A_i+\lambda\mu_i$. This explains the factor two on the old representative in~\eqref{eq:objective}. Sum the increments over the colors. The final $A_i$ is a convex combination of color means in part $i$, and gives the required $y_i$.
+
+For arbitrary points $y_i$ and budgets $r_i$, put $V_p(y)=\sum_{i<j}p_ip_j\norm{y_i-y_j}^2$. The elementary power-center identity is
+\begin{equation}\label{eq:power}
+ \min_z\max_i\bigl(\norm{z-y_i}^2-r_i^2\bigr)
+   =\max_{p\in\Delta_k}\left(V_p(y)-\sum_i p_i r_i^2\right).
+\end{equation}
+For any $p$, the weighted average of the expressions on the left is minimized at $\sum p_i y_i$, where its value is the right-hand expression. Conversely a minimizer on the left exists by projection onto the finite-dimensional affine span and coercivity. It is in the convex hull of the points whose excess is maximal: otherwise a small move towards their hull decreases every active excess and keeps the others below the old maximum. Taking $p$ supported on those points with barycenter $z$ proves equality.
+
+By~\eqref{eq:pair}, $2V_p(y)\le\sum_c w_c^2 b_c(p)$. The expression
+\[
+ L(w,p)=\tfrac12\sum_{c\in C} w_c^2 b_c(p)-\sum_i p_i r_i^2
+\]
+is continuous, convex in $w$ and concave in $p$. On the two compact simplexes, Sion's minimax theorem~\cite{sion} gives $\min_w\max_p L(w,p)=\max_p\min_w L(w,p)$. For a nonvertex $p$, all $b_c(p)$ are positive. Cauchy--Schwarz gives $\min_w\sum_c w_c^2b_c(p)=H(p)$, with $w_c$ proportional to $1/b_c(p)$. At a vertex both sides are zero. Thus condition~\eqref{eq:criterion} yields a single $w$ with $\max_p L(w,p)\le0$. Use this $w$ before constructing the representatives; \eqref{eq:power} gives the required common center.
+
+\section{Why missing colors cannot improve the bound}\label{sec:sharp}
+Take mutually orthogonal unit vectors $e_c$ and $f_{ct}$, where $1\le t\le N_c$ labels the sites of color $c$. For $L>0$ set
+\begin{equation}\label{eq:model}
+ x_{ct}=Le_c+(D_c/\sqrt2)f_{ct}.
+\end{equation}
+These sites satisfy the separate diameter budgets. Suppose a fixed finite vector of radii works for an unbounded sequence of $L$. In each selected hull take a hit point $y_i=\sum_{c,t}\beta_{ict}x_{ct}$ with nonnegative coefficients summing to one, zero on labels not assigned to $i$. The allocation can be fixed on a subsequence and all coefficients can be made convergent. Write $w_{ic}=\sum_t\beta_{ict}$. Projection onto the $e_c$ coordinates gives
+\[
+ L\norm{w_i-w_j}\le\norm{y_i-y_j}\le r_i+r_j .
+\]
+Consequently the limiting weight vectors coincide; call their common value $w$. If a color is missing from one part its limiting weight is zero in every part. The case $C=\varnothing$ is therefore impossible. At the opposite extreme a common color with $D_c=0$ supplies the same hit point in all parts.
+
+The remaining coordinates have disjoint supports for different parts. For every $p\in\Delta_k$, the existence of the common center gives
+\[
+ \sum_i p_i r_i^2\ \ge\ V_p(y)\
+ \ge\ \frac12\sum_i p_i(1-p_i)\sum_c D_c^2\sum_t\beta_{ict}^2 .
+\]
+For $c\in C$ the inner sum of squares is at least $w_{ic}^2/q_{ci}$. Discard the other colors and pass to the limit to get $2\sum_i p_i r_i^2\ge\sum_{c\in C}w_c^2 b_c(p)\ge H(p)$. This proves necessity in Theorem~\ref{thm:quotas}; failure of a single inequality already gives a finite counterexample. Although~\eqref{eq:model} uses extra coordinates, the affine span of all sites has dimension at most $\sum_c N_c-1$ and projection to it does not worsen the radii.
+
+\paragraph{Finite sharpness for proportional quotas.} Suppose $q_{ci}=a_c m_i$ for positive integers $a_c,m_i$ and all $D_c>0$, and put $S=\sum_c a_c/D_c^2$. The profile~\eqref{eq:criterion} becomes
+\begin{equation}\label{eq:prop}
+ 2S\sum_i p_i r_i^2\ \ge\ \sum_i p_i(1-p_i)/m_i
+ \qquad(p\in\Delta_k).
+\end{equation}
+In this case use~\eqref{eq:model} with $L=0$. Even if the color masses depend on $i$, Cauchy--Schwarz twice gives
+\[
+ \sum_c D_c^2\sum_t\beta_{ict}^2
+ \ge \frac1{m_i}\sum_c\frac{D_c^2}{a_c}w_{ic}^2
+ \ge \frac1{m_i S}.
+\]
+Thus this single finite configuration witnesses every failed inequality in~\eqref{eq:prop}. For a single color this is just a regular simplex: the model has diameter $D_1$ and the block centroids attain all the bounds in~\eqref{eq:pair}.
+
+\section{Prescribed sizes, inactive parts, and equality}\label{sec:sizes}
+Let $m=(m_1,\dots,m_k)$ be the sizes of the parts of an uncolored partition. By~\eqref{eq:prop}, the exact squared hitting radius for diameter one is
+\begin{equation}\label{eq:F}
+ F(m)=\frac12\max_{p\in\Delta_k}\sum_i\frac{p_i(1-p_i)}{m_i}.
+\end{equation}
+The objective is strictly concave. Its multiplier equation, including the one-sided derivative at zero, gives the unique optimizer
+\begin{equation}\label{eq:active}
+ p_i=\tfrac12(1-tm_i)_+,\qquad
+ \sum_{i=1}^k(1-tm_i)_+=2,\qquad u_+=\max(u,0).
+\end{equation}
+Here $t\ge0$, with $t=0$ for $k=2$. In particular a sufficiently large part need not appear in the dual expression. For example, among sizes $(1,1,1,b)$ the last weight vanishes for $b\ge3$, after which $F=1/3$ (Figure~\ref{fig:weights}).
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.83\linewidth]{figure-1.pdf}
+\caption{Three singleton parts and a fourth of size $b$. The dots are the integer sizes. Once the fourth weight vanishes, increasing its size does not decrease the universal radius.}\label{fig:weights}
+\end{figure}
+
+To remove the prescribed sizes, extend~\eqref{eq:F} to positive real $m_i$. Each fixed $p$ gives a nonnegative linear combination of convex functions $1/m_i$; their supremum is convex and permutation-invariant. If two integer sizes differ by at least two, moving one site from the larger to the smaller replaces the pair by a convex combination of the old pair and its reversal. This cannot increase $F$. Iteration reduces to the balanced sizes in Theorem~\ref{thm:main}. Their centroids give the upper bound. The same regular simplex has squared hitting radius at least $F(m)$ for every partition of sizes $m$; thus optimizing the sizes cannot beat the balanced value.
+
+If all balanced blocks have positive weight, substituting $t=(k-2)/n$ into~\eqref{eq:F} gives $(\sum_i1/m_i-(k-2)^2/n)/8$. When $s>0$, the weight of an $(a+1)$-block reaches zero exactly when $(a+1)(k-2)\ge n$, or $h\ge2a+2$. Then the $h$ smaller parts have weights $1/h$, giving the other expression in~\eqref{eq:free}. At $h=2a+2$ the expressions agree. For $s=0$ the uniform weights directly give $(k-1)/(2ak)$. This proves Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:equal}
+For prescribed sizes $m$ with all entries of the maximizing $p$ in~\eqref{eq:F} positive, the only diameter-one extremizers are the vertex sets of regular simplices. Without full support, the union of the positive-weight blocks in every minimizing allocation for~\eqref{eq:objective} still forms a regular simplex.
+\end{proposition}
+\begin{proof}
+Use one color, $\lambda=1$ and $A_i=0$. If an extremal input is partitioned by a global minimizer of~\eqref{eq:objective}, the enclosing radius of its centroids cannot be smaller than $\sqrt{F(m)}$. By~\eqref{eq:power} and uniqueness in~\eqref{eq:F}, the optimizer for the centroids is the same $p$. Every pair of positive-weight blocks has equality in~\eqref{eq:pair}. In its averaged exchange inequality there are two nonnegative losses: the sum of the swap increases and the sum of the deficits $1-\norm{x-y}^2$. Both vanish. Thus every cross distance is one, and any such swap gives another global minimizer. There are at least two positive-weight blocks by~\eqref{eq:active}. To separate two sites of one of them, swap one site with a site in another positive-weight block. The preceding argument then gives their distance one as well. The converse in the full-support case follows from the simplex example.
+\end{proof}
+
+\paragraph{Approximate construction.} For the common-radius objective and fixed weights $w$, a polynomial number of real-arithmetic swap scans suffices to approximate its worst-case guarantee. Translate each color separately to make one of its sites zero. This changes every final representative by the same vector and leaves feasibility unchanged for representatives with these weights. Write $M=\sum_c w_cD_c$ and assume $M>0$. At stage $c$, \eqref{eq:objective} lies between zero and $4N_cM^2$. If the desired squared-separation increment fails by more than $\eta$, the average change from swaps between those blocks is less than $-2\eta$, by the same expansion. Use a swap decreasing the objective by at least $2\eta$ whenever one exists; the stage takes at most $2N_c M^2/\eta$ such swaps. With $n=\sum_cN_c$, $\ell$ positive-weight colors, and $\eta=\varepsilon M^2/(2n\ell)$, pairwise squared distances incur at most $\ell\eta$ excess, and~\eqref{eq:power} incurs at most $\ell\eta/2$. For uniform $p$, Cauchy--Schwarz gives $\sum_c w_c^2D_c^2/q_{ci}\ge M^2/n$ in each part. Hence $\frac12\max_p\sum_cw_c^2b_c(p)\ge M^2/(4n)$, and the certified squared radius increases by a factor at most $1+\varepsilon$. This count assumes the weights are given; it does not compute an exact optimum for the input configuration.
+
+\section{Proportional quotas in nonpositive curvature}\label{sec:cat}
+In a complete CAT(0) space take the smallest closed geodesically convex set containing the sites of a part as its hull. In the case $q_{ci}=1$, the common-radius conclusion and weighted pairwise estimates already hold for the geodesic convex hull \emph{without} closure~\cite{curve,cat}. We allow different multiplicities across parts and impose individual radii.
+
+\begin{theorem}\label{thm:cat}
+Suppose $q_{ci}=a_c m_i$ for positive integers $a_c,m_i$. If all $D_c>0$, the exact universal profile over the class of complete CAT(0) spaces with closed geodesic convex hulls is~\eqref{eq:prop}. In particular the least common squared radius is $F(m)/S$. Each fixed space satisfies the upper bound; Hilbert space witnesses sharpness. For geodesic convex hulls without closure every feasible vector works after increasing all its radii by an arbitrarily small positive amount. A color with $D_c=0$ gives radius zero.
+\end{theorem}
+\begin{proof}
+Give each site of color $c$ mass $h_c=w_c/a_c$, where $w_c>0$ and $\sum_cw_c=1$. The mass of part $i$ is $m_i$. For a partition let $G_i(z)$ be the sum of $h_c d(z,x)^2$ over its sites, and let $b_i$ minimize $G_i$. Squared-distance convexity and completeness give the unique barycenter; projection into the closed convex hull puts $b_i$ in it. The variance inequality~\cite{sturm} is
+\[
+ G_i(u)\ge G_i(b_i)+m_i d(b_i,u)^2 .
+\]
+Indeed, apply squared-distance convexity on the segment from $b_i$ to $u$, use optimality at $b_i$, and let the interpolation parameter tend to zero.
+
+Maximize $\sum_i G_i(b_i)$ over the allowed partitions. After swapping $x$ in $i$ and $y$ in $j$ of common mass $h=h_c$, let $v$ minimize the new functional $G'_i$. The CAT(0) quadrilateral inequality~\cite{bn} gives
+\[
+ d(v,y)^2-d(v,x)^2\ge d(b_i,y)^2-d(b_i,x)^2-2d(v,b_i)d(x,y).
+\]
+Using the variance inequality and completing the square yields
+\[
+ G'_i(v)-G_i(b_i)\ge h\bigl(d(b_i,y)^2-d(b_i,x)^2\bigr)-h^2d(x,y)^2/m_i .
+\]
+Add the analogous estimate for $j$. The sum of the two changes is nonpositive by maximality. Divide by $h$, average the two sites independently within this color and their respective parts, and then average the resulting inequalities over $c$ with weights $w_c$. Since $w_c/q_{ci}=h_c/m_i$, this gives
+\[
+ \frac{G_i(b_j)-G_i(b_i)}{m_i}+\frac{G_j(b_i)-G_j(b_j)}{m_j}
+ \le (1/m_i+1/m_j)\sum_c w_c^2D_c^2/a_c .
+\]
+The left side is at least $2d(b_i,b_j)^2$. Choose $w_c=a_c/(D_c^2 S)$. The Euclidean points $u_i=e_i/\sqrt{2m_i S}$ on mutually orthogonal coordinate rays then satisfy $d(b_i,b_j)\le\norm{u_i-u_j}$.
+
+If~\eqref{eq:prop} holds, the power formula~\eqref{eq:power} gives a Euclidean center with distances at most $r_i$ from $u_i$. The map $u_i\mapsto b_i$ is $1$-Lipschitz. By the Lang--Schroeder extension theorem at curvature zero~\cite{ls}, it extends to that center with the same constant: the source is Euclidean, hence complete with curvature bounded below by zero, and the target is complete CAT(0). Its image is the desired center. To dispense with closure at positive slack, approximate the finitely many $b_i$ by points of the respective geodesic convex hulls. The proportional Euclidean example in Section~\ref{sec:sharp} gives necessity over the whole class.
+\end{proof}
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{abmt} K.~Adiprasito, I.~B\'ar\'any, N.~H.~Mustafa and T.~Terpai, \href{https://doi.org/10.1007/s00454-020-00172-5}{Theorems of Carath\'eodory, Helly, and Tverberg without dimension}, \emph{Discrete Comput. Geom.} \textbf{64} (2020), 233--258.
+\bibitem{bip} P.~Barabanshchikova, G.~Ivanov and A.~Polyanskii, \href{https://doi.org/10.1007/s00493-026-00219-w}{Tight colorful no-dimensional Tverberg theorem}, \emph{Combinatorica} \textbf{46} (2026), article 25.
+\bibitem{bn} I.~D.~Berg and I.~G.~Nikolaev, \href{https://doi.org/10.1007/s10711-008-9243-3}{Quasilinearization and curvature of Aleksandrov spaces}, \emph{Geom. Dedicata} \textbf{133} (2008), 195--218.
+\bibitem{cm} A.~Choudhary and W.~Mulzer, \href{https://doi.org/10.1007/s00454-022-00380-1}{No-dimensional Tverberg theorems and algorithms}, \emph{Discrete Comput. Geom.} \textbf{68} (2022), 964--996.
+\bibitem{ls} U.~Lang and V.~Schroeder, \href{https://doi.org/10.1007/s000390050018}{Kirszbraun's theorem and metric spaces of bounded curvature}, \emph{Geom. Funct. Anal.} \textbf{7} (1997), 535--560.
+\bibitem{poly} A.~Polyanskii, \href{https://arxiv.org/abs/2506.13451}{No-dimensional Tverberg-type problems}, arXiv:2506.13451 (2025).
+\bibitem{sion} M.~Sion, \href{https://doi.org/10.2140/pjm.1958.8.171}{On general minimax theorems}, \emph{Pacific J. Math.} \textbf{8} (1958), 171--176.
+\bibitem{sturm} K.-T.~Sturm, \href{https://publish.illinois.edu/ymb/files/2020/04/Sturm-2003-Probability-measures-on-metric-spaces-of-nonpositi.pdf}{Probability measures on metric spaces of nonpositive curvature}, in \emph{Heat Kernels and Analysis on Manifolds, Graphs, and Metric Spaces}, \emph{Contemp. Math.} \textbf{338} (2003), 357--390.
+\bibitem{curve} A.~Tolmachev, \href{https://opencombgeo.github.io/preprints/colorful-tverberg-curvature.pdf}{How curvature changes the radius of a colorful Tverberg partition}, OpenCombGeo (2026).
+\bibitem{cat} A.~Tolmachev, \href{https://opencombgeo.github.io/preprints/cat0-colorful-no-dimensional-tverberg.pdf}{Sharp colorful Tverberg bounds in CAT(0) spaces}, OpenCombGeo (2026).
+\end{thebibliography}
+\end{document}

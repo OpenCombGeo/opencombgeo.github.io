@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={A norm-independent list of optimal Steiner tree topologies},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{A norm-independent list of optimal Steiner tree topologies}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Given a fixed finite set of labeled points in a real vector space, we construct one list of abstract trees that contains the topology of every reduced positive minimum-length Steiner tree for every norm on the space. The list has at most \(2^{C^d n}\) entries, where \(n\) is the number of prescribed points, \(d\) is the dimension, and \(C\) is an absolute constant. For rational point coordinates and fixed dimension, the list is constructible in single-exponential time with no access to the norm. The proof uses balanced polyhedral separators, a bound on the overlap of midpoint balls of edge subsegments, and an encoding that accounts for endpoints created by earlier cuts. In contrast, if the dimension is unrestricted, the symmetry of a regular simplex gives factorial-order multiplicity even for the Euclidean norm.
+\end{abstract}
+
+\section{Introduction and main theorem}\label{main-result}
+Let \(P=\{p_1,\ldots,p_n\}\) be a set of distinct labeled points in \(\R^d\). A reduced Steiner topology on \(P\) is an abstract tree containing these labeled vertices, with all leaves labeled and all unlabeled vertices of degree at least three. A realization assigns positions to the unlabeled vertices and represents the edges by straight segments. For a norm \(\norm{\cdot}\), the length of a realization is the sum of the norm-lengths of its edges. A minimum Steiner tree is a realization attaining the least length among finite connected networks containing \(P\). We count reduced topologies of minimum trees whose edges all have positive length, up to isomorphism preserving the terminal labels. In particular we do not count arbitrary subdivisions or zero-length expansions of a reduced optimum. This definition applies equally to smooth and nonsmooth norms.
+
+For full Euclidean Steiner trees (all terminals are leaves and all free vertices trivalent), the number of possible labeled topologies is \((2n-5)!!\) for \(n\ge3\) \cite{GP}. Cherkashin, Paolini, and Teplitskaya \cite[Section 7]{CPT} asked how many full topologies can simultaneously attain the minimum on one terminal set, noting exponential families of solutions. The question is restated as Question 2.12 in \cite{T}. Teplitskaya's public update of 21 December 2026 \cite{poster} reports, as a partial proposed answer, exponential growth for fixed Euclidean dimension at least three. The entry does not link to a proof, and the update notes that proposed proofs developed with AI assistance require independent verification. We credit this prior announcement; the problem considered here is stronger. We require a \emph{single} list for a terminal set simultaneously over all norms, not merely a bound on the number of solutions for each individual norm.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant \(C>1\) with the following property. For every \(d\ge2\) and every finite labeled set \(P\subset\R^d\) of size \(n\), there is a list of at most
+\begin{equation}\label{eq:bound}
+ 2^{C^d n}
+\end{equation}
+reduced abstract Steiner topologies on \(P\) containing every reduced positive minimum Steiner tree topology of \(P\) for every norm on \(\R^d\).
+If the coordinates of \(P\) are rational, the list can be constructed for fixed \(d\) in deterministic time \(2^{O_d(n)}\) times a polynomial in the input bit length, without any information about a norm.
+\end{theorem}
+
+The scope is simultaneous: even if an unspecified norm is changed, no new candidate list is needed. The list may contain topologies that are infeasible or suboptimal for a particular norm or for all norms. The result does not provide an exact algorithm for comparing minimum lengths, nor does it enumerate all locally minimal trees. For an individual norm it implies a single-exponential upper bound, including nonfull Steiner trees. Our argument also makes the dependence on dimension explicit, albeit with a large constant.
+
+The method uses the classical geometric separator framework of Miller, Teng, Thurston, and Vavasis \cite{MTTV} and Smith and Wormald \cite{SW}. The latter prove separator theorems for minimum spanning and Steiner trees using empty lunes and bounded overlap of edge circumballs; they also use guesses of crossings and boundary conditions in their algorithmic discussion. In our setting the norm and the geometric positions of the Steiner vertices are not input to the decoder. We approximate an arbitrary norm by an auxiliary polyhedral norm, and encode the terminal division of each cut by a bounded number of affine halfspace sign patterns. Cutting off parts of the tree produces additional labeled endpoints. A bound on the amortized cost of recording those endpoints is the step that yields a single-exponential list.
+
+\section{Midpoint balls of edge subsegments}\label{sec:balls}
+Fix a norm \(\norm{\cdot}\) and a positive reduced minimum tree \(T\), for the purpose of encoding its topology. We first record a property that remains valid after subdividing and cutting the edges of \(T\).
+
+An optimal positive straight-segment tree is embedded: distinct vertices have distinct positions and edges meet only at shared endpoints. Indeed, positive-length overlap would make the length of the union strictly smaller than the sum of the lengths. In the absence of such overlap, subdivide segments at intersections. If two distinct points of the abstract tree are identified, the image of their unique path gives a closed trail of positive length, containing a cycle. Deleting the interior of a subdivided edge of this cycle leaves a shorter connected network containing all terminals, a contradiction. This argument also handles a terminal lying in the interior of an edge not incident to it. We may therefore reason about geometric subsegments of an embedded tree without assuming uniqueness of its realization.
+
+\begin{lemma}\label{lem:empty}
+If \([a,b]\) is a positive subsegment of a single edge of \(T\), the open norm-ball centered at \((a+b)/2\) with radius \(\norm{a-b}/2\) contains no point of \(T\) outside \([a,b]\). For any finite family of such subsegments having disjoint relative interiors, their open midpoint balls have ply at most \(3^d\); that is, each point lies in at most \(3^d\) balls.
+\end{lemma}
+\begin{proof}
+Put \(\ell=\norm{a-b}\). If a point \(z\) outside the subsegment lies in the indicated ball, the triangle inequality gives \(\norm{z-a}<\ell\) and \(\norm{z-b}<\ell\). Removing the open subsegment separates the tree into two components because its relative interior contains no vertex. Join \(z\) to the endpoint in the other component. The added segment is shorter than the deleted one, so this is impossible.
+
+For the ply assertion, write \(c_i,r_i\) for the centers and radii of the midpoint balls. The first part gives \(\norm{c_i-c_j}\ge\max(r_i,r_j)\) when \(i\ne j\). Suppose several balls contain a point \(x\). If a center equals \(x\), midpoint exclusion rules out every other ball at that point. Otherwise write
+\[
+ c_i-x=a_i u_i,\qquad a_i<r_i,\qquad \norm{u_i}=1.
+\]
+If \(a_i\ge a_j\) and \(\norm{u_i-u_j}\le1\), then
+\[
+ \norm{c_i-c_j}\le(a_i-a_j)+a_j\norm{u_i-u_j}\le a_i<r_i,
+\]
+ a contradiction. Thus the unit vectors are pairwise separated by more than one. Open balls of radius \(1/2\) about them are disjoint inside the norm-ball of radius \(3/2\) at the origin. Volume comparison gives the bound.
+\end{proof}
+
+We next choose an auxiliary norm, whose ball has a bounded number of facets regardless of the initial norm. In the dual unit sphere take a maximal set of functionals \(f_1,\ldots,f_h\) separated by more than \(1/2\) in the dual norm. Disjoint open dual balls of radius \(1/4\) lie in the ball of radius \(5/4\), so \(h\le5^d\). Every dual unit functional is within \(1/2\) of some \(f_j\). For any nonzero vector \(x\), a norming functional \(f\) satisfies \(f(x)=\norm{x}\); hence some \(f_j(x)\ge\norm{x}/2\). It follows that
+\begin{equation}\label{eq:aux}
+ \nu(x)=2\max_{1\le j\le h}|f_j(x)|,\qquad
+ \norm{x}\le\nu(x)\le2\norm{x}.
+\end{equation}
+This is a norm, and each of its balls is an intersection of at most \(H=2\cdot5^d\) affine halfspaces. This approximation is used only by the encoder; neither the original nor the auxiliary norm will be specified to the decoder.
+
+\begin{corollary}\label{cor:aux}
+For a finite family of subsegments as in Lemma~\ref{lem:empty}, the open \(\nu\)-balls centered at their midpoints with radii one quarter of their \(\nu\)-lengths have ply at most \(3^d\).
+\end{corollary}
+\begin{proof}
+For a subsegment of \(\nu\)-length \(\ell\), the corresponding original norm-length is at least \(\ell/2\). Its auxiliary midpoint ball of radius \(\ell/4\) is contained in the original midpoint ball of Lemma~\ref{lem:empty}, by~\eqref{eq:aux}. The ply bound follows.
+\end{proof}
+
+\section{Balanced cutting with bounded crossings}\label{sec:cut}
+We will recursively cut the embedded optimal tree at boundaries of auxiliary norm-balls. At a stage of this recursion there is a forest \(F\) of subsegments of the original tree, containing a nonempty subset \(Q\subset P\) of \(p\) original terminals and \(k\) labeled endpoints produced by previous cuts. Call these endpoints ports. The ports have degree one; all unlabeled vertices retain degree at least three. A component containing no original terminal is allowed. Set \(N=p+k\). The forest has at most \(N\) unlabeled vertices and at most \(2N\) edge pieces: if it has \(b\) unlabeled vertices and \(c\) components, the number of edges is \(N+b-c\), and the degree sum is at least \(N+3b\). Isolated labeled points, if present, only improve the bound. The cuts made below avoid vertices and do not produce isolated points.
+
+Put
+\begin{equation}\label{eq:params}
+ q=9^d,\quad a=\frac1{2q},\quad \theta=1-a,\quad
+ \alpha=1-\frac1d,\quad A=8\cdot36^d.
+\end{equation}
+An internal step of the recursion will satisfy \(p\ge2q\) and \(k<p\).
+
+\begin{lemma}\label{lem:cut}
+Under these conditions there is a \(\nu\)-ball whose boundary contains no current vertex and has at most \(A p^\alpha\) crossings with the edge pieces of \(F\). The numbers of original terminals on the two sides each lie between \(ap\) and \(\theta p\). Moreover, no original terminal of \(Q\) lies on the affine hyperplane of any facet inequality of the ball.
+\end{lemma}
+\begin{proof}
+Let \(m=\lfloor p/(2q)\rfloor+1\). Choose a closed \(\nu\)-ball of minimum radius \(r\) containing at least \(m\) points of \(Q\); write \(c\) for its center. The minimum exists by finiteness of \(Q\) and compactness of bounded sets, and \(r>0\) since \(m\ge2\). The ball with center \(c\) and radius \(2r\) can be covered by at most \(q\) closed balls of radius \(r/2\): take a maximal \(r/2\)-separated set in it and compare the volumes of the disjoint open balls of radius \(r/4\) with the ball of radius \(9r/4\). Each covering ball contains at most \(m-1\) points by minimality of \(r\). Hence the ball of radius \(2r\) contains at most \(q(m-1)\le p/2\) original terminals, whereas the ball of radius \(r\) contains at least \(m>ap\). All radii in \((r,2r)\) that avoid terminal distances therefore give the required balance.
+
+Choose a radius \(\rho\) uniformly in \((r,2r)\). Distance from \(c\) along an edge segment is a convex, continuous function, which is 1-Lipschitz in \(\nu\)-arclength. Outside the exceptional radii consisting of its minimum value and the distances of its endpoints, the segment has at most two crossings with the level set. In particular, if its \(\nu\)-length is \(\ell\), its probability of meeting the sphere is at most \(\min(1,\ell/r)\). We also exclude all vertex distances and all the finitely many values of the affine facet expressions \(\pm2 f_j(z-c)\) for \(z\in Q\). This makes the last assertion of the lemma valid even for terminals outside the ball, without changing the expectation below.
+
+Consider the short pieces of \(F\), of \(\nu\)-length \(\ell_i\le r\) meeting the ball of radius \(2r\). Their midpoint \(\nu\)-balls of radii \(\ell_i/4\) lie inside the ball of radius \(3r\). By Corollary~\ref{cor:aux}, volume comparison and H\"older's inequality, if \(M\) is the total number of edge pieces,
+\begin{equation}\label{eq:short}
+ \sum_i\ell_i^d\le(36r)^d,
+ \qquad \sum_i\ell_i\le36rM^{\alpha}.
+\end{equation}
+For every long piece meeting the radius-\(2r\) ball, choose a length-\(r\) subsegment containing some point of that ball. The corresponding midpoint balls have radius \(r/4\), lie in the radius-\(3r\) ball, and also have ply at most \(3^d\). There are at most \(36^d\) such long pieces. Consequently the expected number of crossings is at most
+\[
+ 72 M^\alpha+2\cdot36^d.
+\]
+Here \(M\le2(p+k)\le4p\). Twice the displayed expectation is at most \(A p^\alpha\), by~\eqref{eq:params}. Some radius outside the finite exceptional set therefore has at most that many crossings. At each crossing the segment genuinely passes from one side to the other, since tangencies are among the excluded minima. This proves the lemma.
+\end{proof}
+
+At a cut, we make two copies of each crossing point, giving one degree-one port in each resulting forest. The two copies receive matching identifiers. Each side is still a forest of subsegments of the original minimum tree, so the lemma can be applied recursively; the regions remaining after earlier cuts need not be convex. A piece passing twice through the boundary produces two distinct pairs of ports. The recursive procedure stops if \(p<2q\) or \(k\ge p\).
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.86\linewidth]{figure-1.pdf}
+ \caption{Schematic cut of a tree along an auxiliary ball. The child forests receive paired port identifiers and are joined at corresponding endpoints. The illustration need not be an optimal realization.}\label{fig:cuts}
+\end{figure}
+
+\section{A norm-independent encoding}\label{sec:code}
+The center and the shape used by Lemma~\ref{lem:cut} depend on the unknown norm. The following finite family allows us to encode the induced division of the original terminal labels without specifying either.
+
+For \(Q=\{z_1,\ldots,z_p\}\) in its fixed label order, let \(\mathcal S(Q)\) consist of all strict sign patterns of affine real functions evaluated on \(Q\); in other words, the signs of \(b+u\cdot z_i\), with all evaluations nonzero. Put \(D=d+1\). In the \(D\)-dimensional parameter space of \((b,u)\), these patterns are the full-dimensional regions cut out by \(p\) hyperplanes. The usual hyperplane arrangement bound, also valid for coincident or non-general-position hyperplanes, gives
+\begin{equation}\label{eq:patterns}
+ |\mathcal S(Q)|\le\sum_{j=0}^{D}\binom pj\le(p+1)^D.
+\end{equation}
+This follows by inserting the hyperplanes one at a time: the number of old regions split is bounded by the number of regions of the induced arrangement on the new hyperplane. Order the patterns lexicographically as binary words. Both the all-inclusion and all-exclusion patterns occur.
+
+The inside original terminals in Lemma~\ref{lem:cut} are the intersection of at most \(H=2\cdot5^d\) strict affine halfspaces, by~\eqref{eq:aux} and the exclusion of individual facet levels. Encode the indices of their sign patterns in \(\mathcal S(Q)\), padding the list to exactly \(H\) entries by the all-inclusion pattern. Each index can be represented in \(D\lceil\log_2(p+1)\rceil\) bits by~\eqref{eq:patterns}. The decoder computes the intersection of the chosen patterns, and hence both new sets of original labels. It does not reconstruct the ball.
+
+At an internal node the encoding, in addition to this terminal-division field, consists of:
+\begin{itemize}
+ \item the number \(s\le\lfloor A p^\alpha\rfloor\) of crossings, in \(\lceil\log_2(\lfloor A p^\alpha\rfloor+1)\rceil\) bits;
+ \item one bit for each of the \(k\) inherited ports, specifying its side of the new cut, in the order of its identifiers.
+\end{itemize}
+The two child forests receive the corresponding original terminal subsets and inherited ports. Each additionally receives \(s\) new degree-one ports, labeled by the recursion node and an index from 1 to \(s\), with a side marker to distinguish the two copies. The indices are assigned in any consistent order by the encoder. Since each crossing belongs to the boundary between the two sides, there is exactly one copy in each forest; no positions or permutations of new ports are encoded. We then process the inside child followed by the outside child.
+
+The stopping rule uses only the known values \(p,k\). At a leaf, let \(N=p+k\). Encode an arbitrary abstract labeled forest by its number of unlabeled vertices \(b\le N\), its number of edges \(E\le2N\), and the list of their endpoint identifiers. The known terminal and port labels, followed by any ordering of the unlabeled vertices, index these endpoints. This requires \(O(N\log(N+1))\) bits. No information about their geometry is needed.
+
+Conversely, given \(P\) and a complete code, the decoder follows this recursion, using the terminal-division fields of~\eqref{eq:patterns}, the old-port assignments, and new port identifiers to reconstruct each child label set. At a leaf it reads its forest. It joins the children by identifying each pair of matched new ports and suppressing the resulting degree-two vertices. Original terminal vertices and older port vertices are not suppressed. Induction therefore recovers the original reduced labeled topology. Invalid codes can be rejected, for instance if a rank is out of range, a split is unbalanced, or the prescribed forest or port degrees are invalid. Distinct actual topologies cannot decode from the same complete code. Every actual optimal tree for any norm admits such an encoding. The decoder and the format of its fields depend only on the terminal coordinates and the dimension.
+
+\section{Length of the code and effective construction}\label{sec:cost}
+It remains to show that earlier cuts do not cause the total amount of port information to accumulate faster than linearly. Write \(p_v,k_v,s_v\) for the three counts at a recursion node \(v\), where \(s_v\) is defined at internal nodes only. The original terminal subsets divide at each internal node into two nonempty parts of sizes at most \(\theta p_v\). There are at most \(2n-1\) recursion nodes.
+
+We first have
+\begin{equation}\label{eq:charge}
+ \sum_{v\ \mathrm{internal}}p_v^\alpha\log_2(p_v+1)\le K n,
+ \qquad K=100qd^2.
+\end{equation}
+To verify this, charge each summand equally to its \(p_v\) original terminals. Along the path of any one terminal the resulting charge has summands \(p_v^{-1/d}\log_2(p_v+1)\). By the shrink factor \(\theta\), the path has at most \(4q\) occurrences in each dyadic scale \([2^j,2^{j+1})\). Its total charge is at most
+\[
+ 4q\sum_{j\ge0}(j+2)2^{-j/d}\le100qd^2,
+\]
+using \(1-2^{-1/d}\ge(\ln 2)/(2d)\). Summing over original terminals proves~\eqref{eq:charge}.
+
+Each crossing at a node \(v\) creates two ports. A port follows exactly one path thereafter, ending at a single leaf. It is not duplicated when an earlier port is assigned to one of the children. By the shrink factor this path has at most \(3q\log_2(p_v+1)\) further internal steps. Since \(s_v\le A p_v^\alpha\), the total number of bits for old-port assignments is bounded by
+\begin{equation}\label{eq:old}
+ \sum_{v\ \mathrm{internal}} k_v
+ \le 6q\sum_{v\ \mathrm{internal}}s_v\log_2(p_v+1)
+ \le6qAKn.
+\end{equation}
+
+Consider next a leaf with \(k\ge p\). Its arbitrary-forest encoding requires \(O(k\log(k+1))\) bits, which must be bounded more carefully than by the number of terminals there. Associate each of its \(k\) ports with its birth node, of size \(p_v\). At most \(s_v\) ports at this leaf can have been created at a particular ancestor \(v\), since only one of its two children contains the leaf. The number of ports born at ancestors of sizes at most \(t\) is at most
+\begin{equation}\label{eq:tail}
+ \sum_{p_v\le t} A p_v^\alpha\le B t^\alpha,
+ \qquad B=\frac{A}{1-\theta^\alpha}\le4qA.
+\end{equation}
+The estimate is a geometric sum along the ancestor chain; the last inequality uses \(\alpha\ge1/2\) and \(1-(1-a)^\alpha\ge\alpha a\).
+If \(k>2B\), set \(t=(k/(2B))^{1/\alpha}\). At least half the ports were born at a scale larger than \(t\). Thus, writing \(p(\pi)\) for the birth scale of port \(\pi\),
+\begin{equation}\label{eq:leafcharge}
+ k\log_2(k+1)\le
+ 2\alpha\sum_{\pi}\log_2(p(\pi)+1)+k(\log_2(2B)+1).
+\end{equation}
+When \(k\le2B\), the second term alone gives the bound. The ports at all leaves partition the copies created at all cuts, so the sum of the birth logarithms over leaves is exactly \(2\sum_v s_v\log_2(p_v+1)\), and the sum of the port counts is \(2\sum_v s_v\). Both are bounded by \(2AKn\), by~\eqref{eq:charge}. Therefore~\eqref{eq:leafcharge} bounds the leaf encoding cost for \(k\ge p\) by \(O((1+\log B)AKn)\). All other leaves have \(k<p<2q\), so their total cost is \(O(n\log q)\) because their original terminal sets are disjoint. This accounts for all leaves.
+
+The terminal-division fields cost at most \(2HDKn\) bits by~\eqref{eq:patterns} and~\eqref{eq:charge}. The crossing-count fields cost at most \(Kn+(6d+5)n\). Together with~\eqref{eq:old} and the leaf estimates, the total code length is bounded by \(C_0^d n\) for an absolute constant \(C_0\). For clarity an explicit crude bound can be obtained as follows. Encoding a leaf with \(N\) labels uses at most \(17N\log_2(N+1)\) bits, by recording the two counts and at most \(4N\) endpoint indices with fixed widths. For \(k<p<2q\) this is at most \(200dp\), and for \(k\ge p\) it is at most \(68k\log_2(k+1)\). Applying~\eqref{eq:leafcharge} and \(\log_2(2B)+1\le7+10d\), the latter leaves cost in total at most \(2000dAKn\). Consequently the total bit length is at most
+\[
+ [(2HD+1)+6qA+2000dA]Kn+(206d+5)n
+ \le 3\cdot10^5 q^2 A d^2 n.
+\]
+With the constants of~\eqref{eq:params}, this is less than \((3\cdot10^7)^d n\) for \(d\ge2\). Counting all binary strings up through this integer length gives~\eqref{eq:bound}, for example with \(C=10^8\). No attempt is made to optimize the constants.
+
+To construct the list for rational \(P\), we enumerate and decode all words of lengths up to \((3\cdot10^7)^d n\). At each node the only geometry-dependent information that must be computed is \(\mathcal S(Q)\). It can be enumerated in polynomial bit time for fixed dimension as follows. Add the lifted vectors \((1,z_i)\) successively, retaining all feasible strict sign patterns on each prefix. To extend one such pattern by a proposed sign, test feasibility of the corresponding system of strict linear inequalities in \((b,u)\). By a common positive scaling, feasibility is equivalent to feasibility of
+\[
+ \sigma_i(b+u\cdot z_i)\ge1
+\]
+for every vector in the prefix, where \(\sigma_i\in\{-1,1\}\) is the proposed sign. This is a rational linear programming feasibility test. The arrangement bound~\eqref{eq:patterns} gives a polynomial number of retained patterns and tests at fixed \(d\). Sorting them lexicographically completes the decoder's required list. All other parsing and graph gluing operations have polynomial cost in the word length and input length at fixed dimension. In particular the integer upper bound on \(s\) can be computed without rounding: \(s^d\le A^d p^{d-1}\). We output the decoded reduced trees, allowing repetitions. This proves the algorithmic assertion of Theorem~\ref{thm:main} and completes its proof.
+
+\section{When dimension grows}\label{sec:dimension}
+The dependence on dimension cannot be removed, even in Euclidean space. Let \(n\ge3\) and take the vertices of a regular \((n-1)\)-simplex. All terminals of an optimal Steiner tree on these vertices are leaves \cite[Lemma 3.4]{FGKMP}: their cones of directions into the convex hull have angle at most \(60^\circ\), whereas incident edges of a Euclidean minimum Steiner tree meet at angles at least \(120^\circ\) \cite{GP}. Taking a minimum tree in the hull, we therefore obtain a full tree with trivalent free vertices.
+
+Every permutation of the terminal labels is realized by an isometry of the simplex (compare~\cite[Section 4.1]{FGKMP}). An unrooted trivalent tree with \(n\) leaves has at most \(n2^{n-2}\) automorphisms: the image of one fixed root leaf has at most \(n\) choices, and fixing that leaf allows at most two choices of exchanging children at each of the \(n-2\) interior vertices. The orbit of an optimal topology under permutations of the labels consequently contains at least
+\[
+ \frac{n!}{n2^{n-2}}=\frac{(n-1)!}{2^{n-2}}
+\]
+distinct optimal full topologies. This counting consequence does not require identification of the optimum simplex shape. The logarithm of this bound is \(n\log n+O(n)\), matching the leading order of the logarithm of the total \((2n-5)!!\) labeled full topologies. This contrasts with Theorem~\ref{thm:main} in any fixed dimension; the exact extremal count and the optimal fixed-dimensional exponential base remain undetermined.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{GP} E.~N. Gilbert and H.~O. Pollak, Steiner minimal trees, \emph{SIAM J. Appl. Math.} \textbf{16} (1968), 1--29. \href{https://doi.org/10.1137/0116001}{doi:10.1137/0116001}.
+\bibitem{CPT} D. Cherkashin, E. Paolini, and Y. Teplitskaya, Steiner trees with infinitely many terminals on the sides of an angle, \emph{J. Combin. Optim.} \textbf{49} (2025), Article 40. \href{https://arxiv.org/abs/2404.11546}{arXiv:2404.11546}.
+\bibitem{T} Y. Teplitskaya, Open problems on Steiner trees and maximal distance minimizers, 2025, \href{https://arxiv.org/abs/2511.18217}{arXiv:2511.18217}.
+\bibitem{poster} Y. Teplitskaya, Open problems: Steiner trees and maximal distance minimizers, author-hosted update, 21 December 2026, entry 2.12. \href{https://drive.google.com/file/d/1QTI-BI3XU22k-XIz76aQlgyKQ9kwvEu4/view}{Public poster}; \href{https://sites.google.com/view/yanateplitskaya/}{author's page}.
+\bibitem{MTTV} G. L. Miller, S.-H. Teng, W. Thurston, and S. A. Vavasis, Separators for sphere-packings and nearest neighbor graphs, \emph{J. ACM} \textbf{44} (1997), 1--29. \href{https://doi.org/10.1145/256292.256294}{doi:10.1145/256292.256294}.
+\bibitem{SW} W. D. Smith and N. C. Wormald, Geometric separator theorems and applications, in \emph{Proc. 39th Annual Symposium on Foundations of Computer Science}, 1998, 232--243. \href{https://doi.org/10.1109/SFCS.1998.743449}{doi:10.1109/SFCS.1998.743449}; \href{https://users.monash.edu/~nwormald/papers/geomsep.pdf#page=40}{extended author-hosted version}, Sections 6.3 and 7.6.
+\bibitem{FGKMP} H. Fleischmann, G. Gamboa Quintero, Karthik C.~S., J. Mat\v{e}jka, and J. Petr, On Steiner trees of the regular simplex, \emph{J. Comput. Geom.} \textbf{16} (2025), 1--34. \href{https://arxiv.org/abs/2312.01252}{arXiv:2312.01252}.
+\end{thebibliography}
+\end{document}

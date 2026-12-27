@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Planar graph distances from an arbitrary finite set of sources}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={Planar graph distances from an arbitrary finite set of sources},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We answer the general fixed-source question of Benjamini. For every set of finitely many sources in the Euclidean plane, there is a bounded-degree plane graph on a ten-net containing the sources, whose graph distances from them approximate the Euclidean distances with bounded additive error. The bounds depend only on the number of sources, not their positions; the degree is bounded by a polynomial of degree six and the additive error by a quadratic polynomial. We extend the chamber-wise half-gap construction of Uyar for three sources. Consistent shifts of the rounding levels permit us to charge the errors accumulated along a source ray to the pairs of gradient directions that become parallel. A local count of algebraic regions bounds the degree, and auxiliary leaves give a fixed net radius even for arbitrarily many sources.
+\end{abstract}
+
+\section{Main result}\label{main-result}
+Let $S=\{p_1,\ldots,p_m\}$ be an arbitrary nonempty finite set in $\R^2$. A ten-net is a set such that every point of the plane is within Euclidean distance ten of one of its points. We require no positive separation between the sources, which may be arbitrarily close to one another. Graph distances below count edges, not their lengths in the drawing.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C>0$ such that every $m$-point set $S\subset\R^2$ is contained in the vertex set $N$ of a connected plane simple graph $G$, with $N$ a ten-net of the plane, satisfying
+\[
+ \max_{x\in N}\deg_G x\le C(m+2)^6,\qquad
+ \big|d_G(p_i,x)-|p_i-x|\big|\le C(m+2)^2
+ \quad(i=1,\ldots,m,\ x\in N).
+\]
+The graph and its drawing are locally finite. The drawn edges have Euclidean diameter bounded by $C(m+2)$.
+\end{theorem}
+
+Benjamini~\cite[Theorem 1]{benjamini} proved a uniform bounded-additive result for two sources. Section~7 of his paper asks whether three noncollinear sources admit such a graph, and more generally for which finite source sets this is possible. Uyar~\cite{uyar} has answered the three-source question affirmatively in a formalized proof (Left to Solve PR \#183230, submitted in early December and merged on 9 December 2026). His accompanying technical note describes an arrangement of integer level curves of five half-difference functions, a subdivided dual graph, and a calibrated walk along a ray from each source. It explicitly leaves the general finite-source question outside its scope.
+
+Our construction uses the same half-gap coordinates, rounded potentials, and ray-routing argument. We extend it to an arbitrary number of sources, with three additional quantitative ingredients: a polynomial local face count without counting all possible layouts, a consistent choice of shifted unit rounding intervals, and a charge to the alignments of pairs of directions along a source ray. The shifted intervals reduce the accumulated error to a quadratic bound. Finally, adding leaves inside each face keeps the net radius fixed. We do not claim new results about the three-source case or optimality of the polynomial bounds. Benjamini's logarithmic obstruction for large ordered source families under a planar order condition~\cite[Theorem 2]{benjamini} is compatible with Theorem~\ref{thm:main}. The result concerns distances from prescribed sources, not bounded-additive approximation of all pairwise distances, as in the different problem studied by Pach and Tardos~\cite{pt}.
+
+\section{Half-gap coordinates}
+Set $s=m+2$. Use the $s$ functions
+\[
+ f_i(z)=|z-p_i|\quad(1\le i\le m),\qquad X(z),\quad Y(z),
+\]
+where $X,Y$ are the Cartesian coordinates. Each is one-Lipschitz and has unit gradient wherever differentiable. Remove all lines joining two distinct sources and all horizontal and vertical lines through sources; merge duplicates. There are $O(s^2)$ such lines. Their complement is a union of open convex chambers. Within each chamber the gradient directions of the $s$ functions, considered up to sign, are pairwise nonparallel.
+
+In a chamber, choose the sign of each function other than $X$ so that its gradient has positive vertical component. Order these signed functions by their gradient angles in the upper half-plane. The signs and order are constant throughout the chamber; the list has the form
+\[
+ h_0=X,\ h_1,\ldots,h_{s-1},\ h_s=-X .
+\]
+The gradient angles satisfy $0=\phi_0<\phi_1<\cdots<\phi_s=\pi$. For $1\le j\le s$ put
+\[
+ g_j=(h_j-h_{j-1})/2.
+\]
+We have the exact identities
+\begin{equation}\label{eq:reconstruct}
+ X=-\sum_{j=1}^s g_j,\qquad
+ h_l=\sum_{j\le l}g_j-\sum_{j>l}g_j.
+\end{equation}
+In particular each coordinate and each source distance is a signed sum of the half-gaps with coefficients in $\{-1,1\}$. These identities hold for the chosen list as functions on the whole plane. Each $g_j$ is one-Lipschitz and smooth inside the chamber, with
+\[
+ \partial_X g_j=(\cos\phi_j-\cos\phi_{j-1})/2<0.
+\]
+
+For each possible ordered pair $(a,b)$ of distinct signed features from $\{\pm X,\pm Y,\pm f_i:1\le i\le m\}$ fix a shift $\beta_{a,b}\in[0,1)$ for the integer levels of $(a-b)/2$. Use that same shift in every chamber where the pair occurs. Choose it so that none of the levels coincides with any interval of a removed line. This is possible: along each such line, away from the finitely many source points, the difference is real analytic and semialgebraic. If constant on an interval, it is constant on that entire connected component of the line minus those points. There are only finitely many forbidden residues modulo one.
+
+In each chamber let $\beta_j$ be the shift corresponding to $g_j$. Remove all walls $g_j=\beta_j+k$, $k\in\Z$. The connected components of the open bins
+\[
+ K_j+\beta_j<g_j<K_j+\beta_j+1\qquad(1\le j\le s),
+ \quad K\in\Z^s,
+\]
+are called faces. Their points are called ordinary. By~\eqref{eq:reconstruct} the differences of each coordinate between any two points in the closure of a face are at most $s$. Thus the closure of a face has diameter at most
+\[
+ D=\sqrt2\,s.
+\]
+Choose a center $c_F$ in each face $F$. For source $i$ define $P_i(F)$ by its signed-sum expression in~\eqref{eq:reconstruct} with each half-gap replaced by $K_j+\beta_j+1/2$. For every $z\in\overline F$,
+\begin{equation}\label{eq:round}
+ |P_i(F)-f_i(z)|\le s/2 .
+\end{equation}
+At an actual source put $P_i(p_l)=f_i(p_l)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{figure-1.pdf}
+\caption{Left: lines where gradient directions can become parallel, for four sources, and a generic ray. Right: schematic local dual edges through boundary ports, with subdivisions and supplementary leaves in the faces. The graph lengths after subdivision are one, independently of the drawn arc lengths.}
+\label{fig:scheme}
+\end{figure}
+
+\section{Local face counts}
+\begin{lemma}\label{lem:count}
+For every ball of radius $O(s)$, the number of faces whose closures meet that ball is $O(s^6)$, with constants independent of the locations and scale of the sources.
+\end{lemma}
+\begin{proof}
+Enlarge the ball by one. Consider all ordered pairs of distinct signed features, rather than only the consecutive pairs occurring in any particular chamber. There are $O(s^2)$ differences. Each is one-Lipschitz, so only $O(s)$ shifted integer levels of each can occur in the enlarged ball. Each level locus is contained in the zero set of a nonzero polynomial of degree at most four.
+
+To verify this last assertion, differences of coordinate functions yield nonconstant affine equations. For a distance paired with a coordinate, squaring once gives an equation $|z-p_i|^2=L(z)^2$ for an affine function $L$, which is not an identity since the quadratic parts have ranks two and at most one. For two distinct distances, after sign rearrangement, the level equation is of the form $\sqrt A\pm\sqrt B=c$, where $A=|z-p_i|^2$, $B=|z-p_j|^2$. Squaring twice gives
+\[
+ (A+B-c^2)^2-4AB=0 .
+\]
+For $c=0$ this is the nonzero polynomial $(A-B)^2$. Otherwise its quadratic part is the square of the linear part of $A-B$ minus $4c^2|z|^2$, not identically zero by the rank comparison. Opposite signs of the same distance give a circle or an empty locus. Identical signed features are not used in forming the pairs.
+
+Consequently, all relevant walls lie on $O(s^3)$ algebraic curves of bounded degree, together with the $O(s^2)$ chamber lines. The complement of $M$ algebraic curves of bounded degree in a disk has $O(M^2)$ connected regions. Recall the elementary arrangement argument: factor the defining polynomials into distinct irreducible factors and include the boundary circle. Each fixed-degree curve has boundedly many arcs and isolated points after cutting at singularities and vertical critical points (vertical line factors are treated separately); this follows by B\'ezout and the bounded number of intersections with a generic vertical line. Distinct factors have boundedly many intersections by B\'ezout. Splitting at these points yields $O(M^2)$ arcs and vertices, and Euler's formula bounds the regions. Coincident factors are included only once.
+
+The complement of the finitely many relevant polynomial zero sets is dense in the enlarged ball. Every face whose closure meets the original ball therefore contains a point of this complement in the enlarged ball. A connected component of the complement within the ball lies in a single chamber and bin, hence in one face. Distinct faces correspond to distinct regions, proving the bound.
+\end{proof}
+In particular ordinary points are dense in the plane, and the face centers are locally finite. In a bounded ball there are only finitely many wall curves. After omitting finitely many exceptional points, the union of the genuine walls and chamber lines is locally a smooth arc with two ordinary sides. Indeed the supporting algebraic curves have finitely many singularities, isolated points and intersections after coincident factors are merged. On the remaining regular arcs the membership in any genuine wall or seam is semialgebraic, hence constant on finitely many subarcs after adding finitely many endpoints. At a regular seam point we may also avoid all wall levels, since the shifts exclude any interval of coincidence with a seam. This finite stratification will allow us to choose generic rays without assuming the sources themselves to be in general position.
+
+\section{The coarse graph and its drawing}
+Take the sources and the centers as coarse vertices. Connect two distinct faces if their boundaries share a regular open arc with the two incident ordinary sides belonging to those faces. Include just one edge per pair, even if they share several arcs. Join a source to a face if a short straight segment from that source has its open part inside the face. The points in a neighboring face are within $2D$ of the first face center, and any face adjacent to a source has the source in its closure. Lemma~\ref{lem:count} therefore bounds the coarse maximum degree by $O(s^6)$.
+
+Assign positive integer costs to the coarse edges. Between faces in the same chamber with labels $K,K'$ use $\|K-K'\|_1$. It lies between one and $s$: the closed bins meet at a common arc, so every label difference is zero or one in absolute value, and some label must change across the arc of a wall of nonvanishing gradient. Across chamber boundaries use
+\begin{equation}\label{eq:seamcost}
+ w(F,F')=\max\{1,\lceil\max_i |P_i(F)-P_i(F')|\rceil\}.
+\end{equation}
+By~\eqref{eq:round}, $w(F,F')\le s$. For any source-face edge use cost $s$. In every case the edge cost dominates the change of every potential $P_i$. This follows from the signed-sum reconstruction in the same chamber, the definition~\eqref{eq:seamcost} across chambers, and~\eqref{eq:round} at sources.
+
+For clarity we give details of the planar realization, including when a face has complicated boundary. For each adjacent face pair choose a distinct point on a qualifying regular open arc as its port, away from the sources. The choices can be made successively, since there are countably many faces and each such arc contains a continuum of points. Each face has finitely many ports and finitely many incident sources; short disjoint inward straight segments from each boundary endpoint exist by the adjacency definitions.
+
+We use the following elementary drawing fact. In an open connected planar set, finitely many interior terminals and finitely many distinct boundary terminals accessible by disjoint short straight segments can be joined to a prescribed interior center by embedded arcs, mutually disjoint except at the center, with their interiors in the set. First join the interior ends of the boundary segments and all interior terminals and the center by finitely many polygonal paths inside the set. The paths stay a positive distance from the boundary. Split their union with the port segments into a finite embedded graph, merging overlapping pieces, and take a spanning tree. Each boundary terminal is a leaf. Cut off a tiny terminal piece at each boundary leaf, so the remaining tree is compact inside the open set and the removed pieces meet no other tree edge. Thicken the truncated tree by small vertex disks and thin edge strips to a closed disk contained in the set, with the removed tails exiting at distinct boundary points. Such a neighborhood exists by the positive separation of finitely many disjoint compact nonincident tree edges; a tree's regular neighborhood is a disk. In this disk draw a star to the exit points and the interior terminals. For instance identify the disk with a round disk, and move the center and the finitely many interior terminals to the origin and separate radial positions by a homeomorphism fixing the disk boundary, then pull back the radial segments. Moving finitely many interior points in this way can be done by successive small disk-supported homeomorphisms along paths avoiding the other points. Append the removed tails. This establishes the fact without requiring the whole face to be a disk.
+
+Use this drawing in each face, with its center as root and its designated ports and source neighbors as boundary terminals. Concatenating the spokes from the two faces at their common port gives a drawn coarse edge. The resulting arcs intersect only at their prescribed common vertices, because face interiors are disjoint and the ports for different pairs are distinct. At a source, spokes from different faces can meet only at the source. Subdivide every coarse edge of cost $q$ into $q$ unit graph edges, placing the subdivision points on the arc. Each drawn arc is contained in at most two incident face closures, or a face closure and its boundary source, so its diameter is at most $2D$. The resulting drawing is locally finite by Lemma~\ref{lem:count}, since all incident faces of edges meeting a bounded region have centers within a bounded distance $O(s)$ of that region.
+
+\section{Calibrated source rays}
+Fix a source $p_i$ and an arbitrary target face $F$. Choose $z$ in $F$ so that the ray segment from $p_i$ to $z$ is not contained in any chamber line and avoids the other sources and the exceptional points of the stratification described after Lemma~\ref{lem:count}. In a fixed ball containing $p_i$ and $\overline F$, there are only finitely many forbidden directions. We can avoid them with a target in the open face. The ray crosses only finitely many wall arcs and does not follow one inside a chamber, as the following monotonicity shows. Consecutive ordinary intervals visit adjacent faces by the regular-arc definition, and the first face is adjacent to the source by the initial straight segment.
+
+Let $e$ be the unit direction of the ray. While in a chamber, the signed gradient of the feature $h_l$ corresponding to $f_i$ is $\varepsilon e$ for $\varepsilon\in\{-1,1\}$. In the reconstruction of $f_i$ the coefficient of $g_j$ is $\varepsilon$ for $j\le l$ and $-\varepsilon$ for $j>l$. Dotting the sorted gradient directions with $e$ shows that the derivative of $g_j$ along the ray has precisely the corresponding sign. In fact for $\varepsilon=1$ the dot products $\cos(\phi_j-\phi_l)$ strictly increase up to $l$ and strictly decrease afterwards, and for $\varepsilon=-1$ they have reversed monotonicity. Thus each half-gap strictly varies in the direction calibrated by its coefficient. In particular every step between faces of the same chamber along this ray has cost exactly the increase in $P_i$. This remains true when several coincident walls are crossed simultaneously: all changing label coordinates move in their calibrated directions.
+
+It remains to bound the excess accumulated at chamber crossings. A crude bound of $2s$ per crossing would give $O(s^3)$, since each chamber line can be crossed once. The consistent shifts of the levels allow the following improvement.
+
+\begin{lemma}\label{lem:seam}
+Let the ray cross a chamber line at a generic point $z_0$, entering a face $F'$ from $F$. Let $b(z_0)$ be the number of unordered pairs of original feature gradients parallel up to sign at $z_0$. Then the cost in~\eqref{eq:seamcost} is at most $6b(z_0)+1$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the set of original features participating in at least one such pair; $|A|\le2b(z_0)$. Retain the two endpoint symbols $X,-X$ in both lists. Call an interior symbol affected if its original feature belongs to $A$. Only affected features can flip sign or exchange their relative order with another nonflipped feature. Indeed a sign change must pass through a horizontal gradient direction; an order exchange requires the two signed angles to agree. The subsequence obtained by deleting affected interior features is therefore identical on the two sides.
+
+We retain gaps between unaffected consecutive symbols that are consecutive on both sides, allowing either endpoint symbol. A gap touching an affected interior feature is excluded, and there are at most $2|A|$ such gaps per list. In addition at most $|A|$ gaps between retained symbols lose adjacency because an affected symbol is inserted between them on the other side. Thus at most $3|A|$ gaps in each list are excluded. The remaining common gaps have the same function and the same rounding shift. At the generic seam point, no level is met, so the rounding discrepancies of these common gaps agree at $z_0$.
+
+For any source, its signed-sum coefficients on the retained common gaps also agree. If its feature does not flip sign, its relative position with respect to the unaffected interior symbols cannot change, as that would require parallelism with an unaffected feature. If its sign flips, its signed position moves between the initial block next to $X$ and the terminal block next to $-X$. Every unaffected interior symbol has limiting angle strictly between zero and $\pi$, so the flip changes its relative side with respect to all common gaps and changes the sign of its reconstruction simultaneously. The coefficient therefore remains the same. An endpoint gap that would contain the flipping symbol on either side cannot be a common gap. This argument also treats simultaneous alignments and flips; if there are no unaffected interior symbols, there is no retained common gap.
+
+Evaluate the two rounded potentials at the same seam point by subtracting the two exact signed-sum identities for that source distance. The contributions from all common gaps cancel, because their rounding discrepancies and coefficients coincide. Each of the at most $3|A|$ excluded gaps of either list contributes discrepancy of magnitude at most $1/2$. Hence
+\[
+ |P_i(F)-P_i(F')|\le 3|A|\le6b(z_0).
+\]
+By~\eqref{eq:seamcost} this gives the claimed cost bound. The cost depends only on the two faces' rounded potentials, not on the point selected as the drawing port, so the estimate holds at the actual crossing followed by the ray.
+\end{proof}
+
+At a chamber change, the step cost exceeds the increase in $P_i$ by at most twice its cost. Along the straight generic ray, each unordered pair of original gradient directions can become parallel at most once: its parallelism locus lies on a fixed line, and the ray does not lie in that line. Hence
+\[
+ \sum_{\text{seam crossings }z_0} b(z_0)\le \binom{s}{2}.
+\]
+Each crossing has at least one aligning pair. By Lemma~\ref{lem:seam} the accumulated excess is $O(s^2)$. The excess of the initial source edge is at most $3s/2$ by~\eqref{eq:round}. All other steps telescope without loss. We obtain a coarse weighted walk from $p_i$ to $c_F$ of cost at most $P_i(F)+O(s^2)$.
+
+Conversely, on every coarse edge the change of $P_i$ is bounded by its cost, so every path has cost at least $P_i(F)-P_i(p_i)=P_i(F)$. Subdivision preserves distances between coarse vertices. With~\eqref{eq:round} this proves
+\begin{equation}\label{eq:center}
+ \big|d_G(p_i,c_F)-|p_i-c_F|\big|\le C_1s^2.
+\end{equation}
+Every source is adjacent to at least one face, by taking a generic short outgoing ray; it is within $s$ graph steps and $D$ Euclidean units of that center. Every subdivision vertex is within $s$ graph steps and $2D$ Euclidean units of an incident face center. Thus~\eqref{eq:center}, the two triangle inequalities, and the degree bounds apply to all vertices constructed so far. The construction is connected because the walks reach every face center from each source and the remaining vertices lie on their edges.
+
+\section{A fixed net radius}
+For arbitrary $m$, the face centers alone need not form a ten-net. Within each face choose a finite maximal five-separated family containing its center. At most $O(s^2)$ points are needed, since the disjoint open disks of radius $5/2$ about the selected points lie in a disk of radius $D+5/2$. The greedy addition of points stops by the same uniform bound and ensures that every point in the face lies within five of a selected point.
+
+Join every selected point other than the center to the center by a single unit edge as a new leaf. The drawing fact of Section~4 includes these finitely many interior terminals alongside the boundary ports, so the leaves preserve planarity and local finiteness. Their number increases the degree bound by only $O(s^2)$. Every leaf is within one graph step and $D$ Euclidean units of the center, so the estimate~\eqref{eq:center} extends to it with a change of $O(s)$ in the error. Ordinary points are dense; every plane point is therefore within six of a selected center or leaf. This is in particular a ten-net. All conclusions of Theorem~\ref{thm:main} follow.
+
+The constants are uniform even for collinear sources and arbitrarily degenerate configurations. The quadratic source-count dependence comes from counting pair alignments rather than the number of possible layouts, and the degree bound from the local algebraic arrangement rather than the global number of chambers. There is no assertion of a matching lower bound for either polynomial exponent.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{benjamini} I. Benjamini, Euclidean vs graph metric: The fixed-source problem, preprint, 2026. \href{https://arxiv.org/abs/2606.13271v2}{arXiv:2606.13271v2}.
+\bibitem{pt} J. Pach and G. Tardos, Cutting a convex body into fat parts and approximating Euclidean distance by graph distances, preprint, 2026. \href{https://arxiv.org/abs/2609.20702v1}{arXiv:2609.20702v1}.
+\bibitem{uyar} A. Uyar, Benjamini's three-source question has a positive answer: Planar graphs on 10-nets with additive error 250, proved in Lean 4, technical note, December 2026. \href{https://aliuyar.dev/papers/math/benjamini-three-source-nets-lean4.pdf?v=757c434b}{Technical note}; \href{https://aliuyar.dev/math/benjamini-three-source-nets-lean4/}{Proof record}; \href{https://github.com/lefttosolve2/open-math-agents/pull/183230}{Lean proof PR \#183230}.
+\end{thebibliography}
+\end{document}
