@@ -10,7 +10,7 @@ Website: [opencombgeo.github.io](https://opencombgeo.github.io/)
 
 Contact: [opencombgeo@gmail.com](mailto:opencombgeo@gmail.com)
 
-**408 research entries** (408 dated manuscript packages).
+**409 research entries** (409 dated manuscript packages).
 
 | Significance | Article | Date | Area | PDF | HTML | Source | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -137,6 +137,7 @@ Contact: [opencombgeo@gmail.com](mailto:opencombgeo@gmail.com)
 | 4/5 | Illumination bounds for randomized online covering | 2026-12-25 | Packings, coverings & illumination | [PDF](preprints/randomized-online-covering.pdf) | [Read](reading/randomized-online-covering/index.html) | [Source](papers/randomized-online-covering/) | — |
 | 4/5 | Multiple affine plank covers of symmetric convex bodies | 2026-12-25 | Packings, coverings & illumination | [PDF](preprints/multiple-affine-plank-covers.pdf) | [Read](reading/multiple-affine-plank-covers/index.html) | [Source](papers/multiple-affine-plank-covers/) | — |
 | 4/5 | Small-distance colorings of generic Riemannian metrics | 2026-12-25 | Distance graphs & chromatic numbers | [PDF](preprints/generic-riemannian-distance-colorings.pdf) | [Read](reading/generic-riemannian-distance-colorings/index.html) | [Source](papers/generic-riemannian-distance-colorings/) | — |
+| 4/5 | Real-analytic five-chromatic normed planes | 2026-12-21 | Distance graphs & chromatic numbers | [PDF](preprints/five-chromatic-normed-plane.pdf) | [Read](reading/five-chromatic-normed-plane/index.html) | [Source](papers/five-chromatic-normed-plane/) | [Archive](verification/five-chromatic-normed-plane.zip) |
 | 4/5 | A superlinear lower bound for coloring congruent ball packings | 2026-12-21 | Distance graphs & chromatic numbers | [PDF](preprints/sachs-congruent-ball-packings.pdf) | [Read](reading/sachs-congruent-ball-packings/index.html) | [Source](papers/sachs-congruent-ball-packings/) | — |
 | 4/5 | High-girth induced distance graphs on spheres and compact Lie groups | 2026-12-19 | Distance graphs & chromatic numbers | [PDF](preprints/girth-spherical-distance-graphs.pdf) | [Read](reading/girth-spherical-distance-graphs/index.html) | [Source](papers/girth-spherical-distance-graphs/) | — |
 | 3/5 | The X-ray number of polytopes with max-norm-equilateral vertices | 2026-12-27 | Packings, coverings & illumination | [PDF](preprints/x-rays-of-max-norm-equilateral-polytopes.pdf) | [Read](reading/x-rays-of-max-norm-equilateral-polytopes/index.html) | [Source](papers/x-rays-of-max-norm-equilateral-polytopes/) | — |
