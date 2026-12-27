@@ -11,9 +11,11 @@ from datetime import date
 from html import escape
 from urllib.parse import urlsplit, quote
 from collections import defaultdict
-import json, re, sys
+import hashlib, json, re, sys
 
 ROOT=Path(sys.argv[1]).resolve()
+# Version the generated catalogue's interactive script to avoid stale caches.
+SHELL_VERSION=hashlib.sha256((ROOT/'assets/shell.js').read_bytes()).hexdigest()[:16]
 PROJECT='OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry'
 BASE='https://opencombgeo.github.io'
 PAGES={'':'Home','results':'Results','preprints':'Preprints','library':'Library','verify':'Verification','about':'About'}
@@ -219,7 +221,7 @@ def layout(route,title,content,slug=None):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} | OpenCombGeo</title><link rel="canonical" href="{BASE}/{e(path)}">{css}</head><body>
 <a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap top-inner">{a(prefix,'OpenCombGeo','brand')}<nav aria-label="Main navigation">{links}</nav></div></header>
-<main id="content" class="{cls}">{content}</main><footer><div class="wrap foot"><span>OpenCombGeo</span>{a(prefix+'about/','About the project')}</div></footer><script defer src="{prefix}assets/shell.js"></script>'''+(f'<script defer src="{prefix}assets/math-reading.js"></script>' if slug or '<math ' in content else '')+'</body></html>\n'
+<main id="content" class="{cls}">{content}</main><footer><div class="wrap foot"><span>OpenCombGeo</span>{a(prefix+'about/','About the project')}</div></footer><script defer src="{prefix}assets/shell.js?v={SHELL_VERSION}"></script>'''+(f'<script defer src="{prefix}assets/math-reading.js"></script>' if slug or '<math ' in content else '')+'</body></html>\n'
 def badges(c,prefix):
     buttons=''.join(f'<button type="button" class="topic-badge" data-card-area="{e(ar)}">{e(area_label(ar))}</button>' for ar in c['all_topics'])
     return f'<div class="card-kicker">{buttons}<span class="card-date">Result date: {time(c)}</span></div>'
