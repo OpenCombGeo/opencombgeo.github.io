@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Structural gaps for almost-equidistant diameter sets}
+\date{27 December 2026}
+\author{Alexander Tolmachev}
+\hypersetup{pdftitle={Structural gaps for almost-equidistant diameter sets},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+An almost-equidistant diameter set is a set of diameter one in which every three points contain a pair at distance one. For each fixed $C$, we prove that an almost-equidistant diameter set in $\mathbb R^d$ whose graph of shorter pairs has average degree at most $C$ has at most $(2-\eta_C)d+O_C(1)$ points, where $\eta_C>0$. We prove an analogous gap under a bound on the Hall ratio of the short-distance graph, without a degree bound. More strongly, for each fixed $K$, sets with cardinality sufficiently close to $2d$ contain an induced short-distance subgraph of linear order whose independence ratio is less than $1/K$. The proof uses quantitative spectral stability, a matching of very short pairs, and the rank of normalized pair differences. The constants are effective but not optimized. No uniform gap for unrestricted almost-equidistant diameter sets is asserted.
+\end{abstract}
+\noindent\textbf{Keywords:} almost-equidistant sets, diameter graphs, Hall ratio, matching, matrix inertia.
+
+\section{Introduction}
+Let $X=\{x_1,\ldots,x_n\}\subset\mathbb R^d$ be a set of distinct points of diameter one. It is called an \emph{almost-equidistant diameter set} if every three points of $X$ contain a pair at distance one. Thus its graph $G$ of short pairs, in which $ij$ is an edge if $\lvert x_i-x_j\rvert<1$, is triangle-free. This graph is the complement of the diameter graph; throughout the paper, degree, independence and coloring parameters refer to $G$.
+
+Polyanskii~\cite[Theorem 9]{Poly} proved that $n\le2d+4$ for almost-equidistant diameter sets. Bezdek and L\'angi~\cite{BL} studied the broader class of $k$-diametral configurations. More recently, Yi~\cite{Yi} proved the upper bound $2d+1$ for distinct points and constructed orthogonal pentagon examples, improving the known lower bound in many dimensions. Schubr~\cite{SchubrP,SchubrH} obtained a sharp upper bound $5(d+1)/3$ when every short degree is at most two, and also in the case of regular cubic short graphs with a common short length. He constructed a 50-point block in affine dimension 28 using the Hoffman--Singleton graph, yielding an asymptotic lower coefficient $50/29$. Whether the upper coefficient $2$ can be reduced by a positive constant without any additional hypotheses remains open~\cite[Question 7.1]{Yi}. A related two-term bound for unrestricted almost-equidistant sets~\cite{OCG} concerns their different, superlinear cardinality scale and allows distances greater than one.
+
+We show that configurations near the upper coefficient $2$ must have substantial graph-theoretic complexity. For a graph $G$, write $\alpha(G)$ for its independence number and put
+\[
+ \rho(G)=\max_{\varnothing\ne U\subseteq V(G)}\frac{|U|}{\alpha(G[U])}.
+\]
+This is the Hall ratio of $G$. A bound on the fractional chromatic number, and hence a bound on the ordinary chromatic number, implies a bound on the Hall ratio. The converse fails even for triangle-free graphs~\cite{DOMW,DHY}. Our two hypotheses, bounded average degree and bounded Hall ratio, are different: low average degree does not constrain the Hall ratio of all small induced subgraphs.
+
+\begin{theorem}\label{th:gap}
+For each real $C\ge0$ there is $\eta_C>0$ such that every almost-equidistant diameter set of $n$ points in $\mathbb R^d$ whose short graph has average degree at most $C$ satisfies
+\[
+ n\le(2-\eta_C)d+O_C(1).
+\]
+For every real $K\ge1$ there is $\eta'_K>0$ such that the same conclusion with $\eta'_K$ and $O_K(1)$ holds if $\rho(G)\le K$, without any hypothesis on the average degree.
+\end{theorem}
+
+The second conclusion follows from a stronger finite assertion.
+\begin{theorem}\label{th:witness}
+Let $K\ge1$ and define
+\begin{equation}\label{eq:constantsK}
+ \begin{split}
+  j_K&=\lceil4096(K+1)^3\rceil,\qquad \varepsilon_K=j_K^{-32},\\
+  L_K&=\lceil K\log(1/\varepsilon_K)\rceil+1,\\
+  N_K&=\left\lceil\left(\frac{\max\{L_K,8\}}{\varepsilon_K}\right)^4\right\rceil+1.
+ \end{split}
+\end{equation}
+If an almost-equidistant diameter set has $n\ge N_K$ points and
+\begin{equation}\label{eq:near}
+ d+1\le (1/2+\varepsilon_K)n,
+\end{equation}
+then there is a subset $U\subseteq V(G)$ with
+\[
+ |U|\ge\varepsilon_K n,\qquad \alpha(G[U])<|U|/K.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:sequence}
+For any sequence of almost-equidistant diameter sets with $d\to\infty$ and $n/d\to2$, the average degree and the Hall ratio of the short graph both tend to infinity. In fact, for each fixed $K$, eventually a subset of at least $\varepsilon_K n$ vertices has independence ratio less than $1/K$.
+\end{corollary}
+
+The constants in Theorem~\ref{th:witness} are deliberately small. The point is a uniform strict gap for each bounded graph parameter, including a witness on a linear-sized induced subgraph, rather than a sharp numerical bound for a particular degree. To prove the result we first show that near extremality and bounded weighted degree force a nearly perfect matching of very short pairs. We then retain both endpoints of many such pairs, in addition to one point from each of the others. The rank gain comes from their normalized Euclidean differences, even when the remaining short graph is dense.
+
+\section{Matrices and stability of very short pairs}
+For an indexed subset of $X$, define the symmetric matrix $A$ by
+\[
+ A_{ii}=0,\qquad A_{ij}=a_{ij}=1-|x_i-x_j|^2\quad(i\ne j),
+ \qquad B=I+A.
+\]
+All entries of $A$ are nonnegative and its support is triangle-free. Its off-diagonal entries are less than one because the points are distinct. If $z$ is a column vector with $\sum_i z_i=0$, then
+\begin{equation}\label{eq:qform}
+ z^{\mathsf T}Bz=2\left|\sum_i z_i x_i\right|^2\ge0.
+\end{equation}
+Thus $B$ has at most one negative eigenvalue. Write $p(B)$ for its number of strictly positive eigenvalues, counted with multiplicity. On the subspace given by $\sum_i z_i=0$ and $\sum_i z_i x_i=0$, of codimension at most $d+1$, the quadratic form vanishes. It follows that $p(B)\le d+1$. Restriction to a principal submatrix cannot increase $p(B)$. Moreover,
+\[
+ \operatorname{tr}A=\operatorname{tr}A^3=0,
+\]
+since the support has no triangle. The trace identities and dimension restriction are standard in the work of Polyanskii~\cite{Poly} and Yi~\cite[Lemma 2.1]{Yi}; see also the positive-inertia argument in~\cite{SchubrP}. Yi~\cite[Theorem 3.2]{Yi} proved the matrix inequality $n\le2p(B)$ and determined its equality spectra; his geometric argument determines the extremal configurations with repetitions. The normalized Gram correspondence for spherical sets is studied in~\cite{YiBG,SchubrH}. Minimum semidefinite rank for triangle-free support is also studied in~\cite{Deaett,LuWuZhou}. We will use the moment identities quantitatively rather than derive another cardinality bound from them.
+
+The Frobenius and nuclear norms of a matrix are denoted by $\|\cdot\|_{\mathrm F}$ and $\|\cdot\|_*$, respectively. All logarithms are natural.
+
+\begin{lemma}\label{lem:matching}
+Let $j\ge5$ be an integer and put $\varepsilon=j^{-32}$. Suppose $p(B)\le(1/2+\varepsilon)n$ for the matrix of the full configuration. Suppose further that some subset of at least $(1-\varepsilon)n$ vertices has total ordered short weight $\sum_{i,k}a_{ik}\le L n$, where $L\ge1$. Assume
+\begin{equation}\label{eq:largeN}
+ n\ge \left\lceil\left(\frac{\max\{L,8\}}{\varepsilon}\right)^4\right\rceil+1.
+\end{equation}
+Then there is a matching of $m$ short pairs, each of length at most $j^{-1/2}$, with
+\begin{equation}\label{eq:u}
+ 2m\ge(1-u)n,\qquad
+ u=2\varepsilon+\frac{L}{j^2}+16j^{-15}+32j^{-10}+16j^{-4}.
+\end{equation}
+On the matrix obtained by restricting to the retained vertices described in the proof, the sum of squares of all entries of $A$ outside the two oriented entries of each matched edge is at most $(\varepsilon+u+2/j)n$.
+\end{lemma}
+
+\begin{proof}
+In the subset satisfying the weight hypothesis, delete every vertex whose weighted row sum is greater than $n^{1/4}$. This removes at most $Ln^{3/4}\le\varepsilon n$ vertices. Retain $N\ge(1-2\varepsilon)n$ vertices, and let $A,B$ denote their matrices. The row sums of $A$ are at most $n^{1/4}$, and $p(B)\le(1/2+\varepsilon)n$ still holds. In particular every eigenvalue of $A$ has absolute value at most $n^{1/4}$, and at most one is less than $-1$.
+
+Consider the polynomial
+\[
+ P(t)=(t+1)(t-1)^2=t^3-t^2-t+1.
+\]
+It is nonnegative for $t\ge-1$, and $\operatorname{tr}P(A)=N-\operatorname{tr}A^2$. If an exceptional eigenvalue $\lambda<-1$ exists, the bounds $|P(\lambda)|\le8n^{3/4}\le\varepsilon n$ and $(|\lambda|-1)^2\le4n^{1/2}\le\varepsilon n$ follow from~\eqref{eq:largeN}. Consequently $\operatorname{tr}A^2\le N+\varepsilon n$. Since the sum of the positive eigenvalues of $B$ is at least $\operatorname{tr}B=N$, Cauchy--Schwarz gives
+\[
+ \operatorname{tr}B^2\ge\frac{N^2}{p(B)}.
+\]
+Using $\operatorname{tr}B^2=N+\operatorname{tr}A^2$, we obtain
+\[
+ \sum_{\lambda\ge-1} P(\lambda)\le 2N-\frac{N^2}{p(B)}+\varepsilon n\le9\varepsilon n,
+\]
+where the sum is over the eigenvalues of $A$ and the last bound follows from $2p(B)\le(1+2\varepsilon)n$ and $N\ge(1-2\varepsilon)n$.
+
+For every $\lambda\ge-1$, $(|\lambda|-1)^2\le P(\lambda)$. Let $S$ be the symmetric orthogonal matrix obtained by replacing each eigenvalue of $A$ by its sign, choosing $1$ at zero. The exceptional eigenvalue estimate gives $\|A-S\|_{\mathrm F}^2\le10\varepsilon n$. The identity $A^2-I=(A-S)A+S(A-S)$ and the Frobenius-to-nuclear norm inequality for a product imply
+\begin{equation}\label{eq:nuclear}
+ T:=\|A^2-I\|_*\le \|A-S\|_{\mathrm F}(\|A\|_{\mathrm F}+\|S\|_{\mathrm F})\le8\sqrt{\varepsilon}\,n=8j^{-16}n.
+\end{equation}
+Here $\|A\|_{\mathrm F}^2\le(1+\varepsilon)n$ and $\|S\|_{\mathrm F}^2=N$. In particular, if $s_i=\sum_k a_{ik}^2$ then $\sum_i|s_i-1|\le T$, by pairing $A^2-I$ with the diagonal matrix of the signs of its diagonal entries.
+
+Put $t=1/j$, $R=j^2$ and $\tau=t/R=j^{-3}$. Call an edge heavy if its weight is at least $1-t$. A vertex with weighted row sum at most $R$, with $s_i\ge1-t/2$, and with no heavy edge has two distinct incident weights at least $\tau$. Indeed the sum of squares other than its largest squared weight is at least
+\[
+ 1-t/2-(1-t)^2\ge t.
+\]
+As the sum of all weights is at most $R$, one of the remaining entries is at least $t/R$, and the largest entry is at least as large. For each such vertex choose two neighbors with weights at least $\tau$.
+
+There are at most $Ln/R$ vertices with weighted row sum greater than $R$, and at most $2T/t$ vertices with $s_i<1-t/2$. The total of $s_i$ over vertices with $s_i>2$ is at most $2T$. Hence at most $4T/\tau^2$ of the chosen neighbor pairs have an endpoint with $s_i>2$ (count each incident edge of weight at least $\tau$ at most twice). Discard these witnesses. Each endpoint of the remaining neighbor pairs occurs at most $2/\tau^2$ times, counted with multiplicity, since its squared row sum is at most two. If there are $W$ remaining witnesses, a greedy matching of their chosen unordered pairs therefore retains at least $W\tau^2/4$ disjoint pairs. For each retained pair $k,l$, with common witness $i$, nonnegativity gives $(A^2)_{kl}\ge a_{ki}a_{il}\ge\tau^2$. Let $H$ have ones in the two oriented entries of each retained pair and zeros elsewhere. Then $\|H\|_{\mathrm{op}}=1$ unless the matching is empty, and by nuclear-norm duality
+\[
+ T\ge\operatorname{tr}\bigl(H(A^2-I)\bigr)\ge 2\tau^2\frac{W\tau^2}{4}.
+\]
+Thus $W\le2T/\tau^4$. Combining the bounds, the number of retained vertices with no heavy edge is at most
+\[
+ \frac{Ln}{R}+\frac{2T}{t}+\frac{4T}{\tau^2}+\frac{2T}{\tau^4}.
+\]
+Heavy edges form a matching: if one vertex had two such edges, the distances to its two neighbors would be at most $\sqrt t$, so those neighbors would be at distance at most $2\sqrt t<1$, giving a triangle. Substituting~\eqref{eq:nuclear} and accounting for the two deletions proves~\eqref{eq:u}. Finally the ordered squared weights of heavy edges total at least $2m(1-t)^2$. Subtracting these from $\operatorname{tr}A^2\le(1+\varepsilon)n$ gives the asserted off-pair squared-weight estimate.
+\end{proof}
+
+\section{Rank gains from Euclidean pair differences}
+Let $(p_i,q_i)$, $1\le i\le m$, be any matching of short pairs, with $\ell_i=|p_i-q_i|>0$ and $u_i=(p_i-q_i)/\ell_i$. The two endpoints are distinct by hypothesis. Between two distinct pairs the cross short edges form a matching: if any endpoint had short edges to both members of the other pair, those three vertices would form a triangle. Thus all positive cross weights occur either on the diagonal or on the antidiagonal of the corresponding $2\times2$ block. The alternating squared-distance identity yields the exact equality
+\begin{equation}\label{eq:cross}
+ \begin{split}
+ &a_{p_ip_k}+a_{p_iq_k}+a_{q_ip_k}+a_{q_iq_k}\\
+ &\quad=\left|a_{p_ip_k}-a_{p_iq_k}-a_{q_ip_k}+a_{q_iq_k}\right|\\
+ &\quad=2\ell_i\ell_k\,|\langle u_i,u_k\rangle|.
+ \end{split}
+\end{equation}
+The first equality uses triangle-freeness, and the last uses the Euclidean squared distances. No assertion about a general nonnegative matrix follows from this identity.
+
+When both endpoints of pair $i$ are retained, its principal block of $B$ is $\left(\begin{smallmatrix}1&w_i\\w_i&1\end{smallmatrix}\right)$, where $w_i=1-\ell_i^2\in(0,1)$ for the heavy pairs used below. On this block use the two coordinate vectors
+\begin{equation}\label{eq:normalized}
+ g_i^+=\frac{e_{p_i}+e_{q_i}}{\sqrt{2(1+w_i)}},\qquad
+ g_i^-=\frac{e_{p_i}-e_{q_i}}{\sqrt{2(1-w_i)}}.
+\end{equation}
+The resulting nonsingular congruence transforms the diagonal pair block to the identity. If only one endpoint is retained its coordinate is unchanged. For distinct pairs, the entry joining a difference coordinate $g_i^-$ to a sum or singleton coordinate of another pair $k$ is bounded in absolute value by $\sqrt2\ell_k|\langle u_i,u_k\rangle|$, by~\eqref{eq:cross} and the denominator $\sqrt2\ell_i$ in~\eqref{eq:normalized}. The difference-difference entry, when both pair blocks are complete, is exactly $\langle u_i,u_k\rangle$.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\linewidth]{figure-1.pdf}
+ \caption{Schematic of the rank-gain argument. One retains both endpoints of selected heavy pairs and one endpoint of every other pair. The normalized difference vectors of complete pairs provide additional coordinates. The diagram is a graph schematic, not a Euclidean realization.}
+ \label{fig:pairs}
+\end{figure}
+
+\section{Bounded average degree}
+We establish the first assertion of Theorem~\ref{th:gap}, with effective constants. Increasing $C$ if necessary, suppose $C\ge1$ and put
+\begin{equation}\label{eq:constantsC}
+ j=\lceil65536(C+1)^4\rceil,\quad \varepsilon=j^{-32},\quad
+ N_C=\left\lceil\left(\frac{\max\{C,8\}}{\varepsilon}\right)^4\right\rceil+1.
+\end{equation}
+Suppose that $n\ge N_C$, $d+1\le(1/2+\varepsilon)n$, and the average degree is at most $C$. Then the full ordered short weight is at most $Cn$. Apply Lemma~\ref{lem:matching} with $L=C$. Let $m$ be its number of heavy pairs and $u$ its error fraction. Write $\delta=j^{-1/2}$.
+
+Set $K_0=\lceil32C(C+1)\rceil$. Discard each heavy pair having at least one endpoint of degree greater than $K_0$ in the original short graph. At most $Cn/K_0$ pairs are discarded, and the remaining number $m'$ satisfies
+\[
+ m'\ge(1-u)n/2-Cn/K_0\ge n/4.
+\]
+The last inequality follows from $u\le C/j^2+66/j^4\le1/[32(C+1)]$ and $Cn/K_0\le n/[32(C+1)]$ with the chosen constants. All remaining endpoints have degree at most $K_0$.
+
+Join two retained pairs in a quotient graph if there is at least one cross short edge. This graph has at most $Cn/2$ edges. The elementary bound $\alpha(H)\ge |V(H)|^2/(2|E(H)|+|V(H)|)$ (obtainable by taking vertices that precede all their neighbors in a random ordering, and using Cauchy--Schwarz) gives an independent set $I$ of pairs with
+\[
+ |I|\ge\frac{(m')^2}{Cn+m'}\ge\frac{n}{16(C+1)}.
+\]
+Retain both endpoints from the pairs of $I$ and one arbitrary endpoint from every other retained pair. In the corresponding principal matrix of $B$ perform~\eqref{eq:normalized} on the complete pairs. Every diagonal entry becomes one. There are no cross entries between complete pair blocks because $I$ is independent in the quotient. A complete-pair-to-singleton block has at most one positive original entry, and the absolute values of its transformed entries are at most $\sqrt2\delta$ by~\eqref{eq:cross}; entries between singletons are at most $2\delta^2\le\sqrt2\delta$.
+
+Every row from a complete pair meets at most $2(K_0-1)$ singleton columns. Every singleton row meets at most $2(K_0-1)$ transformed columns, since each short edge to a complete pair contributes at most two new coordinates. We subtract one from $K_0$ to exclude the heavy edge itself. Since $K_0\le32(C+1)^2$, the chosen $j$ has $\delta\le1/(8K_0)$. Thus each off-diagonal absolute row sum is at most $2(K_0-1)\sqrt2\delta<1$. The transformed symmetric matrix is positive definite by strict diagonal dominance. Positive inertia is invariant under nonsingular congruence and cannot increase under principal restriction, so
+\[
+ \begin{split}
+ p(B)&\ge m'+|I|\\
+ &\ge\left(\frac12+\frac{1}{32(C+1)}-\frac u2\right)n
+ \ge\left(\frac12+\frac{1}{64(C+1)}\right)n.
+ \end{split}
+\]
+This contradicts $p(B)\le d+1\le(1/2+\varepsilon)n$. Consequently, for $n\ge N_C$ the average-degree bound implies $d+1>(1/2+\varepsilon)n$. In Theorem~\ref{th:gap} we may take $\eta_C=4\varepsilon/(1+2\varepsilon)$ with~\eqref{eq:constantsC}; configurations with $n<N_C$ are absorbed into the indicated additive constant.
+
+\section{Bounded Hall ratio and a linear-sized witness}
+Fix $K\ge1$ and take $j=j_K$, $\varepsilon=\varepsilon_K$, $L=L_K$ from~\eqref{eq:constantsK}. Suppose the hypotheses of Theorem~\ref{th:witness} hold. Assume for contradiction that every subset of at least $\varepsilon n$ vertices has an independent set of size at least $1/K$ times its order.
+
+First greedily remove independent sets of at least a $1/K$ fraction of the remaining vertices, stopping once at most $\varepsilon n$ vertices remain. This uses at most $L$ sets, since $(1-1/K)^L\le\exp(-L/K)$ for $K>1$, and the case $K=1$ is immediate. The union of the independent classes therefore contains at least $(1-\varepsilon)n$ vertices. To bound its total short weight, let $U,V$ be two distinct such classes of sizes $s,t$. Their principal blocks of $B$ are identities, because no short edges occur within a class. Test the conditional positive semidefiniteness~\eqref{eq:qform} with the vector $\mathbf1_U/s-\mathbf1_V/t$. It gives
+\begin{equation}\label{eq:classes}
+ 2\sum_{i\in U,\,k\in V}a_{ik}\le s+t.
+\end{equation}
+Summing~\eqref{eq:classes} over all unordered pairs of classes bounds the total ordered weight by $(L-1)n$. Lemma~\ref{lem:matching} therefore applies with $L$, and yields $m$ heavy pairs with lengths $\ell_i\le\delta=j^{-1/2}$ and with $2m\ge(1-u)n$. We use its retained matrix throughout the remainder of the proof.
+
+Orient the pairs arbitrarily as $(p_i,q_i)$. Apply the assumed independent-set bound first to the $p_i$ endpoints, and then to the corresponding $q_i$ endpoints. Both sets tested have at least $\varepsilon n$ elements, since $u<1/2$, as checked below, and $\varepsilon\le1/(4K)$. We obtain a set $I$ of pair indices, $|I|\ge m/K^2$, for which both $\{p_i:i\in I\}$ and $\{q_i:i\in I\}$ are independent in $G$. For distinct $i,k\in I$ the same-side short weights vanish. The alternating identity used in~\eqref{eq:cross}, now without the absolute value, gives
+\[
+ \langle u_i,u_k\rangle
+ =\frac{-a_{p_iq_k}-a_{q_ip_k}}{2\ell_i\ell_k}\le0.
+\]
+Let $D_I=(\langle u_i,u_k\rangle)_{i,k\in I}$. This is a positive semidefinite Gram matrix with diagonal one and nonpositive off-diagonal entries. Writing $D_I=I-M$, where $M$ is entrywise nonnegative and symmetric, positive semidefiniteness implies $\lambda_{\max}(M)\le1$. By Perron--Frobenius, every eigenvalue of $M$ has absolute value at most one. Hence $0\preceq D_I\preceq2I$. The corresponding frame operator $\sum_{i\in I}u_i u_i^{\mathsf T}$ also has operator norm at most two, since its nonzero eigenvalues are those of $D_I$. In particular, for every unit pair direction $u_k$,
+\begin{equation}\label{eq:frame}
+ \sum_{i\in I}|\langle u_i,u_k\rangle|^2\le2.
+\end{equation}
+Furthermore $D_I$ has at least $|I|/3$ eigenvalues at least $1/2$, by its trace $|I|$ and its eigenvalue upper bound two.
+
+Select both endpoints from each pair in $I$ and one endpoint from every other heavy pair. On the corresponding principal submatrix apply the exact congruence~\eqref{eq:normalized}. Order the $m$ sum or singleton coordinates first, then the $|I|$ difference coordinates. The transformed symmetric matrix has the form
+\[
+ B_*=\begin{pmatrix}I_m+E&F^{\mathsf T}\\F&D_I\end{pmatrix}.
+\]
+The difference block is exactly $D_I$ by the Euclidean alternating identity. The block $E$ has zero diagonal. Each sum or singleton coordinate vector has Euclidean norm at most one in its original block, so the square of a transformed cross entry between two such coordinates is bounded by the sum of squared entries of that original cross block. By Lemma~\ref{lem:matching},
+\[
+ \|E\|_{\mathrm F}^2\le(\varepsilon+u+2/j)n.
+\]
+The same-pair entries of $F$ are zero. For different pairs, the cross bound following~\eqref{eq:normalized} and~\eqref{eq:frame} imply
+\[
+ \|F\|_{\mathrm F}^2\le2\delta^2\sum_{k=1}^m\sum_{i\in I}|\langle u_i,u_k\rangle|^2
+ \le4\delta^2 m\le2n/j.
+\]
+Thus $B_*$ differs from $\operatorname{diag}(I_m,D_I)$ in squared Frobenius norm at most $v n$, where $v=\varepsilon+u+6/j$. The reference matrix has at least $m+|I|/3$ eigenvalues at least $1/2$. By the Hoffman--Wielandt inequality for the ordered eigenvalues of real symmetric matrices~\cite{HW}, each such eigenvalue for which the corresponding eigenvalue of $B_*$ is nonpositive costs at least $1/4$ in squared error. Therefore at most $4vn$ such crossings can occur. Positive inertia after selection and congruence satisfies
+\begin{equation}\label{eq:gain}
+ \begin{split}
+ \frac{p(B)}n&\ge\frac{m+|I|/3}n-4v\\
+ &\ge\frac12+\frac1{6K^2}-\frac{14}3u-\frac{24}j-4\varepsilon.
+ \end{split}
+\end{equation}
+The estimate uses $m\ge(1-u)n/2$, $|I|\ge m/K^2$ and $K\ge1$.
+
+For completeness, the constants give the required strict gain. Since $\log j\le\sqrt j$, we have $L\le32K\sqrt j+2$, and by~\eqref{eq:u},
+\[
+ u\le \frac{32K}{j^{3/2}}+\frac2{j^2}+\frac{66}{j^4}<\frac{1}{4096K^2}.
+\]
+Indeed $j\ge4096(K+1)^3\ge4096K^2$, so the first term is at most $1/(8192K^2)$ and the other terms are strictly smaller than $1/(8192K^2)$ in sum. This justifies $u<1/2$ used above. Moreover
+\[
+ \frac{14}3u+\frac{24}j+4\varepsilon<\frac{1}{24K^2},
+\]
+using $\varepsilon\le1/j$ and the same lower bound on $j$. Inequality~\eqref{eq:gain} yields $p(B)/n>1/2+1/(8K^2)>1/2+\varepsilon$, contradicting~\eqref{eq:near} and $p(B)\le d+1$. This proves Theorem~\ref{th:witness}.
+
+If $\rho(G)\le K$, the subset asserted in that theorem cannot exist. Hence for $n\ge N_K$ we must have $d+1>(1/2+\varepsilon_K)n$, proving the second assertion of Theorem~\ref{th:gap} with $\eta'_K=4\varepsilon_K/(1+2\varepsilon_K)$. Corollary~\ref{cor:sequence} follows immediately from the two fixed-parameter bounds and Theorem~\ref{th:witness}.
+
+\section{Remarks}
+The two structural restrictions arise from the same weighted-matching estimate but different final steps. The degree hypothesis permits a large independent family of pairs in the quotient graph, leading to strict diagonal dominance. Under a Hall-ratio hypothesis, the same statement need not hold for the quotient graph. Instead, we choose pairs with independent sets of endpoints on both sides; the resulting nonpositive correlations give a bounded frame operator and a Frobenius-norm rank gain. In particular the hypothesis is not a bound on the number of nonzero entries of the short-distance matrix. Both conclusions apply without cosphericity or equal short lengths. Neither gives an absolute gap below $2d$ for all almost-equidistant diameter sets, and the constants are not intended to compete with the sharper estimates for particular short-graph classes.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{BL}
+K.~Bezdek and Z.~L\'angi, \href{https://doi.org/10.1016/j.disc.2021.112700}{On $k$-diametral point configurations in Minkowski spaces}, \emph{Discrete Math.} \textbf{345} (2022), 112700.
+\bibitem{Poly}
+A.~Polyanskii, \href{https://arxiv.org/abs/1708.02039v3}{On almost-equidistant sets---II}, \emph{Electron. J. Combin.} \textbf{26} (2019), P2.14.
+\bibitem{Yi}
+H.~Yi, \href{https://doi.org/10.5281/zenodo.23567486}{The $3$-diametral number of Euclidean $d$-space is $2d+2$}, Zenodo (2026).
+\bibitem{YiBG}
+H.~Yi, B.~Bu and K.~Gill, \href{https://doi.org/10.5281/zenodo.23661262}{Almost-equidistant sets and triangle-free graphs}, Zenodo (2026).
+\bibitem{SchubrP}
+S.~Schubr, \href{https://research.luminaryoddities.org/LO-2026-0680/v/2}{Pentagon blocks in almost-equidistant diameter sets}, Luminary Research Archive LO-2026-0680/v2 (2026).
+\bibitem{SchubrH}
+S.~Schubr, \href{https://research.luminaryoddities.org/LO-2026-0686/v/3}{Hoffman--Singleton blocks for almost-equidistant diameter sets}, Luminary Research Archive LO-2026-0686/v3 (2026).
+\bibitem{DOMW}
+Z.~Dvo\v r\'ak, P.~Ossona de Mendez and H.~Wu, \href{https://doi.org/10.1007/s00493-020-4223-9}{1-subdivisions, the fractional chromatic number and the Hall ratio}, \emph{Combinatorica} \textbf{40} (2020), 759--774.
+\bibitem{DHY}
+J.~Davies, M.~Hatzel and L.~Yepremyan, \href{https://arxiv.org/abs/2612.18967v1}{Graphs with large fractional chromatic number and tiny Hall ratio}, arXiv:2612.18967v1 (2026).
+\bibitem{Deaett}
+L.~Deaett, \href{https://doi.org/10.1016/j.laa.2010.11.052}{The minimum semidefinite rank of a triangle-free graph}, \emph{Linear Algebra Appl.} \textbf{434} (2011), 1945--1955.
+\bibitem{LuWuZhou}
+Y.~Lu, Q.~Wu and Q.~Zhou, \href{https://arxiv.org/abs/2610.22902v1}{Triangle-free Rank--Ramsey graphs from ordered incidence lifts}, arXiv:2610.22902v1 (2026).
+\bibitem{HW}
+A.~J.~Hoffman and H.~W.~Wielandt, \href{https://doi.org/10.1215/S0012-7094-53-02004-3}{The variation of the spectrum of a normal matrix}, \emph{Duke Math. J.} \textbf{20} (1953), 37--39.
+\bibitem{OCG}
+A.~Tolmachev, \href{https://opencombgeo.github.io/preprints/two-term-bound-and-stability-for-almost-equidistant-sets.pdf}{A two-term bound and stability for almost-equidistant sets}, OpenCombGeo, 27 December 2026.
+\end{thebibliography}
+\end{document}
