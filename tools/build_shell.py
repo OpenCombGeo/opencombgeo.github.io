@@ -22,9 +22,8 @@ PAGES={'':'Home','results':'Results','preprints':'Preprints','library':'Library'
 TOPIC_REGISTRY=json.loads((ROOT/'tools/topic_registry.json').read_text(encoding='utf-8'))
 TOPIC_ROWS=TOPIC_REGISTRY['topics']
 AREAS=[row['id'] for row in TOPIC_ROWS]
-PRIMARY_AREAS=[row['id'] for row in TOPIC_ROWS if row.get('kind')=='area']
-TAGS=[row['id'] for row in TOPIC_ROWS if row.get('kind')=='tag']
-if TOPIC_REGISTRY.get('schema')!=2 or len(AREAS)!=len(set(AREAS)) or len(PRIMARY_AREAS)+len(TAGS)!=len(AREAS) or any(not isinstance(x,str) or not x.strip() for x in AREAS):raise ValueError('Invalid topic registry')
+PRIMARY_AREAS=AREAS
+if TOPIC_REGISTRY.get('schema')!=2 or len(AREAS)!=len(set(AREAS)) or any(row.get('kind')!='area' for row in TOPIC_ROWS) or any(not isinstance(x,str) or not x.strip() for x in AREAS):raise ValueError('Invalid topic registry')
 PRIMARY_OVERRIDES=TOPIC_REGISTRY.get('primary_overrides',{})
 ADDITIONAL_MEMBERSHIPS=TOPIC_REGISTRY.get('additional_memberships',{})
 QUERY_ALIASES=TOPIC_REGISTRY.get('query_aliases',{})
@@ -219,8 +218,7 @@ def home():
 def controls(topic_buttons=False,route='results'):
     opt=''.join(f'<option value="{e(ar)}">{e(area_label(ar))}</option>'for ar in AREAS if ar in members)
     def topic_button(ar):return f'<button type="button" data-topic="{e(ar)}" aria-pressed="{str(not ar).lower()}">{e(area_label(ar) if ar else "All topics")}</button>'
-    tabs=('<div class="tabs main-topic-tabs" aria-label="Filter by topic">'+''.join(topic_button(ar) for ar in ['']+[ar for ar in PRIMARY_AREAS if ar in members])+'</div>') if topic_buttons else ''
-    if topic_buttons and any(ar in members for ar in TAGS):tabs+='<div class="tabs subtopic-tabs" aria-label="Filter by subtopic"><span class="quiet">Subtopics:</span>'+''.join(topic_button(ar) for ar in TAGS if ar in members)+'</div>'
+    tabs=('<div class="tabs" aria-label="Filter by topic">'+''.join(topic_button(ar) for ar in ['']+[ar for ar in PRIMARY_AREAS if ar in members])+'</div>') if topic_buttons else ''
     query='<div><label for="query">Search</label><input id="query" type="search" placeholder="Title, topic, or keyword" autocomplete="off"></div>'
     area=f'<div{" hidden" if route=="results" else ""}><label for="area">Topic</label><select id="area" data-aliases="{e(json.dumps(QUERY_ALIASES,ensure_ascii=False,separators=(chr(44),chr(58))))}"><option value="">All topics</option>{opt}</select></div>'
     if route=='results':
