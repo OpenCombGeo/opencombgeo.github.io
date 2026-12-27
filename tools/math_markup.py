@@ -74,6 +74,7 @@ class Parser:
             sign=self.pop().s;return row([mo(sign),self.base()])
         b=self.pop()
         if b.k=='num':return mn(b.s)
+        if b.s=='*':return mo(b.s)
         if b.k=='latin' or math_letter(b.s):return mi(b.s)
         raise ParseError('Unsupported script atom '+b.s)
     def base(self):

@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{mathtools}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\area}{\operatorname{area}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The exact asymptotic minimum area of convex lattice polygons}
+\author{Alexander Tolmachev}
+\date{27 December 2026}
+\hypersetup{pdftitle={The exact asymptotic minimum area of convex lattice polygons},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $A(n)$ be the minimum area of a strictly convex lattice polygon with $n$ vertices. B\'ar\'any and Tokushige proved in 2004 that $\lim A(n)/n^3$ exists and reduced its determination to a family of constrained cubic minimization problems. Their computations suggested that the minimum is attained by a sequence with fifteen positive widths, with value approximately $0.0185067386955$. We prove this conjectured minimum and give an exact algebraic specification of the limit. The central step is a projective change of variables that turns the family of cubic problems into a scalar dual maximization over a piecewise-linear function. An explicit analytic estimate handles its infinite tail, and a finite exact arithmetic certificate establishes the global maximum. A rational interval calculation isolating the maximizing root also verifies that the relaxed optimizer satisfies all the constraints of the original cubic problem.
+\end{abstract}
+\noindent\textbf{Keywords:} convex lattice polygon, minimum area, primitive lattice vectors, scalar duality.\\
+\textbf{MSC 2020:} 52B20, 52C05, 11H06.
+
+\section{Introduction}
+
+A convex lattice $n$-gon is a strictly convex polygon with $n$ vertices in the integer lattice $\Z^2$. We denote its smallest possible area by $A(n)$. The classical results on convex lattice polygons give the correct order $A(n)=\Theta(n^3)$; see Andrews \cite{Andrews} and the survey of B\'ar\'any \cite{Survey}. B\'ar\'any and Tokushige \cite{BT} proved the existence of the limit
+\[
+ L=\lim_{n\to\infty}\frac{A(n)}{n^3}
+\]
+and obtained a finite-dimensional variational characterization. They reduced the problem to minimizing an explicit cubic function over certain decreasing concave sequences, one for each integer width parameter. Their computations gave the candidate $0.0185067386955\ldots$ at width parameter fifteen, slightly below the value $1/54$ arising from the round primitive-vector construction. Their proof did not certify the minimum among all width parameters. Determining it was subsequently recorded as Open Problem 5 in B\'ar\'any's survey \cite[Section 9]{Survey}.
+
+We solve this problem, with an exact algebraic formula and a rigorous global certificate. Our main contribution is not a new numerical approximation of the constant, which was already remarkably accurately identified in \cite{BT}, but a reduction of the entire family of problems to one scalar function. We obtain a lower bound through a duality argument, and then show that its optimizer is attainable in the original problem. The scalar function has an explicit estimate at both ends of its domain; on the remaining interval, an exact arithmetic calculation on a prescribed grid suffices for global certification. Recent work of Har-Peled and Craciun \cite{HC} gives certified finite values of $A(n)$ up to $n=511$ by a different algorithm; we do not address exact finite-$n$ values.
+
+\section{The limit constant}
+
+Let $\varphi(k)$ denote Euler's totient function and define
+\begin{equation}\label{eq:arithmetic}
+ S_k=\sum_{i=1}^k\varphi(i),\quad
+ T_k=\sum_{i=1}^k i\varphi(i),\quad
+ D_k=S_k-\frac{T_k}{k+1},\qquad D_0=0.
+\end{equation}
+For $16/417<\lambda<1/23$, put
+\[
+ z_0=1,\qquad z_k=\sqrt{1-\lambda D_k}\ (1\le k\le14),
+ \qquad z_{15}=0
+\]
+and define the algebraic functions
+\begin{equation}\label{eq:IJ15}
+ \begin{split}
+ I(\lambda)&=\sum_{k=1}^{15}\frac{z_{k-1}-z_k}{T_k}
+ \left(1-\frac{z_{k-1}^2+z_{k-1}z_k+z_k^2}{3}\right),\\
+ J(\lambda)&=\sum_{k=1}^{15}\frac{S_k}{T_k}(z_{k-1}-z_k).
+ \end{split}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+There is a unique root $\lambda_*$ of
+\begin{equation}\label{eq:root}
+ 3I(\lambda)-\lambda J(\lambda)=0
+\end{equation}
+in the rational interval $(0.0404892,0.0404893)$. The limit of B\'ar\'any and Tokushige is
+\begin{equation}\label{eq:value}
+ L=\frac{I(\lambda_*)}{32J(\lambda_*)^3}
+   =\frac{1}{216P_*^2},\qquad
+ P_*=\frac{\lambda_*J(\lambda_*)-I(\lambda_*)}{\lambda_*^{3/2}}.
+\end{equation}
+In particular,
+\[
+ 0.0185067386955<L<0.0185067386956.
+\]
+The minimum in their variational characterization is attained by a special sequence with fifteen positive widths.
+\end{theorem}
+
+For perspective, $\lambda_*=0.040489232428824413\ldots$ and $L=0.018506738695518773\ldots$. The latter agrees with the width-fifteen approximation in \cite[p.~183]{BT}. The formula \eqref{eq:value}, with the root isolated as in the theorem, specifies the constant independently of numerical precision.
+
+\section{The cubic problem in projective coordinates}
+
+We recall the exact reduction in \cite[Theorem 3]{BT}. For each integer $b\ge1$ a special sequence is a nonnegative vector $x=(x_1,\ldots,x_b)$ satisfying
+\[
+ x_1\ge\cdots\ge x_b\ge0,\qquad
+ 2x_i\ge x_{i-1}+x_{i+1}\quad (2\le i<b).
+\]
+Their result states that
+\begin{equation}\label{eq:BT}
+ L=\min_{1\le b\le 10^{10}} M(b),
+\end{equation}
+where $M(b)$ is the minimum of a homogeneous cubic $F(x)$ over special sequences with $N(x)=1$, and
+\[
+ N(x)=4\sum_{i=1}^b\frac{\varphi(i)}{i}x_i.
+\]
+Thus $M(b)$ is also the minimum of $F(x)/N(x)^3$ over nonzero special sequences. We express the cubic by the determinant integral that underlies their construction:
+\begin{equation}\label{eq:det}
+ F(x)=\frac12\sum_{i,j=1}^b\frac{\varphi(i)\varphi(j)}{ij}
+ \int_{-x_i}^{x_i}\int_{-x_j}^{x_j}|iv-ju|\,dv\,du.
+\end{equation}
+Indeed, for fixed $i>0$ the primitive lattice vectors on the row of height $i$ have density $\varphi(i)/i$, and the negative heights contribute by central symmetry. Under horizontal stretching by a factor $a$ the primitive count is $aN(x)+O_b(1)$ and the determinant sum is $a^3F(x)+O_b(a^2)$. The horizontal row has only two primitive vectors and does not affect the limit. The prefactor in \eqref{eq:det} follows from the factor $1/8$ in the ordered determinant sum for a centrally symmetric polygon and the four choices of signs for positive row representatives; see \cite[Section 6]{BT}.
+
+For a direct check of the cubic coefficients, if $i\ge j$ then $j|u|\le ix_j$, and the double integral equals
+\[
+ 2ix_ix_j^2+\frac{2j^2}{3i}x_i^3.
+\]
+Substitution in \eqref{eq:det} gives the cubic in \cite{BT}. No extra relaxation has been made yet.
+
+Set $s_i=x_i/i$, so $s_1\ge s_2\ge\cdots\ge s_b$. Define
+\[
+ k(q)=\max\{i:q\le s_i\},\qquad q\ge0,
+\]
+with value zero beyond the set of slopes. Put $S_0=T_0=0$. Changing to the projective coordinates $t=u/i$ and $t'=v/j$ gives
+\[
+ N=4\int_0^\infty S_{k(q)}\,dq,\qquad
+ F=\frac12\int_{\R}\int_{\R}|t-t'|\,d\mu(t)\,d\mu(t'),
+\]
+where $\mu$ is the even measure with density $T_{k(|t|)}$. In the second equation the factors $ij$ in the determinant account for the difference between $S_k$ and $T_k$.
+
+Let
+\[
+ R(q)=\int_q^\infty T_{k(w)}\,dw,\qquad R=R(0)>0.
+\]
+The total mass of $\mu$ is $2R$. The identity expressing an absolute difference by integrating the mass on opposite sides of a threshold gives
+\[
+ F=2\int_0^\infty R(q)(2R-R(q))\,dq.
+\]
+Now use the normalized tail $r=R(q)/R$ as the independent variable. On each interval with active index $k$, we have $dq=-R\,dr/T_k$. Define $w(r)=r(2-r)$ and write
+\begin{equation}\label{eq:IJ}
+ I=\int_0^1\frac{w(r)}{T_{k(r)}}\,dr,\qquad
+ J=\int_0^1\frac{S_{k(r)}}{T_{k(r)}}\,dr .
+\end{equation}
+Here the active index is nondecreasing as a function of $r$; it increases as $q$ decreases. We obtain the simple ratio
+\begin{equation}\label{eq:ratio}
+ F=2R^3 I,\quad N=4RJ,\qquad
+ \frac{F}{N^3}=\frac{I}{32J^3}.
+\end{equation}
+As a check, for $b=1$ the ratio equals $1/48$, in agreement with \cite{BT}.
+
+\section{A scalar dual problem}
+
+We temporarily relax the constraints on $k(r)$, allowing any measurable choice of positive integer. For $\lambda>0$ set
+\[
+ E(\lambda)=\int_0^1
+ \min_{k\ge1}\left(\frac{w(r)}{T_k}-\lambda\frac{S_k}{T_k}\right)dr.
+\]
+Then every original special sequence satisfies $I-\lambda J\ge E(\lambda)$. The minimum here has an explicit structure. Set
+\[
+ \ell_k(x)=\frac{x-S_k}{T_k}.
+\]
+The lines $\ell_k$ and $\ell_{k+1}$ meet at $x=D_k$. By \eqref{eq:arithmetic},
+\begin{equation}\label{eq:Ddiff}
+ D_k-D_{k-1}=\frac{T_k}{k(k+1)}>0.
+\end{equation}
+Also $D_k\to\infty$, since $\varphi(i)\ge1$ gives $D_k\ge k/2$. The slopes $1/T_k$ decrease strictly, and the crossings are strictly ordered. Hence the lower envelope equals $\ell_k$ on $[D_{k-1},D_k]$. Its negative, denoted $g(x)=-\min_k\ell_k(x)$ for $x\ge0$, is the continuous piecewise-linear interpolation through the points
+\[
+ \left(D_k,\frac1{k+1}\right),\qquad k=0,1,\ldots .
+\]
+In particular $g(0)=1$, and $g$ is positive and decreasing.
+
+Define
+\begin{equation}\label{eq:P}
+ P(\lambda)=-\frac{E(\lambda)}{\lambda^{3/2}},\qquad
+ P_{\max}=\sup_{\lambda>0} P(\lambda).
+\end{equation}
+Using $w(r)=1-(1-r)^2$ gives the scalar integral
+\begin{equation}\label{eq:scalar}
+ P(\lambda)=t\int_0^1g(t^2(1-z^2))\,dz
+ =\frac{t}{2}\int_0^1\frac{g(t^2u)}{\sqrt{1-u}}\,du,\qquad
+ t=\lambda^{-1/2}.
+\end{equation}
+We will prove below that $P_{\max}$ is finite and attained at $\lambda_*$ of Theorem~\ref{thm:main}. For any such bound on $P$,
+\[
+ I\ge\lambda J-P_{\max}\lambda^{3/2}.
+\]
+Maximization of the right-hand side at
+$\sqrt{\lambda}=2J/(3P_{\max})$ gives
+\begin{equation}\label{eq:dualbound}
+ \frac{I}{32J^3}\ge\frac{1}{216P_{\max}^2}.
+\end{equation}
+This holds for every special sequence in every width, not just those in \eqref{eq:BT}. Equality requires checking the previously relaxed constraints.
+
+The optimal pointwise index at any $\lambda$ increases with $r$. If $b$ is the least integer such that $\lambda D_b\ge1$, its breakpoints are
+\begin{equation}\label{eq:breaks}
+ r_0=0,\quad r_k=1-\sqrt{1-\lambda D_k}\ (1\le k<b),\quad r_b=1.
+\end{equation}
+Thus the width is determined by one scalar parameter, with no multidimensional optimization remaining in the lower bound.
+
+\section{An analytic bound outside a compact interval}
+
+When $\lambda\ge2=1/D_1$, only $g(x)=1-x$ is relevant in \eqref{eq:scalar}. It follows that
+\[
+ P(\lambda)=\lambda^{-1/2}-\frac23\lambda^{-3/2}
+ \le\frac{\sqrt2}{3}<\frac12.
+\]
+To handle small $\lambda$, we use a smoothed totient sum.
+
+\begin{lemma}\label{lem:totient}
+For $k\ge0$,
+\begin{equation}\label{eq:totient}
+ \left|D_k-\frac{(k+1)^2}{\pi^2}\right|\le\frac{k+1}{3}.
+\end{equation}
+Consequently for $t\ge4$,
+\begin{equation}\label{eq:tail}
+ P(t^{-2})\le\frac12+\frac{3+(2/3)\log t}{t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $n=k+1$. The M\"obius inversion formula for the totient function, with $\mu_{\mathrm{M}}$ denoting the M\"obius function, yields
+\[
+ D_k=\sum_{i=1}^{n}\varphi(i)\left(1-\frac{i}{n}\right)
+ =\sum_{d=1}^n\mu_{\mathrm{M}}(d)
+  \sum_{m\le n/d}m\left(1-\frac{md}{n}\right).
+\]
+For a real $v\ge1$ and fractional part $f=v-\lfloor v\rfloor$, direct summation gives
+\[
+ \sum_{m\le v}m(1-m/v)
+ =\frac{v^2}{6}-\frac16+
+ f(1-f)\left(\frac12+\frac{1-2f}{6v}\right).
+\]
+The error from $v^2/6$ lies between $-1/6$ and zero. The sum of the errors in the previous expression for $D_k$ is at most $n/6$ in absolute value. Extending the leading sum of $\mu_{\mathrm{M}}(d)/d^2$ to infinity introduces at most $n/6$ more error. Since the full sum is $1/\zeta(2)=6/\pi^2$, this proves \eqref{eq:totient}.
+
+For $x\in[D_{k-1},D_k]$ we have $g(x)\le1/k$. By \eqref{eq:totient},
+\[
+ \pi\sqrt{x}\le\sqrt{(k+1)^2+\frac{\pi^2}{3}(k+1)}
+ \le k+1+\frac{\pi^2}{6}<k+3 .
+\]
+If $x\ge4$ then $\pi\sqrt{x}>6$, and hence
+\[
+ g(x)\le\frac1{\pi\sqrt{x}-3}
+ \le\frac1{\pi\sqrt{x}}+\frac6{\pi^2x}.
+\]
+For other $x$ use $g(x)\le1$. In the last integral in \eqref{eq:scalar}, set $a=4/t^2$. The part $u\le a$ contributes at most $3/t$. The contribution of the first term of the upper bound for $u\ge a$ is at most $1/2$, by the beta integral. The second term contributes at most
+\[
+ \frac3{\pi^2t}\int_a^1\frac{du}{u\sqrt{1-u}}
+ \le\frac3{\pi^2t}\log\frac4a
+ =\frac{6\log t}{\pi^2t}<\frac{(2/3)\log t}{t}.
+\]
+Summing proves \eqref{eq:tail}.
+\end{proof}
+
+For $t\ge10^5$, the right-hand side in \eqref{eq:tail} is decreasing and less than $0.50011$ (use $\log(10^5)<12$). This handles $\lambda\le2^{-34}$, leaving the compact interval $[2^{-34},2]$.
+
+\section{The finite scalar certificate}
+
+We first prove that throughout the compact interval, outside the width-fifteen interval
+\[
+ [1/D_{15},1/D_{14}]=[16/417,1/23],
+\]
+the value of $P$ is less than $0.500153$. This will make it sufficient to optimize only in width fifteen.
+
+The grid consists of the rational points
+\begin{equation}\label{eq:grid}
+ \lambda=\frac{128+j}{128}\,2^e,\qquad
+ -34\le e\le0,\quad 0\le j\le128,
+\end{equation}
+with both integers $e,j$, together with the two width-fifteen boundaries. Duplicate values are removed. Grid points inside the open width-fifteen interval are not needed. Exactly $4462$ points remain to be tested.
+
+\begin{lemma}\label{lem:grid}
+At every tested grid point, $P(\lambda)<0.500150$.
+\end{lemma}
+\begin{proof}
+This finite inequality is verified by the accompanying certificate. We give its formulae and arithmetic conditions so that the verification does not rely on an optimization routine or an unverified plot.
+
+For rational $\lambda=p/q$, first determine the least $b$ with $\lambda D_b\ge1$, using exact integer comparison. Put $z_0=1$, $z_k=\sqrt{1-\lambda D_k}$ for $k<b$, and $z_b=0$. On $[z_k,z_{k-1}]$, the integrand in the first integral of \eqref{eq:scalar} is $g(t^2(1-z^2))=(S_k-t^2(1-z^2))/T_k$. For $k<b$, the length of this interval is, by \eqref{eq:Ddiff},
+\[
+ \Delta z_k=\frac{\lambda T_k}{k(k+1)(z_{k-1}+z_k)} .
+\]
+The average value of the integrand on it equals
+\begin{equation}\label{eq:avg}
+ \frac1{k+1}+\frac{z_{k-1}+2z_k}{3k(k+1)(z_{k-1}+z_k)} .
+\end{equation}
+For the terminal interval $k=b$, the length is $z_{b-1}$, and the average equals
+\begin{equation}\label{eq:terminal}
+ \frac{S_b-\lambda^{-1}}{T_b}+\frac{z_{b-1}^2}{3\lambda T_b}.
+\end{equation}
+All these expressions are positive. Multiplying the average values by their interval lengths and $t=\lambda^{-1/2}$ and adding gives $P(\lambda)$ exactly. The length formula uses the difference of the squared endpoints to avoid subtracting two nearly equal square roots.
+
+The primary certificate \texttt{certificate/envelope\_integer.cpp} computes Euler totients and the integer sums in \eqref{eq:arithmetic} up to $500000$. All active indices are verified to be in this range. Writing $N_k=(k+1)S_k-T_k$, the radicands for the nonterminal square roots have exact numerators $q(k+1)-pN_k$ and denominators $q(k+1)$. The terminal constant has exact positive numerator $pS_b-q$. These integer data and all cross-products fit in the stated 64-bit and 128-bit types.
+
+The primary certificate uses exact integer arithmetic for all decisions. Square roots of positive rationals are enclosed in intervals
+\[
+ [m/B,(m+1)/B],\qquad B=2^{48},
+\]
+where the inequality $m^2q\le B^2p<(m+1)^2q$ is verified exactly for the radicand $p/q$. A floating-point starting guess for $m$ is corrected and checked by integer inequalities; its accuracy is not assumed.
+
+Combining the length formula and \eqref{eq:avg}, the nonterminal contribution to $P(\lambda)$ has the positive expression
+\[
+ \frac{\sqrt\lambda\,T_k
+ \bigl(3k(z_{k-1}+z_k)+z_{k-1}+2z_k\bigr)}
+ {3k^2(k+1)^2(z_{k-1}+z_k)^2}.
+\]
+It is bounded above by taking upper numerator bounds and lower denominator bounds. For the terminal contribution we likewise bound the two positive factors $z_{b-1}/\sqrt\lambda$ and \eqref{eq:terminal}. All arithmetic in these upper bounds is rational, implemented by exact integers with GMP. Each contribution is rounded upwards to a multiple of $2^{-50}$, and the resulting integers are summed. The rounding therefore only increases the integral. The largest certified upper bound is exactly
+\[
+ \frac{563114645254898}{1125899906842624}<0.500150,
+\]
+at $\lambda=183/4096$. The rational comparison is implemented by integer cross-multiplication; all $4462$ comparisons succeed.
+
+A separate implementation, \texttt{certificate/envelope\_interval.cpp}, uses outward-rounded IEEE binary64 intervals for the same positive formulae \eqref{eq:avg}--\eqref{eq:terminal}. Its largest returned upper bound is $0.50014627573248238$, at the same parameter. Both implementations verify the grid and the active indices by exact integer comparisons. The secondary executable checks the IEEE format and round-to-nearest mode, and is compiled without fast-math or fused multiply-add contraction. Compilation commands and expected outputs are provided in the README. The three checker sources and instructions are supplied in the \href{https://opencombgeo.github.io/verification/minimum-area-lattice-polygons-asymptotic.zip}{verification archive}.
+This proves the finite inequality.
+\end{proof}
+
+It remains to justify the interpolation between these tested points. The function $-E(\lambda)$ is convex, because $E$ is an integral of minima of affine functions. For adjacent retained grid points $a,b$ outside the width-fifteen interval we have $b/a\le129/128$. Lemma~\ref{lem:grid} bounds $-E$ at the endpoints by $p_0\lambda^{3/2}$ with $p_0=0.500150$. Convexity bounds $-E$ on $[a,b]$ by the chord of these endpoint values. The linear interpolation error of $x^{3/2}$ on $[a,b]$ is bounded above by $3(b-a)^2/(32\sqrt a)$, using its second derivative. Dividing by $\lambda^{3/2}\ge a^{3/2}$ gives
+\[
+ P(\lambda)\le p_0\left(1+\frac{3}{32\cdot128^2}\right)<0.500153 .
+\]
+This covers all remaining intervals because the width-fifteen boundaries were inserted explicitly. Together with Lemma~\ref{lem:totient} and the large-$\lambda$ formula, we have proved the desired global bound outside width fifteen.
+
+\section{The maximizing root and feasibility}
+
+Within the open width-fifteen interval, the integrals of the pointwise optimal index in \eqref{eq:IJ} are exactly the functions in \eqref{eq:IJ15}. At a breakpoint the costs of neighboring indices agree. Differentiating $E=I-\lambda J$ therefore gives $E'=-J$, or $I'=\lambda J'$, and
+\[
+ P'(\lambda)=\frac{3I(\lambda)-\lambda J(\lambda)}{2\lambda^{5/2}}.
+\]
+Set $G(\lambda)=3I(\lambda)-\lambda J(\lambda)$. If $c_k=S_k/T_k$, then from \eqref{eq:breaks},
+\[
+ J=c_{15}+\sum_{k=1}^{14}(c_k-c_{k+1})r_k .
+\]
+The sequence $c_k$ decreases strictly, since its reciprocal is the weighted mean of the positive row indices. Each $r_k'$ and $r_k''$ is positive. Consequently $J',J''>0$, and
+\[
+ G''=J'+2\lambda J''>0 .
+\]
+
+The rational interval certificate \texttt{certificate/width15\_exact.py} checks that $G$ is positive at the lower endpoint $16/417$, at $0.0404892$, and at $0.04347$, and negative at $0.0404893$. All square roots there are enclosed using integer square roots of rational numbers at a fixed decimal scale. Strict convexity of $G$ implies that it has exactly two zeros in the open interval, with the first in $(0.0404892,0.0404893)$. The first zero is a local maximum of $P$, and the second is a local minimum. Moreover the certificate gives
+\[
+ P(0.0404892363)>0.5001591 .
+\]
+Both boundaries have $P<0.500153$ by Lemma~\ref{lem:grid}. Hence the first zero is the unique global maximum, and $P_{\max}=P_*$ as defined in \eqref{eq:value}. Rational bisection and square-root enclosures give the stated numerical interval for $1/(216P_*^2)$.
+
+We now restore the constraints that the scalar lower bound relaxed. At $\lambda=\lambda_*$ define
+\begin{equation}\label{eq:widths}
+ u_k=\frac{z_{k-1}-z_k}{T_k},\qquad
+ x_i=i\sum_{k=i}^{15}u_k,\quad 1\le i\le15 .
+\end{equation}
+These equations invert the tail transformation of Section 3 with $R=1$. The same rational interval certificate proves that all these $x_i$ are positive, strictly decrease, and satisfy strict concavity,
+\[
+ 2x_i>x_{i-1}+x_{i+1}\quad (2\le i\le14).
+\]
+For illustration, the first and last widths before normalization are approximately $0.0202446162$ and $0.0053509743$. Thus the vector is a special sequence in the original variational problem; dividing all its entries by $N$ normalizes it without changing $F/N^3$. Its slope endpoints $x_i/i$ reproduce the optimal pointwise index at $\lambda_*$, as shown in Figure~\ref{fig:profile}.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\textwidth]{figure-1.pdf}
+ \caption{The width-fifteen optimizer (left, horizontal scale divided by $x_1$) and the scalar objective near its maximum (right). The curves and displayed numerical values are illustrative; the proof uses the interval certificates and exact equations.}
+ \label{fig:profile}
+\end{figure}
+
+Finally, at the root $3I=\lambda_*J$, we have $E=-2I$, whence
+\[
+ P_*=\frac{2I}{\lambda_*^{3/2}}
+     =\frac{2J}{3\sqrt{\lambda_*}}.
+\]
+Therefore $\lambda_*$ is also exactly the maximizing parameter in the dual inequality \eqref{eq:dualbound}. Equality is attained there by the special sequence \eqref{eq:widths}, and its value is
+\[
+ M(15)=\frac{I(\lambda_*)}{32J(\lambda_*)^3}
+      =\frac{1}{216P_*^2}.
+\]
+Every other $M(b)$ is at least this value by the same dual lower bound, including widths beyond the finite range in \eqref{eq:BT}. Applying \eqref{eq:BT} completes the proof of Theorem~\ref{thm:main}.
+
+\section{Concluding remarks}
+
+The determination of the limit uses the width-independent scalar envelope rather than exhaustive minimization of the many constrained cubics in the original reduction. The certificate is finite and short: it verifies endpoint intervals for a one-dimensional function, and isolates one algebraic root together with the shape constraints of its optimizer. We have not proved a classification of all finite polygons with minimum area or the uniqueness of their limiting shapes. Those questions are distinct from the exact identification of the asymptotic constant.
+
+\OCGAIusage
+OpenAI's GPT-6.2 Astra (December 2026) assisted in developing and independently checking the proofs, verifying the certificates, literature comparison, and language editing. The author is responsible for the mathematical results.
+
+\begin{thebibliography}{9}
+\bibitem{Andrews}
+G. E. Andrews, A lower bound for the volumes of strictly convex bodies with many boundary points,
+\emph{Trans. Amer. Math. Soc.} 106 (1963), 270--279.
+\href{https://doi.org/10.1090/S0002-9947-1963-0143105-7}{DOI}.
+\bibitem{Survey}
+I. B\'ar\'any, Extremal problems for convex lattice polytopes: a survey,
+in \emph{Surveys on Discrete and Computational Geometry},
+Contemp. Math. 453 (2008), 87--103.
+\href{https://www.renyi.hu/~barany/cikkek/psurveyAMS.pdf}{PDF}.
+\bibitem{BT}
+I. B\'ar\'any and N. Tokushige, The minimum area of convex lattice $n$-gons,
+\emph{Combinatorica} 24 (2004), 171--185.
+\href{https://doi.org/10.1007/s00493-004-0012-0}{DOI};
+\href{https://www.renyi.hu/~barany/cikkek/94.pdf}{PDF}.
+\bibitem{HC}
+S. Har-Peled and A. Craciun, Minimum-area convex lattice polygons: programs and data, November 2026.
+\href{https://github.com/sarielhp/26-11-min-area-lattice-polygons}{Public repository}.
+\end{thebibliography}
+\end{document}
