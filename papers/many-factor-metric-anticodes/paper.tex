@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\title{Optimal anticodes in long products of finite metric spaces}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Optimal anticodes in long products of finite metric spaces},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let a finite product carry the sum of its integral coordinate metrics, with bounded alphabet size and a distance-one neighbor at every point of each factor. We determine the maximum cardinality and all extremizers of a bounded-diameter subset when the number of factors is sufficiently large relative to the diameter. For even diameter budgets the extremizers are complete balls; this follows from a known diameter-pair localization. For odd budgets every extremizer has a common exceptional coordinate containing a largest distance-one clique. The clique determines a radius for each symbol in that coordinate. All smaller shells must be included, and the remaining outer shells are selected in their entirety according to a weighted independent-set problem on a graph of bounded order. This gives an exact formula without any transitivity assumption. For products of rank-metric matrix alphabets, Grassmann graphs and Johnson graphs the conflict graph is empty, the formula becomes an explicit ball enumeration, and we resolve ties between factors of the same type by a stochastic comparison. In particular we determine the unrestricted nonlinear optimum for many bounded sum-rank factors, a regime of the general anticode problem.
+\end{abstract}
+
+\noindent\textbf{Keywords:} anticodes, Cartesian products, graph powers, sum-rank metric, Grassmann graphs.
+
+\section{Introduction}
+
+An anticode is a set with a prescribed upper bound on its diameter. In the Hamming metric, Kleitman~\cite{Kleitman} and Ahlswede and Khachatrian~\cite{AKh} established classical diametric theorems, with exact cardinalities and extremal structures. Ahlswede, Cai and Zhang~\cite{ACZ} extended this line of work to sequence spaces, including sums of distances on paths (the Taxi metric). The large-factor question considered here permits completely general bounded integral metric alphabets. If the factors are connected graphs, the anticode problem is equivalently the clique problem in a power of their Cartesian product. The graph-power formulation and spectral bounds, including the classical anticode bounds for individual distance-regular graphs, are discussed by Abiad, Coutinho, Kumar, Juliano and Tait~\cite[Section 7, Proposition 7.1 and (7.4)]{ACKJT}.
+
+The result is also motivated by coding theory. The sum-rank metric combines rank distances of several matrices. Byrne, Gluesing-Luerssen and Ravagnani~\cite[Section 4]{BGR} give bounds and examples for arbitrary anticodes and leave the general nonlinear optimum open; their large-field, fixed-block regime and the classification of linear anticodes in~\cite{BGR,CM} do not determine the optimum when there are many bounded blocks. Products of Grassmann spaces and their sum-injection metrics are classical in multishot network coding~\cite{NU,MK}. The single-factor diametric theorems for Grassmann and Johnson spaces~\cite{FW,AKs} are distinct from the total-distance restriction across many factors. Product intersection theorems with a requirement on an individual block~\cite{AAK} or with large ground-set sizes~\cite{YLW,YCW} likewise concern different regimes.
+
+The proof begins with the diameter-pair and disjoint-support identities from~\cite[Section 2]{OCG}, related to the Hamming localization and sunflower arguments of Alon, Jin and Sudakov~\cite[Lemma 4.3]{AJS} and Bukh and Saatashvili~\cite[Lemma 15]{BS}. With elementary counting, these known identities already give the even-budget result below. The main additional issue is odd diameter: the optimal family has a large clique in a single factor, but taking the full available ball at every symbol of that factor can be inconsistent. An exact choice of whole outer shells resolves this issue. We then specialize the resulting theorem to rank, Grassmann and Johnson alphabets and compare the possible exceptional coordinates.
+
+\section{The many-factor theorem}
+
+Let $X_i$ be a finite metric space with metric $d_i$ taking integral values, for $1\le i\le t$, where $t\ge1$. Suppose that $2\le |X_i|\le Q$, for a common integer $Q\ge2$, and each point of each $X_i$ has a neighbor at distance exactly one. Singleton factors can be omitted. Equip
+\[
+ P=\prod_{i=1}^{t}X_i
+ \quad\text{with}\quad
+ d(x,y)=\sum_{i=1}^{t}d_i(x_i,y_i).
+\]
+In particular, for nontrivial connected finite graph factors this is the graph distance in the Cartesian product: a path must account for the distance in every factor, and concatenating shortest paths attains their sum. For an integer $r\ge0$, let $a_r(P)$ denote the largest size of a nonempty subset of $P$ of diameter at most $r$.
+
+For a subproduct $Y$ and $c\in Y$, let $B_h(Y;c)$ be the radius-$h$ ball, $V_h(Y;c)=|B_h(Y;c)|$ and $S_h(Y;c)=V_h(Y;c)-V_{h-1}(Y;c)$ the sphere size. Put $V_h=S_h=0$ for $h<0$, and $V_0=S_0=1$, including for the empty product. Sphere counts can be computed by multiplying the individual sphere-count polynomials at the specified centers. Write $P_{\hat j}$ for the subproduct omitting coordinate $j$. For each factor let $\omega_i$ be the clique number of the graph joining pairs at distance one, and put $M=\max_i\omega_i$.
+
+For $r\ge2$ write $s=\lfloor r/2\rfloor$ and define
+\begin{equation}\label{eq:threshold}
+ D_0=2sQ^r+s(s+1)^2Q+s+3Qs.
+\end{equation}
+We use the sufficient many-factor hypothesis
+\begin{equation}\label{eq:H}
+ t\ge2s+2,\qquad t>4sQ^sD_0.
+\end{equation}
+For fixed $Q$ this holds eventually at each fixed $r$, and uniformly when $r\le(2/3-\varepsilon)\log_Q t$ for any fixed $\varepsilon>0$, since the right side is bounded by a constant times $r^4Q^{r+s}$. We do not optimize the threshold.
+
+For odd $r=2s+1$, choose an index $j$ with $\omega_j=M$, a distance-one clique $K\subset X_j$ of size $M$, and a center $c\in P_{\hat j}$. Define a defect, radius and active set by
+\begin{equation}\label{eq:defect}
+ \delta(w)=\max_{v\in K}d_j(w,v)-1,\qquad
+ h_w=s-\delta(w),\qquad W=\{w:h_w\ge0\}.
+\end{equation}
+Since $M\ge2$, the defect is nonnegative, and $\delta(w)=0$ holds exactly on $K$: a further symbol of defect zero would enlarge the clique. The \emph{conflict graph} $\Gamma$ on $W$ has an edge between distinct $w,z$ precisely when
+\begin{equation}\label{eq:conflict}
+ d_j(w,z)=2+\delta(w)+\delta(z).
+\end{equation}
+Given an independent set $I$ in $\Gamma$, define $A(j,K,c,I)$ by taking, at each $w\in W$, the complete ball $B_{h_w-1}(P_{\hat j};c)$ and, if $w\in I$, also the entire sphere of radius $h_w$. There are no words at inactive symbols.
+
+\begin{theorem}\label{th:main}
+For every product as above, $a_0(P)=1$ and $a_1(P)=M$. All extremizers for budget zero are singletons; for budget one they are full size-$M$ distance-one cliques in one factor with all other coordinates fixed. Suppose $r\ge2$ and~\eqref{eq:H} holds. In both of the following cases the extremizers have diameter equal to the full budget.
+
+\noindent(i) If $r=2s$, then
+\begin{equation}\label{eq:even}
+ a_{2s}(P)=\max_{c\in P} V_s(P;c).
+\end{equation}
+All extremizers are complete radius-$s$ balls at centers attaining this maximum.
+
+\noindent(ii) If $r=2s+1$, then
+\begin{equation}\label{eq:odd}
+ a_{2s+1}(P)=
+ \max_{j,K,c,I}
+ \left(\sum_{w\in W} V_{h_w-1}(P_{\hat j};c)
+       +\sum_{w\in I} S_{h_w}(P_{\hat j};c)\right),
+\end{equation}
+where $j,K,c$ and the independent set $I$ range over the choices specified above. All extremizers are exactly the sets $A(j,K,c,I)$ from maximizing choices.
+\end{theorem}
+
+For fixed $j,K,c$, the second sum in~\eqref{eq:odd} is the maximum weight of an independent set in a graph with at most $Q$ vertices. Unlike the independent-set problem in the full product, this graph involves only one factor. No efficient algorithm for choosing the centers or cliques is asserted in general.
+
+\subsection{Localization and a common clique}
+
+We first prove the conclusions at budgets zero and one. For budget one, two distinct words in an anticode differ in one coordinate $j$. Every other word has the same restriction outside $j$, because a different outside coordinate would force distance at least two from one of that pair. The resulting clique has size at most $M$, and all the stated examples attain this bound. The zero case is immediate.
+
+Suppose $r\ge2$ and write
+\[
+ b_0=\binom{t-1}{s},\qquad C_0=Q^s\binom{t}{s-1}.
+\]
+In view of~\eqref{eq:H},
+\begin{equation}\label{eq:ratio}
+ \frac{b_0}{C_0}=\frac{(t-s)(t-s+1)}{tsQ^s}
+ \ge\frac{t}{4sQ^s}>D_0.
+\end{equation}
+At any center in a $(t-1)$-factor subproduct, choosing $s$ coordinates and a distance-one neighbor in each gives at least $b_0$ distinct words of distance $s$. Define the support of a word relative to a center to be the coordinates where it differs. A word at distance at most $s$ has support of size at most $s$. At any center in at most $t$ factors the number of words with support of size at most $s-1$ is at most $sC_0$. For any specified set of at most $s$ coordinates, the number of words with support of size exactly $s$ meeting that set is also at most $sC_0$. Indeed the first count follows by summing $Q^k\binom{t}{k}$ for $0\le k<s$, and the second by choosing one prescribed coordinate and the other $s-1$ coordinates. Consequently, every family of more than $2sC_0$ words in a radius-$s$ ball contains a word with support of size $s$ disjoint from any prescribed support of size at most $s$. Such a word has distance exactly $s$ from the center.
+
+At a single arbitrary full center $c^*\in P$, abbreviate $V=V_s(P;c^*)$ and $\widehat V_j=V_s(P_{\hat j};c^*_{\hat j})$. We have
+\begin{equation}\label{eq:volumes}
+ b_0\le\widehat V_j\le V\le\widehat V_j+sC_0.
+\end{equation}
+The last inequality counts the extra words: their $j$-th symbol differs from the base, and their outside support has size at most $s-1$. There are at most $Q-1$ choices at $j$, and at most $sQ^{s-1}\binom{t}{s-1}$ choices outside. Thus the outside ball sizes for different $j$ at this same full center differ by at most $sC_0$. At an index $j_*$ with $\omega_{j_*}=M$, the product of a maximum distance-one clique with the outside radius-$s$ ball is an odd anticode of size $M\widehat V_{j_*}$; ordinary radius-$s$ balls are even anticodes. Both optimal sizes are therefore at least $b_0$.
+
+Let $A$ be a maximum anticode and take a diameter pair $a,b\in A$ with distance $D\le r$. Let $J$ be the disagreement set of the pair; then $|J|\le r$. The known tail inequality~\cite[Section 2]{OCG} is
+\begin{equation}\label{eq:tail}
+ 2D\ge d(a,x)+d(b,x)\ge D+2d_{\mathrm{out}}(a,x),
+\end{equation}
+where the last term denotes distance outside $J$. In particular $d_{\mathrm{out}}(a,x)\le s$ for every $x\in A$. Partition $A$ into fibers according to the restriction to $J$. There are at most $Q^r$ fibers. By~\eqref{eq:ratio} some fiber has more than $2sC_0$ members. Form $c^*$ from its common restriction on $J$ and the restriction of $a$ outside $J$. Given $y\in A$, its outside support relative to $c^*$ has size at most $s$. In the large fiber choose a word $z$ with outside support of size $s$ disjoint from that of $y$. It agrees with $c^*$ on $J$. The disjoint-support identity~\cite[Section 2]{OCG} gives
+\begin{equation}\label{eq:disjoint}
+ d(y,z)=d(y,c^*)+s.
+\end{equation}
+Consequently $A\subset B_{r-s}(P;c^*)$.
+
+For even $r=2s$, the ball $B_s(P;c^*)$ itself has diameter at most $2s$. Maximum cardinality forces equality with this ball, and its center must maximize the size. This establishes~\eqref{eq:even} as a direct consequence of the known localization identities and the preceding counting.
+
+For odd $r=2s+1$, let the boundary consist of words of $A$ at distance exactly $s+1$ from $c^*$. Their supports are pairwise intersecting, since disjoint supports would give distance $2s+2$. We claim that they are nonempty and have a common coordinate. Otherwise, when the boundary is nonempty, choose one support $J_0$ and for each $i\in J_0$ a support $J_i$ omitting $i$. Every boundary support contains a pair $i,h$ with $i\in J_0$, $h\in J_i$: it meets both $J_0$ and the chosen $J_i$. There are at most $(s+1)^2$ possible pairs. For each pair and each support size $k$ from $2$ to $s+1$, at most $Q^{s+1}\binom{t}{s-1}$ words have such support. It follows that
+\[
+ |A|\le V+s(s+1)^2 QC_0,
+\]
+which also holds if the boundary is empty. But the feasible anticode of size $M\widehat V_{j_*}$ at the \emph{same} center $c^*$ satisfies, by~\eqref{eq:volumes} and~\eqref{eq:ratio},
+\[
+ M\widehat V_{j_*}\ge2\widehat V_{j_*}
+ \ge V+b_0-sC_0>V+s(s+1)^2QC_0.
+\]
+This is a contradiction.
+
+Let $j$ be the common boundary coordinate and $c=c^*_{\hat j}$. Every word of $A$ has outside weight at most $s$ from $c$, since a boundary word changes coordinate $j$ by at least one. Call a symbol at $j$ large when its fiber in $A$ contains more than $2sC_0$ words. Two distinct large symbols have distance one: choose words of outside weight $s$ in their fibers, with disjoint outside supports, so that the distance of these words is the symbol distance plus $2s$. Hence the set $K$ of large symbols is a clique and $|K|\le M$.
+
+If $|K|<M$, then
+\[
+ |A|\le(M-1)\widehat V_j+2QsC_0.
+\]
+Compare again at the same full center, where $\widehat V_{j_*}\ge\widehat V_j-sC_0$. The feasible anticode of size $M\widehat V_{j_*}$ exceeds the last upper bound by at least
+\[
+ \widehat V_j-(M+2Q)sC_0\ge b_0-3QsC_0>0.
+\]
+Thus $|K|=\omega_j=M$. For any word $y\in A$ with symbol $w$ at $j$ and every $v\in K$, choose a word in the large fiber at $v$ with outside support of size $s$ disjoint from the outside support of $y$. The diameter bound implies
+\[
+ d_j(w,v)+s+d_{\mathrm{out}}(y,c)\le2s+1.
+\]
+Taking the maximum over $v$ shows that $d_{\mathrm{out}}(y,c)\le h_w$ with $h_w$ from~\eqref{eq:defect}. This proves the claimed localization to the active symbols and their radius bounds.
+
+\subsection{Completion of shells}
+
+For any symbols $w,z$, the triangle inequality through a common element of $K$ gives
+\[
+ d_j(w,z)\le2+\delta(w)+\delta(z).
+\]
+Thus every word in an active fiber at outside distance at most $h_w-1$ is compatible with every allowed word in any fiber, whose outside distance is at most $h_z$. Indeed the full distance is at most
+\[
+ 2+\delta(w)+\delta(z)+(h_w-1)+h_z=2s+1.
+\]
+All lower balls must therefore be full in a maximum anticode. Further, for two nonadjacent symbols in $\Gamma$ (including when they coincide), integrality gives $d_j(w,z)\le1+\delta(w)+\delta(z)$. Even their entire top spheres are compatible. This proves that every set $A(j,K,c,I)$ for independent $I$ is an anticode.
+
+It remains to show that in a maximum anticode no top sphere is partly occupied. Let $T_w$ be the words of $A$ in fiber $w$ at outside distance exactly $h_w$. For $1\le h\le s$, set
+\[
+ C_h'=Q^h\binom{t}{h-1},\qquad L_h=(h+s)C_h',
+ \qquad L_0=0.
+\]
+Among outside words of weight $h$ at a given center, at most $hC_h'$ have support of size at most $h-1$ and at most $sC_h'$ have support of size $h$ meeting a specified support of size at most $s$. This is the same support count used above, now with cutoff $h$. Call a top fiber large if $|T_w|>L_{h_w}$, and small otherwise. A large top fiber contains a word of weight $h_w$ with support disjoint from any prescribed support of size at most $s$; for $h_w=0$ its sole possible word is the center, with empty support.
+
+If $wz$ is a conflict edge and $T_w$ is large, then $T_z$ must be empty. Otherwise a word of $T_z$ and a disjoint-support word in $T_w$ have outside distance exactly $h_w+h_z$, and their full distance is $2s+2$. Given the absence of all conflicting top words, one may fill the entire sphere at $w$ without increasing the diameter. A large top fiber is therefore full.
+
+For every outside center and every $1\le h\le s$ we have
+\begin{equation}\label{eq:shell}
+ \begin{split}
+ S_h(P_{\hat j};c)&\ge\binom{t-1}{h},\\
+ \frac{\binom{t-1}{h}}{C_h'}&=
+ \frac{(t-h)(t-h+1)}{thQ^h}
+ \ge\frac{t}{4sQ^s}>D_0>Q(h+s).
+ \end{split}
+\end{equation}
+The first inequality again uses unit neighbors on each prescribed $h$-coordinate support; the second uses~\eqref{eq:H}. Thus $S_h(P_{\hat j};c)>QL_h$. Also $L_h$ is nondecreasing for $0\le h\le s$, since $t\ge2s+2$.
+
+Suppose some nonempty small top fiber exists. Choose among them one at maximal height $h=h_w$. Necessarily $h\ge1$, because $L_0=0$. Every nonempty conflicting top fiber is small, since a large one would exclude $T_w$. Its height is therefore at most $h$, and its cardinality at most $L_h$. Delete all top words on the conflict neighbors of $w$ and replace $T_w$ by the full sphere at radius $h$. All lower words remain, and all nonconflicting top words remain. The compatibility bounds above verify the diameter condition after replacement. At most $Q$ old top fibers, including $w$, contributed deleted or replaced words; the gain is at least $S_h(P_{\hat j};c)-QL_h>0$. This contradicts optimality. Consequently every top fiber is full or empty, and their full-fiber symbols constitute an independent set in $\Gamma$. Formula~\eqref{eq:odd}, including all equality cases, follows.
+
+Finally, every vertex from $K$ is isolated in $\Gamma$, since $d_j(v,z)\le1+\delta(z)$ for $v\in K$. All active spheres are positive by~\eqref{eq:shell} and $S_0=1$. Every maximizing independent set therefore includes $K$. Two symbols in $K$ and disjoint outside supports of size $s$ give distance $2s+1$ in the maximizing anticode, and disjoint size-$s$ supports give distance $2s$ in the even balls. This completes the proof of Theorem~\ref{th:main}.
+
+\section{When the conflict graph is empty}
+
+The conflict term is essential for general graph factors. Take two five-cycles sharing precisely an edge $ab$, with vertex lists $a,b,q,w,p$ and $a,b,u,z,v$ (Figure~\ref{fig:conflict}). Their union is triangle-free, so $K=\{a,b\}$ is a maximum distance-one clique. The symbols $w,z$ each have distance two to both $a,b$, and distance four to each other. Hence $\delta(w)=\delta(z)=1$ and $wz$ is a conflict edge. For $s\ge1$, taking both full spheres of radius $s-1$ in the outside product would create distance $4+2(s-1)=2s+2$, using disjoint supports (or the base if $s=1$). The example concerns this particular clique, not its global optimality.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{Two five-cycles sharing an edge, and the corresponding restriction on the two fibers at opposite vertices. On a conflict edge, at most one top shell is full in a maximum anticode. The schematic uses $s=3$.}
+\label{fig:conflict}
+\end{figure}
+
+In contrast, an important simplification holds when a maximum clique $K$ satisfies
+\begin{equation}\label{eq:C}
+ d_j(w,z)\le1+\delta(w)+\delta(z)
+ \qquad\text{for all }w,z\in X_j.
+\end{equation}
+Then $\Gamma$ is empty and every active sphere is used. We call the resulting set a complete defect envelope. For a factor with center-independent sphere counts, let $E_i(Z)=\sum_{h\ge0}S_h(X_i;c_i)Z^h$ be its ordinary sphere polynomial. For a maximum clique $K$ in the exceptional factor define $E_j^K(Z)=\sum_{w\in X_j}Z^{\delta(w)}$. Under~\eqref{eq:C}, the size of the complete defect envelope is given by the coefficient of $Z^s$ in
+\begin{equation}\label{eq:poly}
+ \frac{E_j^K(Z)}{1-Z}\prod_{i\ne j}E_i(Z).
+\end{equation}
+For center-dependent other factors use their polynomials at the specified outside center. The cumulative coefficient counts the words of total defect-adjusted weight at most $s$. We now derive the polynomials and optimal choices for three classes of factors.
+
+\subsection{Rank-metric matrix alphabets}
+
+Let $X=\F_q^{a\times b}$ with $1\le a\le b$ and distance $\operatorname{rank}(x-y)$; transposition handles the other shape. The field size $q$ is a prime power. The distance-one clique geometry is classical~\cite{HHLS}. We recall the elementary argument. Translate a clique to contain zero and express each nonzero member as $uv^{\mathsf T}$ with nonzero vectors $u,v$. A difference of two rank-one matrices has rank two exactly when both pairs of vector lines are different. If two output lines differ, their covector lines must coincide, and comparison with both forces every member to share that covector line. Otherwise the output line is fixed. The largest possible size is $q^b$, and all largest cliques are translates of the full space of matrices with output in one fixed line, or also the transposed type when $a=b$.
+
+After a translation and change of bases, a maximum clique consists of all matrices with only the first row possibly nonzero. Let $\pi(x)$ delete the first row. For any matrix $x$, the maximum rank of $x-v$ as $v$ runs over this clique equals
+\[
+ 1+\operatorname{rank}\pi(x).
+\]
+Indeed the remaining rows are fixed and have rank at most $a-1<b$, and the first row can be chosen outside their span. Thus $\delta(x)=\operatorname{rank}\pi(x)$, and
+\[
+ \operatorname{rank}(x-y)\le1+\operatorname{rank}\pi(x-y)
+ \le1+\delta(x)+\delta(y).
+\]
+This proves~\eqref{eq:C}. The defect polynomial is just $q^b$ times the ordinary rank polynomial with the first row removed. Write $G_q(n,h)$ for the Gaussian binomial coefficient. Then the rank and defect polynomials are
+\begin{equation}\label{eq:rank}
+ R_{a,b}(Z)=\sum_{h=0}^{a}
+ G_q(a,h)\prod_{u=0}^{h-1}(q^b-q^u)Z^h,
+ \qquad E^K(Z)=q^b R_{a-1,b}(Z).
+\end{equation}
+Here $R_{0,b}=1$. The rank count follows by choosing the $h$-dimensional image and a surjective linear map to it. Translation makes the ordinary polynomial independent of the center.
+
+\subsection{Grassmann and Johnson alphabets}
+
+Let $X=\Gr_q(k,k+m)$, the set of $k$-dimensional subspaces of $\F_q^{k+m}$, with distance $d(X,Y)=k-\dim(X\cap Y)$. We may take $1\le k\le m$ by annihilator duality. Put $[n]_q=(q^n-1)/(q-1)$. The known clique geometry~\cite[Section 2]{HLW} gives stars (all $k$-spaces containing a fixed $(k-1)$-space) and tops (all $k$-spaces contained in a fixed $(k+1)$-space), of sizes $[m+1]_q$ and $[k+1]_q$, respectively. For completeness, if $k\ge2$ and adjacent $A,B$ are in a clique, put $S=A\cap B$ and $J=A+B$. Any other member $C$ either contains $S$ or lies in $J$: otherwise its distinct $(k-1)$-dimensional intersections with $A,B$ span $C$ and lie in $J$. Moreover, if there is a $C$ not containing $S$, a member containing $S$ but not lying in $J$ has intersection with $C$ of dimension $k-2$, which is impossible. The clique lies in a star or a top. When $k=1$ the graph is complete. Hence all maximum cliques are full stars or, when $k=m$, also full tops, interchanged by duality.
+
+Fix a maximum star through a $(k-1)$-space $S$. For any $k$-space $x$, the least intersection dimension of $x$ with a member of the star is $\dim(x\cap S)$, attained by adjoining to $S$ a vector outside $x+S$ (which has dimension at most $2k-1<k+m$). Thus the defect is $\delta(x)=k-1-\dim(x\cap S)$. Since
+\[
+ \dim(x\cap y)\ge\dim(x\cap S)+\dim(y\cap S)-(k-1),
+\]
+condition~\eqref{eq:C} holds. Write $G(n,h)=G_q(n,h)$, with zero values for invalid indices. The ordinary and defect polynomials are
+\begin{equation}\label{eq:grass}
+ \begin{split}
+ E_{k,m}(Z)&=\sum_{h=0}^k q^{h^2}G(k,h)G(m,h)Z^h,\\
+ E^K_{k,m}(Z)&=\sum_{h=0}^{k-1}
+             q^{h(h+1)}G(k-1,h)G(m+1,h+1)Z^h .
+ \end{split}
+\end{equation}
+Indeed, for distance $h$ from a fixed $k$-space, choose the intersection of dimension $k-h$ and the $h$-space in the quotient by the fixed space. The lifts form graphs of linear maps between $h$-dimensional spaces, giving the factor $q^{h^2}$. For defect $h$, the intersection with $S$ has dimension $k-1-h$, the quotient image has dimension $h+1$ in a space of dimension $m+1$, and the graph maps go into the $h$-dimensional quotient of $S$. This gives the second count. The ordinary polynomial is independent of the center by the transitive linear action.
+
+The same assertions hold for the Johnson space of $k$-subsets of a $(k+m)$-element set, with $d(x,y)=k-|x\cap y|$ and $1\le k\le m$ by complementation. Here maximum clique size is $m+1$, and stars and tops have the analogous set-theoretic descriptions. If a clique member does not contain $S=A\cap B$, its two $(k-1)$-subsets lying in $A,B$ cover it and lie in $J=A\cup B$; a member containing $S$ but not contained in $J$ cannot be adjacent to it. The case $k=1$ is again complete. Choose an element outside $x\cup S$ to attain the defect $k-1-|x\cap S|$. The intersection inequality on subsets of $S$ proves~\eqref{eq:C}. Both polynomials in~\eqref{eq:grass} become precisely the ordinary binomial polynomials obtained by setting $q=1$ and $G(n,h)=\binom nh$. We use this notation for sets, not for a field.
+
+\section{Selection of the exceptional factor}
+
+We prove that ties in the maximum clique size for either rank or Grassmann factors over a common field are resolved in a particularly simple way.
+
+\begin{theorem}\label{th:selection}
+Assume~\eqref{eq:H} for an odd budget $2s+1$, $s\ge1$. In a product of rank-metric matrix alphabets over a fixed field $\F_q$, choose an exceptional factor $a\times b$ by maximizing $b$, and among ties minimizing $a$ (with $a\le b$). The extremizers are exactly the complete defect envelopes at the selected factors, with any maximum clique and any outside center. For Grassmann factors over a fixed field, maximize $m$ and among ties minimize $k$ (with $k\le m$). The analogous rule holds for Johnson factors. These within-type strict tie comparisons remain valid in products with other factors satisfying the general assumptions, at the same outside center choices.
+\end{theorem}
+
+In the homogeneous-field rank case, formula~\eqref{eq:poly} can thus be written as $q^b$ times the radius-$s$ ball size after deleting one row from a selected factor, with all other factors unchanged. Its complete defect envelope is the inverse image of that quotient-product ball. In the Grassmann and Johnson cases the analogous enumeration is~\eqref{eq:poly} with~\eqref{eq:grass}. For the even budget, use the product of the ordinary sphere polynomials and~\eqref{eq:even}.
+
+\subsection{Comparison for rank factors}
+
+Consider two factors of sizes $a\times b$ and $c\times b$ with $1\le a<c\le b$. By~\eqref{eq:rank}, choosing the first or the second for the envelope compares sums of ranks with a row deleted from one or the other. Let $U,V$ be independent ranks of uniform $(a-1)\times b$ and $(c-1)\times b$ matrices, respectively. Appending a uniform independent row to a rank-$u$ matrix keeps its rank unchanged with probability $q^{u-b}$ and increases it by one otherwise. Write $\widetilde U,\widetilde V$ for the ranks after appending such rows. The difference of cumulative probabilities at integer $h$ is
+\begin{equation}\label{eq:rankcdf}
+ \begin{split}
+ &\Pr(U+\widetilde V\le h)-\Pr(\widetilde U+V\le h)\\
+ &\qquad=q^{-b}\,\mathbb E\left[(q^V-q^U)
+                           \mathbf 1_{\{U+V=h\}}\right].
+ \end{split}
+\end{equation}
+Indeed the comparison is nontrivial only when $U+V=h$.
+
+On the common support of the two rank distributions, their probability ratio $\Pr(V=j)/\Pr(U=j)$ is a positive constant times
+\[
+ \prod_{i=0}^{j-1}\frac{q^{c-1}-q^i}{q^{a-1}-q^i},
+\]
+so it is strictly increasing with $j$; outside this support only $V$ can take larger values. Pair the terms $U=u,V=v$ and $U=v,V=u$ for $u<v$ in the expectation in~\eqref{eq:rankcdf}. The factor $q^v-q^u$ is positive, and the difference of the two products of probabilities is nonnegative by the ratio comparison, also when the reverse product vanishes. The expectation is nonnegative for every integer $h$ and strictly positive for $h=1$ (use $u=0,v=1$; if $a=1$, the reverse term is zero).
+
+Add the independent ordinary distance from the remaining $t-2$ factors. Its distribution assigns positive probability to $s-1$, by taking unit neighbors in $s-1$ coordinates, since $t-2\ge s-1$. Convolution of the cumulative inequalities is therefore strict at cutoff $s$. The two configurations use the same full product carrier, so the probability comparison is also a cardinality comparison: the smaller row count is strictly better. Equal row counts are equivalent by symmetry.
+
+\subsection{Comparison for Grassmann and Johnson factors}
+
+Fix $m$ and consider dimensions $1\le a<c\le m$, with the same field size $q$. In a factor of dimension parameter $k$, choose a fixed $k$-space $C_k$ and a hyperplane $S_k\subset C_k$. Let $U_k$ be the ordinary distance of a uniform random $k$-space from $C_k$, and $D_k$ its defect relative to the star through $S_k$. Then $D_k$ equals either $U_k$ or $U_k-1$. Given $U_k=j$, the intersection with $C_k$ is a uniform $(k-j)$-space, by the action of the stabilizer of $C_k$. Consequently
+\begin{equation}\label{eq:drop}
+ \Pr(D_k=U_k-1\mid U_k=j)
+ =\frac{G(k-1,k-j)}{G(k,k-j)}=\frac{[j]_q}{[k]_q}.
+\end{equation}
+This probability is zero at $j=0$ and one at $j=k$.
+
+We compare $D_a+U_c$ with $U_a+D_c$ for independent uniform spaces in the two factors. The cumulative probabilities at $h$ can differ only for $U_a+U_c=h+1$. Multiply their difference by the common total number $G(a+m,a)G(c+m,c)$ of pairs of spaces. By~\eqref{eq:grass}, \eqref{eq:drop}, and $G(k,j)[j]_q/[k]_q=G(k-1,j-1)$, the result is
+\begin{equation}\label{eq:sum}
+ \begin{split}
+ &\sum_{u+v=h+1}q^{u^2+v^2}G(m,u)G(m,v)\\
+ &\quad\cdot\bigl(G(a-1,u-1)G(c,v)-G(a,u)G(c-1,v-1)\bigr).
+ \end{split}
+\end{equation}
+All terms are interpreted as zero for invalid binomial indices. Use the Gaussian Pascal identity
+\[
+ G(k,j)=G(k-1,j-1)+q^jG(k-1,j)
+\]
+to cancel the two identical products involving both lowered indices. Reindex the first remaining term by $x=u-1,y=v$ and the second by $x=u,y=v-1$. With
+\[
+ A(x,y)=q^{(x+1)^2+y^2+y}G(m,x+1)G(m,y),
+\]
+equation~\eqref{eq:sum} becomes
+\begin{equation}\label{eq:paired}
+ \sum_{x+y=h}\bigl(A(x,y)-A(y,x)\bigr)
+                   G(a-1,x)G(c-1,y).
+\end{equation}
+In every pair of terms that can contribute, the indices are between zero and $c-1\le m-1$. For these indices, both $A$ entries are positive and
+\[
+ \frac{A(x,y)}{A(y,x)}=\frac{f(x)}{f(y)},\qquad
+ f(x)=\frac{q^m-q^x}{q^{x+1}-1}.
+\]
+The function $f$ strictly decreases, since the positive numerator decreases and the denominator increases. Also $G(c-1,j)/G(a-1,j)$ strictly increases on $0\le j\le a-1$: its product expansion is
+\[
+ \prod_{i=0}^{j-1}\frac{q^{c-1}-q^i}{q^{a-1}-q^i}.
+\]
+For $x<y$ the difference
+\[
+ G(a-1,x)G(c-1,y)-G(a-1,y)G(c-1,x)
+\]
+is therefore nonnegative, with the same conclusion when $y>a-1$ by the zero convention. Pairing $(x,y)$ with $(y,x)$ in~\eqref{eq:paired} proves nonnegativity; diagonal terms vanish. At $h=1$, the pair $x=0,y=1$ gives strict positivity, since $m\ge c\ge2$ and either $a=1$ (with vanishing reverse term) or the increasing ratio is strict. We conclude that
+\begin{equation}\label{eq:grasscdf}
+ \Pr(D_a+U_c\le h)\ge\Pr(U_a+D_c\le h)
+\end{equation}
+for every integer $h$, strictly at $h=1$. Convolution with the independent distances from the other factors again makes the inequality strict at cutoff $s$ because the mass at $s-1$ is positive. Both sides refer to the same full carrier, so smaller $k$ strictly increases the cardinality.
+
+For Johnson factors the identical proof uses ordinary binomial coefficients, $[j]_1=j$ and $f(x)=(m-x)/(x+1)$, which strictly decreases. The conditional probability in~\eqref{eq:drop} is then $j/k$ by counting intersections of sets. The increasing ratio is the product of $(c-1-i)/(a-1-i)$ over $0\le i<j$. This proves the set version as well. Together with the clique numbers and the general theorem, these strict comparisons prove Theorem~\ref{th:selection}. In a mixed product with nonhomogeneous other factors, the comparisons use a single choice of centers in all the remaining factors, so maximizing over them preserves the strict preference.
+
+\section{Mixed products and scope}
+
+For a product mixing rank and Grassmann factors over a single field, choose the maximum of the one-factor clique numbers $q^{b_i}$ and $[m_i+1]_q$. These two types of number cannot coincide, since the former is divisible by $q$ whereas the latter is congruent to one modulo $q$. At odd budget $2s+1$, $s\ge1$, resolve the ties by Theorem~\ref{th:selection} among the eligible factors of the winning type. Within that type, all equal parameter choices, maximum cliques and outside centers produce equal optima by the factor symmetries. At budget one any factor with maximum clique number is eligible. For products with different fields, Johnson factors or other integral metric factors, equal clique numbers across types need not have this simple ordering. The exact formula~\eqref{eq:odd} (or~\eqref{eq:poly} whenever applicable) decides these choices by finite cardinality comparison.
+
+Theorems~\ref{th:main} and~\ref{th:selection} provide a cardinality and equality classification in a many-factor regime, rather than a bound on all anticodes of arbitrary length. In particular, they settle the nonlinear rank-metric product question in the regime~\eqref{eq:H}, not the entire problem of~\cite{BGR}; indeed their Example 4.9 illustrates the need for other shapes for smaller block counts. The Hamming and classical path cases already have earlier diametric theorems; no improvement to their known thresholds, to one-factor rank or intersection theorems, or to the general graph-power spectral bounds is asserted. The unit-neighbor hypothesis is used to guarantee large shells at every possible center, and integrality ensures that all residual conflicts are concentrated exactly on the outer shells. No transitivity is needed in the general result.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Kleitman} D. J. Kleitman, \href{https://doi.org/10.1016/S0021-9800(66)80027-3}{\emph{On a combinatorial conjecture of Erdős}}, J. Combin. Theory 1 (1966), 209--214.
+\bibitem{FW} P. Frankl and R. M. Wilson, \href{https://doi.org/10.1016/0097-3165(86)90063-4}{\emph{The Erdős--Ko--Rado theorem for vector spaces}}, J. Combin. Theory Ser. A 43 (1986), 228--236.
+\bibitem{ACZ} R. Ahlswede, N. Cai and Z. Zhang, \href{https://doi.org/10.1007/BF01191200}{\emph{Diametric theorems in sequence spaces}}, Combinatorica 12 (1992), 1--17.
+\bibitem{AKs} R. Ahlswede and L. H. Khachatrian, \href{https://doi.org/10.1006/eujc.1995.0092}{\emph{The complete intersection theorem for systems of finite sets}}, European J. Combin. 18 (1997), 125--136.
+\bibitem{AKh} R. Ahlswede and L. H. Khachatrian, \href{https://doi.org/10.1006/aama.1998.0588}{\emph{The diametric theorem for Hamming spaces---optimal anticodes}}, Adv. Appl. Math. 20 (1998), 429--449.
+\bibitem{AAK} R. Ahlswede, H. Aydinian and L. H. Khachatrian, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/137.pdf}{\emph{The intersection theorem for direct products}}, European J. Combin. 19 (1998), 649--661.
+\bibitem{NU} R. W. Nóbrega and B. F. Uchôa-Filho, \href{https://arxiv.org/abs/0901.1655v1}{\emph{Multishot codes for network coding: bounds and a multilevel construction}}, Proc. IEEE International Symposium on Information Theory (2009), 428--432.
+\bibitem{HHLS} L.-P. Huang, Z. Huang, C.-K. Li and N.-S. Sze, \href{https://doi.org/10.1016/j.laa.2013.12.030}{\emph{Graphs associated with matrices over finite fields and their endomorphisms}}, Linear Algebra Appl. 447 (2014), 2--25.
+\bibitem{HLW} L.-P. Huang, B. Lv and K. Wang, \href{https://doi.org/10.26493/1855-3974.780.362}{\emph{The endomorphisms of Grassmann graphs}}, Ars Math. Contemp. 10 (2016), 383--392.
+\bibitem{MK} U. Martínez-Peñas and F. R. Kschischang, \href{https://doi.org/10.1109/TIT.2019.2912165}{\emph{Reliable and secure multishot network coding using linearized Reed--Solomon codes}}, IEEE Trans. Inform. Theory 65 (2019), 4785--4803.
+\bibitem{BGR} E. Byrne, H. Gluesing-Luerssen and A. Ravagnani, \href{https://doi.org/10.1016/j.laa.2022.02.012}{\emph{Anticodes in the sum-rank metric}}, Linear Algebra Appl. 643 (2022), 80--98.
+\bibitem{CM} E. Camps Moreno, E. Gorla, C. Landolina, E. Lorenzo García, U. Martínez-Peñas and F. Salizzoni, \href{https://arxiv.org/abs/2107.13611v2}{\emph{Optimal anticodes, MSRD codes, and generalized weights in the sum-rank metric}}, IEEE Trans. Inform. Theory 68 (2022), 3806--3822.
+\bibitem{YLW} T. Yao, B. Lv and K. Wang, \href{https://doi.org/10.1016/j.disc.2022.113026}{\emph{Extremal $t$-intersecting families for direct products}}, Discrete Math. 345 (2022), 113026.
+\bibitem{AJS} N. Alon, Z. Jin and B. Sudakov, \href{https://arxiv.org/abs/2405.10275v2}{\emph{The Helly number of Hamming balls and related problems}}, arXiv:2405.10275 (2024).
+\bibitem{BS} B. Bukh and A. Saatashvili, \href{https://arxiv.org/abs/2507.10828v1}{\emph{Maximal sets of a given diameter in Hamming cubes}}, arXiv:2507.10828 (2025).
+\bibitem{YCW} T. Yao, M. Cao and K. Wang, \href{https://arxiv.org/abs/2608.02272v2}{\emph{On Erdős--Ko--Rado and Hilton--Milner theorems for direct products}}, arXiv:2608.02272 (2026).
+\bibitem{ACKJT} A. Abiad, G. Coutinho, H. Kumar, E. Juliano and M. Tait, \href{https://arxiv.org/abs/2610.13852v1}{\emph{Clique and chromatic numbers of graph powers: spectral bounds and anticodes}}, arXiv:2610.13852 (2026).
+\bibitem{OCG} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/finite-metric-product-diameter-coordinate-projections.pdf}{\emph{Half-radius balls and common coordinate projections in diameter graphs of finite metric products}}, OpenCombGeo (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Borsuk's conjecture for two-distance sets: integral ratios and dimensions five through eight}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Borsuk's conjecture for two-distance sets: integral ratios and dimensions five through eight},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $X$ be a Euclidean two-distance set of affine dimension $d$, with distances $a<b$. We show that if $X$ cannot be partitioned into $d+1$ sets of smaller diameter, then its Larman--Rogers--Seidel parameter $s=b^2/(b^2-a^2)$ is an integer and $s^2<d+2$. Unlike the classical integrality theorem, this conclusion has no cardinality hypothesis. The proof combines critical graph decomposition, algebraic conjugate multiplicities and the geometry of the orthogonal components of the short-distance graph. Together with a known relative bound for two-distance sets, this reduces the conjecture in dimensions five through eight to the distance ratio $1:\sqrt2$. An exact finite verification using affinely independent anchors then proves that the two-distance Borsuk number is $d+1$ for each $d\in\{5,6,7,8\}$. The accompanying programs verify the completeness of the anchor lists and all compatible extensions using integer arithmetic.
+\end{abstract}
+
+\section{Introduction and main results}
+For a finite set $X\subset\R^d$ with at least two points, its Borsuk number $b(X)$ is the least number of sets of diameter strictly smaller than $\operatorname{diam}X$ into which $X$ can be partitioned. This equals the chromatic number of the graph on $X$ whose edges are pairs at the diameter distance. We call $X$ a two-distance set if exactly two positive distances occur between its distinct points. Allowing an equilateral set as well will not change the extremal quantity considered below. Write $b_2(d)$ for the maximum of $b(X)$ over the two-distance sets in $\R^d$.
+
+The problem of whether Borsuk's conjecture holds for two-distance sets was posed by Larman in the 1970s, as described in~\cite[Introduction]{Bondarenko}. Bondarenko~\cite{Bondarenko} gave a counterexample in dimension $65$, and Jenrich and Brouwer~\cite{JB} gave one in dimension $64$. The question in small dimensions is quite different from that of the maximum cardinality of a two-distance set. Lison\v ek~\cite{Lisonek} classified the configurations of largest cardinality through dimension seven and found an extremal one in dimension eight. Such a classification by itself does not control the Borsuk number of every configuration. Musin~\cite[Theorem 1]{Musin} recently reformulated the two-distance Borsuk problem in terms of graphs and their Euclidean representation dimension; the introduction there reports that Radchenko's computational search did not find counterexamples through dimension seven, but does not state a proof of exhaustive verification in these dimensions.
+
+For distances $0<a<b$, put $s=b^2/(b^2-a^2)$. The classical Larman--Rogers--Seidel theorem~\cite{LRS} states that if a two-distance set in $\R^d$ has more than $2d+3$ points, then its parameter $s$ is an integer satisfying $2\le s\le(1+\sqrt{2d})/2$. Neumaier~\cite[Theorem 4 and Corollary 5]{Neumaier} sharpened the cardinality condition to more than $\max(2d+1,5)$ points by using a compressed adjacency operator and the multiplicities of its conjugate eigenvalues. Our first theorem shows that the integrality restriction also holds on a Borsuk counterexample without a cardinality condition. The numerical upper restriction below is not intended to improve the classical upper bound in its large-cardinality range.
+
+\begin{theorem}\label{th:ratio}
+Let $X$ be a Euclidean two-distance set of affine dimension $d$, with distances $a<b$ and $s=b^2/(b^2-a^2)$. If $b(X)>d+1$, then
+\begin{equation}\label{eq:ratio}
+ s\in\mathbb Z,\qquad 2\le s,\qquad s^2<d+2.
+\end{equation}
+In particular, every two-distance set with a nonintegral parameter $s$ has a partition into at most $d+1$ sets of smaller diameter.
+\end{theorem}
+
+\begin{theorem}\label{th:main}
+For $d=5,6,7,8$, the two-distance Borsuk number is exactly
+\begin{equation}\label{eq:borsuk}
+ b_2(d)=d+1.
+\end{equation}
+\end{theorem}
+
+A particular recent integrality result of Pervutinskiy and Musin~\cite[Lemma 2]{PM} applies to two additional mutually short-distance points extending a full-dimensional short-distance simplex. Our result instead concerns any two-distance counterexample. An essential geometric ingredient is the orthogonal decomposition of a set whose short-distance graph is disconnected. This decomposition was used by Bu, Lee, Sheng, Tsai, Yi and Yu~\cite[Section 3]{Bu} to solve a maximum-cardinality problem for the ratio $1:\sqrt2$. Here its use is to combine the inertia of the shifted adjacency matrices of the components with Gallai's critical graph theorem. In the proof of Theorem~\ref{th:main}, we also apply the relative cardinality bound from~\cite[Proposition 4.1]{Bu}.
+
+The exact computation for Theorem~\ref{th:main} is small after the ratio reduction: for full affine ranks five through eight, one only needs squared distances $1$ and $2$. The approach uses the classical anchor representation by distances and exact integer tests, not an enumeration of all isometry types of two-distance sets. The general representation-dimension method and low-dimensional computational precedent are due to Einhorn and Schoenberg~\cite{ES}, Lison\v ek~\cite{Lisonek}, Sz\H{o}ll\H{o}si~\cite{Szollosi} and Musin~\cite{Musin}. We do not claim a new maximum-cardinality classification. Nor do we solve the unrestricted Borsuk conjecture or the two-distance problem in all remaining dimensions. Figure~\ref{fig:sieve} summarizes the reduction.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.93\textwidth]{figure-1.pdf}
+ \caption{The arithmetic restriction followed by the finite verification. In affine ranks five through eight only the ratio $1:\sqrt2$ remains.}
+ \label{fig:sieve}
+\end{figure}
+
+\section{Critical graphs and the spectral restriction}
+Assume that $b(X)>d+1$. Choose a smallest induced vertex set $Y$ of the diameter graph of $X$ that retains its chromatic number $k=b(X)$. Write $n=|Y|$, $r=\dim\aff Y$ and let $H$ be its diameter graph, with edges corresponding to the long distance $b$; we retain this prescribed long-distance edge definition throughout. Then $r\le d\le k-2$, and $H$ is vertex-critical, that is, deleting any vertex reduces its chromatic number. If $n=k$, the graph is complete and $Y$ is an equilateral simplex of dimension $n-1$, contrary to $r\le k-2$. Therefore $n>k$, and both distances occur in $Y$ because $H$ is neither complete nor edgeless. Let $A$ be the adjacency matrix of the complement of $H$, which is the short-distance graph. The minimum degree of $H$ is at least $k-1$, as otherwise a coloring after deleting a vertex of smaller degree extends to that vertex. Consequently
+\begin{equation}\label{eq:degree}
+ \Delta(A)\le n-k.
+\end{equation}
+Here and below the notation $\Delta(A)$ denotes the maximum degree of the graph with adjacency matrix $A$.
+
+Let $J=\one\one^T$, let $P=I-J/n$ be orthogonal projection onto $E=\one^\perp$, and let $D$ be the squared distance matrix of $Y$. By its entries,
+\[
+ D=b^2(J-I)-(b^2-a^2)A.
+\]
+The centered Gram matrix is $-PDP/2$, so
+\begin{equation}\label{eq:gram}
+ G=\frac{b^2-a^2}{2}\,P(A+sI)P.
+\end{equation}
+It is positive semidefinite of rank $r$. Thus the linear operator $C:E\to E$, $Cw=PAw$, has least eigenvalue $-s$, with multiplicity
+\begin{equation}\label{eq:mult}
+ \mu=n-1-r\ge n-k+1\ge2.
+\end{equation}
+The operator is self-adjoint on $E$ and has a rational matrix in the basis $e_1-e_n,\ldots,e_{n-1}-e_n$. Consequently, any algebraic conjugate of $-s$ occurs in its characteristic polynomial with the same multiplicity. These are precisely the classical spectral ingredients of Neumaier's argument~\cite[Theorem 4]{Neumaier}.
+
+The multiplicity of the actual adjacency eigenvalue is also important. For $w$ in the $\mu$-dimensional kernel of $P(A+sI)P$ on $E$, we have $(A+sI)w\in\spn\{\one\}$. Imposing the further homogeneous linear equation $\one^T(A+sI)w=0$ decreases the dimension by at most one. Every vector in the resulting subspace satisfies $(A+sI)w=0$. Hence $-s$ is an eigenvalue of $A$ of multiplicity $m$ with
+\begin{equation}\label{eq:actualmult}
+ m\ge\mu-1=n-r-2\ge n-k\ge\Delta(A)>0.
+\end{equation}
+The strict positivity on the right follows because $A$ has an edge. In particular, as an eigenvalue of an integral matrix, $-s$ is an algebraic integer. If $s$ is rational, then it is integral. We next rule out the irrational case; after that, a trace argument gives the upper bound in~\eqref{eq:ratio}.
+
+\section{Orthogonal components and irrational ratios}
+Suppose that $s$ is irrational. A distinct conjugate of $-s$ in the rational compressed operator $C$ has multiplicity $\mu$. Thus $2\mu\le n-1$, and~\eqref{eq:mult} gives
+\begin{equation}\label{eq:smallorder}
+ n\le2r+1\le2k-3.
+\end{equation}
+Gallai's theorem on vertex-critical graphs~\cite[Satz (E2.1)]{Gallai} states that a vertex-critical $k$-chromatic graph with connected complement has at least $2k-1$ vertices. It follows that the short-distance graph of $Y$ has $h\ge2$ connected components. Denote their point sets by $Y_i$, short-distance adjacency matrices by $A_i$, cardinalities by $n_i$, and chromatic numbers of the corresponding long-distance graphs by $k_i$. The graph $H$ is the join of the long-distance graphs on the $Y_i$, so $k=\sum_{i=1}^h k_i$. Each of these graphs is vertex-critical, since deletion of a vertex changes only its join summand. If $k_i=1$, the component is a singleton. The case $k_i=2$ would give the complete graph on two vertices by vertex-criticality, which has disconnected complement and thus cannot occur on a connected component of the short-distance graph. In the remaining cases $k_i\ge3$, and Gallai's theorem yields $n_i\ge2k_i-1$.
+
+\begin{lemma}\label{lem:centers}
+Put $V_i=\spn(Y_i-Y_i)$ and $r_i=\dim V_i$. Each $Y_i$ lies on a sphere with center $c_i\in\aff Y_i$ and squared radius $R_i^2$ (zero for a singleton). The $V_i$ are mutually orthogonal and perpendicular to $W=\spn\{c_i-c_j:1\le i,j\le h\}$. In particular,
+\begin{equation}\label{eq:affine}
+ r=\sum_{i=1}^h r_i+\dim W.
+\end{equation}
+For $q_i=b^2/2-R_i^2$, at most one $q_i$ is negative. If all $q_i$ are positive, $\dim W=h-1$; if all are nonnegative and some are zero, $\dim W$ is the number of positive $q_i$. If exactly one $q_i$ is negative, $\dim W\ge h-2$ and all the other $q_j$ are positive.
+\end{lemma}
+\begin{proof}
+The orthogonal component geometry here is the same as in~\cite[Lemmas 3.1--3.3 and Section 3]{Bu}, with the long squared distance $b^2$ in place of their normalization. We include the details. All cross-component squared distances are $b^2$. For $x,x'\in Y_i$ and $y,y'\in Y_j$, $i\ne j$, subtracting the equal squared distances gives $\langle x-x',y-y'\rangle=0$. Hence $V_i\perp V_j$. Project any point of $Y_j$, $j\ne i$, onto $\aff Y_i$: the projection is equidistant from all the points of $Y_i$. Such a point in the affine hull is unique because the differences of points of $Y_i$ span $V_i$. This gives the sphere center $c_i$, and shows that every point outside $Y_i$ has the same projection $c_i$ onto its affine hull. Since each $c_j$ belongs to the affine hull of $Y_j$, any two centers have equal projections onto $\aff Y_i$ for each $i$. Thus $W$ is orthogonal to all $V_i$. The affine hull of $Y$ is generated by the component affine hulls, proving~\eqref{eq:affine}.
+
+For $i\ne j$, orthogonality also gives
+\[
+ \|c_i-c_j\|^2=b^2-R_i^2-R_j^2=q_i+q_j.
+\]
+On the subspace $\sum_i z_i=0$ of $\R^h$ this is equivalent to
+\begin{equation}\label{eq:centerform}
+ \left\|\sum_{i=1}^h z_i c_i\right\|^2=\sum_{i=1}^h q_i z_i^2.
+\end{equation}
+The rank of this quadratic form equals $\dim W$. Since $q_i+q_j\ge0$, at most one $q_i$ is negative and, if one is negative, every other $q_j$ is positive. If all $q_i>0$, the form in~\eqref{eq:centerform} is positive definite on the $(h-1)$-dimensional zero-sum subspace. If the $q_i$ are nonnegative and some are zero, the kernel consists exactly of vectors supported on the zero indices with sum zero, which gives the second rank statement. Finally, if $q_i<0$, restrict to $z_i=0$ and $\sum_jz_j=0$; the form is positive definite on this $(h-2)$-dimensional subspace.
+\end{proof}
+
+Let $C_i$ be the Gram matrix of the points of $Y_i$ relative to $c_i$. From the two distances and the diagonal values $R_i^2$, we obtain
+\begin{equation}\label{eq:shift}
+ A_i+sI=\frac{2}{b^2-a^2}(C_i+q_iJ).
+\end{equation}
+This identity is useful for comparing rank and inertia. Since $c_i\in\aff Y_i$, there is a vector $\alpha$ with $C_i\alpha=0$ and $\one^T\alpha=1$. The decomposition $\R^{n_i}=\spn\{\alpha\}\oplus\one^\perp$ is orthogonal with respect to the quadratic form on the right of~\eqref{eq:shift}. On the second subspace the form is positive semidefinite of rank $r_i$: the rank of $C_i$ does not change on restriction because every vector can be adjusted by subtracting a multiple of $\alpha$. On the first subspace the value has the sign of $q_i$. Hence, writing $p_i=\rank(A_i+sI)$, we have
+\begin{equation}\label{eq:shift-rank}
+ p_i=\begin{cases}r_i+1,&q_i\ne0,\\r_i,&q_i=0.\end{cases}
+\end{equation}
+Moreover $A_i+sI$ has exactly one negative eigenvalue if $q_i<0$, and none otherwise.
+
+Since $s$ is irrational, if $-s$ is an eigenvalue of the integral symmetric matrix $A_i$, each algebraic conjugate has the same multiplicity $n_i-p_i$. Therefore $p_i\ge\lceil n_i/2\rceil\ge k_i$ by the component size bounds (this is also immediate for a singleton). If there is no negative $q_i$, Lemma~\ref{lem:centers} and~\eqref{eq:shift-rank} now give
+\[
+ k=\sum_i k_i\le\sum_i p_i\le r+1.
+\]
+Indeed when all $q_i>0$ the two rightmost expressions are equal, and when some $q_i=0$ the sum of ranks is at most $r$. Both contradict $k\ge r+2$.
+
+It remains to examine a component with $q_i<0$. Such a component is not a singleton, so $k_i\ge3$. We claim that $p_i\ge k_i+1$. Suppose $p_i=k_i$. We have $2k_i-1\le n_i\le2k_i$, and the eigenvalue $-s$ in $A_i$ has multiplicity $n_i-k_i\ge k_i-1\ge2$. The algebraic degree of $s$ must be exactly two: a degree of at least three would give at least three such multiplicities, which exceed $n_i$ in either case. When $n_i=2k_i$, the two conjugate eigenvalues exhaust the spectrum, and neither can account for exactly one negative eigenvalue of $A_i+sI$. When $n_i=2k_i-1$, exactly one eigenvalue remains besides the two conjugates, which each have multiplicity $k_i-1$. The single remaining eigenvalue must be the one that produces the negative eigenvalue of $A_i+sI$, since neither conjugate can have a negative shift (the multiplicity would be at least two). It is therefore strictly smaller than both conjugates. The largest eigenvalue of $A_i$ has multiplicity at least two, contrary to the Perron--Frobenius theorem for the adjacency matrix of a connected graph. This proves the claim. As $q_j>0$ for every $j\ne i$,~\eqref{eq:affine} and the last part of Lemma~\ref{lem:centers} give
+\[
+ k\le\sum_j p_j-1=\sum_j r_j+h-1\le r+1,
+\]
+again a contradiction. This excludes irrational $s$ and proves its integrality.
+
+\section{Trace bound and the remaining ratio in small dimensions}
+The bound in~\eqref{eq:actualmult} also yields an upper restriction on $s$. Let $m$ be the multiplicity of $-s$ in $A$. The remaining $n-m$ eigenvalues sum to $sm$, since $\operatorname{tr} A=0$. Their squared sum is at least $s^2m^2/(n-m)$ by Cauchy's inequality. On the other hand, $\operatorname{tr}(A^2)$ is the sum of the degrees. Using~\eqref{eq:actualmult},
+\begin{equation}\label{eq:trace}
+ nm\ge n\Delta(A)\ge\operatorname{tr}(A^2)
+ \ge s^2m+\frac{s^2m^2}{n-m}=\frac{s^2mn}{n-m}.
+\end{equation}
+This implies $s^2\le n-m\le r+2$. In fact $s^2<r+2$: if equality held, all inequalities in~\eqref{eq:trace} would be equalities. In particular the other $n-m$ eigenvalues of $A$ would all equal the same positive number $\lambda=sm/(n-m)$. The matrix then satisfies $(A+sI)(A-\lambda I)=0$. For distinct nonadjacent vertices $i,j$ this identity implies $(A^2)_{ij}=0$. Thus nonadjacent vertices have no common neighbor, forcing every connected component to be complete (consider a shortest path between two nonadjacent vertices in a noncomplete connected component). But the adjacency matrix of a complete graph has no eigenvalue below $-1$, contrary to $-s<-1$. This proves the strict upper bound. Since $r\le d$, Theorem~\ref{th:ratio} follows.
+
+For the proof of Theorem~\ref{th:main} we need a slightly more precise statement in dimension eight.
+\begin{lemma}\label{lem:ratio2}
+If a two-distance Borsuk counterexample has affine dimension $r\le8$, then its parameter $s$ is $2$.
+\end{lemma}
+\begin{proof}
+We use the critical reduction of Section~2, with $r$ denoting the affine dimension of the resulting critical set. It suffices to prove the assertion for that set: both distances persist and the parameter is unchanged. For $r\le7$, Theorem~\ref{th:ratio} leaves only $s=2$. For $r=8$, it leaves $s=2$ or $3$. Suppose $s=3$. The relative bound of Bu et al.~\cite[Proposition 4.1]{Bu} says that a two-distance set of affine dimension $r$ with squared distances $a^2,b^2$ has size at most
+\[
+ \frac{(r+1)(\gamma^2-1)}{\gamma^2-r-1}\qquad\text{if }\gamma^2>r+1,
+ \qquad \gamma=\frac{a^2+b^2}{b^2-a^2}=2s-1.
+\]
+It gives $n\le24\cdot9/16=13.5$, hence $n\le13$. By~\eqref{eq:degree} and~\eqref{eq:actualmult}, $\Delta(A)\le n-k\le n-10$ and the eigenvalue $-3$ of $A$ has multiplicity at least $n-10$. Every adjacency eigenvalue has absolute value at most the maximum degree, so $\Delta(A)\ge3$. Consequently $n=13$, $\Delta(A)=3$ and the multiplicity of $-3$ is at least three. In a graph of maximum degree three, a connected component with adjacency eigenvalue $-3$ must have spectral radius three, be $3$-regular and bipartite, and its eigenvalue $-3$ is simple. Indeed the equality case of the maximum-degree bound for an irreducible nonnegative adjacency matrix gives regularity, and the negative peripheral eigenvalue of a connected graph gives bipartiteness and simplicity, by the Perron--Frobenius theorem. A simple $3$-regular bipartite graph has at least six vertices. Thus three such components need at least $18$ vertices, contradicting $n=13$. This excludes $s=3$.
+\end{proof}
+
+\section{Finite verification of the remaining ratio}
+We now describe the complete finite test. It is convenient to use the squared distances $1,2$ and to consider arbitrary configurations of full affine rank $r$. The code implements only this normalized pair for $r=5,6,7,8$. The arithmetic restriction is essential: it is not necessary to enumerate algebraic distance ratios or locate roots of distance polynomials.
+
+\subsection{Anchors and all extension points}
+Choose $n=r+1$ affinely independent anchor points $p_0,\ldots,p_r$ in a candidate set, and translate $p_0$ to the origin. Write $\delta_{ij}=\|p_i-p_j\|^2$, where $\delta_{ii}=0$ and $\delta_{ij}$ is $1$ or $2$ otherwise. The long-distance graph on these $n$ points determines the complete distance array, and relabeling its vertices just reorders the anchors. Thus we need only one representative of every isomorphism class of $n$-vertex simple graphs. Put
+\begin{equation}\label{eq:anchor}
+ B=(\delta_{0i}+\delta_{0j}-\delta_{ij})_{1\le i,j\le r}.
+\end{equation}
+This is twice the Gram matrix of the $r$ anchor vectors. It is positive definite exactly when the array has a realization as affinely independent anchors in $\R^r$, since a positive definite $B/2$ supplies a Gram matrix of a basis with the prescribed distances. All graphs for which $B$ fails this test may be discarded.
+
+For an additional point $x$, let $e_i=\|x-p_i\|^2\in\{1,2\}$, $0\le i\le r$, and define $v=(e_0+\delta_{0i}-e_i)_{1\le i\le r}$. Since $p_1,\ldots,p_r$ form a basis, the equations $v_i=2\langle x,p_i\rangle$ determine $x$ uniquely. If another label $f$ defines $y$ with vector $w$ in the same manner, then $2\langle x,y\rangle=v^TB^{-1}w$. In particular, a label $e$ is realized by a point with all its prescribed distances to the anchors if and only if
+\begin{equation}\label{eq:label}
+ v^T\operatorname{adj}(B)v=2e_0\det B.
+\end{equation}
+This equality is exactly the missing norm equation $\|x\|^2=e_0$; the remaining distances then follow from the dot-product equations. No two distinct labels represent the same point, and none represents an anchor because all entries $e_i$ are positive. We test all $2^n$ labels by~\eqref{eq:label}.
+
+Two retained labels are \emph{compatible} if their points have squared distance $1$ or $2$, and are long-distance adjacent if this squared distance equals $2$. The precise value is
+\begin{equation}\label{eq:compat}
+ e_0+f_0-\frac{v^T\operatorname{adj}(B)w}{\det B}.
+\end{equation}
+Thus both tests use integer arithmetic. Construct a graph of long-distance edges on the anchors and all retained labels, and separately construct the compatibility graph on the retained labels. Every actual two-distance extension of the anchors corresponds to a clique in the compatibility graph, together with all anchor vertices; conversely, the corresponding labels give its realized points. It suffices to show that each such extension admits a proper $n$-coloring of the long-distance graph.
+
+\subsection{Completeness of the graph lists}
+We use the public graph lists supplied by McKay~\cite{McKay} in the graph6 encoding. Rather than relying on their stated completeness, the program \texttt{anchor\_check.cpp} verifies this directly. It decodes each line, checking its length, header, symbol range and padding. It then uses a canonical adjacency word to test nonisomorphism, and computes the number of isomorphism classes by Burnside's lemma.
+
+For clarity, the canonical adjacency word is obtained as follows. Begin with a single vertex class. Repeatedly refine the ordered classes by the tuple consisting of the old class index and the numbers of neighbors in each old class, sorting the tuples lexicographically. No old classes can merge, so the resulting ordered classes are stable once their number stops increasing. They are invariant under graph isomorphism. Enumerate all vertex orders listing these classes successively with arbitrary orders within classes, and record the least upper-triangular binary adjacency word. For efficiency, two vertices with equal adjacency to all other vertices outside their pair need not be permuted in both possible orders: their transposition is an automorphism. Keeping their fixed relative input order therefore gives the same least word. The least word is invariant under isomorphism, and two graphs with equal words are isomorphic. Requiring all recorded words in a list to be distinct checks nonisomorphism without any probabilistic hash.
+
+For a permutation $\pi$ of the $n$ vertices, let $o(\pi)$ denote the number of orbits of its action on unordered vertex pairs. A graph is fixed by $\pi$ exactly when its edge set is a union of these orbits, so the number of unlabeled graphs is
+\begin{equation}\label{eq:burnside}
+ \frac{1}{n!}\sum_{\pi\in S_n} 2^{o(\pi)}.
+\end{equation}
+This finite sum is computed exactly, looping over all $n!$ permutations and traversing the induced permutation on unordered pairs. Its agreement with the number of nonisomorphic representatives proves completeness of each list. The resulting counts for $n=6,7,8,9$ are $156$, $1044$, $12346$, and $274668$, respectively.
+
+\subsection{Exact coloring of all compatible extensions}
+The program \texttt{fixed.cpp} runs the tests in~\eqref{eq:anchor}--\eqref{eq:compat} for all the verified anchor graphs. Its positive-definiteness test uses fraction-free Gauss--Jordan elimination on $[B\mid I]$: each successive pivot, while the previous ones are positive, is the determinant of the corresponding leading principal submatrix. This follows from fraction-free elimination, or by writing the next Schur complement entry as the quotient of successive leading minors. Sylvester's criterion therefore discards exactly the non-positive-definite anchors. On every positive-definite anchor the final left block equals $(\det B)I$, and the computed right block is checked against the exact identity $B\operatorname{adj}(B)=(\det B)I$. Exact divisibility is checked at each elimination step. Retained labels are generated in Gray order (consecutive labels differ in one bit); their vectors and adjugate products are verified directly. The incremental update is simply $v\mapsto v\pm\one$ when bit zero changes, or $v\mapsto v\mp e_i$ when another bit changes, with the corresponding linear update of $\operatorname{adj}(B)v$.
+
+It remains to verify the coloring condition. A compatible set of labels extends to a maximal clique of the compatibility graph. Testing all maximal cliques suffices. We use the following exact search, combining standard DSATUR coloring~\cite{Brelaz} and Bron--Kerbosch pivot recursion~\cite{BK}. During the recursion let $R$ be the set consisting of all anchor vertices and the already chosen compatible labels, $P$ the eligible labels, and $Z$ the excluded labels. All labels in $P\cup Z$ are compatible with the chosen labels of $R$. The relevant maximal cliques contain those chosen labels, are contained in $R\cup P$ when the anchors are added, and avoid $Z$.
+
+First try greedy DSATUR on the long-distance graph induced by $R\cup P$. If it succeeds using at most $n$ colors, the coloring is checked on every vertex and edge; every relevant maximal compatible extension is then colorable. In this step the larger graph need not itself be a two-distance set: we need only its proper coloring, whose restriction is valid on every compatible subgraph. If $|R\cup P|\le n$, distinct colors suffice. If the greedy coloring fails and $P=\varnothing$, then either $Z\ne\varnothing$ and the chosen clique is not globally maximal, or $Z=\varnothing$ and the chosen clique is maximal. In the latter case one may use full exact DSATUR branching: try every allowed existing color and one new color, the latter sufficing because unused color names can be permuted. A greedy failure alone never certifies noncolorability. In the observed runs no maximal compatible leaf needed the full coloring fallback.
+
+Otherwise, take a pivot label $u\in P\cup Z$ (one with the maximum number of $P$-neighbors), and for each $v\in P\setminus N(u)$ recurse with
+\[
+ R\cup\{v\},\qquad P\cap N(v),\qquad Z\cap N(v),
+\]
+where $N$ denotes compatibility neighbors. After that branch, move $v$ from $P$ to $Z$ and continue. This recursion covers every relevant maximal clique. Indeed such a clique must contain some $v\in P\setminus N(u)$, for otherwise it could be extended by $u$, or $u$ itself would be in the clique and not adjacent to itself. Select the first such $v$ in the loop: previously moved labels do not belong to this clique, so it remains relevant in the corresponding branch. This proves completeness of the search and of the greedy-coloring pruning.
+
+All geometric computations in the verifier are integer operations. For $r\le8$ each entry of $B$ has absolute value at most $4$, so each row norm is at most $12$. Hadamard's inequality gives $|\det B|\le12^8$ and every adjugate entry has absolute value at most $12^7$. With $v_i\in\{0,1,2,3\}$ these bounds ensure that the signed $64$-bit sums for label updates are within range. The fraction-free steps and products requiring additional range use signed $128$-bit arithmetic, with explicit checks of divisibility and conversion to $64$ bits. The Burnside sum in~\eqref{eq:burnside} is at most $9!\,2^{36}<2^{64}$, so the completeness computation also uses bounded exact integer arithmetic.
+
+\subsection{Verification results}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{r|r|r|r|r|r}
+$r$ & Anchors & PD anchors & Labels & Max. labels & Coloring checks \\\hline
+5 & 156 & 94 & 489 & 12 & 86 \\
+6 & 1044 & 366 & 4118 & 36 & 348 \\
+7 & 12346 & 1566 & 38137 & 78 & 12667 \\
+8 & 274668 & 6140 & 311263 & 298 & 1523017
+\end{tabular}
+\caption{Exact finite verification at squared distances $1,2$. Every row uses the complete nonisomorphic anchor list. PD denotes positive definite. ``Labels'' sums the retained extension labels over PD anchors; ``Max. labels'' is the largest number for a single anchor.}
+\label{tab:replay}
+\end{table}
+The complete run gives the counts in Table~\ref{tab:replay}. All four searches terminate with success, with every greedy coloring verified, and no maximal compatible leaf requiring the full exact coloring search. Thus every two-distance set of full affine rank $r\in\{5,6,7,8\}$ with squared distances $1,2$ has a partition into at most $r+1$ sets of strictly smaller diameter.
+
+To reproduce the computation, extract the accompanying verifier archive and run \texttt{bash replay.sh}. It checks the SHA-256 identities of the code, data and deterministic expected output, builds the two C++17 programs with assertions enabled in a temporary directory, runs the full graph-list completeness test and all four ranks, strips only nondeterministic timing fields, and compares the resulting transcript with the supplied expected transcript. The code uses GCC-compatible signed $128$-bit integers and needs no external libraries, random search, solver or floating-point arithmetic. The full verification ran in about three minutes on the test machine. The graph6 data are attributed to McKay~\cite{McKay} under the stated CC BY 4.0 license. The archived source, exact input lists, README, replay script and output are supplied separately from the typesetting artifacts.
+
+\section{Exact low-dimensional values and scope}
+Let $d\in\{5,6,7,8\}$ and let $X\subset\R^d$ be a two-distance set. If its affine dimension is at most four, the already established bound $b(4)\le6$ of Chalmers~\cite[Theorem 1]{Chalmers} gives $b(X)\le d+1$; we use only that prior bound, with no computation in dimension four. Now suppose that its affine dimension is $r\in\{5,6,7,8\}$ and that $b(X)>d+1$. It is a two-distance Borsuk counterexample in its affine dimension as well. By Lemma~\ref{lem:ratio2}, the parameter $s$ is $2$. After scaling its squared distances to $1,2$, Section~5 proves $b(X)\le r+1\le d+1$, a contradiction. Thus every such $X$ admits the desired partition. For the lower bound on $b_2(d)$, the vertices of a regular $d$-simplex of edge length $b$ together with its center form a two-distance set: the center-to-vertex length is $b\sqrt{d/(2(d+1))}<b$. The $d+1$ simplex vertices are mutually diametral and must receive different colors. This proves~\eqref{eq:borsuk}.
+
+The unrestricted Borsuk problem and the higher-dimensional two-distance cases are not resolved here. In all dimensions Theorem~\ref{th:ratio} is a necessary arithmetic and spectral restriction on any two-distance failure; it is not a sufficient condition for failure. The exact verification concerns only full affine ranks five through eight and the single ratio $1:\sqrt2$, with lower affine ranks covered by the cited prior upper bound, not by new dimension-four work. The analogous question for the fixed ratio $1:\sqrt2$ in arbitrary dimensions remains beyond our present proof. In particular no new cardinality bound for two-distance sets or general Euclidean Borsuk upper bound is claimed.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{ES}
+S. J. Einhorn and I. J. Schoenberg, \href{https://doi.org/10.1016/S1385-7258(66)50054-3}{On Euclidean sets having only two distances between points I}, Indagationes Mathematicae \textbf{28} (1966), 479--488; II, 489--504.
+\bibitem{Gallai}
+T. Gallai, \href{https://real.mtak.hu/201455/1/cut_MATKUTINT_8_3_1963_pp373_-_395.pdf}{Kritische Graphen II}, Magyar Tud. Akad. Mat. Kutat\'o Int. K\H{o}zl. \textbf{8} (1963), 373--395.
+\bibitem{BK}
+C. Bron and J. Kerbosch, \href{https://doi.org/10.1145/362342.362367}{Algorithm 457: Finding all cliques of an undirected graph}, Commun. ACM \textbf{16} (1973), 575--577.
+\bibitem{LRS}
+D. G. Larman, C. A. Rogers, and J. J. Seidel, \href{https://doi.org/10.1112/blms/9.3.261}{On two-distance sets in Euclidean space}, Bull. London Math. Soc. \textbf{9} (1977), 261--267.
+\bibitem{Brelaz}
+D. Br\'elaz, \href{https://doi.org/10.1145/359094.359101}{New methods to color the vertices of a graph}, Commun. ACM \textbf{22} (1979), 251--256.
+\bibitem{Neumaier}
+A. Neumaier, \href{https://arnold-neumaier.at/scan/16.pdf}{Distance matrices, dimension, and conference graphs}, Indagationes Mathematicae \textbf{43} (1981), 385--391.
+\bibitem{Lisonek}
+P. Lison\v ek, \href{https://www.cecm.sfu.ca/~lisonek/A7.html}{New maximal two-distance sets}, J. Combin. Theory Ser. A \textbf{77} (1997), 318--338.
+\bibitem{Bondarenko}
+A. Bondarenko, \href{https://arxiv.org/abs/1305.2584v3}{On Borsuk's conjecture for two-distance sets}, Discrete Comput. Geom. \textbf{51} (2014), 509--515.
+\bibitem{JB}
+T. Jenrich and A. E. Brouwer, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v21i4p29/pdf}{A 64-dimensional counterexample to Borsuk's conjecture}, Electron. J. Combin. \textbf{21} (2014), P4.29.
+\bibitem{Szollosi}
+F. Sz\H{o}ll\H{o}si, \href{https://arxiv.org/abs/1806.07861v1}{The two-distance sets in dimension four}, Discrete and Computational Geometry, Graphs, and Games, LNCS \textbf{13034} (2021), doi:10.1007/978-3-030-90048-9\_2.
+\bibitem{Musin}
+O. R. Musin, \href{https://arxiv.org/abs/2511.03668v2}{Borsuk's conjecture for two-distance sets and its equivalent formulation for graphs}, arXiv:2511.03668v2 (2025).
+\bibitem{Bu}
+B. Bu, C.-Y. Lee, Y.-H. Sheng, M.-T. Tsai, H. Yi, and W.-H. Yu, \href{https://arxiv.org/abs/2610.40367v1}{Johnson optimality and uniqueness for distance ratio $1:\sqrt2$}, arXiv:2610.40367v1 (2026).
+\bibitem{Chalmers}
+L. R. Chalmers, \href{https://arxiv.org/abs/2611.17375}{The four-dimensional Borsuk number is five or six}, arXiv:2611.17375 (2026).
+\bibitem{PM}
+R. Pervutinskiy and O. R. Musin, \href{https://arxiv.org/abs/2612.17329v1}{Two-distance embeddings in $\R^d$ with fixed clique covering number}, arXiv:2612.17329v1 (2026).
+\bibitem{McKay}
+B. D. McKay, \href{https://users.cecs.anu.edu.au/~bdm/data/graphs.html}{Combinatorial data: simple graphs}, graph6 lists on six through nine vertices, CC BY 4.0; accessed 28 December 2026.
+\end{thebibliography}
+\end{document}
