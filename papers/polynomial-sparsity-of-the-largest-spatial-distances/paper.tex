@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Polynomial sparsity of the largest spatial distances}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Polynomial sparsity of the largest spatial distances},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Among $n$ points in Euclidean three-space, the number of pairs realizing any of the $k$ largest distinct distances is $O(k^3 n)$. This gives the polynomial dependence on $k$ expected by Mori\'c and Pach for a single distance. The bound holds even if the long distances allowed at one point differ from those allowed at another. The proof samples centers of congruent balls. A point of large degree frequently misses exactly three sampled balls with noncollinear centers, and few points can give the same three centers. A separate polynomial argument bounds the number of full regular simplices of side equal to the $k$th largest distance in every fixed dimension.
+\end{abstract}
+\noindent\textbf{Keywords:} large distances, diameter graph, geometric incidences, congruent balls, regular simplex.
+
+\section{How many long pairs can a point set determine?}
+Write the distinct positive distances of a finite set $X\subset\mathbb R^3$ in decreasing order as $\delta_1>\delta_2>\cdots$. For fixed $k$, Mori\'c and Pach~\cite[Theorem~3]{MP} proved that the number of pairs at distance $\delta_k$ is at most $c_k|X|$. Their proof estimates one distance at a time, starting from the diameter graph. At the end of their proof they observe that the coefficient obtained in this way is tower-exponential in $k$ and expect that a polynomial should suffice. We bound all the first $k$ levels at once.
+
+\begin{theorem}\label{th:long}
+There is an absolute constant $C$ such that, if $\delta_k$ exists, the graph on $X$ joining all pairs at distance at least $\delta_k$ is $Ck^3$-degenerate. In particular, it has at most $Ck^3|X|$ edges.
+\end{theorem}
+
+A graph is $D$-degenerate if every nonempty induced subgraph has a vertex of degree at most $D$. Removing such vertices successively gives an ordering in which each vertex has at most $D$ later neighbors. To prove Theorem~\ref{th:long}, it helps to keep the threshold but discard the common list of lengths.
+
+\begin{theorem}\label{th:local}
+Let $P,Q\subset\mathbb R^3$ be finite sets, regarded as the two vertex classes of a graph. For $R>0$ join $p\in P$ to $q\in Q$ exactly when $|p-q|\ge R$. Suppose $k\ge1$ and at each vertex at most $k$ different lengths occur among its incident edges. Then the graph is $Ck^3$-degenerate and has at most $Ck^3(|P|+|Q|)$ edges, with an absolute constant $C$.
+\end{theorem}
+
+The sets $P$ and $Q$ may overlap, since their graph vertices are separate copies. No common list of $k$ lengths is required, even within a single class. The requirement that \emph{all} pairs beyond the threshold are joined is essential to the proof: it turns a neighborhood into the list of balls not containing one query point.
+
+The argument has two parts. Sample a few vertices from $Q$. A point with many neighbors has a good chance of seeing just three of them in the sample. With positive probability those three are not collinear. Their individual lists of distances allow at most $2k^3$ possible locations of the point in space. It remains to show that only linearly many different triples can occur as entire sample-neighborhoods. For this we use the linear boundary complexity of an intersection of congruent three-dimensional balls. Figure~\ref{fig:triple} shows the two parts of the count.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{Left: a planar section through the centers of five sample balls. The query lies outside the three dashed circles and inside the other two. Right: fixing one distance at each of three noncollinear centers leaves at most two queries; when both exist they are reflections in the plane of the centers.}
+\label{fig:triple}
+\end{figure}
+
+\section{The number of possible triples}
+A \emph{trace} of a query point on a collection of balls will mean the set of balls whose exteriors contain it. We will apply the following lemma only to queries not on the boundaries. The order $O(m)$ is the constant-depth consequence of Clarkson--Shor sampling~\cite{CS} and the linear complexity of the intersection of congruent balls in space~\cite[Section~8]{AES}. We include the argument to specify that the lemma counts distinct traces, not connected components of a prescribed intersection of exteriors.
+
+\begin{lemma}\label{lem:shallow}
+Let $m$ closed balls of the same positive radius in $\mathbb R^3$ and a finite set of query points strictly off their boundaries be given. The number of distinct traces of size three is at most $C_0(m+1)$ for an absolute constant $C_0$.
+\end{lemma}
+
+\begin{proof}
+A sufficiently small perturbation of the centers preserves every comparison with the given queries. We may therefore assume that centers are distinct, sphere intersections are transverse whenever nonempty, and no four boundary spheres concur. These conditions follow by avoiding finitely many proper algebraic exceptional sets of center configurations. In particular, any nonempty intersection of a subfamily of the balls has interior: at a common point with at most three active inequalities, the independent active normals admit a simultaneous strict inward direction. Choose a linear functional $\ell$ generic for this finite arrangement.
+
+Mark the two extrema of $\ell$ on each sphere, its two extrema on every circle of intersection of two boundary spheres, and every triple point. A marked point has $j=1,2$ or $3$ defining balls, respectively; genericity avoids any additional boundary at the marked extrema. Call a marked point \emph{shallow} if it is strictly outside at most three other balls. Sample the balls independently with probability $1/2$. For a shallow point, the probability of retaining all its defining balls and none of the balls outside which it lies is at least $2^{-6}$. In that event the point lies on the boundary of the common intersection of the retained balls, with all its defining spheres active.
+
+We recall the boundary count for any $u$ retained balls. On one boundary sphere of radius $s$, with center $b$, a second ball with center $b'$ cuts out the cap of unit directions $v$ given by
+\[
+             \langle v,b'-b\rangle\ge \frac{|b'-b|^2}{2s}.
+\]
+Each such cap is strictly inside a hemisphere. Their common relative interior, if nonempty, gives one connected face. Thus there are at most $u$ faces on the boundary of the intersection. This is the classical ball-intersection argument going back to Gr\"unbaum~\cite{Gru}; see also~\cite{AES}. Here are the details needed when some boundary circles have no triple points. For a full-dimensional intersection, its boundary is a topological sphere. The union of the face boundaries is an embedded graph: at genuine triple points the degree is three, and on each full circular edge without triple points insert one auxiliary vertex of degree two. Each active pair of spheres has an edge by transversality. If the graph is nonempty, let $c$ be its number of components, $e$ its edge count and $v_2,v_3$ its vertex counts by degree. With $f$ connected faces, Euler's formula and the degree sum give
+\[
+       f=e-v_2-v_3+1+c=1+c+\frac{v_3}{2}.
+\]
+Since $v_2\le c$ and $f\le u$, both the number of active pairs and the number of triple points are $O(u)$. The empty intersection, a single sphere, and the empty sample contribute at most $O(u+1)$ marked points of the retained arrangement with defining spheres active on its common intersection. In general there are at most two sphere extrema per ball, two circle extrema per active pair, and one mark per triple point. Taking expectations bounds the number of original shallow marks by $O(m+1)$.
+
+For $m>3$, every open arrangement cell giving a trace of size three lies inside at least one ball, and hence is bounded. Its closure has an $\ell$-minimizer. It cannot be interior. If one or two spheres contain it, the full local sphere or circle stratum at the minimizer is in the cell's closure: the independent defining inequalities give local sign sectors, and the others are strict. Thus $\ell$ is stationary along this stratum. A triple intersection is marked already. In all cases the minimizer is a shallow mark. At most $2^3$ local sign patterns abut any mark, so at most that many distinct traces can be assigned to it. This proves the lemma; for $m\le3$ the assertion is immediate.
+\end{proof}
+
+\section{Sampling the long neighbors}
+We say that two points in opposite classes are neighbors when they are joined in Theorem~\ref{th:local}. Unlike the auxiliary centers perturbed in the proof of Lemma~\ref{lem:shallow}, all points in the argument below retain their original positions.
+
+\begin{lemma}\label{lem:tail}
+Put $m=|Q|$. For each integer $h\ge8k$, the number of vertices of $P$ with degree at least $h$ is at most $C_1 k^3m/h$, with an absolute constant $C_1$.
+\end{lemma}
+
+\begin{proof}
+First restrict to vertices $p$ of degree $a$ with $h\le a<2h$. Include each point of $Q$ independently in $Q'$ with probability $1/h$. The probability that exactly three of the $a$ neighbors are included is
+\[
+        \binom a3 h^{-3}(1-1/h)^{a-3}\ge c_0
+\]
+for an absolute $c_0>0$: for $h\ge8$ we may use $\binom h3\ge h^3/24$ and $(1-1/h)^{2h}\ge1/16$. Conditional on this event the three neighbors form a uniform triple. The neighbors lie on at most $k$ spheres about $p$, so a line contains at most $2k$ of them. After two points of a uniformly ordered triple are exposed, the probability that the third is on their line is at most $(2k-2)/(a-2)<1/2$. Call $p$ successful if its entire sampled neighborhood is a noncollinear triple. Its success probability is at least $c_0/2$.
+
+Now fix a sample. Choose a positive number $s<R$ above every cross-distance strictly below $R$; if there is no such distance, take $s=R/2$. The sampled neighbors of $p$ are exactly the centers of the radius-$s$ sample balls missing $p$, with no boundary coincidences. Lemma~\ref{lem:shallow} gives at most $C_0(|Q'|+1)$ different sample-neighborhoods of size three.
+
+For any one noncollinear triple $q_1,q_2,q_3$, there are at most $2k^3$ possible successful queries. At each $q_i$, choose its distance to the query from the at most $k$ lengths incident to $q_i$ in the original graph. Subtracting the squared sphere equations for a fixed choice gives two independent plane equations, because $q_1,q_2,q_3$ are not collinear. Their common line meets the first sphere at at most two points. This is where the local length bounds on the \emph{other} vertex class enter.
+
+The expected number of successful queries is consequently at most
+\[
+           2C_0 k^3\bigl(m/h+1\bigr).
+\]
+If the degree range is nonempty then $h\le m$, so comparison with the lower success probability bounds the number in this range by $O(k^3m/h)$. Sum the same estimate over the nonempty ranges starting at $h,2h,4h,\ldots$. The reciprocals form a geometric series, proving the claim.
+\end{proof}
+
+This use of degree ranges and shallow neighborhoods is related to the incidence estimates of Chan and Har-Peled~\cite[Lemmas~3.9 and 3.12 in the arXiv version]{CH}. For halfspaces in small dimension they bound the number of points of large depth and use duality. Here the ranges are exteriors of congruent spatial balls; the noncollinear triple and the two local distance restrictions supply the bound on repeated traces.
+
+\begin{proof}[Proof of Theorems~\ref{th:local} and~\ref{th:long}]
+Take an induced subgraph of the bipartite graph. Its two classes still satisfy Theorem~\ref{th:local}'s assumptions. Call the larger class $P$ and the smaller one $Q$, interchanging the original names if necessary. Choose
+\[
+                   h=\bigl\lceil\max\{8k,2C_1k^3\}\bigr\rceil.
+\]
+If $h>|Q|$, every vertex of $P$ has smaller degree. Otherwise Lemma~\ref{lem:tail} shows that at most $|Q|/2$ vertices of $P$ have degree at least $h$. In either case a nonempty class $P$ contains a vertex of degree less than $h$. The removal ordering proves Theorem~\ref{th:local}, with an adjustment of the absolute constant.
+
+For Theorem~\ref{th:long}, take two copies of any nonempty subset of $X$ as the two classes, keeping the threshold $R=\delta_k$ of the \emph{original} set $X$. There is no diagonal edge. Degrees of either copy are exactly the degrees in the corresponding one-set graph. There is therefore a vertex of degree less than $h$ in every such subset, as required.
+\end{proof}
+
+\section{What dependence on the rank is possible?}
+The exponent in Theorem~\ref{th:long} is not asserted to be sharp. To see the limitation from below, take $X=\{1,\ldots,L\}^3$. Its $n=L^3$ points determine $k_L\le3(L-1)^2$ distinct positive squared distances, since each is an integer in this range. Also $k_L\ge L-1$. The sum over all $k_L$ levels counts every pair. Thus along these examples its ratio to $n$ is $(L^3-1)/2\ge c k_L^{3/2}$ for an absolute $c>0$ and $L\ge2$. This lower bound concerns the \emph{sum} of the levels. It does not give the same lower bound for a single level.
+
+Degeneracy also bounds higher-order configurations when their edges may use different long distances. In an ordering as above each triangle has a unique first vertex and two later neighbors. Hence there are $O(k^6 n)$ triangles whose three side lengths belong to the first $k$ levels. Mori\'c and Pach had already established linearity in $n$ for each fixed $k$ for such triangles~\cite{remarks}; we record this only as a consequence of the edge bound.
+
+\section{Full regular simplices}
+For a full regular simplex the appropriate bound is independent of the number of points. Mori\'c and Pach~\cite[Theorem~1]{MP} proved the existence of such a bound depending only on the ambient dimension and the rank of the side length. A polynomial dependence for every fixed dimension follows from a different argument.
+
+\begin{theorem}\label{th:simplices}
+Let $d\ge2$, and let $r$ be the $k$th largest distinct distance in a finite $X\subset\mathbb R^d$. The number of distinct vertex sets of regular $d$-simplices in $X$ with side length $r$ is at most
+\[
+  \binom{d(d+1)+2(d+1)^2(k-1)}{d(d+1)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal L$ be the set of the $k-1$ distances larger than $r$. Fix an arbitrary ordering of the vertices of each simplex being counted. To the simplex with vertex set $S$ associate the polynomial in $d(d+1)$ real variables, grouped as $d+1$ points $y_0,\ldots,y_d\in\mathbb R^d$,
+\[
+  P_S(y_0,\ldots,y_d)=
+     \prod_{x\in S}\prod_{j=0}^d\prod_{D\in\mathcal L}
+       \bigl(|x-y_j|^2-D^2\bigr).
+\]
+Its degree is at most $2(d+1)^2(k-1)$. At its own ordered simplex the polynomial is nonzero, because the distances there are either zero or $r$.
+
+The diameter-rigidity theorem of Schur, Perles, Martini and Kupitz~\cite{SPMK} says that a diameter-$r$ set in $\mathbb R^d$ cannot contain two distinct full regular simplices of side $r$~\cite[Theorem~A]{MP}. Thus for different simplices $S,S'$ at least one distance between their vertices is greater than $r$, even if the simplices share some vertices. That distance belongs to $\mathcal L$, so $P_S$ vanishes at the ordered vertices of $S'$. Evaluating a linear dependence at each of the ordered simplices now shows that the polynomials $P_S$ are linearly independent. The claimed binomial coefficient is the dimension of the space of polynomials in $d(d+1)$ variables of the indicated total degree or less.
+\end{proof}
+
+For fixed $d$ this bound is $O_d(k^{d(d+1)})$. In dimensions two and three it is weaker than the known bounds $O(k^{8/3})$ and $O(k^{17/3})$, respectively~\cite[Theorem~5]{survey}. Its use is the polynomial bound in dimensions at least four. It concerns full regular simplices at \emph{one} side length, not arbitrary simplices all of whose edges belong to a prescribed list.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{MP}
+F.~Mori\'c and J.~Pach, \href{https://math.nyu.edu/~pach/publications/sim_short_final.pdf}{Large simplices determined by finite point sets}, \emph{Beitr\"age zur Algebra und Geometrie} \textbf{54} (2013), 45--57.
+\bibitem{CS}
+K.~L.~Clarkson and P.~W.~Shor, \href{https://doi.org/10.1007/BF02187740}{Applications of random sampling in computational geometry, II}, \emph{Discrete Comput. Geom.} \textbf{4} (1989), 387--421.
+\bibitem{AES}
+P.~K.~Agarwal, A.~Efrat and M.~Sharir, \href{https://doi.org/10.1137/S0097539795295936}{Vertical decomposition of shallow levels in 3-dimensional arrangements and its applications}, \emph{SIAM J. Comput.} \textbf{29} (1999/2000), 912--953.
+\bibitem{Gru}
+B.~Gr\"unbaum, A proof of V\'azsonyi's conjecture, \emph{Bull. Res. Council Israel, Sect.~A} \textbf{6} (1956), 77--78.
+\bibitem{CH}
+T.~M.~Chan and S.~Har-Peled, \href{https://arxiv.org/abs/2112.14829}{On the number of incidences when avoiding an induced biclique in geometric settings}, \emph{Discrete Comput. Geom.} \textbf{73} (2025), 466--489.
+\bibitem{remarks}
+F.~Mori\'c and J.~Pach, \href{https://doi.org/10.1016/j.comgeo.2014.10.007}{Remarks on Schur's conjecture}, \emph{Comput. Geom.} \textbf{48} (2015), 520--527.
+\bibitem{SPMK}
+Z.~Schur, M.~A.~Perles, H.~Martini and Y.~S.~Kupitz, \href{https://doi.org/10.1007/978-3-642-55566-4_36}{On the number of maximal regular simplices determined by $n$ points in $\mathbb R^d$}, in \emph{Discrete and Computational Geometry: The Goodman--Pollack Festschrift}, Springer, 2003, 767--787.
+\bibitem{survey}
+F.~Mori\'c and J.~Pach, \href{https://math.nyu.edu/~pach/publications/erdosgeombinatorics031313.pdf}{Two and a half billion years of distance research}, \emph{Geombinatorics} \textbf{22} (2013), 182--191.
+\end{thebibliography}
+\end{document}
