@@ -16,6 +16,8 @@ import hashlib, json, re, sys
 ROOT=Path(sys.argv[1]).resolve()
 # Version the generated catalogue's interactive script to avoid stale caches.
 SHELL_VERSION=hashlib.sha256((ROOT/'assets/shell.js').read_bytes()).hexdigest()[:16]
+CATALOG_SEARCH_VERSION=hashlib.sha256((ROOT/'assets/catalog-search.js').read_bytes()).hexdigest()[:16]
+CATALOG_SEARCH_CSS_VERSION=hashlib.sha256((ROOT/'assets/catalog-search.css').read_bytes()).hexdigest()[:16]
 PROJECT='OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry'
 BASE='https://opencombgeo.github.io'
 PAGES={'':'Home','results':'Results','preprints':'Preprints','library':'Library','verify':'Verification','about':'About'}
@@ -217,11 +219,14 @@ def layout(route,title,content,slug=None):
     if route in {'results','about','library','preprints','citations'} or slug:sheets+=['citation-edition']
     sheets+=['responsive-edition','math-typography','shell']
     css=''.join(f'<link rel="stylesheet" href="{prefix}assets/{s}.css">'for s in sheets)
+    catalog_search=not slug and route in {'results','library','preprints'}
+    if catalog_search:css+=f'<link rel="stylesheet" href="{prefix}assets/catalog-search.css?v={CATALOG_SEARCH_CSS_VERSION}">'
+    script=f'{prefix}assets/catalog-search.js?v={CATALOG_SEARCH_VERSION}' if catalog_search else f'{prefix}assets/shell.js?v={SHELL_VERSION}'
     cls='wrap page note result-page' if slug else {'':'wrap research-folio ocg-home','results':'wrap','preprints':'wrap page library','library':'wrap page library','verify':'wrap page verify-page','about':'wrap page about-page','citations':'wrap page about-page'}[route]
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} | OpenCombGeo</title><link rel="canonical" href="{BASE}/{e(path)}">{css}</head><body>
 <a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap top-inner">{a(prefix,'OpenCombGeo','brand')}<nav aria-label="Main navigation">{links}</nav></div></header>
-<main id="content" class="{cls}">{content}</main><footer><div class="wrap foot"><span>OpenCombGeo</span>{a(prefix+'about/','About the project')}</div></footer><script defer src="{prefix}assets/shell.js?v={SHELL_VERSION}"></script>'''+(f'<script defer src="{prefix}assets/math-reading.js"></script>' if slug or '<math ' in content else '')+'</body></html>\n'
+<main id="content" class="{cls}">{content}</main><footer><div class="wrap foot"><span>OpenCombGeo</span>{a(prefix+'about/','About the project')}</div></footer><script defer src="{script}"></script>'''+(f'<script defer src="{prefix}assets/math-reading.js"></script>' if slug or '<math ' in content else '')+'</body></html>\n'
 def badges(c,prefix):
     buttons=''.join(f'<button type="button" class="topic-badge" data-card-area="{e(ar)}">{e(area_label(ar))}</button>' for ar in c['all_topics'])
     return f'<div class="card-kicker">{buttons}<span class="card-date">Result date: {time(c)}</span></div>'
@@ -250,16 +255,16 @@ def controls(topic_buttons=False,route='results'):
     opt=''.join(f'<option value="{e(ar)}">{e(area_label(ar))}</option>'for ar in AREAS if ar in members)
     def topic_button(ar):return f'<button type="button" data-topic="{e(ar)}" aria-pressed="{str(not ar).lower()}">{e(area_label(ar) if ar else "All topics")}</button>'
     tabs=('<div class="tabs" aria-label="Filter by topic">'+''.join(topic_button(ar) for ar in ['']+[ar for ar in PRIMARY_AREAS if ar in members])+'</div>') if topic_buttons else ''
-    query='<div><label for="query">Search</label><input id="query" type="search" placeholder="Title, topic, or keyword" autocomplete="off"></div>'
+    query='<div class="catalog-search-field" role="search"><label for="query">Search the collection</label><div class="catalog-search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.5 4.5" stroke-linecap="round"/></svg><input id="query" type="search" placeholder="Titles, topics, questions…" autocomplete="off" spellcheck="false" aria-describedby="search-help"><button id="clear-search" class="catalog-search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>×</button></div><div class="catalog-search-help"><span id="search-help">Search all words in any order. Use quotes for an exact phrase. Small typos are supported.</span><button id="reset-all-filters" type="button" class="filter-reset" hidden>Reset all filters</button></div><p id="search-status" class="catalog-search-status" role="status" aria-live="polite" hidden></p></div>'
     area=f'<div{" hidden" if route=="results" else ""}><label for="area">Topic</label><select id="area" data-aliases="{e(json.dumps(QUERY_ALIASES,ensure_ascii=False,separators=(chr(44),chr(58))))}"><option value="">All topics</option>{opt}</select></div>'
     if route=='results':
         formats='<div><label for="format">Evidence</label><select id="format"><option value="">All manuscripts</option><option value="archive">With verification package</option></select></div>'
-        order='<div><label for="sort">Order</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="significance">Highest significance</option><option value="topic">By topic</option><option value="title">Title</option></select></div>'
-        return '<div class="controls result-tools">'+query+area+formats+order+'</div>'+tabs
+        order='<div><label for="sort">Order</label><select id="sort"><option value="relevance">Best match (newest when empty)</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="significance">Highest significance</option><option value="topic">By topic</option><option value="title">Title</option></select></div>'
+        return '<div class="controls result-tools catalog-search-controls">'+query+area+formats+order+'</div>'+tabs
     formats=f'<div{" hidden" if route=="preprints" else ""}><label for="format">Format</label><select id="format"><option value="">All formats</option><option value="pdf">PDF manuscripts</option><option value="html">Reading notes and result links</option></select></div>'
-    order='<div hidden><label for="sort">Order</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title</option><option value="significance">Significance</option></select></div>'
+    order='<div><label for="sort">Order within topics</label><select id="sort"><option value="relevance">Best match (newest when empty)</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title</option><option value="significance">Significance</option></select></div>'
     css='library-tools' if route=='library' else 'library-tools preprint-tools'
-    return f'<div class="{css}">'+query+area+formats+order+'</div>'
+    return f'<div class="{css} catalog-search-controls">'+query+area+formats+order+'</div>'
 def empty():
     return '<p id="no-results" class="results-empty" hidden>No matching results. <button id="clear-filters" type="button" class="filter-reset">Clear filters</button></p>'
 def count():
