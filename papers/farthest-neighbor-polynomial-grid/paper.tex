@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Polynomial integer-grid realizations of unique farthest-neighbor graphs},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Polynomial integer-grid realizations of unique farthest-neighbor graphs}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Aichholzer, Červenková, Felsner, Glišić, Kratochvíl, Rote, Saghafian and Saumell asked whether every edge-rooted in-tree admits a Euclidean planar farthest-neighbor realization with integer coordinates of polynomial magnitude. We give an affirmative answer, including arbitrary disjoint unions of these trees: every realizable unique-farthest-neighbor graph on $n$ vertices admits such a realization in the integer grid with coordinates of magnitude $O(n^{18})$. The proof uses their pivot-circle construction, but allocates angular positions by polynomial-width subtree intervals and uniformly controlled compositions of inverse sightline maps. A quantitative strict comparison margin then permits rounding without introducing ties.
+\end{abstract}
+
+\section{Introduction}
+For a finite set of at least two distinct points in the Euclidean plane, its farthest-neighbor graph has an arc from each point to every other point attaining the maximum distance from it. We consider the case where every point has a unique farthest neighbor. In this case the graph has outdegree one and no loop. It has no directed cycle of length greater than two: along such a cycle each outgoing edge would be strictly longer than the incoming edge at the same vertex.
+
+Ranđelović \cite[Theorem 4.1 and Lemma 4.3]{ran} proved that every finite loopless functional digraph with no directed cycle of length greater than two is realizable by a point set in the plane. His construction uses approximate antipodal positions on an ellipse. Aichholzer et al. \cite[Theorem 2]{af} gave an independent explicit realization via circles and angular sightlines. Their construction allows rounding to integer coordinates, but the gaps used at consecutive levels may shrink exponentially. Thus their coordinates may be exponentially large despite having polynomial bit length. In Section 4 of \cite{af}, they ask whether every edge-rooted in-tree has a realization with integer coordinates of polynomial size.
+
+\begin{theorem}\label{th:main}
+Let $G$ be a loopless directed graph on $n\geq2$ vertices, with outdegree one at every vertex and no directed cycle of length greater than two. There exist distinct points $q_v\in\mathbb Z^2$, indexed by the vertices of $G$, such that the unique farthest neighbor of $q_v$ is $q_{g(v)}$, where $g(v)$ is the head of the outgoing arc from $v$. Moreover,
+\[
+ \max_v\|q_v\|_\infty=O(n^{18}).
+\]
+The implicit constant is absolute.
+\end{theorem}
+
+Each weak component of such a graph has one directed cycle: following the outgoing arcs leads to a cycle, and adjacent vertices must reach the same one. All cycles are mutual pairs. Counting each mutual pair as one undirected edge leaves a connected graph with one fewer edge than vertex, hence a tree. We call such a component an edge-rooted in-tree. The theorem solves the integer-coordinate question in its polynomial-magnitude sense, even for disjoint unions of components. In particular it uses only $O(\log n)$ bits per coordinate.
+
+Our proof retains the anchor geometry, pivot circles, sightline derivatives and root comparison of \cite[Section 2 and Appendix A]{af}. The new part is a polynomial-width interval allocation that does not lose a fixed factor at each level, paired with a common planned coordinate whose angular distortion is uniformly bounded in all levels.
+
+\section{Subtree intervals}
+Consider one component. Let $r_0,r_1$ be its mutual pair. Root the underlying tree at $r_0$, so all outgoing arcs except $r_0\to r_1$ go to the parent. Let $s_v$ be the size of the subtree rooted at $v$. At each nonroot internal vertex, order its children $v_1,\ldots,v_k$ with a child of largest subtree size last. At $r_0$ instead put $r_1$ first and order the remaining children arbitrarily.
+
+Give a leaf width $W_v=1$, and recursively define for an internal vertex
+\begin{equation}\label{eq:width}
+ W_v=1+W_{v_k}+\sum_{j<k}(4W_{v_j}+1).
+\end{equation}
+Set the start $a_{r_0}=0$, and assign starts from the root downward by
+\begin{equation}\label{eq:start}
+ a_{v_1}=a_v,\qquad a_{v_{j+1}}=a_{v_j}+4W_{v_j}+1.
+\end{equation}
+Put $I_v=[a_v,a_v+W_v]$. By construction the child intervals are disjoint and contained in $I_v$; every descendant interval is therefore contained in $I_v$. All starts and widths are integers. In particular $a_{r_1}=0$ and all other children of $r_0$ have positive starts.
+
+\begin{lemma}\label{lem:width}
+Every nonroot vertex satisfies $W_v\leq s_v^3$. For the root, $W_{r_0}\leq5n^3$. If $u$ and $w$ are different vertices at the same depth and $a_u<a_w$, then
+\begin{equation}\label{eq:precede}
+ a_w-a_u\geq4W_u+1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the width bound, use induction starting from leaves. At a nonroot internal vertex, set $S=s_v-1=\sum_j s_{v_j}$. Each child other than the last satisfies $s_{v_j}\leq S/2$, because another child has at least its size. Thus $4s_{v_j}^3\leq s_{v_j}S^2$ for $j<k$, and $s_{v_k}^3\leq s_{v_k}S^2$. The total additive contribution of the units in \eqref{eq:width} is $k\leq S$. Hence $W_v\leq S^3+S\leq s_v^3$. This also covers a vertex with only one child. This use of subtree sizes is the familiar heavy-light principle; see Sleator and Tarjan \cite[Lemma 1]{st}.
+
+At the root, all children already satisfy the width bound regardless of their order. If the component has $n_T$ vertices, \eqref{eq:width} gives
+\[
+ W_{r_0}\leq4\sum_j s_{v_j}^3+k
+ \leq4(n_T-1)^3+n_T-1\leq5n^3.
+\]
+For \eqref{eq:precede}, let $x,y$ be the children of the lowest common ancestor of $u,w$ that lead to $u,w$, respectively. Their disjoint intervals occur in the order $I_x,I_y$. We have $a_y\geq a_x+4W_x+1$, $a_u+W_u\leq a_x+W_x$, $W_u\leq W_x$ and $a_w\geq a_y$. Subtracting gives $a_w-a_u\geq3W_x+W_u+1\geq4W_u+1$.
+\end{proof}
+
+All starts therefore belong to $[0,5n^3]$. Distinct vertices at the same depth have different starts, whereas a child $v$ of $u$ satisfies $a_u\leq a_v\leq a_u+W_u$. The asymmetric reservation in \eqref{eq:width} is useful because the factor four is charged only to children of at most half the remaining subtree size, except at the single root.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.94\linewidth]{figure-1.pdf}
+ \caption{A rooted component with designated mutual pair $r_0,r_1$, and its subtree intervals at depths one through three. The interval of each child is contained in the interval of its parent. The starts at the same depth satisfy \eqref{eq:precede}. The root interval is $[0,33]$.}\label{fig:intervals}
+\end{figure}
+
+\section{Anchor circles and a common angular coordinate}
+We use the geometry of \cite[Lemmas 5--7]{af}, specifying the constants needed for a polynomial margin. In all components use the same parameters
+\begin{equation}\label{eq:scales}
+ \alpha=\frac{1}{10000n^3},\qquad
+ \rho=\frac{\alpha^2}{1000},\qquad
+ \eta=\frac{\rho}{40n^3}=\frac{1}{4\cdot10^{12}n^9}.
+\end{equation}
+Angles are in radians, and $e(t)=(\cos t,\sin t)$. For a component of height $h\geq1$ let $c_i=e(\theta_i)$ for $0\leq i\leq h+1$, where $\theta_i=i^2\alpha$ if $i$ is even and $\theta_i=\pi+i^2\alpha$ otherwise. The last anchor is used only for the construction of a circle. Let $\tau(0)=1$ and $\tau(i)=i-1$ for $i\geq1$.
+
+\begin{lemma}\label{lem:anchor}
+Suppose that every vertex at depth $i$ is placed within distance $\rho$ of $c_i$. Then every target-level point (at depth $\tau(i)$) is farther from a given vertex at depth $i$ than any competing point at another level, by a distance margin greater than $\alpha^2/2$.
+\end{lemma}
+\begin{proof}
+It suffices first to compare anchors. Anchors with the same parity have distance at most $2\sin(n^2\alpha/2)$, whereas the intended anchor distance is greater than $1.99$. For opposite parity the distance between anchors $c_i,c_j$ is $2\cos(|i^2-j^2|\alpha/2)$. The minimum absolute difference of squares of such levels is attained at $j=\tau(i)$. For any other opposite-parity index $j$, the difference increases by at least two. Indeed, for $i\geq1$ a larger index gives difference at least $2i+1$, and a smaller competing index is at most $i-3$, giving at least $6i-9\geq2i+1$ when $i\geq3$. The reference difference is $2i-1$. For $i=0$ the next odd index is at least three. Using $\sin t\geq2t/\pi$ on $[0,\pi/2]$ in the cosine-difference identity yields a distance gap of at least $8\alpha^2/\pi^2$. Moving the source and each candidate by at most $\rho$ reduces the comparison gap by at most $4\rho$. The resulting gap is greater than $\alpha^2/2$. This includes same-level competitors, and missing competitors impose no condition.
+\end{proof}
+
+For $0\leq i\leq h$, use the circle with diameter $c_ic_{i+1}$. Its center, radius and angular reference are
+\[
+ S_i=\frac{c_i+c_{i+1}}2,\quad
+ R_i=\cos\beta_i,\quad
+ \beta_i=\frac{(2i+1)\alpha}2,\quad
+ \vartheta_i=\theta_i+\beta_i.
+\]
+Write $K_i(\phi)=S_i+R_i e(\phi)$. Then $K_i(\vartheta_i)=c_i$, $K_i(\vartheta_i+\pi)=c_{i+1}$, and
+\[
+ S_i=\sin\beta_i\, e(\vartheta_i-\pi/2),\qquad
+ \|S_i\|\leq(i+1/2)\alpha,\quad R_i>0.99.
+\]
+These identities follow by writing $c_{i+1}=-e(\theta_i+2\beta_i)$. A displacement by angle $t$ on the circle moves a point by at most $|t|$. For $y\neq S_i$, the old sightline formula \cite[Equation (1)]{af} reads
+\begin{equation}\label{eq:cosine}
+ \|y-K_i(\phi)\|^2=\|y-S_i\|^2+R_i^2+
+ 2R_i\|y-S_i\|\cos(\phi-\psi),\qquad
+ \psi=\arg(S_i-y).
+\end{equation}
+Hence among a prescribed set of points on $K_i$, the farthest from $y$ has angular coordinate nearest the sightline angle $\psi$ modulo $2\pi$.
+
+Define for $0\leq i<h$ the continuously lifted sightline function
+\[
+ f_i(t)=\arg\bigl(S_i-K_{i+1}(\vartheta_{i+1}+t)\bigr)-\vartheta_i
+\]
+with lift chosen so $f_i(0)=0$, since $S_i-c_{i+1}=R_i e(\vartheta_i)$. The lifts are defined on the whole real line. To see the required uniform derivative bound, put $D_i=S_i-S_{i+1}$, so $\|D_i\|\leq2n\alpha$. For $y=K_{i+1}(\vartheta_{i+1}+t)$ write $y-S_i=-\ell e(\psi)$, where $\ell=\|y-S_i\|$. We have $\ell\geq R_{i+1}-\|D_i\|>0.98$, so the vector never vanishes and its argument admits a continuous lift. Differentiating $y-S_i$ gives the counterclockwise right-angle rotation of $y-S_i+D_i$. Comparing the coefficients in the direction $e'(\psi)$ in the differentiated expression $-\ell e(\psi)$ gives
+\[
+ f_i'(t)=1-\frac{\langle D_i,e(\psi)\rangle}{\ell}.
+\]
+This is the derivative used in \cite[proof of Lemma 7]{af}. In particular
+\begin{equation}\label{eq:derivative}
+ |f_i'(t)-1|\leq 3n\alpha=:b\leq\frac{3}{10000n^2}.
+\end{equation}
+Since the derivative is bounded below by $1-b>0$ on $\mathbb R$, each $f_i$ is strictly increasing and maps $\mathbb R$ onto $\mathbb R$. Its differentiable inverse $g_i$ has derivative in $[(1+b)^{-1},(1-b)^{-1}]$.
+
+The crucial step is to use the inverse maps in a common planned coordinate. Let $F_0(t)=t$, and for $1\leq i\leq h$ let
+\[
+ F_i(t)=g_{i-1}(F_{i-1}(t)).
+\]
+Then $F_i(0)=0$ and $f_{i-1}(F_i(t))=F_{i-1}(t)$. By \eqref{eq:derivative}, at most $n$ inverse factors are multiplied. Since $(1+b)^n\leq\exp(nb)<4/3$ and $(1-b)^n\geq1-nb>3/4$, we obtain
+\begin{equation}\label{eq:bi}
+ \frac34\leq F_i'(t)\leq\frac43
+ \qquad(0\leq i\leq h,\ t\in\mathbb R).
+\end{equation}
+Thus there is no uncontrolled contraction with depth.
+
+Place each vertex $v$ at depth $i$ at
+\begin{equation}\label{eq:placement}
+ P_v=K_i\bigl(\vartheta_i+F_i(\eta a_v)\bigr).
+\end{equation}
+The angular offsets are nonnegative and at most $(4/3)\eta\cdot5n^3=\rho/6$, by \eqref{eq:scales} and \eqref{eq:bi}. So each point lies within distance $\rho$ of its own anchor, with $P_{r_0}=c_0$ and $P_{r_1}=c_1$. By definition of $F_i$, the sightline from a vertex $v$ at depth $i\geq1$ to the parent-level circle $K_{i-1}$ has exact lifted angle
+\begin{equation}\label{eq:sightline}
+ \vartheta_{i-1}+F_{i-1}(\eta a_v).
+\end{equation}
+
+\section{Strict comparisons within a component}
+By Lemma~\ref{lem:anchor}, it remains to compare candidates on the target level. Suppose first that $v$ has depth $i\geq1$ and parent $u$. Put $A=\vartheta_{i-1}+F_{i-1}(\eta a_u)$ and $T=\vartheta_{i-1}+F_{i-1}(\eta a_v)$. By \eqref{eq:bi} and containment of the subtree intervals,
+\[
+ 0\leq\delta:=T-A\leq\frac43\eta W_u.
+\]
+All positions and sightlines in this frame belong to the same angular interval of length $\rho/6$. For a different vertex $w$ at depth $i-1$ with angle $A_w$, if $a_w<a_u$ we have $A-A_w\geq3\eta/4$ by \eqref{eq:bi}. Consequently $|T-A_w|-|T-A|\geq3\eta/4$. If $a_w>a_u$, then \eqref{eq:precede} and \eqref{eq:bi} give
+\[
+ G:=A_w-A\geq\frac34\eta(4W_u+1)>2\delta.
+\]
+Hence $|T-A_w|-|T-A|=G-2\delta\geq\eta W_u/3+3\eta/4$. In both cases the competing angle is farther from the sightline by at least $3\eta/4$.
+
+Write $a=|T-A|$ and $a'=|T-A_w|$. Since $0\leq a<a'\leq\rho$ and $a'-a\geq3\eta/4$, the sine inequality on $[0,\pi/2]$ gives
+\[
+ \cos a-\cos a'
+ =2\sin\frac{a+a'}2\sin\frac{a'-a}2
+ \geq\frac{2(a'-a)^2}{\pi^2}
+ \geq\frac{9\eta^2}{8\pi^2}.
+\]
+The factors $R_{i-1}>0.99$ and $\|P_v-S_{i-1}\|>0.98$ in \eqref{eq:cosine} show that the squared-distance gap is greater than $\eta^2/20$. Each distance is less than three, as all placed points have norm at most $1+\rho$. Dividing the squared-distance difference by the sum of the two distances gives a distance gap greater than $\eta^2/120$. A singleton target level requires no comparison.
+
+We now verify that $r_0$ selects the designated $r_1$, not another child. This uses the root geometry from \cite[Lemma 9]{af}. The vector $S_1-c_0$ lies in the open second quadrant because $S_1=\sin(3\alpha/2)e(\pi/2+5\alpha/2)$. Thus $\psi=\arg(S_1-c_0)$ belongs to $(\pi/2,\pi)$, whereas $\vartheta_1=\pi+5\alpha/2$. Since all level-one points have angular coordinates in $[\vartheta_1,\vartheta_1+\rho/6]$, their differences from $\psi$ belong to $(0,2\pi/3)$. The leftmost point is $r_1$, whose offset is zero. Every other child has angular offset at least $3\eta/4$ by \eqref{eq:bi}. Taking $a=\vartheta_1-\psi$, $a'=\phi-\psi$ for a competing angle $\phi$, the inequalities $\sin t\geq t/4$ for $0\leq t\leq2\pi/3$ and $\sin t\geq2t/\pi$ for $0\leq t\leq\pi/2$ give
+\[
+ \cos a-\cos a'
+ \geq\frac{(a'-a)^2}{4\pi}\geq\frac{9\eta^2}{64\pi}.
+\]
+Here $2R_1\|c_0-S_1\|>1$. Applying \eqref{eq:cosine} and dividing by the sum of distances, again less than six, gives a distance gap greater than $\eta^2/200$. The comparison is vacuous if $r_1$ is the only child. The other arc from the mutual pair was already verified by the parent comparison. Lemma~\ref{lem:anchor} provides the greater margin $\alpha^2/2$ for competitors at other levels. We have therefore proved a uniform margin of at least $\eta^2/200$ for every intended arc against every competing point in its own component.
+
+\section{Combining components and rounding}
+Let $\nu$ be the number of weak components. Use the same $\alpha,\rho,\eta$ for all components and rotate component $j$ through angle $j\pi/\nu$ for $0\leq j<\nu$. The qualitative gluing near distinct antipodal pairs was already used in \cite{ran,af}. Our anchor directions are within offset $[0,n^2\alpha]$ of two opposite rays; anchors from distinct components have angular separation modulo $\pi$ of at least $\pi/\nu-n^2\alpha\geq\pi/(2\nu)$. Their distance is consequently at most $2\cos(\pi/(4\nu))$. The intended arc connects opposite-parity anchors within one component and has anchor distance at least $2\cos(n^2\alpha/2)$. A comparison with any point of a different component therefore has distance gap at least
+\[
+ 2\cos(n^2\alpha/2)-2\cos(\pi/(4\nu))-4\rho.
+\]
+Using $2\cos x\geq2-x^2$ and $2-2\cos y=4\sin^2(y/2)\geq4y^2/\pi^2$ on the indicated angular ranges, this gap is at least
+\[
+ \frac{1}{4\nu^2}-\frac{(n^2\alpha)^2}{4}-4\rho
+ \geq\frac{1}{5n^2}>\frac{\eta^2}{200}.
+\]
+If there is just one component, no cross-component comparison is needed. All strict preferences thus retain the margin $\eta^2/200$ after the rotations.
+
+We also have a uniform separation of the placed points. On the same level distinct angles differ by at least $3\eta/4$, so their chord on the pivot circle has length at least $\eta/4$. At different levels in one component the anchors of the same parity differ by angle at least $4\alpha$, and anchors of opposite parity have distance greater than $1.99$; after displacements by $\rho$ the minimum separation is still at least $\alpha$. Across components the anchor distance is at least $2\sin(\pi/(4\nu))\geq1/\nu$, and thus the point distance is at least $1/(2n)$ after displacements. In particular the minimum distance between any two placed points is at least $\eta/4$.
+
+Finally take the integer
+\begin{equation}\label{eq:round}
+ Q=\left\lceil 10^5\eta^{-2}\right\rceil,
+\end{equation}
+and round each coordinate of $QP_v$ to a nearest integer (after the appropriate component rotation) to obtain $q_v$. Ties in rounding may be resolved arbitrarily. In the scaled-back configuration $q_v/Q$ each displacement has norm at most $\sqrt2/(2Q)<1/Q$. Each pairwise distance changes by less than $2/Q$, and each comparison changes by less than $4/Q<\eta^2/200$. All intended farthest-neighbor relations remain strict. Distinctness follows from $\eta/4>2/Q$. Scaling the configuration by $Q$ preserves these relations.
+
+Because all points before rounding have norm at most $1+\rho$, every integer coordinate has magnitude at most $Q(1+\rho)+1<2Q+1$. The definition of $\eta$ in \eqref{eq:scales} makes $Q=O(n^{18})$. This completes the proof of Theorem~\ref{th:main}.
+
+Our result concerns unique farthest-neighbor graphs, not the realization or characterization of graphs with tied farthest neighbors. The proof makes no claim of distinctness of all pairwise distances, optimality of the polynomial exponent, or a computational complexity bound for exact symbolic evaluation. The other open questions on ties in \cite[Section 4]{af} remain separate.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{af} O. Aichholzer, E. Červenková, S. Felsner, J. Glišić, J. Kratochvíl, G. Rote, M. Saghafian and M. Saumell, \href{https://arxiv.org/abs/2612.14520v1}{Towards Characterizing Farthest Neighbor Graphs}, arXiv:2612.14520v1 (9 December 2026).
+\bibitem{ran} Ž. Ranđelović, \href{https://doi.org/10.61091/cn237-10}{Realizing prespecified minimum and maximum distances in metric spaces}, Congressus Numerantium \textbf{237} (2026), 143--167.
+\bibitem{st} D. D. Sleator and R. E. Tarjan, \href{https://doi.org/10.1016/0022-0000(83)90006-5}{A data structure for dynamic trees}, J. Comput. System Sci. \textbf{26} (1983), 362--391.
+\end{thebibliography}
+\end{document}
