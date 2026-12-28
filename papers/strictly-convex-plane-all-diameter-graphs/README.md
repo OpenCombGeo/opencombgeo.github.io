@@ -1,0 +1,28 @@
+# Diameter graphs of arbitrary sets in strictly convex normed planes
+
+## Public checkout and reproduction
+
+- [Compiled PDF](../../preprints/strictly-convex-plane-all-diameter-graphs.pdf) and [native MathML reader](../../reading/strictly-convex-plane-all-diameter-graphs/index.html). The LaTeX source and required journal style are in this directory.
+- [Figure generator](make_figure.py). Run from this article directory after the prerequisites described below (including extracted certificate files if required): `python3 make_figure.py`. The figure is illustrative unless the manuscript explicitly says otherwise.
+- To rebuild the manuscript locally, run the LaTeX passes specified below from this source directory. The supplied PDF is linked above, not stored as `paper.pdf` beside the source.
+- `build_reader.py` can regenerate a local HTML reader after compiling the source; see dependencies below. The published reader is linked above.
+
+The notes below also describe the complete author archive layout. Its `build_integration.py`, integration sidecars, and per-archive `SHA256SUMS.txt`/release manifest are archive-only assembly files (not part of this public article directory); `index.html` is served from the public reader path above. If an archive verification filename is mentioned below, use the public verification archive link above. The published PDF, card, reader, mathematical proof and any verification archive are unchanged.
+
+
+OpenCombGeo research note, dated 28 December 2026.
+
+## Files and reproducibility
+
+- `paper.tex`, `opencombgeo-journal.sty`: full LaTeX argument and local style.
+- `paper.pdf`: complete typeset note.
+- `figure-1.pdf`, `figure-1.png`, `make_figure.py`: schematic illustration of the abstract admissible graph types. It is not a verified metric-coordinate example and is not used in the proof. The figure can be regenerated with Python and Matplotlib using `python3 make_figure.py`.
+- `index.html`, `reader.css`, `build_reader.py`, `citation.bib`: native MathML reader, its standalone CSS and conversion helper, and citation. The reader helper uses Pandoc, Python and lxml; run it after generating the LaTeX auxiliary file with two pdfLaTeX passes.
+- `card.json`, `integration/note_public_excerpts.json`, `integration/card_math_spans.json`, `build_integration.py`: catalogue and exact manuscript-derived Notes metadata. The integration helper takes the current OpenCombGeo `tools` directory as an argument and uses the project's public MathML and excerpts validators.
+- `SHA256SUMS.txt`: integrity manifest for the included files, excluding the manifest itself.
+
+The proof is entirely analytic and does not rely on a computational search. The exact realization is of an arbitrary bounded subset, not necessarily a compact subset, in a fixed strictly convex normed plane. The universal host is compact. This distinction also applies to the infinite edgeless graph whose diameter supremum is not attained. No new finite thrackle, Borsuk-number, standalone matching or unit-distance graph result is asserted.
+
+## AI Usage
+
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.

@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\Delta}
+\newcommand{\LCS}{\operatorname{LCS}}
+\title{Sharp asymptotic size and stability of fixed-length Levenshtein anticodes}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Sharp asymptotic size and stability of fixed-length Levenshtein anticodes},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For a fixed alphabet of size $q\ge2$ and a fixed integer $k\ge1$, we determine the asymptotic largest size of a family of length-$n$ words in which every two words have a common subsequence of length at least $n-k$. It is $(C_{q,k}+o(1))n^k$, where $C_{q,k}$ is the maximum of $(q-1)^b/(a!b!)$ over nonnegative integers $a+b=k$. The lower bound with this coefficient was known. We prove the matching upper bound and a stability theorem: uniformly over all such families, all but $o(n^k)$ members are contained in a single ordinary insertion-deletion ball of radius $k$, whose center may have length different from $n$. Consequently an asymptotically largest family differs from an asymptotically largest such ball in $o(n^k)$ words. The proof uses local synchronization and periodic defect cells to find a bounded hierarchy of supports. At saturation, the ambiguity of repairing an individual periodic cell reduces to varying the length of an alternating run by two. An interval intersection argument then produces the common center.
+\end{abstract}
+\noindent\textbf{Keywords:} anticodes, deletion distance, edit distance, longest common subsequence, periodic words, stability.
+
+\section{Introduction and main results}
+A family of words with a prescribed upper bound on the pairwise distance is called an anticode. We consider the fixed-length Levenshtein metric on words over a finite alphabet $\Sigma$, introduced in coding theory to study simultaneous insertions and deletions. Write $q=|\Sigma|$ and, for words of possibly different lengths, let
+\[
+ \D(x,y)=|x|+|y|-2\LCS(x,y),
+\]
+where $\LCS(x,y)$ denotes the length of a longest common subsequence. Thus $\D$ is the minimum number of single-letter insertions and deletions needed to transform $x$ into $y$ (substitution is not an allowed single operation). For $x,y\in\Sigma^n$ put $d(x,y)=\D(x,y)/2$. An anticode of diameter at most $k$ in this metric is a family $\F\subseteq\Sigma^n$ such that $\LCS(x,y)\ge n-k$ for all $x,y\in\F$.
+
+Cullina, Kulkarni and Kiyavash~\cite[Section V.A, Lemma 12]{CKK} gave a lower bound of order $n^k$ for the largest binary anticode, with leading coefficient $1/(\lfloor k/2\rfloor!\lceil k/2\rceil!)$. Cullina~\cite[Section 4.1, Lemma 16]{Cullina} established the analogous lower bound for arbitrary fixed $q$, with the coefficient in Theorem~\ref{th:sharp} below. The same work estimates the maximum degree of the associated deletion proximity graph, which is of order $n^{2k}$ rather than $n^k$. For diameter one the exact binary maximum $n+1$ was proved in~\cite[Theorem 5]{CKK} and~\cite[Theorem 16]{BLEY}. The latter article also states the $q$-ary extension in its conclusion and studies the sizes of ordinary fixed-length radius-one balls, including their dependence on constant-letter runs and alternating segments. Its maximal radius-one balls already give the leading $k=2$ ball lower bound~\cite[arXiv version, Theorem 6 and Corollary 6]{BLEY}. The problem of determining the largest arbitrary anticode, rather than a specified ball, is different. In the Ulam metric on permutations, where no symbol is repeated, see the distinct diametric results of Devlin and Douhovnikoff~\cite{DD} and Sun, Zhao and Ge~\cite{SZG}.
+
+To treat repeated symbols, we use the elementary notion of an edit alignment and the classical Fine--Wilf periodicity theorem~\cite{FW}. Alon, Bourla, Graham, He and Kravitz~\cite[Definition 5 and Lemmas 6--7]{ABG} use nonrepeating words and isolated edit sites to count nearby triples of words; their bounds on distinct common subsequences and supersequences are also related to the present problem. The synchronization of aperiodic portions of words and localization of edits in periodic portions have substantial antecedents in string algorithms: see Cole and Hariharan~\cite{CH}, Kempa and Kociumaka~\cite[Definition 3.1 and Fact 3.2]{KK}, Charalampopoulos, Kociumaka and Wellnitz~\cite[Lemma 5.6]{CKW}, Bhattacharya and Kouck\'y~\cite[Theorems 1.1 and 3.1]{BK}, and the locked fragments in~\cite[Definition 29 and Corollary 30]{CEEGS}. Our argument uses a deterministic decomposition adapted to a whole family, followed by a hierarchy of edit supports and a stability argument for feasible single-edit repairs. It requires no nonrepetition assumption on the words. It is not a new edit-distance algorithm or a new estimate on intersections of pure deletion balls, as studied for example in~\cite{PGK,WLF}.
+
+For an arbitrary word $w$, let
+\[
+ B_k(w;n)=\{x\in\Sigma^n:\D(w,x)\le k\}.
+\]
+By the triangle inequality $B_k(w;n)$ has $d$-diameter at most $k$, even when $|w|\ne n$. Write $A_{q,k}(n)$ for the maximum size of a $d$-diameter-at-most-$k$ anticode.
+
+\begin{theorem}\label{th:main}
+For every fixed $q\ge2$ and $k\ge1$ there is a function $e_{q,k}(n)=o(n^k)$ such that every anticode $\F\subseteq\Sigma^n$ of diameter at most $k$ is contained, except for at most $e_{q,k}(n)$ members, in some $B_k(w;n)$ with $n-k\le |w|\le n+k$.
+\end{theorem}
+
+\begin{theorem}\label{th:sharp}
+For every fixed $q\ge2$ and $k\ge1$,
+\begin{equation}\label{eq:constant}
+ A_{q,k}(n)=(C_{q,k}+o(1))n^k,
+ \qquad C_{q,k}=\max_{a+b=k}\frac{(q-1)^b}{a!b!},
+\end{equation}
+where $a,b$ range over nonnegative integers. In particular $C_{2,k}=1/(\lfloor k/2\rfloor!\lceil k/2\rceil!)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:extremal}
+If an anticode $\F_n\subseteq\Sigma^n$ satisfies $|\F_n|=(C_{q,k}-o(1))n^k$, then for some word $w_n$,
+\begin{equation}\label{eq:stability}
+ |\F_n\mathbin{\triangle} B_k(w_n;n)|=o(n^k).
+\end{equation}
+For sufficiently large $n$, $|w_n|=n+a-b$ for an optimizing pair $(a,b)$ in~\eqref{eq:constant}. Along any subsequence with $a\ge1$, the number of constant-letter runs of $w_n$ is $n-o(n)$. If $q\ge k+2$, the unique maximizing pair is $(0,k)$; in this case the ball is the family of all length-$n$ words containing the one word $w_n\in\Sigma^{n-k}$ as a subsequence.
+\end{corollary}
+
+All asymptotics here keep $q,k$ fixed. Theorem~\ref{th:main} is an additive estimate uniform over the family, not a relative estimate for families of size $o(n^k)$. We do not assert that every sufficiently large maximal anticode is exactly a ball, that the maximum finite size equals the size of a largest ball, or that a run-rich center is sufficient for asymptotic optimality. The known lower bound in~\eqref{eq:constant} is recalled in Section~\ref{sec:constants}; the new estimates are the upper bound and the uniform stability.
+
+\section{Synchronization by local markers}\label{sec:guards}
+Fix a nonempty anticode $\F$ and a reference word $u\in\F$. Choose for every $x\in\F$ one optimal alignment from $u$ to $x$ consisting of matching equal letters and at most $2k$ single insertion or deletion operations. An alignment can be viewed as a monotone path in integer coordinates, one for each consumed prefix length. At every path vertex the two consumed prefix lengths differ by at most the total edit count. For length-$n$ words in the anticode they differ by at most $k$, since the alignment uses at most $k$ insertions and $k$ deletions. Consecutively matched letters form a contiguous equal substring.
+
+Set
+\begin{equation}\label{eq:markers}
+ P=4k+2,\qquad L=2P+1,\qquad W=L+2P,\qquad R=2k+1.
+\end{equation}
+Consider length-$L$ substrings of $u$ starting at positions $P+1\le i\le n-L-P+1$. A window is called periodic if it has a period at most $P$, and otherwise aperiodic. An aperiodic window cannot occur twice in $u$ at positions whose difference is a nonzero integer at most $P$, since the overlap would imply that this difference is a period. If two consecutive windows are periodic, take their least periods $p,p'\le P$. Their overlap has length $2P$, so the Fine--Wilf theorem implies that the overlap has period $\gcd(p,p')$. The extra letter at either end also agrees with this period: its value is determined by the letter a distance $p$ or $p'$ inside the overlap, respectively. Thus both windows have the same least period and their union is periodic with that period. It follows by induction that the union of any consecutive run of periodic windows has one period at most $P$.
+
+Select aperiodic starts greedily from left to right, each time skipping the next $W-1$ possible start positions. If the selected starts are $b_1<b_2<\cdots$, the expanded intervals
+\[
+ [b_i-P,b_i+L-1+P]
+\]
+are disjoint and lie inside the reference word. The central length-$L$ substring is called a marker. A reference segmentation can be made by designating as irregular the positions outside the eligible start range, and the intervals $[b_i,b_i+W-1]$ clipped to the word. Each remaining component consists of consecutive periodic starts; its substring is periodic by the preceding observation. All irregular intervals associated with one selected marker have total length bounded by $W$. Therefore an interval containing only a bounded number of selected markers admits a segmentation into a bounded number of periodic pieces with period at most $P$ and irregular pieces of bounded total length. Allowing portions of the two neighboring irregular intervals affects only these constant bounds. This includes the case of no eligible window or no selected marker, with bounded end margins.
+
+Group the selected expanded intervals consecutively into groups of $R$ intervals, discarding the final incomplete group. The span of each full group will be called a guard. A guard is clean for $x$ if its chosen reference alignment has no deletion at a reference index of the guard and no insertion immediately after any reference index of the guard. Insertions before the first reference character are after index zero. Each operation can dirty at most one guard. Hence each $x$ has at most $2k$ dirty guards; a clean guard persists verbatim and contiguously, shifted by at most $k$ positions.
+
+Let $M\ge R$ be a fixed integer. Classify guard indices by residues modulo $M$. For each word at most $2k$ residue classes contain any dirty guard. Averaging over the $M$ classes, choose one class all of whose guards are clean for at least $(1-2k/M)|\F|$ members. Retain all these members. The chosen guards cut $u$ into common guard words and intervening core blocks, including the first and last blocks, which may be empty. Every retained word has the corresponding representation, with a block word $x_B$ obtained from the reference block $u_B$ by the chosen restricted alignment. An insertion immediately before a guard belongs to the preceding block; insertion after the last guard letter is forbidden by cleanliness. The total script count over all blocks is at most $2k$. Each block contains a bounded number of selected markers depending only on $k,M$: between two chosen guards are at most $M-1$ unchosen full groups, and at the ends one allows the final incomplete group. If the selected residue contains no guard, there were fewer than $M$ full groups. Thus fix for every block the segmentation above, with at most $J_{k,M}$ periodic pieces and irregular residual letters of total length at most $J_{k,M}$, for a uniform constant $J_{k,M}$.
+
+\begin{lemma}\label{lem:block}
+For any two retained words $x,y$,
+\begin{equation}\label{eq:blockdistance}
+ \D(x,y)=\sum_B\D(x_B,y_B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose an optimal alignment from $x$ to $y$. In each selected guard, among its $R$ disjoint central markers at least one is matched consecutively with no deletion or insertion between its letters: there are at most $2k=R-1$ edits. The matched substring in $y$ starts within $3k<P$ positions of the intended occurrence in that guard, by the displacement bound for the comparison and both reference alignments. The margin $P$ in the expanded marker ensures that this occurrence lies within the corresponding unchanged reference guard. Local aperiodic uniqueness forces the intended occurrence. Choose such a marker in every guard and cut the comparison alignment just before its first matched letter. Each interval between cuts contains the whole corresponding core block, with identical guard pieces at both ends. Common prefixes and suffixes can be removed from a pair of words without changing insertion-deletion distance, because matching an identical first (or last) letter can always be used in a longest common subsequence. The edits in this interval therefore number at least $\D(x_B,y_B)$. The same argument applies before the first and after the last cut. This proves one inequality; concatenating optimal blockwise alignments and identical guards proves the other. With no selected guard the formula is immediate.
+\end{proof}
+
+\section{Periodic defects and a hierarchy of supports}\label{sec:defects}
+Work in local coordinates beginning at one in each core block. In a reference periodic piece $[a,b]$ of least period $p\le P$, its periodic language consists of all finite substrings of the infinite word obtained by repeating its primitive $p$-letter word, allowing all phases. Put
+\begin{equation}\label{eq:grid}
+ L_0=P+1,\quad T=L_0+10k+10,\quad S=2(L_0+4k+8)+1,\quad Q=MS.
+\end{equation}
+For a retained word $x$, a start $j\in[a+T,b-T]$ is defective if the length-$L_0$ window of $x_B$ there is not in this language. The window exists even when the block has shortened, and if it is matched contiguously by the chosen reference alignment it comes from the same reference periodic piece, by the margin $T$. A defective window must therefore touch an edit event: an inserted letter in it or a deleted reference letter at an internal gap. An event coordinate $h$ in the output is the position of an inserted letter or the number of preceding output characters at a deletion gap. For a window touching that event, $|j-h|\le L_0$, and its letters are within $L_0$ of $h$.
+
+Consider the $M$ possible grid offsets $0,S,\ldots,(M-1)S$ of equal cells of $Q$ consecutive integer coordinates. The same offset is used on every block coordinate line. Each event forbids at most one offset class whose cell boundary comes within $L_0+4k+8$ of it, because the combined grid boundaries are spaced by $S$. At most $2k$ offsets are forbidden for each word. Average again and keep an offset valid for at least a fraction $1-2k/M$ of the words retained so far. Denote the resulting family by $\F'$. Then
+\begin{equation}\label{eq:discard-class}
+ |\F\setminus\F'|\le (4k/M)|\F|.
+\end{equation}
+For every retained word, all defective considered windows lie strictly within their grid cell with their letters at distance greater than $4k+6$ from its boundaries (the slight slack permits either convention for integer endpoints).
+
+Within each periodic piece retain only the grid cells fully contained in the considered start interval $[a+T,b-T]$. At most two partial cells are discarded at its ends. A \emph{defect label} is a retained cell, together with its parent core block and reference periodic piece, in which at least one defective start occurs in $x_B$. The cell consists of actual local coordinates of $x_B$, not edit indices that may vary from alignment to alignment. Every defect label charges at least one of the chosen reference edit events; distinct labeled cells charge distinct events by their margins and disjointness. If $x_B\ne u_B$ and there is no defect label in this block, assign instead one \emph{pure block label} for that block. An unchanged block has no labels. A block with a pure label has at least one edit in its script. A block is occupied if its word has at least one label. There are at most $2k$ labels in total for each word, and a block is either unoccupied, pure, or has only defect labels. All label possibilities form a universe of size $O_{k,M}(n+1)$: the cells lie in disjoint reference periodic pieces with total length at most $n$, and there are at most $n+1$ core blocks. A particular block of reference length $\ell$ has at most $\ell$ possible defect labels. The constants in the following estimates may depend on $q,k,M$ but not on the reference or family.
+
+\begin{lemma}\label{lem:charge}
+In a comparison of two words $x,y\in\F'$, each defect label present in exactly one of their records forces a distinct edit of an optimal local alignment of that block. The operation has both its source and target coordinates strictly inside that cell. If one block is pure and the other is unoccupied, the local distance is at least one.
+\end{lemma}
+\begin{proof}
+For an exclusive defect label in $x$, choose one defective window of its retained cell. Its letters are farther than $4k+6$ from the boundary. If matched consecutively in $y_B$, the corresponding start moves by at most $2k$, by Lemma~\ref{lem:block} and the displacement bound. Its start in $y_B$ is in the same full cell, hence considered and not defective in $y_B$. The equal substring would then be in the periodic language, a contradiction. Thus an operation deletes one of its letters or inserts between its letters. The consumed-prefix displacement at most $2k$ ensures both coordinates of that step lie strictly in the same cell, even allowing one for a gap indexing convention. The reverse argument applies to labels only in $y$. Distinct exclusive cells have disjoint local coordinates, so no operation can be charged twice. In a pure block versus an unoccupied block, one word is different from $u_B$ and the other equals it. Its distance is at least one.
+\end{proof}
+
+\begin{lemma}\label{lem:multiplicity}
+Each full label record of $\F'$ corresponds to at most a constant number of words, depending only on $q,k,M$.
+\end{lemma}
+\begin{proof}
+Unoccupied blocks equal the reference. Each occupied block has one of at most $4k+1$ length offsets. For every retained cell not labeled defective, all its considered starts give length-$L_0$ substrings in the periodic language. In each reference periodic piece, a consecutive run of such good starts determines the union of its windows up to one of at most $p$ phases, because successive windows overlap in $L_0-1=P\ge p$ letters. In an occupied block there are at most $J_{k,M}+2k$ such runs across the pieces. Outside their union, only boundedly many letters remain: the irregular residual, trimmed endpoints of each piece, at most two partial cells per piece, the at most $2k$ labeled cells of width $Q$, and at most $2k$ letters due to length offset. All these bounds depend only on $k,M$. Assigning arbitrary letters there and phases on the good runs bounds the number of possible block words by a constant. There are at most $2k$ occupied blocks, which proves the assertion. This argument counts words rather than their potentially nonunique alignments.
+\end{proof}
+
+\begin{lemma}\label{lem:hierarchy}
+The family $\F'$ is covered by a bounded number of subfamilies with the following properties. In each subfamily the total number $m$ of labels is fixed, some occupied parent blocks and their types (pure or defect with a specified count) are fixed, and some individual defect cells in these fixed defect parents are fixed. Counting one fixed label for each fixed pure parent and one for each fixed defect cell, let $f$ be the number of fixed labels. Every record has at most $k$ remaining, or free, labels, that is, $m-f\le k$.
+\end{lemma}
+\begin{proof}
+Separate the records according to $0\le m\le2k$. At any stage of a hierarchy of subfamilies, suppose that fixed parents, types and cells have already been chosen as in the statement. For two records with no common unfixed occupied parent and no common unfixed defect cell within a fixed defect parent, their distance is at least $2(m-f)$: in unfixed parents only one word is occupied, so pure labels versus reference or all its defect labels are charged. In the fixed defect parents every unfixed cell of either record is exclusive and is charged by Lemma~\ref{lem:charge}; fixed pure labels and fixed defect cells are omitted. Sum over blocks using Lemma~\ref{lem:block}. If $m-f>k$, such a pair is impossible.
+
+At any nonempty subfamily with $m-f>k$, choose a representative record. Every other record shares either an unfixed occupied parent of the representative or an unfixed defect cell of the representative in an already fixed defect parent. This also covers the representative itself. Branch on a choice of one shared feature. For a shared parent, fix its type and, if defect, its number of labels, using at most $2k+1$ choices; do not fix its individual defect cells yet. A shared cell in a previously fixed defect parent fixes its individual label. Each branching step introduces a new fixed parent or a new fixed defect cell, and at most $m$ parents and $m$ cells can be fixed. Thus the branching factor and depth are bounded in terms of $k$ alone. Stop when $m-f\le k$. The resulting bounded number of terminal subfamilies covers all records and hence all words. Overlap between them is harmless.
+\end{proof}
+
+As a first consequence, take $M=R$. Equation~\eqref{eq:discard-class} alone is not useful for a lower fraction in this case, but the two successive averaging steps retain at least $(1-2k/M)^2>0$ of the family. By Lemma~\ref{lem:hierarchy}, each terminal record is determined by its fixed labels and at most $k$ additional labels from a universe of size $O_k(n+1)$. Lemma~\ref{lem:multiplicity} then gives the preliminary bound
+\begin{equation}\label{eq:order}
+ |\F|\le C^0_{q,k}n^k
+\end{equation}
+for a constant independent of $\F$ and of the choice of $M$ for the subsequent argument. The hierarchy is important because a pure change in a long block need not create a retained defect cell; a flat count treating a pure label and a defect in the same parent as two independent edits would not be justified.
+
+\section{Saturated supports and local repairs}\label{sec:repairs}
+We now take $M\ge R$ arbitrary but fixed, applying Sections~\ref{sec:guards}--\ref{sec:defects} anew with this value. Assign each member of $\F'$ to its first terminal subfamily in an arbitrary order. A subfamily with fewer than $k$ free labels contains $O_{q,k,M}(n^{k-1})$ words, by Lemma~\ref{lem:multiplicity} and the universe bound. Discard these subfamilies. Each remaining word has exactly $k$ free labels, relative to its assigned terminal subfamily; their fixed features need not coincide between subfamilies.
+
+Let $U_*$ be the union of all individual fixed labels over the hierarchy, and let $P_*$ be the union of all fixed occupied parent blocks. This includes fixed defect parents even if none of their individual cells were pinned. Both lists have bounded size. Discard words having any free label in $U_*$ or a free pure-block label with parent in $P_*$. In any terminal subfamily, fixing one of its free labels leaves at most $k-1$ further free labels, so each forbidden label costs $O_{q,k,M}(n^{k-1})$ words. A pure parent corresponds to its unique pure label. Finally discard words having a free pure label in a parent whose reference length exceeds $\sqrt n$. There are at most $\sqrt n$ such parents since total reference block length is at most $n$. Denote the remaining family by $\mathcal T$. These discards give
+\begin{equation}\label{eq:discard-leaves}
+ |\F'\setminus\mathcal T|=O_{q,k,M}(n^{k-1/2}).
+\end{equation}
+
+\begin{lemma}\label{lem:compat}
+Call two records in $\mathcal T$ compatible if their free-label sets are disjoint and no free pure parent of either record is occupied in the other (including its fixed parents). Every word has at most $H_n=O_{q,k,M}(n^{k-1/2})$ incompatible words in $\mathcal T$. For a compatible pair, exactly one edit operation can be charged to each of their $2k$ free labels, with no other edit operations in their concatenated optimal block alignments.
+\end{lemma}
+\begin{proof}
+Fix a word $x$. A word $y$ sharing a free label of $x$ has one of its own free labels prescribed, so the count over the $k$ possibilities is $O(n^{k-1})$. If $y$ has a free pure parent occupied in $x$, there are at most $2k$ such parents, each prescribing the pure free label of $y$. Finally, if a free pure parent of $x$ is occupied in $y$, that parent is outside $P_*$, so every label in it in $y$ is free. The block has at most $\sqrt n$ possible defect labels, plus its pure label. Summing over the possibilities and the at most $k$ free pure parents of $x$ gives $O(n^{k-1/2})$. These estimates include the bounded number of terminal subfamilies and the record multiplicity. Enlarge the constant to give a common bound $H_n$ for every word.
+
+For a compatible pair, a free defect label in one word does not occur in the other's fixed labels (since it avoids $U_*$), nor in its free labels. It is exclusive and is charged by Lemma~\ref{lem:charge}. A free pure parent is unoccupied in the other, so its edit is charged in a block with no other free label. All $2k$ charges are distinct: defect cells are disjoint, and the pure charges occur in other blocks. By~\eqref{eq:blockdistance} the total comparison distance equals the sum over optimal local alignments. It is at most $2k$, hence all the $2k$ charged edits together exhaust the actual operations. This is valid for different assigned terminal subfamilies as well as within a single subfamily.
+\end{proof}
+
+For each word $x\in\mathcal T$ define a set $\mathcal W(x)$ of potential centers as follows. Leave the common guard words intact. Replace every free pure block by its reference word $u_B$ if its distance from $x_B$ is one. If it is not one, let $\mathcal W(x)$ be empty. For a free defect cell $C=[s,s+Q-1]$ in a periodic piece of least period $p$, consider its length-$Q$ substring $x_C$ of $x_B$ at those local coordinates. Its allowed replacements are the words in the periodic language of the piece, of length $Q-1$ or $Q+1$, obtainable by one deletion or insertion, respectively, and having their first and last $P$ letters equal to the corresponding first and last $P$ letters of $x_C$. If there is no such replacement, let $\mathcal W(x)$ be empty. Independently choose an allowed replacement for each free defect cell and make all replacements on the original disjoint substrings, concatenating them in their original order with all unmodified letters. Only actual resulting center words, not scripts, are elements of $\mathcal W(x)$. By construction
+\begin{equation}\label{eq:near-centers}
+ w\in\mathcal W(x)\quad\Longrightarrow\quad \D(x,w)\le k,
+ \qquad n-k\le |w|\le n+k.
+\end{equation}
+
+\begin{lemma}\label{lem:repair}
+One has $|\mathcal W(x)|\le2^k$. For every compatible pair $x,y$,
+\begin{equation}\label{eq:shared}
+ \mathcal W(x)\cap\mathcal W(y)\ne\varnothing.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $P\ge p$, the initial $P$ letters determine a periodic rotation, so each of the two allowed lengths gives at most one replacement word. If both lengths are possible, the common suffix of length $P\ge p$ agrees at phases differing by two, hence $p$ divides two. When $p=1$, the defective cell contains a letter other than the repeated letter of its periodic language; one insertion cannot remove this letter. Thus a two-choice cell has primitive period two, and its two options alternate the same two distinct symbols, differing in length by two (Figure~\ref{fig:repair}). This proves the cardinality bound.
+
+For a compatible pair, use Lemma~\ref{lem:compat} and its $2k$ charged steps. In each optimal comparison alignment form an intermediate word from those steps as follows. A matched pair supplies its common letter. A deleted $x$ letter is omitted if the step was charged to $x$ and retained otherwise. An inserted $y$ letter is supplied if the step was charged to $x$ and omitted otherwise. Thus the resulting intermediate word uses just the $x$-charged edits going from $x$ to $y$, and just the reverse of the $y$-charged edits when starting at $y$. Concatenate the resulting blocks and unchanged guards. Denote the word by $w$. In either word a free pure block has exactly one edit in the comparison to its reference (the other block is unoccupied); its repair is the prescribed one.
+
+Consider a free defect cell $C$ in $x$. The step charged to it touches its defective witness far from either boundary, and preserves the first and last $P$ letters of the cell because the margin is greater than $4k+6>P$. All other charged defect operations have both comparison coordinates in their own disjoint cells. No pure charge is in this block: $x$ has a defect label in it, and $y$ cannot have a free pure label there by compatibility. Consequently there is exactly one edit in the comparison across this cell, and no insertion on its boundary. Repairing this step in $x_C$ gives a contiguous substring of $y_B$ of length $Q-1$ or $Q+1$, starting within $2k+1$ of $s$ and ending within $2k+1$ of $s+Q-1$, by the comparison displacement bound. We verify explicitly that this substring is in the periodic language, including near the original cell ends.
+
+The original window definition on the reference piece $[a,b]$ can be extended for this purpose to starts in $[a+T-3k-3,b-T+3k+3]$: the margin $T=L_0+10k+10$ still ensures the whole window exists, and a contiguously matched window from a reference alignment lies inside the same periodic piece (even with displacement and length offset at most $2k$). Any defective such window therefore touches a reference edit event within $L_0$ of its start, as in Section~\ref{sec:defects}. No start within $2k+2$ of a grid boundary in this extended interval can be defective, since that would place an event within $L_0+2k+2$ of the boundary, contrary to the chosen grid offset. Every considered start inside $C$ is good in $y_B$ because the free defect label was exclusive to $x$. Every start within $2k+2$ just outside its ends is good by the margin observation just made. These starts are in the extended interval, since $C$ was a full cell in the considered range. All length-$L_0$ windows of the repaired substring thus lie in the periodic language. Their overlaps of length $P\ge p$ determine a consistent periodic rotation, so the entire substring lies in the language. This is an allowed one-edit replacement of $x_C$. The symmetric argument applies on the $y$ side. All steps used in constructing $w$ were such free-label repairs, with all other letters unchanged in the respective word. This proves~\eqref{eq:shared}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{A period-two cell containing a repeated letter can have two different one-edit repairs. The repairs have the same endpoints and differ in length by two. In the proof each such choice increases one alternating-run length by two. The right panel illustrates the interval intersection argument for two varying run lengths.}
+\label{fig:repair}
+\end{figure}
+
+\section{The common center}\label{sec:helly}
+The remaining issue is that repairing a word can produce two different lengths in an alternating cell. We show that these ambiguities have a simple common coordinate representation.
+
+\begin{lemma}\label{lem:helly}
+A finite collection of nonempty sets $\mathcal W(x)$ that are pairwise intersecting has nonempty total intersection.
+\end{lemma}
+\begin{proof}
+It suffices to take $n\ge k+2$. Encode each possible center word by its first letter followed by the sequence of unordered adjacent-letter multisets $\{w_i,w_{i+1}\}$, allowing equal letters. The encoding is injective: the current letter and the next multiset determine the next letter. Compress the sequence into maximal consecutive equal multiset types, retaining the ordered sequence of types and their positive run lengths, which count adjacent pair positions. A run of a type $\{a,b\}$ with $a\ne b$ is precisely an alternating segment in these pair coordinates. Adjacent runs can share a boundary letter, but the pair positions are disjoint.
+
+For a fixed $x$ with $\mathcal W(x)\ne\varnothing$, make all forced repairs and initially choose the shorter replacement for every two-choice cell. Let the resulting word have adjacent-pair run lengths $r_j$ in this canonical encoding. Switching one two-choice cell to the longer replacement merely increases by two the length of one alternating run: the cell alternates the same two letters in both options, and the first and last letters, and hence the adjacent pairs at the two joins, are unchanged. The maximal run is not destroyed, because the shorter cell already has many alternating letters. The first letter and the ordered run types, including those of all other runs, are independent of these choices. This holds also for adjacent cells, or cells in the same run. If $h_j$ two-choice cells belong to run $j$, the possible run lengths are exactly
+\begin{equation}\label{eq:box}
+ \{r_j,r_j+2,\ldots,r_j+2h_j\},
+\end{equation}
+independently over $j$: any indicated number of the $h_j$ cells can be lengthened. Thus $\mathcal W(x)$ is exactly a Cartesian product of finite step-two integer intervals in this encoding, with fixed initial letter, ordered types and parities of run lengths. This includes singleton intervals.
+
+Pairwise intersection forces the same initial letter, ordered types and coordinate parities throughout a collection of these sets. In every coordinate the corresponding integer intervals of a fixed parity have pairwise intersection; hence the largest lower endpoint is at most the smallest upper endpoint and they have a common coordinate. Taking the product gives a common encoded word, since each individual product describes exactly its own center set. This proves the lemma; it uses only the interval intersection property, not a Helly property of arbitrary edit balls.
+\end{proof}
+
+We can now prove Theorem~\ref{th:main}. Recall the bound $H_n$ of Lemma~\ref{lem:compat}. If $|\mathcal T|\le H_n$ we may discard it entirely and choose an arbitrary length-$n$ center. Otherwise fix any $v\in\mathcal T$. There is a word compatible with $v$, so $\mathcal W(v)$ is nonempty by Lemma~\ref{lem:repair}, and it has at most $2^k$ elements. Suppose that for every $w\in\mathcal W(v)$ there are more than $(2^k+1)H_n$ words $y\in\mathcal T$ with $w\notin\mathcal W(y)$. For each of these finitely many $w$, choose a witness $y_w$ excluding $w$, requiring $y_w$ to be compatible with $v$ and every previously chosen witness. This is possible greedily: at most $2^k$ previous words each exclude at most $H_n$ choices. (A word is incompatible with itself.) The resulting sets $\mathcal W(v)$ and $\mathcal W(y_w)$ are pairwise intersecting by Lemma~\ref{lem:repair}, and hence have a common element by Lemma~\ref{lem:helly}. It belongs to $\mathcal W(v)$, so it equals one of the enumerated $w$, whose witness excludes it. This is a contradiction.
+
+Consequently some $w\in\mathcal W(v)$ belongs to all but at most $(2^k+1)H_n$ sets $\mathcal W(y)$ for $y\in\mathcal T$. By~\eqref{eq:near-centers}, those words lie in $B_k(w;n)$. Combining~\eqref{eq:discard-class}, \eqref{eq:discard-leaves} and the preliminary bound~\eqref{eq:order} gives, including the small-$\mathcal T$ case,
+\begin{equation}\label{eq:uniform}
+ \min_{n-k\le |w|\le n+k}|\F\setminus B_k(w;n)|
+ \le\frac{4kC^0_{q,k}}{M}n^k+O_{q,k,M}(n^{k-1/2}).
+\end{equation}
+This bound is uniform in the family. For each fixed $M$, divide by $n^k$, take the supremum over anticodes, and take the limit superior as $n$ tends to infinity. The resulting bound is $4kC^0_{q,k}/M$. Finally let $M$ tend to infinity. This order of limits proves the uniform $o(n^k)$ assertion and does not require quantitative control of the constants as $M$ varies.
+
+\section{The leading coefficient and extremal structure}\label{sec:constants}
+It remains to evaluate the asymptotically largest ordinary ball restricted to words of length $n$. If $|w|=m$ and $x\in B_k(w;n)$, some common subsequence of both words has length $m-a=n-b$, with nonnegative integers satisfying $a+b\le k$, $a-b=m-n$. Its choice from $w$ has at most $\binom ma$ possibilities. For each word of length $n-b$, the size of its $b$-insertion ball at length $n$ is the classical value $\sum_{i=0}^b\binom ni(q-1)^i$. One way to count this is to scan a word from left to right, greedily matching the next desired letter, and continue the desired stream arbitrarily after the given subsequence is completed. Each position has one matching choice and $q-1$ failing choices. Containment of the given subsequence holds exactly when at most $b$ positions fail, giving the stated sum. Therefore
+\begin{equation}\label{eq:ballupper}
+ |B_k(w;n)|\le
+ \sum_{\substack{a,b\ge0, a+b\le k\\a-b=m-n}}
+ \binom ma\sum_{i=0}^b\binom ni(q-1)^i.
+\end{equation}
+If $m-n$ has the same parity as $k$, the unique term with $a+b=k$ is $(q-1)^b n^k/(a!b!)+O_{q,k}(n^{k-1})$; all other terms are lower order. If the parities differ there is no term of order $n^k$. Uniformly for $|m-n|\le k$, the right side is at most $C_{q,k}n^k+O_{q,k}(n^{k-1})$, with $C_{q,k}$ given by~\eqref{eq:constant}. Theorem~\ref{th:main} now proves the upper bound in Theorem~\ref{th:sharp}.
+
+For completeness we recall the matching old lower construction from~\cite[Section 4.1, Lemma 16]{Cullina}, extending the binary construction in~\cite[Lemma 12]{CKK}. Fix $a+b=k$ and put $m=n+a-b$. Take $s=\lfloor\sqrt m\rfloor$ segments, each of length $\ell_i$ equal to $\lfloor (m-3(s-1))/s\rfloor$ or one larger, with sum $m-3(s-1)$. Each segment alternates two distinct letters, with a run of three identical letters separating successive segments. Choose the starting letters recursively so that the separator differs from the preceding segment's last letter and the next segment's first letter. This yields a center of length $m$. Choose $a$ distinct segments for one interior deletion each, and $b$ further distinct segments for one interior insertion each. Avoid the first and last two letters of each segment in making these edits. A deletion can be at any of $\ell_i-O(1)$ eligible positions; an insertion is made before an eligible letter with any of the $q-1$ symbols different from that letter. Choices of deletion indices yield distinct words in an alternating segment. For two insertion positions the word resulting from the earlier insertion differs at that position from the unchanged following letter in the later insertion word. Thus insertion choices are also distinct. Each edit creates at most a double letter, never a new triple run, and leaves both ends of the segment unchanged. Hence the separating triple runs remain recognizable, the modified segment lengths distinguish insertion from deletion, and all choices give distinct length-$n$ words. All of them are in $B_k(w;n)$. Their number is bounded below by
+\[
+ \frac{(s)_k}{a!b!}\bigl(\min_i\ell_i-O(1)\bigr)^a
+ \bigl((q-1)(\min_i\ell_i-O(1))\bigr)^b
+ =(1-o(1))n^k\frac{(q-1)^b}{a!b!},
+\]
+where $(s)_k=s(s-1)\cdots(s-k+1)$. Maximizing over the finite list of pairs gives the known lower bound, completing the proof of Theorem~\ref{th:sharp}.
+
+Finally let $\F_n$ be as in Corollary~\ref{cor:extremal}. The approximate center in Theorem~\ref{th:main} has $|B_k(w_n;n)|\ge(C_{q,k}-o(1))n^k$. Together with~\eqref{eq:ballupper} this gives~\eqref{eq:stability}. Since there are only finitely many possible signed length differences, the center length must eventually be $n+a-b$ for an optimizing pair (a suboptimal coefficient is separated from the maximum by a fixed positive gap). If $a\ge1$, let $r$ be the number of constant-letter runs of this center. The number of distinct subsequences obtained by $a$ deletions is at most $\binom{r+a-1}{a}$: record the numbers of deleted letters from the original runs, whose sum is $a$. A vector of such counts determines at most one result, even if some runs merge. Using this count for the leading term of~\eqref{eq:ballupper} bounds the leading coefficient by $(r/n)^a C_{q,k}$, with error $O_{q,k}(1/n)$, so $r/n\to1$. Finally the ratio of successive coefficients, with $b=k-a$, is $(k-a)/((a+1)(q-1))$. This gives the binary value and the unique maximizer $a=0$ for $q\ge k+2$. When $a=0$, a length-$(n-k)$ center has no deletions in any alignment realizing distance at most $k$ to a length-$n$ word, so the ball is precisely its insertion cylinder. This proves the corollary.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{CKK} D. Cullina, A. A. Kulkarni and N. Kiyavash, \href{https://arxiv.org/abs/1211.4056v1}{Two approaches to the construction of deletion correcting codes: Weight partitioning and optimal colorings}, arXiv:1211.4056, 2012.
+\bibitem{Cullina} D. Cullina, \href{https://hdl.handle.net/2142/72914}{Constant Composition Deletion Correcting Codes}, M.S. thesis, University of Illinois at Urbana--Champaign, 2014 (repository deposit 2015).
+\bibitem{BLEY} D. Bar-Lev, T. Etzion and E. Yaakobi, \href{https://doi.org/10.1109/TIT.2022.3227128}{On the size of balls and anticodes of small diameter under the fixed-length Levenshtein metric}, IEEE Trans. Inform. Theory 69 (2023), 2324--2340; preprint arXiv:2206.07995v1.
+\bibitem{DD} P. Devlin and L. Douhovnikoff, \href{https://arxiv.org/abs/2403.02276v1}{Diametric problem for permutations with the Ulam metric (optimal anticodes)}, arXiv:2403.02276, 2024.
+\bibitem{SZG} Y. Sun, X. Zhao and G. Ge, \href{https://arxiv.org/abs/2612.40620v1}{The Ulam diametric problem for permutations: Structure, exact bounds, and stability}, arXiv:2612.40620, 2026.
+\bibitem{FW} N. J. Fine and H. S. Wilf, \href{https://doi.org/10.1090/S0002-9939-1965-0174934-9}{Uniqueness theorems for periodic functions}, Proc. Amer. Math. Soc. 16 (1965), 109--114.
+\bibitem{ABG} N. Alon, G. Bourla, B. Graham, X. He and N. Kravitz, \href{https://arxiv.org/abs/2209.11882v3}{Logarithmically larger deletion codes of all distances}, arXiv:2209.11882, 2026 version.
+\bibitem{CH} R. Cole and R. Hariharan, \href{https://doi.org/10.1137/S0097539700370527}{Approximate string matching: A simpler faster algorithm}, SIAM J. Comput. 31 (2002), 1761--1782.
+\bibitem{KK} D. Kempa and T. Kociumaka, \href{https://arxiv.org/abs/1904.04228v2}{String synchronizing sets: Sublinear-time BWT construction and optimal LCE data structure}, Proc. STOC, 2019, 756--767.
+\bibitem{CKW} P. Charalampopoulos, T. Kociumaka and P. Wellnitz, \href{https://arxiv.org/abs/2004.08350}{Faster approximate pattern matching: A unified approach}, Proc. FOCS, 2020, 978--989.
+\bibitem{BK} S. Bhattacharya and M. Kouck\'y, \href{https://arxiv.org/abs/2302.04475v2}{Locally consistent decomposition of strings with applications to edit distance sketching}, Proc. STOC, 2023.
+\bibitem{CEEGS} P. Charalampopoulos, T. El Ghazi, J. Ellert, P. Gawrychowski and T. Starikovskaya, \href{https://doi.org/10.4230/LIPIcs.ESA.2026.99}{Online approximate circular pattern matching in small space}, LIPIcs 388, ESA 2026, 99:1--99:16.
+\bibitem{PGK} V. L. P. Pham, K. Goyal and H. M. Kiah, \href{https://arxiv.org/abs/2111.04255v1}{Sequence reconstruction problem for deletion channels: A complete asymptotic solution}, arXiv:2111.04255, 2021.
+\bibitem{WLF} X. Wang, H. Li and F.-W. Fu, \href{https://arxiv.org/abs/2609.16837v1}{On sequence reconstruction problem for $q$-ary deletion channels}, arXiv:2609.16837, 2026.
+\end{thebibliography}
+\end{document}
