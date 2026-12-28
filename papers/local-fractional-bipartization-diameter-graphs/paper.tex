@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\FBr}{\operatorname{FBr}_3}
+\title{Local fractional rounding for bipartizing deletion and diameter graphs}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Local fractional rounding for bipartizing deletion and diameter graphs},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For a finite graph excluding a complete minor of order $h$, we give simultaneous vertexwise rounding of the fractional hitting relaxation for nonnull cycles of an arbitrary group labeling. The probability of deleting a vertex is bounded by an absolute constant times $\log h$ times its fractional coordinate. This dependence on $h$ is optimal in order. The proof combines subdivision with a recent padded decomposition theorem, and yields bounds for local cycle-length profiles and weighted deletion in terms of vertex-disjoint cycles. For original diameter graphs of finite point sets in $\R^3$, we derive a fractional version of the Brass deletion threshold and give an explicit lower bound: to achieve fractional chromatic number at most $2+\varepsilon$, the worst-case number of vertices to delete is of order $\varepsilon^{-1}$. The fractional convergence rate for fixed excluded minor follows also from earlier edge-rounding and weighted-transversal methods; our emphasis is the local vertexwise result and its geometric application.
+\end{abstract}
+\noindent\textbf{Keywords:} diameter graph, fractional coloring, odd-cycle transversal, group-labeled graph, graph minors.
+
+\section{Introduction}
+
+An odd-cycle transversal of a graph is a set of vertices whose deletion leaves a bipartite graph. A diameter graph of a finite Euclidean point set has an edge between two points precisely when their distance is the diameter of that set. The deletion questions for these graphs recently studied by L\'opez-Campos~\cite{lopez} ask how far the graph can be from a prescribed ordinary chromatic number. In dimension three, the number of vertices required to reduce the chromatic number to two is not bounded by a constant, despite the strong topological restriction on odd cycles~\cite{swan,lopez}. In this note we consider a fractional threshold slightly above two, always with respect to the original diameter graph.
+
+The general tool is a vertexwise form of rounding for the fractional nonnull-cycle hitting relaxation. The use of group labels, this relaxation, and more general feedback vertex-set problems are classical~\cite{wahl,gw}. In planar graphs, Goemans and Williamson~\cite{gw} established a $9/4$ approximation for weighted graph bipartization. Packing-transversal relations for planar odd cycles were studied by Fiorini et al.~\cite{fiorini} and Kr\'a\v{l}, Sereni and Stacho~\cite{kss}. Alev and Lau~\cite[Lemmas 3.2 and 4.3]{al} showed how to round edge relaxations by decomposing the original metric graph into low-diameter clusters, enforcing consistency inside clusters without passing to a potentially much larger label graph. Conroy and Filtser~\cite[Theorem 2]{cf} recently obtained the optimal logarithmic dependence of the padding parameter on the excluded complete minor. The latter is our metric input.
+
+The relation between bipartizing deletion and fractional coloring is also established. Gimbel et al.~\cite[Theorem 5.2(d)]{gklt} proved qualitative convergence to fractional chromatic number two for even-faced graphs embedded in a fixed surface with large edge width. Hu, Li and Wang~\cite[Proposition 1 and Theorem 1]{hlw} obtained weighted odd-cycle transversals and explicit fractional coloring estimates under an integrality hypothesis on the odd-cycle edge covering polytope, including graphs excluding $K_5$ as a minor. Their endpoint-cost and coarea argument, combined with the earlier edge-rounding theorem of Alev and Lau, also yields a quantitative convergence rate of order $1/g$ for fixed excluded minor and odd girth $g$. For plane graphs with a specified number of odd faces, Jafari~\cite[Theorems 1.1--1.2]{jafari} obtains sharper circular and weighted fractional estimates, exact when there are two odd faces. We recall that implication in Section~\ref{sec:fractional}; no priority for the fixed-minor convergence rate or the weighted-to-fractional conversion is claimed here.
+
+The distinction in our main result is that an arbitrary feasible vertex hitting vector controls all deletion marginals simultaneously, with no factor depending on vertex degrees or the group. We use subdivision to apply padding at a radius particular to each vertex. The local bounds and the geometric lower example then follow from this formulation and previously established graph invariants.
+
+\section{Simultaneous rounding}\label{main-result}
+
+Let $G=(V,E)$ be a finite simple graph excluding $K_h$ as a minor, where $h\ge4$. Each oriented edge $uv$ has a label $\ell_{uv}$ in a group $\Gamma$, with $\ell_{vu}=\ell_{uv}^{-1}$. The label of a walk is the ordered product along its traversed edges. A closed walk is \emph{nonnull} if its label is not the identity. The same definition applies to a simple cycle and is independent of its starting point and orientation. A transversal is a vertex set $S$ such that $G-S$ has no nonnull simple cycle. In the special case of the group $\mathbb Z_2$ with every edge labeled by its nonidentity element, these are exactly the odd-cycle transversals. Throughout, $\log$ denotes the natural logarithm.
+
+\begin{theorem}\label{th:main}
+There exists an absolute constant $C>0$ with the following property. For every $G,\Gamma$ as above and every feasible fractional hitting vector $x\in\R^V$ satisfying
+\begin{equation}\label{eq:lp}
+ x_v\ge0,\qquad \sum_{v\in Q}x_v\ge1\quad\text{for every nonnull simple cycle }Q,
+\end{equation}
+there is one probability distribution on transversals $S$ such that, simultaneously for all vertices,
+\begin{equation}\label{eq:marginal}
+ \Prb[v\in S]\le\min\{1,C\log h\,x_v\}.
+\end{equation}
+In particular, for arbitrary nonnegative vertex deletion costs $c_v$, the minimum cost of a transversal is at most $C\log h\sum_v c_vx_v$. The logarithmic dependence on $h$ cannot be replaced by a function of smaller order uniformly over these classes.
+\end{theorem}
+
+The theorem applies to arbitrary groups; it is not a statement for general Unique Games with nonidentity permutations having fixed points. It gives an integrality-gap bound for the usual vertex hitting relaxation, without asserting a new algorithmic complexity bound.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:main}]
+Suppose first $x_v>0$ for every $v$. Subdivide each edge $uv$ once, introducing a midpoint $m_e$. In either chosen orientation $u\to v$, give the edge $u m_e$ length $x_u$ and identity label, and the edge $m_e v$ length $x_v$ and label $\ell_{uv}$; use inverse labels on reverse arcs. The resulting length-weighted graph $H$ remains $K_h$-minor-free: in a $K_h$ minor model, a branch set consisting only of new subdivision vertices must be a singleton of degree two, which is impossible for $h\ge4$. Contracting the subdivision vertices towards the original endpoints (towards their own branch set when they belong to one) would then give a $K_h$ minor in $G$.
+
+Every nonnull closed walk contains a nonnull simple cycle after splitting at repeated vertices and deleting immediate reversals. In detail, changing the basepoint conjugates the product, and reversal takes the inverse. If a walk is split into two closed walks at a repeated vertex after moving its basepoint there, the product of their labels cannot be nonidentity when both labels are the identity. Induct on the number of edges; a two-edge reversal is null and cannot be the last nonnull piece. With nonnegative lengths the extracted cycle is no longer than the original walk. Every simple cycle of $H$ passes through both halves of each of its subdivided edges, so corresponds to a simple cycle $Q$ of $G$ with identical nullness and length $2\sum_{v\in Q}x_v$. By~\eqref{eq:lp}, every nonnull closed walk in $H$ therefore has length at least two.
+
+By Conroy and Filtser~\cite[Definition 1 and Theorem 2]{cf}, at any scale $\Delta>0$ there is a random partition of $H$ into clusters of weak diameter at most $\Delta$, with padding parameters $\beta_h\le b\log h$ and $\delta\ge\delta_0>0$ for absolute constants $b,\delta_0$. Here weak diameter uses the original shortest-path distance $d_H$, so shortest paths need not stay in their cluster. Reduce $\delta_0$ if necessary to at most $1/2$. For any vertex $z$ and $0\le\gamma\le\delta_0$, the probability that the closed metric ball $B_H(z,\gamma\Delta)$ is not entirely in the cluster of $z$ is at most $1-e^{-\beta_h\gamma}\le\beta_h\gamma$.
+
+Take $\Delta=1/4$. For each connected component sample such a partition. Delete every original vertex with $x_v>\delta_0/4$ deterministically; among the others, delete $v$ precisely when $B_H(v,x_v)$ is not entirely in its cluster. If both endpoints $u,v$ survive, the common midpoint $m_e$ is in both balls and hence $u,m_e,v$ are all in one cluster. This single padded ball protects all incident half-edges of a retained vertex, irrespective of its degree (Figure~\ref{fig:padding}).
+
+Choose a root $r$ in each cluster of $H$. For every $z$ in that cluster choose an original shortest path $P_z$ from $r$ to $z$ of length at most $1/4$, and write $g_z$ for its label. If $u$ survives, any incident midpoint $m_e$ is in its cluster. The closed walk formed from $P_u$, the edge $um_e$ and the reverse of $P_{m_e}$ has length at most $1/2+x_u\le1/2+\delta_0/4<2$. Thus it is null and
+\begin{equation}\label{eq:potential}
+ g_u\ell_{u m_e}=g_{m_e}.
+\end{equation}
+For an original edge $uv$ whose endpoints both survive, the corresponding relation for $v$ gives $g_u\ell_{uv}=g_v$. Along every retained closed walk these ordered relations telescope to the identity, even when the chosen shortest paths use vertices outside the cluster or deleted original vertices. In particular the deletion set is a transversal.
+
+For a deterministically deleted vertex the marginal is at most $4x_v/\delta_0$. For any other vertex, padding with $\gamma=4x_v$ bounds the marginal by $4\beta_hx_v$. Both are at most $C\log h\,x_v$ for a sufficiently large absolute $C$, since $h\ge4$.
+
+If some coordinates are zero, apply the construction to $x_v+\eta$ for each $\eta>0$. Feasibility is preserved. The space of probability distributions on the finitely many transversal subsets of $V$ is a compact simplex. Take a convergent subsequence as $\eta\to0$; all support sets are still transversals and the marginal inequalities pass to the limit. In particular a zero coordinate incurs zero deletion probability. Taking expectations gives the cost bound.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{Left: each incident half-edge of a retained original vertex has its midpoint in that vertex's padded ball; for an edge with two retained endpoints the two balls include a common midpoint, forcing a common cluster. (The drawing illustrates graph distances, not a Euclidean embedding.) Right: the lower bound on any deletion from the projective quadrangulation with $k^2$ vertices, as a function of $k$, illustrated at $\varepsilon=0.15$. The integer nearest the vertex of the parabola gives the stated uniform lower estimate.}
+\label{fig:padding}
+\end{figure}
+
+\section{Local lengths and weighted packing}
+
+Let $w_v>0$ be arbitrary vertex length weights, independently of the deletion costs. Define
+\begin{equation}\label{eq:local}
+ s_v=\min\left\{\sum_{u\in Q}w_u: Q\text{ a nonnull simple cycle containing }v\right\},
+\end{equation}
+with $s_v=+\infty$ when no such cycle exists and $w_v/s_v=0$ in that case. The finite minima are positive and attained.
+
+\begin{corollary}\label{cor:local}
+There is a common random transversal with $\Prb[v\in S]\le\min\{1,C\log h\,w_v/s_v\}$ for every vertex. In particular, with arbitrary nonnegative costs $c_v$, some transversal has cost at most
+\begin{equation}\label{eq:cost}
+ C\log h\sum_v\frac{c_vw_v}{s_v}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For every nonnull simple cycle $Q$, each $s_v$ at a vertex of $Q$ is at most $\sum_{u\in Q}w_u$. Thus $x_v=w_v/s_v$ satisfies~\eqref{eq:lp}, and Theorem~\ref{th:main} applies.
+\end{proof}
+
+A vertex on no nonnull simple cycle is never deleted, even if it is in an inconsistent connected component. For comparison with the metric formulation, give original edges $uv$ lengths $w_u+w_v$, and let $a_v$ be the shortest length of a nonnull closed walk anchored at $v$ (or infinity if none). A nonnull simple cycle through $v$ is such a walk, so $a_v\le 2s_v$. Using $2w_v/a_v$ in~\eqref{eq:lp} consequently gives the weaker marginal bound $2C\log h\,w_v/a_v$. In any inconsistent component $a_v$ is finite and attained: one can go to a nonnull cycle and return, conjugating its product, and positive edge lengths imply finitely many walks below each length bound. Inserting a shortest path from $u$ to $v$ and its reverse gives $|a_u-a_v|\le2d_w(u,v)$, where $d_w$ is the metric with the indicated edge lengths. The simple-cycle profile avoids deleting vertices that belong to none of the relevant cycles.
+
+Write $\nu$ for the largest number of pairwise vertex-disjoint nonnull simple cycles.
+\begin{corollary}\label{cor:packing}
+For every nonnegative deletion cost vector $w$ there is a transversal $S$ with
+\begin{equation}\label{eq:packing}
+ \sum_{v\in S}w_v\le 2\sqrt{C\nu\log h}\left(\sum_vw_v^2\right)^{1/2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $\nu=0$ the empty set suffices. For positive $w_v$ and $t>0$, repeatedly remove the entire vertex set of a currently present nonnull simple cycle of weight at most $t$. All removed cycles are vertex-disjoint in $G$, so their union has weight at most $\nu t$. In the residual graph all finite local minima $s_v$ exceed $t$. Apply Corollary~\ref{cor:local} there with both cost and length vector $w$. The additional deletion costs at most $C\log h\sum_v w_v^2/t$. Their union is a transversal of $G$. Choose $t=\sqrt{C\log h\sum_vw_v^2/\nu}$. For zero costs take the limit of positive perturbations; since the possible transversal subsets are finite, some fixed subset attains the limiting bound.
+\end{proof}
+
+For fixed excluded minor and unit costs,~\eqref{eq:packing} is of order $\sqrt{\nu |V|}$. For fixed $h\ge7$ this order in packing number and cardinality is sharp, as shown below using disjoint unions of projective-plane quadrangulations. This does not replace the stronger known packing-transversal relations in planar graphs~\cite{fiorini,kss} or assert the optimal dependence on all parameters jointly.
+
+\section{Fractional coloring above two}\label{sec:fractional}
+
+We now use odd cycles and ordinary fractional chromatic number $\chi_f$, the minimum sum of nonnegative weights on independent sets whose combined covering weight is at least one at every vertex. In a graph of odd girth $g$ (set $g=+\infty$ for bipartite graphs), Corollary~\ref{cor:local} with $w_v=1$ gives a random odd-cycle transversal with every deletion marginal at most $C\log h/g$. Conditional on the transversal, take a uniformly random side of a bipartition of the retained graph; isolated vertices may be assigned to either side. Each vertex is included in the resulting independent set with probability at least $(1-C\log h/g)/2$. Scaling this distribution gives
+\begin{equation}\label{eq:frac}
+ \chi_f(G)\le\frac{2}{1-C\log h/g}\qquad(g>C\log h),
+\end{equation}
+with the usual bound two for bipartite graphs.
+
+The order of convergence for fixed $h$ and the weighted-to-fractional mechanism are not new in isolation. In particular, the endpoint selection and coarea proof of Hu, Li and Wang~\cite[Sections 2--3]{hlw}, with edge costs $\min(w_u,w_v)$ for arbitrary nonnegative vertex costs $w$, gives the following composition with the older edge rounding of Alev and Lau~\cite{al}. A feasible edge fractional hitting vector is the constant $1/g$, so their edge bound yields an odd-cycle edge transversal of cost $O(h)\sum_{uv\in E}\min(w_u,w_v)/g$. Taking a cheaper endpoint of every removed edge gives a vertex transversal. The sum of the edge costs is at most $\operatorname{mad}(G)\sum_v w_v/2$, by integrating the edge count of the induced subgraphs on level sets of $w$; here $\operatorname{mad}(G)$ is the maximum average degree over nonempty subgraphs. This is bounded by a constant depending on $h$ times $\sum_v w_v$ for $K_h$-minor-free graphs. Taking a heavier side of the resulting bipartition and applying the fractional-coloring linear programming dual then gives $\chi_f\le 2+O_h(1/g)$. For unrestricted graphs, related unweighted removal estimates were proved by Gy\H{o}ri, Kostochka and \L{}uczak~\cite{gkl}. The use of an arbitrary vertex fractional vector directly in~\eqref{eq:marginal}, rather than a constant edge vector or the degree-based endpoint conversion, is the main distinction here.
+
+Let $0<\varepsilon<1$ and choose
+\begin{equation}\label{eq:L}
+ L=\left\lceil C\log h\,\frac{2+\varepsilon}{\varepsilon}\right\rceil+1.
+\end{equation}
+Repeatedly delete the entire vertex set of an odd cycle of length less than $L$. There are at most $\nu$ such deletions, with total size at most $\nu(L-1)$. The remaining graph has odd girth at least $L$ (or is bipartite), so~\eqref{eq:frac} bounds its fractional chromatic number by $2+\varepsilon$. The deletion need not make the remaining graph bipartite. Combining the earlier fixed-minor fractional estimate with this same elementary short-cycle deletion also gives the fixed-minor order of the cardinality bound.
+
+\section{A fractional Brass deletion threshold}
+
+For a finite set $X\subset\R^3$ of positive diameter, let $D(X)$ denote its graph of pairs at the original diameter $\operatorname{diam} X$. Put
+\begin{equation}\label{eq:fbrdef}
+ \FBr(\varepsilon)=\sup_X\min\{|S|:S\subseteq X,\ \chi_f(D(X)-S)\le2+\varepsilon\}.
+\end{equation}
+Here the graph after deletion is the induced subgraph at the original threshold; if deletion changes the diameter of the remaining point set, the graph is not recomputed. This is the fractional counterpart of the Brass deletion convention in~\cite{lopez}.
+
+\begin{theorem}\label{th:brass}
+For $0<\varepsilon<1$ there is an absolute upper bound $\FBr(\varepsilon)=O(\varepsilon^{-1})$, and
+\begin{equation}\label{eq:brass}
+ \FBr(\varepsilon)\ge\left\lceil\frac{1}{2\varepsilon}+\frac12\right\rceil .
+\end{equation}
+In particular the worst-case fractional Brass deletion threshold is of order $\varepsilon^{-1}$.
+\end{theorem}
+\begin{proof}
+Swanepoel~\cite[Theorem 2 and Corollaries 3--4]{swan} proves that three-dimensional Euclidean diameter graphs embed in the projective plane and any two of their odd cycles intersect. Projective-plane embeddability is minor-closed, and $K_7$ does not embed there by the Euler edge bound. Thus $D(X)$ excludes $K_7$ as a minor and its odd-cycle packing number is at most one. Applying the deletion at~\eqref{eq:L} with $h=7$ gives the asserted upper bound.
+
+For the lower bound we use known graphs and their exact geometric realization. Esperet and Stehl\'ik~\cite[Theorem 1.3 and Corollary 4.3]{es} constructed simple nonbipartite projective-plane quadrangulations $G_k$ on $k^2$ vertices for $k\ge2$, obtained from the square grid by twisted seams. The independence number is $(k^2-k)/2$ and the minimum odd-cycle transversal has cardinality $k$. Dam\'asdi~\cite[Theorem 1.6 and Lemma 5.1]{dam} established that every simple nonbipartite projective-plane quadrangulation admits a three-dimensional Euclidean diameter realization with exactly the specified diameter graph. This applies to $G_k$. An unbounded absolute half-independence deficit was already obtained by L\'opez-Campos~\cite{lopez}; the geometric realization theorem and the graph invariants themselves are prior results.
+
+Delete any $t$ vertices from $G_k$. Its remaining independence number is at most $\alpha(G_k)=(k^2-k)/2$. For a nonempty finite graph $F$, summing the fractional coloring constraints gives $\chi_f(F)\ge |V(F)|/\alpha(F)$. Thus if the induced remaining graph has fractional chromatic number at most $2+\varepsilon$, we must have
+\begin{equation}\label{eq:lower}
+ \frac{2(k^2-t)}{k^2-k}\le2+\varepsilon,
+ \qquad t\ge k-\frac{\varepsilon}{2}(k^2-k).
+\end{equation}
+The deletion bound also holds when all vertices are removed. Completing the square gives
+\begin{equation}\label{eq:square}
+ k-\frac{\varepsilon}{2}(k^2-k)=
+ \frac{(1+\varepsilon/2)^2}{2\varepsilon}
+ -\frac{\varepsilon}{2}\left(k-\frac1\varepsilon-\frac12\right)^2.
+\end{equation}
+For $0<\varepsilon<1$, choose the integer $k$ nearest $1/\varepsilon+1/2$, necessarily $k\ge2$. The square is at most $1/4$, so the right-hand side is at least $1/(2\varepsilon)+1/2$. Taking the integer ceiling proves~\eqref{eq:brass}.
+\end{proof}
+
+These quadrangulations also show the earlier order bounds are sharp for fixed excluded minor $h\ge7$. In $G_k$ every odd cycle is itself a transversal, by projective-plane intersection of odd cycles (or the diameter realization). Since the minimum transversal size equals $k$, the odd girth is at least $k$. It is at most $k+1$: for odd $k$ take the middle grid row closed by its twisted seam; for even $k$ take a row just below the middle, its twisted seam to the adjacent row, and the vertical edge back to the start. Consequently $\chi_f(G_k)\ge2k/(k-1)$, giving excess above two of order at least the reciprocal odd girth. For packing, a disjoint union of $\nu$ copies of $G_k$ has $\nu k^2$ vertices and transversal number $\nu k$, so~\eqref{eq:packing} has the correct order in the uniform-weight case with fixed $h\ge7$. We have not determined the sharp coefficient of the upper bound in Theorem~\ref{th:brass} or an optimal joint bound for arbitrary $h,\nu,w$.
+
+\section{Necessity of logarithmic excluded-minor dependence}
+
+We complete the proof of Theorem~\ref{th:main} by a classical sparse random-graph argument. For large $N$ take $G(N,d/N)$ with $d=40$. With $s=\lceil N/3\rceil$, the expected number of independent $s$-sets is at most
+\[
+ 2^N\exp\left(-\frac{d}{N}\binom{s}{2}\right)
+ =\exp\bigl(N(\log2-d/18)+O(1)\bigr)=o(1).
+\]
+Set $g=\lfloor\log N/(4\log d)\rfloor$. The expected number of cycles of length from three through $g$ is at most $\sum_{j=3}^g d^j/(2j)=O(N^{1/4})$. Hence with probability tending to one there are at most $N^{1/2}$ such cycles and no independent $s$-set. Fix a realization with both properties and delete one vertex per short cycle. The resulting graph $H$ has $n=N-o(N)$ vertices, girth greater than $g$, and $\alpha(H)<\lceil N/3\rceil$. Every induced bipartite subgraph has at most $2\alpha(H)$ vertices, so every odd-cycle transversal has size at least $N/3-o(N)$. This graph excludes $K_h$ for $h=N+1$ just by its order.
+
+The constant vector $x_v=1/g$ satisfies the odd-cycle hitting constraints. If the multiplier in~\eqref{eq:marginal} were replaced by some function $f(h)$, each deletion probability would be at most $f(h)/g$. Summing these probabilities and comparing to the lower bound gives $nf(h)/g\ge N/3-o(N)$, hence $f(h)=\Omega(\log h)$. The same example applies to Corollary~\ref{cor:local} with $w_v=1$ and $s_v\ge g$. No new random-graph construction is needed for this parameter-order obstruction.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{gw} M. X. Goemans and D. P. Williamson, \href{https://math.mit.edu/~goemans/PAPERS/GoemansWilliamson-1996-PrimalDualApproximationAlgorithmsForFeedbackProblemsInPlanarGraphs.pdf}{Primal-dual approximation algorithms for feedback problems in planar graphs}, \emph{Combinatorica} \textbf{17} (1997), 1--23.
+\bibitem{gkl} E. Gy\H{o}ri, A. V. Kostochka and T. \L{}uczak, \href{https://doi.org/10.1016/0012-365X(95)00321-M}{Graphs without short odd cycles are nearly bipartite}, \emph{Discrete Math.} \textbf{163} (1997), 279--284.
+\bibitem{fiorini} S. Fiorini, N. Hardy, B. Reed and A. Vetta, \href{https://samuel.fiorini.web.ulb.be/papers/odd_final.pdf}{Approximate min--max relations for odd cycles in planar graphs}, \emph{Math. Program.} \textbf{110} (2007), 71--91.
+\bibitem{swan} K. J. Swanepoel, \href{https://arxiv.org/abs/0705.0606}{A new proof of V\'azsonyi's conjecture}, \emph{J. Combin. Theory Ser. A} \textbf{115} (2008), 888--892.
+\bibitem{kss} D. Kr\'a\v{l}, J.-S. Sereni and L. Stacho, \href{https://doi.org/10.1137/110845835}{Min-max relations for odd cycles in planar graphs}, \emph{SIAM J. Discrete Math.} \textbf{26} (2012), 884--895.
+\bibitem{wahl} M. Wahlstr\"om, \href{https://arxiv.org/abs/1610.06060v1}{LP-branching algorithms based on biased graphs}, arXiv:1610.06060v1 (2016).
+\bibitem{al} V. L. Alev and L. C. Lau, \href{https://arxiv.org/abs/1702.06969v5}{Approximating Unique Games using low diameter graph decomposition}, APPROX/RANDOM (2017), Article 18.
+\bibitem{es} L. Esperet and M. Stehl\'ik, \href{https://arxiv.org/abs/1509.07716v2}{The width of quadrangulations of the projective plane}, \emph{J. Graph Theory} \textbf{89} (2018), 76--88.
+\bibitem{gklt} J. Gimbel, A. K\"undgen, B. Li and C. Thomassen, \href{https://doi.org/10.1137/18M1177317}{Fractional coloring methods with applications to degenerate graphs and graphs on surfaces}, \emph{SIAM J. Discrete Math.} \textbf{33} (2019), 1415--1430.
+\bibitem{cf} J. Conroy and A. Filtser, \href{https://arxiv.org/abs/2504.00278v1}{How to protect yourself from threatening skeletons: Optimal padded decompositions for minor-free graphs}, arXiv:2504.00278v1 (2025).
+\bibitem{dam} G. Dam\'asdi, \href{https://arxiv.org/abs/2610.06340v1}{Geometric realizations with strong self-duality. Part II: Diameter graphs, Reuleaux polyhedra, and thrackles}, arXiv:2610.06340v1 (2026).
+\bibitem{hlw} X. Hu, J. Li and Z. Wang, \href{https://arxiv.org/abs/2610.30719v1}{Weighted odd-cycle transversals and fractional colorings of planar graphs}, arXiv:2610.30719v1 (2026).
+\bibitem{jafari} A. Jafari, \href{https://hexagonmath.org/abs/2612.08409v1}{Circular and fractional colorings of plane and signed graphs}, Hexagon 2612.08409v1 (2026).
+\bibitem{lopez} G. L\'opez-Campos, \href{https://arxiv.org/abs/2611.05631v1}{On diameter graphs problems: A proof of Brass's conjecture}, arXiv:2611.05631v1 (2026).
+\end{thebibliography}
+\end{document}
