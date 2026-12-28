@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Energy-adaptive rank bounds for equilateral sets in rounded boxes}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Energy-adaptive rank bounds for equilateral sets in rounded boxes},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $K$ be the Minkowski sum of an axis-aligned box and a positive multiple of the unit ball of $\ell_p^d$. For every fixed positive integer $p$, we show that the equilateral number of the norm with unit ball $K$ is $O_p(d^{1+1/(2p)}\log(2d))$, independently of the size of the box and the rounding radius. The bound extends to every fixed real $p\ge1$, with the logarithm replaced by its cube. In particular, Euclidean rounding gives $O(d^{5/4}\log(2d))$ instead of the earlier $O(d^{3/2})$. The improvement follows from a partition of the clipped displacement kernel according to dyadic bands of its row and column counts: the nuclear norm of the residual is controlled by the square root of the total mass of the kernel. Swanepoel's conjectured linear bound for slightly rounded cubes remains open.
+\end{abstract}
+
+\section{Rounded boxes}
+For a centrally symmetric convex body $K\subset\R^d$ with nonempty interior, let $e(K)$ denote the supremum of cardinalities of finite equilateral sets in the norm with unit ball $K$. The general bound $2^d$ follows from the antipodal-set theorem of Danzer and Gr\"unbaum~\cite{dg} and the equilateral theorem of Petty~\cite{petty}. Swanepoel~\cite[Conjecture~5]{sw} conjectured that there is an absolute constant $C$ such that, for every dimension $d$, there is an $\varepsilon>0$ for which $e(B_\infty^d+\varepsilon B_2^d)\le Cd$. Small positive rounding leaves flat facets but removes the cube's corners.
+
+The previous rounded-box bound~\cite{old} gives $O(d^{3/2})$ for Euclidean rounding, uniformly in the positive rounding radius and the box side lengths; for a positive integer $p$ it gives $O_p(d^{1+1/p})$ for rounding by an $\ell_p$ ball. We improve both exponents and also treat nonintegral $p$.
+\begin{theorem}\label{th:main}
+Fix $p\ge1$. For any $d\ge1$, $a_1,\ldots,a_d\ge0$ and $\varepsilon>0$, set
+\[
+ K=\prod_{i=1}^d[-a_i,a_i]+\varepsilon B_p^d,
+ \qquad B_p^d=\left\{x\in\R^d:\sum_{i=1}^d|x_i|^p\le1\right\}.
+\]
+If $p$ is a positive integer, then
+\begin{equation}\label{eq:int}
+ e(K)\le C_p d^{1+1/(2p)}\log(2d).
+\end{equation}
+For an arbitrary fixed real $p\ge1$,
+\begin{equation}\label{eq:real}
+ e(K)\le C_p d^{1+1/(2p)}\log^3(2d).
+\end{equation}
+Here the constants depend only on $p$. In particular, $e(K)=O(d^{5/4}\log(2d))$ for Euclidean rounding.
+\end{theorem}
+
+The side lengths may vanish. In the case where all do, ordinary $\ell_p^d$ equilateral sets are governed by much stronger results: the bounds of Alon and Pudl\'ak~\cite{ap} and their recent refinements by Ge, Xu and Zhou~\cite{gxz}, as well as the matching logarithmic-order constructions of Swanepoel (for $p=1$)~\cite{swan25} and Lepsveridze~\cite{lep}. Theorem~\ref{th:main} is not an improvement to those results; its uniformity concerns the positive thresholds present in rounded boxes.
+
+The clipped displacement reduction, the integral factorization and the final nuclear-norm argument were developed for the earlier rounded-box bound~\cite{old}, using related Hilbert-factor estimates for few-distance sets~\cite{products}. We retain these steps. The new estimate measures the approximation error by the mass of each individual coordinate kernel, and uses the total mass fixed by the equilateral relation. The polynomial rank method goes back to Alon and Pudl\'ak~\cite{ap}. For nonintegral powers we also use an elementary hierarchical decomposition into low-rank off-diagonal blocks, a standard approach in matrix approximation~\cite{bgh}.
+
+\section{Clipped displacements}
+Let $X=\{x_1,\ldots,x_m\}$ be a finite equilateral set for the norm of $K$, with $m\ge2$. Rescale $X$ to unit mutual distance. The $\ell_p$-distance to the box is given by clamping each coordinate to its interval. The boundary of its closed $\varepsilon$-neighborhood is precisely the set of points whose distance to the box is $\varepsilon$: strictly smaller distance gives an interior point, while at positive distance $\varepsilon$ some coordinate lies beyond its interval and may be increased in absolute value to leave the neighborhood. Consequently
+\begin{equation}\label{eq:dist}
+ \sum_{i=1}^d\left(\frac{(|x_i-y_i|-a_i)_+}{\varepsilon}\right)^p=1
+ \qquad(x,y\in X,\ x\ne y),
+\end{equation}
+where $b_+=\max(b,0)$ and $x_i,y_i$ denote scalar coordinates here. In particular each coordinate range is at most $a_i+\varepsilon$.
+
+Fix coordinate $i$ and let $L_i=\min_{x\in X}x_i$. For $x\in X$ define
+\[
+ s_x=\max\{0,(x_i-L_i-a_i)/\varepsilon\},\qquad
+ t_x=\min\{1,(x_i-L_i)/\varepsilon\}.
+\]
+These numbers belong to $[0,1]$ and satisfy
+\[
+ \frac{(x_i-y_i-a_i)_+}{\varepsilon}=(s_x-t_y)_+ .
+\]
+If $x_i\le L_i+a_i$ or $y_i\ge L_i+\varepsilon$, both sides vanish; otherwise this follows by subtracting the unclipped expressions. Let $F_i$ be the $m$ by $m$ matrix with entries $(s_x-t_y)_+^p$, using the parameters for coordinate $i$, and put $E_i=\sum_{x,y\in X}(F_i)_{xy}$. Since at most one directional excess is positive,~\eqref{eq:dist} gives
+\begin{equation}\label{eq:matrix}
+ \sum_{i=1}^d(F_i+F_i^{\mathsf T})=J_m-I_m,\qquad
+ \sum_{i=1}^d E_i=\frac{m(m-1)}2 ,
+\end{equation}
+where $J_m$ is the all-ones matrix. This is the reduction of~\cite{old}. Unlike the earlier proof, which estimates each residual in terms of $m$, we will preserve the information in the numbers $E_i$.
+
+\section{Partition by counts}
+Let $s_1,\ldots,s_m$ and $t_1,\ldots,t_m$ be arbitrary lists in $[0,1]$. Write
+\[
+ F_{xy}=(s_x-t_y)_+^p,\qquad E=\sum_{x,y=1}^m F_{xy}.
+\]
+Let $\|A\|_*$ denote the nuclear norm of a matrix $A$, the sum of its singular values.
+\begin{lemma}\label{lem:adaptive}
+For every integer $r\ge1$, there is an ordered partition of $[0,1]$ into $O(r\log(m+1))$ cells such that the matrix $F_{\mathrm{same}}$ obtained by retaining only pairs whose two parameters lie in the same cell satisfies
+\begin{equation}\label{eq:adaptive}
+ \|F_{\mathrm{same}}\|_*\le \frac{2p\sqrt E}{\sqrt{2p-1}\,r^p}.
+\end{equation}
+All other entries of $F_{\mathrm{same}}$ are zero. The partition may depend on the two lists.
+\end{lemma}
+\begin{proof}
+For $0<u<1$ put
+\[
+ S(u)=\#\{x:s_x>u\},\qquad T(u)=\#\{y:t_y<u\}.
+\]
+The first function is nonincreasing and the second nondecreasing. For each dyadic threshold $2^j\le m$, take the internal boundary points of the initial interval $\{S\ge2^j\}$ and the terminal interval $\{T\ge2^j\}$. Together with $0$ and $1$, these give $O(\log(m+1))$ distinct cuts. On each consecutive open interval $I=(a,b)$ of length $\ell_I=b-a$, each count is either identically zero or stays between two consecutive powers of two, including the lower but not the upper one.
+
+Write $a(I)=\#\{x:s_x\in I\}$, $b(I)=\#\{y:t_y\in I\}$ and
+\[
+ C_I=\#\{x:s_x\ge b\}\,\#\{y:t_y\le a\}.
+\]
+If the counts on $I$ lie in positive dyadic bands with lower bounds $2^j$ and $2^k$, respectively, then $a(I)\le2^{j+1}$ and $b(I)\le2^{k+1}$. On passing to the two endpoints from inside $I$ one obtains $C_I\ge2^{j+k}$. If one count is identically zero, its corresponding list has no entries in $I$. In all cases,
+\[
+ \sqrt{a(I)b(I)}\le2\sqrt{C_I}.
+\]
+
+The significance of $C_I$ is that it counts exactly those pairs with $I\subset[t_y,s_x]$. For any fixed pair with $s_x\ge t_y$, the lengths of its contributing intervals sum to at most $s_x-t_y$. Since $p\ge1$, the sum of the $p$th powers of these lengths is at most $(s_x-t_y)^p$. Sum over pairs to obtain
+\begin{equation}\label{eq:energy}
+ \sum_I\ell_I^p C_I\le E.
+\end{equation}
+Also $\sum_I\ell_I^p\le1$. The Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:sqrtmass}
+ \sum_I\ell_I^p\sqrt{a(I)b(I)}
+ \le2\left(\sum_I\ell_I^p\right)^{1/2}
+       \left(\sum_I\ell_I^p C_I\right)^{1/2}\le2\sqrt E .
+\end{equation}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{The cuts are placed where either of the monotone counts leaves its dyadic band. Each open interval is then subdivided in the general argument; here we illustrate the case $r=1$. Cutpoints are separate singleton cells. The clipped displacement matrix, in sorted row and column orders, has polynomially expressible off-cell blocks for integral powers and a residual confined to same-cell blocks.}
+\label{fig:bands}
+\end{figure}
+
+Subdivide each open interval $I$ into $r$ open intervals of equal length $h=\ell_I/r$. Include all old and new cutpoints as separate singleton cells. The resulting ordered partition has $O(r\log(m+1))$ cells; repeated parameters at a cut belong only to its singleton. The same-cell entries for a singleton vanish.
+
+For an open subcell $U=(a',b')$ of length $h$ and parameters $s,t$ in it, the integral identity
+\begin{equation}\label{eq:factor}
+ (s-t)_+^p=p\int_{a'}^{b'}(s-u)_+^{p-1}\mathbf1_{\{u>t\}}\,du
+\end{equation}
+holds, where for $p=1$ the first factor is interpreted as $\mathbf1_{\{u<s\}}$. This is the factorization used in~\cite{old}. The two factors, viewed as functions in $L^2(U)$, have norms at most $h^{p-1/2}/\sqrt{2p-1}$ and $\sqrt h$, respectively. If the lists have $A$ and $B$ entries in $U$, the corresponding rectangular block has nuclear norm at most
+\[
+ \frac{p h^p}{\sqrt{2p-1}}\sqrt{AB}.
+\]
+Indeed, express the two finite families of functions in an orthonormal basis of their joint span, and apply $\|MN^{\mathsf T}\|_*\le\|M\|_{\mathrm{HS}}\|N\|_{\mathrm{HS}}$ to their coefficient matrices, using duality with the operator norm and Cauchy--Schwarz.
+
+Within $I$, summing the factors $\sqrt{AB}$ over its open subcells gives at most $\sqrt{a(I)b(I)}$, again by Cauchy--Schwarz. Subadditivity of the nuclear norm for all the padded blocks, followed by~\eqref{eq:sqrtmass}, proves
+\[
+ \|F_{\mathrm{same}}\|_*\le \frac{p}{\sqrt{2p-1}\,r^p}
+       \sum_I\ell_I^p\sqrt{a(I)b(I)}
+       \le \frac{2p\sqrt E}{\sqrt{2p-1}\,r^p}.
+\]
+\end{proof}
+
+\section{The rank of the off-cell part}
+We now use the partition of Lemma~\ref{lem:adaptive}. Let $H=F-F_{\mathrm{same}}$ and let $N$ denote the number of cells. If $p$ is integral, $H$ has rank at most $(p+1)N$. For each row cell, the entries with $t_y$ in strictly earlier cells are $(s_x-t_y)^p$, a polynomial in $s_x$ with $p+1$ coefficient functions of $t_y$. Restrict the row functions to that cell and the column functions to those earlier cells. Entries in the same or later column cells are zero in $H$. Summing these rectangular matrices over the row cells proves the bound, so in particular
+\begin{equation}\label{eq:integerrank}
+ \rank H\le C_pr\log(m+1)\qquad(p\text{ a positive integer}).
+\end{equation}
+
+For real powers, the analogous off-cell matrices can be approximated uniformly.
+\begin{lemma}\label{lem:sum}
+For fixed $p\ge1$, any $0<\eta\le1/8$ and any finite lists $u_x,v_y\in[0,1]$, the matrix with entries $(u_x+v_y)^p$ can be approximated entrywise to error at most $\eta$ by a matrix of rank at most $C_p\log^2(2/\eta)$.
+\end{lemma}
+\begin{proof}
+Let $\delta=(\eta/2^p)^{1/p}$. Partition $[0,1]$ into $[0,\delta]$ and the successive bins $(2^{j-1}\delta,2^j\delta]$, $j=1,\ldots,\lceil\log_2(1/\delta)\rceil$, clipping the last at one. If both parameters lie in the first bin, approximate by zero. Otherwise let $j$ be the largest bin index of the two, and let $A_j=2^{j-1}\delta$. Then $(u_x+v_y)/A_j\in(1,4]$ and $A_j\le1$.
+
+There is a polynomial $P$ of degree $k\le C_p\log(2/\eta)$ approximating $z^p$ within $\eta$ on $[1,4]$. To see this, truncate the binomial expansion around $5/2$: the expansion parameter $2z/5-1$ has absolute value at most $3/5$, and the absolute binomial coefficients are bounded for fixed $p$ (their successive ratios are less than one beyond index $p$, or the series terminates). The tail therefore decays geometrically.
+
+For maximal bin $j$, the approximation $P_j(u_x+v_y)=A_j^pP((u_x+v_y)/A_j)$ has the requisite error, and as a polynomial matrix has rank at most $k+1$. Restrict it by multiplying by the row and column indicators of bins at most $j$ and subtract the same expression with both indicators of bins at most $j-1$. This costs rank at most $2(k+1)$ for each $j$ and assigns the polynomial only to pairs of maximal bin $j$. Sum over the $O_p(\log(2/\eta))$ higher bins.
+\end{proof}
+
+Recursively split the ordered cells into two contiguous nonempty lists, ending with one cell at every leaf. Each internal node has a separator $c$ with all parameters in its left cells at most $c$ and all parameters in its right cells at least $c$. On the rectangle having rows in the right and columns in the left list, the displacement power is
+\[
+ (s_x-t_y)^p=((s_x-c)+(c-t_y))^p .
+\]
+Apply Lemma~\ref{lem:sum} to its two nonnegative parameters in $[0,1]$. Each pair from a strictly later row cell than its column cell lies in exactly one of these rectangles, at the least common ancestor of its two cells. The rectangles are disjoint entrywise. Ignoring all other pairs and summing the approximations over the $N-1$ internal nodes therefore gives a matrix $D$ such that
+\[
+ \rank D\le C_pN\log^2(2/\eta),\qquad
+ |D_{xy}-H_{xy}|\le\eta .
+\]
+This is a low-rank off-diagonal block decomposition in the sense of~\cite{bgh}; we only use the elementary special case just proved.
+
+The nuclear norm of any $m$ by $m$ matrix is at most $\sqrt m$ times its Hilbert--Schmidt norm. Hence Lemma~\ref{lem:adaptive} proves, for real $p\ge1$,
+\begin{equation}\label{eq:realrank}
+ \begin{split}
+ \rank D&\le C_pr\log(m+1)\log^2(2/\eta),\\
+ \|F-D\|_*&\le \frac{2p\sqrt E}{\sqrt{2p-1}\,r^p}
+                       +m^{3/2}\eta .
+ \end{split}
+\end{equation}
+
+\section{The dimension bound}
+Apply~\eqref{eq:integerrank} and~\eqref{eq:adaptive} to the coordinate matrices of~\eqref{eq:matrix} if $p$ is integral, with approximation $D_i=H_i$. For general real $p$, apply~\eqref{eq:realrank} with $\eta=1/(8dm)$. Let
+\[
+ D_{\mathrm{tot}}=\sum_{i=1}^d(D_i+D_i^{\mathsf T}),\qquad
+ R=J_m-I_m-D_{\mathrm{tot}}.
+\]
+Both matrices are symmetric. By nuclear-norm subadditivity and~\eqref{eq:matrix},
+\begin{equation}\label{eq:total}
+\begin{aligned}
+ \|R\|_* &\le \frac{4p}{\sqrt{2p-1}\,r^p}
+                   \sum_{i=1}^d\sqrt{E_i}+2dm^{3/2}\eta\\
+ &\le \frac{4p m\sqrt{d/2}}{\sqrt{2p-1}\,r^p}+m/4 .
+\end{aligned}
+\end{equation}
+For integral $p$ the error term involving $\eta$ can be omitted. This is where the total kernel mass in~\eqref{eq:matrix} gives a factor $\sqrt d$ rather than the factor $d$ in the earlier uniform estimate.
+
+Choose $r=\lceil (16p\sqrt{d/2}/\sqrt{2p-1})^{1/p}\rceil$, of order $d^{1/(2p)}$. Then $\|R\|_*\le m/2$. As in~\cite{old}, on $\ker D_{\mathrm{tot}}\cap\mathbf1^\perp$ the operator $R$ acts as minus the identity. Thus
+\[
+ m-\rank D_{\mathrm{tot}}-1\le\|R\|_*\le m/2,
+ \qquad m\le2\rank D_{\mathrm{tot}}+2 .
+\]
+In the integral case, subadditivity of rank and~\eqref{eq:integerrank} yield
+\[
+ m\le C_p d^{1+1/(2p)}\log(m+1).
+\]
+For a real power,~\eqref{eq:realrank} instead yields
+\[
+ m\le C_p d^{1+1/(2p)}\log^3(16dm).
+\]
+To solve either inequality write $\alpha=1+1/(2p)$ and $y=\log(16dm)$. With $q=1$ in the first case and $q=3$ in the second, taking logarithms gives
+\[
+ y\le\log(16C_p)+(1+\alpha)\log d+q\log y .
+\]
+Since $q\log y\le y/2$ for all sufficiently large $y$, we have $y=O_p(\log(2d))$. Substitution proves Theorem~\ref{th:main}. The approximation parameters were chosen for the fixed finite set $X$, so no cardinality estimate is presupposed.
+
+The argument establishes a subquadratic polynomial bound with a smaller exponent, uniformly in the rounding radius. It gives no matching lower bound, no estimate uniform as $p\to\infty$, and does not settle Swanepoel's linear conjecture.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{dg} L.~Danzer and B.~Gr\"unbaum, \href{https://doi.org/10.1007/BF01193107}{\"Uber zwei Probleme bez\"uglich konvexer K\"orper von P. Erd\H{o}s und von V. L. Klee}, \emph{Math. Z.} \textbf{79} (1962), 95--99.
+\bibitem{petty} C.~M.~Petty, \href{https://doi.org/10.1090/S0002-9939-1971-0275294-8}{Equilateral sets in Minkowski spaces}, \emph{Proc. Amer. Math. Soc.} \textbf{29} (1971), 369--374.
+\bibitem{ap} N.~Alon and P.~Pudl\'ak, \href{https://doi.org/10.1007/s00039-003-0418-7}{Equilateral sets in $\ell_p^n$}, \emph{Geom. Funct. Anal.} \textbf{13} (2003), 467--482.
+\bibitem{bgh} S.~B\"orm, L.~Grasedyck and W.~Hackbusch, \href{https://doi.org/10.1016/S0955-7997(02)00152-2}{Introduction to hierarchical matrices with applications}, \emph{Eng. Anal. Bound. Elem.} \textbf{27} (2003), 405--422.
+\bibitem{sw} K.~J.~Swanepoel, \href{https://arxiv.org/abs/1702.00066v2}{Combinatorial distance geometry in normed spaces}, in \emph{New Trends in Intuitive Geometry}, Bolyai Soc. Math. Stud. \textbf{27}, Springer (2018), 407--458.
+\bibitem{gxz} H.-J.~Ge, Z.~Xu and Y.~Zhou, \href{https://arxiv.org/abs/2606.03987}{Kusner's conjecture: Exact values and linear bounds}, arXiv:2606.03987 (2026).
+\bibitem{swan25} K.~J.~Swanepoel, \href{https://hexagonmath.org/2612.02371v1}{Equilateral sets of order $d\log d$ in $\ell_1^d$}, Hexagon 2612.02371v1 (2026).
+\bibitem{lep} S.~Lepsveridze, \href{https://hexagonmath.org/2612.04059v1}{The growth of equilateral sets in finite-dimensional $\ell_p$ spaces}, Hexagon 2612.04059v1 (2026).
+\bibitem{products} A.~Tolmachev, \href{https://opencombgeo.github.io/reading/sharp-few-distance-product-spaces/}{Sharp growth of few-distance sets in sub-Euclidean products}, OpenCombGeo, 27 December 2026.
+\bibitem{old} A.~Tolmachev, \href{https://opencombgeo.github.io/reading/rounded-box-equilateral-bounds/}{Polynomial bounds for equilateral sets in rounded boxes}, OpenCombGeo, 27 December 2026.
+\end{thebibliography}
+\end{document}
