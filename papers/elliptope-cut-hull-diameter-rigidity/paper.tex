@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\C}{\mathcal C}
+\title{Diameters of elliptopes and cut hulls: rigidity and sharp inflation}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Diameters of elliptopes and cut hulls: rigidity and sharp inflation},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $\E(w)$ consist of real positive semidefinite matrices with a prescribed positive diagonal $w$. We determine its Frobenius diameter, show that every diametral pair consists of rank-one cut matrices, and prove a uniform square-root stability estimate for near-diametral pairs. For projections onto the edges of a graph, equality of elliptope and cut-hull diameters for every positive edge weighting holds exactly when the graph contains no odd cycle of length at least five. Equality also holds for complete multipartite graphs with product weights. In these exact cases all projected diameter endpoints are cuts, so the ordinary and fractional strict diameter partition problems reduce to a finite Cayley graph. Finally, over all graph projections the sharp ratio of squared elliptope to cut-hull diameters is
+$\max_{0\le\theta\le\pi}\pi(1-\cos\theta)^2/(4\theta)\approx1.05819447$,
+even for unweighted graphs. The ratio concerns a quadratic geometric functional, not the usual linear semidefinite relaxation of maximum cut.
+\end{abstract}
+\noindent\textbf{Keywords:} elliptope, cut polytope, diameter, correlation matrices, maximum cut, strict diameter partition.
+
+\section{Introduction}
+
+The elliptope is the convex body of real positive semidefinite matrices with unit diagonal. Its rank-one matrices are the cut matrices, whose convex hull is the usual cut polytope in correlation coordinates. Laurent and Poljak~\cite{laurentpoljak} studied the semidefinite relaxation and its facial geometry. The Euclidean diameter of the complete cut hull was determined by Poljak and Tuza~\cite{poljaktuza}, as recorded by Deza and Laurent~\cite[Proposition 31.7.5]{deza}; their calculation uses the cut obtained by multiplying two sign vectors. The graph projection and the analogous weighted cut formula are classical. Here we ask when the larger convex body has precisely the same diameter, and how its diameter endpoints are situated.
+
+The first result proves rigidity even with an arbitrary positive diagonal, where a dominant coordinate can prevent near-orthogonality of two rank-one vectors. The second relates the same geometric equality, now for every positive edge weighting, to the old class of line-perfect graphs. Maffray's block characterization~\cite{maffray,oxley} and the weakly bipartite odd-cycle polytope of Gr\"otschel and Pulleyblank~\cite{gp} are established graph and polyhedral results. We combine them with a sharp triangle diameter inequality to control every diameter endpoint, not just the value of the diameter.
+
+For graphs outside this exact class a diameter gap is possible. We determine its sharp universal value by applying the classical Goemans--Williamson hyperplane argument~\cite{gw} to a tensor Gram matrix. The lower bound uses the Gaussian cut bound of Borell~\cite{borell,mossel} and the spherical and Gaussian discretization methods of Feige and Schechtman~\cite{fs} and O'Donnell and Wu~\cite{ow}. The objective differs from the linear maximum-cut objective in those works. In particular we make no assertion about a new approximation algorithm or hardness constant.
+
+\section{Definitions and main results}\label{main-result}
+
+Let $n\ge2$, let $w=(w_1,\ldots,w_n)$ have positive entries, and write
+\[
+ W=\sum_{i=1}^n w_i,\qquad
+ \rho=\min_{s\in\{-1,1\}^n}\left|\sum_{i=1}^n w_i s_i\right|.
+\]
+Let $\E(w)$ be the set of real symmetric positive semidefinite matrices with diagonal $w$. Let $\C(w)$ be the convex hull of $zz^T$ for $z_i=\sqrt{w_i}s_i$, $s_i\in\{-1,1\}$. Distances here are ordinary full-matrix Frobenius distances, thus counting each off-diagonal entry twice.
+
+\begin{theorem}\label{th:full}
+We have
+\begin{equation}\label{eq:full}
+ \diam\E(w)^2=\diam\C(w)^2=2(W^2-\rho^2).
+\end{equation}
+Every diametral pair of $\E(w)$ consists of rank-one cut matrices whose relative sign pattern attains $\rho$. For any $A,B\in\E(w)$, put $\varepsilon=2(W^2-\rho^2)-\|A-B\|_F^2$. There are cut matrices $A',B'$ such that
+\begin{equation}\label{eq:stability}
+ \max(\|A-A'\|_F,\|B-B'\|_F)\le3\sqrt{5\varepsilon}.
+\end{equation}
+\end{theorem}
+
+For a finite simple graph $G=(V,E)$ with at least one edge, let $\E(G)$ denote the projection of the unit-diagonal elliptope onto the unordered edge coordinates. Its cut hull $\C(G)$ is the convex hull of vectors $c(s)$, where $c(s)_{ij}=s_i s_j$, $ij\in E$, and $s\in\{-1,1\}^{V}$. Give the edges positive weights $q_e$, and use the squared norm $\|x\|_q^2=\sum_{e\in E}q_e x_e^2$. Write $\MC(G,q)$ for the maximum cut weight. In both bodies the diameter is taken in this same norm. Convexification preserves diameter, and the difference of two cut vectors has square four on exactly the cut edges defined by their relative signs. Thus
+\begin{equation}\label{eq:cut}
+ \diam\C(G)^2=4\MC(G,q).
+\end{equation}
+
+\begin{theorem}\label{th:graph}
+(1) If $G$ is complete multipartite with at least two nonempty parts, and $q_{ij}=w_iw_j$ on edges, put $W_b=\sum_{i\text{ in part }b}w_i$, $W=\sum_b W_b$, and $\rho_P=\min_{s_b=\pm1}|\sum_bW_b s_b|$. Then
+\[
+ \diam\E(G)^2=\diam\C(G)^2=W^2-\rho_P^2.
+\]
+Every diameter endpoint is a projected cut matrix and every full correlation-matrix lift of it is rank one.
+
+\noindent (2) An arbitrary $G$ satisfies $\diam\E(G)=\diam\C(G)$ for every strictly positive weighting $q$ if and only if $G$ has no odd simple cycle of length at least five. In this case every diameter endpoint is a projected cut matrix. If $G$ is connected, every full lift is rank one.
+\end{theorem}
+
+In (2) the excluded cycle need not be induced. For graphs containing such a cycle we assert a gap for some weighting, not necessarily every weighting, as part (1) illustrates. Even in part (1) we do not assert that every maximizing labeling is constant within each part.
+
+Define the ordinary strict own-diameter partition number of a compact metric space of positive diameter $D$ as the least number of sets of diameter less than $D$ covering it. This is equivalent to partitioning, by disjointification. Define the fractional version by the infimum of total nonnegative weight of finite weighted covers by sets of diameter less than $D$, requiring total weight at least one at every point.
+
+\begin{corollary}\label{cor:cover}
+In each exact case in Theorems~\ref{th:full} and \ref{th:graph}, both numbers for the elliptope equal those of the cut hull and respectively the chromatic and fractional chromatic numbers of the finite graph on cut matrices, adjacent when their distance is the diameter. This is a Cayley graph on the relative sign group. In the full diagonal case, outside finitely many proper hyperplanes of positive diagonals $w$, both numbers equal two.
+\end{corollary}
+
+\begin{theorem}\label{th:ratio}
+The sharp universal squared diameter ratio over finite simple graphs with an edge and strictly positive edge weights is
+\begin{equation}\label{eq:gamma}
+ \sup_{G,q}\frac{\diam\E(G)^2}{\diam\C(G)^2}
+ =\gamma:=\max_{0\le\theta\le\pi}\frac{\pi(1-\cos\theta)^2}{4\theta}.
+\end{equation}
+The quotient at zero is defined by continuity. The unique maximizing angle $\theta_*\in(\pi/2,\pi)$ solves $\tan(\theta_*/2)=2\theta_*$. The same supremum holds when all edge weights are one.
+\end{theorem}
+
+The approximate values $\theta_*\approx2.78649815$ and $\gamma\approx1.05819447$ only describe the exact formula. The theorem does not assert attainment by a finite graph.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/elliptope-gap.pdf}
+\caption{The scalar function determining the sharp squared inflation, and the five-cycle witness for a strictly larger elliptope diameter. The indicated angular step between consecutive Gram vectors is $4\pi/5$.}
+\label{fig:gap}
+\end{figure}
+
+\section{Full weighted elliptope}
+
+The body $\E(w)$ is compact, since it is closed and $|A_{ij}|\le\sqrt{w_iw_j}$ by the positive semidefinite two-by-two minors. Cut matrices have squared distances $\|xx^T-yy^T\|_F^2=2W^2-2(x\cdot y)^2$; all relative sign patterns occur. This proves attainment of the right-hand side of~\eqref{eq:full} within $\C(w)$.
+
+Consider arbitrary $A,B\in\E(w)$, and set
+\[
+ \Delta=2W^2-\|A-B\|_F^2
+  =(W^2-\tr A^2)+(W^2-\tr B^2)+2\tr AB.
+\]
+Choose top-eigenvector decompositions $A=xx^T+R$, $B=yy^T+S$ with $R,S$ positive semidefinite, $a=\tr R=W-\lambda_{\max}(A)$ and $b=\tr S=W-\lambda_{\max}(B)$. The vectors include the square roots of their eigenvalues. Write $s=a+b$. The trace products of positive semidefinite matrices are nonnegative. Every eigenvalue of $A$ is at most $W-a$, so $\tr A^2\le W(W-a)$; also $\tr A^2\le(W-a)^2+a^2$. The same holds for $B$. Therefore
+\begin{equation}\label{eq:spectral}
+ \Delta\ge Ws,\qquad
+ \Delta\ge2a(W-a)+2b(W-b)+2(x\cdot y)^2 .
+\end{equation}
+
+Write $r_i=R_{ii}$ and $t_i=S_{ii}$. Then $x_i^2=w_i-r_i$ and $y_i^2=w_i-t_i$. Choose signs of $x_i,y_i$ arbitrarily at zero, and retain them in $x_i',y_i'$ of absolute value $\sqrt{w_i}$. For $0\le u,v\le1$, we have $\sqrt{1-u}\sqrt{1-v}\ge(1-u)(1-v)\ge1-u-v$. Hence
+\[
+ 0\le w_i-|x_i y_i|\le r_i+t_i,\qquad
+ |x\cdot y|\ge|x'\cdot y'|-s\ge\rho-s.
+\]
+
+\subsection{The balanced spectral estimate}
+
+Suppose first $\rho\le2W/5$. If $s\le\rho$, then~\eqref{eq:spectral} gives
+\[
+ \varepsilon=\Delta-2\rho^2
+ \ge2a(W-a)+2b(W-b)+2(\rho-s)^2-2\rho^2
+ =2(W-2\rho)s+4ab.
+\]
+If $s>\rho$, the first bound of~\eqref{eq:spectral} gives $\varepsilon\ge Ws-2\rho^2\ge(W-2\rho)s$. In either case
+\begin{equation}\label{eq:resid}
+ \varepsilon\ge(W-2\rho)s\ge Ws/5.
+\end{equation}
+This proves the upper diameter bound in this regime. Equality forces $a=b=0$.
+
+For stability, $\|x-x'\|_2^2\le a$, because $(\sqrt w-\sqrt{w-r})^2\le r$ for $0\le r\le w$. Let $A'=x'x'^T$. The residual norm is at most $a$, and writing the rank-one difference as two outer products gives
+\[
+ \|A-A'\|_F\le a+2\sqrt{Wa}\le3\sqrt{Wa}\le3\sqrt{5\varepsilon}.
+\]
+The same argument applies to $B$.
+
+\subsection{A dominant coordinate}
+
+If $\rho>2W/5$, some weight exceeds $7W/10$. Indeed, a weight in $[3W/10,7W/10]$ would give discrepancy at most $2W/5$. If every weight is smaller than $3W/10$, take a first partial sum reaching $3W/10$; it is less than $6W/10$ and again gives such a discrepancy. Relabel the dominant weight as $w_1$. Set $S_0=\sum_{i>1}w_i$. Then $\rho=w_1-S_0$ and $w_1-2S_0>W/10$.
+
+Represent $A_{ij}=\sqrt{w_iw_j}\langle u_i,u_j\rangle$ and $B_{ij}=\sqrt{w_iw_j}\langle v_i,v_j\rangle$ by unit Gram vectors, not necessarily in the same space. For $i>1$ put
+\[
+ d_i=|\langle u_1,u_i\rangle-\langle v_1,v_i\rangle|,
+ \quad L_i=4-d_i^2,\quad e_i=2-d_i .
+\]
+Choose $s_i=\pm1$ so that multiplication by $s_i$ makes the signed difference nonnegative. Replace $u_i$ by $u_i'=s_i u_i$ and $v_i$ by $v_i'=-s_i v_i$, keeping both anchor vectors. Then
+\[
+ (1-\langle u_1,u_i'\rangle)+(1-\langle v_1,v_i'\rangle)=e_i.
+\]
+For $i,j>1$ the absolute difference of their two correlations is unchanged. For the adjusted vectors it is at most
+\[
+ \max(1-\langle u_i',u_j'\rangle,1-\langle v_i',v_j'\rangle)
+ \le2(e_i+e_j),
+\]
+by applying the squared triangle inequality through the respective anchor, using $1-\langle u,u'\rangle=\|u-u'\|_2^2/2$. This absolute difference is also at most two, so its square is at most $4(e_i+e_j)\le2(L_i+L_j)$.
+
+Summing the unordered squared differences of weighted correlations yields an upper bound
+\begin{align*}
+ &\sum_{i>1}w_1w_i(4-L_i)
+     +2\sum_{1<i<j} w_iw_j(L_i+L_j)\\
+ &\le4w_1S_0-(w_1-2S_0)\sum_{i>1}w_i L_i.
+\end{align*}
+The full Frobenius square has factor two, and $2(W^2-\rho^2)=8w_1S_0$. Consequently
+\begin{equation}\label{eq:dominant}
+ \varepsilon\ge2(w_1-2S_0)\sum_{i>1}w_i L_i\ge0.
+\end{equation}
+At equality all $L_i=0$. Thus $d_i=2$ for every $i>1$, and all adjusted vectors coincide with their anchors. In particular both matrices are rank one.
+
+For stability let $X,Y$ have columns $\sqrt{w_i}u_i,\sqrt{w_i}v_i$. Let $X'$ have corresponding columns $\sqrt{w_1}u_1,\sqrt{w_i}s_i u_1$ for $i>1$, and define $Y'$ using $v_1,-s_i$. Then $A'=X'^TX'$ and $B'=Y'^TY'$ are cuts and
+\[
+ \|X-X'\|_F^2+\|Y-Y'\|_F^2
+ =2\sum_{i>1}w_ie_i\le\sum_{i>1}w_iL_i\le5\varepsilon/W.
+\]
+All four column matrices have Frobenius norm $\sqrt W$. By submultiplicativity of Frobenius norm,
+\[
+ \|A-A'\|_F\le2\sqrt W\,\|X-X'\|_F\le2\sqrt{5\varepsilon},
+\]
+and similarly for $B$. The two regimes prove Theorem~\ref{th:full}, including the relative-sign criterion since a rank-one matrix with positive diagonal is a cut matrix. The cuts in~\eqref{eq:stability} need not themselves form an exactly diametral pair for arbitrary $\varepsilon$. For fixed $w$, sufficiently small $\varepsilon$ does guarantee this by the finiteness of possible cut-pair distances; no uniform separation of those distances in $w$ is asserted.
+
+\section{Graph projections and exactness for every weighting}
+
+\subsection{Complete multipartite projections}
+
+Take arbitrary lifts $U,V$ of a projected pair to full correlation matrices. Choose a representative vertex independently from each part $b$, with probability $w_i/W_b$. On the restricted correlation matrices use the prescribed diagonal $W_b$, by multiplying their entries by $\sqrt{W_bW_c}$. The expected value of half their squared Frobenius difference is exactly
+\[
+ \sum_{ij\in E}w_iw_j(U_{ij}-V_{ij})^2 .
+\]
+Theorem~\ref{th:full} bounds this expectation by $W^2-\rho_P^2$. Equality is attained by the all-ones correlation matrix and a cut matrix with optimizing signs constant within parts. If full lifted matrices attain equality, every representative tuple has equality, since all choices have positive probability. Theorem~\ref{th:full} then implies that every cross-part correlation of both lifts is $\pm1$. In a connected graph, any unit Gram vectors with all edge inner products equal to $\pm1$ are collinear by path propagation. Therefore both full lifts are cuts. This proves Theorem~\ref{th:graph}(1).
+
+\subsection{The obstruction from odd cycles}
+
+Let $U,V$ again be arbitrary correlation-matrix lifts. Put
+\begin{equation}\label{eq:z}
+ z_{ij}=(U_{ij}-V_{ij})^2/4\quad(ij\in E).
+\end{equation}
+These coordinates belong to $[0,1]$. On every triangle Theorem~\ref{th:full} with three unit diagonal entries gives
+\begin{equation}\label{eq:tri}
+ \sum_{e\text{ in the triangle}}z_e\le2.
+\end{equation}
+If equality holds, both corresponding three-by-three restrictions are cut matrices.
+
+Suppose $G$ has no odd simple cycle of length at least five. The established block classification for such graphs is due to Maffray~\cite[Theorem 2]{maffray}; see also Oxley and Wetzler~\cite[Theorem 1.1]{oxley}. Each nonbipartite two-connected block is $K_4$ or a collection of triangles sharing one edge. To see the classification directly, choose a triangle $abc$ in the block. Each outside vertex belongs to a path between distinct triangle vertices with all internal vertices outside the triangle, by two disjoint paths from the vertex to the triangle. If its length is $L$, the one- and two-edge routes along the triangle produce cycles of lengths $L+1,L+2$; the odd one must be three. Thus $L=2$, and the outside vertex is adjacent to at least two triangle vertices. If some outside vertex is adjacent to all three, there is a $K_4$. Any further vertex adjacent to two of $a,b,c$ yields a five-cycle using the length-three route in this $K_4$. Otherwise every outside vertex has exactly two triangle neighbors. Two different pairs, for instance $a,b$ and $a,c$ for $v,w$, give a five-cycle $b,v,a,w,c,b$. Two adjacent outside vertices with the same pair $a,b$ give the cycle $v,w,a,c,b,v$. Hence all outside vertices share the same two neighbors and are independent. This gives the triangular book, with the triangle itself allowed as a single page.
+
+Let $P_G$ be the polytope defined by the box constraints and~\eqref{eq:tri}. The old odd-cycle polytope theorem of Gr\"otschel and Pulleyblank~\cite{gp} gives integrality in the appropriate weakly bipartite setting: the box and all odd-cycle upper inequalities describe the convex hull of bipartite subgraphs in particular for bipartite and planar graphs. Here odd cycles are only triangles, and the nonbipartite blocks are planar. We give the short specialized LP argument as well.
+
+Every cut indicator belongs to $P_G$. On a bipartite block the all-one vector is a cut and optimal. On a triangular book set $y_e=1-z_e$; each page $p$ has constraint $y_{ab}+y_{ap}+y_{bp}\ge1$. With fixed spine value $y_{ab}=t$, minimizing $\sum_e q_e y_e$ costs $tq_{ab}+\sum_p(1-t)\min(q_{ap},q_{bp})$. Its minimum for $t\in[0,1]$ is attained at an endpoint, by integral choices for all page variables. The edges of $y=0$ have no triangle, and no longer odd cycle is available. They form a bipartite graph, whose cut includes all such edges. Thus the maximum over $P_G$ is at most the maximum cut weight in this block.
+
+For a $K_4$ block take the dual $K_4$ on its four triangles, each original edge corresponding to the pair of triangles containing it. The constraints on $y$ become the bounded fractional edge-cover constraints: $y_e\in[0,1]$ and $\sum_{e\ni v}y_e\ge1$ at every dual vertex. All extreme points are integral. Indeed, the incidence columns of the strictly fractional edges, restricted to tight vertices, must be independent; otherwise a small two-sided perturbation preserves every tight constraint and avoids all slack constraints. In a connected component of fractional edges on $n_0$ vertices, let $e_0$ be its edge count and $t_0$ its tight vertex count. Then $e_0\le t_0$. Each tight vertex incident to a fractional edge has at least two fractional edges, since it can have no incident edge of value one. Other vertices have at least one fractional edge. Thus $2e_0\ge n_0+t_0$, forcing $t_0=e_0=n_0$ and all degrees two. The component is a cycle. An even cycle admits alternating dependence. An odd cycle in $K_4$ must be a triangle, with all fractional values $1/2$. Its three vertices are tight, so edges from the fourth vertex to them have value zero, contradicting the covering constraint at the fourth vertex. Therefore there are no fractional edges at an extreme point. Minimizing at an integral extreme point gives a triangle cover, whose deletion leaves a bipartite graph and again an upper bound by maximum cut.
+
+The objective separates over blocks, as every triangle lies in a single block. Maximum cuts can be combined by successively flipping their sign colorings to agree at cut vertices along the block-cut forest. Therefore
+\begin{equation}\label{eq:lp}
+ \max_{z\in P_G}\sum_{e\in E}q_ez_e=\MC(G,q).
+\end{equation}
+Equations~\eqref{eq:z}--\eqref{eq:lp} prove equality of diameters. In particular, if $U,V$ lift a diametral pair, $z$ maximizes this linear objective. If $z_e<1$ and no triangle constraint through $e$ were tight, increasing $z_e$ slightly would improve the objective, since $q_e>0$. Thus every edge either has $z_e=1$, in which case $U_e,V_e$ are necessarily $\pm1$, or lies in a tight triangle, in which case Theorem~\ref{th:full} gives the same conclusion. Both projected vectors are cuts by propagation in each component. For connected $G$ the full lifts are rank one.
+
+Conversely, let $G$ contain an odd simple cycle of length $m\ge5$. On its vertices choose the all-ones correlation matrix $U$ and a planar Gram matrix $V$ of unit vectors at successive angular steps $\pi-\pi/m$. This planar step is the classical odd-cycle witness used for the linear SDP gap~\cite[Section 2]{fs}. The cycle closes since $m$ is odd; on cycle edges the correlation in $V$ is $-\cos(\pi/m)$. With unit weights on the cycle the projected squared distance is
+\[
+ m(1+\cos(\pi/m))^2\ge4m-2\pi^2/m>4(m-1).
+\]
+We used $\cos x\ge1-x^2/2$ and $\pi^2<10$. The cycle cut hull has diameter square $4(m-1)$. Extend the Gram vectors arbitrarily to the other vertices, and weight all other edges by a common small positive $\eta$ if any. The cut optimum is at most $m-1+\eta|E\setminus E(C_m)|$. Choosing $\eta$ sufficiently small preserves strict inequality of the squared diameters. This proves Theorem~\ref{th:graph}(2).
+
+\section{Diameter graphs and compact strict covers}
+
+We use an elementary finite-endpoint principle. Let $K$ be compact with diameter $D>0$, and suppose every diameter pair consists of points of a finite subset $P\subset K$. Let $H$ be the graph on $P$ with edges exactly at distance $D$. Restricting a strict cover to $P$ gives a coloring or fractional coloring of $H$, as appropriate.
+
+For the converse, choose $r>0$ with $2r$ less than all the positive gaps $D-d(p,p')$ for nonadjacent pairs $p,p'\in P$, including identical points. For each independent subset $I\subset P$ the union $C_I$ of the closed $r$-balls in $K$ about points of $I$ has diameter less than $D$. The compact remainder $R=\{x\in K:d(x,P)\ge r\}$ is disjoint from $P$. If nonempty it satisfies $\max_{x\in R,y\in K}d(x,y)<D$, by compactness and the endpoint hypothesis. Thus $R\cup C_I$ still has strictly smaller diameter. A coloring of $H$ supplies such a cover; and a finite fractional coloring supplies a feasible weighted cover of $K$, since every point near $p\in P$ receives at least its label's total weight, and each point of $R$ receives the whole weight. Hence both cover numbers equal the graph invariants. The same applies to the intermediate convex hull of $P$.
+
+Take $P$ to be the finite set of distinct cut matrices in Theorems~\ref{th:full} and \ref{th:graph}. The graph is Cayley on their elementary abelian sign group: the entrywise product of sign labels of two cuts defines their relative cut, and~\eqref{eq:cut} shows that adjacency is exactly maximization of the cut weight. For the full matrices the group is $\{-1,1\}^n$ modulo global sign; for edge projections its kernel consists of signs constant on each connected component. In the full case $\rho$ is attained by only one sign class outside the finite union of proper hyperplanes $(\sigma\pm\tau)\cdot w=0$ for inequivalent sign classes. The minimizing class is not the identity since positive weights with $n\ge2$ admit a nonconstant sign pattern with discrepancy less than $W$. Therefore the Cayley graph is a perfect matching, so both numbers equal two. This proves Corollary~\ref{cor:cover}. In other cases the reduction is exact, with no general evaluation of the resulting chromatic numbers.
+
+\section{Sharp universal inflation}
+
+\subsection{Upper bound by tensor rounding}
+
+For $a,b\in[-1,1]$ we have $|a-b|\le1-ab$, since
+\[
+ (1-ab)^2-(a-b)^2=(1-a^2)(1-b^2)\ge0
+\]
+and $1-ab\ge0$. For any full correlation pair $U,V$, choose unit Gram vectors $u_i,v_i$ and unit tensor vectors $t_i=u_i\otimes v_i$. Their edge inner products are $c_{ij}=U_{ij}V_{ij}$. Let $\theta_{ij}=\arccos(c_{ij})$. A random hyperplane through the origin cuts the tensor vectors' edge with probability $\theta_{ij}/\pi$, by rotational symmetry in their two-dimensional span~\cite{gw}. Consequently
+\begin{equation}\label{eq:round}
+ \frac{(U_{ij}-V_{ij})^2}{4}
+ \le\frac{(1-\cos\theta_{ij})^2}{4}
+ \le\gamma\frac{\theta_{ij}}{\pi}.
+\end{equation}
+Summing with weights and bounding expected cut weight by $\MC(G,q)$ proves the required upper bound, by~\eqref{eq:cut}. In fact the first inequality shows directly that the maximal squared projected difference can be written as $\max_{T\in\E(G)}\sum_e q_e(1-T_e)^2$: the product of two correlation matrices entrywise is a correlation matrix by the tensor realization, and the reverse bound follows by pairing any such $T$ with the all-ones matrix.
+
+For $f(\theta)=\pi(1-\cos\theta)^2/(4\theta)$, we have $f(0)=0$ and $f(\pi)=1$. On $(0,\pi)$ its logarithmic derivative is $2\cot(\theta/2)-1/\theta$. The function $\tan x/x$ increases strictly from one to infinity on $(0,\pi/2)$, because $(x\sec^2 x-\tan x)'=2x\sec^2 x\tan x>0$. Thus $\tan(\theta/2)=2\theta$ has exactly one positive root. The derivative of $\log f$ is positive at $\pi/2$ and negative near $\pi$, so this is the unique maximizing angle asserted in Theorem~\ref{th:ratio}.
+
+\subsection{A matching Gaussian construction}
+
+Fix $\theta\in(\pi/2,\pi)$ and set $r=\cos\theta\in(-1,0)$. Let $X,Y$ be standard Gaussian vectors in $\R^d$ whose coordinate pairs have correlation $r$, independent across coordinates. Borell's inequality~\cite{borell}, as stated in Mossel and Neeman~\cite[Theorem 1.1]{mossel} for negative correlation, gives, for any measurable $A$ of Gaussian measure $p\in(0,1)$, with $t=\Phi^{-1}(p)$,
+\[
+ \Pr(X,Y\in A)\ge\Phi_r(t,t).
+\]
+Here $\Phi$ is the standard normal distribution function, and $\Phi_r$ the bivariate standard normal distribution function with correlation $r$. Hence the probability of exactly one vector in $A$ is at most $g(t)=2[\Phi(t)-\Phi_r(t,t)]$. Differentiating along the diagonal yields
+\[
+ g'(t)=2\phi(t)\left[1-2\Phi\left(\frac{(1-r)t}{\sqrt{1-r^2}}\right)\right].
+\]
+Indeed each partial derivative of the bivariate distribution function on the diagonal is $\phi(t)\Phi((1-r)t/\sqrt{1-r^2})$. It follows that $g$ increases up to $t=0$ and decreases thereafter, and $g(0)=\theta/\pi$ by the Gaussian sign formula. For $p=0,1$ the cut probability is zero. Thus every measurable Gaussian cut has probability at most $\theta/\pi$, in every dimension.
+
+The following finite discretization is the standard Gaussian graph method of O'Donnell and Wu~\cite[Proposition 4.1 and Theorems 4.3--4.4]{ow}; see also the spherical construction of Feige and Schechtman~\cite[Sections 2--3]{fs}. Normalize $X,Y$ to unit vectors $P=X/\|X\|_2$ and $Q=Y/\|Y\|_2$. Their scalar product tends to $r$ in probability as $d\to\infty$, by the weak law applied to averages of $X_iY_i,X_i^2,Y_i^2$. Boundedness gives convergence of expectations of continuous functions of the scalar product.
+
+For $0<\eta<1$, partition the sphere into finitely many measurable cells of diameter at most $\eta$ using a finite net with ordered ties. Discard cells of measure zero and choose a unit representative $t_i$ from every remaining cell $S_i$. Form a finite graph with weights
+\[
+ q_{ij}=\Pr(P\in S_i,Q\in S_j)+\Pr(P\in S_j,Q\in S_i),
+ \qquad i<j.
+\]
+These weights are strictly positive, since their Gaussian cones have positive marginal measure and the joint Gaussian density is everywhere positive. Every finite graph cut is a Gaussian cut on the preimage of a union of cells. Hence $\MC(G,q)\le\theta/\pi$. Ignore loops. Pair the all-ones correlation matrix with the Gram matrix of the representatives. Then
+\[
+ \frac14\sum_{i<j}q_{ij}(1-\langle t_i,t_j\rangle)^2
+ =\mathbb E\left[\frac{(1-\langle t(P),t(Q)\rangle)^2}{4}\right],
+\]
+where $t(P)$ and $t(Q)$ are representatives of the cells. Same-cell terms vanish. Replacing the representatives by $P,Q$ changes the scalar product by at most $2\eta$; the function $(1-c)^2/4$ is one-Lipschitz on $[-1,1]$. Thus the displayed expectation tends to $(1-r)^2/4$ along $d\to\infty$, $\eta\to0$. Division by $\MC(G,q)$ proves that the ratio of squared diameters has supremum at least $f(\theta)$. Taking $\theta=\theta_*$ proves sharpness.
+
+\subsection{Removal of weights}
+
+For a fixed finite weighted example rescale all weights into $[0,1]$, without changing the ratio. Replace each vertex by $M$ copies, independently joining every possible inter-group pair over an original edge with its weight as probability, and introducing no within-group edges. If a cut of the copies has fractions $p_i$ in one side in each group, its expected size is $M^2$ times the expected original weighted cut from independently choosing sides with these probabilities. This expectation is at most $M^2\MC(G,q)$. For every fixed $\delta>0$, Hoeffding's inequality and a union bound over the $2^{NM}$ cuts, where $N=|V|$, show that with probability tending to one as $M\to\infty$, all cuts have size at most $M^2(\MC(G,q)+\delta)$. The individual tail bound decays as $\exp(-c_N\delta^2 M^2)$.
+
+Reuse each of the original Gram vectors on all the copies of its vertex; a Gram representation permits repeated vectors. The squared-difference objective divided by four is now a sum of independent Bernoulli variables with coefficients in $[0,1]$, with expectation $M^2$ times the original objective $Z$. With probability tending to one it is at least $M^2(Z-\delta)$ by the same concentration bound. A simultaneous realization has unweighted squared diameter ratio at least $(Z-\delta)/(\MC(G,q)+\delta)$. Letting $\delta\to0$ and then using the weighted sharp examples proves the unweighted assertion. This routine discretization of weights is also used for the linear relaxation by O'Donnell and Wu~\cite[Appendix B]{ow}; no new random graph principle is claimed. Theorem~\ref{th:ratio} is proved.
+
+\section{Scope}
+
+The full diagonal result concerns fixed-diagonal real positive semidefinite slices with the Frobenius metric. The graph theorem concerns every positive weighting in its cycle characterization, and additionally product weights on complete multipartite graphs. The strict diameter covering reduction uses the finiteness of all diameter endpoints and is not an ambient Borsuk-number statement. The sharp ratio is a supremum of quadratic body diameters, not the classical ratio for the linear MAX CUT relaxation. The proof uses the classical cut identity, graph block structure, weakly bipartite LP, hyperplane rounding and Gaussian discretization; the new claims are the diameter equalities, endpoint rigidity, uniform stability and sharp quadratic ratio.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{laurentpoljak}
+M. Laurent and S. Poljak, \href{https://doi.org/10.1016/0024-3795(95)00271-R}{On a positive semidefinite relaxation of the cut polytope}, Linear Algebra Appl. 223--224 (1995), 439--461.
+\bibitem{poljaktuza}
+S. Poljak and Z. Tuza, \href{https://doi.org/10.1090/dimacs/020/04}{Maximum cuts and largest bipartite subgraphs}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. 20 (1995), 181--244.
+\bibitem{deza}
+M. M. Deza and M. Laurent, \href{https://doi.org/10.1007/978-3-642-04295-9}{Geometry of Cuts and Metrics}, Springer, 1997, Sections 31.3.7 and 31.7.
+\bibitem{maffray}
+F. Maffray, \href{https://doi.org/10.1016/0095-8956(92)90028-V}{Kernels in perfect line-graphs}, J. Combin. Theory Ser. B 55 (1992), 1--8.
+\bibitem{oxley}
+J. Oxley and K. Wetzler, \href{https://www.math.lsu.edu/~oxley/oddcircuits_6.pdf}{The binary matroids whose only odd circuits are triangles}, Adv. Appl. Math. 76 (2016), 34--38 (author version, Theorem 1.1).
+\bibitem{gp}
+M. Gr\"otschel and W. R. Pulleyblank, \href{https://www.zib.de/userpage/groetschel/pubnew/paper/groetschelpulleyblank1981b.pdf}{Weakly bipartite graphs and the Max-cut problem}, Oper. Res. Lett. 1 (1981), 23--27.
+\bibitem{gw}
+M. X. Goemans and D. P. Williamson, \href{https://www-math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf}{Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming}, J. ACM 42 (1995), 1115--1145.
+\bibitem{fs}
+U. Feige and G. Schechtman, \href{https://doi.org/10.1002/rsa.10036}{On the optimality of the random hyperplane rounding technique for MAX CUT}, Random Structures Algorithms 20 (2002), 403--440.
+\bibitem{borell}
+C. Borell, \href{https://doi.org/10.1007/BF00532234}{Geometric bounds on the Ornstein--Uhlenbeck velocity process}, Z. Wahrscheinlichkeitstheorie verw. Gebiete 70 (1985), 1--13.
+\bibitem{mossel}
+E. Mossel and J. Neeman, \href{https://doi.org/10.4171/JEMS/507}{Robust optimality of Gaussian noise stability}, J. Eur. Math. Soc. 17 (2015), 433--482.
+\bibitem{ow}
+R. O'Donnell and Y. Wu, \href{https://www.cs.cmu.edu/~odonnell/papers/optimal-max-cut.pdf}{An optimal SDP algorithm for Max-Cut, and equally optimal Long Code tests}, Proc. 40th ACM Symp. Theory Comput., 2008, 335--344 (full author version).
+\end{thebibliography}
+\end{document}
