@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Star-forest extensions of prescribed geometric matchings},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Star-forest extensions of prescribed geometric matchings}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $M$ be a perfect matching of $2k$ planar points in general position. We characterize when their complete geometric graph admits a decomposition into $M$ and $k$ plane star forests, answering a question of Anti\'c, Gli\v{s}i\'c and Milivoj\v{c}evi\'c. For $k\geq3$, planarity of the two stars associated with each matching edge is equivalent to an ideal condition in a two-coordinate order. A complementary allocation rule couples these ideals, giving an exact implication criterion and an $O(k^2\log(2k))$ time algorithm for deciding and constructing an extension. We also characterize the possible allocations when the convex hull has $k+1$ vertices. Their cross-arc incidences form a monotone binary matrix after suitable reversals, giving a binomial bound on their number and a necessary nesting condition when the hull-hull matching segment is a hull side.
+\end{abstract}
+
+\section{Introduction}
+
+A geometric graph on a planar point set in general position has straight-line edges. A plane star forest is a noncrossing subgraph whose components are stars. An isolated vertex and a single edge may also be viewed as stars. We consider decompositions, so each edge of the complete geometric graph must belong to exactly one forest.
+
+Pach, Saghafian and Schnider \cite{pss} proved that $n-1$ plane star forests are required for $n$ points in convex position. Their proposed lower bound of $\lceil3n/4\rceil$ for arbitrary configurations was disproved by Anti\'c, Gli\v{s}i\'c and Milivoj\v{c}evi\'c \cite{agm}, who constructed configurations with optimal decompositions. For an even number of vertices, they established the abstract broken-double-star structure of a decomposition into $n/2+1$ star forests (Theorem 1 of \cite{agm}; its proof starts at $n=6$). The structure consists of a perfect matching and forests of two edge-balanced stars with centers at the endpoints of the matching edges.
+
+An arrangement of matching segments is called \emph{SF-extendable} if some such plane decomposition contains the specified matching. Anti\'c, Gli\v{s}i\'c and Milivoj\v{c}evi\'c asked for sufficient conditions for SF-extendability \cite[Section 5, Question 2]{agm}. Their necessary pairwise-stabbing condition is not sufficient. Their computational study enumerated decompositions on six and eight points \cite[Section 4]{agm}, with code in \cite{agmcode}; SAT solvers were suggested for their further convex-hull questions. We give an exact criterion for the prescribed arrangement, together with a near-quadratic construction. For arrangements with the maximal possible convex-hull size, the criterion has additional structural consequences.
+
+Let $P$ consist of $2k$ distinct points in general position (no three collinear), and fix a perfect matching
+\[
+ M=\{P_i:1\leq i\leq k\},\qquad P_i=\{a_i,b_i\}.
+\]
+The endpoints are labeled arbitrarily. We identify a matching pair with its straight-line edge.
+
+For each $i$, apply a planar similarity taking $a_i$ to $(0,0)$ and $b_i$ to $(1,0)$. Treat the two open half-planes of this line separately, reflecting the lower half-plane for the following coordinates. If $q=(x,y)$ with $y>0$, set
+\begin{equation}\label{eq:coordinates}
+ U_i(q)=\frac{x}{y},\qquad V_i(q)=\frac{x-1}{y}.
+\end{equation}
+In each half-plane separately put $p\prec_i q$ if $U_i(p)<U_i(q)$ and $V_i(p)<V_i(q)$. A downset is a subset containing $p$ whenever it contains $q$ and $p\prec_i q$.
+
+\newpage
+\begin{theorem}\label{th:main}
+Suppose $k\geq3$. The following three conditions are equivalent.
+\begin{enumerate}
+\item $M$ is SF-extendable.
+\item $M$ is plane, and for each $i$ there is a subset $A_i\subset P\setminus P_i$ which contains exactly one endpoint of every other matching edge, is a downset for $\prec_i$ on each of the two open half-planes, and satisfies
+$ a_j\in A_i$ if and only if $a_i\notin A_j$ for $i\ne j$.
+\item $M$ is plane, and the geometric implication graph defined below has no literal mutually reachable with its opposite.
+\end{enumerate}
+The criterion can be tested, and an extension or a negative certificate constructed, in $O(k^2\log(2k))$ time and space in the real-RAM model. A negative certificate is either a crossing pair of matching edges or a pair of simple geometric implication paths from a literal to its opposite and back, each of length at most $k(k-1)-1$. For rational inputs all comparisons can be made with exact rational arithmetic.
+\end{theorem}
+
+The graph in condition 3 has two literals $X_{ij},\overline{X}_{ij}$ for each $i<j$. The flag $L(i,p)$ indicates $p\in A_i$ and is represented as follows:
+\begin{equation}\label{eq:literals}
+\begin{aligned}
+ L(i,a_j)&=X_{ij}, & L(i,b_j)&=\overline{X}_{ij},\\
+ L(j,a_i)&=\overline{X}_{ij}, & L(j,b_i)&=X_{ij}.
+\end{aligned}
+\end{equation}
+For each $p\prec_i q$, insert the implication $L(i,q)\to L(i,p)$ and the opposite reversed implication $\overline{L(i,p)}\to\overline{L(i,q)}$. The overline denotes the designated opposite, not a new vertex. Thus every arc comes from one geometric comparison or its contrapositive.
+
+The small case $k=2$ has a different elementary answer: $M$ is extendable if and only if $M$ is plane. For $k=1$ the matching alone suffices if unused forest classes are allowed.
+
+Let $h$ denote the number of hull vertices. For $k\geq3$, the old bound $h\leq k+1$ for an extendable arrangement is Observation 6 of \cite{agm}. In the case $h=k+1$, there is exactly one matching edge $AB$ joining two hull vertices. All other pairs consist of a hull vertex $a$ and its interior mate, denoted $b_a$. Write $F_0$ for the forest centered at $A,B$, and $F_a$ for the forest with centers $a,b_a$. Let $U=(u_1,\ldots,u_r)$ and $L=(l_1,\ldots,l_s)$ be the two boundary arcs from $A$ to $B$, excluding the endpoints. Here $r+s=k-1$.
+
+\begin{theorem}\label{th:hull}
+Suppose $k\geq3$, $h=k+1$, and the prescribed matching $M$ is extendable. In every extension:
+\begin{enumerate}
+\item In $F_0$, the hull vertices of each nonempty arc are all attached to the same center, $A$ or $B$.
+\item For two hull vertices of one arc, the edge joining them belongs to the forest of the earlier vertex in the $A$-to-$B$ order if the arc is assigned to $A$, and to the forest of the later vertex if it is assigned to $B$.
+\item If both arcs are nonempty, define $Z_{ij}=1$ if the edge $u_i l_j$ belongs to $F_{u_i}$, and $Z_{ij}=0$ otherwise. After reversing the columns when $U$ is assigned to $B$ and reversing the rows when $L$ is assigned to $A$, the matrix $Z$ is nondecreasing in both indices.
+\end{enumerate}
+In particular the number of decompositions with this fixed $M$, with forests indexed by their centers, is at most
+\begin{equation}\label{eq:count}
+ 4\binom{k-1}{r}
+\end{equation}
+if both arcs are nonempty, and at most two if $AB$ is a hull side. The choices in items 1--3, filtered by Theorem \ref{th:main}, enumerate exactly the extensions.
+
+If $AB$ is a hull side, interchange $A,B$ if necessary so that its sole nonempty arc is assigned to $A$. Write the arc as $a_1,\ldots,a_{k-1}$. Then
+\begin{equation}\label{eq:nested}
+ b_{a_i}\in\operatorname{int}\operatorname{conv}\{A,B,a_j\}
+ \qquad(1\leq j<i\leq k-1).
+\end{equation}
+\end{theorem}
+
+The new results concern a \emph{specified} matching. They neither decide recognition when the matching is unspecified nor solve the odd-hull or even-staircase conjectures in \cite{agm}. In particular the monotone matrices are candidate allocations, not all geometrically realizable patterns; \eqref{eq:count} is an upper bound and \eqref{eq:nested} is a necessary condition. We do not claim new abstract decomposition bounds or new general algorithms for Boolean satisfiability and dominance compression.
+
+\section{The reduction to two centers}
+
+We first record the old structural reduction for fixed $M$ (see Lemmas 1--2 of \cite{agm}). The following direct argument is useful because it states the small-rank restriction explicitly and does not need the computational base case of the general structural theorem.
+
+\begin{lemma}\label{lem:allocation}
+In any decomposition of the abstract complete graph on $P$ into $M$ and $k$ star forests, with $k\geq3$, the latter forests can be indexed by $i$ with centers $a_i,b_i$. For every distinct $i,j$, the two edges between $P_i$ and $P_j$ belonging to forest $i$ form a perfect matching of the complete bipartite graph on these two pairs. The complementary two edges belong to forest $j$. Conversely every such collection of complementary choices defines a decomposition into star forests.
+\end{lemma}
+
+\begin{proof}
+Add isolated vertices so that each forest is spanning. No other forest can be a single spanning star, because the edge of $M$ incident to its center is already used. Thus every other forest has at most $2k-2$ edges. The number of remaining edges is exactly
+\[
+ \binom{2k}{2}-k=k(2k-2).
+\]
+Equality forces exactly two components in each of the $k$ forests. Choose one center of each component (arbitrarily for a single edge, and its lone vertex for a singleton). Every vertex must be a center at least once: otherwise its degree outside $M$ is at most $k$, whereas that degree is $2k-2>k$. Since there are precisely $2k$ center slots, every vertex is a center exactly once.
+
+The center pairs therefore form a perfect matching. For two distinct center pairs $C,D$, in the forest centered at $C$ both vertices of $D$ are leaves, since there are just two components with their designated centers in $C$. Similarly the two vertices of $C$ are leaves in the forest centered at $D$. Their four edges are distinct, exhausting the complete bipartite graph between $C$ and $D$. None belongs to $M$, so no edge of $M$ joins distinct center pairs. The center pairs are exactly the pairs $P_i$.
+
+Between $P_i$ and $P_j$ the two edges used by forest $i$ cannot have the same center. Otherwise the two remaining edges in forest $j$ would give an outside leaf degree two. Thus forest $i$ uses one of the two perfect matchings between the pairs, and forest $j$ uses the other. Conversely any such allocation uses every edge outside $M$ once, with each forest consisting of two disjoint stars, each having $k-1$ leaves.
+\end{proof}
+
+Each vertex has at least two incident edges in its own star because $k\geq3$. Hence the two centers in each forest are uniquely determined. For $k=2$, the center-degree argument no longer applies. If $M$ is plane, the two stars centered at the two endpoints of one matching edge, each joining both endpoints of the other edge, give the desired two remaining plane forests. This proves the asserted small-rank criterion.
+
+\section{Planarity as a dominance ideal}
+
+Fix a center pair, normalized to $a=(0,0)$ and $b=(1,0)$. Edges incident to the same center have disjoint interiors by general position. Edges to different open half-planes cannot intersect in their interiors. Consider two leaves $p,q$ in one half-plane with the reflected coordinates of \eqref{eq:coordinates}. The lines of $aq$ and $bp$ have equations
+\[
+ x=U_i(q)y,\qquad x=1+V_i(p)y.
+\]
+If $U_i(q)-V_i(p)\leq0$, there is no intersection at positive height. Otherwise they meet at height
+\[
+ y_* = \frac{1}{U_i(q)-V_i(p)}.
+\]
+A crossing of the interiors is equivalent to $0<y_*<y_p$ and $y_*<y_q$. The identity $U_i(z)-V_i(z)=1/y_z$ for a leaf $z$ shows that this occurs exactly when
+\begin{equation}\label{eq:cross}
+ U_i(p)<U_i(q),\qquad V_i(p)<V_i(q).
+\end{equation}
+Conversely these two inequalities ensure a positive denominator and both strict height conditions. General position rules out equal $U_i$ values or equal $V_i$ values for different leaves on one side, and also excludes an intersection at a noncommon endpoint.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{The order test (left): edges from different centers cross precisely for a reversed assignment of a comparable pair. The maximal-hull notation (right): the two boundary arcs from $A$ to $B$ and a matched interior point inside its base triangle. Both panels are schematic.}\label{fig:order}
+\end{figure}
+
+By Lemma \ref{lem:allocation}, let $A_i$ be the leaves assigned to $a_i$, leaving its complement to $b_i$. Equation \eqref{eq:cross} says that there is a crossing if and only if a comparable pair satisfies $p\prec_i q$, $q\in A_i$ and $p\notin A_i$. Thus the forest is plane exactly when both open-half-plane restrictions of $A_i$ are downsets. The allocation property in Lemma \ref{lem:allocation} is exactly the first and third requirements on the sets $A_i$ in Theorem \ref{th:main}. This proves the equivalence of conditions 1 and 2, including planarity of $M$.
+
+The literal identifications \eqref{eq:literals} impose these allocation requirements automatically. The downset condition is the implication $L(i,q)\to L(i,p)$ for each $p\prec_i q$, or the corresponding clause $\overline{L(i,q)}\lor L(i,p)$. Its contrapositive gives the opposite reversed arc. In a satisfying assignment every arc preserves truth, so mutual reachability of a literal and its opposite is impossible.
+
+Conversely, suppose no opposite pair shares a strongly connected component. Order these components topologically, with ranks increasing along arcs, and make a literal true if its component has larger rank than that of its opposite. This gives one true literal in each pair. A true-to-false arc $L\to L'$ would imply, writing $t$ for the component rank,
+\[
+ t(\overline L)<t(L)\leq t(L')<t(\overline{L'})
+ \leq t(\overline L),
+\]
+where the final inequality uses the opposite reversed arc. This is impossible. The assignment satisfies all downset conditions and gives the required extension. This is the classical strongly-connected-component criterion for two-literal satisfiability \cite{apt}, applied here to the geometric allocation problem.
+
+In the infeasible case a pair of opposite literal vertices in one component has directed paths to one another. Each can be chosen simple, hence of length at most $k(k-1)-1$, the number of literal vertices minus one. Every arc is a direct local dominance comparison or the reversed opposite comparison. The paths provide a certificate with explicit center indices, point pairs and implication directions, verifiable by \eqref{eq:coordinates}. Together with the crossing certificate for a nonplane $M$, this proves the stated characterization by forbidden walks.
+
+\section{A near-quadratic construction}
+
+Explicit construction of all implications would cost $O(k^3)$ comparisons. We instead represent the geometric implication graph by a smaller directed graph with auxiliary vertices. Its reachability relation between actual literals is exactly the original one. Divide-and-conquer on dominance comparisons is classical; in particular, Cardinal and Yuditsky \cite[Theorems 8--9]{cy} use coordinate-median recursion for compact biclique partitions of comparability graphs. Our use of chains represents directed reachability rather than biclique partitions.
+
+For a fixed center pair and one open side, sort the $m$ leaves by increasing $U_i$. Recursively divide this ordered list into contiguous halves until the lists have at most one element. At every nontrivial node, take its left-half leaves in increasing $V_i$ order, say $p_1,\ldots,p_l$. Construct a fresh chain of auxiliary vertices $c_1,\ldots,c_l$, with the arcs
+\[
+ c_j\to L(i,p_j),\qquad c_j\to c_{j-1}\ (j>1).
+\]
+For each leaf $q$ in the right half put
+\[
+ r(q)=|\{j:V_i(p_j)<V_i(q)\}|.
+\]
+If $r(q)>0$, insert the arc $L(i,q)\to c_{r(q)}$. The auxiliary vertices are particular to this recursion node. All literal vertices retain their global identities from \eqref{eq:literals}.
+
+A pair $p\prec_i q$ is separated at the unique lowest recursion node whose left branch contains $p$ and whose right branch contains $q$. The left-hand $V_i$ prefix preceding $q$ contains $p$, so its implication is represented by a directed path through the chain. Conversely, a path which starts at a literal, uses only auxiliary vertices of this type, and then reaches a literal must enter one chain from a right-half leaf, follow the chain down, and exit at a qualifying left-half leaf. Consequently the endpoint implication is an original dominance arc.
+
+For each chain also make a disjoint dual chain, reversing all its arcs and complementing the literal names at its endpoints. This represents exactly the opposite reversed implications. Auxiliary vertices in different chains have no connecting arcs except through actual literal vertices. It follows by splitting a path at its intermediate literal vertices that every path between actual literals in the smaller graph represents an original implication walk. Conversely every original arc has a representing path. Hence reachability between the actual literals is preserved in both directions. The assertion holds even if some actual literals arise by identifications in different center-coordinate lists.
+
+The lists sorted by $V_i$ can be computed bottom-up. At a recursion node, merge the two sorted child lists to obtain the sorted parent list and all the prefix counts $r(q)$ in linear time in the node size. The auxiliary vertices and arcs at the node also have linear size. There are $O(\log(2m))$ levels of the balanced recursion, so the work and storage for the side are $O(m\log(2m))$, including the initial sort. Over both sides and all centers, the list sizes sum to $k(2k-2)$. Therefore the complete smaller graph is constructed in
+\begin{equation}\label{eq:time}
+ O(k^2\log(2k))
+\end{equation}
+time and space.
+
+We check $M$ for crossings in $O(k^2)$ orientation tests and find the strongly connected components of the smaller implication graph in linear time in its size. It suffices to check opposite pairs of actual literals. If the check passes, a topological ordering of the components, restricted to actual literals, satisfies the same rank argument used above. The corresponding complementary choices supply all of the edges in the decomposition in $O(k^2)$ additional time. If the check fails, take paths between an opposite pair in their common component, contract each maximal auxiliary piece to its original arc, and remove repeated actual vertices. The retained chain-entry and chain-exit indices specify the geometric comparisons; thus the two simple paths give a certificate of the asserted length. The time to obtain them is bounded by the size of the smaller graph.
+
+The comparisons can be implemented without the square roots of a rotation. With $v=b_i-a_i$ and $w=p-a_i$, the reflected coordinates satisfy
+\[
+ U_i(p)=\frac{w\cdot v}{|\det(v,w)|},\qquad
+ V_i(p)=\frac{w\cdot v-\|v\|^2}{|\det(v,w)|}.
+\]
+The denominators are positive by general position. For rational inputs, cross multiplication gives exact rational comparisons with polynomial bit complexity. The complexity \eqref{eq:time} counts real-RAM operations, not bit operations. No decision lower bound is claimed. This completes the proof of Theorem \ref{th:main}.
+
+\section{Allocations at maximal hull size}
+
+We now assume $h=k+1$ and fix an extendable matching $M$. By Lemma \ref{lem:allocation}, if two matching pairs have four convex endpoints then one of their two cross allocations consists of two crossing diagonals, unless the matching itself crosses. This cannot occur in an extension. Thus the four endpoints of every pair of matching edges have a triangular convex hull. This is the old pairwise-stabbing necessity in Lemma 4 of \cite{agm}.
+
+There are only $k-1$ interior vertices, so at least one pair joins two hull vertices. There cannot be two such pairs, by the preceding necessary condition. Write the unique hull-hull pair as $AB$; each remaining pair joins a hull vertex $a$ with its mate $b_a$ in the interior. Since $A,B,a$ remain extreme in their four-point subset with $b_a$, the stabbing condition gives
+\begin{equation}\label{eq:oldtriangle}
+ b_a\in\operatorname{int}\operatorname{conv}\{A,B,a\}.
+\end{equation}
+These reductions are consequences of the old condition. We will not require $AB$ to be a hull side in the next arguments.
+
+\begin{lemma}\label{lem:block}
+In forest $F_a$, the hull vertices attached to the interior center $b_a$ form a consecutive block in the linear cyclic order of the other hull vertices, starting immediately after $a$ and ending immediately before $a$.
+\end{lemma}
+
+\begin{proof}
+Denote the set of these leaves by $B_a$. Among $A,B$, exactly one is in $B_a$, by the complementary allocation with $F_0$. Suppose two vertices $p,q$ of $B_a$ are separated in this linear order by a hull vertex $z$ attached to $a$. The two open boundary arcs of the chord $az$ are on opposite sides of its line. Hence $p,q$ are strictly on opposite sides of that line. By general position $b_a$ lies strictly on one side. At least one edge $b_ap,b_aq$ must therefore intersect the chord line.
+
+Since $a,z$ are extreme vertices, the intersection of their chord line with the entire convex polygon is exactly the chord $az$; extension beyond either endpoint would contradict extremality. The endpoints of the crossing edge lie in the polygon, so that intersection is in $az$. It is not at an endpoint by general position. Thus the edge crosses the interior of $az$ in $F_a$, a contradiction.
+\end{proof}
+
+As a cyclic block, $B_a$ avoids $a$ and the endpoint of $AB$ attached to $a$, and contains the other endpoint.
+
+\subsection{Uniform assignments on an arc}
+
+Reflect either side of $AB$ to the upper half-plane in the normalized coordinates of \eqref{eq:coordinates}. On one boundary arc from $A$ to $B$, let $p$ precede $q$. The cyclic order $A,p,q,B$ is clockwise, so both determinants $\det(p-A,q-A)$ and $\det(p-B,q-B)$ are negative. Dividing by the product of their positive heights gives both strict comparisons in \eqref{eq:cross}, with centers $A,B$. Thus the arc is a chain in the dominance order for those centers. In $F_0$, a downset on this chain attaches an initial prefix to $A$ and the remaining suffix to $B$.
+
+Suppose the arc has both assignments, and choose $p$ in its prefix and $q$ in its suffix. Complementarity with $F_0$ implies that $B_p$ contains $A$ and avoids $B$ and $p$. Deleting $p$ and $B$ from the cyclic hull order leaves $A$ and $q$ in different open arcs. The block $B_p$ cannot contain $q$, so the edge $pq$ belongs to $F_p$. Conversely $B_q$ contains $B$ and avoids $A$ and $q$. Deleting $A$ and $q$ separates $B$ from $p$, so $B_q$ cannot contain $p$. The same edge $pq$ belongs to $F_q$, a contradiction. Each nonempty arc therefore has a uniform assignment.
+
+\subsection{The orientations and their matrix}
+
+For distinct non-$AB$ hull vertices $p,q$ exactly one of $F_p,F_q$ contains $pq$. Write $p\to q$ when it belongs to $F_p$. This is a tournament on the hull vertices other than $A,B$, and
+\begin{equation}\label{eq:orient}
+ p\to q\quad\Longleftrightarrow\quad
+ q\notin B_p\quad\Longleftrightarrow\quad p\in B_q.
+\end{equation}
+If an arc is assigned to $A$, the same cyclic-block argument for earlier $p$ and later $q$ shows $q\notin B_p$, so $p\to q$. For an arc assigned to $B$, the reversed argument shows $q\to p$. This proves the second assertion of Theorem \ref{th:hull}.
+
+Assume that both arcs are nonempty, with the notation of that theorem. If $U$ is assigned to $A$, for any $u_i$ the block $B_{u_i}$ contains $A$ and avoids $B$ and $u_i$. Its intersection with $L$ is an initial prefix of the $A$-to-$B$ order (possibly empty or all): cut the cyclic order at $B$ and use the fact that the block contains $A$ on this side of the cut. For $U$ assigned to $B$, its intersection with $L$ is a terminal suffix. By \eqref{eq:orient},
+\[
+ Z_{ij}=1\quad\Longleftrightarrow\quad l_j\notin B_{u_i}.
+\]
+Thus when $U$ is assigned to $A$ each row is nondecreasing, and when assigned to $B$ each row is nonincreasing.
+
+Likewise $B_{l_j}\cap U$ is a prefix if $L$ is assigned to $A$ and a suffix if assigned to $B$. Since $Z_{ij}=1$ if and only if $u_i\in B_{l_j}$, the columns are nonincreasing in the first case and nondecreasing in the second. Reversing the columns if $U$ is assigned to $B$ and the rows if $L$ is assigned to $A$ makes both directions nondecreasing. These reversals do not affect the monotonicity in the other index.
+
+For fixed uniform arc choices, such a binary matrix is determined by the number of zeros in each row, a weakly nonincreasing sequence of length $r$ in $\{0,1,\ldots,s\}$. There are $\binom{r+s}{r}$ such sequences. The two arc bits and the matrix determine all cross allocations between the arcs; within either arc the orientations are forced, and the $F_0$ allocations are given by the bits. Every hull-hull connecting edge belongs to one of the two corresponding forests, which specifies its entire bipartite allocation by Lemma \ref{lem:allocation}. Hence these data determine the complete abstract decomposition uniquely. The bound \eqref{eq:count} follows, since there are four choices of the two bits. If one arc is empty, the matrix disappears and there is only one bit, giving at most two allocations.
+
+Conversely each choice of these data gives a valid abstract decomposition. The geometric tests of Theorem \ref{th:main} select exactly the plane ones, and the encoding is injective because the forests have uniquely determined center pairs. This is the claimed parameterization. It does not assert geometric feasibility of every monotone binary matrix.
+
+\section{Nested triangles for a boundary pair}
+
+Suppose that $AB$ is a hull side, and choose the orientation in the last assertion of Theorem \ref{th:hull}. In $F_0$ the hull vertices $a_1,\ldots,a_{k-1}$ are attached to $A$ and their mates to $B$. The same-arc tournament is oriented from earlier to later. Fix $j<i$.
+
+In $F_0$ the edges $Aa_j$ and $Bb_{a_i}$ cannot cross. Their convex polygon contains both edges, and the line of the chord $Aa_j$ meets the polygon exactly in that chord. Hence $b_{a_i}$ must be on the same open side of the line $Aa_j$ as $B$; otherwise these edges would cross in their interiors. Similarly, $F_{a_j}$ contains $Ba_j$ by complementarity with $F_0$. Since the same-arc orientation is $a_j\to a_i$, that forest also contains the edge $b_{a_j}b_{a_i}$. Its first endpoint $b_{a_j}$ lies strictly in triangle $ABa_j$ by \eqref{eq:oldtriangle}. If $b_{a_i}$ were on the opposite side of the line $Ba_j$ from $A$, the edge $b_{a_j}b_{a_i}$ would cross the chord $Ba_j$, which is impossible. Thus $b_{a_i}$ is on the $A$ side of the line $Ba_j$.
+
+As $AB$ is a hull side, $a_j$ and $b_{a_i}$ lie on the same open side of $AB$. The three strict side conditions put $b_{a_i}$ in the interior of triangle $ABa_j$. This proves \eqref{eq:nested} for every $j<i$ and completes Theorem \ref{th:hull}.
+
+The sufficient staircase construction in \cite[Theorem 4]{agm} already has the described same-arc orientations and uses further triangle and location conditions. Here the orientations and the nested base triangles are necessary in every extension of the specified matching with a boundary pair. When $AB$ is a chord, the two-arc matrix description still applies; no exclusion of chord matchings, converse to the nesting condition, or full characterization of the staircase point configurations is asserted.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{agm}
+T. Anti\'c, J. Gli\v{s}i\'c and M. Milivoj\v{c}evi\'c, Star-forest decompositions of complete graphs, \emph{International Workshop on Combinatorial Algorithms (IWOCA 2024)}, Lecture Notes in Comput. Sci. (2024), 126--137. \href{https://doi.org/10.1007/978-3-031-63021-7_10}{doi:10.1007/978-3-031-63021-7\_10}. \href{https://arxiv.org/abs/2402.11044v1}{arXiv:2402.11044v1}.
+\bibitem{agmcode}
+T. Anti\'c, J. Gli\v{s}i\'c and M. Milivoj\v{c}evi\'c, Computational materials for star-forest decompositions of complete graphs, public source repository, 2024. \href{https://github.com/milivojcevic6/Star-Forest-Decompositions}{Star-Forest-Decompositions}.
+\bibitem{pss}
+J. Pach, M. Saghafian and P. Schnider, Decomposition of geometric graphs into star-forests, \emph{Comput. Geom. Theory Appl.} \textbf{129} (2025), 102186. \href{https://doi.org/10.1016/j.comgeo.2025.102186}{doi:10.1016/j.comgeo.2025.102186}.
+\bibitem{apt}
+B. Aspvall, M. F. Plass and R. E. Tarjan, A linear-time algorithm for testing the truth of certain quantified Boolean formulas, \emph{Inform. Process. Lett.} \textbf{8} (1979), 121--123. \href{https://doi.org/10.1016/0020-0190(79)90002-4}{doi:10.1016/0020-0190(79)90002-4}.
+\bibitem{cy}
+J. Cardinal and Y. Yuditsky, Compact representation of semilinear and terrain-like graphs, \emph{ESA 2025}, LIPIcs \textbf{351} (2025), 67:1--67:19. \href{https://doi.org/10.4230/LIPIcs.ESA.2025.67}{doi:10.4230/LIPIcs.ESA.2025.67}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Linear-size metric rigidity for unit-disk graphs in the plane}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Linear-size metric rigidity for unit-disk graphs in the plane},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We answer two questions of Esperet on the metric rigidity of unit-disk graphs in the plane. For every integer $n\ge1$ there is a unit-disk graph on $O(n)$ vertices with a fixed pair of vertices whose distance in every unit-disk realization belongs to $[n,n+2/n]$. The order of the graph is optimal up to an absolute constant. The proof first forces two labelled vertices to be very close by a logarithmic-size projective sign-pattern construction, using the point and line machinery of McDiarmid and M\"uller. A constant-size transport construction then propagates close pairs along a triangular strip while preventing folds. This gives a fixed pair with the required precision, rather than a pair selected after the realization is known.
+\end{abstract}
+\noindent\textbf{Keywords:} unit-disk graphs, metric rigidity, geometric graph representations, projective configurations.
+
+\section{Introduction and main result}
+A unit-disk realization of a finite graph $G$ is an assignment of planar points $p(v)$ to its vertices such that $uv\in E(G)$ if and only if $|p(u)-p(v)|\le1$ for distinct labels $u,v$. Here and below $|\cdot|$ denotes Euclidean length. This is the ordinary intersection-graph convention, with distance threshold one, not the unit-distance graph convention.
+
+Defrain, Esperet, Lagoutte, Morin and Raymond~\cite{DELMR} investigated rigidity of such realizations in their work on local certification of geometric graph classes. In particular, their Observation~7.5 constructs graphs on $O(n^{1+\eta})$ vertices for every fixed $\eta>0$, with a specified pair at distance between $n$ and $n+1$ in all realizations. Their tied-arch construction, culminating in Corollary~7.10, ensures a much tighter subpath among logarithmically many possibilities; the chosen subpath may depend on the realization. Esperet~\cite{Esperet}, in the 2023 question \emph{Metric rigidity of unit-disk graphs}, asks whether one can achieve distance in $[n,n+O(1/n)]$ for a fixed pair with $n^{1+o(1)}$ vertices, and whether the number of vertices can be reduced to $O(n)$.
+
+\begin{theorem}\label{th:main}
+There is an absolute constant $C$ such that, for every integer $n\ge1$, there exists a unit-disk graph $G_n$ with at most $Cn$ vertices and distinguished vertices $s,t$ satisfying
+\begin{equation}\label{eq:main}
+ n\le |p(s)-p(t)|\le n+\frac{2}{n}
+\end{equation}
+in every unit-disk realization $p$ of $G_n$. Conversely, any unit-disk graph satisfying this condition has at least $n+1$ vertices.
+\end{theorem}
+
+Thus both planar fixed-pair questions have an affirmative answer, and the graph order is asymptotically best possible. We make no assertion about the exact minimum order, the optimal constant in the interval width, or unit-sphere graphs in higher dimensions. The result concerns ordinary unit-disk graphs in the plane, not exact-length frameworks or the complexity of local certification.
+
+The proof has three ingredients. First we use McDiarmid and M\"uller's sign-pattern construction~\cite{MM} to obtain a fixed pair of arbitrarily close labels. A logarithmic graph order in the reciprocal precision suffices. We then construct a bounded-size geometric gadget that transfers the small-distance guarantee from one pair to another near a specified neighbor. A triangular strip with a close companion for every vertex has almost-unit edges; appropriate nonedges prevent reflection at each shared triangle side. The error accumulates additively along the strip.
+
+The projective incidence and sign-pattern machinery is old: McDiarmid and M\"uller explicitly trace it to Shor's proof of Lemma~4~\cite{Shor}, which in turn credits Mn\"ev and Sturmfels--White. Equilateral triangle gluing for penny and unit-distance graphs appears in the proof of Theorem~5.1 and Theorem~5.3 of~\cite{DELMR}, and almost-equilateral stripes in their Section~7.3. See also Dewar et al.~\cite[Lemma 4.2]{DGLN} for global rigidity of realizable $d$-trees with unit-length bars. Our argument uses these ideas in the ordinary unit-disk setting, with the new fixed close-pair construction and its bounded-size propagation. In particular, it does not assert novelty for projective coding or triangle gluing themselves.
+
+\section{A small pair of fixed labels}
+\begin{lemma}\label{lem:seed}
+For every $0<\tau<1/10$ there exists a unit-disk graph $H_\tau$ with $O(1+\log(1/\tau))$ vertices and two fixed labels $u,v$ such that every realization satisfies $0<|u-v|\le\tau$. The graph admits a realization with distinct points, all edge distances strictly less than one, and all nonedge distances strictly greater than one.
+\end{lemma}
+
+We explain the use of the classical sign-pattern construction in detail, including how to control a labelled pair rather than only a coordinate ratio.
+
+\subsection{Constructible point configurations}
+Call an ordered list of distinct finite planar points $P=(p_1,\ldots,p_N)$ constructible if the first four form a projective frame (no three collinear), and each subsequent point is specified as the intersection of two distinct lines determined by previously listed pairs. The intermediate construction in McDiarmid and M\"uller's proof of Theorem~3.2~\cite[Equations (10)--(14)]{MM} applies to any such list, before their final cross-ratio argument. We will use the following specific facts from that construction and its Figures 3--5.
+
+For each $p_i$ it chooses four generic oriented lines enclosing a bounded open quadrangular cell $E_i$ containing $p_i$. There are eleven witness points $Q_i$, one per open cell of the four-line arrangement. The nine witnesses $Q_i^E$ in cells incident with the vertices of $E_i$, including the central cell, can be taken within a sufficiently small prescribed neighborhood of $p_i$. The neighborhoods are chosen in the order and at scales required by the original construction, with each sufficiently small; thus one may impose any finite additional upper bounds on their radii. Its conditions (L-1) and (L-2) ensure that each $Q_i^E$ lies strictly outside at least one of the halfplanes defining any other $E_j$.
+
+Suppose now another oriented line arrangement has labelled points with all the prescribed witness signs on all lines. Denote the corresponding cells and witnesses by primes. Every four-line group has all eleven original open-cell sign patterns. Lemma~3.1 of~\cite{MM} implies the same arrangement combinatorics: in particular $E_i'$ is a nonempty bounded quadrangle. Equations (13) and (14) of their proof give
+\begin{equation}\label{eq:contain}
+ \overline{E_i'}\subseteq\operatorname{conv}(Q_i^{E\prime}),
+ \qquad
+ \overline{E_i'}\cap\overline{E_j'}=\varnothing\quad(i\ne j).
+\end{equation}
+For $i\ge5$, the old construction places the four earlier witness sets associated with the two parent pairs in designated open cells $A_i',B_i',C_i',D_i'$. Its Equation (12) asserts that for every $a\in A_i'$, $b\in B_i'$, $c\in C_i'$, $d\in D_i'$, the lines $ab$ and $cd$ intersect in $E_i'$. By~\eqref{eq:contain} and convexity of the open cells, the entire corresponding earlier quadrangles belong to those cells. Choose $p_1',\ldots,p_4'$ in general position from their four open quadrangles. Recursively intersect the specified parent lines to obtain $p_i'\in E_i'$. A projectivity taking the original frame to the chosen frame takes all $p_i$ to $p_i'$ by induction. All resulting points are finite and distinct. The single extra line and four witnesses used for the cross ratio in~\cite{MM} are not needed here.
+
+We will use a simple flexibility of this construction. Specify in advance finitely many additional oriented lines avoiding every $p_i$. Take each small neighborhood of $p_i$ so small that its near witnesses have the same strict signs as $p_i$ on all the additional lines. Any other witness that lies on an additional line can be moved slightly within its open old cell, keeping every required old sign and avoiding the finitely many extra lines. In every realization of the resulting signs,~\eqref{eq:contain} then implies that $p_i'$ has the prescribed signs on the additional lines. We use only a constant number of additional lines and witnesses, so there are still $O(N)$ lines and witnesses.
+
+We will also use a consequence of the same elementary support-function argument underlying~\eqref{eq:contain}. Let a triangle or quadrangle be a bounded central cell of a generic three- or four-line arrangement. If one labelled point lies in each exterior corner cell, beyond both sides incident with the corresponding vertex, the closed central polygon lies in the interior of the convex hull of these labelled points. Indeed, each nonzero linear functional attains its maximum on the polygon at some vertex. The exterior point for that vertex strictly improves its value, since the functional is a nonnegative linear combination of the two incident outward normals, not both coefficients zero. This yields strict inclusion by separation. Including witnesses in every open cell of the three- or four-line arrangement forces the corresponding central cell and exterior corner positions in any sign-equivalent arrangement, by~\cite[Lemma 3.1]{MM}. The maximal possible cell counts, seven and eleven, guarantee genericity.
+
+\subsection{A dyadic square with controlled projective image}
+Initially use homogeneous coordinates $[x:y:z]$ in the projective plane. Start with the frame
+\[
+ O=[0:0:1],\quad U=[1:0:0],\quad V=[0:1:0],\quad D=[1:1:1].
+\]
+The points $U,V$ are the two coordinate directions at infinity. Construct $X=[1:0:1]$ as $OU\cap DV$ and $Y=[0:1:1]$ as $OV\cap DU$. In the affine chart $z=1$, the four points $O,X,Y,D$ form the unit square.
+
+The four corners of any known axis-parallel square allow construction of the lower-left or upper-right quarter by at most three intersections: first intersect its two diagonals, then use lines through the center in the directions $U$ and $V$ to find the required side midpoints. Reuse earlier points if an intersection is already known. Take successively the lower-left quarter of the unit square and the upper-right quarter of $[0,1/2]^2$, giving $[1/4,1/2]^2$. The point $I=(1/4,1/4)$ is now known and lies strictly inside the triangle $OXY$. Take the lower-left quarter of $[1/4,1/2]^2$ and then repeat that operation $m$ times. The final square has side $h=2^{-(m+3)}$; each of its corners has all three barycentric coordinates relative to $OXY$ at least $1/4$. The whole configuration has $O(m+1)$ points.
+
+To apply the finite-point construction, first make one projective change
+\[
+ [x:y:z]\longmapsto[x:y:z+\alpha x+\beta y]
+\]
+with small fixed positive $\alpha,\beta$. This sends $U,V$ to finite points and preserves all incidence relations. All our original triangle and square points have positive homogeneous denominator. The image triangle and square are thus convex, with the image of $I$ strictly inside the image triangle. Use these transformed points as the input $P$ of the preceding construction. The projective change composed with the unknown realization's projectivity will be denoted $T$.
+
+We prescribe extra signs to control the homogeneous denominators of $T$, which otherwise need not be bounded away from zero relative to each other. In the transformed configuration take a slightly smaller homothetic copy of the reference triangle about its interior point corresponding to $I$. Its three original vertices lie strictly beyond the corresponding two incident sides, in the three exterior corner cells; the point corresponding to $I$ is central. A slight generic perturbation of its three lines preserves these signs and avoids all constructible points. Include these lines and witnesses for all seven open cells in the sign constraints. The flexibility of the preceding construction ensures that the points $O',X',Y',I'$ obtained by projectivity have these same signs on the realized lines. The support-function argument gives
+$I'\in\operatorname{int}\operatorname{conv}\{O',X',Y'\}$.
+
+Write the matrix of $T$ in homogeneous coordinates. For the three original reference vertices $P_j\in\{O,X,Y\}$, its image vector is $w_j(P_j',1)$ with $w_j\ne0$. All barycentric coordinates $\lambda_j(I)$ are positive. Since $I'$ lies strictly inside the noncollinear reference image triangle, its barycentric weights
+$\lambda_j(I)w_j/(\sum_l\lambda_l(I)w_l)$ are all positive. Consequently the three $w_j$ have a common sign; normalize them to be positive. For any original point $p$ in the reference triangle we then have
+\[
+ p'=\sum_j\mu_j(p)P_j',\qquad
+ \mu_j(p)=\frac{\lambda_j(p)w_j}{\sum_l\lambda_l(p)w_l}.
+\]
+In particular, for two points $p,q$ in the final square, $\lambda_j(p),\lambda_j(q)\ge1/4$ and $|\lambda_j(p)-\lambda_j(q)|\le2h$. Put $W=\sum_j w_j$. Both denominators are at least $W/4$, and their difference is at most $2hW$. Subtracting the fractions and summing absolute values, using $\sum_j\lambda_j(q)w_j$ for the second numerator sum, gives
+\begin{equation}\label{eq:weights}
+ \sum_j|\mu_j(p)-\mu_j(q)|\le
+ \frac{2hW}{W/4}+\frac{2hW}{W/4}=16h.
+\end{equation}
+The coefficient differences sum to zero. Subtracting any fixed reference vertex from the image vectors shows that the distance of these two images is at most $16h$ times the diameter of the image reference triangle. This estimate is uniform over all such projectivities, however unequal the positive weights may be.
+
+To prescribe a particular pair, take a slightly smaller inward homothetic copy of the quadrangle of four final transformed square corners. Its original corners lie in the four designated exterior corner cells. Perturb the four supporting lines slightly to generic position avoiding the constructible points and retaining those strict signs, and add witnesses for all eleven open cells. Add one more generic line through the interior of the central quadrangle and avoiding the finite configuration. Choose labelled witness points $u$ and $v$ within that central quadrangle on opposite sides of this line, avoiding every line of the whole arrangement. By construction in any sign realization both labels belong to the convex hull of the four projective images of the final small square, and their opposite signs force distinctness. These are fixed labels, not points selected after observing a realization.
+
+\subsection{Transfer to unit-disk graphs}
+The sign-to-disk transfer is exactly the method of~\cite[Lemmas 4.1 and 4.2]{MM}. For each oriented line through $p_0$ with unit normal $\nu$, choose centers $p_0+R\nu$, $p_0-R\nu$ for a sufficiently large common $R$. For a witness $w$,
+\[
+ |w-(p_0+R\nu)|^2
+ =R^2-2R\,\nu\cdot(w-p_0)+|w-p_0|^2.
+\]
+Every prescribed sign is nonzero. Thus taking common $R$ large ensures the witness lies strictly within distance $R$ of the center on its own side, and strictly beyond distance $R$ from the other center. Increase $R$ further so that all pairs of witness points are within distance $R$. Divide all coordinates by $R$, and include every pair of labels as an edge or nonedge according to their actual distance threshold one. In particular, the witness labels form a clique.
+
+In any unit-disk realization, the prescribed edge to one center and nonedge to its paired center place the witness strictly on its designated side of their perpendicular bisector (the centers are distinct, since some witness distinguishes them). The original sign constraints are recovered for all witness labels. All constructed projective image points lie in the convex hull of the realized witnesses by~\eqref{eq:contain}; that hull has diameter at most one by the clique property. The reference image triangle therefore has diameter at most one, so by~\eqref{eq:weights} the image small square has diameter at most $16h$. Its convex hull contains both $u$ and $v$. Taking $m=\lceil\log_2(16/\tau)\rceil$ yields $16h\le\tau$, while the opposite signs ensure $u\ne v$ in every realization.
+
+There are $O(m+1)$ witness and center labels. To make the realization strict, contract it slightly about any point; every edge then has length strictly below one, while all finitely many nonedges retain positive slack. A sufficiently small perturbation of the positions now removes coincidences while preserving every graph relation. Since the property of the two labels holds in every realization, it is retained. This proves Lemma~\ref{lem:seed}.
+
+\section{Propagation of close pairs}
+We first obtain an absolute-size marker graph $J$. Apply Lemma~\ref{lem:seed} with $\tau=1/20$, and fix one strict realization of the resulting graph, with labelled endpoints $u_0,v_0$ separated by $\delta_c\in(0,1/20]$. Place a new label $a$ on the ray from $u_0$ away from $v_0$ at distance $1-\delta_c/2$ from $u_0$. This makes $a$ adjacent to $u_0$ and nonadjacent to $v_0$, strictly in both cases. If needed, perturb the new position and the other positions slightly, preserving the strict relations and avoiding coincidences; use the graph given by the resulting complete realization. The designated marker endpoints of $J$ are $u_0,a$. In every realization their separation is greater than $1-1/20>0.9$ and at most one. Fix this graph once with a strict realization whose marked distance is denoted by $d_c\in(0,1)$. Write $c_0=0.9$.
+
+\subsection{Universal transport constraints}
+Consider input labels $u,v$ at separation $0<\delta\le\delta_0$, where $\delta_0\le 1/100$ is an absolute constant to be fixed in the next subsection. Recenter and orient the coordinates so that $u=(0,0)$ and $v=(\delta,0)$. Every label adjacent to $u$ and nonadjacent to $v$ belongs to the crescent
+\[
+ \mathcal{C}=\{a: |a-u|\le1,\ |a-v|>1\}.
+\]
+Take four labels $a_0,a_1,a_2,a_3$ in $\mathcal{C}$, mutually nonadjacent. For each of the three consecutive index pairs $(a_i,a_{i+1})$, take two marker labels $g_i,h_i$ nonadjacent to $u$ and adjacent to both $a_i,a_{i+1}$, identified with the endpoints of a copy of $J$. In particular their separation is greater than $c_0$. For an internal index $j\in\{1,2\}$, take another label $b\in\mathcal{C}$, nonadjacent to each $a_i$ with $i\ne j$, and adjacent to both markers of each of the pairs indexed $j-1$ and $j$. No restriction on the pair $a_j,b$ is required.
+
+\begin{lemma}\label{lem:transport}
+In every realization satisfying these constraints, the output pair $a_j,b$ has distance at most $5\delta$.
+\end{lemma}
+
+\begin{proof}
+Every point $a$ of $\mathcal{C}$ satisfies $1-\delta<|a|\le1$. From $|a-v|>1$ we also have $a_x<\delta/2$, so its direction has an angle in the unwrapped interval
+\[
+ I=[\pi/2-2\delta,3\pi/2+2\delta].
+\]
+Here we used $\cos\theta_a<\delta/(2(1-\delta))\le\delta$ and $\arcsin\delta\le2\delta$. The length of $I$ is less than $4\pi/3$. Two points of $\mathcal{C}$ which are nonadjacent have smaller angular separation greater than $\pi/3$: for radii at most one and angle at most $\pi/3$, the squared distance is at most one (maximize the separately convex quadratic over the two radii in $[0,1]$). Thus the four sorted angles have successive gaps greater than $\pi/3$. Any two nonconsecutive ones have smaller angular separation greater than $2\pi/3$, since their ordinary angular gap exceeds $2\pi/3$ and the complementary gap exceeds $2\pi-|I|>2\pi/3$.
+
+We claim that if two points $a,a'$ of the crescent have angular separation at least $2\pi/3$, then any two common neighbors of them outside the closed unit disk centered at $u$ have mutual distance less than $5\delta$. To see this, let $H=|h|>1$ be such a neighbor's radius and $A=|a|\in(1-\delta,1]$. The condition $|h-a|\le1$ implies
+\[
+ \cos\angle(h,a)\ge\frac{H^2+A^2-1}{2HA}\ge A/2.
+\]
+The middle expression increases with $H\ge1$, since $A\le1$. Thus the angle is at most $\arccos((1-\delta)/2)\le\pi/3+\delta$, by the mean value theorem. The same holds for $a'$. The two angular arcs of radius $\pi/3+\delta$ about the directions of $a,a'$ have intersection either empty or a single circular interval of length at most $2\delta$; the longer route between the centers has length at least $\pi>2(\pi/3+\delta)$. Moreover at least one of the smaller angles to $a,a'$ is at least $\pi/3$. With its corresponding radius $A$, the distance condition gives
+\[
+ H^2-H+(1-\delta)^2\le H^2+A^2-HA\le1,
+ \qquad H\le1+2\delta.
+\]
+Any two such neighbors consequently differ in radius by at most $2\delta$ and in angle by at most $2\delta$. Their distance is bounded by $2\delta+(1+2\delta)2\delta<5\delta$, as claimed.
+
+The pair of markers at distance greater than $c_0$ rules out angular separation at least $2\pi/3$ for every marked pair, because $5\delta_0<c_0$. Each of the three marked pairs is therefore consecutive in the sorted list of four points. They form a Hamilton path of the four-position path, so the labelled chain $(a_0,a_1,a_2,a_3)$ is the angular order or its reverse. Now replace the internal point $a_j$ by $b$. The four points are still mutually nonadjacent, and every consecutive pair in the labelled chain has the specified two markers. The same argument applies, with the same orientation of the order because the endpoints $a_0,a_3$ have not changed. For the point of rank $r\in\{0,1,2,3\}$ in either increasing angular order, the ends of $I$ and the successive gaps give
+\[
+ \pi/2+r\pi/3-2\delta\le\theta\le\pi/2+r\pi/3+2\delta .
+\]
+Thus $a_j,b$ have angles differing by at most $4\delta$ and radii differing by at most $\delta$. Their distance is at most $5\delta$. This proves the lemma.
+\end{proof}
+
+\subsection{Realizing the transport simultaneously with a chosen output direction}
+The universal bound would not suffice without the ability to realize these constraints along a strip, with a prescribed child position and close companion. We give such a realization in either of the directions
+\[
+ e_1=(-\sqrt3/2,1/2),\qquad e_2=(-\sqrt3/2,-1/2).
+\]
+They make angle $\pi/3$. Let the input be $u,v=u+\delta(1,0)$, and choose $j=1$ or $2$. We wish to place the output at $u+d e_j$, where $d<1$ is sufficiently close to one. For each $i=0,1,2,3$ set
+\begin{equation}\label{eq:angles}
+ \begin{split}
+ a_i&=u+d(\cos\theta_i,\sin\theta_i),\\
+ \theta_i&=\frac{\pi}{2}+\frac{j\pi}{3}
+                 +(i-j)\left(\frac{\pi}{3}+\frac{\delta}{100}\right).
+ \end{split}
+\end{equation}
+The point $a_j$ is in the required direction. First take $d=1$. The extremal cosine is at most $\sin(3\delta/100)\le3\delta/100$, so $|a_i-v|^2\ge1+0.94\delta^2>1$. The smaller angular gaps are at least $\pi/3+\delta/100$: the entire span is only $\pi+3\delta/100$, so taking the complementary gap causes no difficulty. Hence pair distances exceed one by at least $\delta/200$ for $\delta\le1/100$, using the derivative of $2\sin(\pi/6+x)$ near $x=0$.
+
+Fix any $0<\delta'\le\delta/10000$ and set $b=a_j+\delta'(1,0)$. At $d=1$ we have
+\[
+ \begin{split}
+ |b-u|^2&=1-\sqrt3\,\delta'+(\delta')^2<1,\\
+ |b-v|^2&=1+\sqrt3(\delta-\delta')+(\delta-\delta')^2>1 .
+ \end{split}
+\]
+The separation margins ensure that $b$ is nonadjacent to every other $a_i$. The output is therefore a close companion shifted in the same positive horizontal direction.
+
+For every consecutive pair place the two markers on the circle about $u$ of radius $r>1$ at the midpoint angle of the pair plus and minus $\beta=\arcsin(d_c/(2r))$. Their separation is exactly $d_c$. At the limiting adjacent centers of radius one and angular gap $\pi/3$, with $r=1$, we have $\beta<\pi/6$. Each marker has angle less than $\pi/3$ from each center and hence distance strictly less than one from both. Choose a fixed $r>1$ sufficiently close to one that these inequalities remain strict, with $\beta$ adjusted as above. Then take the absolute constant $\delta_0>0$ sufficiently small that all these marker-to-center inequalities still hold for the slightly increased angular gaps in~\eqref{eq:angles}, and for marker-to-$b$ distances where required. This is possible by continuity at the limiting configuration, since the changed angular gaps and the displacement $\delta'$ tend uniformly to zero as $\delta_0$ decreases; the pair midpoint rotates the whole local configuration without changing distances. The markers remain strictly outside the disk about $u$. Attach to each pair an isometric copy of the fixed strict realization of $J$ at distance $d_c$. All selected constraints at $d=1$ are now strict except the edges $u a_i$, of length exactly one.
+
+For fixed positive $\delta,\delta'$ every selected strict inequality persists for $d<1$ sufficiently close to one. The edges $u a_i$ then become strict too. This proves simultaneous local realizability with prescribed $a_j=u+d e_j$ and its companion $b=a_j+\delta'(1,0)$; only the indicated constraints are needed. All other pair relations may be set by actual positions. The number of labels added for a transport, including the three marker graph copies, is an absolute constant.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\textwidth]{figure-1.pdf}
+ \caption{Schematic of the transport (left) and the target strip (right). The two markers of each consecutive pair exclude nonconsecutive angular positions; an internal vertex and its companion are forced into the same short angular interval. The strip consists of almost-equilateral triangles with a close companion at each base label. Separations within close pairs are exaggerated, and unspecified helper relations are omitted.}\label{fig:transport}
+\end{figure}
+
+\section{The triangular strip}
+Let $n\ge2$ and fix
+\begin{equation}\label{eq:precision}
+ \varepsilon_n=\frac{1}{1000n^4},\qquad
+ \rho_n=\frac{\min\{\varepsilon_n,\delta_0\}}{2}\,6^{-3n}.
+\end{equation}
+Take a seed $H_{\rho_n}$ from Lemma~\ref{lem:seed}. Fix one strict realization with the two marked vertices $u=(0,0)$ and $v=u+\delta_{\mathrm{root}}(1,0)$, where $0<\delta_{\mathrm{root}}\le\rho_n$. The root pair supplies the first base label and its companion.
+
+The base labels of the strip have indices $(i,j)$, $0\le i\le n-1$, $0\le j\le2$. Their intended positions are $p_{i,j}=d(i e_1+j e_2)$. Join the root to all other base labels by a rooted spanning tree whose directed edges are positive $e_1$ or $e_2$ steps, for example choose parent $(i-1,j)$ if $i>0$ and $(0,j-1)$ otherwise. Assign intended companion shifts recursively: $\delta_{\mathrm{child}}=\delta_{\mathrm{parent}}/10000$, with the companion of a vertex $p$ placed at $p^c=p+\delta_p(1,0)$. Attach a transport from every parent and its companion to each child and its companion, taking the appropriate output direction above. Helper labels of different gadgets are distinct except for the indicated input and output identifications and the marker graph endpoints. In actual positions all chosen shifts are positive.
+
+In addition to these constraints, prescribe the nearest-neighbor strip edges, that is, index differences $\pm(1,0),\pm(0,1),\pm(1,-1)$. They give the triangular faces of the rectangle of indices, split along the diagonal between $(i+1,j)$ and $(i,j+1)$. For every such edge choose an endpoint $A$ for which $(B-A)\cdot(1,0)\le0$ in the intended lattice, where $B$ is its other endpoint. At $d=1$ this gives
+\[
+ |B-A^c|^2=1-2\delta_A(B-A)\cdot(1,0)+\delta_A^2>1.
+\]
+Prescribe this nonedge; this works also when the dot product is zero. Finally require nonedges between the opposite labels of any two adjacent triangular faces sharing a side, since their intended separation is $\sqrt3d>1$ for $d$ close to one.
+
+We now verify that all prescriptions give a single ordinary unit-disk graph. Initially set $d=1$. All local transports and marker graph copies can be placed at the stipulated inputs and outputs, which are consistent with the positions of every base label and companion. All selected inequalities are strict except the prescribed base-length-one adjacencies and the edges from transport inputs to their crescent centers. There are finitely many constraints. Choose one common $d<1$ sufficiently close to one that all previously strict inequalities remain strict by continuity; the length-one adjacencies now also have length below one. This includes the original strict seed graph, whose selected positions are unchanged. Base and companion labels are mutually distinct, since different base positions are at separation at least $d$ and all shifts are tiny compared with $d$. For any accidental coincidence among auxiliary labels or with the base labels, perturb auxiliary positions slightly, simultaneously preserving all selected strict inequalities and avoiding every coincidence (there are only finitely many restrictions). Keep the base labels and their companions fixed. We can then define $G_n$ as the exact unit-disk graph of all resulting distinct labelled points. All incidental edges and nonedges are included according to their actual positions. Thus in every realization of this single graph all selected relations, including each whole seed or marker subgraph, are preserved. No assumption of independently movable gadget subgraphs in arbitrary realizations is used.
+
+There are $3n$ base labels and $3n-1$ transports; the seed has order $O(1+\log(1/\rho_n))=O(n)$ by~\eqref{eq:precision}. So the graph has $O(n)$ vertices. In an arbitrary realization, the root pair has separation at most $\rho_n$. Apply Lemma~\ref{lem:transport} inductively along the tree. Inputs to the lemma are distinct because the selected crescent adjacency pattern distinguishes the two labels (and at the root by the seed lemma). The depth is at most $n+1\le3n$. Thus every companion has separation at most $6^{3n}\rho_n\le \min\{\varepsilon_n,\delta_0\}/2$, so the inductive hypotheses are always valid. For every nearest-neighbor base edge $A B$, the prescribed nonedge $A^cB$ proves
+\begin{equation}\label{eq:nearunit}
+ 1-\varepsilon_n< |A-B|\le1 .
+\end{equation}
+All pairs of opposite vertices of adjacent faces remain nonadjacent.
+
+\section{Stability and terminal distance}
+We prove a geometric estimate for the base strip alone. Assume its prescribed edges have lengths in $[1-\varepsilon,1]$, $0<\varepsilon\le1/100$, and opposite vertices of adjacent faces sharing any side are nonadjacent. Compare with the ideal unit lattice strip $i e_1+j e_2$, retaining the same triangulation and labels.
+
+Let $A B C$ be a triangle, with $\ell=|B-A|$ and $c_A=|C-A|$, $c_B=|C-B|$. The coordinates of $C-A$ parallel and perpendicular to the oriented unit vector $(B-A)/\ell$ are $x,h$ where
+\[
+ x=\frac{c_A^2+\ell^2-c_B^2}{2\ell},\qquad |h|=\sqrt{c_A^2-x^2}.
+\]
+Since $\ell\ge.99$ and $|c_A^2-c_B^2|\le2\varepsilon$, we have $|x-\ell/2|\le2\varepsilon$, hence $.475\le x\le.52$ and $|h|>.8$. Furthermore
+\[
+ \left|h^2-\frac{3\ell^2}{4}\right|
+ \le |c_A^2-\ell^2|+|x^2-\ell^2/4|
+ \le 2\varepsilon+2\varepsilon(1+2\varepsilon)<5\varepsilon .
+\]
+As $|h|+\sqrt3\ell/2>1.6$, it follows that
+$||h|-\sqrt3\ell/2|<4\varepsilon$. Thus the position of $C$ differs by at most $10\varepsilon$ from the exactly equilateral third point $A+R_{\sigma\pi/3}(B-A)$, where $R_\theta$ is planar rotation through $\theta$ and $\sigma$ specifies the side containing $C$. Similarly any oriented edge of the triangle differs from the appropriate nominal rotation of another by at most $10\varepsilon$. The triangles are nondegenerate.
+
+If two adjacent triangles sharing side $AB$ had their third vertices on the same side, these two vertices would both be within $10\varepsilon$ of the same exactly equilateral point. Their distance would be at most $20\varepsilon<1$, contrary to their prescribed nonadjacency. Adjacent triangles therefore have opposite third sides. With one initial orientation or reflection fixed, the signs of all triangles agree with those of the labelled ideal triangulation, since its face adjacency graph is connected. This uses only the local no-fold condition, not any assertion of geometric planarity of the entire graph.
+
+Apply an isometry to the ideal strip sending the root to the realized root and aligning the direction of one incident edge, in the appropriate orientation of an incident face. Its vector error is at most $\varepsilon$. The dual adjacency graph of the $4(n-1)$ faces is connected: across any shared grid-cell side there is an adjacent pair of faces, and within each cell the two faces share the diagonal. Along a dual path, pass from an already controlled shared oriented edge to another edge of the next triangle. Both corresponding ideal and actual orientations have the same sign, so the new edge is the rotation of the shared edge by the appropriate nominal angle plus an error of norm at most $10\varepsilon$. A rotation is an isometry; thus the error grows by at most $10\varepsilon$ at each passage. After at most $4(n-1)$ face steps every oriented base-edge error is at most $(1+40n)\varepsilon$. This gives an additive, rather than multiplicative, estimate on the edge vectors.
+
+Let $s$ be the root $(0,0)$ and $t$ the label $(n-1,2)$. Choose the path along $n-1$ positive $e_1$ steps and two positive $e_2$ steps. It has $n+1$ edges, and their displacement differs from the ideal displacement by at most
+\[
+ (n+1)(1+40n)\varepsilon\le100n^2\varepsilon .
+\]
+Since $e_1\cdot e_2=1/2$, the squared ideal length is
+\[
+ |(n-1)e_1+2e_2|^2=(n-1)^2+4+2(n-1)=n^2+3.
+\]
+In our graph~\eqref{eq:nearunit} holds for $\varepsilon=\varepsilon_n$. Consequently in every realization
+\begin{equation}\label{eq:terminal}
+ \bigl||s-t|-\sqrt{n^2+3}\bigr|\le\frac{1}{10n^2}.
+\end{equation}
+For $n\ge1$, the difference $\sqrt{n^2+3}-n=3/(\sqrt{n^2+3}+n)$ lies in $[1/n,3/(2n)]$. Thus~\eqref{eq:terminal} yields~\eqref{eq:main}. For $n=1$, the two endpoints of a three-vertex path have distance in $(1,2]$, which also meets~\eqref{eq:main}.
+
+It remains to show optimality of the order. The distinguished pair must be joined by a path; otherwise a whole connected component could be translated arbitrarily far from the others, without changing its internal relations or the required cross-component nonedges, contradicting the bounded terminal distance. A simple path has at most $|V(G_n)|-1$ edges of length at most one. Therefore $n\le |s-t|\le |V(G_n)|-1$, giving the lower bound. This completes the proof of Theorem~\ref{th:main}.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{Esperet}
+L. Esperet, \href{https://oc.g-scop.grenoble-inp.fr/esperet/problems/\#metric-rigidity-of-unit-disk-graphs-2023}{\emph{Open problems: Metric rigidity of unit-disk graphs (2023)}}, research webpage.
+\bibitem{DELMR}
+O. Defrain, L. Esperet, A. Lagoutte, P. Morin and J.-F. Raymond,
+\href{https://doi.org/10.57717/cgt.v5i1.78}{\emph{Local certification of geometric graph classes}},
+Computing in Geometry and Topology 5(1) (2026), 9:1--9:37.
+\bibitem{MM}
+C. McDiarmid and T. M\"uller,
+\href{https://arxiv.org/abs/1111.2931v3}{\emph{Integer realizations of disk and segment graphs}},
+J. Combin. Theory Ser. B 103 (2013), 114--143.
+\bibitem{Shor}
+P. W. Shor, \href{https://math.mit.edu/~shor/papers/Stretchability_NP-hard.pdf}{\emph{Stretchability of pseudolines is NP-hard}},
+in Applied Geometry and Discrete Mathematics, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. 4, AMS, Providence, RI, 1991, 531--554.
+\bibitem{DGLN}
+S. Dewar, G. Grasegger, A. La Porta, J. Legersk\'y and A. Nixon,
+\href{https://arxiv.org/abs/2610.06246v1}{\emph{On rigidity properties of unit-distance graphs}},
+arXiv:2610.06246v1 (2026).
+\end{thebibliography}
+\end{document}
