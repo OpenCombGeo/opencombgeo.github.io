@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Unit-distance representations of odd-order graphs or their complements}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Unit-distance representations of odd-order graphs or their complements},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $f_D(s)$ be the least dimension in which every graph on $s$ vertices or its complement has a unit-distance representation, with nonedges unconstrained. Frankl, Kupavskii and Swanepoel determined this quantity for even $s$ and asked whether $f_D(2d+1)=d$. We prove this equality for every $d\ge5$. The argument uses maximum matchings in a high-degree core and reduces the exceptional case to regular graphs on $2m+1$ vertices. We show that one of such a graph and its complement has a near-perfect matching with either no matching edge or at least two matching edges inside the neighborhood of its exposed vertex. A shifted orthoplex then gives a spherical representation with the radius required for an orthogonal join. The finite low-rank part uses an exact integer-partition check derived from Tutte's theorem, not enumeration of graphs.
+\end{abstract}
+\noindent\textbf{Keywords:} unit-distance representations, Euclidean graph dimension, distance Ramsey numbers, matchings, orthoplex.
+
+\section{Introduction}
+
+A unit-distance representation of a simple graph $G=(V,E)$ in $\R^d$ is an injective map $p:V\to\R^d$ such that $\|p(v)-p(w)\|=1$ for every $vw\in E$. There are no restrictions on distances for nonedges. In particular, this differs from a faithful representation, in which every unit-distance pair must be an edge. Following Alon and Kupavskii~\cite[Section 3, Problem 4]{ak}, let $f_D(s)$ denote the least $d$ such that every graph on $s$ vertices or its complement is realizable in $\R^d$. They proved $f_D(s)=(1/2+o(1))s$ and asked for the exact value.
+
+Frankl, Kupavskii and Swanepoel~\cite[Theorem 4]{fks} proved
+\[
+ \left\lceil\frac{s-1}{2}\right\rceil\le f_D(s)\le
+ \left\lceil\frac{s}{2}\right\rceil.
+\]
+Thus only the odd-order case remained, and their Problem 2~\cite[Section 5, p.~10]{fks} asks whether the lower bound is attained for $s=2d+1$. The particular case $d=3$ was proved in the Lean-checked development of Shah~\cite{shah}, as reported in its public proof record. We address the higher-dimensional range.
+
+\begin{theorem}\label{th:main}
+For every integer $d\ge5$, every simple graph on $2d+1$ vertices or its complement admits a unit-distance representation in $\R^d$. In particular,
+\begin{equation}\label{eq:main}
+ f_D(2d+1)=d\qquad(d\ge5).
+\end{equation}
+\end{theorem}
+
+The lower bound in~\eqref{eq:main} is already in~\cite{fks,ak}. For example, take a graph consisting of a $(d+1)$-clique and $d$ isolated vertices. The clique cannot be represented in $\R^{d-1}$. In its complement the $d$ isolated vertices become a unit-edge $d$-clique, joined to the other $d+1$ vertices. This clique would span $\R^{d-1}$, and there is at most one point equidistant from all its vertices in that space. The complement therefore cannot be represented in $\R^{d-1}$ either. Together with the known even-order equality, Theorem~\ref{th:main} gives the value of the ordinary function $f_D(s)$ for all $s\ge 11$ (and at $s=10$ by the even-order theorem). No faithful or whole-graph spherical representation theorem is asserted; we make no assertion about the question in dimensions below five.
+
+Our proof starts from the spherical extension used in~\cite[Section 4]{fks}, including the orthoplex construction from~\cite[Lemma 13]{fks}. Orthogonal-circle placements and singleton-axis placements are also used in~\cite[Theorem 1.1 and Section 3]{ak}. The new part is the reduction, via the Tutte--Berge formula, of every obstruction to a specific regular graph problem and the resolution of that problem by near-perfect matchings of a suitable type. The proof of the regular case uses Tutte's theorem~\cite{tutte}, the classical notion of factor-criticality~\cite{favaron,dam}, and Hall's theorem~\cite{hall}.
+
+\section{Geometric extension and matching cores}
+
+Throughout, put $r=1/\sqrt2$. Two points of norm $r$ in orthogonal directions have distance one.
+
+\begin{lemma}\label{lem:extension}
+Suppose an induced subgraph $G[C]$ has a unit-distance representation on the radius-$r$ sphere centered at the origin in $\R^d$, and every vertex outside $C$ has degree at most $d-1$ in $G$. Then the representation extends to $G$ in $\R^d$.
+
+The same conclusion holds if there is one already represented vertex of $C$ off the sphere, provided it has no neighbors outside $C$.
+\end{lemma}
+
+\begin{proof}
+This is the low-degree extension argument of~\cite[Section 4]{fks}. As long as an unplaced vertex $w$ has an unplaced neighbor, it has at most $d-2$ already placed neighbors, all on the sphere. The new point may be chosen on the radius-$r$ sphere orthogonal to the vectors of those neighbors. Their common orthogonal complement has dimension at least two, so there are infinitely many choices and we may avoid all previously placed points. Repeat until the unplaced vertices form an independent set.
+
+For a remaining vertex with $1\le s\le d-1$ neighbors $p_1,\ldots,p_s$, let $A$ be their affine hull and let $c$ be the orthogonal projection of the origin onto $A$. Their common distance from $c$ is
+\[
+ R_A=\sqrt{r^2-\|c\|^2}\le r<1.
+\]
+The locus of points at unit distance from all these neighbors contains a sphere centered at $c$ of radius $\sqrt{1-R_A^2}$ in the affine space $c+\operatorname{lin}(A-A)^\perp$. Its ambient affine dimension is at least $d-s+1\ge2$. This sphere need not lie on the radius-$r$ sphere; in the final independent set we need not preserve that constraint. An isolated vertex can be placed at any new point. Successively place all the remaining vertices, avoiding the finite set of points already used.
+\end{proof}
+
+\begin{lemma}\label{lem:core}
+Let $C$ contain every vertex of degree at least $d$ in $G$. If $|C|\le d$, or if $|C|=d+a$ and the complement of $G[C]$ contains a matching of size $a$, then $G$ has a unit-distance representation in $\R^d$.
+\end{lemma}
+
+\begin{proof}
+If $|C|\le d$, place its vertices at $r e_i$ on distinct coordinate axes. Otherwise place each of the $a$ matched pairs at $\pm r e_i$, using distinct axes, and put the unmatched vertices on the other axes, one point on each. There are exactly $(d+a)-a=d$ axes. Every edge of $G[C]$ joins two points on different axes, and hence is realized. Apply Lemma~\ref{lem:extension}.
+\end{proof}
+
+\begin{lemma}\label{lem:off}
+Suppose $|C|=d+a$, where $C$ contains all vertices of degree at least $d$ in $G$. Let $z\in C$ have degree exactly $d$ in $G$, with all neighbors in $C$. If the complement of $G[C\setminus\{z\}]$ has a matching of size $a-1$, each edge of which contains at least one non-neighbor of $z$ in $G$, then $G$ is realizable in $\R^d$.
+\end{lemma}
+
+\begin{proof}
+The construction of Lemma~\ref{lem:core} represents $C\setminus\{z\}$ on the radius-$r$ sphere, using exactly $d$ axes. By assumption the $d$ neighbors $p_i$ of $z$ occupy distinct axes and are linearly independent. Choose the vector $v$ determined by $\langle v,p_i\rangle=1$ for all $i$. The point $h v$ is at distance one from every $p_i$ if
+\begin{equation}\label{eq:off}
+ \|v\|^2h^2-2h-\tfrac12=0.
+\end{equation}
+This quadratic has two distinct nonzero real roots. Either solution lies off the radius-$r$ sphere since $\|hv\|^2-r^2=2h\ne0$, so is different from the other points. The second version of Lemma~\ref{lem:extension} now applies.
+\end{proof}
+
+We will also use an orthogonal join construction. A regular unit-edge simplex with $c\ge1$ vertices centered at the origin in a $(c-1)$-space has squared radius $(c-1)/(2c)$ (for $c=1$ the simplex is the origin). Set
+\begin{equation}\label{eq:join}
+ \rho_c=\sqrt{\frac{c+1}{2c}}>r.
+\end{equation}
+Every point of norm $\rho_c$ in an orthogonal space has unit distance to each simplex vertex. On this sphere in a three-dimensional space we may place a unit-edge triangle on a latitude, since $1/\sqrt3<\rho_c$. Arbitrarily many such triangles can be chosen without collisions, by rotations. We may also add any finite number of vertices that are independent and have possible neighbors only in the simplex, by placing them on this same sphere. More generally, if a graph is realizable on the radius-$\rho_c$ sphere of an $a$-space, $a\ge2$, it can be joined to the $c$-clique in dimension $c-1+a$ in this way.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.94\textwidth]{figure-1.pdf}
+ \caption{Two steps of the proof. A matching in the blue graph on the red high-degree core permits an orthoplex placement; a failure of the required matching leads to a Tutte barrier. In the regular residual case, the two illustrated kinds of near-perfect matching, rather than a matching with exactly one pair in each neighborhood part, give a spherical completion. The schematic is not an enumeration of graphs.}
+ \label{fig:core}
+\end{figure}
+
+\section{The two-color reduction}
+
+Color the edges of $K_{2d+1}$ red and blue. Let $R$ be the vertices of red degree greater than $d$, $B$ those of blue degree greater than $d$, and $Z$ those of both degrees equal to $d$. These sets partition the vertices. Put $x=|R|$, $y=|B|$, and exchange colors if necessary to have $x\le y$.
+
+If $x$ or $y$ is zero, one graph has maximum degree at most $d$ and is realizable by Frankl--Kupavskii--Swanepoel~\cite[Theorem 1]{fks} (or Lemma~\ref{lem:extension} with empty core if its maximum degree is less than $d$). If $y\ge d+1$, the red core $R\cup Z$ has at most $d$ vertices and Lemma~\ref{lem:core} applies. Thus assume $1\le x\le y\le d$ and set
+\begin{equation}\label{eq:ab}
+ a=d+1-y,\qquad b=d+1-x.
+\end{equation}
+Then $1\le a\le b$, $|Z|=a+b-1$, and the red core $C=R\cup Z$ has size $d+a$. Every vertex outside $C$ has red degree at most $d-1$. Write $H$ for the blue graph on $C$. If $H$ has a matching of size $a$, Lemma~\ref{lem:core} applies.
+
+Suppose this is not the case. By the Tutte--Berge formula~\cite{berge,tutte}, there is $X\subset C$ with at least $|X|+y+1$ odd components of $H-X$: the maximum matching leaves at least $d+a-2(a-1)=y+1$ unmatched vertices. Counting vertices gives $|X|\le a-1$. Put
+\begin{equation}\label{eq:w}
+ w=a-1-|X|\ge0.
+\end{equation}
+Assign excess $c-1$ to an odd component of order $c$, and excess $c$ to an even component of order $c$. The sum of excesses is at most
+\[
+ |C|-|X|-(|X|+y+1)=2w.
+\]
+Every component carrying a balanced vertex of $Z\setminus X$ has size at least $w+1$: the vertex has blue degree $d$, of which at most $y$ neighbors lie in $B$ and at most $|X|$ in $X$.
+
+If $w=0$, all components of $H-X$ are singletons and every balanced vertex outside $X$ is blue to all of $B\cup X$, since $y+|X|=d$. There are at least $|Z|-|X|=b\ge a$ balanced vertices outside $X$. Match each member of $X$ to a different balanced vertex outside $X$, and let $z$ be one of the remaining balanced vertices. All red neighbors of $z$ lie in $C$, and each matched pair contains a blue neighbor of $z$ (the member in $X$). Lemma~\ref{lem:off} applies.
+
+Assume $w>0$. Each component carrying a vertex of $Z\setminus X$ consumes at least $w$ excess, so at most two such components exist. Together they have at most $2w+2$ vertices and contain at least $b+w=|Z|-|X|$ balanced vertices. Consequently
+\begin{equation}\label{eq:bw}
+ b\le w+2\le a+1.
+\end{equation}
+There are only the following cases.
+
+\subsection{Unequal high-degree class sizes}
+
+Here $b=a+1$, so $w=a-1$ and $X=\varnothing$. There must be two components carrying balanced vertices, both odd, with order $a$ each, and their vertices are exactly $Z$. Indeed each has at least $a$ vertices, and they contain all $2a$ balanced vertices while their total size is at most $2a$. Thus $a$ is odd and $a\ge3$. The rest of the core consists of blue-isolated vertices of $R$, by the excess bound. A balanced vertex is blue-adjacent to all of $B$ and all others in its component, these providing exactly $y+a-1=d$ possible blue neighbors. Both components are blue cliques.
+
+For $a\ge5$, represent the red core on the radius-$r$ sphere using $x$ axes for the red clique $R$ and two orthogonal circles, in an orthogonal four-space, for the two components. This uses $x+4\le d$ dimensions by~\eqref{eq:ab}. Apply Lemma~\ref{lem:extension}. For $a=3$, instead place the $c=y=d-2$ vertices of $B$ as a simplex, and represent the two blue triangles of $Z$ on the radius-$\rho_c$ sphere in orthogonal three-space. The vertices of $R$ are independent in blue and have blue neighbors only in $B$, so place them additionally on the same sphere. The dimension is $c-1+3=d$.
+
+\subsection{Equal sizes and a one-vertex barrier}
+
+Here $b=a$ and $w=a-2>0$. Now $|X|=1$ and the capacity $2w+2=2a-2$ is saturated by the balanced vertices outside $X$. Hence $X$ is a balanced vertex, and there are two odd components of size $a-1$ consisting of $Z\setminus X$. Thus $a$ is even and $a\ge4$. All other components of $H-X$ are singletons. Every member of $Z\setminus X$ is blue to $B\cup X$ and every other vertex of its own component, since these neighbors number $y+1+a-2=d$. The two components are blue cliques.
+
+For $a\ge6$ use $x$ red-clique axes for $R$ and two orthogonal circles for the two blue cliques. Put the single vertex of $X$ on any new point of the radius-$r$ sphere in the same four-space; it has no red edge to the two cliques, and red edges to $R$ are automatically realized. The dimension $x+4$ is at most $d$, and Lemma~\ref{lem:extension} applies. For $a=4$ instead take $B\cup X$ as a simplex with $c=x+1$ vertices, join the two blue triangles on the radius-$\rho_c$ sphere in orthogonal three-space, and place the blue-independent vertices of $R$ additionally on that sphere. They have possible blue neighbors only in $B\cup X$. The dimension is $x+3=d$.
+
+\subsection{Equal sizes and an empty barrier}
+
+Here $b=a$ and $w=a-1>0$, so $X=\varnothing$. If there are two components carrying balanced vertices, their sizes are at least $a$ each, and their total size at most $2a$. The excess bound forces both to be odd. Hence $a$ is odd, $a\ge3$, and the two components of size $a$ consist of all $2a-1$ vertices of $Z$ and one vertex $u$ of $R$. All other vertices of $R$ are blue-isolated in the core. Each balanced vertex is blue to all $B$ and all others in its component by degree saturation. Since at most one nonbalanced vertex lies in either component, both are blue cliques. For $a\ge5$ place the red core on the sphere using $x-1$ axes and two orthogonal circles, in $(x-1)+4\le d$ dimensions, and extend. For $a=3$ put the $c=x$ vertices of $B$ in a simplex and join the two blue triangles in orthogonal three-space on the radius-$\rho_c$ sphere. The remaining $R\setminus\{u\}$ are blue-independent with possible blue neighbors only in $B$, so can be added there. The dimension is $(x-1)+3=d$.
+
+If only one component contains balanced vertices, its order is at least $2a-1$. The excess bound $2a-2$ forces its order exactly $2a-1$, and it consists of $Z$. The vertices of $R$ are blue-isolated in the core, and every balanced vertex has at least $d-y=a-1$ blue neighbors in $Z$. Since $x=y$ in this case, exchange colors and apply all the preceding arguments again. Unless one of those arguments completes the representation, the same residual case arises in the other color: $B$ is red-isolated in $B\cup Z$ and every balanced vertex has at least $a-1$ red neighbors in $Z$. Both colors on $Z$ are then exactly $(a-1)$-regular, since the total degree there is $2a-2$. In particular $a-1$ is even by the degree-sum identity. Every vertex of $Z$ is blue to all $B$ and red to all $R$. The set $R$ is a red clique, $B$ a blue clique, and the colors between them may be arbitrary.
+
+We have thus reduced the proof to the following spherical statement: for even $m=a-1\ge2$, every $m$-regular graph on $2m+1$ vertices or its complement is realizable on the sphere of radius $\rho_x$ in an $(m+1)$-space. Indeed, whichever color is realized on $Z$, join it to the appropriate $x$-clique by~\eqref{eq:join} and add the other clique as independent points on the same sphere. The resulting dimension is $(x-1)+(m+1)=d$. We prove a slightly more general statement for an arbitrary radius greater than $r$.
+
+\section{The regular case: a matching criterion}
+
+\begin{lemma}\label{lem:matching}
+Let $m\ge2$ be even, and let $H$ be an $m$-regular graph on $2m+1$ vertices. There is a near-perfect matching in $H$ or in its complement such that the neighborhood of its exposed vertex contains either no matching edge or at least two matching edges.
+\end{lemma}
+
+We call such a matching suitable. Before proving the lemma, we describe the geometric consequence.
+
+\begin{lemma}\label{lem:sphere}
+Let $m\ge2$ be even. Every $m$-regular graph on $2m+1$ vertices or its complement is realizable by unit distances on the sphere of radius $\rho$ in $\R^{m+1}$ for every $\rho>r$.
+\end{lemma}
+
+\begin{proof}
+Assuming Lemma~\ref{lem:matching}, exchange the two graphs if necessary and take a suitable matching of $H$ and let $u$ be its exposed vertex. Let $A$ be the $m$ non-neighbors of $u$ among the other vertices, and let $B$ be the $m$ neighbors of $u$ in $H$. The number $j$ of matching edges lying wholly in $A$ equals the number in $B$, because the two sets have equal size. Thus $j\ne1$.
+
+Write $\tau=\sqrt{\rho^2-r^2}>0$, and put the $2m$ matched vertices at $\pm r e_i+\tau e_0$ for $i=1,\ldots,m$, one pair per axis, in an orthonormal basis $e_0,\ldots,e_m$. All points are distinct and have norm $\rho$. Edges of $\overline H$ among these vertices occur only across different matched pairs, for which the distance is one. It remains to realize its edges from $u$ to the vertices of $A$.
+
+If $j\ge2$, the vertices of $A$ occupy $m-j$ axes, leaving at least two unused axes. Choose $u$ at $v+\tau e_0$ with $v$ of norm $r$ in the span of those unused axes, avoiding the finitely many old points. Its inner product with each neighbor in $A$ is $\tau^2$, hence all required distances are one.
+
+If $j=0$, there is one vertex of $A$ on each axis, with sign $\sigma_i\in\{-1,1\}$. Seek $u$ at $h e_0+\sum_i v_i e_i$, with norm $\rho$ and inner product $\tau^2$ with each point of $A$. Set $\sigma_i r v_i=\tau(\tau-h)$. The norm condition becomes
+\begin{equation}\label{eq:shift}
+ \frac{m\tau^2}{r^2}(\tau-h)^2+h^2=\rho^2.
+\end{equation}
+The left side at $h=\tau$ is $\tau^2<\rho^2$, and tends to infinity at either end of the real line. Thus there is a solution $h\ne\tau$. The resulting point has a different $e_0$-coordinate from all previously placed points. Its distance from each point of $A$ is one, as required.
+\end{proof}
+
+\section{Proof of the matching lemma: large regular graphs}
+
+Let $m\ge6$ and use the notation $A,B$ for an arbitrary vertex $u$ as above. Write $e_H(A)$ and $e_H(B)$ for internal edge counts. Summing degrees in the two sets, the edges between $A$ and $B$ are counted in both sums, and only $B$ contributes $m$ edges to $u$. Therefore
+\begin{equation}\label{eq:neighborhood}
+ e_H(A)-e_H(B)=m/2,\qquad
+ e_H(B)+e_{\overline H}(A)=\binom m2-m/2>2(m-1).
+\end{equation}
+A graph on $m\ge4$ vertices with no two disjoint edges has at most $\max\{m-1,3\}=m-1$ edges: two incident edges either force all edges through their common endpoint, or an edge joining their other endpoints forces every edge into that triangle. It follows from~\eqref{eq:neighborhood} that in at least one color the neighborhood of $u$ contains two disjoint edges. If that graph is $5$-factor-critical, meaning that deletion of any five vertices leaves a perfect matching, we are done: delete $u$ and the four endpoints of the two edges, match the remaining vertices and include the two edges, exposing $u$. Then $j\ge2$.
+
+\begin{lemma}\label{lem:barrier}
+For even $m\ge16$, an $m$-regular graph on $2m+1$ vertices that is not $5$-factor-critical has an independent set of size at least $m-3$.
+\end{lemma}
+
+\begin{proof}
+Let $U$ be five vertices whose deletion leaves no perfect matching. By Tutte's theorem~\cite{tutte}, there exists a set $S\subseteq V(H)\setminus U$ of size $s$ such that $H-(U\cup S)$ has at least $s+2$ odd components; the extra two rather than one follows from parity of $|V(H)\setminus U|=2m-4$. Counting vertices gives $s\le m-3$. Each component has order at least $m-s-4$, by regularity. If $1\le s\le m-6$, we would have
+\[
+ (s+2)(m-s-4)\le 2m-4-s,
+ \quad\text{or equivalently}\quad s(m-s-5)\le4.
+\]
+The minimum of the concave quadratic on that interval is $m-6>4$, a contradiction.
+
+If $s=0$, the odd components have order at least $m-3$, since $m$ is even. There are at least two, and there can be no third component of order at least $m-4$ because $3m-10>2m-4$. The two odd components have orders $m-3,m-1$, the only possible odd summands of $2m-4$ each at least $m-3$. Their vertices have respectively at least four and two neighbors in $U$. This gives at least $4(m-3)+2(m-1)=6m-14>5m$ edges to $U$, impossible. Thus $s\ge m-5$, and choosing one vertex in each odd component gives an independent set of size at least $s+2\ge m-3$.
+\end{proof}
+
+We record an elementary obstruction to simultaneous large independent sets in the two colors. Suppose an $m$-regular graph $H$ on $2m+1$ vertices has both an independent set $C$ and a clique $Q$ of size at least $b\ge(m+1)/2$. Their intersection has size at most one. Every $q\in Q\setminus C$ has at most $m-(|Q|-1)+1\le m-b+2$ neighbors in $C$ and hence at least $2b-m-2$ non-neighbors in $C$. Conversely, each vertex of $C$ has exactly $m+1-|C|$ non-neighbors outside $C$. When $2b-m-2>0$ we obtain
+\begin{equation}\label{eq:incidence}
+ (b-1)(2b-m-2)\le |C|(m+1-|C|)\le b(m+1-b).
+\end{equation}
+The last step uses monotonicity of the quadratic on $[b,m+1]$.
+
+For $b=m-3$ and $m\ge16$, inequality~\eqref{eq:incidence} is impossible, as $(m-4)(m-8)>4(m-3)$. Therefore $H$ and $\overline H$ cannot both have independent sets of size at least $m-3$. If one has such an independent set, the other is $5$-factor-critical by Lemma~\ref{lem:barrier}, and in that other graph the neighborhood of a vertex of the independent set contains a clique of size at least $m-4$. It contains two disjoint edges and the preceding construction applies. If neither graph has a large independent set, both are $5$-factor-critical and~\eqref{eq:neighborhood} suffices. This proves Lemma~\ref{lem:matching} for $m\ge16$.
+
+\section{The regular graphs of orders thirteen through twenty-nine}
+
+We first give a small exact check on the possible Tutte barriers. Let $U$ be a five-vertex set of an $m$-regular graph $H$ on $2m+1$ vertices, with $e_H(U)\ge e$. If $H-U$ has no perfect matching, let $S$ be a Tutte barrier of size $s\le m-3$, and write $t=s+5$. Let $c_1,\ldots,c_\ell$ be the component sizes of $H-(U\cup S)$ in nondecreasing order. They are positive integers satisfying
+\begin{equation}\label{eq:certificate}
+ \begin{split}
+ \sum_i c_i&=2m+1-t,\qquad c_i\ge\max\{1,m-t+1\},\\
+ \big|\{i:c_i\text{ is odd}\}\big|&\ge s+2,\\
+ \sum_i c_i\max\{0,m-c_i+1\}&\le mt-2e.
+ \end{split}
+\end{equation}
+The first three conditions follow from regularity and Tutte's theorem. For the last, each vertex in the $i$-th component needs at least $\max\{0,m-c_i+1\}$ neighbors in $U\cup S$. At most $mt-2e$ edges leave $U\cup S$, since its induced graph has at least $e$ edges. In particular every such record implies an independent set of size at least $\ell$, one vertex per component.
+
+The number of integer partitions to test in~\eqref{eq:certificate} with $0\le s\le m-3$ is small for the remaining values of $m$. Table~\ref{tab:barrier} gives the number of admissible records $(s,(c_i))$ and the minimum number of components over those records. For $m=6$, the full list at $e=6$ is
+\[
+ (1,(1,1,5)),\quad(2,(1,1,1,3)),\quad(3,(1,1,1,1,1));
+\]
+only the third remains at $e=8$, and at $e=10$ no record survives.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|cc|cc}
+$m$&\multicolumn{2}{c|}{$e=6$}&\multicolumn{2}{c}{$e=10$}\\
+ &records&minimum $\ell$&records&minimum $\ell$\\ \hline
+8 &3&5&1&7\\
+10&3&8&1&9\\
+12&4&10&1&11\\
+14&4&12&2&12
+\end{tabular}
+\caption{Necessary Tutte-barrier records satisfying~\eqref{eq:certificate}. The minimum $\ell$ is a lower bound for the independence number if the deletion of $U$ fails.}
+\label{tab:barrier}
+\end{table}
+
+For reproducibility, the supplied standalone integer-only verifier recursively generates every nondecreasing positive tuple summing to $2m+1-t$, with smallest part at least $\max\{1,m-t+1\}$, for each integer $s$ in the indicated range. It retains exactly the tuples satisfying the last two conditions of~\eqref{eq:certificate} and asserts the full $m=6$ list and all entries of Table~\ref{tab:barrier}. This enumerates integer partitions, not graphs; there is no assumption of sufficiency of the barrier conditions.
+
+\subsection{The four higher degrees}
+
+Let $m\in\{8,10,12,14\}$. By~\eqref{eq:neighborhood}, one color, say $H$, has a vertex with two disjoint edges in its neighborhood. Let $U$ consist of that vertex and the four endpoints. Then $e_H(U)\ge6$. If $H-U$ has a perfect matching, add the two specified edges and expose the central vertex. Otherwise~\eqref{eq:certificate} and Table~\ref{tab:barrier} imply $\alpha(H)\ge5$. So $\overline H$ contains a five-clique. Such a clique itself has a vertex with two disjoint edges in its neighborhood and spans $10$ edges. If deleting it leaves a perfect matching, we are done. Otherwise the $e=10$ column gives $\alpha(\overline H)\ge m-1$ for $m=8,10,12$ and $\alpha(\overline H)\ge m-2$ for $m=14$, in all cases at least five. Thus $H$ has a five-clique as well. If deleting it fails, both graphs have independent sets of size at least $b=m-1$ for $m=8,10,12$ or $b=m-2$ for $m=14$. Applying~\eqref{eq:incidence} with the independent set and clique in $H$ gives
+\[
+ (m-2)(m-4)\le 2(m-1)\quad(m=8,10,12)
+\]
+or $(14-3)(14-6)\le3(14-2)$, each false. This proves the matching lemma in these four ranks.
+
+\subsection{Degree six}
+
+Let $m=6$. Again choose one color $H$ with a vertex $u$ and two disjoint edges $vw,xy$ in its neighborhood, and write $U=\{u,v,w,x,y\}$. If deletion of $U$ leaves a perfect matching, we are finished. Otherwise, the $e=6$ list gives three possible barrier records.
+
+For $s=3$ with five singleton components, $\alpha(H)\ge5$, so $\overline H$ contains a five-clique. Deletion of that clique always leaves a perfect matching by the $e=10$ check.
+
+For $s=2$ with component sizes $1,1,1,3$, we get $\alpha(H)\ge4$, so $\overline H$ contains a four-clique. Each of its vertices has three neighbors outside the clique, giving 12 incidences to the nine outside vertices. Some outside vertex is adjacent to at least two clique vertices. Take $U'$ to be this vertex together with the four-clique; it spans at least eight edges. One of the adjacent clique vertices is a center having two disjoint edges in its neighborhood: pair the outside vertex to the other adjacent clique vertex and pair the two remaining clique vertices. If removing $U'$ leaves a perfect matching, we are done. Otherwise the $e=8$ check gives $\alpha(\overline H)\ge5$. Now remove a five-clique of $H$, which always succeeds by the $e=10$ check.
+
+It remains that $s=1$ with component sizes $1,1,5$. Write $S=\{s_0\}$, let $p,q$ be the singleton components, $D$ the component on five vertices, and $T=U\cup S$. Both $p$ and $q$ have six neighbors, necessarily all of $T$, and are nonadjacent to each other. Vertex $u$ is adjacent to the other four vertices of $U$ and to $p,q$, so has no neighbors in $S$ or $D$. There are
+\[
+ 36-2e_H(T)-12=24-2e_H(T)\le12
+\]
+edges from $T$ to $D$, since $e_H(T)\ge6$. Consequently $D$ spans at least $(30-12)/2=9$ edges and is a $K_5$ minus at most one edge. The vertex $s_0$ has a neighbor in $D$: if not it would need four neighbors in $U$ (its other two are $p,q$), giving $e_H(T)\ge10$ and at most four edges from $T$ to $D$. But each vertex of $D$ has at least two neighbors in $T$, a contradiction. Expose $p$ and use the matching edges $vw,xy,qu$, an edge from $s_0$ to $D$, and a perfect matching of the remaining four vertices of $D$ (a $K_4$ minus at most one edge). These cover every vertex except $p$. The edges $vw,xy$ lie entirely in its neighborhood, so this is a suitable matching.
+
+\section{The smallest regular cases}
+
+For $m=2$, every $2$-regular graph on five vertices is a five-cycle. For any exposed vertex the two neighbors can be matched to the two non-neighbors by edges of the cycle, giving $j=0$.
+
+For $m=4$, fix an arbitrary vertex $u$ of $H$, and write $A$ for its four non-neighbors and $B$ for its four neighbors among the remaining vertices. We show that the bipartite graph of $H$ between $A$ and $B$ or the corresponding bipartite graph of $\overline H$ has a perfect matching.
+
+Otherwise Hall's theorem~\cite{hall} supplies $S\subseteq A,T\subseteq B$ with $|S|+|T|\ge5$ and no edges of $H$ between $S,T$. Likewise there are $S'\subseteq A,T'\subseteq B$ with $|S'|+|T'|\ge5$ and all edges of $H$ between $S',T'$. The two rectangles cannot intersect, so $S\cap S'=\varnothing$ or $T\cap T'=\varnothing$. By exchanging the two colors and interchanging $A,B$ if necessary, we may suppose $S,S'$ are disjoint.
+
+Denote the four sizes by $s,t,s',t'$. All are positive. We must have $t\le3$, because if $t=4$ a vertex in $S$ has at most three neighbors (all in $A$), contradicting regularity. Hence $s\ge2$. Likewise $s'\le3$: otherwise a member of $T'$ would have four neighbors in $A$ as well as $u$. Thus $t'\ge2$. Since $s+s'\le4$, the only possibilities for $(s,s')$ are $(2,1),(2,2),(3,1)$.
+
+For $s=2$ we have $t\ge3$, so each member of $S$ must be adjacent to every other vertex of $A$ to reach degree four. In particular every member of $S'$ has at least two neighbors in $S$. If $s'=1$, then $t'=4$ and its vertex has at least six neighbors. If $s'=2$, then $t'\ge3$ and each member has at least five neighbors. Both contradict regularity.
+
+For $s=3,s'=1$, the unique vertex $a'$ in $S'$ is adjacent to all $B$ and no member of $A$. Each vertex of $S$ must reach degree four with at most two neighbors in $S$ and only the vertices of $B\setminus T$ outside $A$. Since $t\ge2$, this forces $t=2$, and each member of $S$ is adjacent to both members of $B\setminus T$. These two vertices have the three neighbors in $S$, the neighbor $a'$, and $u$, again impossible.
+
+Consequently there is a perfect matching across $A,B$ in one of the two colors. It exposes $u$ and has $j=0$. This proves Lemma~\ref{lem:matching} in the last case.
+
+Lemma~\ref{lem:sphere} now settles the regular residual of the two-color reduction, and the orthogonal join of Section 3 completes the proof of Theorem~\ref{th:main}.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{ak} N. Alon and A. Kupavskii, \href{https://doi.org/10.1016/j.jcta.2014.02.006}{\emph{Two notions of unit distance graphs}}, J. Combin. Theory Ser. A \textbf{125} (2014), 1--17. \href{https://arxiv.org/abs/1306.3916}{arXiv:1306.3916}.
+\bibitem{fks} N. Frankl, A. Kupavskii and K. J. Swanepoel, \href{https://doi.org/10.1016/j.jcta.2019.105146}{\emph{Embedding graphs in Euclidean space}}, J. Combin. Theory Ser. A \textbf{171} (2020), 105146. \href{https://arxiv.org/abs/1802.03092v2}{arXiv:1802.03092v2}.
+\bibitem{shah} D. Shah, \href{https://github.com/Dishah3241/FKSProblem2/tree/11413860db107522485d4e8e580ae406363c1164}{\emph{FKS Problem 2 in dimension three}}, public Lean proof project, 29 September 2026, Palomar record PALOMAR-2026-09-30-000026.
+\bibitem{tutte} W. T. Tutte, \href{https://doi.org/10.1112/jlms/s1-22.2.107}{\emph{The factorization of linear graphs}}, J. London Math. Soc. \textbf{22} (1947), 107--111.
+\bibitem{berge} C. Berge, \emph{Sur le couplage maximum d'un graphe}, C. R. Acad. Sci. Paris \textbf{247} (1958), 258--259. See also A. Schrijver, \href{https://www-users.cse.umn.edu/~reiner/Classes/Schrijver2004.pdf#page=79}{\emph{A Course in Combinatorial Optimization}}, 2004, Section 5.1, Theorem 5.1.
+\bibitem{favaron} O. Favaron, \href{https://doi.org/10.7151/dmgt.1022}{\emph{On $k$-factor-critical graphs}}, Discuss. Math. Graph Theory \textbf{16} (1996), 41--51.
+\bibitem{dam} T. Ma, E. R. van Dam and L. Wang, \href{https://doi.org/10.1016/j.dam.2025.12.019}{\emph{Spectral condition for $k$-factor-criticality in $t$-connected graphs}}, Discrete Appl. Math. \textbf{382} (2026), 310--316.
+\bibitem{hall} P. Hall, \href{https://doi.org/10.1112/jlms/s1-10.37.26}{\emph{On representatives of subsets}}, J. London Math. Soc. \textbf{10} (1935), 26--30.
+\end{thebibliography}
+\end{document}
+

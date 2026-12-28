@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The second edge minimum for Euclidean unit-distance dimension}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={The second edge minimum for Euclidean unit-distance dimension},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $d\ge6$ and put $M=\binom{d+2}{2}$ and $L=M+d-4$. We prove that every finite simple graph with at most $L$ edges has an injective unit-distance representation in $\mathbb R^d$, unless it contains $K_{d+2}$ or $K_{d-3}\vee K_{3,3}$ as a subgraph. Conversely, both subgraphs preclude such a representation. Thus, among graphs without a $(d+2)$-clique, the least number of edges in a graph not representable in $\mathbb R^d$ is exactly $L$, attained uniquely by $K_{d-3}\vee K_{3,3}$ up to isolated vertices. The obstruction itself is known. The proof extends the usual low-degree reduction and complement-matching method by a simultaneous extension of the almost complete core and a three-coordinate Hall construction for a saturated clique. The finite arithmetic check enumerates only integer parameters, not graphs. Nonedges are unconstrained throughout.
+\end{abstract}
+\noindent\textbf{Keywords:} unit-distance graphs, Euclidean graph dimension, forbidden subgraphs, graph embeddings, matchings.
+
+\section{Introduction}
+
+The dimension $\dim G$ of a finite simple graph $G$ is the least integer $d$ for which its vertices admit an injective map into $\mathbb R^d$ sending every edge to a segment of length one. This is the ordinary unit-distance dimension of Erd\H{o}s, Harary and Tutte~\cite{eht}. Nonedges may also be at distance one. For example, $\dim K_n=n-1$ and $\dim(K_n-e)=n-2$. Erd\H{o}s and Simonovits~\cite[Problem 5]{es} asked about the smallest number of edges in a graph whose dimension exceeds a given integer. Frankl, Kupavskii and Swanepoel~\cite[Theorem 3]{fks} proved that, for $d>3$, every graph with fewer than $\binom{d+2}{2}$ edges is representable in $\mathbb R^d$. Earlier, Chaffee and Noble~\cite{cn16,cn17} determined the minimum and extremizers for dimensions five and six (the number of dimensions required by the graph). For $d\ge6$, uniqueness at the complete-graph edge count, up to isolated vertices, was established by Shah in the public \emph{GraphDimension} Lean library~\cite{shah}.
+
+We ask how much the edge budget can be increased if we forbid $K_{d+2}$. The natural candidate for the next obstruction is the join $K_{d-3}\vee K_{3,3}$. Here $G_1\vee G_2$ is the graph obtained from the disjoint union by adding every edge between the two vertex sets. The dimension of this join is $d+1$, and it is dimension-critical, by Noble~\cite[Theorems 2.1 and 2.3(v)]{noble}, using the complete multipartite dimension formula related to Maehara's work~\cite{maehara}. Its edge count is $\binom{d+3}{2}-6=\binom{d+2}{2}+d-4$. We prove that this known candidate is the unique next obstruction at this budget.
+
+\begin{theorem}\label{th:main}
+For every integer $d\ge6$, let
+\begin{equation}\label{eq:budget}
+ M=\binom{d+2}{2},\qquad L=M+d-4.
+\end{equation}
+A finite simple graph $G$ with $e(G)\le L$ admits an injective unit-distance representation in $\mathbb R^d$ if and only if neither $K_{d+2}$ nor $K_{d-3}\vee K_{3,3}$ is a subgraph of $G$. In particular, if $G$ has no $(d+2)$-clique, then $e(G)<L$ implies $\dim G\le d$; equality $e(G)=L$ with $\dim G>d$ holds precisely for $K_{d-3}\vee K_{3,3}$ with any number of isolated vertices.
+\end{theorem}
+
+We use the sphere of radius $1/\sqrt2$ and the usual reduction to a core of minimum degree at least $d-1$, following~\cite[Lemma 11, Corollary 12 and Lemma 13]{fks}. The earlier proof already realizes the two-simplex core and extends a clique core with a vertex having no external neighbor. Shah~\cite{shah}, in \texttt{EqualityBranches.lean}, treats the saturated clique and the three-edge extension of the two-simplex core at budget $M$; the larger expression $M+d-4$ also occurs as an auxiliary counting bound in that library. The new ingredient here is the extension at the larger budget $L$, including the case where every clique vertex is adjacent to the exterior. We do not claim a new minimum at $M$, a new complete multipartite dimension formula, or a full classification of dimension-critical graphs.
+
+The same numerical expression $\binom{d+3}{2}-6$ occurs in the minimum-edge question for \emph{faithful} bipartite unit-distance representations~\cite{faithful}. There the parameter and extremal graph are different: the graph is required to be bipartite and nonedges must not lie at distance one. The present theorem concerns ordinary representations of arbitrary simple graphs. No faithful or all-spherical representation is asserted.
+
+\section{Reduction to a bounded core}
+
+Write $R_0=1/\sqrt2$ and $S_{R_0}^{d-1}=\{x\in\mathbb R^d:\|x\|_2=R_0\}$. Remove vertices of current degree at most $d-2$, one by one, until the remaining graph $H$ is empty or has minimum degree at least $d-1$. If $H$ admits an injective unit-distance representation on $S_{R_0}^{d-1}$, the removed vertices may be inserted in reverse order. Indeed, the already represented neighbors of a new vertex span at most $d-2$ dimensions; their orthogonal complement contains a circle of radius $R_0$. Every point of that circle is at distance one from all those neighbors, and the finitely many occupied positions can be avoided. This includes the case where $H$ is empty.
+
+Assume $G$ has no $(d+2)$-clique and $H$ is nonempty. Put $n=|V(H)|$ and $F=\overline H$. By the degree sum and~\eqref{eq:budget},
+\begin{equation}\label{eq:order}
+ n(d-1)\le 2e(H)\le2L=(d-1)(d+6),\qquad n\le d+6.
+\end{equation}
+For $n\le d$, use distinct axis vectors of length $R_0$. If $n=d+s$ with $s\ge1$ and $F$ has a matching of size $s$, assign each matched pair to opposite vectors on its own axis, and assign each remaining vertex to a separate axis. We use exactly $d$ axes. Every edge of $H$ has orthogonal endpoint vectors and hence length one. This is the complement-matching construction from~\cite[Lemma 13]{fks}.
+
+For $s\ge1$, the degree lower bound gives $\Delta(F)\le s$, and
+\begin{equation}\label{eq:complement}
+ e(F)\ge\binom{d+s}{2}-L=(s-3)d+\binom{s}{2}+3.
+\end{equation}
+We use the classical Chv\'atal--Hanson theorem~\cite{ch,bk}: a simple graph with maximum degree at most $s$ and matching number at most $\nu$ has at most
+\begin{equation}\label{eq:ch}
+ s\nu+\left\lfloor\frac{s}{2}\right\rfloor
+ \left\lfloor\frac{\nu}{\lceil s/2\rceil}\right\rfloor
+\end{equation}
+edges. For $s=4,5,6$ and $\nu=s-1$ these bounds are $14,22,33$, respectively. The corresponding lower bounds~\eqref{eq:complement} are $d+9,2d+13,3d+18$, strictly larger since $d\ge6$. Thus $F$ has the required matching in each of these cases. There remain only $n=d+3$ with no three-edge matching in $F$, $n=d+2$ with no two-edge matching in $F$, and $n=d+1$ with $H$ complete.
+
+\section{The core with three extra vertices}
+
+In this case $\Delta(F)\le3$ and $e(F)\ge6$. If the matching number of $F$ is at least three, we are done by the preceding construction. Otherwise~\eqref{eq:ch} gives $e(F)\le7$. Since $\binom{d+3}{2}-6=L$, we obtain
+\begin{equation}\label{eq:onetail}
+ e(H)\ge L-1.
+\end{equation}
+Consequently at most one edge of $G$ is not in $H$. It suffices to realize $H$ in $\mathbb R^d$ without the spherical condition: extend over isolated vertices and, if necessary, the single remaining edge, choosing fresh positions.
+
+\begin{lemma}\label{lem:subcubic}
+Let $F$ be a graph of maximum degree at most three, matching number at most two and at least six edges. Then, after discarding isolated vertices, $F$ is the union of two disjoint triangles, contains a disjoint three-leaf star and edge as a subgraph, or has at most five vertices.
+\end{lemma}
+\begin{proof}
+If $F$ has multiple nontrivial components, each contains an edge, so there are at most two. If there are two, each has matching number one and hence is a star or triangle with at most three edges: pairwise incident edges have this form. There must be three edges in each, giving two triangles or a three-leaf star and a disjoint edge.
+
+Suppose that the sole nontrivial component is connected on at least six vertices. Its maximum degree cannot be at most two, because a path or cycle on at least six vertices has a three-edge matching. Take a vertex $v$ of degree three with neighbors $a,b,c$. An edge outside $\{v,a,b,c\}$ gives the desired disjoint star and edge. Otherwise the outside set $O$ is independent and each of its at least two vertices has a neighbor among $a,b,c$. Two disjoint edges from $O$ into $\{a,b,c\}$ would give a three-edge matching together with the edge from $v$ to the unused neighbor. Hence all these cross edges share a common endpoint, which must be among $a,b,c$, say $a$. The degree bound at $a$ shows that $O$ has exactly two vertices and both are adjacent to $a$ only, among this set. There are five edges consisting of $va,vb,vc$ and these two new edges. Because $a$ is saturated and $O$ independent, the only possible further edge is $bc$, which is present by the size assumption. The star centered at $a$ with leaves $v$ and the two vertices of $O$ is disjoint from $bc$.
+\end{proof}
+
+If $F$ has just two disjoint triangles and isolated vertices, then $H=K_{d-3}\vee K_{3,3}$; it has exactly $L$ edges. We recall the obstruction geometrically for completeness (its dimension and criticality are already known by~\cite{noble}). Put $c=d-3$, and place the centroid of the $c$-clique at zero in a hypothetical representation. The span $W$ of the clique has dimension $c-1$ and its circumradius squared equals $(c-1)/(2c)$. A point joined to all clique vertices must be in $W^\perp$, by subtracting its squared distances to them, and its squared norm is
+\begin{equation}\label{eq:rho}
+ \rho^2=\frac{c+1}{2c}>\frac12.
+\end{equation}
+In the four-dimensional space $W^\perp$, write $U,V$ for the difference spans of the two triples. Each triple consists of three distinct points on the $\rho$-sphere, so each difference span has dimension two. Subtracting the four cross squared distance equations for two points from each triple shows that $U\perp V$. These two planes exhaust $W^\perp$. As the points have equal norm, subtracting cross distance equations for a fixed point of one triple shows it is orthogonal to the difference span of the other. The triples thus lie in $U$ and $V$ respectively, with every cross squared distance equal to $2\rho^2>1$, a contradiction.
+
+Next suppose that $F$ contains a three-leaf star and an edge disjoint from it. It suffices to realize the graph on $d+3$ vertices obtained by deleting precisely those four edges from the complete graph, ignoring any further nonedges. Place the $c=d-3$ remaining vertices as a regular unit simplex in $W$ centered at zero, and retain the radius $\rho$ of~\eqref{eq:rho}. Decompose $W^\perp$ as $E\oplus\mathbb R e_0\oplus\mathbb R e_3$, an orthogonal sum with $\dim E=2$ and unit vectors $e_0,e_3$. In $E$ take the three vertices of a regular unit triangle centered at zero and a fourth distinct point on the same circle (radius $1/\sqrt3$). Assign these vertices to the three star leaves and its center, respectively, and translate all four by $a e_0$, where
+\[
+ a=\sqrt{\rho^2-\tfrac13}.
+\]
+Place the other pair at
+\begin{equation}\label{eq:pair}
+ b e_0\pm\sqrt{\rho^2-b^2}\,e_3,\qquad
+ b=\frac{\rho^2-\tfrac12}{a}.
+\end{equation}
+Both radicands are strictly positive, since $\rho^2>1/2$ and $(\rho^2-\tfrac12)^2<\rho^2(\rho^2-\tfrac13)$ is equivalent to $\rho^2>3/8$. The four translated points and the other pair have norm $\rho$, and all their cross inner products are $ab=\rho^2-\tfrac12$. Thus their cross distances equal one, as do the required three triangle edges. Every one of the six points is at distance one from all clique vertices. The six positions are distinct, since the four points have a nonzero $E$-component and the other two have nonzero $e_3$-component, and none lies in $W$.
+
+In the last alternative of Lemma~\ref{lem:subcubic}, the number $v$ of nonisolated vertices in $F$ is four or five, since $e(F)\ge6$. The $v$ vertices under consideration are all joined in $H$ to a clique of $c=d+3-v$ remaining vertices. Place the clique as before. In its orthogonal complement of dimension $v-2$, the $v$ vertices must lie on the $\rho$-sphere of~\eqref{eq:rho}. If $v=4$, the induced graph of $H$ on these vertices is edgeless: $F$ has all six possible edges on them. Choose four distinct points on the circle. If $v=5$, this induced graph has at most four edges and consists of tree components and at most one unicyclic component with cycle of length three or four. Indeed a graph with two distinct cycles requires at least five edges. In the $\rho$-sphere in $\mathbb R^3$, realize that cycle, if present, on a latitude circle of radius $1/\sqrt3$ or $1/\sqrt2$, respectively, both strictly smaller than $\rho$. Place remaining vertices sequentially along trees or attached branches, each with at most one previously placed neighbor. Its unit sphere about that neighbor intersects the $\rho$-sphere in a nondegenerate circle since $0<1<2\rho$, so occupied positions can be avoided. Starting points of disjoint components are free. All $v$ vertices are then at unit distance from every vertex of the clique. By~\eqref{eq:onetail}, an ordinary representation of $H$ suffices for $G$.
+
+\section{The core with two extra vertices}
+
+Here $\Delta(F)\le2$. If $F$ has no matching of size two, its nonempty edge set is pairwise incident, so has at most three edges. (It is nonempty because $G$ is $K_{d+2}$-free.) Realize $H$ as a subgraph of $K_{d+2}$ minus one edge: take a regular unit simplex of $d$ base vertices $p_1,\dots,p_d$ in a $(d-1)$-dimensional subspace $W$, centered at zero. Let $e_0$ be a unit vector orthogonal to $W$. Write
+\[
+ r_b^2=\frac{d-1}{2d},\qquad A^2=\frac{d+1}{2d}.
+\]
+The base has circumradius $r_b$ and distinct base vectors have dot product $-1/(2d)$. Place the two apices at $\pm A e_0$, assigning them to the endpoints of the missing edge. Every required edge is of length one. The basic two-simplex placement is classical~\cite{eht,fks}; the task here is to attach a larger exterior.
+
+There are at most $L-e(H)\le L-(M-3)=d-1$ edges outside $H$. For a connected component $C$ of the subgraph induced by vertices outside $H$, let $z=|V(C)|$, and let $T$ be the set of its distinct neighbors in $H$, with $a=|T|$. There are at least $z-1$ internal edges of $C$ and at least $a$ edges into $H$, so $z-1+a\le d-1$. If $a=0$, a translated regular unit simplex on $z\le d$ vertices suffices; translate to avoid previously placed positions. Suppose now that $a\ge1$. Then $z\le d-a$ and $a\le d-1$.
+
+We show that $T$ is affinely independent and that its squared circumradius $R_T^2$ satisfies
+\begin{equation}\label{eq:radius}
+ R_T^2\le\frac12+\frac{1}{2(d-a+2)}<1.
+\end{equation}
+If $T$ contains at most one apex, it is a unit simplex, of squared circumradius $(a-1)/(2a)<1/2$. Otherwise it consists of both apices and $k=a-2\le d-3$ base vectors. These $k$ base vectors are linearly independent: the Gram matrix for any nonempty proper subset of the base has eigenvalues $1/2$ (multiplicity $k-1$) and $(d-k)/(2d)>0$. An affine relation among the points of $T$ forces all base coefficients zero by projection onto $W$, and both apex coefficients equal and zero. The circumcenter is
+\[
+ c_T=-\frac{1}{d-k}\sum_{p_i\in T}p_i.
+\]
+It lies in the affine span of $T$ (add equal apex coefficients to make the coefficient sum one), and its dot product with each included base vector is $-1/(2d)$. This yields equal distances to all of $T$; also $\|c_T\|^2=k/(2d(d-k))$. In the case $k=0$ the sum is empty and the same computation holds. Hence
+\[
+ R_T^2=A^2+\|c_T\|^2=\frac12+\frac1{2(d-k)},
+\]
+as asserted.
+
+The locus of points at unit distance from every point of $T$ is a sphere of radius $\sqrt{1-R_T^2}$ about its circumcenter in an affine space perpendicular to the difference span of $T$; the affine space has dimension $D=d-a+1\ge z+1$. Its squared radius exceeds the squared circumradius of a unit simplex of $z$ vertices, since
+\[
+ 1-R_T^2\ge\frac12-\frac1{2(d-a+2)}
+       >\frac12-\frac1{2z}.
+\]
+In this affine space, center such a simplex on a $(z-1)$-plane and translate perpendicular to that plane to put its vertices on the required sphere. This includes the single point when $z=1$. Since $D\ge2$, rotations about the sphere center can avoid all finitely many previously assigned positions: every new point has the whole sphere as its orbit. For a fixed new point and an old occupied position, the rotations identifying them form a closed set with empty interior, since arbitrarily small rotations move a nonzero vector in dimension at least two. A finite union of such sets can be avoided. This makes all edges of $C$ and all edges into $H$ unit, by construction. The outside components have no edges to each other, so doing this in succession represents $G$.
+
+\section{The clique core}
+
+If $n=d+1$ and $H$ is not complete, a single complementary matching edge suffices. Suppose $H=K_{d+1}$. If there is a vertex $v$ of $H$ without neighbors outside $H$, put the other $d$ core vertices at $R_0 e_i$, $1\le i\le d$, on the sphere and restore the exterior by reverse spherical peeling. Then put $v$ at $t\sum_{i=1}^d e_i$, where
+\[
+ dt^2-2R_0t+R_0^2=1.
+\]
+Either real root is at distance one from all $d$ core points. Neither has norm $R_0$, because imposing $dt^2=R_0^2=1/2$ in the equation forces $t=0$, a contradiction. Hence it is distinct from all previous vertices. This is the free-vertex extension in~\cite{fks,shah}.
+
+It remains to treat the case that every core vertex has an outside neighbor. Let $m=d+1$. Represent the core as the vectors $e_i/\sqrt2$, $1\le i\le m$, in the affine hyperplane
+\[
+ \left\{x\in\mathbb R^m:\sum_{i=1}^m x_i=\frac1{\sqrt2}\right\},
+\]
+isometric to $\mathbb R^d$. For barycentric vectors $\lambda,\mu\in\mathbb R^m$ of coordinate sum one and Euclidean norm one, the corresponding squared distance between $\lambda/\sqrt2$ and $\mu/\sqrt2$ is $1-\lambda\cdot\mu$. Nonnegative coordinates are not required. Our goal is to represent each exterior vertex by such a vector, with at most three nonzero coordinates, making all required edges orthogonal in these coordinates.
+
+For an outside vertex $u$, let $T_u\subseteq[m]$ be the labels of its core neighbors, set $a_u=|T_u|$, and let $S_u=[m]\setminus T_u$. As the core survives the first peeling, $a_u\le d-2=m-3$. Therefore $|S_u|\ge3$. Let $\ell$ be the number of edges internal to the exterior, and put $A=\sum_u a_u$. By~\eqref{eq:budget} and the assumption that every core label is touched,
+\[
+ m\le A,\qquad A+\ell\le L-\binom{d+1}{2}=2m-5.
+\]
+Write $B=A-m$ for the number of repeated incidences (sum over labels of their multiplicity minus one). Then $0\le B\le d-4-\ell$.
+
+\begin{lemma}\label{lem:hall}
+For pairwise disjoint nonempty groups $P_1,\dots,P_j$ of outside vertices, with $j\ge2$, write $S(P_i)=\bigcap_{u\in P_i} S_u$. Then
+\begin{equation}\label{eq:hall}
+ \left|\bigcup_{i=1}^j S(P_i)\right|
+ \ge m-\left\lfloor\frac{B}{j-1}\right\rfloor .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each label outside this union is forbidden by at least one vertex of every group. By disjointness it has at least $j$ forbidden incidences, hence contributes at least $j-1$ to $B$. Counting these excluded labels proves the bound.
+\end{proof}
+
+Now perform a second peeling, keeping the core intact: delete an outside vertex $u$ whenever $a_u+3\deg_U(u)\le d-2$, where $U$ denotes the remaining outside graph. Let $K$ denote the residual outside vertex set, and write $r=|K|$, $e=e(G[K])$. If $K\ne\varnothing$ then it has no isolated vertex because $a_u\le d-2$. So $r\ge2$ and
+\[
+ \lceil r/2\rceil\le e\le \min\{d-4,\binom{r}{2}\},
+\]
+using $e\le\ell\le d-4$. All its vertices satisfy $a_u+3\deg_K(u)\ge d-1$. Summing gives
+\begin{equation}\label{eq:kernel}
+ r(d-1)\le A+6e\le2d-3-\ell+6e\le2d-3+5e.
+\end{equation}
+In particular $r\le6$, since the last side is at most $7d-23<7(d-1)$. For $d\ge20$, the conditions in~\eqref{eq:kernel} forbid each $r=3,4,5,6$: at $d=20$ already $r(d-1)>2d-3+5\binom r2$, and the difference grows with $d$ with slope $r-2$. If $r=2$, the two individual lists have size at least three and their union has size at least $m-B\ge5+\ell\ge6$ by~\eqref{eq:hall}, so they contain disjoint triples by Hall's theorem~\cite{hall} (use three copies of each vertex). If $K$ is empty, nothing is required at this stage.
+
+For $6\le d\le19$ and $r\in\{3,4,5,6\}$ set $B_{\max}=d-4-e\ge B$. Whenever
+\begin{equation}\label{eq:halltest}
+ m-\left\lfloor\frac{B_{\max}}{j-1}\right\rfloor\ge3j
+ \qquad(2\le j\le r),
+\end{equation}
+Hall's theorem together with~\eqref{eq:hall} assigns disjoint triples to the $r$ individual lists: for a subcollection of copies, its neighborhood contains the union of the corresponding vertices' lists, with size at least three times the number of those vertices.
+
+Of the admissible integer rows $(d,r,e)$, exactly 47 satisfy~\eqref{eq:kernel} and $\lceil r/2\rceil\le e\le\min\{d-4,\binom r2\}$ in the indicated ranges. Among these, the 19 rows displayed in Table~\ref{tab:cases} are the only failures of~\eqref{eq:halltest}. The accompanying short certificate enumerates these integer parameters, checking both the list and the inequalities used below. It does not enumerate graphs.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{c|l|l}
+$r$ & $(d,e)$ & failing $j$\\ \hline
+$3$ & $(6,2),(7,2),(7,3),(8,2)$ & $3$\\
+$4$ & $(7,3)$ & $3,4$\\
+$4$ & $(8,3),(8,4),(9,4),(9,5),(10,4),(10,5),(10,6)$ & $4$\\
+$5$ & $(9,5),(10,6)$ & $4,5$\\
+$5$ & $(11,7),(12,7),(12,8),(13,8),(13,9)$ & $5$
+\end{tabular}
+\caption{Exceptional integer rows for the individual-list Hall test.}
+\label{tab:cases}
+\end{table}
+
+\begin{lemma}\label{lem:groups}
+In every exceptional row of Table~\ref{tab:cases}, the residual vertices can be split into groups of at most three vertices, with pairwise disjoint triples of labels, one triple in the common allowed list of each group.
+\end{lemma}
+\begin{proof}
+Call a pair of vertices incompatible if their common allowed list has size at most two. Such a pair satisfies $a_u+a_v\ge m-2$. There cannot be two vertex-disjoint incompatible pairs, since they would imply $A\ge2m-4>2m-5$. Nor can there be an incompatible triangle: at most six labels occur in at least two of the three allowed lists (sum the three pairwise intersection sizes), and every other label has at least two forbidden incidences, contributing at least one to $B$. This gives $B\ge m-6$, whereas $B\le m-5-\ell\le m-7$, as $\ell\ge e\ge2$ in the exceptional rows. The graph of incompatible pairs is therefore a star, possibly empty or a single edge. Indeed, its edges are pairwise intersecting and it has no triangle.
+
+We use the star to group the vertices. Each group in the following constructions will have a common list of size at least three. In all rows, any two group lists have union of size at least $m-B\ge5+\ell\ge7$ by~\eqref{eq:hall}.
+
+If $r=3$, group a compatible pair and a singleton. Hall's theorem assigns two disjoint triples by the bound just proved.
+
+If $r=4$ and $d\ge8$, group a compatible pair and two singletons. For every listed row of this form, the three group lists together have union of size at least
+\[
+ m-\lfloor (d-4-e)/2\rfloor\ge9
+\]
+by~\eqref{eq:hall}; the last inequality is checked explicitly by the certificate. Thus Hall's criterion holds for the three groups.
+
+The case $r=4$, $d=7$, $e=3$ has $B=0$. All forbidden lists $T_u$ are therefore disjoint throughout the exterior. If the incompatible star is not full, match its center to a compatible other vertex (choose an arbitrary center when the star is empty); the remaining pair is compatible. Their common lists admit two disjoint triples by~\eqref{eq:hall}. If the star is full, let $u$ be its center and $s=|S_u|\ge3$. Each of its three leaves has a forbidden list containing at least $s-2$ elements of $S_u$. Since the three forbidden lists are disjoint, $3(s-2)\le s$ and hence $s=3$. The five labels $T_u$ are allowed by all three leaves. Take the triple $S_u$ for the center alone and any triple from $T_u$ for a group of all three leaves.
+
+If $r=5$, choose a center of the star (arbitrary if empty) to remain alone, and pair the other four vertices into two compatible pairs. The two-group union bound and the same three-group inequality $m-\lfloor (d-4-e)/2\rfloor\ge9$ hold in every such exceptional row, so Hall gives the three disjoint triples. There are no exceptional rows with $r=6$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\textwidth]{figure-1.pdf}
+\caption{The complement of the known obstruction consists of two triangles and $d-3$ isolated vertices (left). In residual clique extension, allocate disjoint triples of allowed coordinates to groups of at most three vertices (right); each group uses orthogonal rows on its own triple. The diagrams are schematic, not Euclidean realizations.}
+\label{fig:schematic}
+\end{figure}
+
+We now complete the representation. For the residual $K$, if the individual-list test succeeded, treat each vertex as a separate group. In the other cases use Lemma~\ref{lem:groups}. On each assigned triple choose a real orthogonal $3\times3$ matrix fixing the all-ones vector: take a generic rotation in its orthogonal plane, acting as the identity on the all-ones line. Its rows have norm one and coordinate sum one and are mutually orthogonal. We may choose all entries nonzero and avoid the coordinate basis vectors as rows. Indeed each entry is a nonconstant sinusoidal function of the rotation angle (each coordinate vector has nonzero projection to the rotation plane), so the prohibited equalities hold at only finitely many angles. Assign different rows to the vertices of each group and pad with zeros outside the triple. Distinct groups use disjoint coordinates, so all residual vertices are mutually orthogonal. Each has zero coordinates at its forbidden core labels. All are distinct, including from the core.
+
+Finally restore the vertices deleted during the second peeling in reverse order. For a vertex $u$, all already represented exterior neighbors were present at its deletion and have support of size at most three. Hence the number of labels allowed to $u$ and outside the support of every already represented exterior neighbor is at least
+\[
+ m-a_u-3\deg_U(u)\ge(d+1)-(d-2)=3.
+\]
+Choose a triple of these labels. The norm-one, coordinate-sum-one vectors supported there form a nondegenerate circle: the plane of sum one in $\mathbb R^3$ is at distance $1/\sqrt3$ from zero. Choose a vector on it avoiding the finitely many previously assigned vectors and the core basis vectors. It is orthogonal to all vectors at its already represented neighbors, whether in the core or exterior. Its remaining neighbors will be handled in their turn. This also handles the initially empty residual. Thus all edges are represented at distance one and all vertices at distinct positions.
+
+\section{Conclusion}
+
+The cases following~\eqref{eq:order} exhaust the core sizes. The only possible obstruction for a $K_{d+2}$-free graph in the edge budget is the graph $K_{d-3}\vee K_{3,3}$ found in Section~3. Its dimension exceeds $d$ by the geometric obstruction proved there, equivalently by the known formula of Noble~\cite{noble}; its largest clique has $d-1$ vertices. It has exactly $L$ edges, leaving no edges for any other vertices of a graph of size at most $L$. The $(d+2)$-clique itself is not representable in $\mathbb R^d$ by the dimension of a regular simplex. This proves Theorem~\ref{th:main}. As a consequence, the known uniqueness at the smaller budget $M$ also follows, consistently with~\cite{shah}. The result is for $d\ge6$, unrestricted finite graph order and ordinary (not faithful) embeddings; it asserts neither a threshold beyond $L$ nor a spherical representation of all the graphs considered.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{eht} P. Erd\H{o}s, F. Harary and W. T. Tutte, \href{https://doi.org/10.1112/S0025579300005222}{\emph{On the dimension of a graph}}, Mathematika \textbf{12} (1965), 118--122.
+\bibitem{es} P. Erd\H{o}s and M. Simonovits, \href{https://www.renyi.hu/~p_erdos/1980-25.pdf}{\emph{On the chromatic number of geometric graphs}}, Ars Combin. \textbf{9} (1980), 229--246.
+\bibitem{fks} N. Frankl, A. Kupavskii and K. J. Swanepoel, \href{https://doi.org/10.1016/j.jcta.2019.105146}{\emph{Embedding graphs in Euclidean space}}, J. Combin. Theory Ser. A \textbf{171} (2020), 105146. \href{https://arxiv.org/abs/1802.03092v2}{arXiv:1802.03092v2}.
+\bibitem{cn16} J. Chaffee and M. Noble, \href{https://ajc.maths.uq.edu.au/pdf/64/ajc_v64_p327.pdf}{\emph{Dimension 4 and dimension 5 graphs with minimum edge set}}, Australas. J. Combin. \textbf{64} (2016), 327--333.
+\bibitem{cn17} J. Chaffee and M. Noble, \href{https://doi.org/10.1007/s00373-017-1854-8}{\emph{A Dimension 6 Graph with Minimum Edge-set}}, Graphs Combin. \textbf{33} (2017), 1565--1576.
+\bibitem{shah} D. Shah, \emph{GraphDimension}, public Lean library, revision c03fe641 (30 September 2026). \href{https://github.com/Dishah3241/GraphDimension/blob/c03fe64128e2deedd0ec6165cf29522d37bc60b9/GraphDimension/Extremal/FKS/Uniqueness.lean}{Uniqueness at the complete-graph edge count}; \href{https://github.com/Dishah3241/GraphDimension/blob/c03fe64128e2deedd0ec6165cf29522d37bc60b9/GraphDimension/Extremal/FKS/EqualityBranches.lean}{The equality budget in the FKS branches}.
+\bibitem{noble} M. Noble, \href{https://combinatorialpress.com/article/jcmcc/Volume%20111/assorted-musings-on-dimension-critical-graphs.pdf}{\emph{Assorted Musings on Dimension-critical Graphs}}, J. Combin. Math. Combin. Comput. \textbf{111} (2019), 201--212. \href{https://arxiv.org/abs/2106.05333v2}{arXiv:2106.05333v2}.
+\bibitem{maehara} H. Maehara, \href{https://doi.org/10.1016/0012-365X(88)90217-8}{\emph{On the Euclidean dimension of a complete multipartite graph}}, Discrete Math. \textbf{72} (1988), 285--289.
+\bibitem{ch} V. Chv\'atal and D. Hanson, \href{https://doi.org/10.1016/0095-8956(76)90004-6}{\emph{Degrees and matchings}}, J. Combin. Theory Ser. B \textbf{20} (1976), 128--138.
+\bibitem{bk} N. Balachandran and N. Khare, \href{https://doi.org/10.1016/j.disc.2008.10.007}{\emph{Graphs with restricted valency and matching number}}, Discrete Math. \textbf{309} (2009), 4176--4180.
+\bibitem{hall} P. Hall, \href{https://doi.org/10.1112/jlms/s1-10.37.26}{\emph{On representatives of subsets}}, J. London Math. Soc. \textbf{10} (1935), 26--30.
+\bibitem{faithful} Alexander Tolmachev, \href{https://opencombgeo.github.io/preprints/faithful-bipartite-minimum-edges.pdf}{\emph{Minimum bipartite obstructions to faithful unit-distance realizability}}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 27 December 2026. \nolinkurl{https://opencombgeo.github.io/preprints/faithful-bipartite-minimum-edges.pdf}.
+\end{thebibliography}
+\end{document}

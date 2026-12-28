@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Critical clique counts in Euclidean diameter graphs}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Critical clique counts in Euclidean diameter graphs},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $X$ be a set of $n$ points of diameter at most one in $\R^d$. We prove that the number of copies of the unit regular simplex on $\lfloor d/2\rfloor+1$ vertices in $X$ is $O_d(n^{\lfloor d/2\rfloor})$. This is the upper bound conjectured by Frankl and Kupavskii at the critical clique rank, extending the previously known cases $d\le5$ to all dimensions. If $X$ lies on a sphere of radius $R\ne1/\sqrt2$ in $\R^d$ with $d\ge5$, then the same critical-rank estimate holds with $d$ replaced by $d-1$, with a constant independent of $R$. We prove ordered partite versions. The argument uses the diameter-cutting recurrence of Frankl and Kupavskii and their weighted-clique replacement construction. A strict improvement of the associated linear program absorbs the loss in the cutting exponents.
+\end{abstract}
+\noindent\textbf{Keywords:} diameter graph, regular simplex, cutting, clique, incidence bound.
+
+\section{Introduction}
+
+For integers $d\ge2$ and $2\le k\le d+1$, let $\mathrm{DIAM}(d,k,n)$ denote the maximum number of unit regular simplices on $k$ vertices in an $n$-point subset of $\R^d$ of diameter at most one. Equivalently, we count $k$-cliques in the graph joining pairs at distance one. For a set of diameter exactly one this is its diameter graph. Frankl and Kupavskii~\cite[Conjecture 2, p.~3]{fk} conjectured the upper bound
+\[
+ \mathrm{DIAM}(d,k,n)=O_d\bigl(\min\{n^k,n^{d-k+1}\}\bigr)
+\]
+for $k\le d$, with the stronger bound $O_d(n^{k-1})$ when $d$ is odd and $k=(d+1)/2$. Their Theorem 2 gives the bound $O_{d,\varepsilon}(n^{d/2+\varepsilon})$ for all $k$ in the stated range.
+
+We establish the conjectured upper bound in every dimension at the critical rank, the first rank at which the conjecture improves on the trivial bound $n^k$.
+
+\begin{theorem}\label{th:main}
+Let $d\ge2$, put $m=\lfloor d/2\rfloor$ and $k=m+1$. Suppose that $P_1,\ldots,P_k\subset\R^d$ are finite sets of at most $n$ points each, with
+\[
+ \diam\left(\bigcup_{i=1}^{k}P_i\right)\le1.
+\]
+The number of ordered tuples $(p_1,\ldots,p_k)\in P_1\times\cdots\times P_k$ satisfying $\|p_i-p_j\|=1$ for every $i\ne j$ is at most $C_d n^m$. In particular,
+\begin{equation}\label{eq:ambient}
+ \mathrm{DIAM}(d,\lfloor d/2\rfloor+1,n)=O_d(n^{\lfloor d/2\rfloor}).
+\end{equation}
+\end{theorem}
+
+For $d=2,3$ these are the classical linear diameter-edge bounds of Hopf and Pannwitz, and of Gr\"unbaum, Heppes and Straszewicz, respectively (see~\cite[Section 1]{swan}). For $d=4$ the triangle bound follows from the more precise eventual extremal theorem of Kupavskii~\cite[Theorem 5(2)]{kup}; the case $d=5$ was established by Frankl and Kupavskii~\cite[Theorem 9]{fk}. The new dimensions in~\eqref{eq:ambient} are $d\ge6$.
+
+\begin{theorem}\label{th:sphere}
+Let $d\ge5$, put $D=d-1$, $m=\lfloor D/2\rfloor$ and $k=m+1$. Suppose that $P_1,\ldots,P_k\subset\R^d$ each have at most $n$ points and all lie on one sphere of positive radius $R\ne1/\sqrt2$. If the diameter of their union is at most one, the number of ordered pairwise-unit tuples is at most $C'_d n^m$. The constant depends only on $d$, even as $R$ approaches $1/\sqrt2$.
+\end{theorem}
+
+In odd ambient dimension, the rank and estimate in Theorem~\ref{th:sphere} also follow from Theorem~\ref{th:main}. The additional dimension saving occurs in even ambient dimensions $d\ge6$. The hypothesis on $R$ excludes the radius at which orthogonal spherical factors may share their center. At much higher clique ranks, Kupavskii and Polyanskii~\cite[Theorems 5 and 17]{schur} proved the linear Schur bound and its spherical analogue for $R>1/\sqrt2$; their results do not give the present critical-rank estimates. For unrestricted point sets, Clemen, Dumitrescu and Liu~\cite{cdl} study regular simplices in the different range $d\ge2k$ and do not impose a diameter constraint.
+
+The cutting and round-by-round linear programming method comes from Agarwal and Sharir~\cite[Section 5]{as} and Frankl and Kupavskii~\cite[Section 4.3]{fk}. In particular the weighted maximum-clique argument and the replacement-class vector used below already occur in~\cite[Theorem 12]{fk}, in their analysis of general unit simplices. Our contribution is the use of the integer diameter-cutting weights at the critical rank to obtain a strict positive slack from that vector. This is sufficient to absorb an arbitrarily small cutting exponent loss in a genuine contracting recurrence; it does not require an endpoint cutting theorem or a new cutting construction.
+
+\section{Geometric profiles and the cutting input}
+
+Fix a regime: either unrestricted ambient sets, in which case $D=d$, or the common-sphere setting of Theorem~\ref{th:sphere}, in which case $D=d-1$. Put $m=\lfloor D/2\rfloor$ and $k=m+1$. We will use the argument below for $D\ge4$. For a graph $G$ on $[k]=\{1,\ldots,k\}$, call a family $(P_1,\ldots,P_k)$ compatible with $G$ if all pairs in $P_i\times P_j$ are at distance one whenever $ij\in E(G)$. Define $\Phi_G(n)$ to be the supremum of the number of ordered pairwise-unit tuples over all compatible families in the regime, with $|P_i|\le n$ and diameter at most one of the union. In the spherical regime the supremum also ranges over the common radius $R\ne1/\sqrt2$ and the sphere center. Empty parts contribute zero, so we may assume that all parts are nonempty. The parts need not be disjoint; distinct coordinates of a pairwise-unit tuple are necessarily distinct points.
+
+For a part $P_i$ of more than three points, let $\lambda_i$ be the minimum intrinsic dimension of a sphere containing it, or $d$ if no such sphere exists. If $P_i$ is contained in a sphere and has affine dimension $a_i$, projection of the center onto $\operatorname{aff}(P_i)$ shows that the minimum intrinsic sphere dimension is $a_i-1$. In particular $\lambda_i=1$ means that the part is contained in a circle. In what follows a family of \emph{high profiles} has more than three points in every part and $\lambda_i\ge2$ for all $i$. Set
+\begin{equation}\label{eq:weights}
+ w_i=\left\lfloor\frac{\lambda_i+1}{2}\right\rfloor,
+ \qquad w_* =\left\lfloor\frac{D+1}{2}\right\rfloor.
+\end{equation}
+For both regimes $1\le w_i\le w_*$. Indeed in the spherical regime $\lambda_i\le d-1=D$.
+
+We use the following form of the cutting theorem of Frankl and Kupavskii~\cite[Theorem 11 and Appendix, Theorem 23]{fk}. Given $s\le k$ lists of unit spheres in $\R^d$, write $B$ for the intersection of the unit balls that they bound. There is a subdivision of $B$ into $O_{d,k,\varepsilon}(t^{\lfloor(d+1)/2\rfloor+\varepsilon})$ cells such that, for each list of $N_j$ spheres, at most $N_j/t$ of its spheres cross any cell. On restriction to a sphere of intrinsic dimension $\lambda$ the cell bound is $O_{d,k,\varepsilon}(t^{\lfloor(\lambda+1)/2\rfloor+\varepsilon})$. A sphere crosses a cell if it contains some but not all of its points. We use only unequal lists large enough for the fixed cutting parameter $t$ (see the unequal-list rounds in~\cite[Sections 4.2--4.3]{fk}); all lists of bounded size will be handled directly below. The constants are uniform in the positions of spheres and in the radius of the restricting sphere.
+
+After cutting the support of a part of $M_i$ points or fewer, we subdivide its point set inside each cell into disjoint blocks of size at most $\lceil M_i/t^{w_i}\rceil$. This costs only $O_{d,k,\varepsilon}(t^{w_i+\varepsilon})$ blocks in total: the overhead beyond the number of cells is at most $M_i/\lceil M_i/t^{w_i}\rceil\le t^{w_i}$. It also preserves the cutting's crossing-list bound: if a required sphere meets a chosen point block but does not contain it, that sphere crosses the original cell. The case $t=1$ uses a single uncut point block and the full lists. No geometric regularity is needed of these point blocks themselves.
+
+\section{Strict slack in the weighted-clique program}
+
+For fixed high profiles and $G$ the old diameter-cutting program~\cite[Equations (10)--(13)]{fk} is to minimize $\sum_{i=1}^k w_ix_i$ over nonnegative real variables $x_i$ subject to
+\begin{equation}\label{eq:lp}
+ w_i x_i+\sum_{j\ne i:\,ij\notin E(G)}x_j\ge1
+ \qquad (i\in[k]).
+\end{equation}
+We prove the strict inequality needed at the critical rank.
+
+\begin{lemma}\label{lem:lp}
+For every compatible high-profile family in either regime with $D\ge4$, the program~\eqref{eq:lp} has a feasible vector of cost strictly less than $m=\lfloor D/2\rfloor$. There are constants $\gamma_d>0$ and $L_d<\infty$ such that the vector may be chosen with $\sum_iw_ix_i\le m-\gamma_d$ and $\sum_ix_i\le L_d$, uniformly over all families in the regime.
+\end{lemma}
+
+\begin{proof}
+Consider a clique $K$ of $G$ of size at least two. Every part indexed by $K$ is spherical, since it is at distance one from a fixed point of another part. Let $U_i$ be the direction space of its affine hull, of dimension $a_i=\lambda_i+1\ge3$. The cross-distance identities imply that these spaces are pairwise orthogonal: for $p,p'\in P_i$ and $q,q'\in P_j$, subtract the squared distances to obtain $(p-p')\cdot(q-q')=0$. Thus $\sum_{i\in K}a_i\le d$.
+
+In the common-sphere regime center the sphere at zero and write $p=c_i+u$, $p\in P_i$, with $u\in U_i$ and $c_i\perp U_i$. For distinct indices $i,j\in K$, the cross inner products are identically
+\[
+ p\cdot q=c=R^2-\tfrac12\ne0.
+\]
+Subtracting these identities across $P_j$ shows that every point of $P_i$ is orthogonal to $U_j$. Hence all $c_i$ lie in the common orthogonal complement of the $U_i$, and $c_i\cdot c_j=c\ne0$. That complement is nonzero, giving $\sum_{i\in K}a_i\le d-1$. Combining the two regimes,
+\begin{equation}\label{eq:budget}
+ \sum_{i\in K}a_i\le D,\qquad
+ W(K):=\sum_{i\in K}w_i\le\lfloor D/2\rfloor=m.
+\end{equation}
+
+Suppose first that $G$ has an edge. Choose a clique $K$ of maximum cardinality and, among such cliques, of maximum weight $W=W(K)$. If $W<m$, the vector with $x_i=1$ on $K$ and $x_i=0$ elsewhere is feasible and has cost $W<m$. Indeed every outside vertex has a nonneighbor in $K$.
+
+If $W=m$, there is some $i\in K$ with $w_i\ge2$. Otherwise, all $a_i=3$, because all profiles are high, and $|K|=W=m$. This would contradict~\eqref{eq:budget}, since $3m>D$ for $m\ge2$. Fix such an $i$ and use the replacement class of Frankl and Kupavskii,
+\[
+ L=\{j\notin K:\,j\text{ is adjacent to every vertex of }K\setminus\{i\}\},
+ \qquad \ell=|L|.
+\]
+Every $j\in L$ is nonadjacent to $i$. Also $L$ is independent, since replacing $i$ by two adjacent vertices of $L$ would increase $|K|$. Finally $w_j\le w_i$ for each $j\in L$ by maximality of the weight among maximum-cardinality cliques. Use the vector of their Theorem 12 for this one replacement class:
+\begin{equation}\label{eq:vector}
+ \begin{aligned}
+ x_i&=\tfrac12, & x_j&=1 &&(j\in K\setminus\{i\}),\\
+ x_j&=\frac{w_i}{2w_j(w_i+\ell-1)} && &&(j\in L),\\
+ x_j&=0 && &&(j\notin K\cup L).
+ \end{aligned}
+\end{equation}
+Since $w_i\ge2$, the denominators are positive, including when $L$ is empty.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.90\textwidth]{figure-1.pdf}
+ \caption{Schematic of the replacement class $L$ for a maximum-cardinality, maximum-weight clique $K$. Solid edges denote adjacency required by the definition, dashed edges denote forced nonadjacency. The graph outside $K\cup L$ is not prescribed, but each of its vertices has a nonneighbor in $K\setminus\{i\}$.}
+ \label{fig:replacement}
+\end{figure}
+
+For $i$ and the other vertices of $K$, feasibility follows from $w_i/2\ge1$ and $w_j\ge1$, respectively. For each $j\in L$, its nonneighbors include $i$ and the other $\ell-1$ elements of $L$. Since their weights are at most $w_i$, the left side of~\eqref{eq:lp} is at least
+\[
+ \frac12+\frac{w_i}{2(w_i+\ell-1)}+
+ \frac{\ell-1}{2(w_i+\ell-1)}=1.
+\]
+Every other outside vertex misses a vertex of $K\setminus\{i\}$, where the variable is one. The cost is
+\begin{equation}\label{eq:strict}
+ W-\frac{w_i}{2}+\frac{\ell w_i}{2(w_i+\ell-1)}
+ =m-\frac{w_i(w_i-1)}{2(w_i+\ell-1)}<m.
+\end{equation}
+This is the strict improvement; it is valid also for $\ell=0$.
+
+If $G$ has no edges, put
+\[
+ x_i=\frac{w_*}{w_i(w_*+k-1)}\qquad (i\in[k]).
+\]
+Then $w_ix_i=w_* /(w_*+k-1)$ and each $x_j\ge1/(w_*+k-1)$, proving feasibility. The cost equals $kw_* /(w_*+k-1)$. For $D=2m$ this is $(m+1)/2<m$; for $D=2m+1$ it is $(m+1)^2/(2m+1)<m$. Both inequalities hold for $m\ge2$.
+
+There are only finitely many graphs on $[k]$ and weight profiles for fixed $d$. For each of the realizable graph--profile pairs, the displayed construction gives at least one feasible rational vector of strictly smaller cost than $m$. Taking the smallest positive slack and the largest sum of variables among these finitely many choices gives the required $\gamma_d,L_d$.
+\end{proof}
+
+\section{The contracting recurrence}
+
+For fixed $d$ and a fixed regime, suppose that an upper bound $C_{\mathrm{low}} n^m$ is known for families that do not have high profiles, for every compatibility graph. We show that this suffices to prove $\Phi_G(n)=O_d(n^m)$ for every $G$.
+
+Proceed by induction on the number of missing edges of $G$. For the complete compatibility graph there are no high-profile families, since~\eqref{eq:budget} would give $3k\le D$. Thus the low-profile bound supplies the base case. Assume the assertion has been established for all graphs obtained from $G$ by adding at least one edge.
+
+Choose a large constant $T>3$, to be fixed in terms of $d$ only. For a given high-profile family compatible with $G$, choose the vector of Lemma~\ref{lem:lp} and put $t_i=\lceil T^{x_i}\rceil$ (with $t_i=1$ if $x_i=0$). Fix $\varepsilon>0$ so small that $\varepsilon L_d\le\gamma_d/2$. There are $k$ successive cutting rounds, following~\cite[Section 4.3, Equation (13)]{fk}. Within a family descended from the original profile, keep the same support spheres of dimensions $\lambda_i$ (or the entire ambient space for nonspherical parts) even if some descendant has a smaller minimal sphere. This keeps the original weights and all chosen parameters valid.
+
+In round $i$, cut the current part $P_i$ using the current lists of spheres centered at points of $P_j$ for $ij\notin E(G)$, $j\ne i$. All these centers are within distance one from every point to be cut. Apply the block subdivision described above. If there are no missing-neighbor lists, simply subdivide the current point part into blocks of the stated size without using any cutting. If at any stage a part has size below the fixed sample-size and parameter bound for these cuttings (a constant depending on $d,T$), stop that branch and count at most $C(d,T)n^{k-1}=C(d,T)n^m$ tuples by choosing this coordinate first. Thus all actually used cuttings with $t_i>1$ are on sufficiently large lists.
+
+For a chosen block in the round, every pairwise-unit tuple through it has one of two types. If the sphere centered at a required partner in some missing-neighbor part contains the entire chosen block, keep that block and restrict the partner part to the centers of spheres containing it. These restricted families are compatible with $G+ij$, and the outer induction bounds each such error branch by $O_d(n^m)$. We may sum over all such choices $j$, even if they overcount a tuple. Otherwise every required missing-neighbor partner is among the crossing spheres of the original cell. Restrict each missing-neighbor list to its crossing centers and continue with this regular branch.
+
+On a regular branch, the upper size envelope $M_i$ for the current point part is reduced to $\lceil M_i/t_i^{w_i}\rceil$ and each missing-neighbor envelope $M_j$ to at most $\lceil M_j/t_i\rceil$. Other parts are unchanged. Each round creates at most $O_{d,k,\varepsilon}(t_i^{w_i+\varepsilon})$ blocks per continuing branch. In the case $t_i=1$ the same description works with a single block; no shrinkage is required. Since all parameters are fixed independently of $n$, there are at most a constant $C(d,T)$ branches that stop early or go to a larger compatibility graph. Their total contribution is at most $B_d(T)n^m$ by the size bound or the outer induction.
+
+The number of regular branches completing all rounds is at most
+\begin{equation}\label{eq:branches}
+ A_d\prod_{i=1}^k t_i^{w_i+\varepsilon}
+ \le A'_d T^{m-\gamma_d/2}.
+\end{equation}
+Here the rounding factors are absorbed into $A'_d$, independent of $T$, and Lemma~\ref{lem:lp} bounds the exponent. The size of each final part is at most
+\begin{equation}\label{eq:sizes}
+ \frac{n}{t_i^{w_i}\prod_{j\ne i:\,ij\notin E(G)}t_j}+k
+ \le\frac nT+k.
+\end{equation}
+The first inequality follows by iteration: each ceiling adds at most one, subsequent shrinkage factors are at least one, and there are at most $k$ rounds. The second follows from~\eqref{eq:lp}.
+
+For $n\ge2kT$ every regular branch thus has part sizes at most $\lceil2n/T\rceil$. The constants in the count of regular branches are uniform over all high profiles, so for such families the total number of tuples is bounded by
+\begin{equation}\label{eq:rec}
+ A'_d T^{m-\gamma_d/2}\Phi_G(\lceil2n/T\rceil)+B_d(T)n^m.
+\end{equation}
+In particular the bounded-size branches and the possible changes of the minimal profiles of the descendants cause no dependence on $n$ in the constant term.
+
+Choose $T>3$ large enough that $A'_d3^m T^{-\gamma_d/2}<1/2$. For sufficiently large $n$, $\lceil2n/T\rceil\le3n/T<n$. By strong induction on $n$, assuming $\Phi_G(n')\le M_G(n')^m$ for all smaller $n'$, the first term of~\eqref{eq:rec} is at most $M_Gn^m/2$. Choose $M_G$ greater than $2B_d(T)$, $C_{\mathrm{low}}$, and the finitely many bounds needed for small $n$. Then all high-profile families satisfy the required estimate, and the low-profile families also do. This completes the induction on missing edges. The strict slack in~\eqref{eq:strict} is what makes this a contracting recurrence at the exponent $m$, rather than just an estimate with an additional $\varepsilon$.
+
+\section{Circle parts and the dimension induction}
+
+We prove Theorem~\ref{th:main} by induction on $d$, using the ordered partite statement in dimensions two and three as bases. For two parts the union has at most $2n$ vertices, and the partite edge count is at most twice the total number of unit edges. The classical linear diameter-edge bounds cited above therefore give the bases. If the diameter is smaller than one, there are no unit edges.
+
+Assume $d\ge4$ and the result in dimension $d-2$. In the unrestricted ambient regime $D=d$, so $k=m+1$ with $m=\lfloor d/2\rfloor$. It remains to supply the low-profile bound needed in Section 4. If some part has at most three points, there are at most $3n^{k-1}=3n^m$ tuples. Otherwise a low profile means that some part, say $P_i$, lies on a circle. We use the circle-removal idea of~\cite[Lemma 4]{fk}, giving the precise partite argument here.
+
+For any point $q$ from another part, its unit sphere meets the circle either in every point or in at most two points. Indeed, expansion of the squared distance equation reduces its restriction to the circle to a linear equation. Thus the number of tuples with some partner point not at distance one from the whole circle is at most $2(k-1)n^{k-1}$. To count the remaining tuples, restrict every other part to the common unit-distance locus from the circle. This locus lies in the affine space of dimension $d-2$ perpendicular to the circle's plane through its center. Subtracting the squared distance equations against three distinct circle points forces the projection onto that plane to be the center. All retained points still have union diameter at most one. The induction hypothesis in dimension $d-2$ bounds the count of the remaining $k-1=m$ coordinates by $C_{d-2}n^{m-1}$, since their number is the critical rank there. There are at most $n$ choices of circle point. The total is $O_d(n^m)$, independently of $G$.
+
+The contraction from Section 4 now applies to all high-profile families in dimension $d$ and completes the dimension induction. Taking every part to be $X$ gives the uncolored assertion, since each $k$-clique has exactly $k!$ orderings.
+
+We turn to Theorem~\ref{th:sphere}. Use $D=d-1\ge4$ and center the common sphere at zero. Again the bounded-part argument applies. For a circle part $P_i$ write its affine plane as $c_i+U_i$, with $c_i\perp U_i$ and $\dim U_i=2$. For a common-sphere point $q$, distance one to every point of the circle is equivalent to
+\begin{equation}\label{eq:spherecircle}
+ q\perp U_i,\qquad q\cdot c_i=R^2-\tfrac12.
+\end{equation}
+This follows by subtracting the constant-norm inner product equations; the circle spans its plane. Because $R^2-1/2\ne0$, either there are no solutions (for instance if $c_i=0$) or the second equation is a nontrivial independent affine constraint within $U_i^\perp$. The common-neighbor locus therefore lies in an affine space of dimension $d-3=D-2$. As before the tuples with a partner not fully adjacent to the circle have count at most $2(k-1)n^{k-1}$. For the other tuples apply the already proved ambient theorem in dimension $D-2$ to the remaining $k-1$ parts, then multiply by at most $n$ choices from the circle. This gives the bound $O_d(n^m)$. Its constant is independent of the radius; the dimension estimate does not require any quantitative lower bound on $|R^2-1/2|$.
+
+The same high-profile recurrence applies with effective dimension $D$, using the stricter budget~\eqref{eq:budget}. Its cutting constants, profile choices and strict slack depend only on $d$. This proves Theorem~\ref{th:sphere} including its uniformity.
+
+The results establish precisely the critical-rank upper bounds, and the extra spherical saving in even ambient dimension away from $R=1/\sqrt2$. We have not proved the remaining higher-rank cases of Conjecture 2, a matching lower bound in every dimension, or an analogue of the spherical improvement at the exceptional radius. No unrestricted unit-simplex count or coloring statement is asserted.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{fk} N. Frankl and A. Kupavskii, \href{https://arxiv.org/abs/2112.10245}{\emph{On the Erd\H{o}s--Purdy problem and the Zarankiewicz problem for semialgebraic graphs}}, arXiv:2112.10245, 2021.
+\bibitem{as} P. K. Agarwal and M. Sharir, \href{https://doi.org/10.1007/s00454-002-0727-x}{\emph{The number of congruent simplices in a point set}}, Discrete Comput. Geom. \textbf{28} (2002), 123--150.
+\bibitem{swan} K. J. Swanepoel, \href{https://doi.org/10.1007/s00454-008-9082-x}{\emph{Unit distances and diameters in Euclidean spaces}}, Discrete Comput. Geom. \textbf{41} (2009), 1--27.
+\bibitem{kup} A. B. Kupavskii, \href{https://doi.org/10.1007/s00454-014-9581-x}{\emph{Diameter graphs in $\R^4$}}, Discrete Comput. Geom. \textbf{51} (2014), 842--858. \href{https://arxiv.org/abs/1306.3910}{arXiv:1306.3910}.
+\bibitem{schur} A. B. Kupavskii and A. Polyanskii, \href{https://doi.org/10.1007/s00493-016-3340-y}{\emph{Proof of Schur's conjecture in $\R^d$}}, Combinatorica \textbf{37} (2017), 1181--1205. \href{https://arxiv.org/abs/1402.3694}{arXiv:1402.3694}.
+\bibitem{cdl} F. C. Clemen, A. Dumitrescu and D. Liu, \href{https://arxiv.org/abs/2507.19841v5}{\emph{The number of regular simplices in higher dimensions}}, arXiv:2507.19841v5, 2026.
+\end{thebibliography}
+\end{document}
