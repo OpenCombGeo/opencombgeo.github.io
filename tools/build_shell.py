@@ -259,10 +259,10 @@ def controls(topic_buttons=False,route='results'):
     area=f'<div{" hidden" if route=="results" else ""}><label for="area">Topic</label><select id="area" data-aliases="{e(json.dumps(QUERY_ALIASES,ensure_ascii=False,separators=(chr(44),chr(58))))}"><option value="">All topics</option>{opt}</select></div>'
     if route=='results':
         formats='<div><label for="format">Evidence</label><select id="format"><option value="">All manuscripts</option><option value="archive">With verification package</option></select></div>'
-        order='<div id="catalog-sort-field"><label for="sort">Order</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="significance">Highest significance</option><option value="topic">By topic</option><option value="title">Title</option></select></div>'
+        order='<div id="catalog-sort-field"><label for="sort">Order</label><select id="sort"><option value="newest">Newest first</option><option value="relevance" hidden disabled>Most relevant</option><option value="oldest">Oldest first</option><option value="significance">Highest significance</option></select></div>'
         return '<div class="controls result-tools catalog-search-controls">'+query+area+formats+order+'</div>'+tabs
     formats=f'<div{" hidden" if route=="preprints" else ""}><label for="format">Format</label><select id="format"><option value="">All formats</option><option value="pdf">PDF manuscripts</option><option value="html">Reading notes and result links</option></select></div>'
-    order='<div id="catalog-sort-field" data-always-hidden="true" hidden><label for="sort">Order within topics</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title</option><option value="significance">Significance</option></select></div>'
+    order='<div id="catalog-sort-field" data-always-hidden="true" hidden><label for="sort">Order within topics</label><select id="sort"><option value="newest">Newest first</option><option value="relevance" hidden disabled>Most relevant</option><option value="oldest">Oldest first</option><option value="significance">Significance</option></select></div>'
     css='library-tools' if route=='library' else 'library-tools preprint-tools'
     return f'<div class="{css} catalog-search-controls">'+query+area+formats+order+'</div>'
 def empty():
