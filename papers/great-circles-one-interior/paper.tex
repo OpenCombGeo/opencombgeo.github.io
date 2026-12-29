@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Three-coloring great-circle arrangements\\with a large face}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={Three-coloring great-circle arrangements with a large face},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+
+\begin{abstract}
+Let \(n\ge 3\) great circles on the sphere have no triple crossing. We prove that if some face has at least \(n-1\) sides, the crossings can be colored with three colors so that consecutive crossings on each circle receive different colors. In an affine chart of the dual configuration there is at most one point inside the convex hull. With one interior point, we encode the order of the crossings on its circle by a binary word. Two cyclic sequences color all other crossings. A finite transition system chooses their differences and colors the remaining circle. An exact computation on words of length at most 23 suffices for arbitrary \(n\).
+\end{abstract}
+
+\noindent\textbf{Keywords.} Great circles, arrangement graphs, vertex coloring, convex hulls.
+
+\section{The large-face condition}
+
+The arrangement graph of a simple arrangement of great circles has the crossings as vertices and the arcs between consecutive crossings as edges. Simplicity means that the circles are distinct and no three pass through a common point. Felsner, Hurtado, Noy and Streinu \cite{FHNS} asked whether every such graph is three-colorable. The question also appears as Problem 44 of the Open Problems Project \cite{TOPP}.
+
+Chiu et al. \cite{Chiu} proved three-colorability for triangle-saturated pseudocircle arrangements and reported verification for up to eleven great-pseudocircles. Schubr \cite{Schubr} reports a computer-assisted proof for twelve great circles, using the dual convex hull and radial orders of the interior points. We give a result with no bound on the number of circles.
+
+\begin{theorem}\label{thm:main}
+Let \(n\ge 3\). If a simple arrangement of \(n\) great circles has a face with at least \(n-1\) sides, its arrangement graph is three-colorable.
+\end{theorem}
+
+We allow antipodal crossings to receive different colors. The theorem leaves open the general problem for arrangements in which every face has at most \(n-2\) sides.
+
+To see the dual formulation, take an interior point of the chosen face as the north pole. Choose each normal \(U_i\) to have last coordinate 1, writing \(U_i=(Q_i,1)\) with \(Q_i\) in the plane. No three of the \(Q_i\) are collinear. The closed face consists of unit vectors \(x\) satisfying \(U_i\cdot x\ge 0\) for every \(i\). A side on circle \(i\) gives, at an interior point of the side, an affine function of \(Q\) vanishing at \(Q_i\) and strictly positive on all other points. Conversely, every convex hull vertex has such a supporting function, hence gives a side. There is only one side per such vertex, since the cone cut out by these inequalities is convex and contains no line. Thus the number of sides equals the number of hull vertices.
+
+Write \(V_{ij}\) for the unit vector in the direction \(U_i\times U_j\). Its antipode is \(V_{ji}\). The order along circle \(i\) is obtained from the directions \(Q_j-Q_i\) and their negatives by the linear isomorphism
+\[
+v\longmapsto U_i\times(v,0)
+\]
+onto the plane of the circle, followed by normalization. We can choose either orientation when listing a cycle. Label the \(h\) hull vertices counterclockwise, starting at 0, with subscripts taken modulo \(h\). On circle \(i\) the hull crossings alone appear as
+\[
+V_{i,i+1},\ldots,V_{i,i-1},\quad V_{i+1,i},\ldots,V_{i-1,i}.
+\]
+Indeed, the rays to all other hull vertices lie in an angle less than \(\pi\) and occur in boundary order.
+
+\section{All points on the hull}
+
+First let \(h=n\). Use colors in \(\mathbb Z/3\mathbb Z\) throughout. Arrange the vertices in rows \(M_{d,i}=V_{i,i+d}\) for \(1\le d\le n-1\). The order just given shows that a vertex in row \(d+1\), column \(i\), is adjacent to columns \(i,i+1\) in row \(d\). The remaining edges join cyclic neighbors within row 1 and within row \(n-1\), at the two joins in each circle.
+
+Any proper cyclic row \(a_i\) can be followed by the two rows \(-a_i-a_{i+1}\) and \(a_{i+1}\). The first of these uses the third color on each pair, and the second is again proper. For even \(n\), start with alternating zeros and ones and repeat this step. For \(n=3\) take the rows \(012\) and \(201\).
+
+For odd \(n=5+2k\) take the first four rows to be
+\[
+\begin{array}{ll}
+(01)^k&01012\\
+(22)^k&22201\\
+(00)^k&00120\\
+(12)^k&12012
+\end{array}
+\]
+where the two parts of each row are concatenated. The outer rows are proper cycles. The second row gives the third color on consecutive pairs of the first row. The third gives the third color on the preceding and current entries of the fourth row. Each entry of the third row differs from the current and next entries of the second, including the wrap from the final 1 to the initial 2. Append rows two at a time as above until there are \(n-1\) rows.
+
+\section{One interior point and a half-turn}
+
+Now \(h=n-1\) and the remaining dual point \(P\) lies strictly inside the polygon. Denote the extra crossings by
+\[
+Z_i=V_{iP},\qquad Y_i=V_{Pi}.
+\]
+Let \(t_i\) be the last hull index seen in the open counterclockwise half-turn from the ray \(P Q_i\). The rays from \(P\) occur in hull order. Equivalently, \(i+1,\ldots,t_i\) are precisely the indices \(j\) for which \(P\) is left of the oriented line \(Q_i Q_j\), since
+\[
+\det(Q_j-Q_i,P-Q_i)=\det(Q_i-P,Q_j-P).
+\]
+This list contains \(i+1\) and excludes \(i-1\) by strict interiority. Consequently \(Z_i\) is inserted between \(V_{i,t_i}\) and \(V_{i,t_i+1}\) on circle \(i\), and \(Y_i\) between their antipodes.
+
+Sweep two opposite rays from \(P\) counterclockwise through a half-turn, starting away from the hull directions and their opposites. Record 0 when the first ray meets a hull vertex, and 1 when the opposite ray does. There are \(h\) events, all distinct. The next half-turn gives the complemented word. Both letters occur, since the polygon surrounds \(P\). The map \(v\mapsto -U_P\times(v,0)\), followed by normalization, sends the direction of \(P Q_i\) to \(Z_i\) and its opposite to \(Y_i\). Thus each event gives one crossing on each of two successive halves of circle \(P\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{A sweep with word \(001100101\). At the first event the indices are \(a=0\) and \(b=5\), so \(t_0=4\). The dashed chord joins 0 to 4. Read the first list of crossings and then the second to traverse circle \(P\).}
+\label{fig:sweep}
+\end{figure}
+
+Start the numbering so that the first ray encounters vertex 0 first among its own events. If the word has \(m\) zeros, the two rays encounter respectively the intervals \(0,\ldots,m-1\) and \(m,\ldots,h-1\). Maintain the next indices \(a,b\), starting with \(0,m\). At a 0 we have \(i=a,\ t_i=b-1\), since \(b\) is the next vertex beyond the opposite ray. Record \(Z_a,Y_a\) on the first and second halves and advance \(a\) by one. At a 1 we have \(i=b,\ t_i=a-1\). Record \(Y_b,Z_b\) and advance \(b\). The final indices are \(m,0\) modulo \(h\).
+
+\section{Coloring the hull crossings}
+
+The key choice is to color the two antipodes of a hull crossing by the same rule with two separate cyclic sequences. Moving along a hull circle then changes only one summand until we reach an extra crossing or a join. This leaves two lists of local constraints on the extra circle.
+
+Take cyclic sequences \(s_i,r_i\) in \(\mathbb Z/3\mathbb Z\) with nonzero successive differences, including at the wrap. For each unordered pair of hull points, order it as \(i,j\) so that \(P\) lies to the left of \(Q_i Q_j\). Set
+\[
+C(V_{ij})=s_i+s_{j-1},\qquad C(V_{ji})=r_i+r_{j-1}.
+\]
+In the first half of circle \(i\), the colors are \(s_i+s_{j-1}\) up through \(j=t_i\), then \(r_j+r_{i-1}\) from \(j=t_i+1\) onward. A crossing \(Z_i\) separates the two ranges. On the second half, interchange \(s,r\) and use \(Y_i\). At one join the two consecutive colors are \(2r_{i-1},2r_i\), and at the other they are \(2s_{i-1},2s_i\). Hence every edge with two hull crossings is proper.
+
+The two forbidden colors at \(Z_i\) from circle \(i\) are \(s_i+s_{t_i-1}\) and \(r_{i-1}+r_{t_i+1}\). At \(Y_i\) interchange \(s\) and \(r\). It remains to avoid these colors and ensure that consecutive vertices on circle \(P\) differ.
+
+\section{A finite transition system}
+
+Put \(\Delta s_i=s_i-s_{i-1}\), using signs \(1,-1\) as representatives, and likewise for \(r\). At the two next indices keep
+\[
+A=(\Delta s_{a-1},\Delta s_a,\Delta r_{a-1},\Delta r_a),
+\qquad B=(\Delta s_{b-1},\Delta s_b,\Delta r_{b-1},\Delta r_b).
+\]
+Use the common offset \(G=s_{a-1}+s_{b-1}\), and put \(D=r_{a-1}+r_{b-1}-G\). Let \(X,Y\) be the previous colors on the two halves of circle \(P\), each minus \(G\). Finally let \(c\) count, modulo 3, the negative \(s\)-differences already used. The state is \((A,B,D,X,Y,c)\), with \(G\) omitted.
+
+For letter 0 write \(A=(\alpha,p,\beta,q)\) and \(B=(u,v,y,z)\). The new colors of \(Z_a,Y_a\) are \(G+x,G+w\), respectively. Since \(t_a=b-1\), the exclusions just derived become
+\[
+x\notin\{X,p-u,D+z\},\qquad
+w\notin\{Y,D+q-y,v\}.
+\]
+For example, the hull neighbors of \(Z_a\) have colors \(s_a+s_{b-2}=G+p-u\) and \(r_{a-1}+r_b=G+D+z\). After advancing \(a\), the offset increases by \(p\). For any new signs \(e,f\), the successor is
+\[
+\big((p,e,q,f), B, D+q-p, x-p, w-p, c+\mathbf{1}_{p=-1}\big).
+\]
+For letter 1 exchange \(A,B\) and also \(X,Y\), perform the letter 0 rule, then undo the exchanges on the successor. This accounts for the opposite order of \(Y_b,Z_b\).
+
+\begin{lemma}\label{lem:return}
+Suppose a path for the word starts with \(A=B\), \(X=Y\), \(c=0\), and ends with the same first five components and \(c=-h\) modulo 3. Then the arrangement has a proper three-coloring.
+\end{lemma}
+
+\begin{proof}
+Read the signs \(p,q\) used by each advance as the two differences at the index being processed. These indices cover \(0,\ldots,h-1\) exactly once. Within either interval the transition shifts the sign pairs by one place. At its end the pair of windows equals the initial pair at the other interval, since the two indices have exchanged and \(A=B\) initially. Thus the recorded signs agree with every window, including the two ends of each interval. This also applies if an interval has length one.
+
+The sum of the \(s\)-differences is \(h-2c=h+c=0\) modulo 3. The return of \(D\) gives the same sum for \(r\). Integrate both sets of differences around the cycle. A constant added to all \(r_i\) changes the initial value of \(r_{a-1}+r_{b-1}-G\) by twice that constant. Choose it to realize the prescribed initial \(D\). The updates then give the correct \(D\) at every event.
+
+Now compute \(G\) at each step and use the indicated two colors. The exclusions check every consecutive pair within each half as well as both neighbors on the hull circles. At the end \(G\) has returned because the indices exchanged. The last color on each half must be the predecessor color for the other half. This holds since \(X,Y\) returned to their initial equal values. Thus both joins on circle \(P\) are proper.
+\end{proof}
+
+\section{Finite verification and concatenation}
+
+Call the first five components of a state its base. An increment means the change of \(c\) modulo 3. Since no choice depends on \(c\), returns to the same base concatenate and their increments add.
+
+\begin{lemma}\label{lem:blocks}
+Put \(F=(1,1,1,1)\) and \(H=(1,-1,-1,1)\).
+\begin{enumerate}
+\item From the base \((F,F,0,1,1)\), either single letter admits a return with increment 0. Either constant word of length 4 admits returns with all three increments.
+\item From the base \((H,H,0,0,0)\), every binary word of length 12 through 23 without four consecutive equal letters admits returns with all three increments.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Finite check]
+There are at most \(16^2\cdot 3^4=20736\) states. For a set \(R\) of states let \(T_e(R)\) be the union of all their successors under letter \(e\). Start with the singleton having the indicated base and \(c=0\). For the first assertion apply \(T_e\) four times for each letter \(e\), testing membership of the required states after steps 1 and 4.
+
+For the second assertion keep pairs \((k,R)\). Here \(k\) is the length of the final run, positive for ones and negative for zeros, and \(R\) is the entire reachable set. Start at length zero with \(k=0\) and the singleton above. Replace each pair by the two pairs
+\[
+(\min(-1,k-1),T_0(R)),\qquad(\max(1,k+1),T_1(R)),
+\]
+discarding pairs whose first coordinate has absolute value 4. Merge equal pairs. Induction on the length shows that every admissible word is represented, since both the available next letters and the successor sets depend only on this pair.
+
+At lengths 12 through 23 the successive numbers of distinct pairs are
+\[
+1326,\ 1386,\ 1058,\ 706,\ 458,\ 336,\ 292,\ 282,\ 276,\ 276,\ 274,\ 272.
+\]
+At every one of these lengths, every set \(R\) contains \((H,H,0,0,0,c)\) for all three \(c\). The accompanying program \texttt{verify.py} performs both checks using exact sets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The convex case was proved in Section 2. In the case of one interior point and \(h\ge12\), first suppose the word contains four consecutive equal letters. Use the first base of Lemma~\ref{lem:blocks}, choosing increment \(-h\) for one such block and 0 for each remaining letter. Otherwise split off blocks of length 12 until the last block has length between 12 and 23. Use the second base with increment \(-h\) on the last block and 0 on every other block. In both cases Lemma~\ref{lem:return} applies.
+
+For \(3\le h\le11\) we give explicit colorings in the verification package. To enumerate the cases, form the circular word consisting of the given word followed by its complement. It has no run of \(h\) zeros. Such a run would put all hull directions in an open semicircle, since the event antipodal to the first zero is a one exactly \(h\) positions later. Choose the lexicographically least length-\(h\) factor of the circular word. This only changes the start of the sweep and the hull numbering.
+
+Enumerating the \(2^h\) words, rejecting the forbidden run and retaining just these representatives gives respectively
+\[
+1,\ 1,\ 3,\ 5,\ 9,\ 15,\ 29,\ 51,\ 93
+\]
+cases. For each of these 207 words, the file \texttt{small-colorings.txt} lists colors of all \(V_{ij}\) in lexicographic order of the pairs \(i\ne j\), with \(P\) indexed by \(h\). The checker reconstructs each hull cycle by inserting \(P\) just after \(t_i\) in the cyclic list \(i+1,\ldots,i-1\) and using this order in both halves. It appends the two recorded lists for circle \(P\) to each other. On each cycle it checks all adjacent colors, including the last against the first. All tests pass.
+\end{proof}
+
+\noindent\textbf{Reproducibility.}
+The \href{https://opencombgeo.github.io/verification/great-circles-one-interior.zip}{verification package} includes the colorings, a generator and the complete finite checks. Run \texttt{python3 verify.py} with Python 3.10 or later and assertions enabled. Verification uses only the standard library and does not invoke a solver.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, implemented the finite checks and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{FHNS}
+S. Felsner, F. Hurtado, M. Noy and I. Streinu,
+Hamiltonicity and colorings of arrangement graphs,
+\emph{Discrete Appl. Math.} \textbf{154} (2006), 2470--2483.
+\href{https://doi.org/10.1016/j.dam.2006.04.006}{DOI: 10.1016/j.dam.2006.04.006}.
+
+\bibitem{TOPP}
+The Open Problems Project,
+\href{https://topp.openproblem.net/p44}{Problem 44, Coloring great circle arrangements}.
+
+\bibitem{Chiu}
+M.-K. Chiu, S. Felsner, M. Scheucher, F. Schr\"oder, R. Steiner and B. Vogtenhuber,
+Coloring circle arrangements: New 4-chromatic planar graphs,
+\emph{European J. Combin.} \textbf{121} (2024), 103839.
+\href{https://doi.org/10.1016/j.ejc.2023.103839}{DOI: 10.1016/j.ejc.2023.103839}.
+\href{https://arxiv.org/abs/2205.08181}{arXiv:2205.08181}.
+
+\bibitem{Schubr}
+S. Schubr, Every simple arrangement of twelve great circles is 3-colourable,
+\emph{Luminary Research Archive}, edition 15, 25 December 2026.
+\href{https://research.luminaryoddities.org/LO-2026-0445/v/15}{LO-2026-0445/v15}.
+
+\end{thebibliography}
+\end{document}

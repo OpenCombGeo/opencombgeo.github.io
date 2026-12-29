@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{The restricted Larman conjecture for\\intersection sizes one, two and three}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={The restricted Larman conjecture for intersection sizes one, two and three},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+
+\begin{abstract}
+Let \(\mathcal F\) be a family of \(k\)-subsets of an \(n\)-element set such that any two distinct members intersect in one, two or three elements. We prove that, for all sufficiently large \(n\), the family can be partitioned into at most \(n\) subfamilies in which every two members meet in at least two elements. The threshold is independent of \(k\). The proof uses a second moment bound after removing stars. Near \(k^2=n\), the Tutte--Berge formula and a rank estimate force a large subfamily with all intersections of size one in any counterexample. Counting triples in its uncovered pairs then rules out even the first star removal. A separate matching argument proves the same partition bound for all \(n\) if every pair of ground elements occurs in at most two members, with no bound on their intersection sizes.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Intersecting families, Borsuk's problem, restricted Larman conjecture, matchings.
+
+\section{The partition problem}
+
+Write \([n]=\{1,\ldots,n\}\). A family of sets is \(t\)-intersecting if every two distinct members share at least \(t\) elements. For a family \(\mathcal F\), let \(c(\mathcal F)\) be the minimum number of \(2\)-intersecting parts in a partition of \(\mathcal F\).
+
+Kalai \cite[Problem~2.4 in the preprint]{Kalai} asks whether \(c(\mathcal F)\le n\) for every intersecting family of \(k\)-subsets of \([n]\). This is the case \(t=1\) of Larman's partition problem. Kang, Kelly, K\"uhn, Methuku and Osthus \cite[Conjecture~4.8]{Kang} also state the question for intersecting hypergraphs without a uniformity assumption. In the uniform setting the incidence vectors lie in a hyperplane of dimension \(n-1\). Their squared distances are \(2(k-|A\cap B|)\), so when some intersection has size one the required partition is precisely a partition into sets of smaller diameter.
+
+\begin{theorem}\label{thm:main}
+There is an absolute integer \(n_0\) such that for every \(n\ge n_0\) and every \(1\le k\le n\), if \(\mathcal F\subseteq\binom{[n]}{k}\) satisfies
+\[
+ 1\le |A\cap B|\le 3\qquad(A,B\in\mathcal F,\ A\ne B),
+\]
+then \(c(\mathcal F)\le n\).
+\end{theorem}
+
+The bound is sharp for infinitely many \(n\). The lines of a projective plane of prime order \(q\) form a family of \(q^2+q+1\) sets on as many points, any two meeting in one point. Every part must be a singleton. Our theorem concerns pairwise intersections within a part. We do not require all members of the part to contain the same pair of points.
+
+Call two distinct sets \emph{compatible} if they meet in at least two points. The \emph{compatibility graph} has the sets as vertices and the compatible pairs as edges. A partition into cliques gives the required parts. We will use small cliques, usually just edges and singletons, once the points occurring in many sets have been dealt with.
+
+\section{Removing stars and bounding the remainder}
+
+The case \(k=1\) is immediate. If all members contain a point \(v\) and \(k\ge2\), group them by a choice of second point, using at most \(n-1\) parts. If every two members are compatible, one part suffices. Otherwise choose \(A,B\in\mathcal F\) with \(A\cap B=\{v\}\) and \(E\in\mathcal F\) avoiding \(v\). Every member through \(v\) contains \(\{v,e\}\) for some \(e\in E\). Every other member contains a pair from \((A\setminus\{v\})\times(B\setminus\{v\})\). Assigning one such pair to each member gives
+\[
+ c(\mathcal F)\le k+(k-1)^2=k^2-k+1.
+\]
+We may therefore suppose \(n\le k(k-1)\), so \(k\) tends to infinity with \(n\).
+
+Put \(\theta=k^2/n\). For any nonempty subfamily of size \(u\), take two members \(A,B\) independently and uniformly with replacement. With \(Y=|A\cap B|\) and \(p_x=\Pr(x\in A)\), Cauchy--Schwarz gives
+\begin{equation}\label{eq:first}
+ \theta\le \sum_{x=1}^n p_x^2=\mathbb E Y\le 3+\frac{k-3}{u}.
+\end{equation}
+For \(\theta\ge4\), applying this to \(\mathcal F\) gives \(|\mathcal F|\le k-3\). Henceforth \(1<\theta<4\) and \(k=\Theta(\sqrt n)\). All asymptotic constants are absolute.
+
+Fix \(\varepsilon=10^{-3}\). Whenever some point \(x\) occurs in more than an \(\varepsilon\) fraction of the current family, remove the entire star of sets containing \(x\). Some member \(E_x\) of the original family avoids \(x\). Thus the star can be partitioned into at most \(k\) parts using pairs \(\{x,e\}\) with \(e\in E_x\). Each removal reduces the size by a factor at most \(1-\varepsilon\). Any four points lie together in at most one member, so \(|\mathcal F|\binom{k}{4}\le\binom n4\) for \(k\ge4\). Consequently there are \(O(\log n)\) steps. Write \(\mathcal G\) for the remainder, \(M=|\mathcal G|\), and \(b\) for \(k\) times the number of steps. We have
+\begin{equation}\label{eq:cost}
+ c(\mathcal F)\le b+c(\mathcal G),\qquad b=O(k\log n)=o(n).
+\end{equation}
+
+\begin{lemma}\label{lem:moment}
+We have \(M<2.17n\). If \(\theta\le1.01\), then \(M<1.4n\).
+\end{lemma}
+
+\begin{proof}
+Assume \(M>0\). Sample \(A,B\) as in \eqref{eq:first} from \(\mathcal G\) and put \(\alpha=\mathbb E Y\), \(p_{xy}=\Pr(x,y\in A)\). We have \(p_x\le\varepsilon\). Summing over ordered pairs,
+\[
+ \sum_{x\ne y}p_{xy}p_xp_y
+ =\mathbb E\left[\left(\sum_{x\in A}p_x\right)^2\right]-\sum_x p_x^3
+ \ge \alpha^2-\varepsilon\alpha.
+\]
+Since \(\sum_{x\ne y}p_x^2p_y^2\le\alpha^2\), Cauchy--Schwarz gives
+\[
+ (\alpha-\varepsilon)^2\le\sum_{x\ne y}p_{xy}^2
+ =\mathbb E[Y(Y-1)]\le 3(\alpha-1)+\frac{(k-1)(k-3)}{M}.
+\]
+The last step uses \((Y-1)(Y-3)\le0\) except when \(A=B\).
+
+For \(f(a)=(a-\varepsilon)^2-3(a-1)\) we have \(f(a)\ge 3/4-3\varepsilon=0.747\). Thus \(M/n\le\theta/f(\alpha)\), giving the second bound. For the first, use \(\theta\le\alpha\) and
+\[
+ \frac{f(\alpha)}{\alpha}\ge 2\sqrt{3+\varepsilon^2}-3-2\varepsilon>1/2.17 .
+\]
+\end{proof}
+
+Suppose first that \(\theta\ge1.01\). Greedily remove vertex-disjoint triangles from the compatibility graph on \(\mathcal G\) until the remaining graph \(Q\) is triangle-free. For any independent set of \(h>0\) vertices all distinct intersections have size one, so the first moment bound sharpens to
+\begin{equation}\label{eq:indep}
+ \theta\le 1+\frac{k-1}{h}.
+\end{equation}
+Every neighborhood in \(Q\) is independent, whence \(\Delta(Q)\le100(k-1)\). If \(s=|V(Q)|>0\), sampling in \(Q\) gives
+\[
+ \theta\le1+\frac{k-1+2\Delta(Q)}s,
+\]
+because intersections of distinct sets exceed one by at most two, and only on edges. Thus \(s=O(k)\). Using one part per triangle and singletons on \(Q\) costs at most \(M/3+s\) parts. Including \(b\), the total is at most \(2.17n/3+o(n)<n\) for large \(n\).
+
+\section{Matching and rank near the threshold}
+
+Assume \(1<\theta\le1.01\). Let \(P\) be the compatibility graph on \(\mathcal G\), and \(X\) its family incidence matrix with rows indexed by sets. Write \(J_r\) for the all-ones matrix of order \(r\). The matrix
+\begin{equation}\label{eq:matrix}
+ H=\frac{XX^{\mathsf T}-J_M}{k-1}
+  =\frac{X(I_n-J_n/k^2)X^{\mathsf T}}{k-1}
+\end{equation}
+is positive semidefinite of rank at most \(n\), since \(n\le k^2\). Its diagonal is one. The off-diagonal entries lie in \([0,2/(k-1)]\) and are positive exactly on edges of \(P\).
+
+\begin{lemma}\label{lem:rank}
+For all sufficiently large \(n\), every principal submatrix \(C\) of \(H\) of order \(2\le m\le0.81n\) has
+\[
+ \operatorname{rank} C\ge \lceil m/2\rceil+0.02m.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(m\le100\), strict diagonal dominance gives full rank when \(k\) is large. For \(m>100\), let \(t\) be the average off-diagonal row sum and \(\lambda\) the largest eigenvalue. The Rayleigh quotient on the all-ones vector and the maximum row sum give
+\[
+ 1+t\le\lambda\le1+\frac{2(m-1)}{k-1}.
+\]
+Remove one occurrence of \(\lambda\). The sum of squares of the remaining eigenvalues is at most
+\[
+ \operatorname{tr}(C^2)-\lambda^2
+ \le m+\frac{2mt}{k-1}-(1+t)^2
+ \le m+\frac{m^2}{(k-1)^2}.
+\]
+Their sum is at least \((m-1)(1-2/(k-1))\). Cauchy--Schwarz now gives
+\[
+ \operatorname{rank} C\ge 1+
+ \frac{(m-1)^2(1-2/(k-1))^2}{m+m^2/(k-1)^2}.
+\]
+The fraction divided by \(m\) is at least
+\[
+ \frac{(100/101)^2(1-2/(k-1))^2}{1+0.81n/(k-1)^2}>0.53
+\]
+for large \(n\), using \(n\le k(k-1)\). Since \(\lceil m/2\rceil\le0.505m\), this proves the claim.
+\end{proof}
+
+Let \(\nu\) denote the maximum size of a matching in \(P\). The Tutte--Berge formula \cite{Berge} provides \(Z\subseteq V(P)\) such that the orders \(m_j\) of the components of \(P-Z\) satisfy
+\begin{equation}\label{eq:berge}
+ \nu=|Z|+\sum_j\lfloor m_j/2\rfloor,\qquad
+ M-\nu=\sum_j\lceil m_j/2\rceil .
+\end{equation}
+Deleting the rows and columns indexed by \(Z\) leaves a block diagonal matrix, one block per component.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.90\textwidth]{figure-1.pdf}
+\caption{An example of \eqref{eq:berge} with \(Z=\{z\}\), \(M=13\) and \(\nu=4\). The five isolated vertices give five blocks of order one. Blocks of orders three and four contribute another four to \(M-\nu\).}\label{fig:blocks}
+\end{figure}
+
+Suppose for a contradiction that \(c(\mathcal F)>n\). The matched edges and remaining singletons give \(M-\nu\) parts, so by \eqref{eq:cost} and Lemma~\ref{lem:moment},
+\[
+ M-\nu>n-b,\qquad \nu<0.4n+b .
+\]
+Hence \(m_j\le2\nu+1\le0.81n\) for all large \(n\). Each singleton block has rank one. Applying Lemma~\ref{lem:rank} to the other blocks gives
+\begin{equation}\label{eq:gain}
+ n\ge \operatorname{rank}H\ge M-\nu+0.02\sum_{j:m_j>1}m_j .
+\end{equation}
+In particular \(b>0\) and the nonsingleton components together have fewer than \(50b\) vertices. By \eqref{eq:berge}, the family \(\mathcal L\) of singleton components has size
+\[
+ s=|\mathcal L|>n-51b=n-O(k\log n).
+\]
+Distinct members of \(\mathcal L\) meet in exactly one point. Applying \eqref{eq:indep} to them gives the useful estimate
+\begin{equation}\label{eq:close}
+ 0<k^2-n\le\frac{n(k-1)}s=O(k).
+\end{equation}
+
+\section{Counting triples in the uncovered pairs}
+
+Let \(D\) be the graph on \([n]\) whose edges are pairs contained in no member of \(\mathcal L\). Write \(d_y\) for the number of members of \(\mathcal L\) through \(y\). These members are disjoint outside \(y\), so
+\[
+ d_y\le\left\lfloor\frac{n-1}{k-1}\right\rfloor\le k-1,\qquad
+ \deg_D(y)=n-1-(k-1)d_y .
+\]
+The size estimate for \(\mathcal L\) and \(n\le k(k-1)\) give
+\[
+ |E(D)|=\binom n2-s\binom k2\le \frac{n(n-s)}2=O(k^3\log n).
+\]
+
+Take any \(A\in\mathcal F\setminus\mathcal L\), including sets removed at any earlier step. It meets every member of \(\mathcal L\), hence \(\sum_{y\in A}d_y\ge s\) and
+\[
+ \sum_{y\in A}\deg_D(y)\le k(n-1)-(k-1)s=O(k^2\log n).
+\]
+Call a point low if its degree in \(D\) is at most \(Ck\log n\). For a sufficiently large absolute \(C\), at least half the points in each such \(A\) are low. Also, each pair of \(A\) outside \(D\) is covered exactly once by \(\mathcal L\). Their number is
+\[
+ \sum_{B\in\mathcal L}\binom{|A\cap B|}{2}
+ \le\frac32\left(\sum_{y\in A}d_y-s\right)
+ \le\frac32\big(k(k-1)-s\big)=O(k\log n).
+\]
+Here \(\binom t2\le3(t-1)/2\) for \(t=1,2,3\), and the last bound uses \eqref{eq:close} and \(n-s=O(k\log n)\).
+
+Fix a point \(x\). Each such \(A\) through \(x\) contains \(\Omega(k^3)\) triangles of \(D\) on low points outside \(x\). Indeed, among the triples on at least \(k/2-1\) available low points, at most \(O(k^2\log n)\) contain a pair outside \(D\). Two distinct members through \(x\) cannot contribute the same triple, since they would then share four points. The total number of these triangles is at most
+\[
+ \sum_{y\ \mathrm{low}}\binom{\deg_D(y)}{2}
+ \le Ck\log n\,|E(D)|=O(k^4\log^2 n).
+\]
+Thus at most \(O(k\log^2 n)\) members outside \(\mathcal L\) contain \(x\). Including the at most \(k-1\) members of \(\mathcal L\) through \(x\) gives the same order bound for the full family.
+
+Since \(c(\mathcal F)>n\) implies \(|\mathcal F|>n\), every point belongs to an \(o(1)\) fraction of the original family. No point could have triggered the first star removal. This contradicts \(b>0\) and proves Theorem~\ref{thm:main}.
+
+\section{An alternative condition on pairs}
+
+The rank argument also gives a finite result when every ground pair has small multiplicity. This condition permits large intersections between individual members.
+
+\begin{proposition}\label{prop:pair}
+Let \(\mathcal F\) be an intersecting family of \(k\)-subsets of \([n]\). If every pair of points is contained in at most two members of \(\mathcal F\), then \(c(\mathcal F)\le n\) for every \(n\ge1\).
+\end{proposition}
+
+\begin{proof}
+By the elementary cases in Section~2 we may assume \(k\ge2\) and \(n\le k(k-1)\). Use \eqref{eq:matrix} for the full family. For any \(A\in\mathcal F\),
+\[
+ \sum_{B\ne A}H_{AB}^2
+ \le \sum_{B\ne A}\frac{\binom{|A\cap B|}{2}}{\binom{k}{2}}\le1 .
+\]
+The first inequality follows from \((t-1)^2/(k-1)^2\le t(t-1)/(k(k-1))\) for \(1\le t\le k\). For the second, each pair in \(A\) occurs in at most one other member.
+
+For any principal submatrix \(C\) of order \(m\), we have \(\operatorname{tr}C=m\) and \(\operatorname{tr}(C^2)\le2m\), hence \(\operatorname{rank}C\ge\lceil m/2\rceil\) by Cauchy--Schwarz and integrality. Apply \eqref{eq:berge} to the full compatibility graph. Summing these ranks over the component blocks gives \(n\ge|\mathcal F|-\nu\), as required.
+\end{proof}
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Kalai}
+G. Kalai,
+Some old and new problems in combinatorial geometry I: Around Borsuk's problem,
+in \emph{Surveys in Combinatorics 2015}, Cambridge University Press, 2015, 147--174.
+\href{https://doi.org/10.1017/CBO9781316106853.005}{DOI: 10.1017/CBO9781316106853.005}.
+\href{https://arxiv.org/abs/1505.04952}{arXiv:1505.04952}.
+
+\bibitem{Kang}
+D. Y. Kang, T. Kelly, D. K\"uhn, A. Methuku and D. Osthus,
+Graph and hypergraph colouring via nibble methods: A survey,
+in \emph{European Congress of Mathematics}, EMS Press, 2023.
+\href{https://doi.org/10.4171/8ECM/11}{DOI: 10.4171/8ECM/11}.
+
+\bibitem{Berge}
+C. Berge, Sur le couplage maximum d'un graphe,
+\emph{C. R. Acad. Sci. Paris} \textbf{247} (1958), 258--259.
+
+\end{thebibliography}
+\end{document}
