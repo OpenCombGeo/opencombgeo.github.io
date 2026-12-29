@@ -10,11 +10,12 @@ Website: [opencombgeo.github.io](https://opencombgeo.github.io/)
 
 Contact: [opencombgeo@gmail.com](mailto:opencombgeo@gmail.com)
 
-**651 research entries** (651 dated manuscript packages).
+**652 research entries** (652 dated manuscript packages).
 
 | Significance | Article | Date | Area | PDF | HTML | Source | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5/5 | Shortest billiards in bodies of constant width | 2026-12-27 | Packings, coverings & illumination | [PDF](preprints/shortest-billiards-in-bodies-of-constant-width.pdf) | [Read](reading/shortest-billiards-in-bodies-of-constant-width/index.html) | [Source](papers/shortest-billiards-in-bodies-of-constant-width/) | — |
+| 4/5 | Sharp thresholds for coordinate colorings of Euclidean unit-distance graphs | 2026-12-29 | Distance graphs & chromatic numbers | [PDF](preprints/coordinate-colorings-unit-distance-thresholds.pdf) | [Read](reading/coordinate-colorings-unit-distance-thresholds/index.html) | [Source](papers/coordinate-colorings-unit-distance-thresholds/) | — |
 | 4/5 | The restricted Larman conjecture for intersection sizes one, two and three | 2026-12-29 | Diameter graphs & Borsuk Problem | [PDF](preprints/larman-intersections-one-two-three.pdf) | [Read](reading/larman-intersections-one-two-three/index.html) | [Source](papers/larman-intersections-one-two-three/) | — |
 | 4/5 | Explicit lattice completions by a polyhedral rank-decrease algorithm | 2026-12-29 | Metric & normed geometry | [PDF](preprints/lattice-completion-polyhedral-cone-rank.pdf) | [Read](reading/lattice-completion-polyhedral-cone-rank/index.html) | [Source](papers/lattice-completion-polyhedral-cone-rank/) | — |
 | 4/5 | Uniform metric dimension of dual polar graphs and their halves | 2026-12-29 | Metric & normed geometry | [PDF](preprints/dual-polar-metric-dimension-uniform.pdf) | [Read](reading/dual-polar-metric-dimension-uniform/index.html) | [Source](papers/dual-polar-metric-dimension-uniform/) | — |
