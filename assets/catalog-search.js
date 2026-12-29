@@ -37,30 +37,32 @@
     if(query.whole){if(entry.title===query.whole)score+=1200;else if(containsPhrase(entry.title,query.whole))score+=500;else if(containsPhrase(entry.all,query.whole))score+=80;}
     entry.score=score-weak*600;return true;
   }
-  function setOption(el,val){if([...el.options].some(o=>o.value===val))el.value=val;}
-  function applyParams(p){setOption(a,legacy[p.get('area')]||p.get('area')||'');setOption(s,p.get('sort')==='importance'?'significance':p.get('sort')||'relevance');setOption(f,p.get('format')||'');q.value=p.get('q')||'';}
+  function setOption(el,val,fallback=''){el.value=[...el.options].some(o=>o.value===val)?val:fallback;}
+  function applyParams(p){setOption(a,legacy[p.get('area')]||p.get('area')||'');setOption(s,p.get('sort')==='importance'?'significance':p.get('sort')||'newest','newest');setOption(f,p.get('format')||'');q.value=p.get('q')||'';}
   applyParams(params);
   function eligible(entry){const v=entry.v;return (!a.value||entry.topics.includes(a.value))&&(!f.value||f.value==='pdf'||f.value==='html'||(f.value==='archive'&&v.package==='1'));}
-  function comparator(x,y){const vx=x.v,vy=y.v;if(s.value==='relevance'&&x.score!==y.score)return y.score-x.score;
+  let searchActive=false;
+  const chronological=(vx,vy,x,y,direction=-1)=>vx.date.localeCompare(vy.date)*direction||(Number(vx.publicationBatch||0)-Number(vy.publicationBatch||0))*direction||vx.title.localeCompare(vy.title)||x.el.id.localeCompare(y.el.id);
+  function comparator(x,y){const vx=x.v,vy=y.v;if(searchActive)return y.score-x.score||chronological(vx,vy,x,y);
     if(s.value==='title')return vx.title.localeCompare(vy.title)||x.el.id.localeCompare(y.el.id);
     if(s.value==='topic'){const c=vx.area.localeCompare(vy.area);if(c)return c;}
     if(s.value==='significance'){const diff=(vy.significance===''?-1:Number(vy.significance))-(vx.significance===''?-1:Number(vx.significance));if(diff)return diff;}
-    const direction=s.value==='oldest'?1:-1;return vx.date.localeCompare(vy.date)*direction||(Number(vx.publicationBatch||0)-Number(vy.publicationBatch||0))*direction||vx.title.localeCompare(vy.title)||x.el.id.localeCompare(y.el.id);
+    return chronological(vx,vy,x,y,s.value==='oldest'?1:-1);
   }
-  function refresh(updateURL=false){const raw=q.value.trim(), query=parse(raw), active=!!(query.tokens.length||query.phrases.length);let visible=0, approx=false;
+  function refresh(updateURL=false){const raw=q.value.trim(), query=parse(raw), active=!!(query.tokens.length||query.phrases.length);let visible=0, approx=false;searchActive=active;const sortField=d.getElementById('catalog-sort-field');if(sortField)sortField.hidden=active||sortField.dataset.alwaysHidden==='true';
     for(const entry of entries){entry.score=0;entry.match=eligible(entry)&&(!active||evaluate(entry,query,false));if(entry.match)visible++;}
     // Exact/prefix/morphological results always take precedence. Only if none
     // survive the active filters do we allow small, bounded spelling edits.
     if(active&&!visible&&query.tokens.some(t=>t.length>=4&&wordPattern.test(t))){for(const entry of entries){entry.score=0;entry.match=eligible(entry)&&evaluate(entry,query,true);if(entry.match)visible++;}approx=visible>0;}
     for(const state of groups){const {group,entries:items}=state;let inGroup=0;const sorted=items.slice().sort(comparator);for(const entry of sorted){if(entry.el.hidden===entry.match)entry.el.hidden=!entry.match;if(entry.match)inGroup++;}if(sorted.some((entry,i)=>entry!==state.order[i])){const batch=d.createDocumentFragment();for(const entry of sorted)batch.append(entry.el);group.append(batch);state.order=sorted;}const section=group.closest('.topic-group');if(section)section.hidden=!inGroup;}
     for(const btn of d.querySelectorAll('[data-topic]'))btn.setAttribute('aria-pressed',String(btn.dataset.topic===a.value));
-    for(const link of d.querySelectorAll('[data-topic-link]')){if(link.dataset.topicLink===a.value)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');const url=new URL(location.href);for(const [k,v] of [['area',link.dataset.topicLink],['sort',s.value==='relevance'?'':s.value],['format',f.value],['q',raw]]){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);}url.hash='all-materials';link.href=url.href;}
-    if(count)count.textContent=visible+' research result'+(visible===1?'':'s');if(empty)empty.hidden=!!visible;if(clear)clear.hidden=!q.value;if(resetAll)resetAll.hidden=!(raw||a.value||f.value||s.value!=='relevance');
-    if(status){status.textContent=approx?'No direct matches. Showing possible spelling matches.':active&&visible?'All search terms matched.':active?'Try a shorter query, another spelling, or fewer filters.':'';status.hidden=!status.textContent;}
-    if(updateURL){const url=new URL(location.href);for(const [k,v] of [['area',a.value],['sort',s.value==='relevance'?'':s.value],['format',f.value],['q',raw]]){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);}history.replaceState(null,'',url);}
+    for(const link of d.querySelectorAll('[data-topic-link]')){if(link.dataset.topicLink===a.value)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');const url=new URL(location.href);for(const [k,v] of [['area',link.dataset.topicLink],['sort',s.value==='newest'?'':s.value],['format',f.value],['q',raw]]){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);}url.hash='all-materials';link.href=url.href;}
+    if(count)count.textContent=visible+' research result'+(visible===1?'':'s');if(empty)empty.hidden=!!visible;if(clear)clear.hidden=!q.value;if(resetAll)resetAll.hidden=!(raw||a.value||f.value||s.value!=='newest');
+    if(status){status.textContent=approx?'No direct matches. Showing possible spelling matches by relevance.':active&&visible?'All search terms matched. Ordered by relevance.':active?'Try a shorter query, another spelling, or fewer filters.':'';status.hidden=!status.textContent;}
+    if(updateURL){const url=new URL(location.href);for(const [k,v] of [['area',a.value],['sort',s.value==='newest'?'':s.value],['format',f.value],['q',raw]]){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);}history.replaceState(null,'',url);}
   }
   let timer=0;function immediate(update=true){clearTimeout(timer);refresh(update);}q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>refresh(true),110);if(clear)clear.hidden=!q.value;});q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();immediate();}if(e.key==='Escape'&&q.value){e.preventDefault();q.value='';immediate();}});[a,s,f].forEach(el=>el.addEventListener('change',()=>immediate()));
   d.querySelectorAll('[data-topic]').forEach(btn=>btn.addEventListener('click',()=>{a.value=btn.dataset.topic;immediate();}));d.querySelectorAll('[data-card-area]').forEach(btn=>btn.addEventListener('click',()=>{a.value=btn.dataset.cardArea;immediate();}));
-  function resetFilters(){q.value='';a.value='';s.value='relevance';f.value='';immediate();q.focus();}if(reset)reset.addEventListener('click',resetFilters);if(resetAll)resetAll.addEventListener('click',resetFilters);if(clear)clear.addEventListener('click',()=>{q.value='';immediate();q.focus();});
+  function resetFilters(){q.value='';a.value='';s.value='newest';f.value='';immediate();q.focus();}if(reset)reset.addEventListener('click',resetFilters);if(resetAll)resetAll.addEventListener('click',resetFilters);if(clear)clear.addEventListener('click',()=>{q.value='';immediate();q.focus();});
   window.addEventListener('popstate',()=>{applyParams(new URLSearchParams(location.search));immediate(false);});refresh();
 })();
