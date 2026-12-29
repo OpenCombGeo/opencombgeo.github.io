@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{A 1.135 bound for degree-four\\Euclidean spanning trees}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={A 1.135 bound for degree-four Euclidean spanning trees},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+
+\begin{abstract}
+Every finite nonempty planar point set has a spanning tree of maximum degree at most four whose total Euclidean length is at most \(1.135\) times the minimum spanning tree length. This improves the bound \((2+\sqrt 2)/3=1.138071\ldots\) of Jothi and Raghavachari. In a recursive construction, a child transferred from another subtree receives an extra length allowance only when it lies within \(42^\circ\) of the original parent direction. This pays for configurations in which four outgoing edges are nearly perpendicular in cyclic order. We verify the angular inequalities by a finite subdivision with integer certificates.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Euclidean spanning trees, degree constraints, approximation ratios.
+
+\section{The total-length ratio}
+
+For a finite nonempty point set \(P\) in the Euclidean plane, let \(L(P)\) be the length of a minimum spanning tree on \(P\). Let \(L_4(P)\) be the minimum total length with the further restriction that every vertex has degree at most four. The vertex set is exactly \(P\).
+
+Khuller, Raghavachari and Young \cite{KRY} proved \(L_4(P)\le 1.25L(P)\). Chan \cite{Chan} reduced the upper ratio to below \(1.143\) by recursively transferring children between subtrees. Jothi and Raghavachari \cite{JR} sharpened the analysis of this method to \((2+\sqrt{2})/3=1.138071\ldots\).
+
+\begin{theorem}\label{thm:main}
+For every finite nonempty \(P\subset\mathbb R^2\),
+\[
+ L_4(P)\le 1.135\, L(P).
+\]
+\end{theorem}
+
+The conjectured sharp ratio of Fekete, Khuller, Klemmstein, Raghavachari and Young \cite{FKKRY} remains open. A regular pentagon of circumradius one together with its center gives the lower bound \((4+2\sin(\pi/5))/5=1.035114\ldots\). Its five spokes give the unrestricted optimum. A tree of maximum degree four must use at least one edge between pentagon vertices, and four spokes and one side suffice.
+
+The difficulty with a local bound occurs when a vertex with three original children is given an extra child. Suppose the four rays are equally spaced and all four lengths are one. Replacing two spokes by one spoke and the chord costs at least \(\sqrt 2-1\). Charging this cost just to the three original children requires the fraction \((\sqrt 2-1)/3\) from the previous bound. But the original parent must be separated by at least \(60^\circ\) from each original child. Thus the extra child in this configuration lies within \(30^\circ\) of the original parent direction. We carry an allowance for such transfers through the recursion.
+
+\section{The recursive construction}
+
+We first assume that all interpoint distances are distinct. At the end we remove this assumption by perturbation. Take an ordinary minimum spanning tree \(T\) on at least two points. The angle between any two incident edges exceeds \(60^\circ\). Otherwise the distance between their far endpoints is less than the longer edge length by the cosine rule and the strict inequality between the lengths. This gives a shorter tree by exchange. Thus every degree is at most five.
+
+Root \(T\) at a leaf. Each vertex \(v\) has at most four original children, called its \emph{biological} children. Let \(T_v\) denote the full original descendant tree at \(v\), including \(v\), and let \(L_v\) be its length. At a nonroot \(v\), let \(p(v)\) be the ray to its original parent. We use this direction even if the corresponding edge is later deleted. Fix
+\[
+ \rho=\frac{135}{1000},\qquad \kappa=\frac{36}{1000},\qquad H=42^\circ.
+\]
+For \(f\ne v\) define the allowance
+\[
+ B(v,f)=
+ \begin{cases}
+ \kappa |vf|&\text{if the angle between }p(v)\text{ and }vf\text{ is less than }H,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Here and below angle comparisons use the smaller angle between the two rays. We keep the original tree fixed when evaluating \(B\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figure-1.pdf}
+\caption{On the left, the extra child \(f\) lies close enough to the original parent direction to receive the allowance. On the right, the shorter edge \(vi\) is retained and \(j\) is transferred to \(i\). The angle \(\alpha\) at \(i\) is at least \(45^\circ\), so this transfer receives no allowance.}
+\label{fig:transfer}
+\end{figure}
+
+Consider a list at \(v\) consisting of its biological children and possibly one additional vertex \(f\), called a \emph{foster child}, whose original subtree \(T_f\) is disjoint from \(T_v\). In the latter case \(v\) cannot be the original root. A pair of listed children is ordered as \(i,j\) so that \(a=|vi|< b=|vj|\). Retain \(vi\), make \(j\) a foster child of \(i\), and put \(D=|ij|\). The cost charged for this pair is
+\[
+ C(i,j)=D-b+B(i,j).
+\]
+We call \(i\) the receiver. In particular, if the receiver was itself a foster child, then \(p(i)\) can have no prescribed relation to \(v\).
+
+\begin{lemma}\label{lem:local}
+For a list of four children one can choose one pair, and for a list of five one can choose two disjoint pairs, with total cost at most
+\[
+ \rho\sum_{u\ \mathrm{biological}} |vu| + B(v,f),
+\]
+where the last term is omitted when there is no foster child.
+\end{lemma}
+
+\begin{proposition}\label{prop:induction}
+For the vertices of \(T_v\) there is a tree rooted at \(v\) with root degree at most three, all other degrees at most four, and length at most \((1+\rho)L_v\). Given disjoint \(T_v,T_f\), there is a tree on their combined vertex set with the same root and degree bounds and length at most
+\[
+ (1+\rho)(L_v+L_f)+|vf|+B(v,f).
+\]
+\end{proposition}
+
+\begin{proof}[Proof assuming Lemma~\ref{lem:local}]
+Use simultaneous induction on the total number of vertices. The single-vertex case is immediate. Form the list at \(v\), including \(f\) in the second assertion. Partition the list into singletons and the pairs given by the lemma, using only singletons if the list has at most three entries. This gives at most three groups.
+
+For a singleton \(i\) apply the first assertion to \(T_i\) and attach the resulting tree by \(vi\). For a pair \(i,j\) apply the second assertion to \(T_i,T_j\) rooted at \(i\), and attach by \(vi\). All recursive calls have fewer vertices since none contains \(v\). The groups partition the vertices other than \(v\), and only the root of each resulting tree acquires one additional edge. This proves connectivity, acyclicity and the degree bounds.
+
+The length used by a pair is at most
+\[
+ (1+\rho)(L_i+L_j)+a+b+C(i,j).
+\]
+For a singleton the bound is \((1+\rho)L_i+|vi|\). Summing, each original child subtree is counted once. The lemma supplies precisely the allowed extra cost on the biological edges and, if present, the allowance on \(vf\). This proves both estimates.
+\end{proof}
+
+\section{Linear cost bounds for a pair}
+
+Put \(g(\theta)=\max\{0,2\sin(\theta/2)-1\}\) for \(0\le\theta\le180^\circ\).
+
+\begin{lemma}\label{lem:angle}
+If the angle of a pair at \(v\) is \(\theta\), then
+\[
+ C(i,j)\le (1+\kappa)g(\theta)a+\kappa b.
+\]
+If the receiver \(i\) is biological and \(\theta\le96^\circ\), then \(C(i,j)\le g(\theta)a\).
+\end{lemma}
+
+\begin{proof}
+Move the farther endpoint to radius \(a\) along its ray. By the triangle inequality,
+\[
+ D\le b-a+2a\sin(\theta/2)\le b+g(\theta)a.
+\]
+Using \(B(i,j)\le\kappa D\) gives the first assertion. In the second case the original parent of \(i\) is \(v\). The angle at \(i\) is at least the angle at \(j\) since the opposite side has length \(b>a\). Thus the angle at \(i\) is at least \((180^\circ-\theta)/2\ge42^\circ\). Coincident rays give angle \(180^\circ\) at \(i\). In either case \(B(i,j)=0\).
+\end{proof}
+
+First consider four biological children and no foster child. The three consecutive angular gaps away from the original parent sum to at most \(240^\circ\). If one is at most \(75^\circ\), use it. By Lemma~\ref{lem:angle} this costs at most \(g(75^\circ)/2<0.11\) times the sum of the four lengths. Otherwise each gap is less than \(90^\circ\). Pair a child of minimum length with a consecutive neighbor across one such gap. This costs at most \(g(90^\circ)/4<0.11\) times the sum, proving Lemma~\ref{lem:local} in this case.
+
+Now let \(n=3\) or \(4\) be the number of biological children, with a foster child present. Label the foster child 0 and the biological children \(1,\ldots,n\) in cyclic order after it, breaking directional ties arbitrarily. Write \(r_s\) for the corresponding lengths. For an unordered pair of labels \(s<t\), let \(w\le180^\circ\) be an upper bound on the angle between the rays, and put \(g=g(w)\). The receiver is determined by the two lengths, independently of label order. Each row below gives two valid upper bounds on the cost of the same pair.
+\[
+\begin{array}{lll}
+\text{Condition} & \text{First bound} & \text{Second bound}\\
+w\le96^\circ,\ s>0 & g r_s & g r_t\\
+w\le96^\circ,\ s=0 & (1+\kappa)g r_0+\kappa r_t
+ & ((1+\kappa)g+\kappa) r_t\\
+w>96^\circ & (1+\kappa)g r_s+\kappa r_t
+ & \kappa r_s+(1+\kappa)g r_t
+\end{array}
+\]
+
+The first row follows immediately from Lemma~\ref{lem:angle}. In the second row, when \(r_0<r_t\), the general estimate gives the first bound, which is then smaller. When \(r_t<r_0\), the biological receiver incurs at most \(g r_t\). In the last row \((1+\kappa)g>\kappa\), so the smaller of the two bounds puts the larger coefficient on the shorter length, as in the general estimate.
+
+For three biological children an \emph{alternative} is any one of these linear upper bounds for one pair. For four biological children an alternative is the sum of two such bounds for disjoint pairs, with either bound available for each. There are respectively 12 and 60 alternatives, counting both choices even if they agree.
+
+\section{A finite angular certificate}
+
+Let \(x_0,\ldots,x_n\) be the successive nonnegative angular gaps, starting with the gap from 0 to 1 and ending with the gap from \(n\) to 0. They sum to \(360^\circ\). The gaps between consecutive biological children are the interior gaps \(x_1,\ldots,x_{n-1}\) and the joined gap \(x_0+x_n\). All these biological gaps are at least \(60^\circ\), and at least one is at least \(120^\circ\) since it contains the original parent direction. Each individual gap is at most \(240^\circ\).
+
+If every interior gap is less than \(120^\circ\) and both end gaps are less than \(102^\circ\), then \(B(v,f)=\kappa r_0\). Indeed the parent lies in the joined gap and is separated from each biological endpoint by at least \(60^\circ\). On either side of the foster ray this leaves less than \(42^\circ\) between the parent and that ray.
+
+\begin{lemma}\label{lem:boxes}
+The possible gap vectors are covered by finitely many closed boxes. In each box a convex combination of alternatives has coefficient at most \(\rho\) on each biological radius. Its coefficient on \(r_0\) is zero, except that it can be at most \(\kappa\) when the upper bounds of the box satisfy the strict inequalities in the preceding paragraph.
+\end{lemma}
+
+\begin{proof}[Certificate verification]
+The \href{https://opencombgeo.github.io/verification/degree-four-euclidean-spanning-trees.zip}{verification package} supplies the boxes by recursive subdivision and gives integer weights for each convex combination. We describe all checks.
+
+Use degrees as numerical units. The initial intervals are \([60,240]\) for interior coordinates and \([0,240]\) for the two end coordinates. At each node intersect the interval for \(x_i\) with
+\[
+ \left[360-\sum_{j\ne i}u_j,\quad 360-\sum_{j\ne i}l_j\right],
+\]
+where \(l_j,u_j\) are the bounds before tightening. This preserves all vectors with sum 360. Discard a box if this sum is impossible, if the upper bound on the joined gap is below 60, or if all upper bounds on the biological gaps are below 120.
+
+A subdivision splits the first longest tightened interval at its midpoint rounded down to a multiple of \(1/500\). The two closed children cover it. For a terminal box that survives the discards, use the tightened bounds to set
+\[
+ w_{st}=\min\left\{180,\ \sum_{j=s}^{t-1}u_j,\ 360-\sum_{j=s}^{t-1}l_j\right\}.
+\]
+This bounds the minor angle since the last two entries bound the two arcs.
+
+At each surviving terminal box the certificate provides positive integer weights on a selection of alternatives. For each coefficient the checker sums its weighted bounds and compares with the required coefficient limit times the sum of weights. All comparisons use rational arithmetic. To bound \(g\) from above, take zero for angles at most \(60^\circ\). Otherwise use \(3.14159265<\pi<3.14159266\) to enclose the argument of the sine in radians. Evaluate the degree-13 Taylor polynomial of sine at the lower endpoint, add the width of the argument interval, then double and subtract one. The alternating series bound and the Lipschitz constant one justify this upper estimate, which is rounded upward to a multiple of \(10^{-7}\).
+
+For \(n=3\) the checker verifies 1236 splits and 1237 weighted terminal boxes. For \(n=4\) it verifies 10671 splits, 6449 weighted terminal boxes and 4223 discarded boxes. Each subdivision starts with the entire initial box and the verifier checks both children at every split.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:local}]
+Only the cases with a foster child remain. In a box covering the given angles, the convex combination in Lemma~\ref{lem:boxes} is at most the allowed cost because all radii are nonnegative. At least one alternative is no larger. Its pair or pairs have actual total cost bounded by that alternative, which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:induction} at the original root proves the bound when all distances are distinct. For an arbitrary labeled point set of size at least two, take generic perturbations converging to it with all distances distinct. Along a subsequence the resulting bounded-degree tree on the labels is constant. Its length is continuous, as is the minimum over the finitely many unrestricted trees. Pass to the limit. The singleton case is immediate.
+\end{proof}
+
+\noindent\textbf{Reproducibility.}
+Extract the verification package and run \texttt{python3 verify.py} with Python 3.10 or later and assertions enabled. The checker uses only the standard library. Floating-point linear programming was used to find the weights. Verification uses the supplied integers and needs no optimization software.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the argument, generated and checked the angular certificates, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{KRY}
+S. Khuller, B. Raghavachari and N. Young,
+Low-degree spanning trees of small weight,
+\emph{SIAM J. Comput.} \textbf{25} (1996), 355--368.
+\href{https://doi.org/10.1137/S0097539794264585}{DOI: 10.1137/S0097539794264585}.
+
+\bibitem{FKKRY}
+S. P. Fekete, S. Khuller, M. Klemmstein, B. Raghavachari and N. Young,
+A network-flow technique for finding low-weight bounded-degree spanning trees,
+\emph{J. Algorithms} \textbf{24} (1997), 310--324.
+\href{https://doi.org/10.1006/jagm.1997.0862}{DOI: 10.1006/jagm.1997.0862}.
+
+\bibitem{Chan}
+T. M. Chan, Euclidean bounded-degree spanning tree ratios,
+\emph{Discrete Comput. Geom.} \textbf{32} (2004), 177--194.
+\href{https://doi.org/10.1007/s00454-004-1117-3}{DOI: 10.1007/s00454-004-1117-3}.
+
+\bibitem{JR}
+R. Jothi and B. Raghavachari, Degree-bounded minimum spanning trees,
+\emph{Discrete Appl. Math.} \textbf{157} (2009), 960--970.
+\href{https://doi.org/10.1016/j.dam.2008.03.037}{DOI: 10.1016/j.dam.2008.03.037}.
+
+\end{thebibliography}
+\end{document}
