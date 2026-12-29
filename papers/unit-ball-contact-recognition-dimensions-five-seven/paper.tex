@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The hardness of recognizing unit-ball contact graphs in dimensions five, six and seven}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={The hardness of recognizing unit-ball contact graphs in dimensions five, six and seven},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We prove NP-hardness of recognizing contact graphs of equal-radius balls in each fixed Euclidean dimension five, six and seven. These are three missing dimensions in the conjecture of Hlin\v en\'y and Kratochv\'il on the recognition of touching graphs of unit balls. The principal ingredient is a global rigidity theorem for the closed nearest-neighbor star in the root lattice of type \(D_d\), for \(d\in\{5,6,7\}\). The signed-coordinate blocks of any representation determine two complementary orthogonal projections. A small integral rank defect then permits an exact analysis of all nonstandard representations, which are excluded by the strict noncontact inequalities. We use this rigidity theorem to implement the earlier comb reduction of Hlin\v en\'y and Kratochv\'il in these three dimensions. In combination with the classical cases, NP-hardness now holds in every dimension from two through eight. No assertion of hardness for the existential theory of the reals in dimensions five through seven is made.
+\end{abstract}
+\noindent\textbf{Keywords:} sphere packing, contact graph, recognition complexity, root lattice, global rigidity.
+
+\section{Introduction}
+
+\begin{definition}\label{def:contact}
+A \emph{unit-ball contact representation} of a finite simple graph \(G\) in \(\R^d\) assigns distinct centers \(x_v\in\R^d\) to its vertices. For distinct \(u,v\) we require \(\|x_u-x_v\|\ge 2\), with equality if and only if \(uv\) is an edge of \(G\). The \emph{recognition problem} in dimension \(d\) asks whether an input graph admits such a representation.
+\end{definition}
+
+Thus the interiors of the closed unit balls are disjoint, and the graph records their tangencies. Rescaling centers changes the common radius without changing the recognition problem. An intersection graph of unit balls, in which overlapping interiors are allowed, is a different object.
+
+Hlin\v en\'y \cite[Section 5]{H} asked whether recognition of touching graphs of unit balls is NP-hard in every fixed dimension at least two. Hlin\v en\'y and Kratochv\'il subsequently formulated this as Conjecture 4.9 of their survey \cite[p.~115]{HK}. The survey records hardness in dimensions two, three, four and eight and discusses a construction in dimension 24. Bezdek and Khan \cite[Conjecture 7.6, Theorem 7.7]{BK} also identify the remaining dimensions as open in their account of contact numbers. The recent work of Lubiw and Schaefer \cite[Sections 1.1 and 4]{LS} establishes completeness for the existential theory of the reals in dimensions two and three, and asks about dimensions above three in its Question 4. The older extension to balls of possibly different radii in the next dimension \cite[Proposition 4.5]{HK} does not give a new equal-radius case. The complexity of unit-ball \emph{intersection} recognition, surveyed in \cite[entry CG23]{SCM}, is likewise not the problem considered here.
+
+The comb reduction developed in \cite[Section 5.2]{HK} makes recognition hard whenever appropriate rigid configurations exist. Its geometric constructions employ lattice neighborhoods, and the authors explicitly suggest further rigid-neighborhood constructions in the final paragraph of Section 5.3. We provide such configurations in three of the missing dimensions.
+
+\begin{theorem}\label{thm:main}
+For every fixed \(d\in\{5,6,7\}\), the unit-ball contact graph recognition problem in \(\R^d\) is NP-hard under polynomial-time many-one reductions. In particular, combined with the previously known cases, the recognition problem is NP-hard in each dimension \(2\le d\le 8\).
+\end{theorem}
+
+The new geometric ingredient is that an exact abstract contact graph determines the positions of all points in a particular lattice neighborhood, without assuming that the realization is close to the standard one. This is stronger than local rigidity in the class of nonoverlapping configurations, but does not assert unrestricted global rigidity as a bar framework. In particular, infinitesimal jamming of the \(D_d\) roots was proved by Cohn, Jiao, Kumar and Torquato \cite[Corollary 3.4]{CJKT}. Self \cite[Theorems 1--2, Proposition 6]{Self} studies radial contact polytopes on a prescribed vertex set and the infinitesimal rigidity of the free bar skeletons of twelve kissing configurations in dimensions five through seven, including the \(D_5\) configuration. Those statements concern a fixed geometric realization. The local types in the propagation theorem of Cohn and Rajagopal \cite[Theorem 4.3]{CR} are assumed already isometric to specified configurations; their classification of 40-point codes also illustrates why merely counting contacts does not establish our claim. The recent local motion analysis of Ma et al. \cite{Ma} is also distinct from global uniqueness of the positions realizing a prescribed graph. The contact-global rigidity result for chordal graphs in dimensions two and three in \cite[Theorem 2.6]{Dewar} does not cover our neighborhoods.
+
+We prove the global rigidity result by analyzing signed-coordinate blocks of the root star. Orthogonality gives a pair of complementary projections, and a rank parameter leaves only a handful of cases. A strict noncontact constraint and an elementary calculation in orthogonal groups of dimensions at most three exclude every possible positive rank defect. We then construct the combs explicitly, applying the earlier reduction rather than introducing a new logical gadget.
+
+The new conclusion concerns exactly the three formerly missing dimensions in Theorem~\ref{thm:main}. It does not settle the conjecture in all dimensions or establish a stronger complexity class in dimensions five through seven.
+
+\section{The root star and signed-coordinate blocks}
+
+We use the standard Euclidean basis \(e_1,\ldots,e_d\), and work at scale \(\delta=\sqrt{2}\) instead of center separation two. Define
+\[
+ L_d=\{x\in\Z^d:\textstyle\sum_{i=1}^d x_i\text{ is even}\},\qquad
+ R_d=\{\sigma e_i+\tau e_j:1\le i<j\le d,\ \sigma,\tau\in\{-1,1\}\}.
+\]
+The shortest nonzero vectors of \(L_d\) are exactly the roots in \(R_d\): no vector of squared length one has even coordinate sum, and vectors of squared length two have exactly two nonzero entries, each equal to \(1\) or \(-1\).
+
+\begin{definition}\label{def:rigid}
+For a finite set of points of mutual separation at least \(\delta\), its \emph{minimum-distance graph at scale \(\delta\)} has an edge precisely between points at distance \(\delta\). Such a set is called \emph{rigid at scale \(\delta\)} if every labeled realization of this graph, with all pairs at distance at least \(\delta\) and all nonedges at distance strictly greater than \(\delta\), is congruent to it by a Euclidean isometry respecting the labels. The \emph{closed nearest-neighbor star} of the lattice at the origin is \(K_d=\{0\}\cup R_d\).
+\end{definition}
+
+This is the rigidity convention of \cite[Section 5.2]{HK}, rescaled by a common factor. In particular, it does not assert global rigidity if nonedges may be shorter than \(\delta\).
+
+\begin{theorem}\label{thm:star}
+The closed nearest-neighbor star \(K_d\) is rigid at scale \(\sqrt{2}\) in \(\R^d\) for each \(d\in\{5,6,7\}\).
+\end{theorem}
+
+For now let \(d\ge4\). Consider a labeled realization of the minimum-distance graph of \(K_d\), translate the origin to zero, and denote the vector representing the root \(\sigma e_i+\tau e_j\) by \(u_{ij}^{\sigma\tau}=u_{ji}^{\tau\sigma}\), where \(i\ne j\). Each root has squared norm two. For two distinct root labels, the inner product of their realized vectors equals one on edges and is strictly less than one on nonedges.
+
+Fix \(i\) and \(\sigma\). The roots with signed coordinate \(\sigma e_i\) form \(d-1\) pairs \((u_{ij}^{\sigma+},u_{ij}^{\sigma-})\), one for each \(j\ne i\); here \(+\) and \(-\) denote \(1\) and \(-1\). Between any two different pairs all four edges are present. In particular the graph is not chordal, since two pairs induce a four-cycle. Put
+\[
+ a_j=\tfrac12(u_{ij}^{\sigma+}+u_{ij}^{\sigma-}),\qquad
+ \eta_j=\tfrac12(u_{ij}^{\sigma+}-u_{ij}^{\sigma-})\qquad(j\ne i).
+\]
+For different \(j,k\ne i\), the four cross-product equations give
+\[
+ \eta_j\cdot \eta_k=0,\qquad a_j\cdot \eta_k=\eta_j\cdot a_k=0,
+ \qquad a_j\cdot a_k=1.
+\]
+The equal norms in each pair give \(a_j\cdot \eta_j=0\). The \(d-1\) vectors \(\eta_j\) are nonzero and mutually orthogonal, so all \(a_j\) lie in their common, one-dimensional orthogonal complement. Since there are at least three indices \(j\ne i\), their mutual inner products one imply that all of them are one and the same unit vector, which we denote by \(m_i^\sigma\). Indeed, writing \(a_j=\lambda_j h\) for a unit vector \(h\) gives \(\lambda_j\lambda_k=1\) for all distinct indices, forcing all coefficients equal to the same sign. The norm equations \(\|a_j\|^2+\|\eta_j\|^2=2\) show that the half-differences \(\eta_j\) are unit vectors. We call such a collection with fixed \(i,\sigma\) a signed-coordinate block.
+
+The midpoint identities for two different choices of fixed coordinate give
+\[
+ u_{ij}^{\sigma+}+u_{ij}^{\sigma-}=2m_i^\sigma,\qquad
+ u_{ij}^{+\tau}+u_{ij}^{-\tau}=2m_j^\tau.
+\]
+Summing over the four sign choices shows \(m_i^++m_i^-=m_j^++m_j^-\). Consequently there exist a common vector \(s\) and vectors \(v_1,\ldots,v_d\) such that \(m_i^\sigma=s+\sigma v_i\). With \(t=\|s\|^2\), the unit norms give \(s\cdot v_i=0\) and \(\|v_i\|^2=1-t\). The two midpoint identities then give the signed expansion
+\begin{equation}\label{eq:signed}
+ u_{ij}^{\sigma\tau}=s+\sigma v_i+\tau v_j+\sigma\tau w_{ij},
+ \qquad w_{ij}=w_{ji}.
+\end{equation}
+For instance, take \(w_{ij}\) to be the coefficient of the sign product in the four-value expansion. The two half-differences \(v_j+w_{ij}\) and \(v_j-w_{ij}\) have norm one by the block argument. Adding and subtracting these two squared norm equations gives
+\[
+ \|w_{ij}\|^2=t,\qquad w_{ij}\cdot v_j=0.
+\]
+Interchanging coordinates also gives \(w_{ij}\cdot v_i=0\). Finally the coefficient of \(\sigma\tau\) in \(\|u_{ij}^{\sigma\tau}\|^2=2\) is zero, so
+\begin{equation}\label{eq:cross}
+ s\cdot w_{ij}=-v_i\cdot v_j.
+\end{equation}
+If \(t=0\), the vectors \(w_{ij}\) and \(s\) vanish. Equation~\eqref{eq:cross} and \(\|v_i\|^2=1\) show that the \(v_i\) are an orthonormal basis. In that case \eqref{eq:signed} is exactly the original star up to a labeled ambient isometry.
+
+\section{Complementary projections and rank defects}
+
+Assume that \(t>0\). Set \(w_{ii}=s\) for all \(i\). Let \(V\) be the \(d\)-by-\(d\) matrix with columns \(v_j\), and let \(W_i\) be the matrix with columns \(w_{ij}\) for \(1\le j\le d\). Both \(V+W_i\) and \(V-W_i\) are orthogonal matrices: in the plus matrix the column at index \(i\) is \(m_i^+\) and the other columns are the orthonormal block half-differences; in the minus matrix the column at index \(i\) is \(-m_i^-\) and the remaining columns are the corresponding unit half-differences.
+
+Averaging their row Gram matrices gives
+\[
+ VV^{\mathsf T}+W_iW_i^{\mathsf T}=I_d.
+\]
+The positive semidefinite matrix \(W_iW_i^{\mathsf T}\) is therefore independent of \(i\). Since \(W_i^{\mathsf T}v_i=0\), this common matrix kills every \(v_i\), hence kills their span \(E\). All columns of every \(W_i\) lie in \(F=E^\perp\), since for \(x\in E\) one has \(\|W_i^{\mathsf T}x\|^2=x^{\mathsf T}W_iW_i^{\mathsf T}x=0\). It follows that
+\begin{equation}\label{eq:proj}
+ VV^{\mathsf T}=P_E,\qquad W_iW_i^{\mathsf T}=P_F,
+\end{equation}
+where \(P_E\) and \(P_F\) are the orthogonal projections onto \(E\) and \(F\), respectively. In fact \(VV^{\mathsf T}\) vanishes on \(F\), and the row Gram identity shows that it is the identity on \(E\).
+
+\begin{definition}\label{def:defect}
+Write \(r=\dim E\). We call \(\ell=\dim F=d-r\) the rank defect of this realized star.
+\end{definition}
+
+Taking traces in \eqref{eq:proj} gives \(r=d(1-t)\), so
+\begin{equation}\label{eq:defect}
+ \ell=dt.
+\end{equation}
+In particular \(\ell\) is a positive integer. As \(V^{\mathsf T}W_i=0\), orthogonality also yields \(W_i^{\mathsf T}W_i=I_d-V^{\mathsf T}V\) for each \(i\). Thus the labeled column Gram matrices of the \(W_i\) all coincide, and their columns span \(F\).
+
+Define unit vectors \(b_j=w_{1j}/\sqrt{t}\) and \(q=s/\sqrt{t}\) in \(F\). There is a unique orthogonal transformation \(U_i\) of \(F\) sending \(b_j\) to \(w_{ij}/\sqrt{t}\) for all \(j\). To see this, define the map on linear combinations of the spanning columns of \(W_1\). Equality of their labeled Gram matrices with those of \(W_i\) makes this map well-defined and inner-product preserving, with image \(F\). We have the identities
+\begin{equation}\label{eq:atlas}
+ U_i b_i=q,\qquad U_i b_j=U_j b_i,\qquad
+ b_i\cdot b_j=-\frac{v_i\cdot v_j}{t}\quad(i\ne j),
+ \qquad t\sum_{j=1}^d b_j b_j^{\mathsf T}=I_F.
+\end{equation}
+The last two follow from the common column Gram matrix and \eqref{eq:proj} with \(i=1\).
+
+We need the strict noncontact constraint. For opposite roots with the same two coordinates \(i,j\), the difference of the realized vectors is \(2\sigma v_i+2\tau v_j\). They are nonadjacent. Thus
+\[
+ 8(1-t)+8\sigma\tau(v_i\cdot v_j)>2
+\]
+for both signs of the product \(\sigma\tau\), and hence
+\begin{equation}\label{eq:strict}
+ |v_i\cdot v_j|<\tfrac34-t\qquad (i\ne j).
+\end{equation}
+In particular \(0<t<3/4\). The following analysis is for \(d\in\{5,6,7\}\).
+
+\subsection{Rank defects one and two}
+
+Suppose that some collection of indices has the vectors \(b_j\) on a common unoriented line in \(F\). Choose signs \(\varepsilon_j\) so that the vectors \(\varepsilon_j b_j\) all coincide, and put \(\widetilde v_j=\varepsilon_j v_j\). By \eqref{eq:atlas}, distinct indices in this collection satisfy
+\[
+ \widetilde v_i\cdot\widetilde v_j=-t.
+\]
+By \eqref{eq:cross}, the vector \(\varepsilon_i\varepsilon_j w_{ij}\) has inner product \(t\) with \(s\). They both have norm \(\sqrt{t}\), so the vectors coincide. Consequently the two existing signed roots with labels \((\varepsilon_i,\varepsilon_j)\) and \((-\varepsilon_i,-\varepsilon_j)\) have the realized vectors
+\[
+ 2s+\widetilde v_i+\widetilde v_j,\qquad
+ 2s-\widetilde v_i-\widetilde v_j,
+\]
+respectively. This is just a selection of labels in the original realization.
+
+If four indices \(i,j,k,l\) in the collection are distinct, compare the first type of root on \(\{i,j\}\) with the second type on \(\{k,l\}\). Their original inner product is zero, so the realized inner product must be less than one. But this product equals
+\[
+ 4t-(\widetilde v_i+\widetilde v_j)\cdot
+                 (\widetilde v_k+\widetilde v_l)=8t.
+\]
+Similarly for three distinct indices \(i,j,k\), compare the first type on \(\{i,j\}\) with the second on \(\{i,k\}\). Their original inner product is minus one; the realized product is
+\[
+ 4t-(\widetilde v_i+\widetilde v_j)\cdot
+                 (\widetilde v_i+\widetilde v_k)=8t-1.
+\]
+Thus a group of four such indices requires \(8t<1\), and a group of three requires \(8t-1<1\).
+
+If \(\ell=1\), all \(d\) indices lie on the same line and \(t=1/d\). There are four distinct indices, and \(8/d>1\) in all three dimensions, a contradiction.
+
+If \(\ell=2\), any two indices on distinct unoriented lines give linearly independent \(b_i,b_j\). Their relative orthogonal map \(U_i^{-1}U_j\) swaps these two vectors, by the first two identities of \eqref{eq:atlas}. It fixes their sum and negates their difference; its determinant in dimension two is therefore minus one. Hence such indices must have opposite determinant signs for \(U_i,U_j\). At most two unoriented lines can occur, as three distinct lines would require three pairwise different determinant signs. The frame identity in \eqref{eq:atlas} shows that the lines span \(F\), so there are exactly two. With unit representatives \(b,c\) and multiplicities \(m_1,m_2\), we have
+\[
+ t(m_1bb^{\mathsf T}+m_2cc^{\mathsf T})=I_F.
+\]
+Taking the matrix entry between \(b\) and a perpendicular unit vector to \(b\) gives \(b\cdot c=0\), since the second line is not parallel to the first. Consequently \(tm_1=tm_2=1\); both multiplicities equal \(d/2\) as \(t=2/d\). This is impossible for odd \(d\). For \(d=6\), the groups both have size three and \(t=1/3\), so the preceding three-index constraint fails, since \(8/3-1>1\).
+
+\subsection{Rank defect three in dimensions six and seven}
+
+Here \(t=3/d\ge3/7>3/8\). Equations~\eqref{eq:atlas} and \eqref{eq:strict} imply \(|b_i\cdot b_j|<1\) for distinct indices. In particular, no two of the \(b_i\) are parallel, including antiparallel. All the \(U_i\) are distinct because \(b_i=U_i^{\mathsf T}q\).
+
+For any distinct \(i,j\), the relative map \(U_i^{-1}U_j\) swaps \(b_i,b_j\). It fixes their nonzero sum and negates their nonzero difference. These independent perpendicular vectors span a two-dimensional invariant subspace; its orthogonal complement in \(F\) is a line on which the relative map acts by a sign. Thus every relative map is an involution. If its determinant is plus one it is a rotation through \(\pi\); if minus one it is a reflection in a plane.
+
+Choose a determinant-sign group of maximum cardinality, at least three since \(d\ge6\). Fix an index \(i_0\) in it, put \(Q_i=U_{i_0}^{-1}U_i\) and \(q'=U_{i_0}^{-1}q\). We have \(Q_{i_0}=I_F\), \(Q_i b_i=q'\), and all relative maps are unchanged. The chosen group now consists of orientation-preserving transformations, each of which other than the identity has the form
+\[
+ R_a=2aa^{\mathsf T}-I_F
+\]
+for a unit vector \(a\) along the rotation axis. If \(R_a,R_c\) correspond to different nonidentity transformations of this group, then their product \(R_aR_c\) is another rotation through \(\pi\). Its trace is minus one; direct expansion gives \(\tr(R_aR_c)=4(a\cdot c)^2-1\). Thus \(a\perp c\). The rotation axes are mutually perpendicular, so the group has size at most four, with at least two rotation axes.
+
+Any transformation in the other determinant-sign group is a reflection \(S_n=I_F-2nn^{\mathsf T}\) with unit normal \(n\). For every existing rotation \(R_a\), their product \(R_aS_n\) is an involution, since it is a relative map. The involutions \(R_a,S_n\) must commute, so \(R_a\) preserves the normal line of \(S_n\). Hence \(n\) is parallel or perpendicular to each existing rotation axis. In particular, relative to two perpendicular axes \(a_1,a_2\), the possible normal lines are their two lines and their common perpendicular line. If \(n\) lies along the axis of an existing rotation \(R_a\), then \(S_n=-R_a\). For the indices of these two maps we would have \(b_k=S_n^{\mathsf T}q'=-R_a^{\mathsf T}q'=-b_j\), which contradicts the strict nonparallelism.
+
+If the chosen group has size three, only one reflection normal line remains possible. Opposite normals determine the same reflection, and equal transformations cannot correspond to distinct indices. Hence at most one other transformation exists. If the chosen group has size four, all three reflection normal lines are prohibited, and there is no other transformation. Both cases give at most four indices, contrary to \(d\ge6\).
+
+\subsection{The remaining defects}
+
+By \eqref{eq:proj} the sum of squared inner products satisfies
+\[
+ \sum_{i,j=1}^d(v_i\cdot v_j)^2=\tr((VV^{\mathsf T})^2)=r.
+\]
+The diagonal contribution is \(d(1-t)^2=r^2/d\). Thus \eqref{eq:strict} requires
+\begin{equation}\label{eq:trace}
+ r-r^2/d<d(d-1)(\tfrac34-t)^2.
+\end{equation}
+The restriction \(t<3/4\) leaves the defects \(1,2,3\) for \(d=5\), defects \(1,2,3,4\) for \(d=6\), and defects \(1,2,3,4,5\) for \(d=7\). The previous subsections exclude all cases except the four in Table~\ref{tab:trace}, in which direct substitution contradicts \eqref{eq:trace}.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c|c|c|c}
+Dimension \(d\)&Defect \(\ell\)&\(r-r^2/d\)&\(d(d-1)(3/4-t)^2\)\\\hline
+5&3&\(6/5\)&\(9/20\)\\
+6&4&\(4/3\)&\(5/24\)\\
+7&4&\(12/7\)&\(75/56\)\\
+7&5&\(10/7\)&\(3/56\)
+\end{tabular}
+\caption{The exact trace comparison excludes the remaining positive rank defects.}
+\label{tab:trace}
+\end{table}
+
+This concludes the proof of Theorem~\ref{thm:star}: all positive defects have been excluded, so \(t=0\), and the earlier orthonormal-basis argument applies.
+
+\section{Rigid lattice configurations and the comb construction}
+
+We now apply the earlier method of Hlin\v en\'y and Kratochv\'il to the lattices \(L_d\) in the three dimensions under consideration. Two lattice points are called adjacent when their difference is a root, that is, their distance is \(\delta=\sqrt2\).
+
+\begin{definition}\label{def:closure}
+For a finite subset \(S\subset L_d\) define its neighborhood closure
+\[
+ \operatorname{cl}(S)=S\cup\{x\in L_d: x\text{ is adjacent to a point of }S\}.
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:closure}
+If \(S\subset L_d\) is nonempty, finite and connected in the lattice adjacency graph, then \(\operatorname{cl}(S)\) is rigid at scale \(\delta\).
+\end{lemma}
+\begin{proof}
+This is the closure observation of \cite[Lemma 5.4]{HK}, which we verify in our setting. By translation, sign changes and coordinate permutation, any adjacent pair may be taken to be \(0,e_1+e_2\). Its common neighbors include all \(e_1\pm e_k,e_2\pm e_k\) with \(3\le k\le d\). Their affine span lies in \(x_1+x_2=1\), and contains the \(d-1\) independent directions \(e_1-e_2,e_3,\ldots,e_d\). Thus it is the entire perpendicular bisector hyperplane. Together with one endpoint they affinely span \(\R^d\).
+
+In a labeled realization of the closure, align the star at a chosen point of \(S\) with the lattice using Theorem~\ref{thm:star}. Process a rooted spanning tree of the adjacency graph on \(S\) in parent-before-child order. The new star is rigid, and its intersection with the parent star contains both endpoints and their common neighbors. An isometry fixing these spanning points is the identity. Thus every new star is forced into its prescribed position, completing the induction. All graph edges between stars are consistent because the entire closure is itself a lattice configuration.
+\end{proof}
+
+We will use the following simple connectivity fact for boxes. Consider a box of integer coordinate intervals with at least two free coordinates of positive width, whose lower corner has even coordinate sum (including any fixed coordinates). Its points of \(L_d\) induce a connected subgraph. Subtract the lower corner. The free coordinates are now nonnegative integers of even total sum. If two coordinates are positive, decrement both by one. If exactly one is positive, it has even value at least two; decrement it by one while incrementing any other free coordinate, then decrement both. Each operation stays in the box and each completed pair of decrements reduces the sum by two. This yields a path of root steps to the lower corner.
+
+For clarity, we recall the criterion used in \cite[Section 5.2, Theorem 5.2]{HK}. A scheme of an \(m\)-comb is specified by finite point sets \(V,W,T\), a hyperplane \(h\), a translation vector \(\alpha\) parallel to \(h\), and a nonzero translation vector \(\beta\) perpendicular to \(h\). It has a rigid base \(V\cup W\) and a rigid tooth set \(T\), with \(V\) spanning \(h\). In the following paragraphs we verify each of the six geometric requirements of the original definition, at scale \(\delta\); rescaling to separation one gives their unit-scale convention. For disjoint subsets of \(L_d\) with at least one subset having minimum distance \(\delta\), the minimum distance of their union equals \(\delta\). This verifies the nonoverlap requirement whenever invoked below. Strict nonoverlap will follow from separation greater than \(\delta\).
+
+Fix any positive integer \(m\). Take
+\[
+ \alpha=24 e_1,\qquad \beta=8e_d,\qquad h=\{x:x_d=0\}.
+\]
+Define the base and its boundary by
+\[
+ \begin{split}
+ V&=\{x\in L_d:-12\le x_1\le24m-12,\ |x_i|\le12\ (2\le i<d),\ x_d=0\},\\
+ V_0&=\{x\in V:x\text{ lies on a horizontal coordinate boundary of the box }V\},\\
+ W&=\operatorname{cl}(V_0)\setminus V.
+ \end{split}
+\]
+Every boundary face of the \((d-1)\)-dimensional box is connected by the connectivity fact, since it has an even lower corner and at least two free coordinates. Adjacent faces share even corners, and the face adjacency graph is connected. Hence \(V_0\) is connected and its closure rigid by Lemma~\ref{lem:closure}.
+
+For any point of \(V\), the maximal chain in \(V\) formed by successive steps \(e_1+e_2\) has both endpoints in \(V_0\). Their positions are fixed by the rigid closure, and successive points have distance \(\delta\). The endpoint distance equals the sum of these step lengths, so equality in the triangle inequality forces every intermediate labeled point to its prescribed position on the segment. A singleton chain is already on the boundary. This fixes the entire base \(V\cup W\); the set \(V\) spans \(h\), since it contains the origin and horizontal roots.
+
+For the tooth take
+\[
+ S=\{x\in L_d: |x_i|\le2\ (i<d),\ 0\le x_d\le10\},\qquad T=\operatorname{cl}(S).
+\]
+The lower corner has even coordinate sum in each dimension, so \(S\) is connected and \(T\) is rigid. All its points satisfy \(|x_i|\le3\) for \(i<d\) and \(-1\le x_d\le11\). Let \(p\) be the vertical line through the origin. Its maximum distance \(c'\) from the points of \(T\) is minimal among lines parallel to \(\beta\): the horizontal projection of \(T\) is centrally symmetric, and for a nonzero translation \(a\) of the line, the mean squared distances of two antipodal farthest projected points \(z,-z\) to \(a\) equal \(\|z\|^2+\|a\|^2\). This even proves uniqueness of the minimizing line. Also set \(c=\max_{x\in W}\operatorname{dist}(x,h)\). The set \(W\) is nonempty, since a root step with nonzero last coordinate can be taken from an even boundary corner, and
+\begin{equation}\label{eq:bounds}
+ c\le1,\qquad c'\le3\sqrt{d-1}\le3\sqrt6<15/2.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.9\textwidth]{figure-1.pdf}
+\caption{Schematic projection onto the first and last coordinates: the rigid base and three tooth positions (left), and the overlapping vertical ranges of a tooth and its downward translate (right). The boxes indicate coordinate bounds, not two-dimensional replacements for the lattice neighborhoods.}
+\label{fig:comb}
+\end{figure}
+
+Figure~\ref{fig:comb} shows the coordinate ranges schematically. Here are the six requirements of the comb criterion.
+\begin{enumerate}
+\item The sets \(V\cup W,T\) are rigid, and \(V,V\cup W,T\) have minimum distance \(\delta\). This follows from the construction and the existence of lattice contacts in \(V\) and \(S\). We have \(h=\operatorname{aff}V\) and \(\alpha\) parallel to \(h\).
+\item Write \(T_0=T\cap(T-\beta)\). The part of \(S\) with \(0\le x_d\le2\) lies in \(T_0\), since adding \(\beta\) keeps it in \(S\). It contains zero, the horizontal roots and \(e_1+e_d\), and therefore spans \(\R^d\) affinely. For \(0\le i\le m-1\), the translated zero and all translated horizontal roots by \(i\alpha\) lie in \((T_0+i\alpha)\cap V\), by the horizontal box margins of twelve. Thus the intersection spans \(h\) affinely.
+\item The parallel hyperplanes \(h,h+\beta\) have distance eight, greater than \(2c+\delta\). The last coordinates of \(T+\beta\) are at least seven, and those of \(T-2\beta\) at most minus five; both distances from \(h\) exceed \(c+\delta\).
+\item The parallel lines \(p,p+\alpha\) have distance 24, greater than \(2c'+\delta\). For \(0\le i\le m-1\) and any \(w\in W\), choose a neighbor of \(w\) in \(V_0\). One of its horizontal coordinates is at distance at least twelve from the corresponding coordinate of \(i\alpha\), and a root step changes a coordinate by at most one. Hence \(\operatorname{dist}(W,p+i\alpha)\ge11>c'+\delta\). For any integer \(i\) outside that range the first coordinate of the line is at least twelve beyond the interval defining \(V\), while \(W\) extends that interval by at most one. Thus \(\operatorname{dist}(V\cup W,p+i\alpha)\ge11>c'+\delta\).
+\item Translations by integer multiples of \(\alpha\) or \(\beta\) preserve \(L_d\), as does reflection in \(h\). The sets \(T\) and \((T-\beta)\setminus T\) are disjoint lattice subsets, hence nonoverlapping. The vertical intervals of \(T\) and \(T+2\beta\) are contained in \([-1,11]\) and \([15,27]\), and have gap four, so the sets are strictly nonoverlapping. In contrast \(T\) and the reflection of \(T\) through \(h\) translated by \(\beta\) overlap at zero, since \(\beta\in S\).
+\item Finally set \(T'=T\cup(T-\beta)\). For every \(0\le i\le m-1\), the sets \(V\) and \((T'+i\alpha)\setminus V\) are disjoint lattice subsets and therefore nonoverlapping.
+\end{enumerate}
+All the inequalities and affine-span requirements are preserved under rescaling by \(1/\delta\). These configurations therefore give a scheme of an \(m\)-comb in the precise sense of \cite[Section 5.2]{HK}, for every positive integer \(m\).
+
+\section{Complexity consequence}
+
+Theorem 5.2 of Hlin\v en\'y and Kratochv\'il \cite[pp.~118--120]{HK} reduces not-all-equal satisfiability to recognition of the minimum-distance graphs via schemes of \(m\)-combs in a fixed dimension at least three. Their proof forms a logic engine, rigid bar, arms and flags using translations, reflections, intentional overlaps and strict separations. We use their reduction as stated.
+
+For each fixed \(d\) the construction above is polynomially effective: \(V\) and \(W\) have \(O_d(m)\) points, since the base has constant cross section and every lattice neighborhood has constant size. The coordinates before rescaling are integers of magnitude \(O(m)\), and \(T\) has constant size. In the old reduction \(m\) is the sum of the numbers of variables and clauses plus two. It forms polynomially many points and graph unions using the specified translates and reflections. Each prescribed graph can be computed by integer coordinate operations and squared-distance-two tests, and the graph unions can be taken exactly as specified in the reduction. Consequently the geometric realization of the comb criterion gives a polynomial-time many-one reduction for each of the three fixed dimensions. Rescaling contact distance to two yields Theorem~\ref{thm:main}. No new reduction mechanism is required.
+
+\clearpage
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{H} P. Hlin\v en\'y. Touching graphs of unit balls. \emph{Graph Drawing}, LNCS 1353 (1997), 350--358. \href{https://doi.org/10.1007/3-540-63938-1_80}{DOI}; \href{https://www.fi.muni.cz/~hlineny/papers/d-ball.pdf}{author's preprint}.
+\bibitem{HK} P. Hlin\v en\'y and J. Kratochv\'il. Representing graphs by disks and balls (a survey of recognition-complexity results). \emph{Discrete Mathematics} 229 (2001), 101--124. \href{https://doi.org/10.1016/S0012-365X(00)00204-1}{DOI}.
+\bibitem{BK} K. Bezdek and M. A. Khan. Contact numbers for sphere packings. In \emph{New Trends in Intuitive Geometry}, 25--47, Springer (2018). \href{https://doi.org/10.1007/978-3-662-57413-3_2}{DOI}; \href{https://arxiv.org/abs/1601.00145v2}{arXiv:1601.00145v2}.
+\bibitem{LS} A. Lubiw and M. Schaefer. Recognizing penny and marble graphs is hard for the existential theory of the reals. \emph{Graph Drawing 2026}, LIPIcs 396, 8:1--8:20. \href{https://doi.org/10.4230/LIPIcs.GD.2026.8}{DOI}; \href{https://arxiv.org/abs/2508.10136v3}{arXiv:2508.10136v3}.
+\bibitem{SCM} M. Schaefer, J. Cardinal and T. Miltzow. The existential theory of the reals as a complexity class: a compendium. \href{https://arxiv.org/abs/2407.18006}{arXiv:2407.18006}, 2024.
+\bibitem{CJKT} H. Cohn, Y. Jiao, A. Kumar and S. Torquato. Rigidity of spherical codes. \emph{Geometry \& Topology} 15 (2011), 2235--2273. \href{https://doi.org/10.2140/gt.2011.15.2235}{DOI}.
+\bibitem{Self} M. Self. Non-convex polytopes realizing kissing contact graphs in dimensions 5--7. \href{https://arxiv.org/abs/2609.12640v3}{arXiv:2609.12640v3}, 15 October 2026.
+\bibitem{CR} H. Cohn and I. Rajagopal. Variations on five-dimensional sphere packings. \emph{Discrete \& Computational Geometry} 76 (2026), 1660--1678. \href{https://doi.org/10.1007/s00454-026-00841-x}{DOI}; \href{https://arxiv.org/abs/2412.00937v3}{arXiv:2412.00937v3}.
+\bibitem{Ma} C. Ma, P. Li, T. Tao Zhaowei, Y. Qi and Y. Yang. Rigidity and infinitesimal rigidity of spherical codes. \href{https://arxiv.org/abs/2612.21204v2}{arXiv:2612.21204v2}, 2026.
+\bibitem{Dewar} S. Dewar, G. Grasegger, K. Kubjas, F. Mohammadi and A. Nixon. On the uniqueness of collections of pennies and marbles. \emph{Examples and Counterexamples} 7 (2025), 100181. \href{https://doi.org/10.1016/j.exco.2025.100181}{DOI}.
+\end{thebibliography}
+\end{document}

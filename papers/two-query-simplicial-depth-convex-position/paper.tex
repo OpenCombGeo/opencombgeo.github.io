@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\title{The Sharp Two-Query Simplicial Depth\\in Convex Position}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={The Sharp Two-Query Simplicial Depth in Convex Position},pdfauthor={Alexander Tolmachev}}
+
+\begin{document}
+\OCGtitleblock
+
+\begin{abstract}
+Let $F(n)$ be the largest number of open triangles, spanned by $n$ planar points in convex position, that contain at least one of two query points. We require the combined set to be in general position. We prove that $F(n)\leq 2531n^3/38400$ for every $n\geq3$, and that $F(n)=2531n^3/38400+O(n^2)$. This disproves the conjecture of Barba, Lochau, Pilz, and Schnider that a regular even polygon with two queries near its center is extremal. We also give an exact polynomial-time algorithm for $F(n)$, with an extremal realization on a circle at rational coordinates of polynomial bit length. In particular, $F(10)=64$, rather than the conjectured $60$. The proof reduces the geometric problem to a monotone matrix optimization and determines the exact minimum of its limiting convex functional.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Simplicial depth, convex position, extremal geometry, minimum cut.
+
+\section{Introduction}
+
+Simplicial depth measures the position of a point relative to a finite data set by counting the simplices spanned by the data points that contain it. For several query points, one can count a simplex once if it contains at least one of the queries. Barba, Lochau, Pilz, and Schnider~\cite{blps} introduced this version of simplicial depth in their study of higher-dimensional analogues of quantiles. They established bounds for two query points in the plane and gave algorithms for computing the depth of a prescribed set of queries.
+
+\begin{definition}\label{def:depth}
+Let $P\subset\R^2$ be a set of $n\geq3$ points in strictly convex position, meaning that all points are vertices of their convex hull and no three are collinear. Let $Q=\{q_1,q_2\}$ be disjoint from $P$, and assume that $P\cup Q$ is in general position (no three points are collinear). The \emph{two-query simplicial depth} of $Q$ with respect to $P$ is
+\[
+\sigma_P(Q)=
+\big|\{T\subset P:|T|=3,\ \operatorname{int}(\operatorname{conv} T)\cap Q\ne\varnothing\}\big|.
+\]
+Write $F(n)$ for the maximum of $\sigma_P(Q)$ over such pairs $(P,Q)$.
+\end{definition}
+
+The definition counts open triangles; in general position neither query is on the boundary of any data triangle. Both queries may also be required to lie in the interior of $\operatorname{conv}(P)$ without changing $F(n)$. Indeed, if a query hits no open triangle, move it into the interior of a data triangle while avoiding the finitely many lines determined by the remaining points. This preserves general position and cannot decrease the count. The maximum exists because the depth takes integer values in a nonempty finite range.
+
+Barba et al.~\cite[Theorem~2.1]{blps} proved the upper bound $n^3/12+n^2/3$ for arbitrary planar data in general position and two queries. For a regular polygon with $n=2m$ vertices, they found a placement of the two queries, slightly displaced from the center, with depth
+\begin{equation}\label{eq:old}
+\frac{m^3}{3}+m^2-\frac{4m}{3}
+=\frac{n^3}{24}+\frac{n^2}{4}-\frac{2n}{3}.
+\end{equation}
+They reported computational evidence for optimality up to $14$ data points and conjectured that this placement maximizes depth among all data sets in convex position~\cite[Section~2.2, p.~29:3]{blps}. Their Section~3.1 gives an upper bound with leading term $n^3/15$ for two queries and convex-position data. Thus even the leading term of the extremal depth was not determined by the earlier bounds. The separate question of whether an extremal data set can always be chosen in convex position, when arbitrary data are allowed, is not addressed here.
+
+Rajapakse~\cite[Sections~2.3.1 and 4.1]{rajapakse} subsequently discussed cardinal simplicial depth alongside an alternative definition based on averaging the individual depths of the query points. Her discussion of extremal placements for a fixed regular polygon concerns closed rather than open simplices. Our problem concerns the cardinal union count and permits any convex-position data in general position with the queries.
+
+\begin{theorem}\label{thm:main}
+For every $n\geq3$,
+\begin{equation}\label{eq:upper}
+F(n)\leq \frac{2531}{38400}n^3.
+\end{equation}
+This bound is asymptotically sharp:
+\begin{equation}\label{eq:asy}
+F(n)=\frac{2531}{38400}n^3+O(n^2).
+\end{equation}
+Moreover, $F(n)$ and an extremal configuration can be found in time polynomial in $n$. The data points of the configuration can be chosen on the unit circle, and all coordinates are rational with polynomial bit length. In particular, $F(10)=64$.
+\end{theorem}
+
+The leading coefficient in~\eqref{eq:asy} is approximately $0.06591146$, so the extremal fraction of triangles hit tends to $2531/6400$. Since~\eqref{eq:old} is $60$ for $n=10$ and has leading coefficient $1/24$, both the finite conclusion and the asymptotic conclusion disprove the conjecture.
+
+The earlier per-vertex sector count~\cite[Equation~(1) and Section~2.2]{blps} is a natural starting point. The issue is that the sector sizes at different vertices cannot be prescribed independently. We first characterize their simultaneous feasibility exactly. This leads to an all-$n$ minimum-cut formulation. The asymptotic analysis then couples the sector sizes at both sides of the line through the queries, rather than minimizing a quadratic expression separately at each vertex. Classical order-preserving interval normalization and binary energy minimization by cuts provide ingredients of the finite reduction; the sharp extremal constant follows from a global variational inequality.
+
+\section{An exact geometric reduction}
+
+Place the query line on the $x$-axis, with $q_1$ to the left of $q_2$. No point of $P$ lies on this axis. Let $U=\{u_1,\dots,u_m\}$ and $L=\{l_1,\dots,l_\ell\}$ consist of the data above and below it, where $m+\ell=n$. If one side is empty, the depth is zero. Otherwise the two sides are contiguous boundary chains of the convex polygon. Order each chain from the left to the right intersection of the boundary with the axis, following that chain.
+
+\begin{definition}\label{def:grid}
+A \emph{monotone ternary grid} is an $m\times\ell$ matrix $Z$ with entries in $\{0,1,2\}$ nondecreasing along every row and column. Associate to an upper vertex $u_i$ and a lower vertex $l_j$ the number $Z_{ij}=0,1,2$ according as the intersection of the segment $u_i l_j$ with the axis is to the left of $q_1$, between the two queries, or to the right of $q_2$.
+\end{definition}
+
+The assigned matrix is indeed monotone. For fixed $l_j$, let $r_i,r_{i'}$ be the axis intersections for $u_i,u_{i'}$. If $i<i'$, the orientation of the upper chain gives
+\[
+\det(u_i-l_j,u_{i'}-l_j)<0.
+\]
+Replacing $u_i,u_{i'}$ by their segment intersections multiplies the determinant by positive factors. Writing $x_i,x_{i'}$ for the axis coordinates of $r_i,r_{i'}$, the new determinant is $-y(l_j)(x_i-x_{i'})$, where $y(l_j)<0$. Hence $x_i<x_{i'}$. For fixed $u_i$ the lower chain has the reverse orientation, and the same argument gives the strictly increasing order of the intersections as $j$ increases. General position excludes any crossing at a query point.
+
+For a grid $Z$, let $R_{ik}$ be the number of entries $k$ in row $i$, and $C_{jk}$ the corresponding number in column $j$, for $k=0,1,2$. Define $h(Z)$ to be the sum, over all rows and columns, of the numbers of unordered pairs of distinct entries in different categories.
+
+\begin{lemma}\label{lem:count}
+For the assigned grid,
+\begin{equation}\label{eq:hit}
+\sigma_P(Q)=h(Z)=\frac12\left(m\ell^2+\ell m^2-
+\sum_{i,k}R_{ik}^2-\sum_{j,k}C_{jk}^2\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A triangle with all vertices on one side of the axis contains neither query. Every other triangle has exactly one vertex on one side and two on the opposite side. Its open intersection with the axis is the interval between the two corresponding segment intersections. It hits at least one query precisely when the two categories differ. Each such triangle is counted exactly once, in the row or column of its singleton vertex. Thus the count in row $i$ is $\binom{\ell}{2}-\sum_k\binom{R_{ik}}{2}$, and the column count is analogous. Expanding these expressions gives~\eqref{eq:hit}.
+\end{proof}
+
+The converse is important: there is no further feasibility condition on the monotone grid.
+
+\begin{lemma}\label{lem:realize}
+Every monotone ternary grid with $m,\ell\geq1$ and $m+\ell\geq3$ has a realization as in Definition~\ref{def:grid}, with data on the unit circle, two distinct queries inside that circle, and all data and queries in general position. One can construct such a realization in polynomial time, with each coordinate rational of bit length $O((m+\ell)^2)$.
+\end{lemma}
+
+\begin{proof}
+For each row, let $a_i$ be the number of zeros and $b_i$ the number of zeros and ones. Both sequences of prefix lengths are nonincreasing, and $0\leq a_i\leq b_i\leq\ell$. Choose strictly increasing real numbers $z_1,\dots,z_\ell$. Put a left endpoint $s_i$ in the open gap after $a_i$ of these numbers and a right endpoint $e_i$ in the gap after $b_i$. The initial and final gaps are unbounded. Within each gap, choose all left endpoints in a subinterval strictly to the left of all right endpoints there, ordering each type of endpoint strictly decreasingly with $i$. We then have $s_i<e_i$, both endpoint sequences are strictly decreasing, and the categories $0,1,2$ correspond respectively to $z_j<s_i$, $s_i<z_j<e_i$, and $z_j>e_i$.
+
+We may transform all intervals to length one, preserving the order of every endpoint and every column marker. This general normalization is classical: the proper and unit interval graph equivalence is due to Roberts~\cite{roberts}; Bogart and West~\cite[p.~22]{bw} give an order-preserving construction, and Gardi~\cite{gardi} gives another constructive proof. For completeness, here is a direct normalization suited to our representation, including the column markers. Take a strictly increasing homeomorphism $f:\R\to\R$ with $f(s_i)=e_i$ and $f(x)>x$ for every $x$. Such a map is obtained by linear interpolation between the endpoint pairs, with translations outside the extreme endpoints. For any fixed $t$, the iterates $f^j(t)$ tend to $\pm\infty$ as $j\to\pm\infty$, since a finite limit would be a fixed point. Choose an increasing homeomorphism of $[t,f(t)]$ onto $[0,1]$ and extend it to an increasing homeomorphism $g:\R\to\R$ by the rule $g(f^j(x))=g(x)+j$ for $x\in[t,f(t)]$ and $j\in\mathbb Z$. The rule is consistent at the shared endpoints. It yields $g(e_i)=g(s_i)+1$ and preserves every strict comparison with the markers. We thus have a unit-interval representation of the ternary grid.
+
+There is also a related classical binary matrix structure: upon forgetting the distinction between symbols $0$ and $2$, the middle bands have consecutive ones with monotone endpoint orders. The corresponding proper interval bigraph characterization is due to Sen and Sanyal~\cite{sensanyal}; see also Safe~\cite[Theorems~2 and 24]{safe}. Here we need the full left, middle, and right categories and their simultaneous geometric realization.
+
+To obtain a polynomial-bit rational realization, consider the strict inequalities for the normalized starts $s_i$ and markers $z_j$. In addition to $s_i>s_{i+1}$ and $z_{j+1}>z_j$, the three categories impose, respectively,
+\[
+s_i-z_j>0,\qquad
+z_j-s_i>0,\quad s_i-z_j>-1,\qquad
+z_j-s_i>1.
+\]
+Each constraint has the form $x_v-x_u>k$, where $k\in\{-1,0,1\}$. These constraints are feasible by the preceding normalization. Represent them by directed arcs $u\to v$ of integer weight $k$. The sum of the weights on every simple directed cycle is at most $-1$, by summing its strict inequalities. Put $N=m+\ell$ and $K=N+1$, and replace each arc weight $k$ by $Kk+1$. Then each simple directed cycle has negative weight; any nonsimple cycle decomposes into such cycles. Add a new source with weight-zero arcs to all $N$ vertices. For each variable take the maximum integer weight of a path from the source to its vertex. The maximum is achieved by a simple path because removing a negative cycle cannot decrease the weight. The resulting integer potentials satisfy $x_v\geq x_u+Kk+1$ and lie in $[0,N(K+1)]$. They can be computed by the usual shortest-path algorithm for the negatives of the weights. Denote the potentials of starts and markers by $S_i$ and $Z_j$, respectively. They satisfy all the strict comparisons, now for intervals of length $K$.
+
+Define the rational parametrization of the unit circle
+\[
+\phi(t)=\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right).
+\]
+Choose the upper and lower vertices as
+\[
+u_i=\phi(2^{S_i}),\qquad l_j=\phi(-2^{-Z_j}).
+\]
+For positive $t,s$, the axis intersection of the segment joining $\phi(t)$ and $\phi(-s)$ has coordinate
+\[
+x=\frac{1-ts}{1+ts},
+\]
+as follows by taking the weighted average of their $x$-coordinates using the magnitudes of their opposite $y$-coordinates. Choose
+\[
+q_1=(0,0),\qquad
+q_2=\left(\frac{2^K-1}{2^K+1},0\right).
+\]
+For $(t,s)=(2^{S_i},2^{-Z_j})$, the three crossing categories are precisely $ts>1$, $2^{-K}<ts<1$, and $ts<2^{-K}$. These are exactly the three sets of strict comparisons of $Z_j$ with $S_i$ and $S_i+K$. The strict order of the parameters gives distinct data points, in the required order on each boundary chain.
+
+No three data are collinear, since they are distinct points on a circle. The portion of a line through two data points inside the closed disk is their chord; for two data on the same side, that chord is disjoint from the axis. For two data on opposite sides, the three strict categories exclude both queries from the chord. Both queries lie inside the circle, and their line contains no data. This proves general position. Finally, all powers of two used here have exponents of magnitude $O(N^2)$, so their rational coordinates have bit length $O(N^2)$. All steps, including finding integer potentials and writing the coordinates, take polynomial time.
+\end{proof}
+
+We used queries inside the disk in Lemma~\ref{lem:realize}, not necessarily inside the data polygon. As noted after Definition~\ref{def:depth}, any nonhitting query can be moved into the interior of a data triangle while avoiding forbidden lines. If needed, that adjustment can also be performed in polynomial time and with rational coordinates of polynomial bit length. Take a rational barycentric grid in the triangle with mesh denominator a sufficiently large constant times $n^2$. There are quadratically many forbidden lines in $n$, each meeting at most a linear number in the mesh denominator of sample points, whereas the number of interior sample points grows quadratically in that denominator. Thus a permissible rational sample can be found by enumeration. In the explicit example and the asymptotically sharp construction below, both queries already hit triangles.
+
+It follows from Lemmas~\ref{lem:count} and~\ref{lem:realize} that the exact finite extremal value is the maximum of $h(Z)$ over all nonempty splits $m+\ell=n$ and all monotone ternary grids of that size.
+
+\section{Exact finite optimization by a minimum cut}
+
+\begin{proposition}\label{prop:mincut}
+For fixed positive $m,\ell$ with $m+\ell=n$, maximizing $h(Z)$ over the monotone ternary grids is equivalent to one minimum source--sink cut in a directed network having $O(n^2)$ vertices, $O(n^3)$ arcs, and polynomially bounded nonnegative integer capacities.
+\end{proposition}
+
+\begin{proof}
+For each cell introduce the threshold bits
+\[
+X_{ij}=\one_{\{Z_{ij}\geq1\}},\qquad
+Y_{ij}=\one_{\{Z_{ij}=2\}}.
+\]
+They must be nondecreasing along rows and columns, and $Y_{ij}\leq X_{ij}$. Conversely these conditions suffice to recover a monotone ternary grid. For two cells $v<w$ in the order of a row or column,
+\begin{equation}\label{eq:bits}
+\one_{\{Z_v\ne Z_w\}}=
+(X_w-X_v)+(Y_w-Y_v)-(1-X_v)Y_w .
+\end{equation}
+Indeed, the first two differences count the number of thresholds crossed, and the last term corrects the double count precisely for the pair $0,2$.
+
+For this proof index cells from zero, so that the coefficient of each of $X_{ij},Y_{ij}$ in the sum of the difference terms is
+\[
+c_{ij}=2(i+j)-m-\ell+2.
+\]
+There are $i+j$ earlier cells and $(m-1-i)+(\ell-1-j)$ later cells in the same row or column. Summing~\eqref{eq:bits} gives
+\begin{equation}\label{eq:energy}
+h(Z)=\sum_{i,j}c_{ij}(X_{ij}+Y_{ij})-
+\sum_{v<w}(1-X_v)Y_w ,
+\end{equation}
+where the second sum is over ordered pairs in the same row or column.
+
+The network has a vertex for each bit, with bit value one meaning membership in the source side of the cut. For each bit of coefficient $c_{ij}\geq0$, add an arc from the source of capacity $c_{ij}$; when $c_{ij}<0$, add an arc from the bit to the sink of capacity $-c_{ij}$. For every pair $v<w$, add the arc $Y_w\to X_v$ of capacity one. These arcs represent exactly the last term of~\eqref{eq:energy} as a cut penalty. Finally, add the arcs for monotonicity from each bit to its next bit of the same type along the row and along the column, when present, and for nesting add $Y_{ij}\to X_{ij}$. These enforcing arcs all have capacity $B+1$, where $B$ is the sum of all capacities of the other arcs. The all-zero cut is feasible and has cost at most $B$, so a minimum cut crosses no enforcing arc.
+
+Now put $C_0=2\sum_{c_{ij}>0}c_{ij}$. The cut capacity for any feasible pair of threshold matrices is $C_0-h(Z)$ by~\eqref{eq:energy}. Therefore the maximum of $h(Z)$ is $C_0$ minus the minimum cut capacity. The claimed size and capacity bounds follow from the construction.
+\end{proof}
+
+The classical maximum-flow/minimum-cut theorem~\cite{ford} and polynomial-time flow algorithms therefore give the exact optimum for each split, and Lemma~\ref{lem:realize} constructs an extremal configuration from an optimum grid. Taking the maximum over the $n-1$ nonempty splits proves the algorithmic assertion in Theorem~\ref{thm:main}. The binary unary and pair penalties in Proposition~\ref{prop:mincut} are an application of the established graph-cut energy representation of Kolmogorov and Zabih~\cite[Section~4]{kz}. The new reduction is the particular geometric feasibility and objective, rather than a new graph-cut principle.
+
+\section{The limiting convex functional}
+
+Embed an $m\times\ell$ monotone grid as a step function on $[0,1]^2$, with each row of width $1/m$ and each column of width $1/\ell$. Its two row prefix fractions form nonincreasing step functions. We allow all measurable nonincreasing functions in their place.
+
+\begin{definition}\label{def:profile}
+A profile is a pair of measurable nonincreasing functions $a,b:[0,1]\to[0,1]$ satisfying $a\leq b$. The three bands in row $x$ are determined by the thresholds $a(x),b(x)$. Their lengths are the components of
+\[
+r(x)=(a(x),b(x)-a(x),1-b(x)).
+\]
+Define the column thresholds and length vector by
+\[
+A(y)=\big|\{x:a(x)>y\}\big|,\qquad
+B(y)=\big|\{x:b(x)>y\}\big|,\qquad
+s(y)=(A(y),B(y)-A(y),1-B(y)),
+\]
+where the bars on subsets of $[0,1]$ denote Lebesgue measure. Define the row and column energies by
+\[
+R=\int_0^1\norm{r(x)}^2\,dx,\qquad
+C=\int_0^1\norm{s(y)}^2\,dy,\qquad E=R+C.
+\]
+\end{definition}
+
+Transposition exchanges rows and columns and preserves the profile conditions and the total energy. Boundary values on sets of measure zero do not affect these energies. Throughout this section, an inner product or norm with subscript $2$ denotes the usual $L^2$ inner product or norm for vector-valued functions.
+
+The key convexity fact is the identity
+\begin{equation}\label{eq:overlap}
+C=2\int_{0\leq x<u\leq1}
+\big[a(u)+(b(u)-a(x))_+ +1-b(x)\big]\,dx\,du ,
+\end{equation}
+where $z_+=\max\{z,0\}$. Indeed, by Fubini, the sum of the squared column lengths counts the total length of same-category overlaps of two rows, integrated over all pairs. When $x<u$, the thresholds are both larger in row $x$. Thus the common first, middle, and last band lengths are $a(u)$, $(b(u)-a(x))_+$, and $1-b(x)$, respectively. The diagonal has measure zero, giving~\eqref{eq:overlap}. In particular $C$ is a convex functional of the two row thresholds. The row energy $R$ is quadratic in the row lengths, so $E$ is convex, with an exact quadratic remainder in its row term.
+
+\section{The exact balanced optimizer}
+
+The optimum is described by two piecewise linear boundaries. Their breakpoints are in the following table, using units of $1/40$ on both axes. Values between successive breakpoints are obtained by linear interpolation.
+\[
+\begin{array}{c|rrrrrrrrrr}
+40x&0&5&11&14&18&22&26&29&35&40\\ \hline
+40a_*(x)&29&26&22&18&14&11&5&0&0&0\\
+40b_*(x)&40&40&40&35&29&26&22&18&14&11
+\end{array}
+\]
+Let $r_*$ be the row length vector of this profile. Figure~\ref{fig:profile} shows the profile and a finite maximizing grid for ten data points.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\textwidth]{figure-1.pdf}
+\caption{(a) The optimal profile, with boundaries $a_*,b_*$, in the unit square. (b) A monotone ternary grid realizing depth $64$ with five data points on each side of the query line. Colors distinguish the three crossing categories.}
+\label{fig:profile}
+\end{figure}
+
+\begin{lemma}\label{lem:optimum}
+The profile $(a_*,b_*)$ minimizes $E$ among all profiles. Its row and column energies are both
+\begin{equation}\label{eq:rho}
+\rho=\frac{2269}{4800}.
+\end{equation}
+For every profile with row and column length vectors $r,s$,
+\begin{equation}\label{eq:strong}
+E-2\rho\geq\norm{r-r_*}_2^2,\qquad
+E-2\rho\geq\norm{s-r_*}_2^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both thresholds in the table are nonincreasing, and $a_*<b_*$ everywhere. The nonflat boundary of $a_*$ is symmetric under interchange of the two coordinates: swapping the coordinates of each listed point on its positive part produces another listed point. The graph of this nonflat part is a decreasing involution on $[0,29/40]$, and $a_*=0$ on the rest. Hence the region below the first boundary is symmetric under transposition, and its column threshold equals $a_*$ almost everywhere. The corresponding argument for $b_*$ applies on $[11/40,1]$, with $b_*=1$ before that interval. Therefore $A_*=a_*$ and $B_*=b_*$ almost everywhere. More precisely $B_*(y)=b_*(y)$ for $y<1$, and $B_*(1)=0$ under the strict-prefix convention. This endpoint distinction will not affect the compositions below. Likewise $A_*=a_*$ at all relevant levels, including $y=1$. The row and column energies and the length vectors of the candidate thus agree.
+
+We verify optimality by a first variation, with attention to the positive part in~\eqref{eq:overlap}. The set of pairs $(x,u)$ for which $b_*(u)=a_*(x)$ has two-dimensional measure zero: $a_*(x)\leq29/40<1$, and $b_*$ is strictly decreasing below its plateau at $1$. Thus each such level has at most one preimage in $u$. In any bounded direction from the candidate to a feasible profile, dominated convergence applies to the positive part, whose difference quotient is bounded by the magnitude of the perturbation. Its derivative is the indicator that the argument is positive, almost everywhere.
+
+From the row energy its derivatives with respect to the two thresholds are $4a_*-2b_*$ and $4b_*-2a_*-2$. From~\eqref{eq:overlap}, the corresponding column derivatives at a row coordinate $x$ are
+\[
+\begin{split}
+2x-2|\{u>x:b_*(u)>a_*(x)\}|&=4x-2B_*(a_*(x)),\\
+-2(1-x)+2|\{u<x:a_*(u)<b_*(x)\}|&=4x-2A_*(b_*(x))-2.
+\end{split}
+\]
+Here monotonicity and $a_*<b_*$ ensure that every $u\leq x$ satisfies $b_*(u)>a_*(x)$, and every $u\geq x$ satisfies $a_*(u)<b_*(x)$. Equality-level sets have measure zero, since the only plateau of $a_*$ is at zero and the only plateau of $b_*$ at one; $b_*(x)\geq11/40>0$. This also justifies the strict measure conventions in the second identity.
+
+Write $g_a,g_b$ for the two derivatives of the total energy. Using the symmetry of the candidate, they are
+\begin{equation}\label{eq:gradient}
+\begin{split}
+g_a(x)&=4(x+a_*(x))-2(b_*(x)+b_*(a_*(x))),\\
+g_b(x)&=4(x+b_*(x))-2(a_*(x)+a_*(b_*(x)))-4 .
+\end{split}
+\end{equation}
+The exceptional value $B_*(1)$ is irrelevant since its argument is at most $29/40$. At the listed breakpoints the values from~\eqref{eq:gradient} are
+\[
+\begin{array}{c|rrrrrrrrrr}
+40x&0&5&11&14&18&22&26&29&35&40\\ \hline
+20g_a(x)&0&0&0&0&0&0&0&0&16&29\\
+20g_b(x)&-29&-16&0&0&0&0&0&0&0&0
+\end{array}
+\]
+These evaluations also determine the signs throughout the intervals. In fact the image of each segment under either threshold lies between two consecutive breakpoints of the table, or is a single breakpoint. Consequently all the compositions in~\eqref{eq:gradient} are affine on each segment. It follows that $g_a=0$ wherever $a_*>0$ and $g_a\geq0$ on the part where $a_*=0$. Similarly $g_b=0$ wherever $b_*<1$ and $g_b\leq0$ where $b_*=1$.
+
+For any feasible profile $(a,b)$ the first variation in the direction $(a-a_*,b-b_*)$ is therefore nonnegative, since each product $g_a(a-a_*)$, $g_b(b-b_*)$ is nonnegative almost everywhere. The exact quadratic remainder of the row energy and the convex support inequality for the column energy give
+\[
+E-E_*\geq\int_0^1\big[g_a(a-a_*)+g_b(b-b_*)\big]\,dx
++\norm{r-r_*}_2^2
+\geq\norm{r-r_*}_2^2 .
+\]
+Transposing the entire profile and using the symmetry of the optimizer gives the corresponding bound in terms of $s-r_*$. In particular the optimizer is unique up to null sets of row thresholds.
+
+For the exact row integral, let $u,v$ be the integer endpoint values (in units of $1/40$) of one row length component on a segment of integer length $d$ in the displayed table. Its contribution is $d(u^2+uv+v^2)/(3\cdot40^3)$. Summing over the three components and all nine segments gives numerator $90760$ and denominator $192000$. Thus $R_*=C_*=2269/4800$, and~\eqref{eq:strong} follows.
+\end{proof}
+
+\section{All splits and a sharp construction}
+
+Let $Z$ be an arbitrary monotone grid for a split $m+\ell=n$, with $m,\ell>0$. Set $p=m/n$ and $q=\ell/n$. From the step profile of the grid the row energy is $\sum_{i,k}R_{ik}^2/(m\ell^2)$ and the column energy is $\sum_{j,k}C_{jk}^2/(\ell m^2)$. Substituting into~\eqref{eq:hit} gives the exact identity
+\begin{equation}\label{eq:weighted}
+\frac{h(Z)}{n^3}=\frac{pq}{2}\big[q(1-R)+p(1-C)\big].
+\end{equation}
+For balanced splits the minimum of the energy sum is controlled by Lemma~\ref{lem:optimum}. It remains to show that an unbalanced split cannot give a larger leading value; this is also needed for the finite upper bound.
+
+Transpose if necessary so that $p\geq q$, and write $\xi=p-q\in[0,1)$. Put $w=r_*-(1/3,1/3,1/3)$ and $\Delta=s-r_*$. Both length vectors have components summing to one, so $\Delta$ has component sum zero. It follows that
+\[
+C-\rho=2\langle w,\Delta\rangle_2+\norm{\Delta}_2^2,
+\qquad
+\norm{w}_2^2=\rho-\frac13.
+\]
+By Lemma~\ref{lem:optimum},
+\[
+\begin{split}
+qR+pC-\rho
+&=q(E-2\rho)+\xi(C-\rho)\\
+&\geq p\norm{\Delta}_2^2+2\xi\langle w,\Delta\rangle_2\\
+&\geq-\frac{\xi^2}{p}\left(\rho-\frac13\right),
+\end{split}
+\]
+where the last line follows by completing the square and $q+\xi=p>0$. Inserting this into~\eqref{eq:weighted} gives
+\begin{equation}\label{eq:unbalanced}
+\frac{h(Z)}{n^3}\leq
+\frac{1-\xi^2}{8}\left(1-\rho+
+\frac{\xi^2}{p}\left(\rho-\frac13\right)\right).
+\end{equation}
+Since
+\[
+\frac{1-\xi^2}{p}\left(\rho-\frac13\right)
+=2(1-\xi)\left(\rho-\frac13\right)
+\leq\frac{223}{800}<1-\rho,
+\]
+the right-hand side of~\eqref{eq:unbalanced} is at most $(1-\rho)/8$, strictly less for $\xi>0$. The empty-side case has depth zero. This proves~\eqref{eq:upper}, because $(1-\rho)/8=2531/38400$. We do not assert that a finite maximizing split must always be balanced.
+
+For the matching lower bound, take $m=\lfloor n/2\rfloor$ and $\ell=\lceil n/2\rceil$ and use the explicit profile from Section~5. In row $i$ indexed from zero, choose the two prefix lengths
+\[
+\left\lfloor \ell a_*\left(\frac{i+1/2}{m}\right)\right\rfloor,\qquad
+\left\lfloor \ell b_*\left(\frac{i+1/2}{m}\right)\right\rfloor
+\]
+for the zeros and for the zeros and ones. They give a monotone ternary grid. Because both thresholds are Lipschitz, the resulting step thresholds differ uniformly from $a_*,b_*$ by $O(1/m+1/\ell)=O(1/n)$. The row energy changes by $O(1/n)$ by boundedness of the lengths and the quadratic formula. The column energy changes by $O(1/n)$ by identity~\eqref{eq:overlap} and the fact that the positive part is $1$-Lipschitz. Thus $R=\rho+O(1/n)$ and $C=\rho+O(1/n)$. As $|p-q|\leq1/n$, identity~\eqref{eq:weighted} gives
+\[
+h(Z)=\frac{2531}{38400}n^3+O(n^2).
+\]
+Lemma~\ref{lem:realize} realizes this grid for each $n$. Both queries hit triangles for sufficiently large $n$: some rows have positive lengths in categories $0,1$, and some have positive lengths in $1,2$, as can be seen directly from the optimizer table, and these positive lengths survive the sampling and rounding. Each such pair of categories contributes a triangle containing the respective query. Therefore the queries are strictly inside the data polygon, and the construction establishes the sharp asymptotic in~\eqref{eq:asy} for both parities.
+
+The inequality~\eqref{eq:unbalanced} also shows that any sequence whose normalized depth tends to $2531/38400$ must have $p-q\to0$: the bound is continuous and strictly smaller away from the balanced split, including its limit at $\xi=1$. The weighted identity then implies $E\to2\rho$, and~\eqref{eq:strong} gives convergence in $L^2$ of the row and column length profiles to the displayed optimizer. This is a statement about the limiting length profiles, not uniqueness of finite geometric realizations.
+
+\section{The exact value for ten points}
+
+Here is an explicit rational configuration witnessing the failure of~\eqref{eq:old} already at $n=10$. Use the circle parametrization $\phi$ of Lemma~\ref{lem:realize}, with
+\[
+\begin{split}
+(S_1,\dots,S_5)&=(-1,-3,-5,-7,-9),\\
+(Z_1,\dots,Z_5)&=(-8,-6,-4,-2,0),\qquad K=4 .
+\end{split}
+\]
+Take $u_i=\phi(2^{S_i})$, $l_j=\phi(-2^{-Z_j})$ and $Q=\{(0,0),(15/17,0)\}$. The data are distinct on the circle. All exponents $S_i-Z_j$ are odd, so neither crossing threshold $0$ nor $-4$ is attained. The general position argument in Lemma~\ref{lem:realize} applies. The associated grid is
+\[
+Z=\begin{pmatrix}
+0&0&0&0&1\\
+0&0&0&1&1\\
+0&0&1&1&2\\
+0&1&1&2&2\\
+1&1&2&2&2
+\end{pmatrix}.
+\]
+Its sums of unequal pairs in successive rows are $4,6,8,8,6$, with the same counts in columns by symmetry. Thus the depth is exactly $64$. The queries each hit triangles and are strictly inside the data polygon (as is seen from the occurrences of $0,1$ and $1,2$ in rows). The conjectured value from~\eqref{eq:old} is only $60$.
+
+For completeness, we also determine the finite maximum for this value of $n$. The following exhaustive computation uses only integers, with a short standalone verifier supplied with the manuscript. To enumerate all monotone ternary grids of a given split, specify the first and second prefix lengths $a_i,b_i$ in each row. Begin with bounds $a_0=b_0=\ell$ before the first row; for each subsequent row enumerate $0\leq b_i\leq b_{i-1}$ and $0\leq a_i\leq\min\{a_{i-1},b_i\}$. These choices enumerate every feasible grid exactly once. As each row is inserted, count its own unequal pairs, and for each column count the earlier entries of a different category from the new entry. The accumulated score at a leaf is exactly $h(Z)$. This is an exhaustive finite check, not a heuristic search. The resulting maxima and enumeration counts are:
+\[
+\begin{array}{c|rrrrrrrrr}
+m&1&2&3&4&5&6&7&8&9\\ \hline
+\text{grids}&55&825&4950&13860&19404&13860&4950&825&55\\
+\text{maximum}&27&44&55&62&64&62&55&44&27
+\end{array}
+\]
+Hence $F(10)=64$ by Lemmas~\ref{lem:count} and~\ref{lem:realize}. The same verifier checks all $220$ determinants for the rational example's general position, and counts the depths of the individual queries as $40$ and $32$, with $8$ triangles counted by both. It also reproduces the exact rational gradient table and integral of Lemma~\ref{lem:optimum}. The associated \href{https://opencombgeo.github.io/verification/two-query-simplicial-depth-convex-position.zip}{verification archive} contains the script, recorded output, and reproduction instructions. Only the exact finite claim $F(10)=64$ uses enumeration; the universal bound, sharp asymptotic, and all-$n$ minimum-cut characterization are analytical.
+
+The argument determines the leading term and gives an exact polynomial-time method for every finite $n$, but not an elementary closed formula for the finite optimum at all $n$. It does not extend the sharp constant to arbitrary data sets, to three or more queries, or to higher-dimensional simplicial depth.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{blps}
+L.~Barba, S.~Lochau, A.~Pilz, and P.~Schnider,
+\emph{Simplicial Depth for Multiple Query Points},
+35th European Workshop on Computational Geometry (EuroCG 2019),
+29:1--29:7, 2019.
+\href{https://www.eurocg2019.uu.nl/papers/29.pdf}{Conference paper}.
+
+\bibitem{rajapakse}
+S.~K.~Rajapakse,
+\emph{Computing Batched Depth Queries and the Depth of a Set of Points},
+M.Sc. thesis, University of Manitoba, 2022.
+\href{https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/68d41dbd-f036-4abd-ace2-c74f5db6361f/content}{University repository}.
+
+\bibitem{roberts}
+F.~S.~Roberts,
+\emph{Indifference graphs},
+in F.~Harary (ed.), Proof Techniques in Graph Theory,
+Academic Press, New York, 139--146, 1969.
+\href{https://sites.rutgers.edu/fredroberts/publications/}{Author bibliography}.
+
+\bibitem{bw}
+K.~P.~Bogart and D.~B.~West,
+\emph{A short proof that proper = unit},
+Discrete Mathematics 201 (1999), 21--23.
+\href{https://doi.org/10.1016/S0012-365X(98)00310-0}{DOI};
+\href{https://arxiv.org/abs/math/9811036}{author preprint}.
+
+\bibitem{gardi}
+F.~Gardi,
+\emph{The Roberts characterization of proper and unit interval graphs},
+Discrete Mathematics 307 (2007), 2906--2908.
+\href{https://doi.org/10.1016/j.disc.2006.04.043}{DOI}.
+
+\bibitem{sensanyal}
+M.~Sen and B.~K.~Sanyal,
+\emph{Indifference digraphs: A generalization of indifference graphs and semiorders},
+SIAM Journal on Discrete Mathematics 7 (1994), 157--165.
+\href{https://doi.org/10.1137/S0895480190177145}{DOI}.
+
+\bibitem{safe}
+M.~D.~Safe,
+\emph{Circularly compatible ones, D-circularity, and proper circular-arc bigraphs},
+\href{https://arxiv.org/abs/1906.00321v1}{arXiv:1906.00321v1}, 2019.
+
+\bibitem{ford}
+L.~R.~Ford, Jr., and D.~R.~Fulkerson,
+\emph{Maximal flow through a network},
+Canadian Journal of Mathematics 8 (1956), 399--404.
+\href{https://doi.org/10.4153/CJM-1956-045-5}{DOI}.
+
+\bibitem{kz}
+V.~Kolmogorov and R.~Zabih,
+\emph{What energy functions can be minimized via graph cuts?},
+IEEE Transactions on Pattern Analysis and Machine Intelligence 26 (2004), 147--159.
+\href{https://doi.org/10.1109/TPAMI.2004.1262177}{DOI}.
+
+\end{thebibliography}
+\end{document}
