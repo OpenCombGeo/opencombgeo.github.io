@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\MST}{\operatorname{MST}}
+\newcommand{\crmst}{\operatorname{cr\!\!\!-MST}}
+\title{Linear bicolored minimum-spanning-tree crossings after discarding points}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Linear bicolored minimum-spanning-tree crossings after discarding points},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $P$ be a set of $n\ge6$ points in the Euclidean plane in general position such that every subset has a unique minimum spanning tree. We prove that there is a subset $Q\subseteq P$ and a coloring of $Q$ with two colors for which the two monochromatic minimum spanning trees have at least $cn$ crossings, where $c>0$ is an absolute constant. This improves the logarithmic-squared lower bound of Anti\'c, Saghafian, Saumell, Schr\"oder, Tkadlec and Valtr to linear order, which is optimal by their upper bound. It answers the discard problem they pose separately from their conjecture about colorings of the entire point set. The proof organizes small six-point groups into a rooted forest: crossings in its leaves persist by strict separation, while each sufficiently long unary chain gives further crossings through edges forced in the global minimum spanning trees.
+\end{abstract}
+\noindent\textbf{Keywords:} minimum spanning tree, crossing number, geometric graphs, colored point sets, hierarchical clustering.
+
+\section{Introduction}
+
+A finite set $P\subset\R^2$ is called \emph{generic} if no three of its points are collinear and every subset of $P$ has a unique Euclidean minimum spanning tree (MST). This is the convention of Anti\'c et al.\ \cite{assstv}. In particular, general position together with pairwise distinct distances suffices. For disjoint subsets $R,B$ of a generic set, write $\operatorname{cr}(R,B)$ for the number of transverse crossings between edges of $\MST(R)$ and $\MST(B)$. An empty or singleton color class contributes no edges. The bicolored MST crossing number is
+\[
+ \crmst(P)=\max_{P=R\sqcup B}\operatorname{cr}(R,B).
+\]
+The related problem of the maximum chromatic crossing number was posed by Jabal Ameli, Motiei and Saghafian \cite[Section 5, Question C]{jms}. Earlier, Kano, Merino and Urrutia \cite{kmu,kmu-pre} studied intersections of monochromatic plane spanning trees, including MSTs. Their author preprint \cite[Observation 1 and preceding paragraph, p.~3]{kmu-pre} already notes that for $2s$ alternately colored points in convex position, any two monochromatic spanning trees have at least $s-1$ crossings.
+
+Anti\'c et al.\ \cite[Theorems 1 and 2]{assstv} proved a linear upper bound on $\crmst(P)$ for generic $P$ and a lower bound of one crossing for $|P|\ge6$. Their Conjecture 1 proposes a linear lower bound for $\crmst(P)$ itself. This is known for some special classes, including convex and sufficiently dense point sets. In the proof of their Theorem 3, they allow deletion of points, select small disks and nested wedges, and obtain a stronger lower bound $\Omega(\log^2 n)$ for $\max_{Q\subseteq P}\crmst(Q)$. In Section 4, page 25, they explicitly ask for a linear lower bound in this relaxed setting.
+
+We answer the latter question. The linear upper bound on the number of crossings used here is Theorem 1 of \cite{assstv}; we do not require the stronger numerical constant stated in \cite{kmu}, whose proof Anti\'c et al.\ discuss in Section 1.1 of their paper.
+
+\begin{theorem}\label{th:main}
+There is an absolute constant $c>0$ such that for every generic set $P\subset\R^2$ of $n\ge6$ points,
+\begin{equation}\label{eq:main}
+ \max_{Q\subseteq P}\crmst(Q)\ge cn.
+\end{equation}
+One may take $c=1/(588K)$, where $K=5(4\cdot10^4)^2$. In particular, the maximum on the left has order $\Theta(n)$ uniformly over all such sets $P$.
+\end{theorem}
+
+The constant is not optimized. The upper bound in the order statement follows from \cite[Theorem 1]{assstv}, applied to each $Q$. Our theorem allows points to be discarded and does not prove Conjecture 1 of \cite{assstv}. In fact, the bicolored MST crossing number need not be monotone under addition of points, as observed in the proof discussion following their Theorem 2.
+
+The proof uses the elementary six-point result of \cite[Theorem 2]{assstv}: each generic six-point set admits a coloring with at least one crossing between its two MSTs. The main difficulty is to ensure that crossings obtained in many different local sets also appear in the global trees. We solve this by choosing six-point groups of increasing minimum enclosing radius, organizing all groups in a rooted forest, and using two different preservation arguments for leaf groups and for unary chains. The earlier disk selection and wedge methods of \cite[Theorem 3 and Lemma 3]{assstv} motivate the grouping; the adaptive forest controls the interactions between groups without discarding all but one wedge at every stage.
+
+\section{Greedy six-point groups}\label{sec:groups}
+Set $L=10000$. Initially all points of $P$ are unprocessed. While at least six unprocessed points remain, choose a smallest closed disk $B(c_j,r_j)$ containing at least six of them. Here $B(c,r)$ denotes the closed disk of radius $r$ with center $c$. Let $S_j$ be any six unprocessed points inside this disk. Remove from the unprocessed set all points of $B(c_j,Lr_j)$. Continue until fewer than six points remain, and denote the number of steps by $m$.
+
+A minimum-radius disk exists: minimize the enclosing radius over the finite family of six-point subsets. We have $r_j>0$, and the radii are nondecreasing. By minimality, $S_j$ itself has minimum enclosing radius $r_j$. Consequently, for every point $o\in\R^2$, some $p\in S_j$ satisfies $\|p-o\|\ge r_j$. Otherwise the six points of $S_j$ would lie in a disk of strictly smaller radius.
+
+Every disk of radius less than $r_j$ contains at most five points still unprocessed at step $j$. The disk of radius $Lr_j$ is contained in an axis-aligned square of side length $2Lr_j$ that can be covered by $(4L)^2$ squares of side $r_j/2$. Each small square fits into a disk of radius $r_j/(2\sqrt2)<r_j$. Thus at most $K=5(4L)^2$ unprocessed points are removed at this step. At termination fewer than six unprocessed points remain, so
+\begin{equation}\label{eq:count}
+ m\ge\frac{n-5}{K}.
+\end{equation}
+The sets $S_1,\ldots,S_m$ are pairwise disjoint. Since no later point of any $S_j$ belongs to the disk removed at step $i<j$, we also have
+\begin{equation}\label{eq:exclusion}
+ \|x-c_i\|>Lr_i\qquad(i<j,\ x\in S_j).
+\end{equation}
+We will only select points from the sets $S_j$.
+
+\section{A rooted forest of groups}\label{sec:forest}
+We form a forest on the indices $1,\ldots,m$ in this order. A parent has a larger index than each of its children. The roots of the forest already constructed are called active roots. For each active root $i$, we maintain the following containment:
+\begin{equation}\label{eq:invariant}
+ \bigcup_{h\text{ in the subtree rooted at }i} S_h
+ \subseteq B(c_i,Cr_i),\qquad C=30.
+\end{equation}
+Set $a=10$. When adding a new index $j$, call an active root $i$ \emph{close} if $\|c_i-c_j\|\le ar_j+Cr_i$, and \emph{broad} if $\|c_i-c_j\|\le2ar_j+Cr_i$. In particular each close root is broad. The rules for adding $j$ are as follows.
+\begin{itemize}
+\item If no root is close, add $j$ as an isolated root.
+\item If at least one root is close and at least two are broad, add $j$ as a root, with all broad roots as children.
+\item If a root is close and exactly one root is broad, add $j$ as a root with that root as its sole child.
+\end{itemize}
+All active roots not absorbed by $j$ remain active. Each step attaches previous rooted trees to a new vertex, so the final graph is a forest. A node is a leaf, unary node, or branch node according as it has zero, one, or at least two children.
+
+\begin{lemma}\label{lem:forest}
+The invariant \eqref{eq:invariant} holds at every step and for every node and its final descendants. Every child $i$ of a node $j$ satisfies
+\begin{equation}\label{eq:scale}
+ r_j>F r_i,\qquad F=400.
+\end{equation}
+Moreover, the following separation properties hold.
+\begin{itemize}
+\item If $j$ is a leaf, then every point of any other original group $S_h$ has distance greater than $2r_j$ from every point of $S_j$.
+\item If $j$ is unary, then every point of an earlier group outside its sole child's subtree has distance greater than $19r_j$ from every point of $S_j$. Every point of a later group has distance greater than $(L-1)r_j$ from every point of $S_j$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+For every child $i$ of $j$, the root $i$ was broad at step $j$. Take any $x\in S_j$. By \eqref{eq:exclusion} and the broad condition,
+\[
+ Lr_i<\|x-c_i\|\le r_j+\|c_j-c_i\|\le (2a+1)r_j+Cr_i.
+\]
+Thus $r_j/r_i>(L-C)/(2a+1)=9970/21>400$. Suppose the invariant holds for each child of $j$. If $y$ belongs to a descendant group of a child $i$, then
+\[
+ \|y-c_j\|\le \|c_i-c_j\|+Cr_i
+ \le 2ar_j+2Cr_i < (2a+2C/F)r_j<Cr_j.
+\]
+The new group's own points belong to $B(c_j,r_j)$, proving the invariant inductively. Later steps only attach $j$ and its descendants to other roots and do not add children to $j$.
+
+If $j$ is a leaf, all roots active just before step $j$ were not close. Each earlier point $y$ of an original group lies in the subtree of one of these roots, say $i$, so for every $x\in S_j$,
+\[
+ \|x-y\|\ge \|c_i-c_j\|-Cr_i-r_j>(a-1)r_j=9r_j.
+\]
+All later original-group points have distance greater than $(L-1)r_j$ from $x$, by \eqref{eq:exclusion}. This proves the leaf assertion. If $j$ is unary, its sole child was the only broad root. Every earlier original-group point outside that subtree belongs to the subtree of another active root $h$ with $\|c_h-c_j\|>2ar_j+Cr_h$. The same triangle inequality gives distance greater than $(2a-1)r_j=19r_j$ from $x\in S_j$. The later-point assertion again follows from \eqref{eq:exclusion}.
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.90\linewidth]{figure-1.pdf}
+ \caption{Schematic rooted forest and a unary chain. Each leaf supplies one local six-point crossing; the groups of branch nodes themselves are discarded. Along a unary chain, an anchor is the center of the base child. One representative is chosen per group, and representatives in one sector are retained in consecutive six-point blocks. The diagram does not depict the radii to scale.}
+ \label{fig:forest}
+\end{figure}
+
+\section{Local crossings in leaves and chains}\label{sec:local}
+For each leaf $j$, keep all six points of $S_j$ and color them red and blue so that the local MSTs cross at least once; this is possible by \cite[Theorem 2]{assstv}. Each edge within either local color class has length at most $2r_j$, whereas every edge from that class to another original group has length greater than $2r_j$, by Lemma~\ref{lem:forest}. In the eventual global coloring, each local leaf MST therefore survives unchanged: Kruskal's algorithm constructs it before any edge can connect that color class to the outside of $S_j$. This argument permits ties at internal distances, since both the global and local MSTs are unique by genericity and the separation inequality is strict. We need only ensure that all selected points lie in the original groups and that these leaf colorings are retained.
+
+We next describe the contribution from unary nodes. A \emph{maximal unary chain} is a maximal nonempty path of successive unary nodes connected by the parent--sole-child relation. Write such a chain as $j_1,\ldots,j_t$ in increasing order of indices, so the sole child of $j_s$ for $s\ge2$ is $j_{s-1}$. The sole child of $j_1$ is a non-unary node $b$ (leaf or branch). Each unary node belongs to just one such chain. Define its anchor $o=c_b$.
+
+For any consecutive indices $i,j$ along the path from $b$ to a chain node (where $i$ is the child), the child was close, so $\|c_j-c_i\|\le ar_j+Cr_i$. The radii increase by a factor greater than $F$ at each step, by \eqref{eq:scale}. Summing the increments from $b$ to $j=j_s$ gives
+\begin{equation}\label{eq:center}
+ \|c_j-o\|\le\frac{aF+C}{F-1}r_j<11r_j.
+\end{equation}
+For each chain node $j$, choose one point $p_j\in S_j$ with $R_j=\|p_j-o\|\ge r_j$; such a point exists by the minimum enclosing radius property in Section~\ref{sec:groups}. By \eqref{eq:center}, $R_j<12r_j$. Therefore, for any two chain nodes $i<j$ (not necessarily consecutive),
+\begin{equation}\label{eq:radial}
+ \frac{R_j}{R_i}>\frac F{12}>3.
+\end{equation}
+In particular none of the representatives equals $o$.
+
+Divide the directions from $o$ into eight half-open sectors of angle $\pi/4$. Retain the representatives in a sector containing the largest number, at least $t/8$. Order them by increasing indices, equivalently by increasing radial distances, and split this sequence into consecutive six-point blocks, discarding the incomplete final block. There are at least $\lfloor t/48\rfloor$ complete blocks. Color each block independently so that its two local MSTs have a crossing, again by \cite[Theorem 2]{assstv}. Do this for every maximal unary chain. Discard all original-group points not selected by this rule or by the leaf rule, in particular all original-group points of branch nodes themselves. Denote the union of the selected points by $Q$, with the color assignment $Q=R\sqcup B$ inherited from the separate blocks and leaves. The groups are disjoint, so the coloring is well defined.
+
+\section{Survival of the chain edges}\label{sec:survival}
+We now show that both local MSTs of each six-point chain block also occur as subgraphs of the corresponding global MSTs on $R$ and $B$.
+
+\begin{lemma}\label{lem:nearest}
+In any maximal unary chain, let $p_i,p_j$ be consecutive retained representatives of the same color in their chain order, with $i<j$. Then $p_i$ is the unique nearest neighbor of $p_j$ in the global selected set of that color.
+\end{lemma}
+\begin{proof}
+Fix this chain and its anchor $o$. Let $w_j,w_i$ be the unit vectors in the directions of $p_j-o,p_i-o$. Since their directions lie in a common sector of angle $\pi/4$, $w_j\cdot w_i>1/2$. We first note that every point $y$ with $\|y-o\|<R_i/3$ satisfies
+\begin{equation}\label{eq:nearest}
+\begin{aligned}
+ \|p_j-y\|^2-\|p_j-p_i\|^2
+  &=\|y-o\|^2-R_i^2\\
+  &\quad+2R_j\bigl(R_i w_j\cdot w_i-w_j\cdot(y-o)\bigr)\\
+  &>-R_i^2+2R_j(R_i/2-R_i/3)\\
+  &=R_i(R_j/3-R_i)>0,
+\end{aligned}
+\end{equation}
+by \eqref{eq:radial}. We check all other possible selected points of this color.
+
+\emph{Earlier representatives of the same chain.} Apart from $p_i$, these precede $i$, since $p_i,p_j$ were consecutive representatives of their color. They have radial distance less than $R_i/3$ by \eqref{eq:radial}, so \eqref{eq:nearest} applies.
+
+\emph{Points in the base subtree.} This is the subtree rooted at $b$, the sole child of the first node in the chain. For every $y$ in an original group in this subtree, \eqref{eq:invariant} gives $\|y-o\|\le Cr_b$. Since $r_i>F r_b$ and $R_i\ge r_i$,
+\[
+ \|y-o\|\le Cr_b<(C/F)R_i<R_i/3.
+\]
+Again \eqref{eq:nearest} applies, regardless of the color assignments in the base subtree.
+
+\emph{Earlier points outside the sole child's subtree of $j$.} By the unary separation property of Lemma~\ref{lem:forest}, their distances from $p_j$ exceed $19r_j$. On the other hand,
+\[
+ \|p_j-p_i\|\le R_j+R_i<12r_j+12r_i
+ <12(1+1/F)r_j<13r_j.
+\]
+Here the scale increase along the chain gives $r_i<r_j/F$. The comparison applies even if some of these earlier groups later become part of the same final rooted component as $j$.
+
+\emph{Later points.} Every point belonging to a later original group has distance greater than $(L-1)r_j>13r_j$ from $p_j$, again by Lemma~\ref{lem:forest}.
+
+These cases are exhaustive. The sole child's subtree at the time of adding the unary node $j$ consists of the previous chain nodes and the base subtree, with no side branches along the unary chain. The group $S_j$ itself contributes only $p_j$. Therefore no other point of its color is as close to $p_j$ as $p_i$.
+\end{proof}
+
+By the strict cut property of MSTs, Lemma~\ref{lem:nearest} implies that $p_ip_j$ belongs to the corresponding global MST. Indeed, if it did not, adding it and removing the first edge incident to $p_j$ on the old path from $p_j$ to $p_i$ would decrease the total length, since that first edge is strictly longer.
+
+Consider one of the local six-point blocks and one of its colors. In the local class, order the representatives of that color by their chain indices. Every pair of consecutive vertices in this order is also consecutive among retained representatives of the color in the entire chain, because the six-point blocks consist of consecutive representatives in the retained chain sequence. Each such consecutive pair gives an edge forced both in the local MST by the same nearest-neighbor property and in the global MST by Lemma~\ref{lem:nearest}. The consecutive edges form a path spanning the local color class, with exactly one fewer edge than vertices, so this path is its MST. Both local MSTs consequently survive in the global trees. The argument also covers a class with fewer than two points, although each chosen local crossing requires at least two points of each color.
+
+We have now proved that one crossing from each leaf and from each complete six-point block survives. The selected vertices of different such groups are disjoint, so the crossing edge pairs supplied by them are distinct. Euclidean minimum spanning trees are plane; thus different transverse crossing pairs cannot give the same interior crossing point, since two edges of the same tree would cross there. General position also precludes an endpoint of one color on an edge of the other color.
+
+\section{Counting the crossings}\label{sec:count}
+Let $\ell,u,b_0$ denote the numbers of leaves, unary nodes and branch nodes of the final forest, and let $h$ be its number of roots. We have $m=\ell+u+b_0$. The sum of the numbers of children is $m-h$, so $m-h\ge u+2b_0$ and $b_0\le \ell-h\le\ell$. The number $q$ of maximal unary chains is at most $\ell+b_0\le2\ell$: each chain has a distinct non-unary node as the sole child of its first node, since no node has more than one parent.
+
+Write $N$ for the number of crossings supplied by the chosen leaves and blocks in the global coloring. Each leaf contributes at least one, so $N\ge\ell$. Each maximal unary chain of size $t$ contributes at least $\lfloor t/48\rfloor\ge t/48-1$. Summing over the chains, we obtain
+\[
+ N\ge \ell+u/48-q\ge u/48-\ell.
+\]
+Consequently $u\le48(N+\ell)\le96N$, and
+\[
+ m=\ell+u+b_0\le2\ell+u\le98N.
+\]
+Together with \eqref{eq:count}, this yields
+\[
+ \operatorname{cr}(R,B)\ge N\ge \frac m{98}
+ \ge\frac{n-5}{98K}\ge\frac n{588K},
+\]
+where the last inequality holds for all $n\ge6$. This proves \eqref{eq:main}. The upper bound $\max_{Q\subseteq P}\crmst(Q)=O(n)$ follows from \cite[Theorem 1]{assstv}, since any subset of a generic set is generic. The proof of Theorem~\ref{th:main} is complete. \hfill$\square$
+
+\section{Concluding remarks}
+The linear bound after selecting a subset settles the easier extremal question posed by Anti\'c et al.\ \cite[Section 4]{assstv}. The need for discarding points is essential to our preservation argument: adding back arbitrary discarded points can destroy the strict nearest-neighbor comparisons and the local MSTs. The original conjecture about the entire set, and the sharp constant even for the relaxed problem, are not determined here. We have used the original genericity hypothesis, not merely the absence of collinear triples with arbitrary choices of nonunique MSTs.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{assstv}
+T. Anti\'c, M. Saghafian, M. Saumell, F. Schr\"oder, J. Tkadlec and P. Valtr, How many times can two minimum spanning trees cross?, preprint, version 2, 16 August 2026.
+\href{https://arxiv.org/abs/2601.20060v2}{arXiv:2601.20060v2}.
+\bibitem{jms}
+A. Jabal Ameli, F. Motiei and M. Saghafian, On the MST-ratio: theoretical bounds and complexity of finding the maximum, preprint, version 3, 22 February 2025.
+\href{https://arxiv.org/abs/2409.11079v3}{arXiv:2409.11079v3}.
+\bibitem{kmu}
+M. Kano, C. Merino and J. Urrutia, On plane spanning trees and cycles of multicolored point sets with few intersections, \emph{Inform. Process. Lett.} \textbf{93} (2005), 301--306.
+\href{https://doi.org/10.1016/j.ipl.2004.12.003}{DOI:10.1016/j.ipl.2004.12.003}.
+\bibitem{kmu-pre}
+M. Kano, C. Merino and J. Urrutia, On spanning trees and cycles of multicolored point sets with few intersections, author preprint, 7 April 2003.
+\href{https://www.matem.unam.mx/~urrutia/online_papers/spanntrees.pdf}{Author PDF}.
+\end{thebibliography}
+\end{document}

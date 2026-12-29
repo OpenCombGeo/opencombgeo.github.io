@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\intt}{\operatorname{int}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\WG}{\operatorname{WG}}
+\title{Witness complexity of planar Gabriel drawings and diametral-disk unions}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Witness complexity of planar Gabriel drawings and diametral-disk unions},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Aronov, Dulieu and Hurtado asked whether a geometric witness Gabriel graph on $n$ fixed vertices can always be realized using a subquadratic number of witnesses. We prove that it can be realized using a subset of $O(n^{3/2})$ of its given witnesses, or $O(n\log n)$ when the vertices are in convex position. We also construct fixed drawings for which $\Omega(n^{4/3})$ witnesses are necessary even if all witness locations may be chosen anew. More generally, the worst minimum number of witnesses for a fixed drawing has the same order as the maximum number of exposed diametral disks on an $n$-point set, an extremal quantity studied by Aronov, Dulieu, Pinchasi and Sharir. A simultaneous compression bound and the corresponding worst-case order equivalence hold for all disk counts truncated at a prescribed positive integer. The proofs use the old bounds on unions of diametral disks, a sampling argument for disks with private points, and a translated-disk construction that restricts the possible locations of witnesses.
+\end{abstract}
+\noindent\textbf{Keywords:} witness Gabriel graphs, diametral disks, union complexity, geometric piercing, geometric graphs.
+
+\section{Introduction and main results}
+
+\begin{definition}\label{def:witness}
+Let $P\subset\R^2$ be a set of $n$ distinct points. For distinct $a,b\in P$, let $D_{ab}$ be the closed disk with diameter $ab$. Given a set of witnesses $W\subseteq\R^2$, not necessarily disjoint from $P$, put
+\[
+ N_{ab}(W)=|W\cap(D_{ab}\setminus\{a,b\})|.
+\]
+The negative witness Gabriel graph $\WG(P,W)$ has vertex set $P$ and an edge $ab$ if and only if $N_{ab}(W)=0$. This is the definition of Aronov, Dulieu and Hurtado~\cite{adh}. In particular, a witness coinciding with an endpoint of a segment does not remove that edge. For a positive integer $k$, the witness $k$-Gabriel graph has the pairs with $N_{ab}(W)<k$ as its edges. We write
+\[
+ T_k(P,W)=\bigl(\min\{k,N_{ab}(W)\}\bigr)_{\{a,b\}\subset P, a\ne b}.
+\]
+This array records all witness Gabriel thresholds from $1$ to $k$ at once. If a disk contains infinitely many witnesses, its truncated count is $k$.
+\end{definition}
+
+Aronov, Dulieu and Hurtado~\cite[Section 6, p.~21 of the preprint]{adh} asked whether there is a subquadratic, or even a linear, bound on the number of witnesses sufficient to realize a witness Gabriel graph. Their Theorem 2 gives the upper bound $n-1$ for an edgeless drawing and an example requiring at least $3n/4-o(n)$ witnesses. Their Theorem 3 gives nonempty fixed drawings which require at least $3n/2-8$ witnesses. Their question about the complexity of finding a minimum witness set was restated by Eiben~\cite[Section 4.3]{eiben}. These are questions about the number or computation of witnesses; the separate questions about which graphs admit witness Gabriel drawings with geometric separation conditions have been studied by Haase, Kindermann, Lenhart and Liotta~\cite{hkll}.
+
+We answer the subquadratic question for a fixed geometric drawing in a stronger form: it is enough to keep a subset of the original witnesses. Moreover, a linear bound does not hold in general even when the witnesses may be relocated arbitrarily while the vertex positions remain fixed. The following parameter describes the worst possible order of the number of witnesses.
+
+\begin{definition}\label{def:exposure}
+A disk $D$ in a finite family $\mathcal F$ of distinct disks is called \emph{exposed} if some point of $\partial D$ is outside all other disks in $\mathcal F$. This is the notion called an essential disk by Aronov, Dulieu, Pinchasi and Sharir~\cite{adps}. Since all disks are closed, such a point has a neighborhood on the boundary of $D$ outside the other disks. Denote by $e(P)$ the maximum number of exposed disks in a subfamily of the distinct geometric disks $D_{ab}$, $a,b\in P$, $a\ne b$. Removing the unexposed disks preserves exposure of every exposed disk. Equivalently, $e(P)$ is the maximum size of a subfamily all of whose disks are exposed.
+\end{definition}
+
+\begin{definition}\label{def:subset}
+For fixed $P$ and $k$, let $B_k(P)$ denote the worst, over finite sets $W$ disjoint from $P$, of the minimum size of a subset of $W$ preserving the witness $k$-Gabriel graph. Define $B_k^{\mathrm{tr}}(P)$ analogously for preservation of $T_k(P,W)$.
+\end{definition}
+
+\begin{theorem}\label{th:main}
+Let $P\subset\R^2$ consist of $n\ge2$ distinct points, let $W\subseteq\R^2$, and let $k\ge1$ be an integer. There exists a finite set $W'\subseteq W$ such that
+\begin{equation}\label{eq:compress}
+ T_k(P,W')=T_k(P,W),\qquad
+ |W'|\le n+14(2k-1)e(P).
+\end{equation}
+The term $n$ can be omitted if $W\cap P=\varnothing$. In fact, the same size bound holds for every inclusion-minimal finite subset of $W$ preserving $T_k(P,W)$, and for every inclusion-minimal finite subset preserving only the witness $k$-Gabriel graph.
+
+Moreover,
+\begin{equation}\label{eq:subset-order}
+ ke(P)\le B_k(P)\le B_k^{\mathrm{tr}}(P)\le14(2k-1)e(P).
+\end{equation}
+\end{theorem}
+
+Aronov, Dulieu, Pinchasi and Sharir~\cite[Theorem 1, p.~7, and Theorem 2, p.~13]{adps} established the bounds
+\begin{equation}\label{eq:adps}
+ e(P)=O(n^{3/2}),\qquad e(P)=O(n\log n)\quad\text{if $P$ is in convex position}.
+\end{equation}
+Here convex position means that every point is a vertex of the convex hull. Their lower construction (pp.~7--9) gives families on $n$ sites with $\Omega(n^{4/3})$ exposed disks. Their geometric bounds are used as inputs, not improved here. Consequently Theorem~\ref{th:main} gives the asserted compression bounds, uniformly in $k$. The worst-case bounds for subset compression are $\Omega(kn^{4/3})$ and $O(kn^{3/2})$ in general, and $\Omega(kn)$ and $O(kn\log n)$ for sites in convex position.
+
+To compare compression with the freedom to choose new witnesses, introduce the following quantities.
+
+\begin{definition}\label{def:relocation}
+Put
+\[
+ E(N)=\max_{P\subset\R^2,\,|P|=N} e(P).
+\]
+The maximum exists because the attainable values are nonnegative integers bounded by the number of pairs of sites. Let $R_1(N)$ be the largest, over fixed geometric witness Gabriel graphs on $N$ sites, of the minimum number of witnesses realizing the graph on those same sites, with no restriction that the new witnesses belong to the initial witness set. Define $R_k^{\mathrm{tr}}(N)$ in the same way for realizations of the truncated count array $T_k(P,W)$. The minima and maxima are finite by Theorem~\ref{th:main}, and $R_1(N)=R_1^{\mathrm{tr}}(N)$.
+\end{definition}
+
+\begin{theorem}\label{th:relocation}
+For all $N\ge8$ and integers $k\ge1$,
+\begin{equation}\label{eq:relocated-order}
+ \frac{kE(N)}{1024}\le R_k^{\mathrm{tr}}(N)\le31kE(N).
+\end{equation}
+In particular $R_1(N)=\Theta(E(N))$, and hence
+\begin{equation}\label{eq:ordinary-order}
+ R_1(N)=\Omega(N^{4/3})\quad\text{and}\quad R_1(N)=O(N^{3/2}).
+\end{equation}
+\end{theorem}
+
+Thus the worst minimum number of witnesses even with relocation, for fixed ordinary witness Gabriel drawings, has the same order as the exposed-disk extremal parameter. The gap between its known upper and lower exponents is the old gap in~\cite{adps}. For higher $k$, the relocated lower bound concerns preservation of the entire array of truncated counts, not merely the graph at one threshold $k>1$. We do not obtain a corresponding relocated lower bound for sites in convex position or for an abstract graph whose vertex positions may be changed. The linear bound ruled out here is for fixed drawings.
+
+\section{Disks with private points}
+
+The relation between shallow arrangement faces and union complexity is classical. In particular, Keszegh~\cite[Lemma 5.2, pp.~957--958]{keszegh}, using the Clarkson--Shor sampling method, bounds the number of shallow faces by sampling subfamilies and using their union complexity. Applying the same argument to the hereditary bounds from~\cite{adps} controls the number of disks which have a point outside all the others. We give a direct version for closed disks, with an explicit constant and without a general-position assumption. A disk with a private point need not be exposed; it can contain a hole in the union of the other disks.
+
+For a finite family $\mathcal F$ of distinct positive-radius closed disks let $U(\mathcal F)$ denote its union. Let $h(\mathcal F)$ be the number of bounded connected components of $\R^2\setminus U(\mathcal F)$, and let $e(\mathcal F)$ be the number of exposed disks in $\mathcal F$.
+
+\begin{lemma}\label{lem:holes}
+For every such family, $h(\mathcal F)\le6e(\mathcal F)$.
+\end{lemma}
+
+\begin{proof}
+First a union of $s$ closed disks has at most $6s$ bounded complementary components. In general position this follows from the classical linear bound of Kedem, Livne, Pach and Sharir~\cite{klps,aps} on the boundary vertices of unions of pseudo-disks. Indeed, each bounded complementary component has a vertex on its boundary. To see this, take a boundary point of least vertical coordinate. If it lies on just one circle, in a small neighborhood the relevant component consists of the region outside that disk. At a smooth point of a circle there are exterior points below it arbitrarily close, including at the top point of the circle; this contradicts its minimality. At a transverse intersection of two circles in general position there is only one local exterior sector, so the vertex cannot bound two different complementary components. The cases of at most two disks are immediate.
+
+For an arbitrary family of closed disks, take an interior point in each of its bounded complementary components, of which there are finitely many because a finite circle arrangement has finitely many faces. These points have positive distance from the union. Enlarge the disks slightly and perturb their centers and radii to general position, so that each original disk is contained in its perturbed disk and each chosen point stays outside the new union. This is possible by taking center displacements smaller than the radius increases and all increases sufficiently small. The distinct chosen points remain in distinct bounded complementary components, since the new complement is contained in the original one. Thus the bound of $6s$ holds also in the degenerate case.
+
+Now let $\mathcal E$ consist of the exposed disks of $\mathcal F$, and let $H$ be a bounded complementary component of $U(\mathcal F)$. We claim that $\partial H\subseteq U(\mathcal E)$. The set of pairwise circle intersections of $\mathcal F$ is finite, since its geometric disks are distinct. At every boundary point of $H$ other than these intersections, exactly one disk contains the point, and it lies on the boundary of that disk. The disk is exposed. Every point of $\partial H$ is a limit of such boundary points: otherwise it would be isolated in $\partial H$. In a sufficiently small punctured disk about an isolated boundary point, connectedness would imply that all of the punctured disk belongs to $H$. This would make that point isolated in $U(\mathcal F)$, which is impossible for a point belonging to a positive-radius disk. By closedness of $U(\mathcal E)$, the claim follows.
+
+The component $H$ avoids $U(\mathcal E)$ and its whole boundary lies in $U(\mathcal E)$. Hence $H$ is still a connected component of the complement of $U(\mathcal E)$. In particular, the distinct bounded components remain bounded and distinct. The first part of the proof gives $h(\mathcal F)\le h(\mathcal E)\le6|\mathcal E|=6e(\mathcal F)$.
+\end{proof}
+
+\begin{lemma}\label{lem:private}
+Let $\mathcal F=\{D_1,\ldots,D_m\}$ be a family of distinct diametral disks on $P$. Suppose each $D_i$ contains a point $w_i$ outside all the other disks in $\mathcal F$. Then $m\le14e(P)$.
+\end{lemma}
+
+\begin{proof}
+Select a random subfamily $\mathcal S\subseteq\mathcal F$ by independent fair coins. For each disk $D_i$, condition on the selection of all the other disks and denote their selected subfamily by $\mathcal S_i$.
+
+There are two possibilities. If some point of $\partial D_i$ is outside $U(\mathcal S_i)$, then $D_i$ is exposed in $\mathcal S_i\cup\{D_i\}$. If $D_i$ is selected, it contributes to $e(\mathcal S)$. Otherwise $\partial D_i\subseteq U(\mathcal S_i)$. In this case, if $D_i$ is not selected, the private point belongs to $\intt D_i\setminus U(\mathcal S)$. Its complementary component is entirely contained in $\intt D_i$, because $\partial D_i$ is covered by $U(\mathcal S)$. It is therefore a hole of $U(\mathcal S)$. Distinct absent disks of this second type give distinct holes: the private point of a different disk lies outside $D_i$. If a private point lies on $\partial D_i$, the second case cannot occur.
+
+Let $L(\mathcal S)$ count the absent disks of the second type. We have $L(\mathcal S)\le h(\mathcal S)$. Conditional on the other coins, each index contributes to either the exposed-disk count when selected, or the count $L(\mathcal S)$ when absent, with probability exactly $1/2$. Consequently,
+\begin{equation}\label{eq:sampling}
+ \frac m2=\mathbb E\bigl[e(\mathcal S)+L(\mathcal S)\bigr]
+ \le\mathbb E\bigl[e(\mathcal S)+h(\mathcal S)\bigr]
+ \le7e(P),
+\end{equation}
+where the last inequality follows from Lemma~\ref{lem:holes} and the definition of $e(P)$.
+\end{proof}
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=0.93\linewidth]{figure-1.pdf}
+ \caption{Left: a disk with a private point $w$ may have its entire boundary covered by other disks. Right: translating a designated disk by $-\delta e$ leaves its chosen witness outside the translated disk. Small blocking disks about the original sites exclude witnesses at the original and translated endpoints. Both panels are schematic.}
+ \label{fig:disks}
+\end{figure}
+
+\section{Compression and subset lower bounds}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For every unordered site pair, choose from $W$ up to $k$ eligible witnesses in its disk: choose all if there are fewer than $k$, and otherwise choose $k$. Their union is a finite subset of $W$ preserving $T_k(P,W)$. Repeated deletion yields an inclusion-minimal finite preserving subset $W'$.
+
+For each $w\in W'$, assign a pair $\{a_w,b_w\}$ for which deleting $w$ changes the corresponding entry of $T_k(P,W')$. In particular $w$ belongs to $D_{a_wb_w}\setminus\{a_w,b_w\}$, and the number of eligible witnesses of $W'$ in this disk is at most $k$. The same assignment exists for an inclusion-minimal finite set preserving just the witness $k$-Gabriel graph: deleting a point can only change a nonedge to an edge, in which case there were exactly $k$ eligible witnesses in its disk.
+
+Set $X=W'\setminus P$. Form a directed graph on $X$ by drawing an arc from $w$ to $x$ for distinct $w,x\in X$ if $x\in D_{a_wb_w}$. Since neither point is a site, both are eligible in that disk, and the outdegree is at most $k-1$. The underlying simple graph has at most $(k-1)|Y|$ edges on every induced vertex set $Y\subseteq X$. It is therefore $(2k-2)$-degenerate, and the elementary greedy coloring bound gives a proper coloring with at most $2k-1$ colors.
+
+Let $I$ be a largest color class. For each $w\in I$, its assigned disk contains $w$ and no other point of $I$, even on its boundary. The assigned geometric disks of different points of $I$ are distinct: equality of two disks would yield a directed arc between their two witnesses. They thus satisfy the hypothesis of Lemma~\ref{lem:private}. It follows that
+\begin{equation}\label{eq:colorclass}
+ |X|\le(2k-1)|I|\le14(2k-1)e(P).
+\end{equation}
+There are at most $n$ points of $W'$ belonging to $P$. This proves~\eqref{eq:compress}, including the stated bounds for all minimal preserving subsets. If $X$ is empty the conclusion is immediate and no coloring is needed.
+
+For the lower bound in~\eqref{eq:subset-order}, take a family of $e(P)$ exposed disks on $P$. Each has a nonempty open subset of its interior outside all the other disks, obtained by moving slightly inward from a strictly exposed boundary point. Choose $k$ distinct witnesses in that open subset for each disk, avoiding all sites. Each of these disks contains exactly its own $k$ witnesses, so its defining pair is a nonedge in the witness $k$-Gabriel graph. Deletion of any one of these witnesses would turn that pair into an edge, regardless of which other witnesses were deleted. Therefore all $ke(P)$ witnesses must be retained, even for preservation of just the single threshold graph. The rest of~\eqref{eq:subset-order} follows from the upper bound.
+\end{proof}
+
+The lower bound just proved can be combined with the exposed-disk construction of~\cite[proof of Theorem 1]{adps}, which supplies the general $\Omega(kn^{4/3})$ bound without constructing new disk families. For points in convex position, a linear lower bound for $e(P)$ follows by taking many disjoint small pairs of points along a strictly convex parabola, with successive pairs far apart compared with their internal separation. Their diameter disks are disjoint, hence exposed. An unused point may be added when $n$ is odd. This gives the subset lower bound $\Omega(kn)$ in convex position. Neither of these subset lower arguments prevents relocation of the witnesses. We address that issue next.
+
+\section{Forcing witnesses even when relocation is allowed}
+
+We use a generic perturbation of an exposed family, followed by two kinds of additional site pairs. Translated copies of the designated nonedge disks will be edge disks. The blocking disks about the old sites exclude witnesses from the neighborhoods where several of the designated boundaries could meet. In this way every allowable witness can hit at most two designated nonedges. The use of a family of disks that an eligible witness can hit at most twice, followed by incidence counting, already appears in the lower-bound proof of Aronov, Dulieu and Hurtado~\cite[Theorem 2]{adh}. The construction below converts an arbitrary exposed family into a suitable family of designated nonedges with only a constant-factor increase in the number of sites.
+
+\begin{lemma}\label{lem:forcing}
+For every $n\ge2$ there is a fixed set of $4n$ distinct sites with a witness Gabriel graph for which every realizing witness set has cardinality at least $E(n)/8$. More generally, for every integer $k\ge1$ there is a realizable truncated count array on the same sites for which every realizing witness set has at least $kE(n)/8$ points.
+\end{lemma}
+
+\begin{proof}
+Take a set $P$ of $n$ sites and a family of $m=E(n)$ exposed diametral disks, with one defining unordered pair chosen for each geometric disk. We may perturb $P$ slightly, without losing these exposed disks, so that no three distinct diametral circle boundaries on $P$ meet at any point outside $P$.
+
+To justify the perturbation, choose a point on the private exposed arc of each designated disk. Under a small perturbation of the endpoints, its corresponding radial direction gives a nearby point on the new circle, still outside all the other disks by strict separation from them and continuity. All the disks retain distinct boundaries. For existence of the additional generic condition, choose the sites independently with continuous distributions in small disjoint neighborhoods of their old positions. Distinct pairs give distinct circles with probability one: midpoint equality for two distinct pairs is a proper affine condition. In any triple of distinct pairs which is not the three edges of a triangle, one of the pairs $ab$ contains a site $b$ belonging to neither other pair. Fix all other sites. The other two circles have at most two intersection points. If an intersection point $z$ is not the site $a$, the condition that it belong to the circle with diameter $ab$ is
+\[
+ (z-a)\cdot(z-b)=0,
+\]
+which restricts $b$ to a line. This has probability zero. For the three pairs of a triangle, an offsite common point would determine three nonzero vectors from that point to the three sites which are pairwise orthogonal, impossible in the plane. There are finitely many triples, so the required generic choice is possible. All subsequent disks and points refer to the perturbed $P$.
+
+For each designated disk $D_i$, choose a strictly exposed boundary point $w_i\notin P$. Write $c_i,r_i$ for the center and radius of $D_i$ and $u_i=(w_i-c_i)/r_i$ for the outward unit normal there. Among the four signed coordinate directions, some direction $e$ satisfies $u_i\cdot e\ge1/\sqrt2$ for at least $m/4$ indices $i$. Keep only those disks and witnesses, indexed by a set $I$ with $|I|\ge m/4$. Each $w_i$ is still strictly outside all other retained disks.
+
+For each $p\in P$ choose a small positive $\rho_p$ such that the closed disks $B_p$ of centers $p$ and radii $\rho_p$ are pairwise disjoint and avoid every $w_i$. Choose antipodal points $a_p,b_p$ on $\partial B_p$, so $D_{a_pb_p}=B_p$. Define the compact set
+\[
+ Q=\left(\bigcup_{i\in I}D_i\right)\setminus\left(\bigcup_{p\in P}\intt B_p\right).
+\]
+It is nonempty because it contains each $w_i$. It contains none of the original sites. For any three distinct indices $i,j,l\in I$, the generic condition implies that
+\[
+ \min_{z\in Q}\max\{\dist(z,\partial D_i),\dist(z,\partial D_j),
+                 \dist(z,\partial D_l)\}>0.
+\]
+Let $\eta>0$ be the minimum of these quantities for all triples, or let $\eta=1$ if there are fewer than three disks.
+
+Choose $\delta>0$ less than $\eta$, less than every $\rho_p$, less than half the distance between any two distinct sites in $P$, and less than $\dist(w_i,D_j)$ for every distinct $i,j\in I$. Such a choice is possible because there are only finitely many positive quantities. Define the extended site set and the translated disks by
+\[
+ P'=P\cup(P-\delta e)\cup\{a_p,b_p:p\in P\},\qquad
+ D_i^-=D_i-\delta e\quad(i\in I).
+\]
+All $4n$ sites of $P'$ are distinct. The two sites $p$ and $p-\delta e$ are inside $B_p$, while $a_p,b_p$ are on its boundary; different $B_p$ are disjoint. Each $D_i^-$ is the diametral disk of the translated defining pair in $P'$. None of the points $w_i$ belongs to $P'$. The margin in the choice of $\delta$ implies $w_i\notin D_j^-$ for $j\ne i$. For the corresponding translated disk, we have
+\begin{equation}\label{eq:shift}
+ \|w_i-(c_i-\delta e)\|^2=r_i^2+2\delta r_i(u_i\cdot e)+\delta^2>r_i^2.
+\end{equation}
+Thus $w_i$ is outside $D_i^-$ as well. In the actual witness Gabriel graph on $P'$ induced by the set of all $w_i$, the defining pairs of the disks $D_i$ are nonedges, while all defining pairs of the disks $D_i^-$ and $B_p$ are edges. We do not prescribe any of the other edges.
+
+Let $Z$ be an arbitrary witness set realizing this graph on $P'$. It must avoid $\intt B_p$ for every $p$: a point there is an eligible witness for the blocking edge $a_pb_p$. Hence $Z$ contains none of the original or translated sites. Suppose $z\in Z$ is an eligible witness for a designated nonedge with disk $D_i$. Then $z\in Q$. The translated pair is an edge, and its endpoints are translated sites inside the blocking disks; thus $z\notin D_i^-$. It follows that
+\begin{equation}\label{eq:tube}
+ \dist(z,\partial D_i)\le\delta,
+\end{equation}
+since otherwise $z+\delta e$ would belong to $D_i$. This argument also applies if $z$ lies on the boundary of a blocking disk or equals one of its defining endpoints. The only endpoint exceptions relevant to the translated disk were already excluded by the blocking disks.
+
+By the choice of $\eta$ and $\delta$, a point of $Q$ cannot be within distance $\delta$ of three distinct designated circle boundaries. Hence any $z\in Z$ is an eligible witness for at most two designated nonedges. To realize all $|I|$ of these nonedges therefore requires at least $|I|/2\ge m/8=E(n)/8$ witnesses. An infinite $Z$ satisfies the bound as well.
+
+For the truncated-count lower bound, replace each $w_i$ by $k$ distinct points in a sufficiently small open subset of $\intt D_i$ near $w_i$. Such a set can avoid all the other designated disks, the translated disks, the blocking disks, and the sites because $w_i$ lies outside all of them with strict margins. Let $W_k$ be the union of these sets. Every original designated disk $D_i$ now has exactly $k$ eligible witnesses, and every translated and blocking disk has truncated count zero. Any witness set $Z$ preserving $T_k(P',W_k)$ therefore satisfies the same exclusions and~\eqref{eq:tube}, so each witness contributes to at most two designated pairs. Each of the $|I|$ original designated disks must have at least $k$ eligible witnesses. This gives $|Z|\ge k|I|/2\ge kE(n)/8$. All chosen witnesses are distinct points, not repeated copies of a site.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:relocation}]
+Let $n=\lfloor N/4\rfloor\ge2$. Apply Lemma~\ref{lem:forcing} and, if necessary, add $N-4n$ further distinct sites, avoiding the initial finite witness set. Define the full graph or array using the same witnesses. Its restriction to the old site pairs is unchanged. Every possible witness point for the enlarged drawing was already an allowable location for an alternative witness set of the smaller drawing, whose vertex positions remain fixed. Thus the lower bound of Lemma~\ref{lem:forcing} survives this padding.
+
+To relate $E(n)$ and $E(N)$, choose $N$ sites and a family of $E(N)$ exposed disks. Choose uniformly a subset of $n$ of these sites, retaining each disk whose chosen defining pair survives. All retained disks remain exposed. The probability of retaining any one pair is $n(n-1)/(N(N-1))$, so
+\begin{equation}\label{eq:site-sampling}
+ E(n)\ge\frac{n(n-1)}{N(N-1)}E(N)\ge\frac{E(N)}{128}.
+\end{equation}
+For the second inequality use $n\ge N/8$ and $n-1\ge n/2\ge N/16$, since $N\ge8$. The desired lower bound now follows from Lemma~\ref{lem:forcing}.
+
+For the upper bound, the subset compression theorem applies also when relocation is allowed: the chosen subset is one allowable realization. Therefore
+\[
+ R_k^{\mathrm{tr}}(N)\le N+14(2k-1)E(N)\le31kE(N).
+\]
+The last inequality uses $E(N)\ge\lfloor N/2\rfloor$, which follows from a set of mutually separated small pairs, and hence $N\le3E(N)$ for $N\ge2$. Taking $k=1$ and applying the earlier bounds~\eqref{eq:adps} and lower construction of~\cite{adps} proves~\eqref{eq:ordinary-order}.
+\end{proof}
+
+The upper and lower bounds address the minimum number of witnesses for fixed Euclidean site positions. The exact asymptotic order of the exposed-disk extremal function $E(N)$ remains undetermined, and our result reduces the corresponding worst-case witness-number question to it. In particular, the relocated lower bound in Lemma~\ref{lem:forcing} for $k>1$ uses the zero counts of the translated and blocking disks. These exclusions would not follow from preservation of only the graph at threshold $k$, whose edges may tolerate up to $k-1$ eligible witnesses. The subset compression result has no such restriction.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{adh} B. Aronov, M. Dulieu and F. Hurtado, Witness Gabriel graphs, \emph{Comput. Geom.} \textbf{46} (2013), 894--908. \href{https://doi.org/10.1016/j.comgeo.2011.06.004}{DOI:10.1016/j.comgeo.2011.06.004}; \href{https://arxiv.org/abs/1008.1051}{arXiv:1008.1051v1} (2010).
+\bibitem{adps} B. Aronov, M. Dulieu, R. Pinchasi and M. Sharir, On the union complexity of diametral disks, \emph{Electron. J. Combin.} \textbf{20} (2013), no.~2, \#P53. \href{https://doi.org/10.37236/2681}{DOI:10.37236/2681}.
+\bibitem{klps} K. Kedem, R. Livn\'e, J. Pach and M. Sharir, On the union of Jordan regions and collision-free translational motion amidst polygonal obstacles, \emph{Discrete Comput. Geom.} \textbf{1} (1986), 59--71. \href{https://doi.org/10.1007/BF02187683}{DOI:10.1007/BF02187683}.
+\bibitem{aps} P. K. Agarwal, J. Pach and M. Sharir, State of the union (of geometric objects), in: \emph{Surveys on Discrete and Computational Geometry}, Contemp. Math. \textbf{453}, Amer. Math. Soc., 2008, 9--48. \href{https://www.renyi.hu/~pach/publications/union2-100907.pdf}{Author manuscript}.
+\bibitem{keszegh} B. Keszegh, Coloring intersection hypergraphs of pseudo-disks, \emph{Discrete Comput. Geom.} \textbf{64} (2020), 942--964. \href{https://doi.org/10.1007/s00454-019-00142-6}{DOI:10.1007/s00454-019-00142-6}.
+\bibitem{eiben} E. Eiben, The complexity of recognizing witness graphs, in: \emph{New Frontiers of Parameterized Complexity in Graph Drawing}, Dagstuhl Reports \textbf{13} (2023), no.~4, 71, Section 4.3. \href{https://doi.org/10.4230/DagRep.13.4.58}{DOI:10.4230/DagRep.13.4.58}.
+\bibitem{hkll} C. Haase, P. Kindermann, W. J. Lenhart and G. Liotta, Separability of witness Gabriel drawings, in: \emph{Proc. 33rd International Symposium on Graph Drawing and Network Visualization}, LIPIcs \textbf{357} (2025), 13:1--13:18. \href{https://doi.org/10.4230/LIPIcs.GD.2025.13}{DOI:10.4230/LIPIcs.GD.2025.13}.
+\end{thebibliography}
+\end{document}

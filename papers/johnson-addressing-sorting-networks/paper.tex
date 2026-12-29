@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Sorting-network addressings of Johnson graphs and the Boolean lattice}
+\author{Alexander Tolmachev}
+\date{28 December 2026}
+\hypersetup{pdftitle={Sorting-network addressings of Johnson graphs and the Boolean lattice},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $N(G)$ denote the least length of a Graham--Pollak addressing of a connected graph $G$. For the Johnson graph $J(n,k)$ we prove the uniform bound $N(J(n,k))=O(n\log(1+\min\{k,n-k\}))$, improving the previous upper bound $k(n-k)$ by an unbounded factor when both $k$ and $n-k$ tend to infinity. The construction records the exact loss of Hamming distance at each comparator of a fixed sorting network as a ternary conflict coordinate. It also works simultaneously on all subsets of size at most $k$, with the prescribed conflict count $\min\{|S\setminus T|,|T\setminus S|\}$. On the whole Boolean lattice the minimum such length has order $\Theta(n\log n)$, by the maximal-chain completion bound. The exact addressing number of a general individual Johnson layer remains open.
+\end{abstract}
+\noindent\textbf{Keywords:} Johnson graphs, Graham--Pollak addressing, sorting networks, biclique partitions, Boolean lattice.
+
+\section{Introduction}
+
+Graham and Pollak \cite{gp} introduced graph addressings in connection with loop switching. For two words $w,z\in\{0,1,*\}^{t}$ let $c(w,z)$ count the positions with opposite prescribed bits, that is, one entry $0$ and the other $1$. Equivalently, this is the minimum Hamming distance between binary completions of the two words. An addressing of a connected graph $G$ is an assignment of words of length $t$ to its vertices such that $c(w_x,w_y)=d_G(x,y)$ for all $x,y$. The minimum length is denoted by $N(G)$. Equivalently, $N(G)$ is the least number of complete bipartite graphs partitioning the multiset of edges of the distance multigraph of $G$, in which the multiplicity of $xy$ equals $d_G(x,y)$: one bipartite graph is specified by the two prescribed signs at each coordinate.
+
+The Johnson graph $J(n,k)$ has as vertices the $k$-subsets of $[n]=\{1,\ldots,n\}$, two being adjacent if they have $k-1$ elements in common. Its shortest-path distance is
+\begin{equation}\label{eq:johnson}
+ d_J(S,T)=|S\setminus T|=|T\setminus S|=\frac{|S\mathbin{\triangle} T|}{2},
+\end{equation}
+since one can replace the differing elements one at a time and each edge replaces only one element. The complement map is an isometry between $J(n,k)$ and $J(n,n-k)$. Cioab\u{a} et al. \cite[Section 7, Open Problem 4, arXiv version p.~8]{cio} ask for the addressing numbers of Johnson graphs. Alon et al. \cite[Theorem 2.1]{alon} constructed addressings of length $k(n-k)$ and proved optimality in several small cases. Their construction is indexed by ordered pairs of ground-set elements lying on opposite sides of a fixed $k$-subset.
+
+Here we improve this upper bound uniformly in the dimension and the layer. The main construction gives a single system of words on a family larger than a fixed layer, and restricts to a Johnson addressing on each layer. To state this precisely, for arbitrary subsets $S,T\subseteq[n]$ put
+\begin{equation}\label{eq:mu}
+ \mu(S,T)=\min\{|S\setminus T|,|T\setminus S|\}
+ =\frac{|S\mathbin{\triangle}T|-\bigl||S|-|T|\bigr|}{2}.
+\end{equation}
+Let $A(n,k)$ be the minimum length of words representing the conflict count $\mu$ simultaneously on all subsets of size at most $k$. The count $\mu$ is not a metric on the whole Boolean lattice: it vanishes on comparable pairs, even if they are distinct. Neither injectivity nor the triangle inequality is part of this simultaneous representation. In particular $A(n,0)=0$.
+
+Write $s(m)$ for the minimum number of comparators in a fixed network sorting all binary words of length $m$ in nondecreasing order. In particular $s(1)=0$. The classical theorem of Ajtai, Koml\'os and Szemer\'edi (AKS) \cite{aks} gives $s(m)=O(m\log m)$ with an absolute constant.
+
+\begin{theorem}\label{th:main}
+For every $1\le k\le n$, let $b=2^{\lceil\log_2 k\rceil}$ and $t=\lceil n/b\rceil$. Then
+\begin{equation}\label{eq:sparse}
+ A(n,k)\le t s(b)+(t-1)s(2b)\le Cn\log_2(k+1)
+\end{equation}
+with an absolute constant $C$. Consequently, for $1\le k<n$ and $h=\min\{k,n-k\}$,
+\begin{equation}\label{eq:slice}
+ N(J(n,k))\le\min\{k(n-k), Cn\log_2(h+1)\}.
+\end{equation}
+For $k=0$ and $k=n$ the individual Johnson graph has addressing number zero.
+\end{theorem}
+
+\begin{theorem}\label{th:lattice}
+For $1\le k\le n$,
+\begin{equation}\label{eq:lower}
+ A(n,k)\ge\left\lceil\log_2\frac{n!}{(n-k)!}\right\rceil .
+\end{equation}
+In particular the simultaneous addressing number on the whole Boolean lattice satisfies
+\begin{equation}\label{eq:whole}
+ \lceil\log_2(n!)\rceil\le A(n,n)\le s(n),
+ \qquad A(n,n)=\Theta(n\log n).
+\end{equation}
+\end{theorem}
+
+The improvement in \eqref{eq:slice} is asymptotic when the layer thickness $h$ grows: the ratio of the previous explicit bound to the new logarithmic bound is at least $h/(2C\log_2(h+1))$. For bounded $h$ the old bound already had linear order. Theorem~\ref{th:lattice} addresses a different problem from the individual fixed-layer addressing number, and does not give a superlinear lower bound for an individual Johnson graph.
+
+\section{An exact comparator trace}
+
+Use the indicator vector $1_S\in\{0,1\}^n$ of a subset $S$. We associate one ternary symbol to each comparator, using the order of its two input wires just before comparison. This will give a conflict representation by telescoping the loss of Hamming distance.
+
+\begin{lemma}\label{lem:trace}
+Let $F$ be any fixed sequence of binary two-wire comparators and fixed wire permutations. There is a ternary word $W(x)$ for each binary input $x$, of length equal to the number of comparators, such that for any inputs $x,y$,
+\begin{equation}\label{eq:trace}
+ 2c(W(x),W(y))=d_H(x,y)-d_H(F(x),F(y)),
+\end{equation}
+where $d_H$ is the usual Hamming distance.
+\end{lemma}
+\begin{proof}
+Before a comparator, record $0$ if its input is $(0,1)$, $1$ if its input is $(1,0)$ and $*$ if its input is $(0,0)$ or $(1,1)$. The comparator sends the two bits to its minimum and maximum output ports, assigned in a fixed order.
+
+Consider two executions of this comparator. If at least one of the two input pairs is constant, their Hamming distance on the two wires depends only on the weight of the other pair, and does not change. If both pairs have unequal bits, their outputs coincide. Their input Hamming distance was two when their orders were opposite, and zero otherwise. Precisely when the orders were opposite do the new ternary symbols contribute a conflict; see Figure~\ref{fig:trace}. Thus the decrease of Hamming distance at this step equals twice the conflict contribution of its symbol. All other wires are unchanged. Any fixed permutation preserves Hamming distance and requires no symbol. Summing over the fixed sequence proves \eqref{eq:trace}. The symbol at each step is determined by the single input $x$ and is independent of the other input being compared.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.76\linewidth]{figure-1.pdf}
+\caption{Two executions of one comparator: the opposite mixed input pairs have Hamming distance two, the output pairs coincide, and the two trace symbols contribute one conflict.}
+\label{fig:trace}
+\end{figure}
+
+For a sorting network the sorted output has a run of zeros followed by a run of ones. It follows that
+\[
+ d_H(F(1_S),F(1_T))=\bigl||S|-|T|\bigr|,
+ \qquad d_H(1_S,1_T)=|S\mathbin{\triangle}T|.
+\]
+By Lemma~\ref{lem:trace} the conflict count is exactly $\mu(S,T)$, as in \eqref{eq:mu}. Hence $A(n,n)\le s(n)$, proving the upper bound in \eqref{eq:whole}. On one layer the sorted outputs are identical, so the trace gives the Johnson distance \eqref{eq:johnson}.
+
+The comparator and the three comparison states are classical; see Batcher \cite[p.~307, Figure 2]{batcher}. Hamming nonexpansion under a common comparator is already explicit in Yao and Yao \cite[Lemma 2, Stanford report, p.~7]{yaoyao}. The recent sorting-network preprints \cite[Section 2]{totomanov} and \cite[pp.~1, 10]{hex} use the collision of opposite mixed binary pairs and contraction of directional mismatch counts to improve sorter constructions. Our use of the comparator is different: we record the lost discrepancies as exact ternary addressing coordinates. We use only the classical asymptotic size theorem \cite{aks}, not the size constants claimed by the recent sorting-network preprints.
+
+\section{Addressing all sparse layers}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Pad the $n$ indicator bits with identical fixed zeros to $bt$ wires. Divide these wires into $t$ blocks of length $b$ and sort each block independently. Any input under consideration has total weight at most $k\le b$.
+
+Merge any two active sorted blocks by a full sorter on their $2b$ wires. The first $b$ sorted outputs are zero for every allowed input, since even the total weight is at most $b$. Freeze these wires, never using them again, and retain the last $b$ sorted wires as a new active block. The choices of pairs of blocks and the retained wires depend only on a fixed merge schedule, not on the input. After $t-1$ such operations there is a single active block. For the trace argument all frozen wires can be kept as unused physical wires, with value zero on every input.
+
+The last active block is sorted, and its number of ones equals the original weight. Thus the final Hamming distance between two inputs is $\bigl||S|-|T|\bigr|$, as with a full sorter. Lemma~\ref{lem:trace} gives the required representation on all subsets of size at most $k$, using $t s(b)+(t-1)s(2b)$ comparators.
+
+Let $L=\log_2 b=\lceil\log_2 k\rceil$. By AKS there is an absolute $C_0$ with $s(m)\le C_0 m\log_2 m$ for all $m\ge1$. Since $b=1$ when $k=1$, and $b<2k$ when $k>1$, we have $bt\le n+b-1<3n$. Consequently
+\[
+ t s(b)+(t-1)s(2b)
+ \le C_0 bt(3L+2)
+ \le 3 C_0 n(3L+2).
+\]
+This is at most $Cn\log_2(k+1)$ for an absolute $C$, including $k=1$. Restrict the family to the layer of size $h=\min\{k,n-k\}$ and use complement symmetry for the other layer. Taking the minimum with the upper bound of Alon et al. \cite{alon} proves \eqref{eq:slice}. The endpoint layers are singletons and have addressing length zero.
+\end{proof}
+
+This fixed block arrangement is an instance of the classical tournament architecture for top-$k$ selection networks. In particular, Cong et al. \cite[Sections 3.1--3.2]{cong} discuss the old Alekseev block-sorting and truncation procedure and its recursive refinements, along with Yao's selection-network bounds \cite{yao}; see also Pippenger \cite{pippenger}. The network architecture is not new. For bounded-weight binary inputs the truncated wires have identical zero values, so the comparator trace still measures the exact loss of the full Hamming distance. This is the feature used here to obtain the sparse-layer addressing.
+
+\section{An elementary explicit network}
+
+There is also a direct explicit comparison count without relying on the AKS construction. We use the classical bitonic sorting and merging networks of Batcher \cite[pp.~309--310 and Appendix B]{batcher}. The following binary description makes the resulting schedule transparent.
+
+\begin{proposition}\label{prop:batcher}
+Under the notation of Theorem~\ref{th:main}, with $L=\log_2 b$,
+\begin{equation}\label{eq:batcher}
+ A(n,k)\le\frac{tbL(L+1)}4+(t-1)b(L+1).
+\end{equation}
+In particular the bound is $O(n\log^2(k+1))$ with an absolute constant and an explicit comparator schedule.
+\end{proposition}
+\begin{proof}
+Call a binary word bitonic if its ones form one interval in the cyclic order (allowing all zeros or all ones). For a bitonic input of length $2^r$, compare opposite positions, placing the smaller bits in the first half and the larger in the second. If there are at most $2^{r-1}$ ones, no opposite pair contains two ones. The first half is all zero, while the ones of the second half form a cyclic interval, obtained by projecting the original interval modulo $2^{r-1}$. If there are at least $2^{r-1}$ ones, the same reasoning applied to the zeros shows that the second half is all one and the first is bitonic. In both cases each half is bitonic and every bit in the first is at most every bit in the second.
+
+Recursively merge both halves, stopping at one wire. If $M(2^r)$ denotes the number of comparisons, the recurrence $M(2^r)=2^{r-1}+2M(2^{r-1})$, $M(1)=0$, yields $M(2^r)=2^{r-1}r$. The descending procedure follows by reversing the order of the comparator outputs. To sort an arbitrary binary input, first sort one half in increasing and the other in decreasing order, recursively, then bitonically merge. Its count $B(2^r)$ satisfies
+\[
+ B(2^r)=2B(2^{r-1})+M(2^r),\qquad B(1)=0,
+\]
+giving $B(2^r)=2^r r(r+1)/4$.
+
+Apply this sorter in each initial block of length $b$. At a merge the two blocks are already sorted, so viewing the wires of the second block in reverse order gives a bitonic sequence in a fixed order. Only the bitonic merge on $2b$ wires is needed, at cost $M(2b)=b(L+1)$. As in the preceding proof, freeze the first $b$ outputs and retain the last $b$. The total count is $tB(b)+(t-1)M(2b)$, which is \eqref{eq:batcher}. The case $b=1$ gives $t-1=n-1$ comparisons, consistently with the old complete-graph addressing number.
+\end{proof}
+
+\section{The lower bound from maximal chains}
+
+The support of the demand $\mu$ is the incomparability graph of the family of subsets. Each ternary coordinate specifies a biclique covering edges of this graph. The old correspondence between biclique covers and binary subcube intersection representations goes back to Fishburn and Hammer \cite{fh}; see Pinto \cite[Section 1.2]{pinto}. Lyu and Hicks \cite[Theorem 1]{lyu} proved that the biclique cover number of any graph is at least the ceiling of the binary logarithm of its number of maximal independent sets. In our case these independent sets are maximal inclusion chains. We include the elementary completion argument in this setting.
+
+\begin{lemma}\label{lem:chains}
+Let $\mathcal F$ be a nonempty finite family of subsets, and let $m$ be its number of maximal inclusion chains. Any assignment of common-length ternary words for which two words have positive conflict count exactly when their subsets are incomparable has length at least $\lceil\log_2 m\rceil$.
+\end{lemma}
+\begin{proof}
+Write $w_S$ for the word assigned to $S$. For a word $w$, let $Q(w)$ be the subcube of its binary completions in $\{0,1\}^{\ell}$, where $\ell$ is the common length of the words. Two such subcubes intersect exactly when the corresponding words have no conflict. Furthermore, pairwise nonconflict in any collection of words implies their subcubes have a common point: in each coordinate at most one sign is prescribed throughout the collection.
+
+Hence each maximal inclusion chain $\mathcal C$ in $\mathcal F$ determines a nonempty set
+\[
+ Q_{\mathcal C}=\bigcap_{S\in\mathcal C} Q(w_S).
+\]
+If two maximal chains are distinct, their union is not a chain, by maximality. There exist incomparable members from the two chains, and their words have positive conflict count. Their subcubes are disjoint, so the two chain completion sets are disjoint. Thus the $m$ distinct maximal chains yield $m$ pairwise disjoint nonempty subsets of $\{0,1\}^{\ell}$, giving $m\le2^{\ell}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:lattice}]
+A maximal chain in the family of all subsets of sizes at most $k$ contains one member of each size $0,1,\ldots,k$. It is uniquely prescribed by an ordered sequence of $k$ distinct ground-set elements, so there are $n!/(n-k)!$ maximal chains. Any exact $\mu$-representation satisfies the hypothesis of Lemma~\ref{lem:chains}, proving \eqref{eq:lower}. On the whole Boolean lattice the number is $n!$, and $\log_2(n!)=\Theta(n\log n)$ as $n$ tends to infinity. The upper bound from the full sorting network gives \eqref{eq:whole}. When $n=1$, both sides of the finite inequality are zero.
+\end{proof}
+
+The same argument applies to the union of any prescribed full layers of sizes $0\le w_1<\cdots<w_a\le n$. Every maximal chain contains a set of every included size, as a missing rank can be inserted between the adjacent nested sets, or before or after their endpoints. Counting the ordered difference blocks gives the number of maximal chains
+\begin{equation}\label{eq:multinomial}
+ \frac{n!}{w_1!(w_2-w_1)!\cdots(w_a-w_{a-1})!(n-w_a)!}.
+\end{equation}
+The ceiling of its binary logarithm is therefore a lower bound for any representation of the restricted demand, including one which only distinguishes positive conflict counts from zero.
+
+\section{Scope and remaining questions}
+
+On a single Johnson layer the maximal chains are singletons, so the preceding lower argument yields only $\lceil\log_2\binom nk\rceil$. The classical Witsenhausen inertia bound from Graham and Pollak \cite[pp.~2506--2507]{gp} gives $N(J(n,k))\ge n-1$ for every nontrivial layer; see also \cite[Section 7, Eq.~(15)]{cio}. Indeed if $X$ is the matrix whose rows are the indicator vectors of all $k$-subsets, the distance matrix is $kJ-XX^{\mathsf T}$ with $J$ the all-one matrix. For $0<k<n$, the matrix $X^{\mathsf T}X$ is positive definite, with diagonal $\binom{n-1}{k-1}$ and off-diagonal $\binom{n-2}{k-2}$ (zero if $k=1$); the difference is positive. Since $X\mathbf{1}=k\mathbf{1}$, the distance matrix has one positive eigenvalue on the constant vector, $n-1$ negative eigenvalues on the remaining column space of $X$, and zero on its orthogonal complement. The triangular graph has the stronger old bound $N(J(n,2))\ge n$ for $n\ge4$ \cite[Theorem 5.3]{cio}. The fractional relaxation alone does not establish a superlinear lower bound on a layer, since half of the sum of the $n$ ordinary ground-coordinate cuts already represents its distance.
+
+The comparator trace produces a uniform improvement of the previous explicit upper bound on individual Johnson layers and a sharp order for the simultaneous nonmetric demand on all subsets. The maximal-chain lower bound, comparison nonexpansion and sorting or selection networks themselves are old. The new ingredient is their use via an exact loss-of-discrepancy addressing. We do not determine the sharp order for a growing individual layer, the leading coefficient for simultaneous addressings, or the exact finite addressing numbers in the general Johnson problem.
+
+\newpage
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\raggedright
+\bibitem{gp} R. L. Graham and H. O. Pollak, On the addressing problem for loop switching, \emph{Bell Syst. Tech. J.} \textbf{50} (1971), 2495--2519. \href{https://doi.org/10.1002/j.1538-7305.1971.tb02618.x}{DOI:10.1002/j.1538-7305.1971.tb02618.x}.
+\bibitem{cio} S. M. Cioab\u{a}, R. J. Elzinga, M. Markiewitz, K. Vander Meulen and T. Vanderwoerd, Addressing graph products and distance-regular graphs, \emph{Discrete Appl. Math.} \textbf{229} (2017), 46--54. \href{https://doi.org/10.1016/j.dam.2017.05.018}{DOI:10.1016/j.dam.2017.05.018}; \href{https://arxiv.org/abs/1609.05995v2}{arXiv:1609.05995v2}.
+\bibitem{alon} N. Alon, S. M. Cioab\u{a}, B. D. Gilbert, J. H. Koolen and B. D. McKay, Addressing Johnson graphs, complete multipartite graphs, odd cycles and random graphs, \emph{Experimental Math.} \textbf{30}(3) (2021), 372--382. \href{https://doi.org/10.1080/10586458.2018.1542643}{DOI:10.1080/10586458.2018.1542643}; \href{https://arxiv.org/abs/1808.04757v2}{arXiv:1808.04757v2}.
+\bibitem{aks} M. Ajtai, J. Koml\'os and E. Szemer\'edi, Sorting in $c\log n$ parallel steps, \emph{Combinatorica} \textbf{3}(1) (1983), 1--19. \href{https://doi.org/10.1007/BF02579338}{DOI:10.1007/BF02579338}.
+\bibitem{batcher} K. E. Batcher, Sorting networks and their applications, \emph{AFIPS Spring Joint Computing Conference} \textbf{32} (1968), 307--314. \href{https://doi.org/10.1145/1468075.1468121}{DOI:10.1145/1468075.1468121}; \href{https://www.cs.kent.edu/~batcher/sort.pdf}{author's copy}.
+\bibitem{yaoyao} A. C. Yao and F. F. Yao, On fault-tolerant networks for sorting, Stanford technical report STAN-CS-79-721 (1979); \emph{SIAM J. Comput.} \textbf{14}(1) (1985), 120--128. \href{https://doi.org/10.1137/0214009}{DOI:10.1137/0214009}; \href{https://ftpmirror.your.org/pub/misc/bitsavers/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/OCR/CS-TR-79-721-ocr.pdf}{1979 report}.
+\bibitem{totomanov} A. Totomanov, Sorting networks of size $6.927805N\log_2 N+O(N)$: Image collisions at the first layer of a subtree, Hexagon preprint (December 2026). \href{https://hexagonmath.org/pdf/2612.03792v1}{Hexagon:2612.03792v1}.
+\bibitem{hex} An improved upper bound on the size of sorting networks, Hexagon preprint (December 2026). \href{https://hexagonmath.org/pdf/2612.05442v1}{Hexagon:2612.05442v1}.
+\bibitem{cong} K. Cong, R. Geelen, J. Kang and J. Park, Revisiting oblivious top-$k$ selection with applications to secure $k$-NN classification, in \emph{Selected Areas in Cryptography -- SAC 2024}, LNCS \textbf{15516} (2025). \href{https://doi.org/10.1007/978-3-031-82852-2_1}{DOI:10.1007/978-3-031-82852-2\_1}; \href{https://eprint.iacr.org/2023/852.pdf}{full preprint}.
+\bibitem{yao} A. C.-C. Yao, Bounds on selection networks, \emph{SIAM J. Comput.} \textbf{9}(3) (1980), 566--582. \href{https://doi.org/10.1137/0209043}{DOI:10.1137/0209043}.
+\bibitem{pippenger} N. Pippenger, Selection networks, \emph{SIAM J. Comput.} \textbf{20}(5) (1991), 878--887. \href{https://doi.org/10.1137/0220054}{DOI:10.1137/0220054}.
+\bibitem{fh} P. C. Fishburn and P. L. Hammer, Bipartite dimensions and bipartite degrees of graphs, \emph{Discrete Math.} \textbf{160} (1996), 127--148. \href{https://doi.org/10.1016/0012-365X(95)00154-O}{DOI:10.1016/0012-365X(95)00154-O}.
+\bibitem{pinto} T. Pinto, Biclique covers and partitions, \emph{Electron. J. Combin.} \textbf{21}(1) (2014), P1.19. \href{https://doi.org/10.37236/3595}{DOI:10.37236/3595}.
+\bibitem{lyu} B. Lyu and I. V. Hicks, Maximal clique and edge-ranking bounds of biclique cover number, arXiv preprint (2023). \href{https://arxiv.org/abs/2302.12775v2}{arXiv:2302.12775v2}.
+\end{thebibliography}
+\end{document}

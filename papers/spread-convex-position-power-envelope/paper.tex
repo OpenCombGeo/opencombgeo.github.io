@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Power-envelope bounds for convex position in spread-constrained point sets}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={Power-envelope bounds for convex position in spread-constrained point sets},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For a finite point set in $\R^d$, its spread is the ratio of the largest to the smallest distance between distinct points. Anti\'c, Balko, Furukawa, Gli\v{s}i\'c and Valtr recently proved that spread $O(n^\gamma)$, with $1/d\le\gamma<1$, guarantees a polynomial-size subset in convex position. We improve the explicit exponent to
+\[
+ E_d(\gamma)=\max_{j\ge1}
+ \frac{d(1-\gamma)-(d-1)2^{-j}}{jd-d+1+(d-1)2^{-j}}
+ \sim\frac{1-\gamma}{\log_2(1/(1-\gamma))}\quad(\gamma\uparrow1).
+\]
+The proof bootstraps a uniform power bound on local point counts, using the earlier reciprocal-distance estimate for randomly placed spherical caps. The same bound yields a finite inequality uniform in the iteration index and a randomized extraction algorithm with the earlier expected running time $O(n^2\log n)$ for fixed $d$ and $\gamma$. The new exponent approaches the known upper-bound exponent to within a logarithmic factor as $\gamma$ approaches one; the optimal guaranteed exponent remains unknown.
+\end{abstract}
+\noindent\textbf{Keywords:} Erd\H{o}s--Szekeres theorem, spread, convex position, density-restricted sets, randomized algorithms.
+
+\section{Introduction and main results}
+
+The Erd\H{o}s--Szekeres problem asks how large a subset in convex position a planar point set must contain. Restricting the ratio of the largest and smallest interpoint distances changes the order of the guaranteed size considerably. Alon, Katchalski and Pulleyblank \cite[Theorem 2.1]{akp} initiated the study of this restriction, obtaining a lower bound of order $n^{1/4}$ for planar sets of spread $O(\sqrt n)$. Valtr \cite[Theorem 2.1]{valtr} improved it to the sharp order $n^{1/3}$ by placing thin rectangles near a circle. Dumitrescu and T\'oth \cite[Theorem 4]{dt} proved the corresponding sharp order $n^{1/2}$ in three dimensions. Bukh and Dong \cite[Theorems 1 and 2]{bd} established the sharp order $n^{(d-1)/(d+1)}$ for sets of spread $O(n^{1/d})$ in every fixed dimension, using a higher-dimensional version of the cap argument for the lower bound.
+
+For larger spreads $O(n^\gamma)$, Anti\'c, Balko, Furukawa, Gli\v{s}i\'c and Valtr \cite[Theorem 6]{abfgv} recently proved a polynomial lower bound for every $1/d\le\gamma<1$, answering Problems 3 and 4 of Dumitrescu and T\'oth. They note that Valtr had announced polynomial growth in the remaining planar range $3/4\le\gamma<1$ in his 1994 dissertation without giving a proof. Their explicit exponent decreases rapidly as $\gamma$ approaches one. Their Theorem 8 gives the exponent $1-2\gamma/(1+\Gamma)$, where $1/d\le\Gamma\le\gamma$, under the assumption that every subset $Q$ of size at least $n^{\gamma(1-\Gamma)/((d-1)(1+\Gamma))}$ has spread at least $|Q|^\Gamma/3$. When $\Gamma=1/d$ this gives the known unconditional estimate $1-2d\gamma/(d+1)$. Valtr \cite[Theorem 4.9]{valtr} gives a planar upper bound of order $n^{2(1-\gamma)/3}$ for $1/2<\gamma<1$; Anti\'c et al. \cite[Theorem 10]{abfgv} give an upper bound of order $n^{1-\gamma}$ in every dimension. Closing the gap is their Problem 13.
+
+We first formulate a bound on local point counts that leads to an explicit lower-bound exponent for all spreads.
+\begin{definition}\label{def:spread}
+A finite set is in \emph{convex position} if every point is a vertex of its convex hull. For a finite set $P\subset\R^d$ of at least two distinct points, write
+\[
+ \Delta(P)=\frac{\max_{p\ne x\in P}|p-x|}{\min_{p\ne x\in P}|p-x|},
+ \qquad M(P)=\max\{|S|:S\subset P,\ S\text{ is in convex position}\}.
+\]
+The first quantity is the \emph{spread} of $P$. The second is defined also for a singleton.
+\end{definition}
+A set is called $1$-separated if the distance between any two distinct points is at least one. After a similarity, a set of at least two points is $1$-separated with diameter equal to its spread. General position is not required for our lower bounds.
+
+For $d\ge2$ and $j\ge0$, define
+\begin{equation}\label{eq:exponents}
+ \begin{aligned}
+ D_j&=d2^j-d+1, & B_j&=(jd-d+1)2^j+d-1,\\
+ \lambda_j&=\frac{d-1}{D_j}, & a_j&=\frac{B_j}{D_j}.
+ \end{aligned}
+\end{equation}
+In particular, $a_0=0$, $\lambda_0=d-1$, and $a_1=1$.
+
+\begin{theorem}\label{th:local}
+There exist constants $A_0,L\ge1$ depending only on $d$ such that the following holds for every integer $j\ge0$. If $P$ is a nonempty finite $1$-separated set in $\R^d$ and $Q\subset P$ lies in a ball of radius $r\ge1$, then
+\begin{equation}\label{eq:local}
+ \frac{|Q|}{r}\le A_j M(P)^{a_j}r^{\lambda_j},
+ \qquad A_j=A_0L^j2^{j(j-1)/2}.
+\end{equation}
+Consequently there is $c_d>0$ such that, for every $n$-point set $P\subset\R^d$, $n\ge2$, and simultaneously for all integers $j\ge1$,
+\begin{equation}\label{eq:finite}
+ M(P)\ge c_d2^{-j/2}
+ \left(\frac{n}{\Delta(P)^{1+\lambda_j}}\right)^{1/a_j}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{th:exponent}
+For $d\ge2$, $\alpha>0$ and $1/d\le\gamma<1$, define
+\begin{equation}\label{eq:envelope}
+ E_d(\gamma)=\max_{j\ge1}e_j(d,\gamma),
+ \qquad e_j(d,\gamma)=
+ \frac{d(1-\gamma)-(d-1)2^{-j}}{jd-d+1+(d-1)2^{-j}}.
+\end{equation}
+The maximum is attained and is positive. There exists $c=c(d,\alpha,\gamma)>0$ such that every $n$-point set $P\subset\R^d$, $n\ge2$, with $\Delta(P)\le\alpha n^\gamma$ satisfies
+\begin{equation}\label{eq:lower}
+ M(P)\ge c n^{E_d(\gamma)}.
+\end{equation}
+As $\gamma\uparrow1$, for every fixed $d$,
+\begin{equation}\label{eq:asymptotic}
+ E_d(\gamma)\sim\frac{1-\gamma}{\log_2(1/(1-\gamma))}.
+\end{equation}
+\end{theorem}
+
+The exponent at $j=1$ is $1-2d\gamma/(d+1)$, exactly the previous unconditional estimate from Theorem 8 of \cite{abfgv}. At $\gamma=1/d$ it is also the maximum in \eqref{eq:envelope}, recovering the known sharp dense order. For $\gamma>1/d$ the new envelope exceeds the explicit exponent chosen in the proof of Theorem 6 of \cite{abfgv}, as shown in Section 4. That choice is of order $2^{-(1/2+o(1))(\log_2(1/(1-\gamma)))^2}$ as $\gamma\uparrow1$; the authors state this dependence for $d=2$. Figure~\ref{fig:comparison} compares the exponents in the planar case. The improvement concerns arbitrary sets, not the stronger prior estimate for the regular subclass with $\Gamma=\gamma$.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.90\linewidth]{figure-1.pdf}
+ \caption{Planar exponent comparison as $\gamma$ approaches $1$. The upper curve is the known upper-bound exponent of Valtr, not an achievable lower estimate. The dashed curve is the explicit proof choice in \cite{abfgv}. Values are calculated from the displayed formulas.}
+ \label{fig:comparison}
+\end{figure}
+
+The new local estimate is also constructive.
+\begin{theorem}\label{th:algorithm}
+For every fixed $d\ge2$ and $j\ge1$ there is a Las Vegas algorithm returning a convex-position subset satisfying \eqref{eq:finite}, with a possibly smaller dimension-only constant $c_d$, in expected time $O_{d,j}(n^2\log(2+n))$. The model is the real-RAM with exact uniform ball and Haar-uniform rotation sampling, as in \cite[Section 5]{abfgv}. 
+In particular, for fixed $d,\alpha,\gamma$, the guarantee \eqref{eq:lower} is achieved in expected time $O_{d,\gamma}(n^2\log(2+n))$.
+\end{theorem}
+
+For $d\ge3$ this gives an approximation ratio of order $n^{E_d(\gamma)-\min\{1,\gamma(d-1)\}}$ for the largest convex-position subset under the spread constraint, improving the guarantee of \cite[Theorem 12]{abfgv} at the same asymptotic expected running time. We make no claim to a faster dense-set algorithm or to improving exact planar algorithms.
+
+\section{A local obstruction from spherical caps}
+
+We record the earlier cap argument with constants that depend only on $d$. The cap-packing geometry, translated-cylinder singleton estimate and inverse-distance collision bound are due to the work of Valtr \cite[Section 2]{valtr}, Bukh and Dong \cite[Section 2]{bd}, and Anti\'c et al. \cite[Lemmas 15--17 and Claim 18]{abfgv}.
+
+\begin{definition}\label{def:density}
+For a finite $1$-separated set $Q$ contained in a closed ball of radius $r\ge1$, put $q=|Q|/r$. This is a linear-scale count ratio, not the usual volume density. For $p\in Q$ and $s\ge1$ put
+\[
+ S_Q(p,s)=\sum_{\substack{x\in Q\\0<|x-p|\le3s}}\frac{1}{|x-p|}.
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:cap}
+There exist positive constants $r_*,b,a$ depending only on $d$ with the following property. Let a finite $1$-separated set $Q$ of $m$ points lie in a ball of radius $r\ge r_*$. Suppose that $0<t\le1$, $s=\sqrt{rt}\ge1$ and $tS_Q(p,s)\le b$ for all $p\in Q$. There is a family of spherical caps which, under a common random rigid motion, has an expected number of occupied caps at least $amt/r$. Choosing one point from each occupied cap gives a set in convex position.
+\end{lemma}
+
+\begin{proof}
+Translate the ball to the origin and write
+\[
+ h=t+r-\sqrt{r^2-s^2},\qquad \delta_c=\sqrt{2h/r}.
+\]
+Then $t\le h\le2t$. Take $r_*$ large enough that $r-h>0$, $\sqrt{r^2-s^2}-t>0$ and $\delta_c\le1/(32d)$, which is possible since $h\le2$ and $s\le\sqrt r$. For each unit vector $v$, let
+\[
+ C_v=\{x:|x|\le r,\ x\cdot v\ge r-h\}.
+\]
+Every point $x\in C_v$ is nonzero and satisfies $|x/|x|-v|\le\delta_c$. Thus caps with axes separated by more than $2\delta_c$ are disjoint, including their boundaries. Moreover a point in one cap has strictly larger projection on its own axis than any point in another, so a transversal is in convex position.
+
+For a concrete family, as in the implicit construction in \cite[Section 5]{abfgv}, take directions
+\[
+ v(u)=\frac{(u,1)}{\sqrt{1+|u|^2}},
+ \qquad u\in[-1,1]^{d-1}\cap(\ell\Z)^{d-1},
+ \qquad \ell=16d\delta_c .
+\]
+The inverse direction map $v\mapsto v'/v_d$ is $d$-Lipschitz on this chart, where $v'$ denotes the first $d-1$ coordinates. Indeed, for $v=v(u)$ and $w=v(u')$,
+\[
+ |u-u'|\le\sqrt d\sqrt{1+|u'|^2}\,|v-w|\le d|v-w|.
+\]
+Hence distinct grid directions are separated by at least $16\delta_c$. Since $\ell\le1/2$, the number of grid directions is at least $\ell^{-(d-1)}$, which is at least a dimension-dependent positive constant times $(r/h)^{(d-1)/2}$.
+
+Each cap contains a cylinder of transverse radius $s$ and height $t$, with axial coordinates between $\sqrt{r^2-s^2}-t$ and $\sqrt{r^2-s^2}$. Its centroid $a_v$ has norm at most $r$. The cylinder volume is $V=\kappa_{d-1}s^{d-1}t$, where $\kappa_k$ denotes the volume of the Euclidean unit $k$-ball.
+
+Choose the centroid $z$ of an identically sized cylinder uniformly in $B(0,3r)$ and its axis $u$ independently uniformly on the sphere. For fixed $p\in Q$, all centers placing $p$ in the cylinder lie in $B(0,3r)$ and occupy a region of volume $V$ for every axis. Consequently the inclusion probability is $V/\operatorname{vol}(B(0,3r))$, and the axis remains uniform after conditioning on inclusion of $p$. If a second point $x$ is included, then $|x-p|<3s$ and $|(x-p)\cdot u|\le t$. A spherical belt of this width has relative measure at most $C_d t/|x-p|$: for $t/|x-p|\le1/2$ this follows from boundedness of the density of a spherical coordinate on $[-1/2,1/2]$, and for larger ratio from the bound one. By the union bound the probability that the cylinder contains exactly $p$ is at least
+\[
+ \frac{V}{\operatorname{vol}(B(0,3r))}
+ \bigl(1-C_d tS_Q(p,s)\bigr).
+\]
+Choose $b>0$ so that $C_db\le1/2$. Summing the disjoint singleton events, the probability of exactly one point in the cylinder is at least $mV/(2\operatorname{vol}(B(0,3r)))$.
+
+Now transform the entire cap family by $x\mapsto y+Rx$, with $R$ Haar-uniform in $SO(d)$ and $y$ independently uniform in $B(0,4r)$. Conditional on $R$, the cylinder centroid $y+Ra_v$ is uniform in $B(Ra_v,4r)\supset B(0,3r)$, and the unconditional axis $Rv$ is uniform. Restricting the centroid to $B(0,3r)$ gives the same singleton-probability bound with an additional factor $(3/4)^d$. Since a singleton in its cylinder guarantees an occupied cap, linearity of expectation over the family gives
+\[
+ \mathbb E X\ge c_d(r/h)^{(d-1)/2}\frac{m s^{d-1}t}{r^d}
+ \ge a\frac{mt}{r}.
+\]
+Here $X$ is the number of occupied caps and the last bound uses $h\le2t$ and $s^2=rt$. The constant $a>0$ depends only on $d$. Rigid motions preserve the transversal property.
+\end{proof}
+
+\begin{lemma}\label{lem:obstruction}
+There is a constant $K\ge1$, depending only on $d$, with the following property. Let $Q$ and $q=|Q|/r$ be as in Definition~\ref{def:density}, and let $T\ge1$. If $q>KT$, set $t=KT/q$. Then either some $t'\ge t$ with $t'\le1$ and $\sqrt{rt'}\ge1$ satisfies the hypotheses of Lemma~\ref{lem:cap} and gives $\mathbb E X\ge2T$, or $s=\sqrt{rt}\ge1$ and there is a point $p\in Q$ with
+\begin{equation}\label{eq:obstruction}
+ q<\frac Kb\,T S_Q(p,s).
+\end{equation}
+In particular, for $T=M(P)$ and $Q\subset P$, only the latter alternative is possible when $q>KM(P)$.
+\end{lemma}
+\begin{proof}
+By packing disjoint open balls of radius $1/2$ around the points of $Q$,
+\begin{equation}\label{eq:packing}
+ |Q|\le(2r+1)^d\le3^d r^d\qquad(r\ge1).
+\end{equation}
+Increase $r_*$ so that $r_*\ge7^d/b$, and choose $K\ge\max\{1,2/a,3^d r_*^{d-1}\}$. Then $q>KT$ implies $r\ge r_*$ and $t<1$. If $rt<1$, take $t'=1/r>t$ and $s'=1$. Packing gives at most $7^d$ points within distance $3$ of any point of $Q$, so $t'S_Q(p,1)\le b$ for all $p$. By Lemma~\ref{lem:cap} the expectation is at least $aqt'\ge2T$. If $rt\ge1$, apply the same lemma with $t'=t$ if all $tS_Q(p,s)\le b$. Otherwise some $p$ violates that inequality, giving \eqref{eq:obstruction}. For $T=M(P)$ every cap transversal in $Q$ has size at most $T$, ruling out an expectation at least $2T$.
+\end{proof}
+
+\section{The power-envelope bootstrap}
+
+The gain comes from using Lemma~\ref{lem:obstruction} to improve a bound on local counts at every radius, rather than recursing on the spread exponent of a selected subset.
+
+\begin{lemma}\label{lem:bootstrap}
+Fix a finite nonempty $1$-separated set $P$ and put $M=M(P)$. Suppose that all subsets $Q\subset P$ contained in balls of radius $r\ge1$ satisfy
+\[
+ |Q|/r\le A M^u r^v,
+ \qquad u\ge0,\quad 0<v\le d-1,\quad A\ge\max\{1,K\}.
+\]
+There is a dimension-only constant $B\ge1$ such that all these subsets satisfy the same inequality with
+\begin{equation}\label{eq:bootstrap}
+ u'=1+\frac{u}{1+v/2},\qquad
+ v'=\frac{v}{2+v},\qquad
+ A'=B(1+1/v)A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $q=|Q|/r$. The case $q\le KM$ satisfies the new inequality since $u'\ge1$, $r\ge1$ and $A'\ge K$. Otherwise apply Lemma~\ref{lem:obstruction} with $T=M$; take $p$ and $s$ as in \eqref{eq:obstruction}. Let
+\[
+ N_p(x)=|\{z\in Q:0<|z-p|\le x\}|.
+\]
+For $x\ge1$ the hypothesized envelope bounds $N_p(x)\le A M^u x^{1+v}$, by considering $Q\cap B(p,x)$. Partial summation in integral form gives
+\begin{equation}\label{eq:energy}
+ \begin{split}
+ S_Q(p,s)&=\frac{N_p(3s)}{3s}+\int_1^{3s}\frac{N_p(x)}{x^2}\,dx\\
+ &\le A M^u(3s)^v(1+1/v).
+ \end{split}
+\end{equation}
+The identity includes all distance ties and both endpoints: each distance $l\in[1,3s]$ contributes $1/(3s)+\int_l^{3s}x^{-2}\,dx=1/l$.
+
+Since $s^2=rKM/q$, substituting \eqref{eq:energy} into \eqref{eq:obstruction} yields
+\[
+ q^{1+v/2}< \frac Kb\, A(1+1/v)3^v K^{v/2}
+ M^{u+1+v/2}r^{v/2}.
+\]
+As $v\le d-1$, take $B\ge\max\{1,(K/b)3^{d-1}K^{(d-1)/2}\}$. Taking the positive $(1+v/2)$-root proves the asserted new exponents and constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+The initial bound $q\le A_0 r^{d-1}$ follows from \eqref{eq:packing} with $A_0\ge\max\{3^d,K\}$. Starting with $(a_0,\lambda_0)=(0,d-1)$, we apply Lemma~\ref{lem:bootstrap} simultaneously to all subsets and all radii. The exponents in \eqref{eq:exponents} satisfy \eqref{eq:bootstrap}: the denominators satisfy $D_{j+1}=2D_j+d-1$, and the numerators $B_{j+1}=D_{j+1}+2B_j$ with $B_0=0$. Also
+\[
+ 1+1/\lambda_j=d2^j/(d-1).
+\]
+The constants are therefore $A_j=A_0L^j2^{j(j-1)/2}$ with $L=Bd/(d-1)$. This proves \eqref{eq:local}.
+
+For $n\ge2$ normalize $P$ by its minimum distance and enclose it in the ball of radius $r=\Delta(P)$ centered at one member. Then \eqref{eq:local} gives
+\[
+ M(P)\ge A_j^{-1/a_j}(n/r^{1+\lambda_j})^{1/a_j}\qquad(j\ge1).
+\]
+The explicit expressions imply $a_j\ge j-(d-1)/d>j-1$ and $a_j\ge1$. Thus $j/a_j\le2$ and $j(j-1)/(2a_j)\le j/2$. It follows that $A_j^{1/a_j}\le A_0L^2 2^{j/2}$, as required.
+\end{proof}
+
+\section{The exponent envelope and previous bounds}
+
+For fixed $j$, using $\Delta(P)\le\alpha n^\gamma$ in \eqref{eq:finite} gives a lower bound by a positive constant times $n^{(1-\gamma(1+\lambda_j))/a_j}$. On substitution of \eqref{eq:exponents}, this exponent is exactly $e_j(d,\gamma)$.
+
+\begin{proof}[Proof of Theorem~\ref{th:exponent}]
+Write $\delta=1-\gamma$ and $\beta=(d-1)/d$. Define $c_j=\beta 2^{-j}$ for $j\ge1$, and rewrite
+\[
+ e_j(d,\gamma)=\frac{\delta-c_j}{j-\beta+c_j}.
+\]
+The values are eventually positive and tend to zero, so their positive supremum is attained. This proves \eqref{eq:lower}. To locate the maximizing index, cross-multiplication of the positive denominators gives
+\begin{equation}\label{eq:thresholds}
+ e_{j+1}\ge e_j\ \Longleftrightarrow\ 
+ \delta\le\delta_j:=\frac{c_j(j-\beta+2)}{2-c_j}.
+\end{equation}
+Set $\delta_0=\beta$. Then $\delta_1<\beta$, and $\delta_j$ decreases strictly to zero, as is also seen from
+\[
+ \frac{\delta_{j+1}}{\delta_j}=
+ \frac12\frac{j-\beta+3}{j-\beta+2}\frac{2-c_j}{2-c_j/2}<1.
+\]
+Consequently $j$ is a maximizing index precisely when $\delta_j\le\delta\le\delta_{j-1}$, with ties at adjacent endpoints. In particular $j=1$ maximizes at $\gamma=1/d$.
+
+To prove \eqref{eq:asymptotic}, put $w=\log_2(1/\delta)$ and take $j=\lceil w+\log_2 w\rceil$ for $w>1$. Then $c_j\le\beta\delta/w$, and
+\[
+ E_d(\gamma)\ge \frac{\delta(1-\beta/w)}{w+\log_2 w+1}.
+\]
+Conversely positivity of $e_j$ implies $j>w+\log_2\beta$. Hence every positive $e_j$ is at most $\delta/(w-O_d(1))$ as $w\to\infty$. These bounds prove the asymptotic.
+\end{proof}
+
+For a precise comparison, the proof of Theorem 6 in \cite[Section 4]{abfgv} uses the following recurrence. Write $D=d-1$ and let $\delta^{\mathrm{old}}_0=\beta$, $\eta_0=D/(d+1)$; for $k\ge1$ let
+\begin{equation}\label{eq:old}
+ \begin{split}
+ \delta^{\mathrm{old}}_k&=\frac{\delta^{\mathrm{old}}_{k-1}(D+\eta_{k-1})}
+ {2D+\delta^{\mathrm{old}}_{k-1}\eta_{k-1}},\\
+ \eta_k&=\frac{\delta^{\mathrm{old}}_{k-1}\eta_{k-1}}
+ {2D+\delta^{\mathrm{old}}_{k-1}\eta_{k-1}} .
+ \end{split}
+\end{equation}
+Write $\gamma_k=1-\delta^{\mathrm{old}}_k$. On $(\gamma_{k-1},\gamma_k]$ their displayed choice is
+\[
+ \varepsilon_{\mathrm{old}}(d,\gamma)=
+ \frac{\gamma\delta^{\mathrm{old}}_{k-1}\eta_{k-1}}{D(1+\gamma_{k-1})}
+ \le\eta_k.
+\]
+The dense endpoint uses $\eta_0$. This particular exponent is strictly improved by \eqref{eq:envelope} for $\gamma>1/d$. Indeed, \eqref{eq:old} implies $\delta^{\mathrm{old}}_k\ge\beta 2^{-k}$ and $\eta_k\le\eta_{k-1}/(2D)$. Also
+\[
+ \frac{\eta_k}{\delta^{\mathrm{old}}_k}=
+ \frac{\eta_{k-1}}{D+\eta_{k-1}}\le\frac1{2(k+1)}.
+\]
+For $k=1$ the ratio is $1/(d+2)\le1/4$. For $k\ge2$ it is at most $1/(3\cdot2^{k-1})\le1/(2(k+1))$. Taking $j=k+1$ at $\gamma_k$ gives $c_j\le\delta^{\mathrm{old}}_k/2$ and
+\[
+ e_{k+1}(d,\gamma_k)>\frac{\delta^{\mathrm{old}}_k}{2(k+1)}\ge\eta_k .
+\]
+Since the new envelope is nondecreasing in $\delta$, it exceeds $\varepsilon_{\mathrm{old}}(d,\gamma)$ throughout $(\gamma_{k-1},\gamma_k]$. This compares the displayed earlier choice, not every possible optimization of that proof. The older unconditional estimate from Theorem 8 of \cite{abfgv} is retained as $j=1$.
+
+For completeness, near $\gamma=1$ the old recurrence has $\delta^{\mathrm{old}}_k=\Theta_d(2^{-k})$. In fact the ratio of successive values is between $1/2$ and $(1+\eta_{k-1}/D)/2$, and the corrections have a bounded product because $\eta_k$ is geometrically summable. Dividing the second equation of \eqref{eq:old} by $\eta_{k-1}$ gives a ratio of order $2^{-k}$, and therefore $\log_2\eta_k=-k^2/2+O_d(k)$. Hence the old explicit exponent obeys
+\[
+ \varepsilon_{\mathrm{old}}(d,\gamma)=
+ 2^{-(1/2+o(1))(\log_2(1/(1-\gamma)))^2}.
+\]
+This is the dependence stated in \cite{abfgv} for $d=2$, and the same recurrence proves it for any fixed $d$. Table~\ref{tab:comparison} gives some concrete comparisons. The known upper-bound exponents are $1-\gamma$ in general and $2(1-\gamma)/3$ in the plane; thus the remaining exponent-dependence gap is at most logarithmic near the critical spread. No optimality claim for the new envelope or that logarithmic factor is made.
+
+\begin{table}[htbp]
+ \centering
+ \begin{tabular}{c|c|c|c|c}
+ $d$ & $\gamma$ & maximizing $j$ & $E_d(\gamma)$ & $\varepsilon_{\mathrm{old}}(d,\gamma)$\\\hline
+ 2 & $0.9$ & 4 & $0.0194690$ & $9.39\cdot10^{-4}$\\
+ 2 & $0.99$ & 8 & $0.00107264$ & $4.37\cdot10^{-11}$\\
+ 2 & $0.999$ & 12 & $0.0000763409$ & $9.52\cdot10^{-20}$\\
+ 3 & $0.9$ & 5 & $0.0181818$ & $3.64\cdot10^{-4}$\\
+ 3 & $0.99$ & 9 & $0.00104359$ & $2.16\cdot10^{-12}$\\
+ 3 & $0.999$ & 13 & $0.0000744822$ & $1.02\cdot10^{-21}$
+ \end{tabular}
+ \caption{Selected exponent values from \eqref{eq:envelope}, \eqref{eq:thresholds} and the explicit recurrence \eqref{eq:old}. The decimal entries are rounded.}
+ \label{tab:comparison}
+\end{table}
+
+\section{Algorithmic extraction}
+
+The local obstruction can be used without knowing $M(P)$. We give the target-based descent explicitly and retain the earlier cap-location algorithm of \cite[Section 5]{abfgv}.
+
+\begin{proof}[Proof of Theorem~\ref{th:algorithm}]
+Normalize by the minimum distance, obtained along with the diameter by computing all distances in $O_d(n^2)$ time. Initially $Q=P$, $r=\Delta(P)$, $i=j$. For the chosen fixed $j\ge1$, let
+\[
+ U=A_j^{-1/a_j}(n/r^{1+\lambda_j})^{1/a_j}\le M(P)\le n.
+\]
+It is not necessary to compute $U$: by binary search over the positive integers at most $n$, find the largest integer $T$ for which $T<U$. The equivalent exact comparison is
+\[
+ n^{D_j}>A_j^{D_j}T^{B_j}r^{D_j+d-1}.
+\]
+All exponents are fixed integers for fixed $d,j$; initial dimensional constants can be chosen rational. If there is no such integer, $U\le1$ and we return a singleton. Otherwise $T<U\le T+1$, so $T\ge U/2$. Maintain the strict inequality
+\begin{equation}\label{eq:invariant}
+ |Q|/r>A_i T^{a_i}r^{\lambda_i}.
+\end{equation}
+The target $T$ does not change.
+
+The index $i=0$ is impossible by packing. At $i\ge1$, writing $q=|Q|/r$, \eqref{eq:invariant} implies $q>KT$. Apply the target version of Lemma~\ref{lem:obstruction}. If $rt<1$ for $t=KT/q$, its alternative parameters $t'=1/r$, $s'=1$ guarantee $\mathbb E X\ge2T$. Otherwise compute the reciprocal sums with $s=\sqrt{rt}$ for every member, in $O_d(|Q|^2)$ operations. If all $tS_Q(p,s)\le b$, the cap branch likewise has expectation at least $2T$ using $t'=t$. In either of these cases perform the sampling procedure described below.
+
+In the remaining case some $p$ satisfies \eqref{eq:obstruction}. There must exist $x\in[1,3s]$ for which
+\begin{equation}\label{eq:violate}
+ |Q\cap B(p,x)|/x>A_{i-1}T^{a_{i-1}}x^{\lambda_{i-1}}.
+\end{equation}
+If every such radius satisfied the reverse weak inequality, the partial summation estimate and bootstrap calculation from Lemma~\ref{lem:bootstrap}, with $T$ in place of $M$, would imply $q\le A_iT^{a_i}r^{\lambda_i}$, contradicting \eqref{eq:invariant}. To find a violating radius, it suffices to check $x=1$ and the distinct distances from $p$ at most $3s$: the count is constant between distance values and the right-hand power strictly increases. Include all ties in the count. The exact test in \eqref{eq:violate} is
+\[
+ |Q\cap B(p,x)|^{D_{i-1}}>
+ A_{i-1}^{D_{i-1}}T^{B_{i-1}}x^{D_{i-1}+d-1}.
+\]
+After sorting the distances, these tests cost $O_{d,j}(|Q|\log(2+|Q|))$ operations. Replace $Q$ by $Q\cap B(p,x)$, $r$ by $x$ and $i$ by $i-1$. There is no renormalization: the set remains $1$-separated, and \eqref{eq:violate} is precisely the maintained strict inequality. Thus the procedure reaches the cap branch in at most $j$ stages.
+
+We now explain how to perform a trial in that branch without enumerating the caps. Translate the current ball center to the origin and use the chart-grid family in Lemma~\ref{lem:cap} with $t'$ in place of $t$, $s'=\sqrt{rt'}$, cap height $h$, $\delta_c=\sqrt{2h/r}$ and $\ell=16d\delta_c$. Sample an independent common translation $y$ and rotation $R$ as there. For each point $p\in Q$, let $w=R^{-1}(p-y)$. Discard it if $|w|>r$ or $w_d\le0$. If it is in a cap of axis $v(u)$, its normalized direction $z=w/|w|$ satisfies $|z-v(u)|\le\delta_c$ and $z_d\ge1/(2\sqrt d)$. Consequently each coordinate satisfies
+\[
+ |w_l/w_d-u_l|\le4\sqrt d\,\delta_c\le\ell/4
+ \qquad(1\le l\le d-1).
+\]
+Rounding to the nearest grid coordinate (or binary searching the grid indices) determines the only possible cap. Reject an index outside the chart bounds and check the remaining candidate by the exact inequality $w\cdot v(u)\ge r-h$. Keep one representative for each occupied index in a balanced search tree. The disjoint caps ensure strict exposedness of every retained point. This is the implicit grid technique from \cite[Section 5]{abfgv}. In the present parameters,
+\[
+ \delta_c\ge\sqrt{2t'/r}\ge\sqrt{2KT/|Q|}\ge\sqrt{2K/n},
+\]
+so grid indices have magnitude $O_d(\sqrt n)$ and a trial costs $O_d(|Q|\log(2+n))$ time, regardless of the spread.
+
+Repeat independent trials until the integer number $X$ of occupied caps is at least $T$. Since $0\le X\le |Q|$ and $\mathbb E X\ge2T$, we have $\Pr(X\ge T)\ge T/|Q|$. Hence the expected number of trials is at most $|Q|/T\le n$, and every successful output is in convex position. With the preprocessing and at most $j$ density steps, the expected time is $O_{d,j}(n^2\log(2+n))$. The size guarantee follows from $T\ge U/2$ and the constant estimate in the proof of Theorem~\ref{th:local}. For fixed $d,\alpha,\gamma$ choose a maximizing $j$ from \eqref{eq:thresholds}.
+\end{proof}
+
+Lastly, the upper bound $M(P)\le C_d\Delta(P)^{d-1}$ of \cite[Lemma 23]{abfgv} follows by attaching disjoint exterior open half-balls of radius $1/2$ to the vertices of a largest convex-position subset and bounding the exterior volume layer by the Steiner formula. Combined with $M(P)\le n$, it gives the announced approximation ratio under a spread bound. Both this upper bound and the cap-grid mechanism are prior results; the improved guarantee comes from the quantitative local recursion in Section 3.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{akp}
+N. Alon, M. Katchalski and W. R. Pulleyblank, The maximum size of a convex polygon in a restricted set of points in the plane, \emph{Discrete Comput. Geom.} \textbf{4} (1989), 245--251. \href{https://doi.org/10.1007/BF02187725}{DOI}.
+\bibitem{valtr}
+P. Valtr, Convex independent sets and 7-holes in restricted planar point sets, \emph{Discrete Comput. Geom.} \textbf{7} (1992), 135--152. \href{https://doi.org/10.1007/BF02187831}{DOI}.
+\bibitem{dt}
+A. Dumitrescu and C. D. T\'oth, Finding points in convex position in density-restricted sets, \href{https://arxiv.org/abs/2205.03437v2}{arXiv:2205.03437v2}, 2022.
+\bibitem{bd}
+B. Bukh and Z. Dong, Convex polytopes in restricted point sets in $\mathbb R^d$, \emph{Adv. Comb.} (2025), Paper No.~1, 27 pp. \href{https://arxiv.org/abs/2204.02487v4}{arXiv:2204.02487v4}; \href{https://doi.org/10.19086/aic.2025.1}{DOI}.
+\bibitem{abfgv}
+T. Anti\'c, M. Balko, K. Furukawa, J. Gli\v{s}i\'c and P. Valtr, The Erd\H{o}s--Szekeres theorem for not too restricted point sets, \href{https://arxiv.org/abs/2612.29202v1}{arXiv:2612.29202v1}, 17 December 2026.
+\end{thebibliography}
+\end{document}
