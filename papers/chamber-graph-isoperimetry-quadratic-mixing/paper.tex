@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\VC}{\operatorname{VCdim}}
+\newcommand{\calV}{\mathcal V}
+\title{Edge isoperimetry and quadratic mixing\\in chamber graphs and maximum VC classes}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={Edge isoperimetry and quadratic mixing in chamber graphs and maximum VC classes},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Marc asked whether the edge boundary of a set of at most half the chambers of an affine hyperplane arrangement in general position has order at least the cardinality of the set to the power $(d-1)/d$ in every fixed dimension $d$. We prove this lower bound, extending it to the one-inclusion graph of every maximum VC class. The argument applies the classical shifting and weighted shadow inequalities to both sides of the cut and uses the exact number of edges of the whole graph. In the sparse regime the resulting lower bound has a sharp leading coefficient: general-position arrangements with a convex cone of selected chambers attain it asymptotically at natural integer cardinalities. We also obtain a worst-case mixing time of order $n^2\log(1/\varepsilon)$ for the ordinary lazy nearest-neighbor walk, with $n$ hyperplanes and fixed dimension. The upper bound holds in uniform relative error, and the matching lower bound in total variation is achieved by general-position perturbations of grids. The exact finite positive-density inequality is a different question and is not asserted here.
+\end{abstract}
+\noindent\textbf{Keywords:} hyperplane arrangement, edge isoperimetry, VC dimension, one-inclusion graph, mixing time.
+
+\section{Introduction}
+
+The chambers of an affine hyperplane arrangement form a graph in which two chambers are adjacent when they share a facet. This graph has a natural embedding in a cube, recording the side of each hyperplane on which a chamber lies. The resulting sign vectors are also a familiar example of a maximum class in the theory of Vapnik--Chervonenkis dimension. Thus the geometry of arrangements and the combinatorics of families of subsets supply complementary ways to study the same graph.
+
+In \cite[Section 3]{marc}, Marc formulated an edge-isoperimetric conjecture for arrangements in general position: if a set of at most half the chambers has cardinality $\sum_{i=0}^d\binom{k}{i}$, then the conjectured lower bound for its edge boundary is $\sum_{i=0}^{d-1}\binom{k}{i}$, with real $k\ge d-1$. He proved the conjectured bound in dimension two (Theorem 4.1) and established its weaker asymptotic form in dimension three (Theorem 4.2). He also proved stronger lower bounds for convex selections of chambers in appropriate ranges (Corollary 3.6). On p.~14 and again in Section 5 he asked separately whether the asymptotic order of the edge boundary holds for arbitrary selections in every fixed dimension. In Section 5, he further asked about affine oriented matroids and sharper mixing estimates.
+
+The exact finite conjecture and the asymptotic question should be distinguished. On 26 December 2026 the Left to Solve project reported a kernel-accepted formal disproof of the exact finite conjecture by a construction in dimension three at positive density \cite{left}. The statement is still marked as awaiting human review on that project's problem page. We inspected the public statement and proof source for the scope of the reported result, but do not claim independent Lean verification. In particular, its formal statement uses the same real binomial sums and the same half-size condition as Marc. The disproof does not concern the asymptotic power law or the sparse leading coefficient studied here.
+
+One-inclusion graphs have long been studied in learning theory. Haussler \cite{haussler}, building on Haussler, Littlestone and Warmuth \cite{hlw}, proved the bound on their induced edge density in terms of VC dimension. Rubinstein, Bartlett and Rubinstein \cite[Lemma 16 and Theorem 24]{rbr} give the shifting argument and a sharper bound on this density depending on the ambient number of coordinates. The projection, reduction and isometry properties of maximum classes are classical; see G\"artner and Welzl \cite[Theorems 23 and 28]{gw} and Chalopin, Chepoi, Moran and Warmuth \cite[Section 3]{ccmw}. Recent class-dependent induced edge bounds in the Boolean cube, such as those of Mathiasen, Qian and Zhivotovskiy \cite[Lemma 2.1]{mqz}, concern related but different estimates. The weighted shadow inequality we use is already stated by Marc \cite[Theorem 2.6(ii)]{marc}.
+
+There is also a long history of walks associated with arrangements. The face-semigroup walks of Brown and Diaconis \cite{bd} are different from ordinary uniform-neighbor walks. Wu and Santhanam \cite[Section IV-B, Theorem 4 and Conjecture 1]{ws} studied the latter in centered classifier arrangements, proving a two-dimensional conductance bound and asking about higher dimensions. Their augmented sampler has a different stationary distribution. Marc obtained an $O(n^2\log(n/\varepsilon))$ lazy mixing estimate in dimension three \cite[Corollary 4.11]{marc} and noted the corresponding grid order $n^2\log(1/\varepsilon)$ in fixed dimension. The grids themselves are not arrangements in general position.
+
+We prove the asymptotic isoperimetric bound in all fixed dimensions, in fact for every maximum VC class. The key is to apply the classical induced-edge and weighted shadow estimates separately to the two sides of a cut and subtract from the exact total edge count. This also produces a lower bound with leading coefficient one when the smaller selected fraction tends to zero and its size tends to infinity. We construct general-position arrangements attaining this sparse coefficient at natural integer sizes. Finally, the full small-volume conductance profile yields a mixing upper bound without a factor $\log n$, via the evolving-sets theorem of Morris and Peres \cite{mp}. An almost-grid construction shows that the resulting order is necessary. None of the underlying shifting, shadow or evolving-sets methods is new.
+
+\section{Maximum classes and the main bounds}
+
+\begin{definition}\label{def:vc}
+For a family $\calV\subseteq 2^{[n]}$, where $[n]=\{1,\ldots,n\}$, a set $A\subseteq[n]$ is \emph{shattered} by $\calV$ if $\{A\cap B:B\in\calV\}=2^A$. The VC dimension $\VC(\calV)$ is the maximum cardinality of a shattered set for a nonempty family. Put
+\begin{equation}\label{eq:FG}
+ F_d(x)=\sum_{i=0}^d\binom{x}{i},\qquad
+ G_d(x)=\sum_{i=0}^{d-1}(d-i)\binom{x}{i},
+\end{equation}
+where $\binom{x}{i}$ denotes the falling-factorial polynomial, with $\binom{x}{0}=1$, and $F_0=1$. A \emph{maximum class of dimension $d$} on $[n]$ has VC dimension $d$ and cardinality $F_d(n)$, attaining the Sauer--Shelah bound. Its \emph{one-inclusion graph} $Q(\calV)$ is the induced subgraph of the Boolean $n$-cube on $\calV$: two sets are adjacent if their symmetric difference has cardinality one. For a vertex set $S$, write $e(S)$ for its number of induced edges and $b(S)$ for the cardinality of its edge boundary, the set of edges with precisely one endpoint in $S$.
+\end{definition}
+
+\begin{theorem}\label{th:main}
+Let $\calV$ be a maximum class of dimension $d$ on $[n]$, where $1\le d\le n$, and let $S$ be a nonempty proper subset of its vertices. Put $m=|S|$, $M=F_d(n)$ and $m'=M-m$. If $m,m'\ge2^{d-1}$, let $k,l\ge d-1$ be the unique real numbers with $m=F_d(k)$ and $m'=F_d(l)$. Then
+\begin{equation}\label{eq:main}
+ b(S)\ge G_d(k)+G_d(l)-G_d(n).
+\end{equation}
+For every fixed $d\ge2$ there is $c_d>0$ such that
+\begin{equation}\label{eq:power}
+ b(S)\ge c_d\min\{m,m'\}^{(d-1)/d}
+\end{equation}
+for every $n\ge d$. Moreover, in the sparse regime $m\to\infty$, $m/M\to0$,
+\begin{equation}\label{eq:sparse}
+ b(S)\ge (1-o(1))F_{d-1}(k),\qquad m=F_d(k).
+\end{equation}
+If $d$ is fixed and $m/M\to\theta\in(0,1)$ as $n\to\infty$, then, writing $p=(d-1)/d$,
+\begin{equation}\label{eq:dense}
+ \liminf\frac{b(S)}{n^{d-1}}\ge
+ \frac{\theta^p+(1-\theta)^p-1}{(d-1)!}.
+\end{equation}
+For $d=1$ the corresponding exponent-zero bound $b(S)\ge1$ holds.
+\end{theorem}
+
+\begin{definition}\label{def:arrangement}
+An affine hyperplane arrangement in $\R^d$ is in \emph{general position} if every $r\le d$ distinct hyperplanes meet in affine dimension $d-r$, and no $d+1$ have a common point. Its chambers are the connected components of the complement of the union of the hyperplanes. The chamber graph joins chambers sharing a facet. For a selection of chambers, its \emph{thickening} is the interior of the closure of their union.
+\end{definition}
+
+\begin{theorem}\label{th:sharp}
+For every $d\ge2$ and integers $k\ge d$, $n\ge k+d$, there is an arrangement of $n$ affine hyperplanes in general position in $\R^d$ and a set $S$ of chambers whose thickening is an open convex cone, with
+\begin{equation}\label{eq:sharp}
+ |S|=F_d(k),\qquad
+ \binom{k}{d-1}\le b(S)\le\binom{k}{d-1}+dF_{d-2}(k).
+\end{equation}
+Consequently the leading coefficient in \eqref{eq:sparse} is sharp even for straight affine arrangements, along integer sizes $F_d(k)$ with $k\to\infty$, $k/n\to0$.
+\end{theorem}
+
+We will show below that these chamber graphs are maximum-class graphs. Thus Theorem \ref{th:main} answers the fixed-dimensional asymptotic question of Marc for arbitrary selections. It also applies to the tope graphs of uniform affine oriented matroids, since their tope families are maximum classes \cite[Theorem 51]{gw}. The stronger finite coefficient-one bound, optimal constants at positive density, and non-general-position arrangements are not asserted. The sparse construction is at the indicated natural sizes, not at every possible finite cardinality.
+
+\section{A two-sided edge estimate}
+
+We first recall the total edge count of a maximum class. Deletion of a coordinate projects $\calV$ onto a family $P$ on the remaining coordinates. Let $D$ be the family of projected sets having both preimages in $\calV$. Then $|\calV|=|P|+|D|$, $\VC(P)\le d$, and $\VC(D)\le d-1$ for nonempty $D$: shattering a set by $D$ would shatter that set together with the deleted coordinate in $\calV$. Induction with this decomposition is the standard proof of the Sauer--Shelah bound \cite{sauer,shelah} (the cases of zero dimension or no coordinates are immediate). Here equality in the bound gives
+\[
+ |P|=F_d(n-1),\qquad |D|=F_{d-1}(n-1),
+\]
+by Pascal's identity, including $d=n$ with the usual integer binomial convention. In particular there are $F_{d-1}(n-1)$ edges in each coordinate direction. With $E=e(\calV)$, consequently
+\begin{equation}\label{eq:total}
+ E=nF_{d-1}(n-1)=\sum_{i=1}^d i\binom{n}{i},
+ \qquad dM-E=G_d(n).
+\end{equation}
+These equalities are classical properties of projection and reduction of maximum classes \cite{gw,rbr}. We also use their classical isometry property: their one-inclusion graph is an isometric subgraph of the cube \cite[Theorem 28]{gw}. In particular it is connected, and any nontrivial cut has at least one edge. This settles the exponent-zero case $d=1$.
+
+\begin{definition}\label{def:deficit}
+For a nonempty family $X\subseteq 2^{[n]}$ of VC dimension at most $d$, its \emph{edge deficit} is $\delta(X)=d|X|-e(X)$, with the dimension bound $d$ fixed. A family is a \emph{downset} if it contains every subset of each of its members.
+\end{definition}
+
+\begin{lemma}\label{lem:deficit}
+For every such family $X$, $\delta(X)\ge d$. If $|X|=F_d(k)$ for some $k\ge d-1$, then $\delta(X)\ge G_d(k)$.
+\end{lemma}
+
+\begin{proof}
+We give the classical shifting argument with the weighted shadow estimate explicitly. In coordinate $i$ identify each fiber of the deletion projection with a subset of $\{0,1\}$. Replace a singleton $\{1\}$ by $\{0\}$ and leave the other fibers unchanged. Size is preserved. Shattering of a set not containing $i$ is unaffected. If a set containing $i$ is shattered after the shift, each of its traces with the coordinate $i$ present comes from a full fiber, so both versions of the trace occurred before the shift. Thus VC dimension cannot increase.
+
+The number of edges in coordinate direction $i$ is unchanged, since it is the number of full fibers. Edges in any other direction are counted by the cardinalities of intersections of corresponding neighboring fibers. After shifting both fibers to initial segments their intersection has size the minimum of their two sizes, at least its old size. Hence shifting cannot decrease the number of induced edges. Repeated nontrivial shifts terminate, since the sum of the cardinalities of all sets in the family decreases at every such step. The final family is a downset. Its sets all have size at most $d$, for any larger member would be shattered. Write $a_i$ for the number of its members of cardinality $i$. Counting downward neighbors once gives
+\begin{equation}\label{eq:shift}
+ e(X)\le\sum_{i=1}^d i a_i\le d|X|,
+ \qquad \delta(X)\ge\sum_{i=0}^d(d-i)a_i.
+\end{equation}
+Since the downset is nonempty, $a_0=1$, and the first assertion follows. This is the familiar one-inclusion edge-density proof \cite{haussler,hlw,rbr}.
+
+For the second assertion, use the real-binomial form of the Kruskal--Katona shadow bound of Lov\'asz, or its weighted consequence in \cite[Theorem 2.6(ii)]{marc}. In detail, suppose that $\sum_i a_i=F_d(k)$, $k\ge d-1$. If $a_j>\binom{k}{j}$ for some $j\ge1$, write $a_j=\binom{x}{j}$ with $x>k$ and $x\ge j$; this is possible by monotonicity on $[j-1,\infty)$ and integrality. The lower shadow at each rank $1\le i<j$ contains at least $\binom{x}{i}>\binom{k}{i}$ sets. Consequently no strictly negative difference $a_i-\binom{k}{i}$ can be followed at a higher rank by a strictly positive difference. The rank-zero difference is zero. This argument also treats $k=d-1$, when the expected rank-$d$ term is zero. The sum of the differences is zero, so every prefix sum is nonnegative. It follows that
+\[
+ \sum_{i=0}^q a_i\ge F_q(k)\qquad(0\le q<d).
+\]
+Summing over $q=0,\ldots,d-1$ proves the claimed weighted lower bound, by \eqref{eq:shift}.
+\end{proof}
+
+\begin{proof}[Proof of the finite inequality in Theorem \ref{th:main}]
+Let $T=\calV\setminus S$. By \eqref{eq:total} we have the exact cut identity
+\begin{equation}\label{eq:twosided}
+ b(S)=E-e(S)-e(T)=\delta(S)+\delta(T)-G_d(n).
+\end{equation}
+Each of $S,T$ is a family of VC dimension at most $d$. The function $F_d$ is strictly increasing on $[d-1,\infty)$: every factor of every falling-factorial term is nonnegative and nondecreasing there, and the rank-one term strictly increases. Its value at $d-1$ is $2^{d-1}$ and it tends to infinity. Thus the two parameters in the theorem exist and are unique when the specified size conditions hold. Apply Lemma \ref{lem:deficit} to $S$ and $T$ separately in \eqref{eq:twosided}. This gives \eqref{eq:main}. Notice that the shifts need not preserve the cut or even keep the two families inside $\calV$: the only quantities being bounded by shifting are their separate induced edge counts.
+\end{proof}
+
+\section{Asymptotic consequences}
+
+\begin{proof}[Proof of the asymptotic bounds in Theorem \ref{th:main}]
+By symmetry we may take $1\le m\le M/2$. Fix $d\ge2$ and put $p=(d-1)/d$. Polynomial expansions at infinity give
+\begin{align*}
+ F_d(x)&=\frac{x^d}{d!}+O_d(x^{d-1}),&
+ G_d(x)&=\frac{x^{d-1}}{(d-1)!}+O_d(x^{d-2}),\\
+ F_d'(x)&=\frac{x^{d-1}}{(d-1)!}+O_d(x^{d-2}),&
+ G_d'(x)&=O_d(x^{d-2}).
+\end{align*}
+For large $n$, $l=F_d^{-1}(m')$ exists, and $c n\le l\le n$ with $c>0$ depending only on $d$, since $m'\ge M/2$. Integrating the derivative bounds on $[l,n]$ gives
+\begin{equation}\label{eq:loss}
+ m=F_d(n)-F_d(l)\ge c_d n^{d-1}(n-l),\qquad
+ G_d(n)-G_d(l)\le C_d n^{d-2}(n-l)\le C'_d m/n.
+\end{equation}
+Here and below positive constants may change from line to line. For bounded $m$, the bound $\delta(S)\ge d$ with Lemma \ref{lem:deficit}, \eqref{eq:twosided} and \eqref{eq:loss} gives $b(S)\ge d-O_d(m/n)$. For bounded $n$ we can instead use connectedness and $b(S)\ge1$.
+
+Suppose now that $m\to\infty$ while $m/M\to0$. Then $k=F_d^{-1}(m)\to\infty$ and $k/n\to0$. By \eqref{eq:main} and \eqref{eq:loss},
+\[
+ b(S)\ge G_d(k)-C'_d m/n
+       =(1-o(1))\frac{k^{d-1}}{(d-1)!},
+\]
+since $m=\Theta_d(k^d)$ and $m/n=o(k^{d-1})$. As $F_{d-1}(k)$ has exactly this leading asymptotic, we obtain \eqref{eq:sparse}.
+
+If instead $m/M\to\theta\in(0,1/2]$, then $k/n\to\theta^{1/d}$ and $l/n\to(1-\theta)^{1/d}$ as $n\to\infty$. Dividing \eqref{eq:main} by $n^{d-1}$ gives \eqref{eq:dense}; symmetry extends it to $\theta>1/2$. The bracket in \eqref{eq:dense} is strictly positive since $0<p<1$ and $0<\theta<1$.
+
+Finally, if \eqref{eq:power} failed for all positive constants, there would be a sequence with $b(S)/m^p\to0$. The small-size cases above imply $n,m\to\infty$. Pass to a subsequence on which $m/M\to\theta\in[0,1/2]$. If $\theta=0$ the sparse bound prevents the ratio tending to zero. If $\theta>0$ the positive-density bound does the same, since $m=\Theta_d(n^d)$. This contradiction proves the assertion for all $n\ge d$.
+\end{proof}
+
+In particular, for any fixed $D<1$ the power lower bound also holds with $m^p$ in place of $\min(m,m')^p$ when $m\le DM$, with a positive constant depending on $D$ and $d$. This is an order estimate, not the literal finite conjectured inequality.
+
+\section{General-position arrangements and the sparse coefficient}
+
+Orient each hyperplane of an arrangement in general position. A chamber is identified by its sign vector, since the open region with any given signs is convex. Two chambers with signs differing in just one coordinate share an open part of the corresponding hyperplane: take a segment between representative points, maintaining all other strict signs. Conversely, across a common facet precisely one sign changes. Thus the chamber graph is the one-inclusion graph of the feasible sign patterns. The usual induction on adding a hyperplane gives $F_d(n)$ chambers, because the number of split chambers equals the number of regions of the restricted arrangement in that hyperplane. Any $d+1$ coordinate subarrangement has fewer than $2^{d+1}$ chambers, so no $d+1$ coordinates are shattered. When $n\ge d$, every $d$ hyperplanes have a common point and independent normals, and all their sign patterns are realized near it. Hence the family is maximum of dimension $d$. When $n<d$ all $2^n$ signs occur. This latter finite set of values of $n$ for fixed $d$ causes no exception to the order bound.
+
+\begin{lemma}\label{lem:domain}
+Let $\mathcal H$ be affine hyperplanes in general position in an affine space of dimension $r$, and let $O$ be a nonempty relatively open convex set in that space. The number of regions of the arrangement restricted to $O$ is
+\begin{equation}\label{eq:regions}
+ \sum_{\substack{J\subseteq\mathcal H\\|J|\le r}}
+ \mathbf 1\left\{O\cap\bigcap_{H\in J}H\ne\varnothing\right\}.
+\end{equation}
+The empty intersection of hyperplanes denotes the whole space.
+\end{lemma}
+
+\begin{proof}
+For no hyperplanes there is one region. When adding the last hyperplane $H$, each previous region is open and convex, and splits into exactly two if and only if it meets $H$. The split regions correspond bijectively to the regions of the earlier arrangement in $O\cap H$, an open convex domain relative to $H$ if nonempty. The restricted arrangement is in general position, and this domain has dimension $r-1$. If the intersection is empty there are no split regions. Apply induction to the restriction. The additional terms are exactly the terms in \eqref{eq:regions} containing $H$. Dimension zero is immediate. Hyperplanes missing the domain need no special treatment.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:sharp}]
+Let $K=\{x\in\R^d:x_i>0\ (1\le i\le d)\}$, with coordinate hyperplanes as walls, and put $v=(1,\ldots,1)$. Choose $k$ normals $a'_i$ in $v^\perp$ such that any $d-1$ are independent, and perturb them to nearby vectors $a_i$ in $\R^d$. For every $(d-1)$-subset, the common orthogonal line varies continuously near the line spanned by $v$. As there are finitely many such subsets, the perturbation can be made so small that each of these lines has a direction with every coordinate strictly positive. Choose the perturbations generically so that any at most $d$ normals among the $a_i$ and the coordinate normals are independent. The determinant conditions are complements of finitely many proper polynomial zero sets.
+
+Choose generic offsets for the $k$ hyperplanes $H_i$ with normals $a_i$. Translate all $H_i$ by a sufficiently large multiple of $v$ so that every internal $d$-fold intersection point lies in $K$. Small further generic perturbations of their offsets preserve this strict inclusion and ensure that no $d+1$ hyperplanes among them and the coordinate hyperplanes have a common point. Each prohibited concurrence is a proper affine condition on the free offsets: the $d+1$ normals have a minimal linear dependence, with all coefficients nonzero, and at least one of the offsets is free. The coordinate hyperplanes and the $H_i$ now constitute a general-position arrangement of $k+d$ hyperplanes. Each intersection of at most $d$ internal hyperplanes meets $K$, since the set can be extended to $d$ internal hyperplanes.
+
+Select precisely the chambers whose coordinate signs are all positive. Their thickening is $K$, because points in $K$ avoiding the finite set of internal hyperplanes are dense in $K$. By Lemma \ref{lem:domain} the number of selected chambers is $F_d(k)$. A cut edge must cross a coordinate hyperplane, as crossing an internal plane leaves the coordinate signs unchanged. Write
+\[
+ L_i=\{x\in\R^d:x_i=0,\ x_j>0\ (j\ne i)\}.
+\]
+Each region of the induced arrangement of the internal hyperplanes in $L_i$ gives exactly one adjacent pair on opposite sides, with the other signs fixed, hence one cut edge. The converse follows by the sign-vector criterion for adjacency. Different regions give different pairs and different facets correspond to different changed coordinates. Therefore $b(S)$ is the sum of these region counts on the $d$ relative open facets.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\linewidth]{figure-1.pdf}
+\caption{The cone construction in dimension two, schematically. Four internal lines have all pairwise intersections (black dots) in the positive quadrant. Each line enters the quadrant through exactly one open coordinate facet. The highlighted regions on the two facets count the boundary edges of the selected chambers.}
+\label{fig:cone}
+\end{figure}
+
+For any $(d-1)$-subset of internal hyperplanes, their intersection is a line containing a point in $K$, by extending the subset to $d$ hyperplanes. The line has a direction with strictly positive coordinates. Along this direction beyond a point in $K$ it stays in $K$, while the reverse direction reaches a unique point on the boundary of the closed cone. That point lies on exactly one open facet $L_i$: otherwise $d-1$ internal hyperplanes and two coordinate hyperplanes would be concurrent, contrary to general position. Figure \ref{fig:cone} illustrates the case $d=2$.
+
+Now apply Lemma \ref{lem:domain} inside each $L_i$. In the sum of the $d$ formulas, each $(d-1)$-subset of the internal hyperplanes contributes exactly once. The contributions of subsets of cardinality at most $d-2$ are nonnegative, and are bounded by $dF_{d-2}(k)$ in total. This proves \eqref{eq:sharp} when $n=k+d$.
+
+For larger $n$, add hyperplanes of the form $u\cdot x=b$ with all coordinates of $u$ strictly positive and $b<0$. Such hyperplanes miss the closed positive cone entirely. The choices form an open parameter set, so we may avoid the finitely many determinant and concurrence degeneracies with the earlier hyperplanes at each step. No added plane meets either $K$ or its facets; the selected chamber count and the boundary edge count remain unchanged. This completes the proof for every $n\ge k+d$.
+
+In the sparse range $k\to\infty$, $k/n\to0$, \eqref{eq:sharp} has both boundary estimates asymptotic to $F_{d-1}(k)$. Combined with \eqref{eq:sparse}, this proves the sharp leading coefficient. Marc's convex lower bounds \cite[Corollary 3.6]{marc} already apply to these convex selections (and give the stronger $G_d(k)$ bound when $k\le n-d$). Our construction supplies matching upper order and coefficient, while \eqref{eq:sparse} is a lower bound for arbitrary selections.
+\end{proof}
+
+\section{Optimal-order mixing}
+
+\begin{definition}\label{def:walk}
+On a finite connected graph with at least two vertices, the \emph{lazy nearest-neighbor walk} has transition kernel $P$ that stays at the current vertex with probability $1/2$ and otherwise chooses a neighbor uniformly. Its stationary distribution is $\pi(x)=\deg(x)/(2E)$, where $E$ is the total number of edges. For $0<\varepsilon<1$ let $t_\infty(\varepsilon)$ denote the least nonnegative integer $t$ such that
+\[
+ \left|\frac{P^t(x,y)}{\pi(y)}-1\right|\le\varepsilon
+ \quad\text{for all vertices }x,y.
+\]
+The total variation mixing time $t_{\mathrm{TV}}(\varepsilon)$ is the least $t$ such that $\frac12\sum_y|P^t(x,y)-\pi(y)|\le\varepsilon$ for all $x$.
+For a nonempty vertex set $S$, write $\vol(S)=\sum_{x\in S}\deg(x)$ and denote the stationary flow by $Q(S,T)=\sum_{x\in S,y\in T}\pi(x)P(x,y)$. For $0<\pi(S)\le1/2$, the \emph{conductance} is $\Phi(S)=Q(S,\calV\setminus S)/\pi(S)$. The conductance profile is $\Phi(r)=\inf_{0<\pi(S)\le r}\Phi(S)$ for $\pi_{\min}\le r\le 1/2$, where $\pi_{\min}$ is the least vertex mass; extend it constantly for $r>1/2$. Here $\calV$ denotes the whole vertex set.
+\end{definition}
+
+\begin{theorem}\label{th:mix}
+For every fixed $d\ge1$ there is $C_d>0$ such that, on the one-inclusion graph of every maximum class of dimension $d$ on $n\ge d$ coordinates,
+\begin{equation}\label{eq:mix}
+ t_\infty(\varepsilon)\le C_d n^2\log(1/\varepsilon)
+ \qquad (0<\varepsilon\le1/4).
+\end{equation}
+For each fixed $d$ and every sufficiently large $n$ there is an arrangement of $n$ affine hyperplanes in general position in $\R^d$ whose chamber graph satisfies
+\begin{equation}\label{eq:mixlower}
+ t_{\mathrm{TV}}(\varepsilon)\ge c_d n^2\log(1/\varepsilon)
+ \qquad (0<\varepsilon\le1/4),
+\end{equation}
+with $c_d>0$ independent of $n$ and $\varepsilon$.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+For adjacent distinct $x,y$ the stationary edge flow is $Q(\{x\},\{y\})=1/(4E)$. As $\vol(S)=2e(S)+b(S)$, for a nonempty set $S$ with $\pi(S)\le1/2$ the conductance is
+\[
+ \Phi(S)=\frac{Q(S,\calV\setminus S)}{\pi(S)}
+         =\frac{b(S)}{2\vol(S)}.
+\]
+Let $U$ be the smaller-cardinality one of $S$ and its complement. Then $\vol(S)\le\vol(U)$, by the assumption on $\pi(S)$, whether or not $U=S$. Set $m=|U|$ and $b=b(S)=b(U)\ge1$. For $d\ge2$, Theorem \ref{th:main} gives $b\ge c_dm^{(d-1)/d}$ and Lemma \ref{lem:deficit} gives $e(U)\le dm$. With $p=(d-1)/d$ this yields
+\[
+ \vol(S)\le\vol(U)\le2dm+b\le C_d b^{1/p}.
+\]
+Consequently $\Phi(S)\ge c'_d\vol(S)^{-1/d}$. This also holds for $d=1$ directly from $b\ge1$. By \eqref{eq:total}, $E=O_d(n^d)$. The conductance profile therefore satisfies
+\begin{equation}\label{eq:profile}
+ \Phi(r)\ge c''_d n^{-1}r^{-1/d}.
+\end{equation}
+The evolving-sets theorem of Morris and Peres \cite[Theorem 1, Eq.~(6)]{mp} for lazy irreducible chains bounds the uniform relative-error mixing time by
+\[
+ 1+\int_{4\pi_{\min}}^{4/\varepsilon}\frac{4\,dr}{r\Phi(r)^2}.
+\]
+Below $r=1/2$, the integrand is at most $C_d n^2r^{2/d-1}$, integrable from zero for all fixed $d\ge1$. Above $r=1/2$ it is at most $C_dn^2/r$, giving $O_d(n^2\log(1/\varepsilon))$ for $\varepsilon\le1/4$. If the lower integration limit exceeds $1/2$, only the latter estimate is needed. Integer rounding is absorbed in $C_d$. Thus \eqref{eq:mix} follows. Relative error bounds total variation as well. If the arrangement has fewer than $d$ hyperplanes, its finite cube graph can be included by increasing the constant for fixed $d$; the empty arrangement has a single chamber and trivial mixing.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound]
+Fix $d$ and $n$ large, and partition the $n$ hyperplanes into $d$ groups of positive integer sizes $m_i$ differing by at most one. Start from the axis-parallel planes $x_i=j$ for $1\le j\le m_i$. For every choice of intervals between consecutive planes, take the grid witness point $(j_1+1/2,\ldots,j_d+1/2)$ with $1\le j_i\le m_i-1$. These points have $\prod_i(m_i-1)=\Theta_d(n^d)$ different sign vectors. Perturb all planes sufficiently slightly that every strict sign of every witness is preserved, and choose the parameters in this open neighborhood generically to obtain general position. This is possible since the conditions for general position exclude finitely many proper polynomial zero sets. We do not need the adjacency relations of the original grid to be preserved.
+
+Orient the planes consistently with their original positive coordinate directions. For a chamber $C$ let $f(C)$ be the number of positive signs in group 1. On every chamber graph edge, $|f(C)-f(C')|\le1$. Let $A$ be the chambers containing the witnesses with $j_1\le\lfloor m_1/4\rfloor$, and let $B$ be the chambers containing the witnesses with $j_1\ge\lceil 3m_1/4\rceil$. Each family has $\Theta_d(n^d)$ members for large $n$, and they remain distinct by their sign vectors. Across $A,B$ the values of $f$ differ by at least $m_1/2-1=\Omega_d(n)$. Every vertex has degree at least one and $E=O_d(n^d)$, so $\pi(A),\pi(B)$ are bounded below by positive constants depending only on $d$. Hence
+\[
+ \Var_\pi f=\tfrac12\sum_{x,y}\pi(x)\pi(y)(f(x)-f(y))^2
+             \ge\pi(A)\pi(B)(m_1/2-1)^2\ge c_dn^2.
+\]
+The Dirichlet form is
+\[
+ \mathcal E(f,f)=\sum_{\{x,y\}\ \text{edge}}\frac{1}{4E}(f(x)-f(y))^2
+ \le\frac14.
+\]
+The variational characterization of the spectral gap gives $1-\lambda_2\le C_d/n^2$, where $\lambda_2$ is the second eigenvalue of $P$. For large $n$, $\lambda_2\ge1/2$. Normalize a real eigenfunction $h$ for $\lambda_2$ to have stationary mean zero and maximum absolute value one, and start at a vertex $x$ with $|h(x)|=1$. Its total variation distance at time $t$ is at least
+\[
+ \tfrac12\left|\sum_y(P^t(x,y)-\pi(y))h(y)\right|
+ =\tfrac12\lambda_2^t.
+\]
+Since $-\log\lambda_2\le 2C_d/n^2$ for large $n$, we have
+\[
+ t_{\mathrm{TV}}(\varepsilon)\ge
+ \frac{n^2}{2C_d}\log(1/(2\varepsilon))
+ \ge \frac{n^2}{4C_d}\log(1/\varepsilon)
+ \quad (0<\varepsilon\le1/4).
+\]
+This proves \eqref{eq:mixlower}. For $d=1$ the graph is a path, with the classical mixing order; the argument includes this case.
+\end{proof}
+
+\section{Scope of the results}
+
+The two-sided deficit estimate gives an all-fixed-dimensional asymptotic isoperimetric theorem for maximum classes, including chamber graphs of affine hyperplane arrangements in general position and uniform affine oriented matroids. The sparse coefficient is sharp along the constructed sizes, and the mixing estimate has matching worst-case order for the ordinary lazy uniform-neighbor walk. The earlier finite convex lower bounds and the low-dimensional results remain prior. We do not claim the exact finite half-size conjecture, an optimal coefficient at positive density, the shape of finite extremizers, a uniform-in-dimension mixing estimate, or corresponding results for arbitrary degenerate arrangements or other centered and face-semigroup models.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{bd}
+K.~S. Brown and P. Diaconis, Random walks and hyperplane arrangements, \emph{Ann. Probab.} 26 (1998), 1813--1854.
+\href{https://doi.org/10.1214/aop/1022855884}{DOI: 10.1214/aop/1022855884}.
+\bibitem{ccmw}
+J. Chalopin, V. Chepoi, S. Moran and M.~K. Warmuth, Unlabeled sample compression schemes and corner peelings for ample and maximum classes, \emph{J. Comput. System Sci.} 127 (2022), 1--28.
+\href{https://doi.org/10.1016/j.jcss.2022.01.003}{DOI: 10.1016/j.jcss.2022.01.003}.
+\bibitem{gw}
+B. G\"artner and E. Welzl, Vapnik--Chervonenkis dimension and (pseudo-)hyperplane arrangements, \emph{Discrete Comput. Geom.} 12 (1994), 399--432.
+\href{https://doi.org/10.1007/BF02574389}{DOI: 10.1007/BF02574389}.
+\bibitem{haussler}
+D. Haussler, Sphere packing numbers for subsets of the Boolean $n$-cube with bounded Vapnik--Chervonenkis dimension, \emph{J. Combin. Theory Ser. A} 69 (1995), 217--232.
+\href{https://doi.org/10.1016/0097-3165(95)90052-7}{DOI: 10.1016/0097-3165(95)90052-7}.
+\bibitem{hlw}
+D. Haussler, N. Littlestone and M.~K. Warmuth, Predicting $\{0,1\}$-functions on randomly drawn points, \emph{Inform. and Comput.} 115 (1994), 248--292.
+\href{https://doi.org/10.1006/inco.1994.1097}{DOI: 10.1006/inco.1994.1097}.
+\bibitem{left}
+Left to Solve, \emph{Two skew pencils disprove the proposed chamber boundary bound}, reported accepted formal disproof, 26 December 2026 (statement review pending).
+\href{https://lefttosolve.com/p/arxiv-2604.01061}{Public problem record};
+\href{https://github.com/lefttosolve2/open-math-agents/pull/267279}{public submission}.
+\bibitem{marc}
+T. Marc, Edge-isoperimetric inequalities in chamber graphs of hyperplane arrangements, 2026.
+\href{https://arxiv.org/abs/2604.01061v1}{arXiv:2604.01061v1}.
+\bibitem{mqz}
+M.~E. Mathiasen, J. Qian and N. Zhivotovskiy, An optimal agnostic PAC algorithm, 2026.
+\href{https://arxiv.org/abs/2608.06363v1}{arXiv:2608.06363v1}.
+\bibitem{mp}
+B. Morris and Y. Peres, Evolving sets, mixing and heat kernel bounds, \emph{Probab. Theory Related Fields} 133 (2005), 245--266.
+\href{https://doi.org/10.1007/s00440-005-0434-7}{DOI: 10.1007/s00440-005-0434-7}.
+\bibitem{rbr}
+B.~I.~P. Rubinstein, P.~L. Bartlett and J.~H. Rubinstein, Shifting: one-inclusion mistake bounds and sample compression, \emph{J. Comput. System Sci.} 75 (2009), 37--59.
+\href{https://doi.org/10.1016/j.jcss.2008.07.005}{DOI: 10.1016/j.jcss.2008.07.005}.
+\bibitem{sauer}
+N. Sauer, On the density of families of sets, \emph{J. Combin. Theory Ser. A} 13 (1972), 145--147.
+\href{https://doi.org/10.1016/0097-3165(72)90019-2}{DOI: 10.1016/0097-3165(72)90019-2}.
+\bibitem{shelah}
+S. Shelah, A combinatorial problem; stability and order for models and theories in infinitary languages, \emph{Pacific J. Math.} 41 (1972), 247--260.
+\href{https://doi.org/10.2140/pjm.1972.41.247}{DOI: 10.2140/pjm.1972.41.247}.
+\bibitem{ws}
+C. Wu and N.~P. Santhanam, Almost uniform sampling from neural networks, in \emph{54th Annual Conference on Information Sciences and Systems} (CISS), 2020.
+\href{https://doi.org/10.1109/CISS48834.2020.1570617124}{DOI: 10.1109/CISS48834.2020.1570617124}.
+\end{thebibliography}
+\end{document}

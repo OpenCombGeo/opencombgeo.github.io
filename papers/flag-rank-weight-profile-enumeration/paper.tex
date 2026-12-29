@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{mathtools}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Flag-rank weight enumeration and sharp algebraic code dimensions}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={Flag-rank weight enumeration and sharp algebraic code dimensions},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+The flag-rank weight of an upper triangular matrix is the sum of the ranks of its successive top-right rectangular blocks. We obtain an explicit weight-profile formula by specializing the weighted Motzkin-path enumeration of Farley and Srinivasan to an alternating pivot pattern and aggregating the intermediate ranks. An elementary row-space proof makes it possible to determine the sharp degree in the field order of every sphere and ball polynomial. We also compute the dimension of every low-weight algebraic locus over an algebraically closed field of arbitrary characteristic. This determines the largest possible dimension of linear codes of every minimum distance over such fields, answering a question of Alfarano, Neri and Zullo. Finally, for an upper triangular matrix of size \(n\), no perfect code other than the trivial ones exists when the finite field has order \(q\ge2n^2\), without a linearity assumption.
+\end{abstract}
+\noindent\textbf{Keywords:} flag-rank metric, weight enumerator, Motzkin paths, determinantal loci, perfect codes.\\
+\textbf{MSC 2020:} 94B65, 05A15, 14M12, 51E22.
+
+\section{Introduction}
+
+Flags of subspaces are natural objects in network coding, where the subspaces in a flag carry different amounts of information. Fourier and Nebe~\cite{FN} studied a degeneration of a flag variety and identified its largest cell with a space of upper triangular matrices equipped with a distance obtained from nested rectangular matrices. The resulting metric is different from the ordinary rank metric: the successive rectangular ranks overlap, and a single nonzero entry can contribute to several of them.
+
+\begin{definition}\label{def:metric}
+For a field \(K\) and a positive integer \(n\), let \(U(n,K)\) denote the vector space of upper triangular \(n\times n\) matrices over \(K\), including the diagonal. For \(A=(a_{ij})\in U(n,K)\), the block in rows \(1,\ldots,i\) and columns \(i,\ldots,n\) is denoted by \(A[1:i,i:n]\). Its rank is \(r_i(A)\). The \emph{flag-rank weight} and distance are
+\begin{equation}\label{eq:weight}
+ \operatorname{fr}(A)=\sum_{i=1}^n r_i(A),\qquad
+ d_{\mathrm{fr}}(A,B)=\operatorname{fr}(A-B).
+\end{equation}
+A \emph{code} is a subset of this space; its minimum distance is the minimum pairwise distance between distinct elements (when there are at least two). A linear code is a vector subspace. Over a finite field, a code with minimum distance \(\delta\) is \emph{perfect} if its closed balls of radius \(\lfloor(\delta-1)/2\rfloor\) partition the space.
+\end{definition}
+
+The rank triangle inequality for each block yields the triangle inequality for \(d_{\mathrm{fr}}\); weight zero forces all entries to vanish. Write \(N=n(n+1)/2\) for the dimension of the space, and \(D=\lfloor(n+1)^2/4\rfloor\) for its maximum weight, attained by the matrix with ones on the anti-diagonal positions lying in the upper triangle. The maximum was established in~\cite{FN,ANZ}; it also follows from the path argument below. For a finite field \(\mathbb F_q\), where \(q\) is a prime power, let
+\[
+ S_q(n,t)=|\{A\in U(n,\mathbb F_q):\operatorname{fr}(A)=t\}|,\qquad
+ B_q(n,t)=\sum_{s=0}^t S_q(n,s).
+\]
+Here and throughout the radii \(t\) are nonnegative integers. These are the sizes of a sphere and a ball, respectively, independently of the center.
+
+Alfarano, Neri and Zullo~\cite{ANZ} obtained Singleton-type bounds and constructions for the flag-rank metric. In item (3) of their concluding section (printed p.~32), they proposed studying the dimension of the low-weight variety \(V_t=\{A\in U(n,K):\operatorname{fr}(A)\le t\}\)
+and asked for its dimension and the tightness of the resulting dimension bound over algebraically closed fields. The analogy with ordinary rank-metric codes goes back to determinantal varieties and the work of Roth~\cite[Section 5]{Roth}, where the corresponding classical dimension argument is discussed. More recently, Alfarano, Mushrraf and Zullo~\cite{AMZ} computed the finite-field sphere and ball sizes at radii up to three and gave a number of necessary conditions for perfect linear codes. Their Section~6 (printed p.~17) asks for sizes at arbitrary radius. Their subsequent conference abstract~\cite{conference} describes small-radius formulas and large-field obstructions for several fixed minimum distances of linear codes.
+
+There is a particularly close combinatorial precedent for this enumeration problem. Farley and Srinivasan~\cite[Theorems 3.4, 3.5 and 3.13]{FS} count reduced row echelon matrices with prescribed weighted Motzkin paths. Their result, with alternating fixed pivot columns, already gives precisely the enumeration with the intermediate rectangular ranks retained; we explain the specialization explicitly in Section~\ref{sec:enumeration}. Our profile formula aggregates these intermediate ranks. Related precedents include the ordinary full-flag distance vectors of Alonso-Gonz\'alez and Navarro-P\'erez~\cite{ANP1,ANP2}, and weighted strata in the whole degenerate flag variety studied by Cerulli Irelli, Feigin and Reineke~\cite{CFR1,CFR2}. In the latter work, the path strata concern intersection with the injective part in the whole quiver Grassmannian, rather than the varying cut ranks inside the largest graph cell. Ordinary-rank counts on triangular or Ferrers supports are classical in \(q\)-rook theory~\cite{Haglund,LM,GLR}.
+
+Our contribution after the specialization is to optimize the exact polynomial degree over paths of prescribed weight, compute the dimension of the corresponding algebraic loci in all characteristics, and obtain a uniform perfect-code obstruction for arbitrary codes. The enumeration and puncturing methods themselves have the precedents just described; we give a direct row-space argument because the same local parameters work over algebraically closed fields without an appeal to point-count asymptotics.
+
+\section{Weight profiles and main results}
+
+\begin{definition}\label{def:path}
+A \emph{Motzkin excursion} of length \(n+1\) is a sequence of nonnegative integers \(r=(r_0,\ldots,r_{n+1})\) with \(r_0=r_{n+1}=0\) and \(|r_{i+1}-r_i|\le1\). Its area is \(t(r)=\sum_{i=1}^n r_i\), and its number of rises is \(m(r)=|\{i: r_{i+1}=r_i+1\}|\). The \emph{rank profile} of a matrix \(A\) is the sequence of its block ranks from Definition~\ref{def:metric}, with the zero endpoints adjoined.
+\end{definition}
+
+For \(0\le t\le D\), define
+\begin{equation}\label{eq:m}
+ m_n(t)=\min\{m\in\{0,\ldots,\lfloor(n+1)/2\rfloor\}:t\le m(n+1-m)\}
+ =\left\lceil\frac{n+1-\sqrt{(n+1)^2-4t}}{2}\right\rceil .
+\end{equation}
+
+\begin{theorem}\label{th:main}
+For every prime power \(q\), the rank profiles in \(U(n,\mathbb F_q)\) are exactly the Motzkin excursions of length \(n+1\). Define the transition polynomial \(W_q(r,s)\) for adjacent nonnegative heights by
+\begin{equation}\label{eq:trans}
+ W_q(r,s)=
+ \begin{cases}
+ q^{2r}(q^{r+1}-1), & s=r+1,\\
+ q^{r-1}, & s=r-1,\\
+ q^{2r}+q^{r-1}(q^r-1), & s=r\ge1,\\
+ 1, & s=r=0 .
+ \end{cases}
+\end{equation}
+The number having profile \(r\) is \(\prod_{i=0}^n W_q(r_i,r_{i+1})\). Thus every sphere and ball size is a polynomial in \(q\), with
+\begin{equation}\label{eq:sphere}
+ S_q(n,t)=\sum_{r:\,t(r)=t}\prod_{i=0}^n W_q(r_i,r_{i+1}),
+\end{equation}
+where the sum is over Motzkin excursions of length \(n+1\). For \(0\le t\le D\) both the sphere and ball polynomials have degree exactly
+\begin{equation}\label{eq:degree}
+ 2t-m_n(t).
+\end{equation}
+Their common leading coefficient is the number of excursions of area \(t\) with precisely \(m_n(t)\) rises. In particular, it is \(n-t+1\) for \(1\le t\le n\).
+\end{theorem}
+
+For \(t>D\) the sphere is empty and the ball has size \(q^N\). At \(t=0\) the sphere and the ball both have size one. Formula~\eqref{eq:trans} is an explicit aggregation of a specialization of~\cite{FS}, not a new general weighted-path enumeration.
+
+\begin{theorem}\label{th:alg}
+Let \(K\) be an algebraically closed field of arbitrary characteristic. For every \(0\le t\le D\), the low-weight affine algebraic set \(V_t\) has dimension
+\[
+ \dim V_t=2t-m_n(t).
+\]
+For \(t\ge D\), it is all of \(U(n,K)\). Consequently, for every integer \(1\le\delta\le D\), the largest dimension of a linear code in \(U(n,K)\) of minimum distance at least \(\delta\) is
+\begin{equation}\label{eq:code}
+ N-2(\delta-1)+m_n(\delta-1).
+\end{equation}
+This bound is attained with minimum distance exactly \(\delta\). For \(\delta>D\), no nonzero linear code has minimum distance at least \(\delta\).
+\end{theorem}
+
+The field hypothesis in the code-dimension assertion is essential to the argument. We do not assert its attainment over finite or arbitrary non-algebraically-closed fields. No irreducibility of the low-weight locus is needed.
+
+\begin{theorem}\label{th:perfect}
+If \(q\ge2n^2\), then for every integer \(t\ge1\),
+\begin{equation}\label{eq:ballbound}
+ B_q(n,t)\le \frac{11}{12}q^{2t}<q^{2t}.
+\end{equation}
+In particular, no code with at least two words and minimum distance at least two is perfect in \(U(n,\mathbb F_q)\).
+\end{theorem}
+
+Thus Theorem~\ref{th:main} supplies an all-radius polynomial and its exact growth; Theorem~\ref{th:alg} answers the two-clause question (3) of~\cite{ANZ}; and Theorem~\ref{th:perfect} gives a single sufficient large-field threshold independent of minimum distance and linearity. The threshold is not claimed to be optimal. In particular, the theorem does not exclude the old perfect linear codes at distance three of~\cite[Theorem 5.8]{AMZ}, whose lengths grow quadratically with the field order.
+
+\section{Enumeration by row spaces}\label{sec:enumeration}
+
+\begin{definition}\label{def:gap}
+For \(A\in U(n,K)\), define the gap ranks \(h_i(A)=\operatorname{rank}A[1:i,i+1:n]\), with \(h_0=h_n=0\) for the empty blocks. A combined profile consists of the flag-rank and gap ranks, in alternating order \(h_0,r_1,h_1,\ldots,r_n,h_n\).
+\end{definition}
+
+Adding a row raises rank by at most one, and deleting a column decreases rank by at most one. Hence
+\begin{equation}\label{eq:admissible}
+ r_i\in\{h_{i-1},h_{i-1}+1\},\qquad h_i\in\{r_i,r_i-1\}.
+\end{equation}
+All ranks here must be nonnegative and fit their block sizes. The ordinary profile is an excursion because \(h_i\) is either \(r_i\) or \(r_i-1\), and either \(r_{i+1}\) or \(r_{i+1}-1\). Conversely, a Motzkin excursion obeys \(r_i\le\min(i,n+1-i)\). One may choose \(h_i\) independently from the nonnegative elements of \(\{r_i,r_i-1\}\cap\{r_{i+1},r_{i+1}-1\}\) for \(1\le i<n\), with the prescribed zero endpoints. The gap bound \(h_i\le\min(i,n-i)\) follows from the two adjacent heights. We will count all these combined profiles.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{A combined rank profile (alternating row and gap ranks) and its ordinary profile. Row additions are at odd positions; column deletions are at even positions.}
+\label{fig:profile}
+\end{figure}
+
+For nonnegative ranks define the two local factors
+\begin{equation}\label{eq:add}
+ A_q(h,r)=
+ \begin{cases}
+ q^h,& r=h,\\
+ q^h(q^{h+1}-1),&r=h+1,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \qquad
+ E_q(r,g)=
+ \begin{cases}
+ q^g,&r=g,\\
+ 1,&r=g+1,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+For an admissible combined profile the number of matrices is
+\begin{equation}\label{eq:joint}
+ \prod_{i=1}^n A_q(h_{i-1},r_i)\,E_q(r_i,h_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Specify the rows from top to bottom. Immediately before row \(i\) is added, let \(U\) be the row space of the suffix of all earlier rows in columns \(i,\ldots,n\). Its ambient space is \(\mathbb F_q^{n-i+1}\) and its dimension is \(h=h_{i-1}\). Inductively, for each fixed \(U\) of that dimension the number of previous row assignments with the specified earlier ranks is the same. This holds for the unique empty assignment.
+
+The new row suffix is a vector \(a\in\mathbb F_q^{n-i+1}\); the intermediate row space is \(W=U+\langle a\rangle\) of dimension \(r=r_i\). For a fixed \(W\) of dimension \(r=h\), necessarily \(U=W\), with \(q^h\) choices for \(a\). If \(r=h+1\), there are \((q^{h+1}-1)/(q-1)\) choices for the hyperplane \(U\) in \(W\) and \(q^{h+1}-q^h\) choices for \(a\in W\setminus U\). These give \(A_q(h,r)\), independent of \(W\).
+
+Next let \(\pi\) be projection deleting the first suffix coordinate, and fix \(T\subseteq\mathbb F_q^{n-i}\) of dimension \(g=h_i\). The possible \(W\) satisfying \(\pi(W)=T\) have dimension \(r=g\) or \(r=g+1\). In the former case they are graphs of linear functionals on \(T\), with \(q^g\) choices. In the latter case \(W=\pi^{-1}(T)\) is unique. Thus the number of choices is \(E_q(r,g)\). This proves the claimed recursion per fixed \(T\). At the final step the suffix is zero-dimensional and its row space is unique, giving~\eqref{eq:joint}.
+\end{proof}
+
+All admissible factors in~\eqref{eq:joint} are positive for \(q\ge2\), so every admissible profile is realized. Summing over the gap ranks independently, one obtains the factor between consecutive flag ranks \(r,s\) as \(\sum_g E_q(r,g)A_q(g,s)\). The zero endpoint factors are interpreted in the same way, since \(A_q(0,0)=E_q(0,0)=1\). For a rise the only possible \(g\) is \(r\), for a fall it is \(r-1\), and for a positive flat step there are the two choices \(r,r-1\). These are exactly the four cases in~\eqref{eq:trans}.
+
+Here is the direct relation to Farley and Srinivasan~\cite{FS}. Embed a matrix \(A\) in the \(n\times 2n\) matrix with columns
+\[
+ (e_1,A[:,1],e_2,A[:,2],\ldots,e_n,A[:,n]),
+\]
+where \(e_i\) is the \(i\)-th standard basis vector and \(A[:,i]\) the \(i\)-th column. This is a reduced row echelon matrix with pivot columns precisely \(1,3,\ldots,2n-1\), and every reduced row echelon matrix with those pivots is obtained uniquely in this way. In Theorem~3.4 and equation (9) of~\cite{FS}, the path height after a column equals the rank of the section formed by rows whose pivots have been passed and by the columns still to come. After odd column \(2i-1\), that rank is \(r_i\); after even column \(2i\), it is \(h_i\). Future identity columns are zero on these rows. The prescribed odd pivot pattern forces rises to occur at odd steps, falls at even steps, with level steps allowed on either parity. Their Theorem~3.13 assigns one matrix for this prescribed compatible pivot set per primary matrix of the path, and Theorem~3.5 gives the primary count. The latter is \((q-1)^a\) times the product of path weights: rise weight \(1\), level weight \(q^j\) at height \(j\), and fall weight \(q^j+\cdots+q^{2j}\) from height \(j+1\) to \(j\); \(a\) is the number of rises. Match each rise from \(j\) to \(j+1\) to its returning fall. The joint weight of this pair including its \(q-1\) factor is \(q^j(q^{j+1}-1)\), which can be assigned entirely to the rise. The level weights are unchanged and the fall is assigned weight one. Thus the older theorem gives exactly~\eqref{eq:joint}. The local proof above makes the geometric parameters explicit; no general cut-rank counting theorem is claimed here.
+
+One can evaluate~\eqref{eq:sphere} by dynamic programming: store the total weight of path prefixes indexed by the step, current height and accumulated area, and update by \(W_q(r,s)\) for \(s\in\{r-1,r,r+1\}\), omitting negative heights. Start at height and area zero, add the arriving height at each step, and retain the zero terminal height after \(n+1\) steps. To compute all spheres of area at most \(t\), the number of arithmetic operations is \(O(n(t+1)(1+\min(t,n+1)))\). This is an arithmetic-operation count, not a bit-complexity bound.
+
+\section{The sharp degree}
+
+For a profile \(r\), put \(t=t(r)\) and \(m=m(r)\). Every factor in~\eqref{eq:trans} is monic, including the constant level-zero factor. The degree of the product is
+\begin{equation}\label{eq:pathdegree}
+ \deg_q\prod_{i=0}^n W_q(r_i,r_{i+1})=2t-m .
+\end{equation}
+Indeed, compare each factor's degree with twice the arriving height. On a rise from \(j\) to \(j+1\), the excess is \(3j+1-2(j+1)=j-1\). On a fall from \(j+1\) to \(j\), it is \(j-2j=-j\). A matched rise and fall thus have combined excess \(-1\), and level steps have excess zero.
+
+It remains to minimize the number of rises at a given area. Let \(L=n+1\). Each rise at transition \(a\) has a matching fall at some later transition \(b\), using the usual last-in-first-out matching of excursions. The pair contributes one unit of height at exactly \(b-a\) successive indices. The \(m\) rise times are distinct, and so are the \(m\) fall times, all within \(\{1,\ldots,L\}\). It follows that
+\begin{equation}\label{eq:area}
+ t=\sum_{\text{matched }(a,b)}(b-a)\le m(L-m).
+\end{equation}
+In particular \(t\le D\), and necessarily \(m\ge m_n(t)\).
+
+For the converse, suppose \(1\le t\le D\), and put \(m=m_n(t)\). We have \(m\le t\) and \(0\le t-m\le m(n-m)\). Choose nondecreasing integers \(x_1,\ldots,x_m\) in \([0,n-m]\) summing to \(t-m\), which is possible by filling successive last entries up to \(n-m\) and at most one partial entry. For each \(j=1,\ldots,m\) take the inclusive interval of integers \([j,j+x_j]\subseteq[1,n]\). Define \(r_i\) to be the number of these intervals containing \(i\), and let \(r_0=r_{n+1}=0\). The left endpoints are distinct and the right endpoints are distinct; hence the successive changes of height have absolute value at most one. This is a Motzkin excursion, its area is \(\sum_j(1+x_j)=t\), and it has at most \(m\) rises (simultaneous arrivals and departures may cancel). Inequality~\eqref{eq:area} forces exactly \(m\). The case \(t=0\) is the zero excursion.
+
+Combining~\eqref{eq:pathdegree} with the construction proves the degree of the sphere in Theorem~\ref{th:main}. There can be no leading-term cancellation because each maximizing path contributes leading coefficient one. The integer \(m_n(t)\) increases by at most one when \(t\) increases by one, since the successive thresholds \(m(L-m)\) are strictly increasing integers up to \(\lfloor L/2\rfloor\). Therefore the sphere degrees strictly increase through \(D\), so the ball has the same degree and leading coefficient as the sphere of its outer radius. If \(1\le t\le n\), the minimizing paths have just one rise and one fall; their positive heights form a single interval of length \(t\) at height one, with \(n-t+1\) locations. At \(D\), the degree is \(2D-\lfloor L/2\rfloor=N\), as also follows from the total number \(q^N\) of matrices. This proves Theorem~\ref{th:main}.
+
+\section{Algebraic dimensions and linear codes}
+
+We use the same local parameters over an arbitrary algebraically closed field \(K\). For fixed admissible ranks, the stratum of partial row assignments with those ranks is locally closed by the rank-minor conditions. Row spaces of constant rank give regular maps to Grassmannians: on each chart one may select independent rows and columns via a nonvanishing minor, and obtain coordinates by inverting that minor.
+
+Fix a row-space target \(T\) after deleting the first suffix coordinate, as in Lemma~\ref{lem:local}. If \(r=g\), the intermediate \(W\)'s are graphs of linear functionals on \(T\), an affine space of dimension \(g\); if \(r=g+1\), \(W=\pi^{-1}(T)\) is unique. For a fixed \(W\), when \(r=h\), the choice \(U=W\) is forced and \(a\) varies in a space of dimension \(h\). When \(r=h+1\), the possible \(U\)'s are the hyperplanes of \(W\), a projective space of dimension \(h\); for each such \(U\), the vector \(a\in W\setminus U\) varies in a nonempty open subset of the \((h+1)\)-dimensional space \(W\). In the latter case the dimension of pairs \((U,a)\) is \(2h+1\).
+
+For completeness, these dimensions can be added to the dimension of the preceding assignments for the following reason. On a pivot chart of the Grassmannian of possible \(U\)'s, choose a row basis with identity pivot coordinates and complete it with the complementary coordinate vectors to an invertible matrix \(G(U)\). Its entries and those of its inverse are regular on the chart. Right multiplication of the suffix columns \(i,\ldots,n\) of every preceding row by \(G(U)\) maps a fixed coordinate \(h\)-space to \(U\) (using the ordering of the chosen row basis). It preserves all preceding cut and gap ranks, since every preceding block includes the entire suffix, and it respects the upper triangular support because all preceding rows have index less than \(i\). This gives a regular trivialization, with regular inverse, of the space of previous assignments over the chart of \(U\). The other choices above are likewise parameterized on the usual Grassmannian charts by graphs of linear maps, vector spaces, or open subsets of them. Thus the strata over these charts are products with the preceding fixed-target stratum, and the dimensions add. In particular, the recursion is valid whether or not a whole stratum is irreducible.
+
+Starting from the unique empty assignment, for a specified combined profile this gives precisely
+\begin{equation}\label{eq:stratum}
+ \sum_{i=1}^n \bigl(\deg_q A_q(h_{i-1},r_i)+\deg_q E_q(r_i,h_i)\bigr).
+\end{equation}
+Here the degrees are a convenient notation for the integers \(h\) or \(2h+1\) in the row-addition case and \(g\) or zero in the deletion case. At the final step the target is uniquely zero. Every admissible stratum is nonempty by these same parameters, and the construction takes place in arbitrary characteristic. This argument does not infer a dimension from a point-count limit.
+
+For a prescribed rank profile, its stratum is the finite union over all compatible gap ranks. Its dimension equals the maximum of~\eqref{eq:stratum} over those ranks. Equivalently, this is the degree of the aggregated profile polynomial in~\eqref{eq:trans}: all summands have positive leading coefficient. By~\eqref{eq:pathdegree} the dimension is \(2t-m\) for that profile. Now \(V_t\) is a closed homogeneous affine cone, as can be seen by expressing it as a finite union of the closed sets of matrices whose individual block ranks are bounded by a profile of area at most \(t\). The dimension of a finite union of locally closed strata is the maximum of their dimensions. The strict growth just proved gives \(\dim V_t=2t-m_n(t)\) for \(0\le t\le D\), and \(V_D=U(n,K)\).
+
+To obtain the code bound, use \(t=\delta-1\). A linear subspace has minimum distance at least \(\delta\) precisely when it meets \(V_t\) only in zero. For \(t=0\) the whole space attains the largest dimension \(N\). Otherwise, for \(1\le t<D\), write \(d=\dim V_t\) so \(1\le d<N\). The projectivization of this homogeneous cone has dimension \(d-1\) in \(\mathbb P^{N-1}(K)\). If a linear subspace has dimension \(c>N-d\), its projectivization has dimension \(c-1\) and must meet a component of dimension \(d-1\) by the projective dimension theorem; this violates the distance condition.
+
+In the opposite direction, choose \(d\) independent linear forms successively so that their projective hyperplanes do not contain any irreducible component of the intersection of \(\mathbb P(V_t)\) with the previously chosen hyperplanes. At each step the forbidden forms constitute a finite union of proper linear subspaces of the dual space (including the span of the previous choices). Such a union does not cover the dual over an infinite field. Every cut reduces dimension by at least one, or leaves the intersection empty; once empty one can complete to the required number of independent forms. Hence the common kernel has dimension \(N-d\) and meets \(V_t\) only at zero. This proves attainment of~\eqref{eq:code}. Moreover the strict increase of \(\dim V_t\) for \(t<D\) guarantees that a largest code cannot have larger minimum distance than \(\delta\), or it would violate the bound for that larger distance. No weight exceeds \(D\), so the case \(\delta=D\) follows as well.
+
+As a check, at the maximal distance \(D\) the dimension equals one for odd \(n=2a-1\) and two for even \(n=2a\). For the odd case the upper bound one was already noted in~\cite{ANZ}; in the even case with \(a\ge1\) the value follows from \((a-1)(a+2)=D-2\). The exceptional \(n=1\) is just \(U(1,K)=K\).
+
+\section{A uniform obstruction to perfect codes}
+
+The leading power of \(q\) alone does not give a threshold uniform in the radius, because the number of profiles increases with \(n\). Instead, retain the two types of level steps of the gap profile.
+
+In one row-addition and column-deletion pair, let \(h=h_{i-1}\) be the initial gap height. Formula~\eqref{eq:add} gives the following possibilities and weights:
+\begin{equation}\label{eq:gapweights}
+\begin{array}{c|c|c}
+ (r_i,h_i)&\text{type}& A_q(h,r_i)E_q(r_i,h_i)\\ \hline
+ (h+1,h+1)&\text{up}&q^{2h+1}(q^{h+1}-1)\\
+ (h,h)&\text{low level}&q^{2h}\\
+ (h+1,h)&\text{high level}&q^h(q^{h+1}-1)\\
+ (h,h-1)&\text{down}&q^h
+\end{array}
+\end{equation}
+The last case requires \(h\ge1\). Replace each factor \(q^j-1\) by \(q^j\) to upper bound the weight of the path. Relative to twice the intermediate height \(r_i\), the exponents in these four cases have excess \(h,0,-1,-h\), respectively. A matched upward and downward step of the gap path gives total excess \(-1\). A high level step gives excess \(-1\) by itself. Therefore if the area is \(s=\sum_i r_i\) and \(b\) is the number of row additions that increase rank (the up and high level cases), the product weight is at most \(q^{2s-b}\).
+
+Since the initial and final gap ranks vanish, \(b\) is also the number of column deletions that decrease rank. A combined profile is determined by the two subsets of \(\{1,\ldots,n\}\) of increasing-row and decreasing-column times. Thus at most \(\binom nb^2\) combined profiles have this value of \(b\). For \(b=0\) there is just the zero matrix. For all \(t\ge1\) this yields
+\begin{equation}\label{eq:ballsum}
+ \frac{B_q(n,t)}{q^{2t}}\le q^{-2t}+\sum_{b=1}^n\binom nb^2 q^{-b}.
+\end{equation}
+If \(q\ge2n^2\), use \(\binom nb\le n^b/b!\), \(q^{-2t}\le1/4\) and \((b!)^2\ge2^{b-1}\) for \(b\ge1\). The right-hand side is at most \(1/4+\sum_{b\ge1}2^{-b}/2^{b-1}=11/12\). This proves~\eqref{eq:ballbound}, without an asymptotic assumption or restriction on the radius.
+
+Now consider any code \(\mathcal C\) of at least two matrices with minimum distance \(\delta\ge3\), and set \(t=\lfloor(\delta-1)/2\rfloor\). Since \(\delta\le D\), we have \(2t<\delta\le D\le N\). Choose integers \(\ell_i\in[0,n-i+1]\) with \(\sum_i\ell_i=2t\), and puncture the first \(\ell_i\) allowed entries of each row \(i\) (from column \(i\) onwards). If two words have equal punctured matrices, in the \(k\)-th cut block of their difference only the rows \(i\) with \(i\le k<i+\ell_i\) can be nonzero. Its rank is at most the number of those rows. Summing over \(k\) counts the lengths \(\sum_i\ell_i\), so the difference has weight at most \(2t\), smaller than \(\delta\). The puncturing map is therefore injective on the code and
+\begin{equation}\label{eq:puncture}
+ |\mathcal C|\le q^{N-2t}.
+\end{equation}
+This elementary injectivity argument is in the spirit of the stronger linear Singleton-type projections of~\cite[Proposition 3.2 and Theorem 3.3]{ANZ}; it does not depend on linearity.
+
+Because the distance is translation invariant, perfection would give \(|\mathcal C|B_q(n,t)=q^N\), contrary to~\eqref{eq:ballbound} and~\eqref{eq:puncture}. At \(\delta=2\), the packing radius is zero and perfection forces the whole space, whose minimum distance is one. The only perfect cases left are the trivial one-word code with a ball covering the space, or the whole space at radius zero. This proves Theorem~\ref{th:perfect}.
+
+\section{Verification and scope}
+
+The row-space proof and its geometric counterpart use the same local parameters; minimizing the number of rises gives the degree, while the finer combined profiles give the uniform estimate.
+
+The supplementary code checks all 113,456 matrices for eleven pairs \((q,n)\), including the field of order four, compares both counting recursions, and tests the degree and finite-field bound through \(n=10\). The proof is independent of these finite checks.
+
+The formula with all intermediate ranks is already a specialization of~\cite{FS}. Our remaining results concern the particular weight of Definition~\ref{def:metric}: its sharp degree and low-weight locus dimension, exact linear-code dimension over algebraically closed fields, and sufficient uniform nonlinear perfect-code obstruction. No small-field classification or finite-field attainment of the algebraically closed dimension formula is claimed.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{Haglund}
+J. Haglund,
+\href{https://arxiv.org/abs/math/9706219}{\(q\)-rook polynomials and matrices over finite fields},
+\emph{Adv. Appl. Math.} \textbf{20} (1998), 450--487.
+
+\bibitem{Roth}
+R. M. Roth,
+\href{https://doi.org/10.1109/18.75248}{Maximum-rank array codes and their application to crisscross error correction},
+\emph{IEEE Trans. Inform. Theory} \textbf{37} (1991), 328--336.
+
+\bibitem{CFR1}
+G. Cerulli Irelli, E. Feigin, and M. Reineke,
+\href{https://doi.org/10.2140/ant.2012.6.165}{Quiver Grassmannians and degenerate flag varieties},
+\emph{Algebra Number Theory} \textbf{6} (2012), 165--194.
+
+\bibitem{LM}
+J. B. Lewis and A. H. Morales,
+\href{https://doi.org/10.1080/10586458.2018.1470045}{Rook theory of the finite general linear group},
+\emph{Exp. Math.}, DOI: 10.1080/10586458.2018.1470045. \href{https://arxiv.org/abs/1707.08192v2}{Author version}.
+
+\bibitem{GLR}
+H. Gluesing-Luerssen and A. Ravagnani,
+\href{https://doi.org/10.1016/j.ejc.2020.103120}{Partitions of matrix spaces with an application to \(q\)-rook polynomials},
+\emph{European J. Combin.} \textbf{89} (2020), 103120.
+
+\bibitem{FN}
+G. Fourier and G. Nebe,
+\href{https://doi.org/10.3934/amc.2021027}{Degenerate flag varieties in network coding},
+\emph{Adv. Math. Commun.} \textbf{17} (2023), 888--899.
+
+\bibitem{ANP1}
+C. Alonso-Gonz\'alez and M. \'A. Navarro-P\'erez,
+\href{https://arxiv.org/abs/2111.15388v1}{A combinatorial approach to flag codes},
+arXiv:2111.15388v1 (2021).
+
+\bibitem{ANZ}
+G. N. Alfarano, A. Neri, and F. Zullo,
+\href{https://doi.org/10.1016/j.jcta.2024.105908}{Maximum flag-rank distance codes},
+\emph{J. Combin. Theory Ser. A} \textbf{207} (2024), 105908.
+\href{https://pure.tue.nl/ws/portalfiles/portal/349716549/1-s2.0-S0097316524000475-main.pdf}{Full published text}.
+
+\bibitem{FS}
+J. D. Farley and M. K. Srinivasan,
+\href{https://doi.org/10.1016/j.ejc.2025.104173}{Subspaces, subsets, and Motzkin paths},
+\emph{European J. Combin.} \textbf{128} (2025), 104173.
+\href{https://arxiv.org/abs/2407.06559v1}{Author version}.
+
+\bibitem{ANP2}
+C. Alonso-Gonz\'alez and M. \'A. Navarro-P\'erez,
+\href{https://doi.org/10.1007/s11786-026-00630-y}{Motzkin paths associated with flag codes},
+\emph{Math. Comput. Sci.} \textbf{20} (2026), 13.
+
+\bibitem{AMZ}
+G. N. Alfarano, U. Mushrraf, and F. Zullo,
+\href{https://arxiv.org/abs/2606.12934v1}{On perfect flag-rank metric codes},
+arXiv:2606.12934v1 (2026).
+
+\bibitem{conference}
+G. N. Alfarano, U. Mushrraf, and F. Zullo,
+\href{https://drive.google.com/file/d/1IzMKrOjFdEGRXPB1CLTbZKc33DoFvJev/view?usp=sharing}{Perfect codes in the flag-rank metric},
+abstract for the UMI Crittografia e Codici meeting, 30 October 2026.
+\href{https://sites.google.com/view/crittografiaecodici/convegno-2026}{Conference programme}.
+
+\bibitem{CFR2}
+G. Cerulli Irelli, E. Feigin, and M. Reineke,
+\href{https://arxiv.org/abs/2611.26185v1}{Euler up-down numbers and quiver representations},
+arXiv:2611.26185v1 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Bounded-degree approximate Gram completion and local Euclidean dimension reduction}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={Bounded-degree approximate Gram completion and local Euclidean dimension reduction},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Jain and Tu asked whether every finite bounded-aspect Euclidean metric admits a Euclidean embedding preserving the distances on an arbitrary bounded-degree graph to within a prescribed distortion, with dimension independent of the number of points. We answer their Question 3.8 affirmatively: for maximum degree $\Delta$, aspect ratio at most $\Phi$, and $0<\varepsilon\le1$, dimension $\lceil(2+4\Phi^2/\varepsilon)(\Delta+1)\rceil$ suffices for distortion $1+\varepsilon$. More generally, feasible unit-diagonal partial Gram data supported on a graph of maximum degree $\Delta$ admit an approximate Gram realization in dimension $m>2(\Delta+1)$ with uniform absolute error at most $(\Delta+1)/(m-2(\Delta+1))$ on the specified entries. We adapt the projected second-variation method of Liu, Ma and Zhang to a nonlinear even-power loss of arbitrary prescribed correlations. The argument gives a single approximate Gram realization, rather than a linear optimization gap. We also obtain a bound when only the specified edge lengths have bounded aspect ratio, and a deterministic arithmetic construction given an explicit feasible Gram witness. Combined with earlier rank bounds and lower constructions, the result determines the joint dimension--precision order in a fixed bounded-degree and bounded-aspect range.
+\end{abstract}
+\noindent\textbf{Keywords:} local metric embeddings, dimension reduction, Gram completion, bounded-degree graphs, semidefinite programming.
+
+\section{Introduction}
+
+The Johnson--Lindenstrauss lemma \cite{jl} reduces the dimension of a finite Euclidean metric while approximately preserving all distances. If only a specified subset of the pairwise distances needs to be preserved, it is natural to ask whether a smaller dimension suffices. Schechtman and Shraibman \cite[Sections 1 and 5]{ss} studied local dimension reduction with constraints given by a graph, including lower bounds for graphs of bounded degree. Bartal, Recht and Schulman \cite[Theorem 3.1]{brs} obtained dimension bounds independent of cardinality when the prescribed distances are to points in suitable metric core neighborhoods. Their choice of constrained pairs depends on the metric. In this note we allow an arbitrary constraint graph of bounded degree.
+
+\begin{definition}\label{def:local}
+Let $(X,d)$ be a finite metric space and $G=(X,E)$ a simple graph. A map $f:X\to\R^m$ is a \emph{$G$-local embedding of distortion at most $D$} if there is $s>0$ such that
+\[
+ s d(i,j)\le\|f(i)-f(j)\|\le Ds d(i,j)
+ \qquad(ij\in E).
+\]
+There are no restrictions on the images of nonadjacent pairs, in particular no requirement of injectivity on $X$. For an edgeless graph the distortion is taken to be one. If $|X|\ge2$, its \emph{aspect ratio} is the largest distance divided by the smallest distance between distinct points.
+\end{definition}
+
+This is the graphically local notion of Jain and Tu \cite[(1.1)]{jt}. Their Question 3.8 asks whether, for every $\varepsilon>0$, degree bound $\Delta$ and aspect bound $\Phi$, every Euclidean metric has a graphically local embedding into a dimension depending only on those three parameters. The same question appears in the earlier author preprint \cite[p.~8, Question (2)]{jtearly} and in Tu's dissertation \cite[Chapter 2, Section 3, Open Problem (2)]{tu}. Jain and Tu gave dimension lower bounds for local Euclidean embeddings whose source aspect can grow with the number of points. The fixed-aspect case remained separate. The earlier OpenCombGeo work \cite[Theorem 1]{highprec} shows that even at a fixed absolute aspect bound, local Euclidean dimension may grow as the required precision increases. Another work \cite{aspect} concerns supremum-norm targets rather than the Euclidean target in Question 3.8.
+
+We approach the question through partial correlation data. The graph theoretic parameter of exact Gram dimension is classical \cite[Definition 1]{lv}. Its extreme partial correlation counterpart \cite[Definitions 1.1 and 1.2]{elv} distinguishes convex optimization over low-rank data from realization by a single low-rank matrix. Entrywise approximate positive semidefinite completion is likewise an established problem; Chawin and Haviv \cite[Definition 1 and Theorems 2 and 3]{ch} prove hardness results for arbitrary prescribed patterns without a supplied feasible witness. Here the number of specified off-diagonal entries in each row is bounded.
+
+\begin{definition}\label{def:gram}
+For a finite simple graph $G=(V,E)$, partial unit \emph{Gram data} consist of prescribed real numbers $a_{ij}$ on $E$ and diagonal entries one. The data are feasible if there exist unit vectors $u_i$ in some real Euclidean space such that $\langle u_i,u_j\rangle=a_{ij}$ on $E$. Equivalently, the partially specified matrix has a positive semidefinite completion. For $\tau>0$ an approximate realization in $\R^m$ is a family of unit vectors $v_i$ such that
+\[
+ |\langle v_i,v_j\rangle-a_{ij}|\le\tau
+ \qquad(ij\in E).
+\]
+In particular the diagonal is preserved exactly.
+\end{definition}
+
+\begin{theorem}\label{th:gram}
+Let $G$ have maximum degree $\Delta$, and put $k=\Delta+1$. If $m>2k$ is an integer, every feasible set of partial unit Gram data admits an approximate realization in $\R^m$ with error at most
+\begin{equation}\label{eq:delta}
+ \delta=\frac{k}{m-2k}.
+\end{equation}
+In particular, for $0<\tau\le1$, dimension $\lceil(2+1/\tau)k\rceil$ suffices.
+More generally, suppose that a partially specified real symmetric matrix has a positive semidefinite completion, with prescribed diagonal $b_i\ge0$ and edge entries $a_{ij}$. There is a positive semidefinite matrix of rank at most $m$ with the same diagonal and absolute errors at most $\delta\sqrt{b_i b_j}$ in the prescribed edge entries.
+\end{theorem}
+
+\begin{theorem}\label{th:local}
+Let $X$ be a finite Euclidean metric space of aspect ratio at most $\Phi\ge1$, and $G$ a simple graph on $X$ of maximum degree $\Delta$. For $0<\varepsilon\le1$ there is a $G$-local Euclidean embedding of distortion at most $1+\varepsilon$ in dimension
+\begin{equation}\label{eq:localdim}
+ m\le\left\lceil(2+4\Phi^2/\varepsilon)(\Delta+1)\right\rceil .
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{th:local} answers Question 3.8 of \cite{jt} affirmatively. For $\varepsilon>1$ one may apply the theorem with $\varepsilon=1$. The argument in fact gives a map which is noncontracting on the constrained pairs after a common rescaling.
+
+\begin{theorem}\label{th:edge}
+Let $(x_i)_{i\in V}$ be a finite indexed Euclidean point family, and suppose that the lengths on the edges of a graph $G=(V,E)$ lie in $[1,\Phi]$ with $\Phi\ge1$. There is no assumption on distances between nonadjacent points. For $0<\varepsilon\le1$ there is a map with $G$-local distortion at most $1+\varepsilon$ in dimension
+\begin{equation}\label{eq:edgedim}
+ m\le\left\lceil(2+8\Phi^2/\varepsilon^2)(\Delta+1)\right\rceil ,
+\end{equation}
+where $\Delta$ is the maximum degree.
+\end{theorem}
+
+Here the local distortion inequalities are interpreted for the indexed family, with $d(i,j)=\|x_i-x_j\|$ on edges, so coincident nonadjacent positions are allowed. The map can be taken to have images on a sphere before common rescaling.
+
+\begin{corollary}\label{cor:sharp}
+For fixed degree allowance $\Delta\ge19$ and fixed aspect allowance $\Phi$ sufficiently large, the worst-case minimum dimension of a $G$-local Euclidean embedding of distortion $1+\varepsilon$, among $n$-point Euclidean metrics of aspect ratio at most $\Phi$ and graphs of maximum degree at most $\Delta$, is
+\begin{equation}\label{eq:order}
+ \Theta_{\Delta,\Phi}\bigl(\min\{\sqrt n,\varepsilon^{-1}\}\bigr)
+\end{equation}
+for all sufficiently large $n$ and $0<\varepsilon\le\varepsilon_0$, where $\varepsilon_0>0$ is an absolute constant.
+\end{corollary}
+
+The lower bound in Corollary~\ref{cor:sharp} comes from \cite{highprec}; the other ingredients are Theorem~\ref{th:local} and the classical exact rank bound of Barvinok \cite[Corollary 1.4]{barv}. The high-precision dependence for maximum degree three is not settled by these results.
+
+\begin{theorem}\label{th:algorithm}
+Suppose that an explicit feasible unit Gram witness $u_i\in\R^D$ for partial data on an $n$-vertex graph of maximum degree $\Delta$ is given. For $0<\tau\le1$, a deterministic algorithm constructs unit vectors in dimension
+\[
+ m=\left\lceil(2+4/\tau)(\Delta+1)\right\rceil
+\]
+with absolute error strictly less than $\tau$ on every specified edge. For fixed $\Delta,\tau$, the number of real arithmetic operations, comparisons and positive square roots is polynomial in $n,D$.
+\end{theorem}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.83\linewidth]{figure-1.pdf}
+ \caption{The sufficient uniform correlation-error bound in Theorem~\ref{th:gram} as a function of $m/k$, where $k=\Delta+1$ (relevant for integer $m>2k$). This is an upper guarantee, not an optimal-error curve.}
+ \label{fig:bound}
+\end{figure}
+
+\paragraph{Relation to the projected second-variation method.}
+Low-rank Gram factorization is standard in semidefinite optimization, including the method of Burer and Monteiro \cite{bm}. Montanari \cite{mont} and Mei, Misiakiewicz, Montanari and Oliveira \cite[Section 3.2, equation (21), and Section 5.5]{mmmo} use projected variations involving a target Gram witness to derive approximate linear-objective guarantees. The closest precedent is Liu, Ma and Zhang \cite{lmz}, posted 24 December 2026. Their Section 3.1, equation (7), projects a shared Gaussian variation onto the orthogonal complement of the current row and its active neighboring rows. Their Lemmas 3.1 and 3.2, equations (8) and (9), give the individual vanishing first variations of active edges and the exact projected trace covariance. In particular, the neighborhood projection, its degree-controlled codimension, and the annihilation of first derivatives are prior techniques.
+
+Their Lemma 3.3 uses intervals containing zero to ensure feasibility of the covariance construction. Their Theorems 3.4 and 3.5 and Corollary 3.6 bound the linear objective gap for an existing second-order Karush--Kuhn--Tucker (KKT) pair; existence of such a pair is not assumed to be automatic (Section 2). The intervals in a uniform approximation problem with arbitrary nonzero targets need not contain zero. Nor does a linear objective guarantee by itself produce a single uniformly approximating Gram realization. Here we use their neighborhood-orthogonal directions for a nonlinear loss, imposing no hard boxes or feasibility requirements on the initial low-dimensional configuration. Since these directions annihilate all first derivatives of constrained correlations, the square term in the nonlinear chain rule vanishes. An even-power loss, a signed second-variation estimate, and H\"older's inequality then give uniform entrywise approximation by a single Gram matrix.
+
+\section{Projected variations and uniform feasibility}
+
+Write $V=\{1,\ldots,n\}$. In the proof of Theorem~\ref{th:gram} we may assume that $E$ is nonempty; otherwise a common unit vector suffices. Choose a feasible witness $u_i\in\R^D$ of unit vectors. For an integer $p\ge1$ and a tuple $v=(v_i)_{i\in V}$ of unit vectors in $\R^m$, consider the loss
+\begin{equation}\label{eq:loss}
+ F_p(v)=\sum_{ij\in E}\left(\frac{c_{ij}-a_{ij}}{2}\right)^{2p},
+ \qquad c_{ij}=\langle v_i,v_j\rangle .
+\end{equation}
+All sums over edges count unordered pairs once. Put $e_{ij}=c_{ij}-a_{ij}$, $r_{ij}=|e_{ij}|$ and $g_{ij}=p(e_{ij}/2)^{2p-1}$. Thus $|e_{ij}|\le2$ and $g_{ij}e_{ij}=|g_{ij}|r_{ij}$.
+
+For each vertex define
+\[
+ L_i=\operatorname{span}\bigl(\{v_i\}\cup\{v_j:ij\in E\}\bigr).
+\]
+Let $Q_i$ be the orthogonal projection onto $L_i$, and let $P_i=I_m-Q_i$, where $I_m$ is the $m\times m$ identity matrix. Write $q_i=\tr Q_i\le k$. This is the neighborhood projection of \cite[Section 3.1]{lmz}, here applied to every specified edge. We do not require the neighboring vectors to be linearly independent.
+
+For $w_i$ in the image of $P_i$, the curve
+\begin{equation}\label{eq:curve}
+ v_i(t)=\frac{v_i+t w_i}{\sqrt{1+t^2\|w_i\|^2}}
+\end{equation}
+remains on the unit sphere for every real $t$. At $t=0$, its first and second derivatives are $w_i$ and $-\|w_i\|^2v_i$. The derivative of the correlation $c_{ij}(t)=\langle v_i(t),v_j(t)\rangle$ is zero there, since $\langle w_i,v_j\rangle=\langle v_i,w_j\rangle=0$ on $E$. Its second derivative equals
+\[
+ c''_{ij}(0)
+ =2\langle w_i,w_j\rangle
+   -c_{ij}(\|w_i\|^2+\|w_j\|^2).
+\]
+In the second derivative of $F_p$ the terms involving $(c'_{ij}(0))^2$ therefore vanish. Denote by $H_v(w)$ the second derivative of $F_p$ along the curve at zero. Then
+\begin{equation}\label{eq:hessian}
+ H_v(w)=\sum_{ij\in E}g_{ij}\bigl[
+ 2\langle w_i,w_j\rangle-c_{ij}(\|w_i\|^2+\|w_j\|^2)\bigr].
+\end{equation}
+
+Take the standard coordinate basis $(e_t)_{t=1}^m$ of $\R^m$ and the finite family of directions
+\[
+ w_i^{st}=(u_i)_s P_i e_t,\qquad
+ 1\le s\le D,\quad 1\le t\le m.
+\]
+To distinguish the basis vectors $e_t$ from the scalar correlation errors we always attach two vertex indices to an error. Summing these directions' products gives
+\begin{equation}\label{eq:cov}
+ \begin{aligned}
+ \frac1m\sum_{s,t}\langle w_i^{st},w_j^{st}\rangle
+ &=a_{ij}\frac{\tr(P_iP_j)}m &&(ij\in E),\\
+ \frac1m\sum_{s,t}\|w_i^{st}\|^2&=\frac{\tr P_i}m.
+ \end{aligned}
+\end{equation}
+Indeed, the sum over $s$ gives the inner products of the unit witness, and the sum over $t$ gives the traces of the products of the symmetric projections. These are deterministic versions of the projected witness covariance identities in \cite[Section 3.2]{mmmo} and \cite[Lemma 3.2]{lmz}, the latter with row-dependent normalization.
+
+Put
+\[
+ T_{ij}=\frac{\tr(P_iP_j)}m,\qquad
+ B_{ij}=\frac{\tr P_i+\tr P_j-2\tr(P_iP_j)}m.
+\]
+The trace of a product of two orthogonal projections is nonnegative and at most the smaller of their ranks: using orthonormal bases for their images, it is the sum of the squares of all cross inner products. Since $P_i=I_m-Q_i$, it follows that
+\begin{equation}\label{eq:tracebounds}
+ \begin{aligned}
+ T_{ij}
+ &=1-\frac{q_i+q_j-\tr(Q_iQ_j)}m
+ \ge 1-\frac{2k}{m}=:T_0>0,\\
+ 0\le B_{ij}
+ &=\frac{q_i+q_j-2\tr(Q_iQ_j)}m
+ \le\frac{2k}{m}.
+ \end{aligned}
+\end{equation}
+For an array $w=(w_i)_{i\in V}$, write $\|w\|_F^2=\sum_i\|w_i\|^2$.
+
+\begin{lemma}\label{lem:second}
+At every tuple $v$ of unit vectors, the finite directions above satisfy
+\begin{equation}\label{eq:secondbound}
+ \frac1m\sum_{s,t}H_v(w^{st})
+ \le -2T_0\sum_{ij\in E}|g_{ij}|(r_{ij}-\delta),
+\end{equation}
+with $\delta$ as in \eqref{eq:delta}. Also
+\begin{equation}\label{eq:normbound}
+ \frac1m\sum_{s,t}\|w^{st}\|_F^2\le n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substituting \eqref{eq:cov} into \eqref{eq:hessian}, the left-hand side of \eqref{eq:secondbound} equals
+\[
+ \sum_{ij\in E} g_{ij}\bigl[
+ 2a_{ij}T_{ij}-c_{ij}(2T_{ij}+B_{ij})\bigr]
+ =\sum_{ij\in E}g_{ij}(-2T_{ij}e_{ij}-B_{ij}c_{ij}).
+\]
+In this expression $g_{ij}e_{ij}=|g_{ij}|r_{ij}$ and $|c_{ij}|\le1$. By \eqref{eq:tracebounds}, the sum is at most
+\[
+ -2T_0\sum_{ij\in E}|g_{ij}|r_{ij}
+ +\frac{2k}{m}\sum_{ij\in E}|g_{ij}|,
+\]
+which equals the right-hand side of \eqref{eq:secondbound}, since $T_0\delta=k/m$. Equation \eqref{eq:normbound} follows by summing the second identity in \eqref{eq:cov} over the vertices, because $\tr P_i\le m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gram}]
+For each $p$ choose a global minimizer $v^{(p)}$ of the continuous function $F_p$ on the compact product $(S^{m-1})^n$, where $S^{m-1}$ denotes the Euclidean unit sphere in $\R^m$. At a minimizing tuple, $H_v(w)\ge0$ along each curve \eqref{eq:curve}. Lemma~\ref{lem:second} implies that $\sum |g_{ij}|(r_{ij}-\delta)\le0$. Substituting $|g_{ij}|=p(r_{ij}/2)^{2p-1}$ yields
+\begin{equation}\label{eq:powerineq}
+ \sum_{ij\in E} r_{ij}^{2p}\le\delta\sum_{ij\in E}r_{ij}^{2p-1}.
+\end{equation}
+Put $M=|E|$. H\"older's inequality gives
+\[
+ \sum_{ij\in E} r_{ij}^{2p-1}
+ \le M^{1/(2p)}
+       \left(\sum_{ij\in E}r_{ij}^{2p}\right)^{(2p-1)/(2p)}.
+\]
+If all errors vanish, the desired bound is immediate. Otherwise \eqref{eq:powerineq} gives
+\begin{equation}\label{eq:powernorm}
+ \max_{ij\in E}r_{ij}
+ \le \left(\sum_{ij\in E}r_{ij}^{2p}\right)^{1/(2p)}
+ \le\delta M^{1/(2p)}.
+\end{equation}
+The sequence of minimizing tuples for $p=1,2,\ldots$ has a convergent subsequence in the compact product of spheres. As $p$ tends to infinity along that subsequence, $M^{1/(2p)}$ tends to one, and by continuity the limiting tuple has error at most $\delta$ on every specified edge. The choice $m=\lceil(2+1/\tau)k\rceil$ gives $\delta\le\tau$.
+
+For the general positive semidefinite data with prescribed diagonal $b_i\ge0$, let $x_i$ be any realizing Gram vectors, so that $\|x_i\|^2=b_i$. A zero diagonal entry forces the corresponding vector and hence all its incident prescribed correlations to be zero. Remove such indices, normalize the remaining vectors to unit length, and apply the result just proved to the induced graph, whose maximum degree does not increase. Multiplying the resulting vectors by $\sqrt{b_i}$ and restoring zero vectors gives the claimed rank and edge error bounds, with the original diagonal. If every diagonal entry is zero, the zero matrix suffices.
+\end{proof}
+
+The proof of uniform feasibility uses compact minimization of a soft loss, not an assumption that the hard target boxes admit a low-rank feasible KKT pair. It gives a single Gram matrix satisfying all the approximate edge constraints. There is no assertion of an exact rank bound independent of cardinality at zero error.
+
+\section{Local Euclidean dimension}
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+An edgeless graph, and in particular a singleton, is immediate. Otherwise, by a similarity, assume that all distances between distinct points lie in $[1,\Phi]$. Translate the source by one of its points. We may work in the finite-dimensional affine span of the source. Write the translated points as $x_i$ and let $R_i=\|x_i\|\le\Phi$. For $R_i>0$ write $u_i=x_i/R_i$.
+
+Apply Theorem~\ref{th:gram} to the unit Gram data on the subgraph induced by these indices, with $\tau=\varepsilon/(4\Phi^2)$. Let $v_i$ be the resulting unit vectors and define $f(i)=R_i v_i$ when $R_i>0$ and $f(i)=0$ otherwise. On edges with a zero endpoint norm the distance is preserved exactly. On any other edge $ij$, put $d=\|x_i-x_j\|$ and $d'=\|f(i)-f(j)\|$. Then
+\[
+ \bigl|(d')^2-d^2\bigr|
+ =2R_iR_j|\langle v_i,v_j\rangle-\langle u_i,u_j\rangle|
+ \le 2\Phi^2\tau=\varepsilon/2 .
+\]
+Since $d\ge1$, this yields
+\begin{equation}\label{eq:ratio}
+ (1-\varepsilon/2)d^2\le(d')^2\le(1+\varepsilon/2)d^2 .
+\end{equation}
+For $0<\varepsilon\le1$ we have
+\[
+ (1+\varepsilon)^2(1-\varepsilon/2)-(1+\varepsilon/2)
+ =\varepsilon-\varepsilon^3/2>0,
+\]
+so the ratio of the upper and lower distance factors is less than $1+\varepsilon$. Rescaling by $(1-\varepsilon/2)^{-1/2}$ makes the map noncontracting on the edges. The dimension in \eqref{eq:localdim} follows from the choice of $\tau$.
+\end{proof}
+
+The same argument also works for a finite set in a real Hilbert space, since its affine span is finite dimensional.
+
+\begin{proof}[Proof of Theorem~\ref{th:edge}]
+Set $R^2=\Phi^2/\varepsilon$. By Schoenberg's Gaussian positive-definite kernel \cite{scho}, the matrix
+\[
+ a_{ij}=\exp(-\|x_i-x_j\|^2/(2R^2))
+\]
+on all pairs is positive semidefinite and has diagonal one. To see this directly, write its entries as the product of the positive diagonal factors $\exp(-\|x_i\|^2/(2R^2))$, $\exp(-\|x_j\|^2/(2R^2))$ and $\exp(\langle x_i,x_j\rangle/R^2)$. The matrix of the last factors is positive semidefinite by its power series: each integer entrywise power of the Gram matrix is positive semidefinite by the Schur product theorem, and the series converges. Positive diagonal conjugation preserves this property.
+
+On an edge of original length $d\in[1,\Phi]$, put $z=d^2/(2R^2)\le\varepsilon/2$. Integrating $1-z\le e^{-z}\le1$ gives $z-z^2/2\le1-e^{-z}\le z$ for $z\ge0$. Thus the squared distance associated with the spherical Gram data satisfies
+\[
+ (1-\varepsilon/4)d^2
+ \le 2R^2(1-a_{ij})\le d^2 .
+\]
+Apply Theorem~\ref{th:gram} to the unit data on $G$ with $\tau=\varepsilon/(8R^2)$ and put $f(i)=Rv_i$ using the resulting unit vectors. The squared distance of these images differs from $2R^2(1-a_{ij})$ by at most $2R^2\tau=\varepsilon/4\le(\varepsilon/4)d^2$. Therefore
+\[
+ (1-\varepsilon/2)d^2
+ \le \|f(i)-f(j)\|^2\le(1+\varepsilon/4)d^2.
+\]
+Apply the same scaling argument as in \eqref{eq:ratio}. The chosen tolerance gives dimension \eqref{eq:edgedim}. Only the edge lengths have been used in these estimates.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sharp}]
+For $M\ge1$, Barvinok's rank-reduction theorem \cite[Corollary 1.4]{barv} realizes the exact distances of an arbitrary realizable weighted graph of $M$ edges in dimension at most $\lfloor(\sqrt{8M+1}-1)/2\rfloor$. For $M\le\Delta n/2$, this is at most $\sqrt{\Delta n}$. Taking the better of this classical bound and \eqref{eq:localdim} gives an upper bound of order $\min\{\sqrt n,\varepsilon^{-1}\}$ for fixed $\Delta,\Phi$. The classical Johnson--Lindenstrauss bound also gives the independent upper estimate $O(\varepsilon^{-2}\log n)$.
+
+Theorem 1 of \cite{highprec} supplies an absolute aspect allowance $A$ and degree-nineteen examples, for every sufficiently large $n$, with a dimension lower bound of order $\min\{\sqrt n,\varepsilon^{-1}\}$ for $0<\varepsilon\le\varepsilon_0$. A local map of distortion $1+\varepsilon$ can be rescaled to the noncontracting form in that theorem. The same examples are permitted whenever $\Delta\ge19$ and $\Phi\ge A$. This proves \eqref{eq:order}.
+\end{proof}
+
+The degree-three examples in \cite{highprec} give only a lower bound of order $\min\{\sqrt n,\varepsilon^{-1/2}\}$; the discrepancy with the new upper estimate remains open. Nor do we determine the optimal dependence on the degree or the aspect allowance, or on $\varepsilon$ in the edge-only version.
+
+\section{A deterministic construction with an explicit witness}
+
+We prove Theorem~\ref{th:algorithm} by using the finite directions of Section 2 to decrease the nonlinear loss whenever a large edge error remains. No semidefinite optimization subroutine is required.
+
+Assume $M=|E|\ge1$, and set $k=\Delta+1$, $m=\lceil(2+4/\tau)k\rceil$. Then $\delta\le\tau/4$ and $T_0\ge2/3$. Choose the least positive integer $p$ with $4^p\ge M$, so that $M^{1/(2p)}\le2$. Consider any tuple $v$ of unit vectors. If its maximum edge error is at least $\tau$, put $S=\sum_{ij\in E}r_{ij}^{2p}$; thus $S^{1/(2p)}\ge\tau$. H\"older's inequality yields
+\[
+ \begin{aligned}
+ \sum_{ij\in E} r_{ij}^{2p}-\delta\sum_{ij\in E}r_{ij}^{2p-1}
+ &\ge S\left(1-\frac{\delta M^{1/(2p)}}{S^{1/(2p)}}\right)
+ \ge \frac{S}{2}.
+ \end{aligned}
+\]
+Multiplying by $p/2^{2p-1}$ gives $\sum_{ij\in E}|g_{ij}|(r_{ij}-\delta)\ge p(\tau/2)^{2p}$. Hence, by Lemma~\ref{lem:second},
+\[
+ \frac1m\sum_{s,t}H_v(w^{st})\le -p(\tau/2)^{2p}.
+\]
+Together with \eqref{eq:normbound} this proves that some nonzero direction in the finite family satisfies
+\begin{equation}\label{eq:kappa}
+ \frac{H_v(w)}{\|w\|_F^2}\le-\kappa,\qquad
+ \kappa=\frac{p(\tau/2)^{2p}}{n}>0.
+\end{equation}
+Otherwise summing the strict reverse inequality over nonzero directions, and using order reversal for multiplication by $-\kappa$, would contradict the preceding upper bound. Normalize the chosen direction to $\|w\|_F=1$. It remains in the required projections, so along \eqref{eq:curve} we have $F'_p(0)=0$ and $F''_p(0)\le-\kappa$. The direction is found deterministically by computing the projections by orthogonalization and evaluating \eqref{eq:hessian} for the finite family, skipping zero directions.
+
+We next bound the third derivative of the loss along this curve uniformly in $t$. Write $a_i=\|w_i\|$, so $\sum_i a_i^2=1$. For $a_i>0$, the curve can be expressed as
+\[
+ v_i(t)=v_i\cos\theta_i(t)+(w_i/a_i)\sin\theta_i(t),
+ \qquad \theta_i(t)=\arctan(ta_i).
+\]
+We use this representation only for derivative estimates; the actual computation uses the square-root expression \eqref{eq:curve}. When $a_i=0$ the vector is constant. Differentiating the angle function gives, with $z=ta_i$,
+\[
+ |\theta_i'|\le a_i,\qquad
+ |\theta_i''|=\frac{2a_i^2|z|}{(1+z^2)^2}\le2a_i^2,\qquad
+ |\theta_i'''|=\frac{2a_i^3|1-3z^2|}{(1+z^2)^3}\le6a_i^3.
+\]
+For the last inequality use $|1-3z^2|\le3(1+z^2)$. The circle parameterization and the chain rule imply
+\[
+ \|v_i'\|\le a_i,\qquad
+ \|v_i''\|\le3a_i^2,\qquad
+ \|v_i'''\|\le13a_i^3 .
+\]
+Indeed the respective bounds arise from $|\theta_i'|$, $|\theta_i''|+|\theta_i'|^2$, and $|\theta_i'''|+3|\theta_i''\theta_i'|+|\theta_i'|^3$. For any edge the product derivatives therefore give
+\[
+ \begin{aligned}
+ |c'_{ij}|&\le a_i+a_j\le\sqrt2,\\
+ |c''_{ij}|&\le3(a_i^2+a_j^2)+2a_i a_j\le4,\\
+ |c'''_{ij}|&\le13(a_i^3+a_j^3)
+                 +9(a_i^2a_j+a_i a_j^2)\le22.
+ \end{aligned}
+\]
+Here we used $a_i^2+a_j^2\le1$, $0\le a_i,a_j\le1$. On $[-2,2]$, the function $h(e)=(e/2)^{2p}$ has derivative bounds $|h'|\le p$, $|h''|\le p^2$ and $|h'''|\le p^3$, with third derivative zero if $p=1$. By the chain rule each summand of $F_p$ has third derivative bounded in absolute value by
+\[
+ 2\sqrt2\,p^3+12\sqrt2\,p^2+22p<64p^3.
+\]
+Thus $|F'''_p(t)|\le H:=64Mp^3$ for all real $t$ along the normalized curve.
+
+Take the fixed positive step $t=\kappa/H$. Taylor's theorem with the third derivative bound gives
+\begin{equation}\label{eq:decrease}
+ F_p(v(t))\le F_p(v)-\frac{\kappa t^2}{2}+\frac{Ht^3}{6}
+ = F_p(v)-\frac{\kappa^3}{3H^2}.
+\end{equation}
+The iteration may start with all $v_i$ equal to the first coordinate vector. Whenever the largest error is at least $\tau$, compute the finite family of directions, choose one as in \eqref{eq:kappa}, normalize it and apply the step above. Because $0\le F_p\le M$, there can be at most $\lfloor3MH^2/\kappa^3\rfloor$ such decreases. Termination therefore occurs with largest edge error strictly below $\tau$.
+
+For fixed $\tau,\Delta$, both $m$ and $k$ are bounded, and $p=O(\log(2+n))$. The inverse curvature bound $\kappa^{-1}=n(2/\tau)^{2p}/p$ and $H$ are polynomially bounded in $n$ with exponents depending on $\tau$. The projections are obtained by exact orthogonalization on at most $k$ vectors, using ordinary arithmetic, comparisons and positive square roots. The algorithm evaluates at most $mD$ directions in each iteration, and each requires polynomially many operations in $n$ and $p$ to form the products, integer powers and norms. The update \eqref{eq:curve} uses only arithmetic and positive square roots. This proves the claimed polynomial bound in the stipulated real-arithmetic model. If the graph has no edges, the algorithm can return a common unit vector immediately.
+
+Applied to explicit bounded-aspect Euclidean source coordinates, the normalization in the proof of Theorem~\ref{th:local} provides the required witness and the construction has the same order of dimension as \eqref{eq:localdim}. The algorithm does not claim polynomial bit complexity, a practical running time, or recovery of an unknown feasible Gram witness from the partial matrix alone. It is a constructive application of the preceding nonlinear feasibility argument, not a general low-rank semidefinite optimization algorithm.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{jl}
+W. B. Johnson and J. Lindenstrauss, \href{https://doi.org/10.1090/conm/026/737400}{Extensions of Lipschitz mappings into a Hilbert space}, \emph{Contemp. Math.} \textbf{26} (1984), 189--206.
+\bibitem{ss}
+G. Schechtman and A. Shraibman, \href{https://doi.org/10.1007/s00454-008-9068-8}{Lower bounds for local versions of dimension reductions}, \emph{Discrete Comput. Geom.} \textbf{41} (2009), 273--283.
+\bibitem{brs}
+Y. Bartal, B. Recht and L. J. Schulman, \href{https://doi.org/10.1137/1.9781611973082.68}{Dimensionality reduction: beyond the Johnson--Lindenstrauss bound}, \emph{Proc. SODA} (2011), 868--887.
+\bibitem{jt}
+V. Jain and D. Tu, \href{https://arxiv.org/abs/2608.15779v1}{On graphically local versions of metric embeddings}, arXiv:2608.15779v1, 16 August 2026.
+\bibitem{jtearly}
+V. Jain and D. Tu, \href{https://duantu.github.io/PAPER_Lower_bounds_for_local_metric_embeddings.pdf}{On lower bounds for local versions of metric embeddings}, earlier author preprint, 2026.
+\bibitem{tu}
+D. Tu, \href{https://www.levreyzin.com/assets/pdf/Tu26_phd.pdf}{Resource-efficient methods for data analysis}, Ph.D. thesis, University of Illinois Chicago, 2026.
+\bibitem{highprec}
+Alexander Tolmachev, \href{https://opencombgeo.github.io/preprints/high-precision-subcubic-euclidean-dimension.pdf}{High-precision dimension bounds for bounded-aspect subcubic Euclidean graphs}. \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 27 December 2026.
+\bibitem{aspect}
+Alexander Tolmachev, \href{https://opencombgeo.github.io/preprints/graphically-local-aspect-obstruction.pdf}{Aspect ratio and dimension in graphically local embeddings}. \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 27 December 2026.
+\bibitem{lv}
+M. Laurent and A. Varvitsiotis, \href{https://doi.org/10.1007/s10107-013-0648-x}{A new graph parameter related to bounded rank positive semidefinite matrix completions}, \emph{Math. Program.} \textbf{145} (2014), 291--325.
+\bibitem{elv}
+M. E.-Nagy, M. Laurent and A. Varvitsiotis, \href{https://doi.org/10.1016/j.jctb.2014.02.011}{Forbidden minor characterizations for low-rank optimal solutions to semidefinite programs over the elliptope}, \emph{J. Combin. Theory Ser.~B} \textbf{108} (2014), 40--80.
+\bibitem{ch}
+D. Chawin and I. Haviv, \href{https://doi.org/10.4230/LIPIcs.MFCS.2025.37}{New hardness results for low-rank matrix completion}, \emph{LIPIcs MFCS} (2025), Article 37.
+\bibitem{bm}
+S. Burer and R. D. C. Monteiro, \href{https://doi.org/10.1007/s10107-002-0352-8}{A nonlinear programming algorithm for solving semidefinite programs via low-rank factorization}, \emph{Math. Program.} \textbf{95} (2003), 329--357.
+\bibitem{mont}
+A. Montanari, \href{https://arxiv.org/abs/1603.04064}{A Grothendieck-type inequality for local maxima}, arXiv:1603.04064, 2016.
+\bibitem{mmmo}
+S. Mei, T. Misiakiewicz, A. Montanari and R. I. Oliveira, \href{https://proceedings.mlr.press/v65/mei17a/mei17a.pdf}{Solving SDPs for synchronization and MaxCut problems via the Grothendieck inequality}, \emph{Proc. COLT}, PMLR \textbf{65} (2017), 1--40.
+\bibitem{lmz}
+Z. Liu, B. Ma and J. Zhang, \href{https://arxiv.org/abs/2612.40367v1}{The Grothendieck landscape for a class of SDPs}, arXiv:2612.40367v1, 24 December 2026.
+\bibitem{barv}
+A. Barvinok, \href{https://doi.org/10.1007/BF02574037}{Problems of distance geometry and convex properties of quadratic maps}, \emph{Discrete Comput. Geom.} \textbf{13} (1995), 189--202.
+\bibitem{scho}
+I. J. Schoenberg, \href{https://doi.org/10.1090/S0002-9947-1938-1501980-0}{Metric spaces and positive definite functions}, \emph{Trans. Amer. Math. Soc.} \textbf{44} (1938), 522--536.
+\end{thebibliography}
+\end{document}

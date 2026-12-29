@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Explicit lattice completions by a polyhedral\\rank-decrease algorithm}
+\author{Alexander Tolmachev}
+\date{29 December 2026}
+\hypersetup{pdftitle={Explicit lattice completions by a polyhedral rank-decrease algorithm},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Codenotti and Freyer asked for an explicit construction of a lattice completion of a nonsymmetric polytope. We give a terminating algorithm using only finite linear-polyhedral operations and arithmetic and comparisons in the ordered field of the input. In particular, rational vertices and a rational lattice basis give a rational completion. The construction is based on a more general theorem: inside a prescribed polytope, one can enlarge a full-dimensional polytope by single points until it is maximal among convex bodies whose difference body contains none of a finite set of forbidden vectors in its interior. The set of admissible extension points is represented exactly as a finite union of polytopes. At each step either a vertex of a fixed outer polytope is added or the dimension of a cone of separating directions decreases. The classical discrete Minkowski bound then gives a bound depending only on the dimension for the number of point additions in the lattice application. This is an iteration bound, not a computational-complexity bound.
+\end{abstract}
+\noindent\textbf{Keywords:} lattice diameter, complete convex body, difference body, polyhedral cone, geometry of numbers.
+
+\section{Introduction}
+
+A completion problem asks for an inclusion-maximal enlargement of a set subject to a prescribed diameter. In finite-dimensional normed spaces, constructive procedures for diametric completions have a long history. In particular, Moreno and Schneider \cite[Section 4, Lemma 4]{ms} gave a generalized B\"uckner construction by finitely many directional enlargements, with the number of directions depending only on the dimension. The analogous lattice problem measures lengths in primitive lattice directions instead of using a norm. This change leads naturally to exclusions in the interior of a difference body, rather than to a single fixed convex ball constraint.
+
+\begin{definition}\label{def:lattice}
+A convex body in $\R^d$ is a compact convex set with nonempty interior. A full-rank lattice is a set $\Lambda=A\Z^d$, where $A$ is a nonsingular real $d\times d$ matrix. A nonzero $z\in\Lambda$ is \emph{primitive} if it is not a positive integer multiple greater than one of another lattice vector. For a convex body $K$, write $K-K=\{a-b:a,b\in K\}$ for its difference body and define its (continuous) \emph{lattice diameter} by
+\begin{equation}\label{eq:lattice-diam}
+ \diam_\Lambda(K)=
+ \max_{\substack{z\in\Lambda\\ z\text{ primitive}}}
+ \max\{t\ge0:tz\in K-K\}.
+\end{equation}
+A convex body $K$ is \emph{lattice complete} if no proper convex superbody has the same lattice diameter. A lattice completion of a body $P$ is a lattice complete body containing $P$ with the same lattice diameter.
+\end{definition}
+
+The maximum in \eqref{eq:lattice-diam} is positive and attained. An interior ball gives a positive lower bound in any fixed primitive direction; boundedness of the difference body leaves only finitely many lattice vectors for which the maximum along the ray is at least that lower bound. This is the diameter of Codenotti and Freyer \cite[Definition 1.3 and Lemma 2.1(2)]{cf}, the reciprocal of the first successive minimum of the difference body. The endpoints of the segment need not be lattice points. The diameter defined by counting lattice points on segments with lattice-point endpoints, as used in \cite[Section 5]{abdl}, is a different notion.
+
+Codenotti and Freyer \cite[Theorem 3.20(1)]{cf} proved existence of completions by a boundedness argument and Zorn's lemma. Their Theorems 1.4 and 3.4 give facet bounds for complete bodies. Their Proposition 3.7 includes a local point-stacking argument beyond a facet not fixed by a lattice diameter segment. They also established the polarity relation for centrally symmetric bodies in Theorem 3.8, a constructive reduction procedure in Proposition 3.22, and a symmetric completion procedure (p.~23) by polarity. In \cite[Question 3.24, p.~23]{cf} they asked for an explicit construction of a completion of a nonsymmetric polytope for a given lattice. Unlike the preceding symmetric construction, the question does not impose a restriction on the number of output facets. More recently, Codenotti, Freyer and Krivoku\'ca \cite[p.~4]{cfk} recalled the equivalence with maximal lattice-packing bodies, up to scale, in their study of minimal lattice-covering bodies.
+
+There are related constructive results for ordinary lattice-free convex sets, where the forbidden points must not lie in the interior of the set itself \cite{averkov,bccz}. For centrally symmetric lattice-free polytope enlargements, Eriksson \cite[Theorem 2.2]{eriksson} gives a finite facet-pushing procedure in which opposite pairs of facets become permanently fixed. Those results do not directly construct a nonsymmetric body with prescribed forbidden differences: the shape that must be realized as a difference body is not an independent variable. The old facet bound and existence theorem of Codenotti and Freyer also allow an abstract search over bounded-size algebraic descriptions by real-closed-field quantifier elimination. Such a search need not give rational vertices from rational inputs.
+
+We give a direct finite construction in the latter setting, including preservation of the input field. We first treat a finite forbidden-difference problem in a polytope. The two main steps are an exact linear-polyhedral description of the possible extension points and a boundary move that forces a decrease of the rank of a separator cone. Interleaving such moves with vertex additions gives termination. For lattice completion, the old discrete Minkowski bound limits the number of vectors that can cause a rank decrease. This yields a dimension-only bound on the number of additions, without a bound on the size or running time of the intervening linear computations.
+
+\section{A finite forbidden-difference theorem}
+
+\begin{definition}\label{def:admissible}
+Let $B\subset\R^d$ be a full-dimensional polytope, let $P\subseteq B$ be a full-dimensional polytope, and let $V\subset\R^d\setminus\{0\}$ be finite. A convex body $K$ is \emph{admissible} if
+\begin{equation}\label{eq:admissible}
+ P\subseteq K\subseteq B,\qquad V\cap\inte(K-K)=\varnothing.
+\end{equation}
+Assume that $P$ is admissible. A maximal admissible body is one with no proper admissible convex superbody. Write $M=|V|$.
+\end{definition}
+
+An ordered input field $\mathbb F\subseteq\R$ means an ordered subfield containing the coordinates of the input vertices of $B,P$ and all the vectors of $V$. Field arithmetic and comparisons have their exact meaning; for arbitrary real inputs this is an exact-arithmetic model. In particular, all operations over the rational field can be performed exactly with fractions.
+
+\begin{theorem}\label{th:finite}
+There is a terminating algorithm starting with $P$ that enlarges the current polytope by adjoining a single point and taking the convex hull. Every intermediate polytope is admissible, and the final one is maximal among all admissible convex bodies. The algorithm uses only finite polyhedral operations, linear equations and inequalities, and exact arithmetic and comparisons in $\mathbb F$. Consequently its output vertices belong to $\mathbb F$.
+
+If $d\ge2$ and $B$ has $b$ facets, the number of point additions is at most
+\begin{equation}\label{eq:finite-budget}
+ (d-1)M+(M+1)\binom{b+2M}{d}.
+\end{equation}
+In dimension one at most two point additions suffice.
+\end{theorem}
+
+We prove the theorem by determining precisely the region of possible single-point extensions. For a compact convex set $L$, its support function is $h_L(u)=\max_{x\in L}u\cdot x$, where the dot denotes the Euclidean scalar product.
+
+\begin{definition}\label{def:cone}
+For an admissible polytope $K$ and $v\in V$, the \emph{separator cone} and its rank are
+\begin{equation}\label{eq:cone}
+ C_v(K)=\{u\in\R^d:u\cdot v\ge h_{K-K}(u)\},
+ \qquad r_v(K)=\dim\spann C_v(K).
+\end{equation}
+For $x\in B$ write $K_x=\conv(K\cup\{x\})$. The \emph{point-extension set} is
+\[
+ Q(K)=\{x\in B: K_x\text{ is admissible}\}.
+\]
+\end{definition}
+
+If $\mathcal A$ is the vertex set of $K$, then $C_v(K)$ is cut out by the homogeneous linear inequalities
+\[
+ u\cdot(v-a+b)\ge0\qquad(a,b\in\mathcal A).
+\]
+By separation, the cone contains a nonzero vector exactly when $v\notin\inte(K-K)$. As $K-K$ contains a ball about the origin, $h_{K-K}(u)>0$ for $u\ne0$. Thus $u$ and $-u$ cannot both belong to the cone unless $u=0$. In particular the cone is pointed, meaning it contains no line. For admissible enlargements $K\subseteq L$ we have $C_v(L)\subseteq C_v(K)$, so $1\le r_v(K)\le d$ and ranks cannot increase. If $v$ is outside the closed difference body, strict separation gives an open set of separator directions, and hence $r_v(K)=d$. If $v\in\partial(K-K)$, every separator satisfies equality in \eqref{eq:cone}.
+
+\begin{lemma}\label{lem:extension}
+The set $Q(K)$ is an explicitly computable finite union of closed polytopes. It contains $K$, is star-shaped with every point of $K$ in its kernel, and if $Q(K)\ne K$, then $\inte Q(K)\setminus K$ is nonempty. Moreover $K$ is maximal among admissible convex bodies if and only if $Q(K)=K$.
+\end{lemma}
+
+\begin{proof}
+For $u\in C_v(K)$ set
+\[
+ L_v(u)=h_K(u)-u\cdot v,\qquad
+ U_v(u)=-h_K(-u)+u\cdot v.
+\]
+The difference body of $K_x$ is the convex hull of all differences of members of $\mathcal A\cup\{x\}$. Thus the cone after adjoining $x$ is
+\begin{equation}\label{eq:cone-update}
+ C_v(K_x)=\{u\in C_v(K):L_v(u)\le u\cdot x\le U_v(u)\}.
+\end{equation}
+For nonzero $u$ in the old cone,
+\[
+ U_v(u)-L_v(u)=2u\cdot v-h_{K-K}(u)
+ \ge h_{K-K}(u)>0.
+\]
+Consequently the requirement of one nonzero separator satisfying both inequalities in \eqref{eq:cone-update} is equivalent to the two inequalities having possibly different nonzero witnesses in the old cone.
+
+Indeed, the forward implication is immediate. Suppose $u,w\in C_v(K)\setminus\{0\}$ witness the lower and upper inequalities, respectively, and no common separator exists. Then $u\cdot x>U_v(u)$ and $w\cdot x<L_v(w)$. The segment $[u,w]$ avoids zero by pointedness. Along it the continuous function
+\[
+ z\longmapsto z\cdot x-\frac{L_v(z)+U_v(z)}2
+\]
+has opposite signs at the two ends. A zero is a common separator, a contradiction.
+
+For every ordered vertex pair $a,b\in\mathcal A$, subdivide $C_v(K)$ by selecting $a$ as a maximizing and $b$ as a minimizing vertex for the functional $u\cdot x$. This gives the cones
+\[
+ C_{v,a,b}=\{u\in C_v(K):u\cdot(a-c)\ge0,\ u\cdot(c-b)\ge0
+ \ \text{for all }c\in\mathcal A\}.
+\]
+Their union is $C_v(K)$, including all boundary ties. On each cone, $L_v(u)=u\cdot(a-v)$ and $U_v(u)=u\cdot(b+v)$ are linear. Ignore the zero cones, and choose one nonzero generator on each extreme ray of each other cone. Let $R_v$ denote the resulting finite set. Every nonzero vector of a pointed polyhedral cone is a nonnegative linear combination of its extreme-ray generators, with at least one positive coefficient. A single weak homogeneous linear inequality can hold for some nonzero vector of a cone if and only if it holds for a generator. Applying this separately to the two inequalities, and using the equivalence just proved, gives
+\begin{equation}\label{eq:extension}
+ Q(K)=B\cap\bigcap_{v\in V}
+ \left[
+ \left(\bigcup_{r\in R_v}\{x:r\cdot x\ge L_v(r)\}\right)
+ \cap
+ \left(\bigcup_{r\in R_v}\{x:r\cdot x\le U_v(r)\}\right)
+ \right].
+\end{equation}
+The formula also holds when $V$ is empty, with the empty intersection interpreted as the whole space. Distributing the unions, if desired, represents $Q(K)$ as a finite union of bounded closed polytopes. Some may have lower dimension; this does not change the formula. All coefficients are obtained by finite linear operations over the input field.
+
+For $x\in Q(K)$ every point $y\in K_x$ itself belongs to $Q(K)$, since $K_y\subseteq K_x$ and admissibility is inherited by intermediate subsets. In particular $K\subseteq Q(K)$ and the asserted star-shaped property holds. If $x\in Q(K)\setminus K$, take $p\in\inte K$. For small positive $\epsilon$, the point $(1-\epsilon)x+\epsilon p$ is outside closed $K$ and is an interior point of $K_x$, because a positive-radius ball about $p$ lies in $K$. This gives the required open part of $Q(K)$ outside $K$.
+
+Finally any point in $Q(K)\setminus K$ gives a proper admissible enlargement, and any proper admissible convex superbody contains such a point. This proves maximality among all convex bodies, even those that are not polytopes.
+\end{proof}
+
+\section{Frozen constraints and two enlargement moves}
+
+Assume $d\ge2$ throughout this section. When $r_v(K)=1$, the pointed cone is a single ray. In this case $v$ must lie on the boundary of $K-K$, since otherwise its rank would be $d$. For a nonzero ray generator $r$ the equality $r\cdot v=h_{K-K}(r)$ gives
+\[
+ L_v(r)=\min_{a\in K}r\cdot a,\qquad
+ U_v(r)=\max_{a\in K}r\cdot a.
+\]
+Every admissible superbody has the same ray as its separator cone at $v$ by inclusion and nonvanishing. It must therefore lie in the fixed slab $L_v(r)\le r\cdot x\le U_v(r)$; since it contains $K$, the two support levels cannot change.
+
+\begin{definition}\label{def:frozen}
+For $r_v(K)=1$, call the corresponding fixed slab a \emph{frozen slab}. Let $F(K)$ be the intersection of $B$ with all frozen slabs at $K$.
+\end{definition}
+
+The polytope $F(K)$ contains $Q(K)$ and is full-dimensional since it contains $K$. Existing frozen slabs remain fixed throughout any admissible enlargement process. Thus $F(K)$ changes only when some previously higher-rank cone first becomes rank one. The polytope is defined by at most $b+2M$ halfspaces. Even in the presence of redundant constraints or nonsimple vertices, each vertex is the intersection of some $d$ independent bounding hyperplanes. Hence $F(K)$ has at most $\binom{b+2M}{d}$ vertices.
+
+\begin{lemma}\label{lem:move}
+If $Q(K)\ne K$, one of the following moves is possible and can be found by finite linear-polyhedral operations over $\mathbb F$:
+\begin{itemize}
+\item[(I)] Adjoin a vertex of $F(K)$ lying in $Q(K)\setminus K$.
+\item[(II)] If no such vertex exists, adjoin a point of $Q(K)\setminus K$ so that at least one separator rank strictly decreases.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The first move is immediate if an eligible vertex exists. We now prove the second move. By Lemma~\ref{lem:extension} there is $y\in\inte Q(K)\setminus K$, which belongs to $\inte F(K)$. Strictly separate $y$ from $K$ by a linear functional $\ell$, so $\ell(y)>h_K(\ell)$, where $h_K(\ell)=\max_{a\in K}\ell(a)$. Choose a vertex $w$ maximizing $\ell$ on $F(K)$. Then $w\notin K$, and by the failure of move (I) we have $w\notin Q(K)$. Since $Q(K)$ is closed, there is a point $z\in[y,w)$ sufficiently close to $w$ outside $Q(K)$. Both $y$ and $z$ belong to the open convex region
+\[
+ \Omega=\inte F(K)\cap\{s:\ell(s)>h_K(\ell)\},
+\]
+which is disjoint from $K$.
+
+Consider the finite arrangement of the bounding hyperplanes of the halfspaces in \eqref{eq:extension}, discarding duplicate hyperplanes and vacuous constraints. Membership in $Q(K)$ is constant on each full-dimensional open chamber of the arrangement. Perturb $y$ and $z$ within their respective open membership neighborhoods in $\Omega$ so that neither lies on any hyperplane and their joining segment meets no intersection of two distinct nonparallel arrangement hyperplanes. This is possible: fixing the first point outside the hyperplanes, the second points for which the joining line meets a given intersection of codimension at least two lie in its affine span with the fixed point, a proper affine subspace. A finite union of these cannot fill the open neighborhood. Parallel distinct hyperplanes have no intersection. The segment stays in $\Omega$ by convexity and passes from a feasible chamber to an infeasible one. At some transition it crosses exactly one hyperplane. The chambers on opposite sides have different membership; by closedness of $Q(K)$, their common relatively open $(d-1)$-dimensional facet patch belongs to $\partial Q(K)\cap\Omega$ and to $Q(K)$ itself. This reasoning does not require the other portions of the extension set to be full-dimensional.
+
+For each $v$ with $r_v(K)\ge2$ and each $a\in\mathcal A$, consider the two affine subspaces
+\begin{equation}\label{eq:exceptional}
+ a+v+(\spann C_v(K))^\perp,\qquad
+ a-v+(\spann C_v(K))^\perp.
+\end{equation}
+Their codimensions are at least two. Their finite union cannot cover the full relatively open facet patch just obtained. Select a point $x$ of the patch outside all these subspaces. In particular,
+\[
+ x\in Q(K)\setminus K,\qquad
+ x\in\partial Q(K)\cap\inte F(K).
+\]
+Figure~\ref{fig:move} illustrates these geometric conditions.
+
+Suppose that every separator rank stays unchanged in passing from $K$ to $K_x$. For an old cone with rank at least two, the new cone, being a subset of equal rank, has the same linear span. For each old vertex $a$ its two additional inequalities are
+\[
+ u\cdot(v-x+a)\ge0,\qquad u\cdot(v-a+x)\ge0.
+\]
+By \eqref{eq:exceptional}, neither functional in $u$ vanishes identically on this span. The relative interior of the new cone is nonempty in the span, and cannot be covered by the finitely many proper zero hyperplanes of these functionals. We can therefore choose a nonzero separator $u_v$ for which all the added inequalities are strict. The old inequalities, which need not be strict, are independent of $x$.
+
+For an old rank-one cone take a nonzero generator of its frozen ray. Since $x\in\inte F(K)$, $x$ lies strictly between the two slab levels. The added inequalities are again strict. There are finitely many obstacles and old vertices, so all these chosen separators remain feasible when $x$ is replaced by any sufficiently close point. Because $x\in\inte B$, such a neighborhood lies in $B$ as well, giving $x\in\inte Q(K)$ by the separator criterion. This contradicts the choice of a boundary point. Thus some rank strictly decreases.
+
+It remains to justify the effective field-valued choice of $x$. The existence argument used a real generic segment only to guarantee a suitable facet. Instead of computing that segment, enumerate the arrangement facets and the adjoining full-dimensional chambers, retaining those with one feasible and one infeasible side. A facet with the required point can be found by testing whether its relative interior meets $\inte F(K)\setminus K$ outside the exceptional subspaces \eqref{eq:exceptional}. These conditions are finite linear equalities, weak inequalities and strict inequalities, with finite disjunctions: being outside $K$ means strictly violating at least one of its defining facet inequalities, and being outside an affine subspace means violating at least one of its defining equalities. Enumerate the disjunctions and solve the resulting linear feasibility problems over $\mathbb F$. To handle strict inequalities, introduce a common positive slack bounded above by one. Finite elimination of linear inequalities, or ordinary linear programming with this slack, determines feasibility and produces a point in the same field. All the arrangement facets and exceptional subspaces have field-valued defining coefficients. Hence the move can be performed by the stipulated operations, with no nonlinear generic-choice oracle.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.90\linewidth]{figure-1.pdf}
+\caption{Schematic of the second enlargement move in a planar section. The point-extension set $Q(K)$ lies in the frozen outer polytope $F(K)$. A path from a point $y$ in an open feasible chamber to an ineligible vertex $w$ crosses an arrangement facet outside $K$, where a point $x$ is selected away from the exceptional subspaces. The illustration is not a numerical example or a certificate.}
+\label{fig:move}
+\end{figure}
+
+\section{Termination and arithmetic}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Initialize $K=P$, determine its separator cones, ranks, $F(K)$ and the set $Q(K)$ from \eqref{eq:extension}. Return $K$ if $Q(K)=K$. Otherwise apply move (I) whenever possible and move (II) otherwise, and repeat.
+
+Every step is a proper admissible enlargement. The ranks are integers in $[1,d]$ and cannot increase. Each move (II) decreases their sum by at least one, so at most $(d-1)M$ such moves can occur. Move (I) may also decrease ranks, which only helps this bound.
+
+The polytope $F(K)$ can change at most $M$ times, because a change requires at least one newly frozen cone. Partition stages into consecutive intervals during which $F(K)$ is unchanged. Within an interval, every move (I) adds a vertex of that fixed polytope not previously included in $K$. Once a vertex is included, it remains included forever. Thus there are at most $\binom{b+2M}{d}$ such moves in an interval, also when moves (II) are interspersed. Assign each step that changes $F(K)$ to the interval of its pre-step polytope. With at most $M+1$ intervals, the total budget is \eqref{eq:finite-budget}. The argument holds for every finite prefix, and another move is always possible unless the equality test succeeds. Hence the algorithm terminates. Lemma~\ref{lem:extension} proves the required maximality.
+
+All operations just described are finite ones with linear equations and inequalities. Conversion between vertex and halfspace descriptions of bounded polytopes, ray generation for pointed polyhedral cones, and calculation of spans may be performed by finite enumeration of active linear systems. A lower-dimensional cone is handled in its span, or equivalently using the linear equations of that span as additional active equations. Nonzero ray generators may be chosen by solving homogeneous systems of rank $d-1$, with a nonzero coordinate normalized to one or minus one; no choice of Euclidean unit vectors is needed. The comparison $Q(K)=K$ amounts to asking if any of the finitely many pieces from \eqref{eq:extension} has a point strictly outside $K$, a linear feasibility test. Strict feasibility and weak boundary cases are handled as in Lemma~\ref{lem:move}. Thus all ray, vertex and point calculations preserve $\mathbb F$. No claim is made about their number, bit complexity or running time.
+
+If $V$ is empty, the same procedure simply adjoins missing vertices of $B$ until obtaining $B$, within the stated bound. When $d=1$, admissibility is equivalent to requiring that the interval length be at most $\min_{v\in V}|v|$ (interpreted as infinity for $V$ empty). Enlarge to an interval contained in $B$ of length equal to the smaller of this number and the length of $B$, containing $P$. The endpoints are chosen by linear maximum and minimum operations, and at most two point additions suffice. This separate case avoids applying the rank-one boundary assertion in dimension one.
+\end{proof}
+
+\section{Application to lattice completion}
+
+\begin{definition}\label{def:active}
+At an admissible stage $K$, an obstacle $v\in V$ is \emph{active} if $v\in K-K$; equivalently, it belongs to the boundary of the difference body.
+\end{definition}
+
+\begin{theorem}\label{th:lattice}
+Let $P\subset\R^d$ be a full-dimensional polytope and $\Lambda=A\Z^d$ a full-rank lattice. There is an explicit finite algorithm producing a lattice completion of $P$ that is a polytope. It uses only ordered-field arithmetic and comparisons and finite linear-polyhedral operations. If the coordinates of the vertices of $P$ and of the lattice basis belong to an ordered subfield $\mathbb F\subseteq\R$, the output vertices belong to $\mathbb F$. In particular rational data give a rational lattice completion.
+
+For $d\ge2$, the algorithm needs at most
+\begin{equation}\label{eq:lattice-budget}
+ (d-1)(3^d-1)+3^d\binom{2d+2(3^d-1)}d
+\end{equation}
+single-point convex-hull enlargements.
+\end{theorem}
+
+\begin{proof}
+Apply the linear change of coordinates $A^{-1}$ and then translate the vertex average of the transformed polytope to zero. The average is an interior point, because the polytope is full-dimensional. These transformations preserve normalized lengths in primitive directions, and they and their inverses have entries in $\mathbb F$. Hence it suffices to work with $\Lambda=\Z^d$, with $0\in\inte P$.
+
+Let $m=\diam_{\Z^d}(P)>0$. We first compute this number exactly in $\mathbb F$. Choose positive rational numbers $r,B_0$ with
+\[
+ [-r,r]^d\subseteq P\subseteq[-B_0,B_0]^d.
+\]
+They can be found by finite searches among rational box radii and exact facet and vertex tests. Since $2r e_1\in P-P$, where $e_1$ is the first coordinate vector, $m\ge2r$. If $t z\in P-P$ for a primitive integer vector $z$ and $t\ge2r$, then $|z_i|\le B_0/r$ for every coordinate $i$. Enumerate the finitely many primitive nonzero integer vectors in this box. For each one, maximizing $t$ under $t\ge0$ and $t z\in P-P$ is a linear program with field-valued coefficients. Taking the maximum over the list gives $m$ exactly.
+
+For any convex body $K\supseteq P$, equality of its diameter to $m$ is equivalent to
+\begin{equation}\label{eq:lattice-obstacle}
+ \inte(K-K)\cap(m\Z^d\setminus\{0\})=\varnothing.
+\end{equation}
+Indeed, if $tz\in K-K$ for a primitive $z$ and $t>m$, then $mz$ is strictly interior to the difference body because the origin is interior. Conversely, if $mw$ lies in the interior for any nonzero integer vector $w$, a larger multiple $tw$ with $t>m$ lies in the difference body. Writing $w$ as a positive integer multiple of a primitive vector gives a lattice diameter greater than $m$. Containment of $P$ ensures that the diameter cannot be smaller. This is the familiar first-minimum and packing reformulation \cite[Lemma 2.1(2)]{cf}; compare \cite[p.~4]{cfk}.
+
+We next bound all possible preserving superbody candidates in a single computable outer box. Let $K$ be any body containing $P$ and satisfying \eqref{eq:lattice-obstacle}, and put $D=K-K$. The classical first theorem of Minkowski gives $\operatorname{vol}_d D\le2^dm^d$; see \cite[Eq.~(1)]{minkowski}. Since $0\in P$, every $y\in K$ has both $y,-y\in D$. Also $D$ contains the Euclidean ball of radius $r$ centered at the origin. For $y\ne0$, let $f_2,\ldots,f_d$ be an orthonormal basis of $y^\perp$ for the proof of the volume bound. Then
+\[
+ \conv\{y,-y,rf_2,-rf_2,\ldots,rf_d,-rf_d\}\subseteq D.
+\]
+Its volume is $2^d|y|r^{d-1}/d!$, by a linear map from the unit crosspolytope. Consequently, also for $y=0$,
+\begin{equation}\label{eq:outer-bound}
+ |y|\le\frac{d!m^d}{r^{d-1}}\qquad(y\in K).
+\end{equation}
+Here $|y|$ is Euclidean length; the orthonormal basis is used only in proving the bound and need not be computed by the algorithm. This gives an explicit version of the boundedness argument of \cite[Lemma 3.18]{cf} for bodies containing the fixed input polytope.
+
+Choose an integer $R$ larger than the right-hand side of \eqref{eq:outer-bound}, $B_0$ and one. Put
+\[
+ B=[-R,R]^d,\qquad
+ V=\{mz:z\in\Z^d\setminus\{0\},\ |z_i|\le2R/m\text{ for all }i\}.
+\]
+This finite list and the outer box are computable by exact comparisons and arithmetic in $\mathbb F$. For any $K\subseteq B$, its difference body is contained in $[-2R,2R]^d$, so all lattice obstacles outside this list are irrelevant. Hence admissibility in Theorem~\ref{th:finite} is precisely preservation of diameter for bodies containing $P$ inside $B$. By \eqref{eq:outer-bound}, every preserving superbody of $P$ is strictly inside $B$. The maximal polytope furnished by Theorem~\ref{th:finite} is therefore lattice complete among \emph{all} convex bodies, not only bodies inside the chosen box. Applying the inverse coordinate transformations gives the desired polytope over $\mathbb F$.
+
+For the dimension-only bound we use the classical discrete Minkowski estimate
+\begin{equation}\label{eq:mink-count}
+ |D\cap m\Z^d|\le3^d
+\end{equation}
+for origin-symmetric convex bodies satisfying \eqref{eq:lattice-obstacle}; see \cite[Eq.~(2)]{minkowski}. Recall its elementary residue argument. If distinct lattice points $a,b\in D\cap m\Z^d$ have the same residue modulo $3m\Z^d$, then
+\[
+ 0\ne(a-b)/3\in m\Z^d\cap(2D/3)\subseteq m\Z^d\cap\inte D,
+\]
+contradicting \eqref{eq:lattice-obstacle}. There are $3^d$ residues.
+
+Active obstacles stay active under admissible enlargement. For every finite prefix of the construction, the union of active obstacles over that prefix is contained in the last difference body. By \eqref{eq:mink-count}, at most $3^d-1$ nonzero obstacles can have become active during any prefix. Whenever a cone drops rank, its new rank is strictly less than $d$, so its obstacle is then active by the strict-separation observation following Definition~\ref{def:cone}. Thus at most $(d-1)(3^d-1)$ rank-decrease steps are possible. Rank-one frozen conversions also involve active obstacles, so $F(K)$ may change at most $3^d-1$ times. At any stage its defining inequalities consist of the $2d$ box inequalities together with at most $2(3^d-1)$ frozen inequalities. The same fixed-polytope vertex count from Section 4 now gives the second term of \eqref{eq:lattice-budget}, with at most $3^d$ intervals. This proves the claimed total for every finite prefix and thus for the whole algorithm, without a bound in terms of the potentially much larger input list $V$.
+
+In dimension one the normalized lattice diameter is the interval length divided by the positive generator length of the lattice. Any nondegenerate interval is already complete.
+\end{proof}
+
+\section{Concluding remarks}
+
+Theorem~\ref{th:lattice} addresses the nonsymmetric constructive question of Codenotti and Freyer. Its additional arithmetic statement is that the vertices of the output need not leave the ordered input field. The finite-obstacle theorem isolates the mechanism: a separator survives an extension precisely when both of two scalar tests have witnesses in its pointed cone; permanent rank-one slabs bound the vertex moves, and an eligible arrangement boundary point forces a rank drop.
+
+The distinction from the previous completion and facet-pushing constructions is the treatment of the nonsymmetric difference-body constraint, not the general idea of separating by a hyperplane, adjoining a point, or fixing a supporting inequality. The classical Minkowski bounds and the previously known existence and facet bounds for lattice completions remain prior results. Neither \eqref{eq:finite-budget} nor \eqref{eq:lattice-budget} is a bit-complexity, running-time, or new bound on the minimum number of facets or vertices of a completion. There is no claim of preserving the number of facets of an arbitrary nonsymmetric input, optimizing volume, finding a canonical completion, or constructing a simultaneous lattice reduction. The algorithm requires full-dimensional polytopal input.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{abdl}
+G.~Averkov, A.~E. Brose, J.~A. De~Loera, G.~Lopez-Campos and A.~J. Torres,
+\emph{On lattice diameter segments: algorithms and structure},
+preprint (2026), \href{https://arxiv.org/abs/2508.20009v2}{arXiv:2508.20009v2}.
+
+\bibitem{averkov}
+G.~Averkov,
+\emph{A proof of Lov\'asz's theorem on maximal lattice-free sets},
+Beitr. Algebra Geom. \textbf{54} (2013), 105--109.
+\href{https://doi.org/10.1007/s13366-012-0092-8}{DOI}.
+
+\bibitem{bccz}
+A.~Basu, M.~Conforti, G.~Cornu\'ejols and G.~Zambelli,
+\emph{Minimal inequalities for an infinite relaxation of integer programs},
+SIAM J. Discrete Math. \textbf{24} (2010), 158--168.
+\href{https://doi.org/10.1137/090756375}{DOI}.
+
+\bibitem{cf}
+G.~Codenotti and A.~Freyer,
+\emph{Lattice reduced and complete convex bodies},
+J. London Math. Soc. (2) \textbf{110} (2024), e12982.
+\href{https://doi.org/10.1112/jlms.12982}{DOI}.
+
+\bibitem{cfk}
+G.~Codenotti, A.~Freyer and K.~Krivoku\'ca,
+\emph{Minimal covering bodies and Brunn--Minkowski type inequalities for the covering radius},
+preprint (2026), \href{https://arxiv.org/abs/2606.14442v1}{arXiv:2606.14442v1}.
+
+\bibitem{eriksson}
+L.~Eriksson,
+\emph{A Mahler-Free Upper Bound $\beta_3\le173/100$ for Three-Dimensional Dual Transference and a New Upper Bound $\mathrm{Flt}(3)<3.885$ for Khinchin's Flatness Constant},
+AI Research Repository (13 December 2026), ARR-2026-608ARQ08WW9JVB38, \href{https://airr.science/papers/ARR-2026-608ARQ08WW9JVB38/ARR-2026-608ARQ08WW9JVB38-v1.pdf}{v1 PDF}.
+
+\bibitem{minkowski}
+B.~Gonz\'alez Merino and M.~Henze,
+\emph{A generalization of the discrete version of Minkowski's fundamental theorem},
+Mathematika \textbf{62} (2016), 637--652.
+\href{https://doi.org/10.1112/S002557931500042X}{DOI}.
+
+\bibitem{ms}
+J.~P. Moreno and R.~Schneider,
+\emph{Lipschitz selections of the diametric completion mapping in Minkowski spaces},
+Adv. Math. \textbf{233} (2013), 248--267.
+\href{https://doi.org/10.1016/j.aim.2012.10.005}{DOI}.
+\end{thebibliography}
+\end{document}
