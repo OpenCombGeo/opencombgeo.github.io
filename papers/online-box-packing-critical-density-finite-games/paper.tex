@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Effective approximation of critical densities for online box packing}
+\author{Alexander Tolmachev}
+\date{December 30, 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+In online packing into a fixed unit cube, items must be placed on arrival without knowledge of future items and without moving previous ones. We prove that, in each fixed dimension, the optimal guaranteed total volume for axis-parallel boxes of arbitrary aspect ratios is a computable real number. A finite game on an integer grid provides both an upper bound and a constructively certified lower bound, with an explicit error tending to zero. The main geometric step is a grouping procedure for boxes with both large and arbitrarily thin coordinates, which controls the volume of all unfinished groups. We obtain a separate rate for cubes, and give sharper asymptotic rates by applying a classical dense-packing algorithm of Lassak inside the same construction. Our results provide arbitrarily accurate finite strategies and finite obstructions above the optimum, but do not determine the classical unknown critical densities.
+\end{abstract}
+
+\section{Introduction}
+Moon and Moser \cite{moonmoser} showed in 1967 that any collection of squares of total area at most $1/2$ fits into a unit square. Two squares of side slightly greater than $1/2$ show that the bound is sharp. Their placement procedure uses knowledge of the entire collection, which is not available in the online problem. Januszewski and Lassak \cite{jl} initiated the study of online packing of sequences of cubes into a unit cube. They obtained the sharp guarantee $2^{1-d}$ for dimensions $d\geq5$. Januszewski and Zielonka \cite{jz4} settled dimension four. In dimensions two and three the corresponding sharp guarantees remain unknown; in dimension two, after the fixed-container bound $11/32$ of Fekete and Hoffmann \cite{fh}, Brubach \cite{brubach} established the lower bound $2/5$. For arbitrary axis-parallel boxes, Januszewski and Zielonka \cite{jz} gave a lower bound $(3-2\sqrt{2})3^{-d}$ and explicitly posed the equality with the cube guarantee. The survey of Fejes T\'oth \cite{ft} describes these questions in detail. Recent work on online packing of more general orthogonal polygons \cite{ghk} also distinguishes the one-container critical-density problem from multi-bin competitive ratios.
+
+A different question from finding the exact optimal guarantee is whether it can be approximated arbitrarily closely by a prescribed finite computation. Such a reduction is useful even if the required computation becomes prohibitively large: it supplies certificates for both sides of the optimum, and explains how finite strategies apply to the geometric problem with real side lengths. The general concept of approximating optimal online performance by finite-state methods is not new. Competitive-ratio approximation schemes were developed for scheduling by G\"unther et al.\ \cite{gmmw} and Megow and Wiese \cite{mw}. For scalar online bin stretching, B\"ohm and Simon \cite{bs} used integer minimax games to certify obstructions, Lieskovsk\'y \cite{lieskovsky} obtained real online algorithms through rounded games, and Lhomme, Catusse and Brauner \cite{lcb} proved quantitative convergence of computational upper and lower bounds to the optimal scalar stretching factor (Theorems 2.1 and 2.4 and Corollary 2.3). Their setting is assignment of scalar loads to a fixed number of bins under an offline feasibility guarantee, not geometric placement of boxes into one container.
+
+There is a substantial obstacle to applying a finite game directly to online box packing. Rounding each side of an arriving item upward to the nearest grid value can multiply its volume by an arbitrarily large factor: one coordinate can be nearly the full container width, while another tends to zero. Furthermore, arbitrarily many such items can arrive. Near-full online packing of \emph{uniformly} small objects is classical: Lassak \cite{lassak} proved powerful results using groups of standardized items and successively opened stores. Geometric size classes and shelf methods also have a long history \cite{bakerschwarz,fh,brubach,jz}. We use these ideas rather than claim them as new. The geometric contribution of the present work is a finite-game transfer which groups arbitrary boxes by their large coordinates and packs their thin projections into already placed virtual boxes, with a uniform bound on the incomplete reservations. This permits small-volume items with large aspect ratios, and controls their cost without ever moving an earlier item. The resulting two-sided approximation concerns the optimum of the geometric online problem, not the performance of a given packing heuristic.
+
+\section{Main result}\label{main}
+\begin{definition}[Online critical density]\label{def:density}
+Fix a positive integer $d$ and let $I_d=[0,1]^d$. An item is a box with side vector $x=(x_1,\ldots,x_d)\in(0,1]^d$ and volume $v(x)=\prod_{i=1}^d x_i$. We require axis-parallel placement. In the box model either the given coordinate order is respected (translations only), or any permutation of the coordinates is allowed before translation; more generally one may fix a subgroup of allowed coordinate permutations. In the cube model all coordinates of $x$ are equal.
+
+A deterministic online strategy of capacity $a\in[0,1]$ must pack every arriving sequence of items of total volume at most $a$ into $I_d$, without changing earlier placements. The strategy knows $a$ but, at each arrival, knows only the input prefix. The boxes must have disjoint interiors, and boundary contacts are allowed. The \emph{online critical density} $c$ of the specified model is the supremum of its admissible capacities. We write $c_d$ for cubes and $b_d$ for boxes with all coordinate permutations allowed. The translations-only box density is denoted by $b_d^{\mathrm{tr}}$.
+\end{definition}
+In dimension one the intervals can be placed successively from left to right, so the critical density is one. Neither tilted rotations nor equality of the different box densities is assumed. The notation $b_d,c_d$ agrees with the axis-aligned setting of \cite{jz}. It suffices to consider all finite prefixes: the unchanged placements of an infinite input also give a packing when each finite prefix is legal.
+
+\begin{definition}[Integer-grid game]\label{def:game}
+For an integer $M\geq1$, the container $[0,M]^d$ is divided into $M^d$ unit cells. An adversary supplies items with integer side lengths in $\{1,\ldots,M\}$, respecting the chosen model, with cumulative volume at most an integer $Q$. The packer places each item with integer lower-corner coordinates and an allowed orientation, without occupying a previously occupied cell. The packer wins if it can respond legally to every input. Let $q(M)$ be the largest budget $Q\leq M^d$ for which the empty container is winning. Write $q_{\mathrm{cube}}(M)$ for the cube game.
+\end{definition}
+In dimension one the grid game likewise has $q(M)=M$.
+
+\begin{theorem}\label{thm:main}
+For every fixed $d$ and every box model in Definition~\ref{def:density}, its critical density $c$ is computable. The integer $q(M)$ is effectively determined by a finite game and satisfies
+\begin{equation}\label{eq:upper}
+ c\leq\frac{q(M)+1}{(M+1)^d}.
+\end{equation}
+There are constructive rational lower bounds giving the rates
+\begin{align*}
+ \left|c-\frac{q(M)}{M^d}\right|&=O_d\bigl(M^{-1/(d+3)}\bigr) &&\text{for arbitrary boxes},\\
+ \left|c_d-\frac{q_{\mathrm{cube}}(M)}{M^d}\right|&=O_d\bigl(M^{-d/(3d+1)}\bigr) &&\text{for cubes}.
+\end{align*}
+For every positive accuracy, the procedure constructs an online strategy of capacity within that accuracy below the optimum. For every capacity strictly above the optimum, it constructs a finite adversarial obstruction. No efficiency bound polynomial in the reciprocal accuracy is asserted.
+\end{theorem}
+The first two rates will be established by self-contained elementary estimates. Using the classical algorithm of Lassak \cite{lassak} in the same transfer gives the following additional rates.
+\begin{corollary}\label{cor:lassak}
+The estimates in Theorem~\ref{thm:main} can also be taken to be $O_d(M^{-1/(d+2)})$ for arbitrary boxes and $O_d(M^{-d/(2d+3)})$ for cubes.
+\end{corollary}
+These are quantitative guarantees on approximation of the unknown constants, not optimal-rate claims. In particular the theorem does not prove or disprove $c_2=1/2$, $c_3=1/4$, or $b_d=c_d$.
+
+\section{Finite games and rounding positions down}\label{sec:game}
+The state of the integer-grid game is the set $U$ of occupied unit cells. Write $|U|$ for its cardinality. An integer-sided box placed at integer coordinates occupies exactly as many cells as its volume. Two such boxes overlap in their interiors if and only if they occupy a common cell. Accordingly $Q-|U|$ is the remaining volume budget. Let $W_Q(U)$ denote whether the packer can win from this state. For every admissible next type $x$ with $v(x)\leq Q-|U|$, there must be a legal oriented placement $C$ of its cells disjoint from $U$ for which $W_Q(U\cup C)$ is true. This is an exact alternating universal/existential recursion. An empty set of possible next items gives a winning state; an item with no legal winning response gives a losing state. Every step adds at least one cell, so backward evaluation is finite. At a winning state it supplies a witness placement for each possible item, and at a losing state it supplies an adversarial next item, all of whose responses lose. There are at most $2^{M^d}$ states, at most $M^d$ side types, and at most $d!M^d$ candidate placements per type. Integer binary search on the monotone winning-budget property therefore computes $q(M)$ by a finite, though very large, calculation. Budget $q(M)+1$ is losing, including if $q(M)=M^d$ (the adversary can then send $M^d+1$ unit boxes).
+
+\begin{lemma}[Flooring positions]\label{lem:floor}
+Let $M\leq L<M+1$. Any packing of integer-sided axis-parallel boxes in $[0,L]^d$ becomes a packing in $[0,M]^d$ upon flooring all lower-corner coordinates, retaining the chosen orientations. This transformation respects irrevocable arrivals.
+\end{lemma}
+\begin{proof}
+For every pair of boxes there is a separating coordinate: the right endpoint of one interval is at most the left endpoint of the other. If $a+s\leq b$ in that coordinate, with $s$ integer, then $\lfloor a\rfloor+s\leq\lfloor b\rfloor$. The ordering separation therefore survives. Containment follows from $0\leq a$ and $a+s\leq L$, since $\lfloor a\rfloor\geq0$ and $\lfloor a\rfloor+s\leq\lfloor L\rfloor=M$. The transformation is applied independently to each placement on arrival.
+\end{proof}
+
+To prove \eqref{eq:upper}, put $Q=q(M)+1$. If a real-input strategy succeeded at capacity $a>Q/(M+1)^d$, one could choose a rational $L\in[M,M+1)$ with $Q/L^d\leq a$. Feed integer-grid items divided by $L$ into that strategy. They have legal side lengths and total volume at most $a$. Internally retain its original placements; externally scale them by $L$ and floor their lower corners. Lemma~\ref{lem:floor} gives a winning strategy for the losing budget $Q$, a contradiction. This proves \eqref{eq:upper}. Equivalently, the finite losing game's adversary can send the scaled items, observing each scaled and floored response of the proposed real strategy. If every real response were valid, each corresponding integer response would also be valid, contradicting the finite winning strategy of the adversary.
+
+\section{Packing thin cross-sections}\label{sec:thin}
+We next give an elementary local estimate. Its purpose is to control the incomplete reservations in the subsequent simulation, rather than to compete with existing near-full packing algorithms such as \cite{lassak}.
+\begin{lemma}[Thin boxes]\label{lem:thin}
+Let $k\geq1$, $0<\tau\leq b$, and $0<r<1$. Suppose that each arriving $k$-box has all side lengths at most $\tau$, and a fixed coordinate $j$ is a smallest side of each box. There is an irrevocable strategy using cubes of side $b$ one after another, which, when it has to close a cube and open a fresh one, has already occupied in the closed cube at least the fraction
+\begin{equation}\label{eq:thin-density}
+ D_k=r^k(1-\tau/b)^{k-1}
+ \left(1-\frac{\tau}{b}-\frac{\tau(k-1)!}{b(1-r)^k}\right)
+\end{equation}
+of its volume, provided the last bracket is positive.
+\end{lemma}
+\begin{proof}
+Use size classes $h_l=\tau r^l$, $l\geq0$, assigning a side $s$ to the unique class $h_{l+1}<s\leq h_l$. An item has a tuple of class indices $(l_1,\ldots,l_k)$; write $h_i=h_{l_i}$. The assumption on coordinate $j$ implies $l_i\leq l_j$ for every $i$.
+
+Inside the currently open cube we use slabs stacked along coordinate $j$. For any class tuple, its slab has thickness $h_j$ in this coordinate and length $b$ in all others. Partition the transverse dimensions into intervals of lengths $h_i$ for $i\ne j$, discarding the end margins. There are $\prod_{i\ne j}\lfloor b/h_i\rfloor$ cells in this slab, each with the specified tuple of side lengths. The item fits into a vacant cell. Maintain at most one incomplete slab for each class tuple: use its vacant cells until full, allocate a new slab above the previously allocated ones when needed, and close the entire cube if this new slab does not fit. The triggering item is packed in a fresh cube. Previously placed items never move. For $k=1$ the transverse product is empty and equals one.
+
+The volume of items in a full slab is at least
+\[
+ r^k\prod_i h_i\prod_{i\ne j}\lfloor b/h_i\rfloor
+ \geq r^k(1-\tau/b)^{k-1}b^{k-1}h_j,
+\]
+since $h_i\lfloor b/h_i\rfloor\geq b-h_i\geq b-\tau$. The sum of thicknesses of incomplete slabs is at most
+\begin{equation}\label{eq:open-slabs}
+ \tau\sum_{l\geq0}(l+1)^{k-1}r^l
+ \leq\frac{\tau(k-1)!}{(1-r)^k}.
+\end{equation}
+Indeed, for given $l_j=l$ there are at most $(l+1)^{k-1}$ choices for the other indices. There is at most one incomplete slab for each tuple, and $(l+1)^{k-1}\leq(k-1)!\binom{l+k-1}{k-1}$, so the binomial series proves \eqref{eq:open-slabs}.
+
+When a new slab fails to fit, the total allocated thickness exceeds $b-\tau$. Subtracting the bound \eqref{eq:open-slabs} leaves a lower bound on the thickness of full slabs. Multiplying it by the full-slab volume bound proves \eqref{eq:thin-density}. The argument holds for the occupants already present when the failure occurs; the next item does not enter the charge for the closed cube.
+\end{proof}
+
+\section{The geometric transfer for boxes}\label{sec:boxes}
+\subsection{Groups and virtual boxes}
+Choose $0<t<1$, sufficiently small depending on $d$, and set $r=1-t$ and $\tau=t^{d+2}$. Let $M\geq t^{-(d+3)}$ be integral. For $k=1,\ldots,d$ use the grid multiples
+\[
+ \beta_k=t^{(d+1-k)/k},\qquad
+ b_k=\frac{\lceil M\beta_k\rceil}{M}.
+\]
+They obey $\beta_k\leq b_k\leq2\beta_k$, $b_k\leq1$, and $1/(M\tau)\leq t$. Moreover,
+\begin{equation}\label{eq:ratio}
+ \frac{\tau}{b_k}\leq t^{k+1}.
+\end{equation}
+For the last inequality, subtracting $k+1$ from the exponent of $\tau/\beta_k$ gives $(k-1)(d+1-k)/k\geq0$.
+
+For an arriving box $x$, let $S=\{i:x_i>\tau\}$ be the \emph{large-coordinate set}, and $T=\{1,\ldots,d\}\setminus S$ the \emph{thin-coordinate set}. Put $k=|T|$. Classify each large side by $r^{l+1}<x_i\leq r^l$ and use the grid representative $a_l=\lceil Mr^l\rceil/M$. For a used class, $r^l>\tau$, so $x_i\leq a_l\leq1$ and
+\begin{equation}\label{eq:eta}
+ x_i\geq\eta a_l,\qquad
+ \eta=\frac{r}{1+1/(M\tau)}\geq 1-2t.
+\end{equation}
+The sum of representative lengths over possible large classes is bounded by the geometric series
+\begin{equation}\label{eq:class-sum}
+ A=\sum_{l:r^l>\tau}a_l\leq\frac{1+1/(M\tau)}{1-r}\leq\frac2t.
+\end{equation}
+
+\begin{definition}[Group and virtual box]\label{def:virtual}
+For $k\geq1$, a group is specified by $T$, the tuple of large class indices in $S$, and an index $j\in T$ of a smallest thin side (ties broken by coordinate index). Its virtual box has side lengths $a_l$ in the large coordinates and $b_k$ in all thin coordinates. A group has at most one active virtual box at a time.
+\end{definition}
+Each virtual box has grid side lengths. It is submitted to the winning integer-grid strategy only when needed, and the returned placement reserves it permanently. Inside this box, pack the thin projections of the arriving items of that group by Lemma~\ref{lem:thin}; extend each such placement into the large coordinates against the corresponding lower faces of the virtual box. Distinct thin-projection placements guarantee that the full boxes have disjoint interiors, regardless of intersection in the large-coordinate projections. When the thin-projection routine closes its $b_k$-cube, close the entire virtual box and request a new virtual box of the same type from the grid strategy. If a box has no thin coordinates ($k=0$), submit its individually rounded grid box and place the actual box inside it.
+
+The virtual boxes of different groups have disjoint interiors. If the grid strategy chooses a permitted coordinate permutation for a virtual box, store that permutation and apply it to every actual item placed inside the box. This respects the specified allowed orientations; in the translations-only case use the identity. Subgroup closure is not needed beyond preserving the allowed permutation of each item. There are no changes to placements or orientations of earlier items.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.83\textwidth]{figure-1.pdf}
+ \caption{Schematic of the transfer in dimension two. In the outer integer-grid packing, one virtual rectangle is reserved for a group of items with a large horizontal and a thin vertical side. Their vertical intervals are packed inside that rectangle as the items arrive; a new reservation is made only when necessary. Other groups can be interleaved freely. The schematic is not an extremal packing.}\label{fig:virtual}
+\end{figure}
+
+\subsection{Uniform accounting}
+We now bound the total reserved volume at every prefix. Define
+\[
+ C_d=2d+(d-1)!,\qquad E_d=d\,2^{2d-1},\qquad \rho=1-C_dt.
+\]
+Assume $t\leq1/(2C_d)$, so that $\rho>0$. For a closed virtual box with $k$ thin coordinates, Lemma~\ref{lem:thin} and \eqref{eq:eta} give actual occupied volume at least $\eta^{d-k}D_k$ times its reserved volume, using $b=b_k$. By \eqref{eq:ratio}, the last bracket of \eqref{eq:thin-density} is bounded below by $1-t^{k+1}-(k-1)!t$. Using $(1-u)^m\geq1-mu$ and the elementary product bound $\prod_i(1-u_i)\geq1-\sum_i u_i$ for $u_i\in[0,1]$ gives
+\[
+ D_k\geq1-[2k+(k-1)!]t,\qquad \eta^{d-k}D_k\geq\rho.
+\]
+All the bounds are applied with nonnegative factors. In the $k=0$ case the actual/rounded volume ratio is at least $\eta^d\geq\rho$.
+
+The reservation volume of incomplete groups can be bounded independent of the number and order of arrivals. Sum over the thin-coordinate subset, its designated minimum coordinate and the large class indices. Using \eqref{eq:class-sum}, the sum of the volumes of all active virtual boxes is at most
+\begin{equation}\label{eq:open-virtual}
+ \sum_{k=1}^d\binom{d}{k}k\,b_k^k A^{d-k}
+ \leq\sum_{k=1}^d\binom{d}{k}k\,2^k t^{d+1-k}(2/t)^{d-k}
+ =E_dt.
+\end{equation}
+The formula is a bound only on active reservations, not on all potential groups that must be reserved in advance.
+
+Let $V$ be the sum of actual volumes at any prefix, and $Z$ the total volume of grid items submitted at that prefix (including a new request if one is needed before placing the current real item). Closed reservations and direct rounded items have actual volume at least the fraction $\rho$ of their reserved volume; incomplete group reservations are bounded by \eqref{eq:open-virtual}. Thus
+\begin{equation}\label{eq:charge}
+ Z\leq \frac V\rho+E_dt.
+\end{equation}
+For a direct rounded request the current real item is included in $V$. If a new virtual box is requested, the preceding virtual box of the same group, if any, has just been closed and is charged only to its previous occupants, as in Lemma~\ref{lem:thin}. The new reservation is covered by \eqref{eq:open-virtual}. Consequently \eqref{eq:charge} holds even before the grid strategy responds; there is no assumption of successful future placements in the bound.
+
+This completes the proof of the lower estimate
+\begin{equation}\label{eq:lower}
+ c\geq \max\left\{0,(1-C_dt)\left(\frac{q(M)}{M^d}-E_dt\right)\right\}.
+\end{equation}
+Indeed, if the right-hand side is positive, an input of at most that total volume satisfies $Z\leq q(M)/M^d$ at every request by \eqref{eq:charge}. In scaled grid units its cumulative volume is integral and at most $q(M)$. The winning strategy therefore responds to each request, and the foregoing construction gives a legal irrevocable placement of each real item. The zero case is trivial. All charges refer to disjoint sets of actual items and work for arbitrary interleaving and arbitrary finite prefixes.
+
+For sufficiently large $M$, choose $n=\lfloor M^{1/(d+3)}\rfloor$ and $t=1/n$. This is an effective rational choice with $M\geq t^{-(d+3)}$ and $t\leq2M^{-1/(d+3)}$. By \eqref{eq:lower} and $q(M)/M^d\leq1$,
+\[
+ \frac{q(M)}{M^d}-(C_d+E_d)t\leq c
+ \leq\frac{q(M)}{M^d}+M^{-d},
+\]
+where the upper bound follows from \eqref{eq:upper}. Both endpoints are effectively rational (one may also use the sharper upper bound \eqref{eq:upper} and clip the lower bound at zero). This yields the first rate of Theorem~\ref{thm:main}.
+
+\section{Cubes and rates from the classical dense-packing algorithm}\label{sec:cubes}
+For cubes, the preceding method simplifies, and the virtual items remain cubes. Take $r=1-t$, $M\geq t^{-(3+1/d)}$, $b=\lceil Mt^{1/d}\rceil/M$, and $\tau=bt^2$. Round cubes with side greater than $\tau$ directly upward to an $M$-grid width. Since $1/(M\tau)\leq t$, their actual-to-reserved volume ratio is at least $(1+t)^{-d}\geq1-dt$. All tiny cubes belong to one group with a single active virtual cube of side $b$. In Lemma~\ref{lem:thin}, choose any fixed stacking coordinate; the class tuples are diagonal since all sides equal. The total incomplete-slab thickness is hence at most $\tau\sum_{l\geq0}r^l=\tau/t=bt$. The full-slab estimate in that lemma now gives the fraction
+\[
+ (1-t)^d(1-t^2)^{d-1}(1-t^2-t)\geq1-(2d+1)t
+\]
+in each closed tiny cube for sufficiently small $t$. The single active reservation has volume $b^d\leq2^dt$. The same prefix argument proves
+\begin{equation}\label{eq:cube-lower}
+ c_d\geq\max\left\{0,[1-(2d+1)t]\left(\frac{q_{\mathrm{cube}}(M)}{M^d}-2^dt\right)\right\}.
+\end{equation}
+Choose $t=1/\lfloor M^{d/(3d+1)}\rfloor$ for sufficiently large $M$. The cube rate in Theorem~\ref{thm:main} follows from \eqref{eq:cube-lower} and \eqref{eq:upper}.
+
+\subsection{A credited refinement using Lassak's algorithm}
+We prove Corollary~\ref{cor:lassak}. Lassak \cite[Theorem 3 and following corollary, p.~383]{lassak} proved that his online packing algorithm for cubes of side at most one in a cube of side $s$ has unfilled volume $O_d(s^{d-d/(d+2)})$ at failure. The arbitrary-box analogue, with all side lengths at most one, is $O_k(s^{k-k/(2k+1)})$ in dimension $k$ by \cite[\S4, Proposition, p.~384]{lassak}. These are earlier constructive dense-packing results; the local estimates themselves are not contributions of the present work. Scaling to sides at most $\tau$ and a cube of side $b$, their relative occupied-volume deficit at closure is $O_d((\tau/b)^{d/(d+2)})$ for cubes, and $O_k((\tau/b)^{k/(2k+1)})$ for arbitrary boxes. If a sufficient packing-volume guarantee includes the item that fails, subtract its volume, at most $\tau^k$, which is absorbed in the indicated estimate. In dimension one, sequential packing of intervals has deficit at most $\tau/b$.
+
+The constants in these old estimates are effective. In the cube estimate Lassak's sufficient volume is
+\[
+ 2^{-d/m}(p^d-m+1)(s/p-1)^d.
+\]
+Choose $m=\lfloor s^{d/(d+2)}\rfloor$ and $p=\lfloor s^{2/(d+2)}\rfloor$. For large $s$, flooring reduces either power by at most a factor of two. After division by $s^d$, the three factors lose at most $2d s^{-d/(d+2)}$, $2^d s^{-d/(d+2)}$, and $d s^{-d/(d+2)}$, respectively. For $k$-boxes the sufficient volume in the final proposition, divided by $s^k$, is
+\[
+ 2^{-k/m}\left[(1-(m^k-1)/p^k)(1-p/s)^k
+              -(2^k-2)m^k/s^k\right].
+\]
+Choose $m=\lfloor s^{k/(2k+1)}\rfloor$ and $p=\lfloor s^{(k+1)/(2k+1)}\rfloor$. The corresponding loss is at most $(3k+2^{k+1})s^{-k/(2k+1)}$ for sufficiently large $s$. In both cases an additional loss at most $s^{-k}$ in dimension $k$ accounts for the triggering item, if necessary. Thus effective constants and thresholds follow from the displayed sufficient volumes.
+
+For cubes replace the local tiny-cube routine by Lassak's algorithm, with $b=\lceil Mt^{1/d}\rceil/M$, $\tau=bt^{(d+2)/d}$ and $M\geq t^{-(2d+3)/d}$. The completed-cube deficit is $O_d(t)$, its one active reservation has volume $O_d(t)$, and $1/(M\tau)\leq t$ bounds the direct rounding loss. The prefix proof of \eqref{eq:cube-lower} therefore gives the same form of lower bound with dimension-dependent losses $O_d(t)$. Taking $t=1/\lfloor M^{d/(2d+3)}\rfloor$ proves the cube part of Corollary~\ref{cor:lassak}.
+
+For arbitrary boxes retain the grouping, geometric class ratio $r=1-t$ and sizes $b_k$ of Section~\ref{sec:boxes}, but take $\tau=t^{d+1}$ and $M\geq t^{-(d+2)}$. The bound $1/(M\tau)\leq t$ and the open-reservation estimate \eqref{eq:open-virtual} remain unchanged. Use Lassak's $k$-dimensional box algorithm inside each thin cross-section ($k\geq2$). Its deficit satisfies
+\[
+ O_k\left((\tau/b_k)^{k/(2k+1)}\right)
+ =O_k\left(t^{[(d+2)k-d-1]/(2k+1)}\right)=O_d(t),
+\]
+because $d(k-1)\geq2$ for $d\geq k\geq2$. For $k=1$, the interval deficit is at most $\tau/b_1\leq t$. All ratios $b_k/\tau$ tend to infinity. The lower estimates on the actual large-coordinate lengths still lose only a factor $1-O_d(t)$. Thus each closed virtual reservation has occupied fraction $1-O_d(t)$, and the same prefix accounting \eqref{eq:charge} applies with this fraction. Taking $t=1/\lfloor M^{1/(d+2)}\rfloor$ proves the remaining rate. Orientations are assigned by the outer grid and fixed thereafter, as before; the inner algorithms are used in each local thin coordinate frame. This proof uses only the cited earlier near-full estimates, not an improvement to them.
+
+\section{Consequences and the endpoint}\label{sec:endpoint}
+The finite-game optimum, together with the rational bounds \eqref{eq:upper}, \eqref{eq:lower} and \eqref{eq:cube-lower}, provides a computable interval for the corresponding real critical density, with explicitly shrinking width. This is a quantitative two-sided reduction, rather than a one-sided search for good configurations. For any capacity strictly below $c$ a sufficiently fine grid strategy can be converted into a real online packing algorithm by the preceding construction. The strategy uses exact comparisons of side lengths with class thresholds, so in particular it is executable for rational side-length input. For computable-real input with oracle approximations, fix a target strictly below a certified lower capacity and permit a sufficiently small relative enlargement of every side. Compute rational upper approximations with that relative error, clipping at one; for a cube use one shared rounded side. The enlarged volume budget is within the certified capacity by the strict slack. Hence a computable strategy is still available for each strict subcritical capacity. This is not a claim of a computable strategy at $c$ itself. For every capacity above $c$, a sufficiently fine grid has its bound \eqref{eq:upper} below that capacity, and the explicit finite losing strategy from Section~\ref{sec:game} is an adversarial obstruction.
+
+There is also a set-theoretic strategy at the critical density. We include the compactness argument, since it is important to distinguish a strategy, sharing its decisions across all common prefixes, from unrelated offline packings of finite lists.
+\begin{proposition}\label{prop:compact}
+The supremum defining an online critical density is attained by a deterministic strategy (with no assertion of computability at the endpoint). For any $a\in[0,1]$, existence of a strategy of capacity $a$ is equivalent to winning the integer-grid game of budget $\lfloor aM^d\rfloor$ for every positive integer $M$.
+\end{proposition}
+\begin{proof}
+For each admissible nonempty finite history $h$ at capacity $c$, introduce a variable consisting of the position and permitted orientation of the last item in that history. Each variable takes values in $I_d$ times a finite orientation set. In their compact product, impose containment and disjointness of each item with all earlier items in its history, using the placements of the corresponding shorter histories. These conditions are closed: disjoint interiors of axis-parallel boxes are expressed by a finite union of weak coordinate-separation inequalities. An assignment satisfying all of them is a single deterministic strategy.
+
+For any finite collection of these conditions, gather the finitely many involved histories and their prefixes. If $c=0$ there is nothing to prove; otherwise take positive admissible capacities $a_n$ tending to $c$ and scale every item in the gathered histories by $(a_n/c)^{1/d}$. The strategies of capacities $a_n$ produce placements for these scaled histories consistent on common prefixes. Pass to a convergent subsequence of the finitely many position and orientation variables. The original finite collection of conditions holds in the limit, because the item sizes converge and the constraints are closed. Tychonoff's theorem, applied to this family of closed sets with the finite intersection property, supplies a joint assignment for all histories.
+
+If the integer-grid games win for every $M$ at budgets $\lfloor aM^d\rfloor$, apply the same compactness argument to histories at capacity $a$. In a finite collection of histories and their prefixes, round every side $s$ down to $\lfloor Ms\rfloor/M$, taking $M$ sufficiently large that these finitely many positive sides remain positive. The resulting integer input histories are within the promised budget, respect the item family and preserve all common prefixes. A winning grid strategy gives consistent normalized placements; again pass to a limit. Conversely a real-input strategy of capacity $a$ gives a winning integer-grid strategy at the stated budget simply by scaling to $[0,M]^d$ and applying Lemma~\ref{lem:floor}. This proves the equivalence.
+\end{proof}
+
+For example, the conjectured square density $1/2$ would require, by \eqref{eq:upper}, the stronger necessary inequalities $q_{\mathrm{cube}}(M)\geq\lceil(M+1)^2/2\rceil-1$ (truncated by the total number of cells). If these held for every $M$, the constructive lower limits and Proposition~\ref{prop:compact} would imply the conjecture. As a limited diagnostic, the accompanying exact integer-mask evaluator confirms that budgets $4,7,12,17,24,31,40,49$ are winning for $M=2,3,\ldots,9$, respectively. It uses the alternating recurrence of Section~\ref{sec:game}, the symmetries of the square and genuinely winning smaller empty subboards. This is only a finite check; larger meshes are not decided by it, and it yields no stronger numerical lower bound for real-input square packing. The analytic proofs above do not depend on these computations.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{moonmoser} J. W. Moon and L. Moser, Some packing and covering theorems, \emph{Colloq. Math.} \textbf{17} (1967), 103--110. \href{https://doi.org/10.4064/cm-17-1-103-110}{doi:10.4064/cm-17-1-103-110}.
+\bibitem{jl} J. Januszewski and M. Lassak, On-line packing sequences of cubes in the unit cube, \emph{Geom. Dedicata} \textbf{67} (1997), 285--293. \href{https://doi.org/10.1023/A:1004953109743}{doi:10.1023/A:1004953109743}.
+\bibitem{jz4} J. Januszewski and \L{}.~Zielonka, Efficient online packing of 4-dimensional cubes into the unit cube, \emph{Studia Sci. Math. Hungar.} \textbf{55} (2018), 305--326. \href{https://doi.org/10.1556/012.2018.55.3.1400}{doi:10.1556/012.2018.55.3.1400}.
+\bibitem{fh} S. P. Fekete and H.-F. Hoffmann, Online square-into-square packing, \emph{Algorithmica} \textbf{77} (2017), 867--901. \href{https://doi.org/10.1007/s00453-016-0114-2}{doi:10.1007/s00453-016-0114-2}.
+\bibitem{brubach} B. Brubach, Improved bound for online square-into-square packing, in \emph{Approximation and Online Algorithms}, WAOA 2014, LNCS \textbf{8952}, Springer, 2015, 47--58. \href{https://doi.org/10.1007/978-3-319-18263-6_5}{doi:10.1007/978-3-319-18263-6\_5}.
+\bibitem{jz} J. Januszewski and \L{}.~Zielonka, Online packing of $d$-dimensional boxes into the unit cube, \emph{Period. Math. Hungar.} \textbf{81} (2020), 98--114. \href{https://doi.org/10.1007/s10998-020-00315-4}{doi:10.1007/s10998-020-00315-4}.
+\bibitem{ft} G. Fejes T\'oth, Packing and covering properties of sequences of convex bodies, in \emph{Lagerungen}, Springer, 2023, 293--302. \href{https://arxiv.org/abs/2202.11379}{arXiv:2202.11379}.
+\bibitem{ghk} T. Gerlach, B. Hennies and L. Kleist, Online packing of orthogonal polygons, in \emph{Proc. 42nd International Symposium on Computational Geometry (SoCG 2026)}, LIPIcs \textbf{367} (2026), Article 52. \href{https://doi.org/10.4230/LIPIcs.SoCG.2026.52}{doi:10.4230/LIPIcs.SoCG.2026.52}.
+\bibitem{gmmw} E. G\"unther, O. Maurer, N. Megow and A. Wiese, A new approach to online scheduling: approximating the optimal competitive ratio, in \emph{Proc. SODA 2013}, \href{https://doi.org/10.1137/1.9781611973105.9}{doi:10.1137/1.9781611973105.9}. \href{https://arxiv.org/abs/1204.0897}{arXiv:1204.0897}.
+\bibitem{mw} N. Megow and A. Wiese, Competitive-ratio approximation schemes for minimizing the makespan in the online-list model, \href{https://arxiv.org/abs/1303.1912}{arXiv:1303.1912}, 2013.
+\bibitem{bs} M. B\"ohm and B. Simon, Discovering and certifying lower bounds for the online bin stretching problem, \href{https://arxiv.org/abs/2001.01125}{arXiv:2001.01125}.
+\bibitem{lieskovsky} M. Lieskovsk\'y, Better algorithms for online bin stretching via computer search, \href{https://arxiv.org/abs/2201.12393}{arXiv:2201.12393}, 2022.
+\bibitem{lcb} A. Lhomme, N. Catusse and N. Brauner, On the convergence of computational methods for the online bin stretching problem, \href{https://arxiv.org/abs/2506.17271}{arXiv:2506.17271}, 2025.
+\bibitem{lassak} M. Lassak, On-line packing sequences of segments, cubes and boxes, \emph{Beitr. Algebra Geom.} \textbf{38} (1997), 377--384. \href{https://www.researchgate.net/publication/2301293_On-line_Packing_Sequences_of_Segments_Cubes_and_Boxes}{Author's full text}.
+\bibitem{bakerschwarz} B. S. Baker and J. S. Schwarz, Shelf algorithms for two-dimensional packing problems, \emph{SIAM J. Comput.} \textbf{12} (1983), 508--525. \href{https://doi.org/10.1137/0212033}{doi:10.1137/0212033}.
+\end{thebibliography}
+\end{document}
