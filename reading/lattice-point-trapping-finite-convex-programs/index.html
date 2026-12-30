@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2026-12-30"><title>Lattice point trapping by balls: a finite convex optimization theorem</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/lattice-point-trapping-finite-convex-programs/">Result overview</a><a href="../../preprints/lattice-point-trapping-finite-convex-programs.pdf">PDF</a><a href="#main-result">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Lattice point trapping by balls: a finite convex optimization theorem</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">30 December 2026</p><div class="abstract"><p class="abstract-title">Abstract</p><p>For each fixed dimension at least two, we characterize the Gram
+matrices of lattices whose closed unit balls leave only bounded
+complementary components. Up to integral changes of basis, these
+matrices form a finite union of explicit convex sets given by rational
+linear matrix inequalities on closed secondary cones. The geometric
+certificate is a connected, bounded fundamental tile consisting of one
+Delaunay simplex from each translation orbit, with its entire boundary
+covered by balls centered at the vertices of its boundary facets. Every
+nonempty convex branch attains a unique determinant maximum.
+Consequently the minimum trapping density is attained, its ratio to the
+unit-ball volume is algebraic, and all local density minima are strict
+and algebraic in the normalized sense, with only finitely many classes
+up to lattice congruence. This gives an effective exact optimization
+procedure in arbitrary fixed dimension rather than a new numerical value
+for a particular dimension.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="introduction">1. Introduction</h2>
+<p>Packing and covering control two different aspects of a family of
+congruent balls: overlap and the presence of uncovered points. A third
+natural requirement, originating in the work of L. Fejes Tóth, is that
+uncovered points cannot escape to infinity without meeting a ball. For a
+lattice of ball centers the minimum density subject to this requirement
+is the lattice point-trapping problem. Brass, Moser and Pach formulate
+this optimization in [<a href="#ref-BMP">1, Section 3.5, Problem 2, p.
+150</a>], in particular for Euclidean balls. The chessboard problem and
+Bleicher’s three-dimensional result [<a href="#ref-Bleicher">2</a>] are
+discussed in [<a href="#ref-survey">3, Section 16</a>]. We study the
+structure of the optimization in all fixed dimensions, without an
+additional packing requirement.</p>
+<p>There are two important sources of methods for this problem. In
+discrete geometry, Böröczky, Bárány, Makai and Pach [<a href="#ref-chess">4, Section 2</a>] use translation classes of bounded
+complementary components and their boundaries to prove the chessboard
+density lower bound of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+for trapping lattice arrangements of translates of convex bodies. A
+trapping family is also line-impassable; results on this weaker
+property, such as those in [<a href="#ref-MM">5, Theorem 3.7</a>],
+already give lower bounds for lattice point trapping. In lattice
+geometry, Voronoi’s reduction theory permits finite enumeration of
+Delaunay types. Schürmann and Vallentin [<a href="#ref-SV">6, Sections
+5–9</a>] use this theory, linear matrix inequalities for circumradii,
+and determinant maximization for lattice covering and packing-covering
+optimization problems. Their local theory [<a href="#ref-SVlocal">7</a>]
+also treats uniqueness within the relevant convex sets. The
+corresponding ingredients of convex optimization are classical; in
+particular the circumradius condition goes back to Delone, Dolbilin,
+Ryshkov and Stogrin (see the attribution preceding Proposition 7.1 of
+[<a href="#ref-SV">6</a>]).</p>
+<p>Independently, the statistics of overlapping spheres have motivated
+algorithms for void connectivity. Kerstein [<a href="#ref-Kerstein">8</a>] establishes the equivalence of continuum
+void percolation with bond percolation on a Voronoi network. Sastry,
+Corti, Debenedetti and Stillinger [<a href="#ref-Sastry">9, Sections
+III–IV</a>] give exact cavity reconstruction in three dimensions,
+including enclosure of individual cavities by unions of Delaunay
+simplices (Theorem IV). Charbonneau, Charbonneau, Hu and Yang [<a href="#ref-Charb">10, Section IV.A, Figure 3 and Algorithm 1</a>]
+explicitly weight a dual edge by the affine circumradius of its Delaunay
+facet and use displacement labels to detect periodic winding. These
+weights, the winding test, and the use of Delaunay simplices to enclose
+a void are not new here. Recent work on lattice void connectivity
+collected in [<a href="#ref-percolate">11</a>] computes thresholds for
+specified lattice families. The present problem differs in that the
+shape of the lattice itself is the variable.</p>
+<p>Our contribution is an exact finite optimization formulation for this
+latter problem. We use a single fundamental tile with one representative
+of <em>every</em> full-dimensional simplex orbit, rather than a union
+built around a particular void component. This gives constraints on the
+boundary of a tile that are linear matrix inequalities in the Gram
+matrix itself. In particular, we do not need to identify the minimum
+distance to the lattice on an individual dual edge with the affine
+circumradius of its facet; those distances need not be equal. We show
+that the resulting finite branches are bounded, attain unique optima and
+describe all local optimal forms, even where Delaunay cells are not
+simplices. The method is effective, but no complexity bound or new
+explicit low-dimensional optimum is asserted.</p>
+<h2 id="setting-and-main-results">2. Setting and main results</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\geq2</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∈</mo><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup></mrow><annotation encoding="application/x-tex">Q\in\mathcal S_{++}^d</annotation></semantics></math>
+be a real symmetric positive definite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>×</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">d\times d</annotation></semantics></math>
+matrix, and write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mi>v</mi><mi>𝖳</mi></msup><mi>Q</mi><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>Q</mi></msub><mo>=</mo><msqrt><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">Q[v]=v^{\mathsf T}Qv,\qquad |v|_Q=\sqrt{Q[v]}.</annotation></semantics></math>
+We work with the integer lattice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℤ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb Z^d</annotation></semantics></math>
+in this metric; it is isometric to the Euclidean lattice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>ℤ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">Q^{1/2}\mathbb Z^d</annotation></semantics></math>.
+Denote the volume of the Euclidean unit ball by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>d</mi></msub><annotation encoding="application/x-tex">\kappa_d</annotation></semantics></math>.
+An integral basis change acts on the matrix by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>↦</mo><msup><mi>M</mi><mi>𝖳</mi></msup><mi>Q</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">Q\mapsto M^{\mathsf T}QM</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>∈</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">L</mi></mrow><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℤ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M\in\mathrm{GL}_d(\mathbb Z)</annotation></semantics></math>.
+These changes describe precisely the equivalence classes of lattice
+forms up to Euclidean congruence.</p>
+<div id="def:trapping" class="definition">
+<p><strong>Definition 1</strong> (Trapping form). A matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∈</mo><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup></mrow><annotation encoding="application/x-tex">Q\in\mathcal S_{++}^d</annotation></semantics></math>
+is <em>trapping</em> if every connected component of
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>Q</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup><mo>:</mo><msub><mi>f</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>min</mo><mrow><mi>a</mi><mo>∈</mo><msup><mi>ℤ</mi><mi>d</mi></msup></mrow></munder><msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>Q</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">U_Q=\{x\in\mathbb R^d:f_Q(x)&gt;1\},\qquad
+ f_Q(x)=\min_{a\in\mathbb Z^d}|x-a|_Q,</annotation></semantics></math>
+is bounded. The balls are closed and overlaps are allowed. The lattice
+density, counted with multiplicity, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mi>d</mi></msub><mi>/</mi><msqrt><mrow><mo>det</mo><mi>Q</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\kappa_d/\sqrt{\det Q}</annotation></semantics></math>.
+We call
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mrow><mo>det</mo><mi>Q</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{\det Q}</annotation></semantics></math>
+its <em>normalized density</em>.</p>
+</div>
+<p>A lattice which covers the entire space is trapping, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>
+empty. We minimize the density over all trapping forms. This is
+equivalent to maximizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\det Q</annotation></semantics></math>.</p>
+<p>We recall the requisite reduction terminology. A Delaunay cell for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is the convex hull of all lattice sites nearest to a point of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>;
+the full-dimensional cells tile space, and their circumspheres have
+empty interiors of lattice sites. A Delaunay triangulation is such a
+tessellation consisting of simplices. A secondary cone of a fixed
+triangulation is the set of positive definite forms having that
+triangulation as their Delaunay tessellation. The closure of a maximal
+(full-dimensional) secondary cone is rational polyhedral, with the
+positive definite part allowing coalescence of its simplices into larger
+Delaunay cells. In particular a triangulation defining such a cone
+refines the actual Delaunay tessellation of every positive definite form
+in its closure. Here and below a closed cone is taken in the vector
+space of symmetric matrices. Classical Voronoi reduction gives an
+effectively enumerable finite list of maximal secondary cones up to
+integral basis changes; see [<a href="#ref-SV">6, Theorem 5.3 and
+Proposition 5.4 of the preprint</a>] and [<a href="#ref-DSGSW">12,
+Theorems 3.1–3.4 of the preprint</a>]. Each triangulation is invariant
+under lattice translations and has finitely many simplex orbits.</p>
+<div id="def:tile" class="definition">
+<p><strong>Definition 2</strong> (Fundamental tile and facet radius).
+For a triangulation invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℤ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb Z^d</annotation></semantics></math>-translations,
+a <em>fundamental tile</em> is a finite closed union of full-dimensional
+simplices whose translates by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℤ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb Z^d</annotation></semantics></math>
+cover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>
+and have pairwise disjoint interiors. No convexity, manifold or
+ball-topology condition is imposed. A facet is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(d-1)</annotation></semantics></math>-dimensional
+simplex; its affine circumradius is the circumradius of its vertices
+measured within their affine hull, in the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>-metric.</p>
+</div>
+<span id="main-result"></span><div id="main" class="theorem">
+<p><strong>Theorem 3</strong>. <em>For each fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\geq2</annotation></semantics></math>,
+there is an effectively enumerable finite list of convex branches which
+describes the trapping forms up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">L</mi></mrow><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℤ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{GL}_d(\mathbb Z)</annotation></semantics></math>-equivalence.
+Each branch is the positive definite part of a closed set defined by
+rational linear inequalities and rational linear matrix inequalities in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+alone. The following hold.</em></p>
+<ol>
+<li><p><em>For every positive definite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+in the closure of a maximal secondary cone,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is trapping if and only if its defining triangulation has a connected
+fundamental tile consisting of one simplex per translation orbit, with
+the affine circumradius of each boundary facet at most one. Every such
+tile has covered boundary in the unit-ball family.</em></p></li>
+<li><p><em>Every nonempty branch is bounded and has a unique determinant
+maximizer. The global minimum trapping density is attained, and its
+normalized value is real algebraic. A finite exact algorithm computes an
+optimal Gram matrix and the normalized minimum.</em></p></li>
+<li><p><em>Every local density minimum among trapping forms is strict in
+a neighborhood in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup><annotation encoding="application/x-tex">\mathcal S_{++}^d</annotation></semantics></math>,
+and its Gram matrix has real algebraic entries. There are finitely many
+classes of local minima up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">L</mi></mrow><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℤ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{GL}_d(\mathbb Z)</annotation></semantics></math>-equivalence,
+and this finite list can be computed effectively.</em></p></li>
+</ol>
+</div>
+<p>The first assertion supplies the geometric certificate. The finite
+convex formulation and the existence and finiteness statements follow
+from the certificate together with a uniform covering-radius bound. We
+establish these steps separately.</p>
+<h2 id="the-geometric-certificate">3. The geometric certificate</h2>
+<p>Fix a maximal secondary cone with defining triangulation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒯</mi><annotation encoding="application/x-tex">\mathcal T</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+belong to its closure in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup><annotation encoding="application/x-tex">\mathcal S_{++}^d</annotation></semantics></math>.
+Index the translation orbits of full-dimensional simplices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒯</mi><annotation encoding="application/x-tex">\mathcal T</annotation></semantics></math>
+by a finite set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+and choose a representative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>u</mi></msub><annotation encoding="application/x-tex">S_u</annotation></semantics></math>
+for each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">u\in I</annotation></semantics></math>.
+The dual adjacency graph has one vertex per full-dimensional simplex in
+space and one edge for each shared facet. Its quotient by integer
+translations is a finite multigraph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.
+This graph is connected: a generic polygonal path between simplex
+interiors crosses only finitely many facets and avoids faces of
+codimension at least two.</p>
+<div id="def:winding" class="definition">
+<p><strong>Definition 4</strong> (Displacement and winding). For an
+oriented edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>:</mo><mi>u</mi><mo>→</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">e:u\to v</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>e</mi></msub><mo>∈</mo><msup><mi>ℤ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\delta_e\in\mathbb Z^d</annotation></semantics></math>
+be the translation such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>u</mi></msub><annotation encoding="application/x-tex">S_u</annotation></semantics></math>
+is adjacent across the specified facet to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>v</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">S_v+\delta_e</annotation></semantics></math>.
+The reverse edge has displacement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>δ</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">-\delta_e</annotation></semantics></math>.
+A closed walk has <em>winding</em> equal to the sum of its oriented
+displacements. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mo>&gt;</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_{&gt;1}(Q)</annotation></semantics></math>
+denote the subgraph retaining precisely the edges whose shared facet has
+affine circumradius strictly greater than one; all vertices are
+retained.</p>
+</div>
+<p>The quotient is allowed to have loops and parallel edges. A walk
+lifts to a walk of simplices starting at the chosen lift of its initial
+vertex, with final translation equal to the initial translation plus the
+sum of displacements. Changing the representatives changes labels but
+does not change the winding of a closed walk.</p>
+<div id="highnecessary" class="lemma">
+<p><strong>Lemma 5</strong>. <em>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is trapping, every closed walk in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mo>&gt;</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_{&gt;1}(Q)</annotation></semantics></math>
+has zero winding.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For adjacent simplices, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_1,c_2</annotation></semantics></math>
+be their circumcenters, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+be their shared facet. Each simplex lies in a Delaunay cell for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>;
+its circumcenter is the center of the empty sphere of the cell. The
+sites of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+are nearest lattice sites at both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>2</mn></msub><annotation encoding="application/x-tex">c_2</annotation></semantics></math>.
+For any site
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">w\in F</annotation></semantics></math>
+and any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msup><mi>ℤ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">a\in\mathbb Z^d</annotation></semantics></math>,
+the inequality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>c</mi><mo>−</mo><mi>w</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>c</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">Q[c-w]\leq Q[c-a]</annotation></semantics></math>
+is affine in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+after cancellation of the quadratic terms. It therefore holds throughout
+the segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[c_1,c_2]</annotation></semantics></math>.
+All vertices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+are equidistant from each point of this segment, so the orthogonal
+projection in the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>-metric
+onto the affine hull of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is its affine circumcenter. Writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>F</mi></msub><annotation encoding="application/x-tex">\rho_F</annotation></semantics></math>
+for its affine circumradius, we obtain
+<span id="segment" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>ρ</mi><mi>F</mi></msub><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{segment}
+ f_Q(c)\geq\rho_F\qquad (c\in[c_1,c_2]).</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+This includes the case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_1=c_2</annotation></semantics></math>
+arising on a degenerate secondary-cone boundary.</p>
+<p>If a closed walk in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mo>&gt;</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_{&gt;1}(Q)</annotation></semantics></math>
+has nonzero winding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>,
+its lift gives a chain of such segments from a circumcenter to its
+translate by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.
+All segments lie in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>
+by <a href="#segment" data-reference-type="eqref" data-reference="segment">(1)</a>. Translating this chain
+successively by integer multiples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+produces an unbounded connected subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>.
+This contradicts trapping. ◻</p>
+</div>
+<p>Notice the direction of <a href="#segment" data-reference-type="eqref" data-reference="segment">(1)</a>: the
+affine circumcenter can be outside the actual dual segment. We have not
+asserted equality of the two edge weights, or the necessity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>F</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho_F&gt;1</annotation></semantics></math>
+for an individual dual segment to avoid the balls. The reverse
+implication of Lemma <a href="#highnecessary" data-reference-type="ref" data-reference="highnecessary">5</a> is global and will be obtained on
+the Delaunay side.</p>
+<div id="def:compatible" class="definition">
+<p><strong>Definition 6</strong> (Compatibility). Choose a spanning tree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+ignoring loops when choosing tree edges. Choose a root and assign a
+vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><msup><mi>ℤ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">h(u)\in\mathbb Z^d</annotation></semantics></math>
+to each vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+starting with zero at the root and summing displacements on the unique
+tree path to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.
+An oriented edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>:</mo><mi>u</mi><mo>→</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">e:u\to v</annotation></semantics></math>
+is <em>compatible with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></em>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>δ</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">h(v)=h(u)+\delta_e</annotation></semantics></math>,
+and incompatible otherwise. This condition is independent of the
+orientation, and of adding the same vector to all heights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(u)</annotation></semantics></math>.</p>
+</div>
+<div id="tilelemma" class="lemma">
+<p><strong>Lemma 7</strong>. <em>For any spanning tree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+the set
+<span id="tile" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>B</mi></msub><mo>=</mo><munder><mo>⋃</mo><mrow><mi>u</mi><mo>∈</mo><mi>I</mi></mrow></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>u</mi></msub><mo>+</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\label{tile}
+ P_B=\bigcup_{u\in I}\bigl(S_u+h(u)\bigr)</annotation></semantics></math><span class="equation-tag">(2)</span></span>
+is a connected fundamental tile. The boundary of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>B</mi></msub><annotation encoding="application/x-tex">P_B</annotation></semantics></math>
+is the union of the facets of selected simplices associated with
+incompatible edges.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The tree edges link the chosen simplices through
+common facets, so their finite closed union is connected and bounded.
+Since one simplex per orbit was chosen, translating these chosen
+simplices enumerates all full-dimensional simplices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒯</mi><annotation encoding="application/x-tex">\mathcal T</annotation></semantics></math>
+exactly once. Their translates cover the space. If the interiors of two
+distinct translated unions intersected, their common open set would
+contain an interior point of a full-dimensional simplex selected in
+both, which is impossible.</p>
+<p>The relative interior of any facet of a chosen simplex is in the
+interior of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>B</mi></msub><annotation encoding="application/x-tex">P_B</annotation></semantics></math>
+if and only if its neighboring simplex is also chosen. By the definition
+of the displacement labels, this is precisely the compatibility
+condition. It remains to check that no lower-dimensional boundary points
+were missed. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>∂</mi><msub><mi>P</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">p\in\partial P_B</annotation></semantics></math>.
+Local finiteness gives a small open ball about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+meeting only simplices containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+There are interiors of both chosen and unchosen full-dimensional
+simplices in the ball: otherwise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+would be an interior point of the union, or would not belong to it. A
+generic segment between such interior points, contained in the ball and
+avoiding the codimension-two skeleton, crosses from a chosen to an
+unchosen simplex across a facet. Both simplices contain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+and their common facet therefore contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+This is an incompatible boundary facet. The entire closed facet belongs
+to the boundary by closedness. This proves the claimed description
+without any extra topological assumption on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>B</mi></msub><annotation encoding="application/x-tex">P_B</annotation></semantics></math>. ◻</p>
+</div>
+<div id="coverage" class="lemma">
+<p><strong>Lemma 8</strong>. <em>If a facet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+has affine circumradius at most one in the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>-metric,
+it is covered by the closed unit balls about its own vertices.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let the vertices be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">w_0,\ldots,w_{d-1}</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>
+be the affine circumcenter and write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x=\sum_i\alpha_iw_i</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha_i\geq0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_i\alpha_i=1</annotation></semantics></math>.
+The variance identity gives
+<span id="variance" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>−</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msubsup><mi>ρ</mi><mi>F</mi><mn>2</mn></msubsup><mo>−</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>−</mo><mi>o</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{variance}
+ \sum_i\alpha_i Q[x-w_i]=\rho_F^2-Q[x-o]\leq1.</annotation></semantics></math><span class="equation-tag">(3)</span></span>
+At least one squared distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>−</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">Q[x-w_i]</annotation></semantics></math>
+is at most one. The use of closed balls is essential at equality. ◻</p>
+</div>
+<div id="criterion" class="theorem">
+<p><strong>Theorem 9</strong>. <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+in the positive definite part of the closed secondary cone of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒯</mi><annotation encoding="application/x-tex">\mathcal T</annotation></semantics></math>,
+the following are equivalent:</em></p>
+<ol>
+<li><p><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is trapping;</em></p></li>
+<li><p><em>every closed walk in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mo>&gt;</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_{&gt;1}(Q)</annotation></semantics></math>
+has zero winding;</em></p></li>
+<li><p><em>there is a spanning tree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+such that every incompatible edge has facet circumradius at most
+one.</em></p></li>
+</ol>
+<p><em>For such a tree, the tile in <a href="#tile" data-reference-type="eqref" data-reference="tile">(2)</a> has its
+entire boundary covered, and every component of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>
+is contained in the interior of a single translate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>B</mi></msub><annotation encoding="application/x-tex">P_B</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Lemma <a href="#highnecessary" data-reference-type="ref" data-reference="highnecessary">5</a> proves
+the first implication. For the second, take a spanning forest of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mo>&gt;</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_{&gt;1}(Q)</annotation></semantics></math>,
+including its isolated vertices, and extend this forest to a spanning
+tree of the connected graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.
+The unique tree path between two vertices in a component of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mo>&gt;</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_{&gt;1}(Q)</annotation></semantics></math>
+is the path in that component’s forest tree. Each edge of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mo>&gt;</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_{&gt;1}(Q)</annotation></semantics></math>,
+together with the reverse tree path between its endpoints, is a closed
+walk in the retained graph. Its winding is zero. Thus every retained
+edge is compatible. This also applies to an edge that is a loop. All
+incompatible edges must have radius at most one.</p>
+<p>For the last implication apply Lemmas <a href="#tilelemma" data-reference-type="ref" data-reference="tilelemma">7</a> and <a href="#coverage" data-reference-type="ref" data-reference="coverage">8</a> to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>B</mi></msub><annotation encoding="application/x-tex">P_B</annotation></semantics></math>
+and each of its translates. The complement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>
+avoids every translated tile boundary. Consequently the sets
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>Q</mi></msub><mo>∩</mo><mo>int</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>B</mi></msub><mo>+</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>∈</mo><msup><mi>ℤ</mi><mi>d</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">U_Q\cap\operatorname{int}(P_B+z),\qquad z\in\mathbb Z^d,</annotation></semantics></math>
+are disjoint relatively open subsets covering
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>.
+Each is also relatively closed in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>,
+because its complement is a union of the others. A connected component
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>
+therefore lies in one of these sets and is bounded. This proves trapping
+and the additional assertion. ◻</p>
+</div>
+<p>The theorem applies to degenerate forms on closed cones, including
+coalescing Delaunay circumcenters. It establishes a winding criterion
+but does not assert that the retained graph recovers the individual
+complementary components. Moreover, the existence of <em>any</em>
+fundamental tile of the kind stated in Theorem <a href="#main" data-reference-type="ref" data-reference="main">3</a>(1) is sufficient,
+by the same boundary argument; the construction above gives necessity
+with a spanning tree certificate.</p>
+<div id="squareexample" class="example">
+<p><strong>Example 10</strong>. Consider the planar square lattice of
+side length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">9/5</annotation></semantics></math>,
+with each square divided by the same diagonal. It lies on a
+secondary-cone boundary. There are two triangle orbits, represented by
+the lower-right and upper-left triangles in a square. The quotient graph
+has three edges between these two vertices, of displacements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-1)</annotation></semantics></math>
+in integer lattice coordinates. The diagonal has affine circumradius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><msqrt><mn>2</mn></msqrt><mi>/</mi><mn>10</mn><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">9\sqrt{2}/10&gt;1</annotation></semantics></math>;
+the other two facet orbits have radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>10</mn><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">9/10&lt;1</annotation></semantics></math>.
+The tree consisting of the diagonal edge has both heights zero. Its tile
+is a square with ball-covered sides, despite an uncovered region around
+its center. The diagonal is compatible and the other edges are
+incompatible. The two dual circumcenters coincide. See Figure <a href="#fig:tile" data-reference-type="ref" data-reference="fig:tile">1</a>.</p>
+</div>
+<figure id="fig:tile">
+<img src="figure-1.png" alt="Square fundamental tile with covered sides and uncovered center, and quotient adjacency graph with its retained diagonal edge.">
+<figcaption>Figure 1. A square-lattice illustration of the tile certificate. The
+diagonal joins the two selected triangles; their square boundary is
+covered by closed unit disks. In the quotient adjacency graph, the
+retained diagonal edge has displacement zero. The other edges are
+incompatible with this tree, but their facets are covered.</figcaption>
+</figure>
+<h2 id="finite-convex-optimization">4. Finite convex optimization</h2>
+<p>The affine circumradius admits the following classical linear matrix
+inequality, as used in lattice covering theory [<a href="#ref-SV">6,
+Section 7</a>]. For a facet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+with vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">w_0,\ldots,w_{d-1}</annotation></semantics></math>
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>F</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mn>1</mn></msub><mo>−</mo><msub><mi>w</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>w</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>G</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>W</mi><mi>F</mi><mi>𝖳</mi></msubsup><mi>Q</mi><msub><mi>W</mi><mi>F</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>b</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">W_F=(w_1-w_0,\ldots,w_{d-1}-w_0),\quad
+ G_F(Q)=W_F^{\mathsf T}QW_F,\quad
+ b_F(Q)=\tfrac12\operatorname{diag}(G_F(Q)),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>diag</mo><annotation encoding="application/x-tex">\operatorname{diag}</annotation></semantics></math>
+denotes the column of diagonal entries. The matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_F(Q)</annotation></semantics></math>
+is positive definite because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>F</mi></msub><annotation encoding="application/x-tex">W_F</annotation></semantics></math>
+has full column rank. Equidistance of the vertices from the affine
+circumcenter gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>=</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>W</mi><mi>F</mi></msub><msub><mi>G</mi><mi>F</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>b</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">o=w_0+W_FG_F(Q)^{-1}b_F(Q)</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ρ</mi><mi>F</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>b</mi><mi>F</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝖳</mi></msup><msub><mi>G</mi><mi>F</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>b</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho_F^2=b_F(Q)^{\mathsf T}G_F(Q)^{-1}b_F(Q)</annotation></semantics></math>.
+By the Schur complement criterion,
+<span id="lmi" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>F</mi></msub><mo>≤</mo><mn>1</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><msub><mi>ℳ</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center"><msub><mi>G</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="center"><msub><mi>b</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="center"><msub><mi>b</mi><mi>F</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝖳</mi></msup></mtd><mtd columnalign="center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>≽</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{lmi}
+ \rho_F\leq1\quad\Longleftrightarrow\quad
+ \mathcal M_F(Q):=\begin{pmatrix}G_F(Q)&amp;b_F(Q)\\ b_F(Q)^{\mathsf T}&amp;1\end{pmatrix}\succeq0.</annotation></semantics></math><span class="equation-tag">(4)</span></span>
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\succeq0</annotation></semantics></math>
+denotes positive semidefiniteness. Each entry is an affine function with
+rational coefficients of the entries of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.</p>
+<p>For each maximal secondary cone representative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+in the finite Voronoi list and each spanning tree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+of its fixed quotient graph, define the convex branch
+<span id="branch" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒞</mi><mrow><mi>𝒯</mi><mo>,</mo><mi>B</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>Q</mi><mo>∈</mo><mi>C</mi><mo>∩</mo><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup><mo>:</mo><msub><mi>ℳ</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≽</mo><mn>0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> for every incompatible facet </mtext><mspace width="0.333em"></mspace></mrow><mi>F</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\label{branch}
+ \mathcal C_{\mathcal T,B}=\{Q\in C\cap\mathcal S_{++}^d:\mathcal M_F(Q)\succeq0\text{ for every incompatible facet }F\},</annotation></semantics></math><span class="equation-tag">(5)</span></span>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+denotes the <em>closure</em> of the cone in this formula. The compatible
+edges, facet orbits and their integer matrices depend on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒯</mi><annotation encoding="application/x-tex">\mathcal T</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+not on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.
+The inequalities of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+are rational linear; <a href="#lmi" data-reference-type="eqref" data-reference="lmi">(4)</a> is a rational linear matrix inequality.
+Thus the branch in <a href="#branch" data-reference-type="eqref" data-reference="branch">(5)</a> is convex and relatively closed in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup><annotation encoding="application/x-tex">\mathcal S_{++}^d</annotation></semantics></math>.
+By Theorem <a href="#criterion" data-reference-type="ref" data-reference="criterion">9</a>, these branches describe exactly the
+trapping forms within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∩</mo><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup></mrow><annotation encoding="application/x-tex">C\cap\mathcal S_{++}^d</annotation></semantics></math>.
+Taking all representatives gives the finite description up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">L</mi></mrow><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℤ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{GL}_d(\mathbb Z)</annotation></semantics></math>.
+This proves the formulation in Theorem <a href="#main" data-reference-type="ref" data-reference="main">3</a>.</p>
+<p>We next establish uniform estimates, needed because the positive
+definite condition excludes singular limits.</p>
+<div id="uniform" class="lemma">
+<p><strong>Lemma 11</strong>. <em>For every trapping form in dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\geq2</annotation></semantics></math>,
+the shortest nonzero lattice length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">s_Q</annotation></semantics></math>
+and the covering radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">R_Q</annotation></semantics></math>
+satisfy
+<span id="uniformbound" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>Q</mi></msub><mo>≤</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>R</mi><mi>Q</mi><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><msubsup><mi>s</mi><mi>Q</mi><mn>2</mn></msubsup><mo>≤</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{uniformbound}
+ s_Q\leq2,\qquad R_Q^2\leq1+\tfrac14s_Q^2\leq2.</annotation></semantics></math><span class="equation-tag">(6)</span></span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The Voronoi cell of a site consists of all points
+having it as a nearest site. The tessellation is periodic and locally
+finite, and its cells are bounded, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">f_Q</annotation></semantics></math>
+has a finite maximum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">R_Q</annotation></semantics></math>
+by periodicity and continuity. Every point on the Voronoi boundary has
+two distinct nearest sites, at distance at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">s_Q</annotation></semantics></math>
+from one another; hence its distance to the lattice is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>Q</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">s_Q/2</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\geq2</annotation></semantics></math>,
+the union of the boundaries of all Voronoi cells is connected and
+unbounded. Indeed each cell boundary is connected, and the facet
+adjacency graph of the tessellation is connected by generic paths. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>Q</mi></msub><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s_Q&gt;2</annotation></semantics></math>
+this entire union would be contained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>,
+contrary to trapping.</p>
+<p>Take a deepest hole
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>Q</mi></msub></mrow><annotation encoding="application/x-tex">f_Q(z)=R_Q</annotation></semantics></math>,
+and a shortest nonzero lattice vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.
+Both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>+</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">z+\lambda</annotation></semantics></math>
+are at distance at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">R_Q</annotation></semantics></math>
+from every lattice site. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\leq t\leq1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msup><mi>ℤ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">a\in\mathbb Z^d</annotation></semantics></math>,
+the identity
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>z</mi><mo>+</mo><mi>t</mi><mi>λ</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>z</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mi>t</mi><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>z</mi><mo>+</mo><mi>λ</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>λ</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">Q[z+t\lambda-a]=(1-t)Q[z-a]+tQ[z+\lambda-a]-t(1-t)Q[\lambda]</annotation></semantics></math>
+yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>Q</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>+</mo><mi>t</mi><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≥</mo><msubsup><mi>R</mi><mi>Q</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>s</mi><mi>Q</mi><mn>2</mn></msubsup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">f_Q(z+t\lambda)^2\geq R_Q^2-s_Q^2/4</annotation></semantics></math>.
+If the latter exceeded one, the segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>z</mi><mo>,</mo><mi>z</mi><mo>+</mo><mi>λ</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[z,z+\lambda]</annotation></semantics></math>
+and its successive translates by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+would form an unbounded connected subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">U_Q</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>Q</mi><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn><mo>+</mo><msubsup><mi>s</mi><mi>Q</mi><mn>2</mn></msubsup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">R_Q^2\leq1+s_Q^2/4</annotation></semantics></math>,
+and the claimed inequalities follow. ◻</p>
+</div>
+<div id="attainment" class="lemma">
+<p><strong>Lemma 12</strong>. <em>Every nonempty branch in <a href="#branch" data-reference-type="eqref" data-reference="branch">(5)</a> is bounded and attains a unique
+determinant maximum at a real algebraic positive definite
+matrix.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Fix a full-dimensional simplex of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒯</mi><annotation encoding="application/x-tex">\mathcal T</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+be the invertible integer matrix of its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+edge vectors from one vertex. For every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+in the branch, its vertices lie on a common empty Delaunay sphere of
+radius at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>Q</mi></msub><mo>≤</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">R_Q\leq\sqrt2</annotation></semantics></math>.
+Each diagonal entry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mi>𝖳</mi></msup><mi>Q</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">V^{\mathsf T}QV</annotation></semantics></math>
+is therefore at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>.
+The absolute values of its off-diagonal entries are also at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>,
+by Cauchy–Schwarz. Inverting the fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+bounds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+throughout the branch.</p>
+<p>Choose a determinant-maximizing sequence with determinant bounded
+below by a positive constant, which is possible because the branch is
+nonempty. Boundedness gives a convergent subsequence with a positive
+semidefinite limit. Its determinant is positive by continuity, so the
+limit is positive definite. Relative closedness places the limit in the
+branch. Strict concavity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mo>det</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\log\det Q</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup><annotation encoding="application/x-tex">\mathcal S_{++}^d</annotation></semantics></math>
+implies uniqueness of the maximizing matrix, since the midpoint of
+distinct maximizers would have greater determinant.</p>
+<p>Finally, the branch is rational semialgebraic: positive
+semidefiniteness is expressible by principal minors, positive
+definiteness by strict principal-minor conditions, and the remaining
+conditions are rational linear inequalities. The unique optimizer is
+itself specified by a rational first-order formula over the real field,
+requiring feasibility and the nonexistence of a feasible form with
+larger determinant. Real quantifier elimination [<a href="#ref-BPR">13</a>] makes this a rational semialgebraic singleton,
+whose coordinates are real algebraic. The same procedure computes its
+entries exactly in principle. ◻</p>
+</div>
+<p>Scaling a cubic lattice sufficiently small makes its covering radius
+at most one and gives a trapping form. At least one representative
+branch is therefore nonempty. The finite collection of maxima in
+Lemma <a href="#attainment" data-reference-type="ref" data-reference="attainment">12</a> yields an attained global maximum,
+which can be computed by testing nonemptiness, computing each algebraic
+optimizer, and comparing their algebraic determinants. Its reciprocal
+square root is algebraic, proving Theorem <a href="#main" data-reference-type="ref" data-reference="main">3</a>(2); the actual
+density additionally includes the factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>d</mi></msub><annotation encoding="application/x-tex">\kappa_d</annotation></semantics></math>.</p>
+<h2 id="local-optimality">5. Local optimality</h2>
+<p>We must also handle different secondary cones meeting near a fixed
+form, since local determinant maximality in one branch alone does not
+imply local maximality among all trapping forms.</p>
+<div id="localfinite" class="lemma">
+<p><strong>Lemma 13</strong>. <em>In a sufficiently small neighborhood
+of any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>0</mn></msub><mo>∈</mo><msubsup><mi>𝒮</mi><mrow><mi>+</mi><mo>+</mo></mrow><mi>d</mi></msubsup></mrow><annotation encoding="application/x-tex">Q_0\in\mathcal S_{++}^d</annotation></semantics></math>,
+only finitely many branches in actual Gram coordinates can occur,
+including all integral transforms of the representative
+branches.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Choose constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">0&lt;a&lt;b</annotation></semantics></math>
+so that every form in the neighborhood has eigenvalues in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>.
+By coordinate rounding in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℤ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb Z^d</annotation></semantics></math>,
+its covering radius satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>Q</mi></msub><mo>≤</mo><msqrt><mrow><mi>b</mi><mi>d</mi></mrow></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R_Q\leq\sqrt{bd}/2</annotation></semantics></math>.
+Every Delaunay cell has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>-diameter
+at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>R</mi><mi>Q</mi></msub></mrow><annotation encoding="application/x-tex">2R_Q</annotation></semantics></math>.
+In particular any simplex of a triangulation whose closed cone contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+has integer edge vectors of ordinary Euclidean length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>b</mi><mi>d</mi><mi>/</mi><mi>a</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{bd/a}</annotation></semantics></math>.
+Translate a vertex of the simplex to zero; then there are only finitely
+many possible simplices. Hence there are only finitely many possible
+periodic triangulations with closed cones meeting this neighborhood,
+since each is specified by its finite set of simplex orbits. Each such
+triangulation has finitely many spanning trees and therefore finitely
+many branches.</p>
+<p>This enumeration is effective from the finite global representative
+list. For each representative choose one full-dimensional simplex with
+invertible edge matrix. Under an integral change of lattice coordinates
+each column of that matrix must be carried to an integer vector of
+length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>b</mi><mi>d</mi><mi>/</mi><mi>a</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{bd/a}</annotation></semantics></math>
+if the transformed cone meets the neighborhood. Enumerate these possible
+images, solve for the coordinate transformation, and retain only integer
+unimodular matrices. The resulting finite list includes all the needed
+transformed cones and branches. The bounds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+can be chosen rational for an algebraic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#main" data-reference-type="ref" data-reference="main">3</a>(3).</em> Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>
+is a local determinant maximum among trapping forms. On each branch
+containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>,
+it must be the unique branch maximum. Otherwise a segment to the branch
+maximizer, using strict concavity of the log determinant, gives strictly
+better forms arbitrarily near
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>.
+Lemma <a href="#localfinite" data-reference-type="ref" data-reference="localfinite">13</a> gives finitely many branches near
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>.
+All are relatively closed, so there is a smaller neighborhood meeting
+only branches that contain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>.
+Every distinct feasible form there has strictly smaller determinant, by
+uniqueness in each of these branches. This establishes strict local
+optimality in Gram coordinates. Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>
+is the unique maximizer of every branch containing it, the same
+finite-neighborhood argument proves strict local optimality.</p>
+<p>Every local maximum is thus a branch maximum, so up to integral
+equivalence there are finitely many, each algebraic by Lemma <a href="#attainment" data-reference-type="ref" data-reference="attainment">12</a>. To compute the actual list, start
+with the finite set of representative branch maxima. For each candidate,
+use the effective neighborhood enumeration of Lemma <a href="#localfinite" data-reference-type="ref" data-reference="localfinite">13</a> to identify all containing branches
+and test whether the candidate is their maximizer. These are exact
+algebraic tests. Congruent forms can be identified effectively: if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mi>𝖳</mi></msup><mi>Q</mi><mi>M</mi><mo>=</mo><mi>Q</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">M^{\mathsf T}QM=Q'</annotation></semantics></math>
+for an integral unimodular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+and fixed positive definite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>,</mo><mi>Q</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">Q,Q'</annotation></semantics></math>,
+the columns of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+are bounded by the positive minimum eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+and the diagonal values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">Q'</annotation></semantics></math>.
+Thus finitely many integer matrices need be tested. Converting
+determinant maxima to density minima proves the assertion. ◻</p>
+</div>
+<h2 id="conclusion">6. Conclusion</h2>
+<p>The fundamental tile certificate converts a topological condition on
+the complement of closed balls into finitely many matrix inequalities,
+even for nonsimplicial Delaunay cells. The resulting finite optimization
+is over every lattice shape, not just a chosen family. The classical
+reduction and matrix-inequality ingredients then yield algebraic optimal
+forms and strict, isolated local optima modulo lattice equivalence.
+There is no claim of efficient enumeration; the number of cone
+representatives and spanning trees can be very large. An explicit
+evaluation in dimensions beyond the known low-dimensional cases remains
+a separate problem. Dimension one is deliberately excluded: every
+periodic array of closed intervals of positive length has bounded
+uncovered components (or none), even with arbitrarily large separation,
+so its trapping density has infimum zero and no minimizer.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 class="unnumbered" id="historical-source-note">Historical source
+note</h2>
+<p>The account of the early Fejes Tóth and Bleicher results follows the
+bibliographic and historical descriptions in [<a href="#ref-chess">4</a>] and [<a href="#ref-survey">3</a>]; their full
+original texts were not directly consulted. The description of
+Kerstein’s result is based on the publisher’s abstract and its explicit
+treatment in [<a href="#ref-Sastry">9, Section III</a>]. We distinguish
+the fixed-family calculations in [<a href="#ref-percolate">11</a>] from
+the present optimization; no assertion is made about inaccessible
+unpublished work or the absence of all equivalent arguments.</p>
+<h2 id="references">References</h2><ol><li id="ref-BMP"><p>P. Brass, W. Moser and J. Pach, <em>Research Problems in Discrete
+Geometry</em>, Springer, New York, 2005, Section 3.5, Problem 2, p. 150.
+<a href="https://doi.org/10.1007/0-387-29929-7">DOI</a>.</p>
+</li><li id="ref-Bleicher"><p>M. N. Bleicher, The thinnest three-dimensional point lattice trapping
+a sphere, <em>Studia Sci. Math. Hungar.</em> <strong>10</strong> (1975),
+157–170.</p>
+</li><li id="ref-survey"><p>G. Fejes Tóth, L. Fejes Tóth and W. Kuperberg, <em>Miscellaneous
+problems about packing and covering</em>, <a
+href="https://arxiv.org/abs/2202.11366v1">arXiv:2202.11366v1</a>, 2022,
+Section 16.</p>
+</li><li id="ref-chess"><p>K. Böröczky, I. Bárány, E. Makai, Jr. and J. Pach, Maximal volume
+enclosed by plates and proof of the chessboard conjecture, <em>Discrete
+Math.</em> <strong>60</strong> (1986), 101–120. <a
+href="https://doi.org/10.1016/0012-365X(86)90006-3">DOI</a>.</p>
+</li><li id="ref-MM"><p>E. Makai, Jr. and H. Martini, <em>Density estimates for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-impassable
+lattices of balls and general convex bodies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math></em>,
+<a href="https://arxiv.org/abs/1612.01307v1">arXiv:1612.01307v1</a>,
+2016, Section 3.</p>
+</li><li id="ref-SV"><p>A. Schürmann and F. Vallentin, Computational approaches to lattice
+packing and covering problems, <em>Discrete Comput. Geom.</em>
+<strong>35</strong> (2006), 73–116. <a
+href="https://doi.org/10.1007/s00454-005-1202-2">DOI</a>; <a
+href="https://arxiv.org/abs/math/0403272v3">arXiv:math/0403272v3</a>.</p>
+</li><li id="ref-SVlocal"><p>A. Schürmann and F. Vallentin, Methods in the local theory of packing
+and covering lattices, Proceedings of the COE Workshop on Sphere
+Packings, Fukuoka, 2004, pp. 122–136. <a
+href="https://arxiv.org/abs/math/0412320v2">arXiv:math/0412320v2</a>,
+revised 2008.</p>
+</li><li id="ref-Kerstein"><p>A. R. Kerstein, Equivalence of the void percolation problem for
+overlapping spheres and a network problem, <em>J. Phys. A: Math.
+Gen.</em> <strong>16</strong> (1983), 3071–3075. <a
+href="https://doi.org/10.1088/0305-4470/16/13/031">DOI</a>.</p>
+</li><li id="ref-Sastry"><p>S. Sastry, D. S. Corti, P. G. Debenedetti and F. H. Stillinger,
+Statistical geometry of particle packings. I. Algorithm for exact
+determination of connectivity, volume, and surface areas of void space
+in monodisperse and polydisperse sphere packings, <em>Phys. Rev. E</em>
+<strong>56</strong> (1997), 5524–5532. <a
+href="https://doi.org/10.1103/PhysRevE.56.5524">DOI</a>; <a
+href="https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper231.pdf">author’s
+copy</a>.</p>
+</li><li id="ref-Charb"><p>B. Charbonneau, P. Charbonneau, Y. Hu and Z. Yang, High-dimensional
+percolation criticality and hints of mean-field-like caging of the
+random Lorentz gas, <em>Phys. Rev. E</em> <strong>104</strong> (2021),
+024137. <a href="https://doi.org/10.1103/PhysRevE.104.024137">DOI</a>;
+<a href="https://arxiv.org/abs/2105.04711">arXiv:2105.04711</a>.</p>
+</li><li id="ref-percolate"><p><em>Percolate: research collection on lattice void percolation</em>,
+September 2026 collection, <a
+href="https://percolate.space/research/">research catalogue</a>,
+accessed December 30, 2026.</p>
+</li><li id="ref-DSGSW"><p>M. Dutour Sikirić, A. Garber, A. Schürmann and C. Waldmann, The
+complete classification of five-dimensional Dirichlet–Voronoi polyhedra,
+<a href="https://arxiv.org/abs/1507.00238v2">arXiv:1507.00238v2</a>,
+Section 3.</p>
+</li><li id="ref-BPR"><p>S. Basu, R. Pollack and M.-F. Roy, <em>Algorithms in Real Algebraic
+Geometry</em>, 2nd ed., Springer, Berlin, 2006. <a
+href="https://doi.org/10.1007/3-540-33099-2">DOI</a>.</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Lattice point trapping by balls: a finite convex optimization theorem, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, December 30, 2026. <a href="https://opencombgeo.github.io/preprints/lattice-point-trapping-finite-convex-programs.pdf">PDF</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2026latticepointtrapping,
+  author = {Alexander Tolmachev},
+  title = {Lattice point trapping by balls: a finite convex optimization theorem},
+  howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+  year = {2026},
+  month = dec,
+  date = {2026-12-30},
+  url = {https://opencombgeo.github.io/preprints/lattice-point-trapping-finite-convex-programs.pdf}
+}
+</pre></details></div></main></body></html>

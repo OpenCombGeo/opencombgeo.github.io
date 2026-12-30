@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SPD}{\mathcal S_{++}^d}
+\newcommand{\GL}{\mathrm{GL}_d(\Z)}
+\title{Lattice point trapping by balls: a finite convex optimization theorem}
+\author{Alexander Tolmachev}
+\date{December 30, 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For each fixed dimension at least two, we characterize the Gram matrices of lattices whose closed unit balls leave only bounded complementary components. Up to integral changes of basis, these matrices form a finite union of explicit convex sets given by rational linear matrix inequalities on closed secondary cones. The geometric certificate is a connected, bounded fundamental tile consisting of one Delaunay simplex from each translation orbit, with its entire boundary covered by balls centered at the vertices of its boundary facets. Every nonempty convex branch attains a unique determinant maximum. Consequently the minimum trapping density is attained, its ratio to the unit-ball volume is algebraic, and all local density minima are strict and algebraic in the normalized sense, with only finitely many classes up to lattice congruence. This gives an effective exact optimization procedure in arbitrary fixed dimension rather than a new numerical value for a particular dimension.
+\end{abstract}
+
+\section{Introduction}
+
+Packing and covering control two different aspects of a family of congruent balls: overlap and the presence of uncovered points. A third natural requirement, originating in the work of L. Fejes T\'oth, is that uncovered points cannot escape to infinity without meeting a ball. For a lattice of ball centers the minimum density subject to this requirement is the lattice point-trapping problem. Brass, Moser and Pach formulate this optimization in \cite[Section 3.5, Problem 2, p. 150]{BMP}, in particular for Euclidean balls. The chessboard problem and Bleicher's three-dimensional result \cite{Bleicher} are discussed in \cite[Section 16]{survey}. We study the structure of the optimization in all fixed dimensions, without an additional packing requirement.
+
+There are two important sources of methods for this problem. In discrete geometry, B\"or\"oczky, B\'ar\'any, Makai and Pach \cite[Section 2]{chess} use translation classes of bounded complementary components and their boundaries to prove the chessboard density lower bound of $1/2$ for trapping lattice arrangements of translates of convex bodies. A trapping family is also line-impassable; results on this weaker property, such as those in \cite[Theorem 3.7]{MM}, already give lower bounds for lattice point trapping. In lattice geometry, Voronoi's reduction theory permits finite enumeration of Delaunay types. Sch\"urmann and Vallentin \cite[Sections 5--9]{SV} use this theory, linear matrix inequalities for circumradii, and determinant maximization for lattice covering and packing-covering optimization problems. Their local theory \cite{SVlocal} also treats uniqueness within the relevant convex sets. The corresponding ingredients of convex optimization are classical; in particular the circumradius condition goes back to Delone, Dolbilin, Ryshkov and Stogrin (see the attribution preceding Proposition 7.1 of \cite{SV}).
+
+Independently, the statistics of overlapping spheres have motivated algorithms for void connectivity. Kerstein \cite{Kerstein} establishes the equivalence of continuum void percolation with bond percolation on a Voronoi network. Sastry, Corti, Debenedetti and Stillinger \cite[Sections III--IV]{Sastry} give exact cavity reconstruction in three dimensions, including enclosure of individual cavities by unions of Delaunay simplices (Theorem IV). Charbonneau, Charbonneau, Hu and Yang \cite[Section IV.A, Figure 3 and Algorithm 1]{Charb} explicitly weight a dual edge by the affine circumradius of its Delaunay facet and use displacement labels to detect periodic winding. These weights, the winding test, and the use of Delaunay simplices to enclose a void are not new here. Recent work on lattice void connectivity collected in \cite{percolate} computes thresholds for specified lattice families. The present problem differs in that the shape of the lattice itself is the variable.
+
+Our contribution is an exact finite optimization formulation for this latter problem. We use a single fundamental tile with one representative of \emph{every} full-dimensional simplex orbit, rather than a union built around a particular void component. This gives constraints on the boundary of a tile that are linear matrix inequalities in the Gram matrix itself. In particular, we do not need to identify the minimum distance to the lattice on an individual dual edge with the affine circumradius of its facet; those distances need not be equal. We show that the resulting finite branches are bounded, attain unique optima and describe all local optimal forms, even where Delaunay cells are not simplices. The method is effective, but no complexity bound or new explicit low-dimensional optimum is asserted.
+
+\section{Setting and main results}
+
+Let $d\geq2$, let $Q\in\SPD$ be a real symmetric positive definite $d\times d$ matrix, and write
+\[
+ Q[v]=v^{\mathsf T}Qv,\qquad |v|_Q=\sqrt{Q[v]}.
+\]
+We work with the integer lattice $\Z^d$ in this metric; it is isometric to the Euclidean lattice $Q^{1/2}\Z^d$. Denote the volume of the Euclidean unit ball by $\kappa_d$. An integral basis change acts on the matrix by $Q\mapsto M^{\mathsf T}QM$, where $M\in\GL$. These changes describe precisely the equivalence classes of lattice forms up to Euclidean congruence.
+
+\begin{definition}[Trapping form]\label{def:trapping}
+A matrix $Q\in\SPD$ is \emph{trapping} if every connected component of
+\[
+ U_Q=\{x\in\R^d:f_Q(x)>1\},\qquad
+ f_Q(x)=\min_{a\in\Z^d}|x-a|_Q,
+\]
+is bounded. The balls are closed and overlaps are allowed. The lattice density, counted with multiplicity, is $\kappa_d/\sqrt{\det Q}$. We call $1/\sqrt{\det Q}$ its \emph{normalized density}.
+\end{definition}
+
+A lattice which covers the entire space is trapping, with $U_Q$ empty. We minimize the density over all trapping forms. This is equivalent to maximizing $\det Q$.
+
+We recall the requisite reduction terminology. A Delaunay cell for $Q$ is the convex hull of all lattice sites nearest to a point of $\R^d$; the full-dimensional cells tile space, and their circumspheres have empty interiors of lattice sites. A Delaunay triangulation is such a tessellation consisting of simplices. A secondary cone of a fixed triangulation is the set of positive definite forms having that triangulation as their Delaunay tessellation. The closure of a maximal (full-dimensional) secondary cone is rational polyhedral, with the positive definite part allowing coalescence of its simplices into larger Delaunay cells. In particular a triangulation defining such a cone refines the actual Delaunay tessellation of every positive definite form in its closure. Here and below a closed cone is taken in the vector space of symmetric matrices. Classical Voronoi reduction gives an effectively enumerable finite list of maximal secondary cones up to integral basis changes; see \cite[Theorem 5.3 and Proposition 5.4 of the preprint]{SV} and \cite[Theorems 3.1--3.4 of the preprint]{DSGSW}. Each triangulation is invariant under lattice translations and has finitely many simplex orbits.
+
+\begin{definition}[Fundamental tile and facet radius]\label{def:tile}
+For a triangulation invariant under $\Z^d$-translations, a \emph{fundamental tile} is a finite closed union of full-dimensional simplices whose translates by $\Z^d$ cover $\R^d$ and have pairwise disjoint interiors. No convexity, manifold or ball-topology condition is imposed. A facet is a $(d-1)$-dimensional simplex; its affine circumradius is the circumradius of its vertices measured within their affine hull, in the $Q$-metric.
+\end{definition}
+
+\begin{theorem}\label{main}
+For each fixed $d\geq2$, there is an effectively enumerable finite list of convex branches which describes the trapping forms up to $\GL$-equivalence. Each branch is the positive definite part of a closed set defined by rational linear inequalities and rational linear matrix inequalities in $Q$ alone. The following hold.
+\begin{enumerate}
+\item For every positive definite $Q$ in the closure of a maximal secondary cone, $Q$ is trapping if and only if its defining triangulation has a connected fundamental tile consisting of one simplex per translation orbit, with the affine circumradius of each boundary facet at most one. Every such tile has covered boundary in the unit-ball family.
+\item Every nonempty branch is bounded and has a unique determinant maximizer. The global minimum trapping density is attained, and its normalized value is real algebraic. A finite exact algorithm computes an optimal Gram matrix and the normalized minimum.
+\item Every local density minimum among trapping forms is strict in a neighborhood in $\SPD$, and its Gram matrix has real algebraic entries. There are finitely many classes of local minima up to $\GL$-equivalence, and this finite list can be computed effectively.
+\end{enumerate}
+\end{theorem}
+
+The first assertion supplies the geometric certificate. The finite convex formulation and the existence and finiteness statements follow from the certificate together with a uniform covering-radius bound. We establish these steps separately.
+
+\section{The geometric certificate}
+
+Fix a maximal secondary cone with defining triangulation $\mathcal T$ and let $Q$ belong to its closure in $\SPD$. Index the translation orbits of full-dimensional simplices of $\mathcal T$ by a finite set $I$ and choose a representative $S_u$ for each $u\in I$. The dual adjacency graph has one vertex per full-dimensional simplex in space and one edge for each shared facet. Its quotient by integer translations is a finite multigraph $H$. This graph is connected: a generic polygonal path between simplex interiors crosses only finitely many facets and avoids faces of codimension at least two.
+
+\begin{definition}[Displacement and winding]\label{def:winding}
+For an oriented edge $e:u\to v$ of $H$, let $\delta_e\in\Z^d$ be the translation such that $S_u$ is adjacent across the specified facet to $S_v+\delta_e$. The reverse edge has displacement $-\delta_e$. A closed walk has \emph{winding} equal to the sum of its oriented displacements. Given $Q$, let $H_{>1}(Q)$ denote the subgraph retaining precisely the edges whose shared facet has affine circumradius strictly greater than one; all vertices are retained.
+\end{definition}
+
+The quotient is allowed to have loops and parallel edges. A walk lifts to a walk of simplices starting at the chosen lift of its initial vertex, with final translation equal to the initial translation plus the sum of displacements. Changing the representatives changes labels but does not change the winding of a closed walk.
+
+\begin{lemma}\label{highnecessary}
+If $Q$ is trapping, every closed walk in $H_{>1}(Q)$ has zero winding.
+\end{lemma}
+\begin{proof}
+For adjacent simplices, let $c_1,c_2$ be their circumcenters, and let $F$ be their shared facet. Each simplex lies in a Delaunay cell for $Q$; its circumcenter is the center of the empty sphere of the cell. The sites of $F$ are nearest lattice sites at both $c_1$ and $c_2$. For any site $w\in F$ and any $a\in\Z^d$, the inequality $Q[c-w]\leq Q[c-a]$ is affine in $c$ after cancellation of the quadratic terms. It therefore holds throughout the segment $[c_1,c_2]$. All vertices of $F$ are equidistant from each point of this segment, so the orthogonal projection in the $Q$-metric onto the affine hull of $F$ is its affine circumcenter. Writing $\rho_F$ for its affine circumradius, we obtain
+\begin{equation}\label{segment}
+ f_Q(c)\geq\rho_F\qquad (c\in[c_1,c_2]).
+\end{equation}
+This includes the case $c_1=c_2$ arising on a degenerate secondary-cone boundary.
+
+If a closed walk in $H_{>1}(Q)$ has nonzero winding $\lambda$, its lift gives a chain of such segments from a circumcenter to its translate by $\lambda$. All segments lie in $U_Q$ by \eqref{segment}. Translating this chain successively by integer multiples of $\lambda$ produces an unbounded connected subset of $U_Q$. This contradicts trapping.
+\end{proof}
+
+Notice the direction of \eqref{segment}: the affine circumcenter can be outside the actual dual segment. We have not asserted equality of the two edge weights, or the necessity of $\rho_F>1$ for an individual dual segment to avoid the balls. The reverse implication of Lemma~\ref{highnecessary} is global and will be obtained on the Delaunay side.
+
+\begin{definition}[Compatibility]\label{def:compatible}
+Choose a spanning tree $B$ of $H$, ignoring loops when choosing tree edges. Choose a root and assign a vector $h(u)\in\Z^d$ to each vertex $u$, starting with zero at the root and summing displacements on the unique tree path to $u$. An oriented edge $e:u\to v$ is \emph{compatible with $B$} if $h(v)=h(u)+\delta_e$, and incompatible otherwise. This condition is independent of the orientation, and of adding the same vector to all heights $h(u)$.
+\end{definition}
+
+\begin{lemma}\label{tilelemma}
+For any spanning tree $B$ of $H$, the set
+\begin{equation}\label{tile}
+ P_B=\bigcup_{u\in I}\bigl(S_u+h(u)\bigr)
+\end{equation}
+is a connected fundamental tile. The boundary of $P_B$ is the union of the facets of selected simplices associated with incompatible edges.
+\end{lemma}
+\begin{proof}
+The tree edges link the chosen simplices through common facets, so their finite closed union is connected and bounded. Since one simplex per orbit was chosen, translating these chosen simplices enumerates all full-dimensional simplices of $\mathcal T$ exactly once. Their translates cover the space. If the interiors of two distinct translated unions intersected, their common open set would contain an interior point of a full-dimensional simplex selected in both, which is impossible.
+
+The relative interior of any facet of a chosen simplex is in the interior of $P_B$ if and only if its neighboring simplex is also chosen. By the definition of the displacement labels, this is precisely the compatibility condition. It remains to check that no lower-dimensional boundary points were missed. Let $p\in\partial P_B$. Local finiteness gives a small open ball about $p$ meeting only simplices containing $p$. There are interiors of both chosen and unchosen full-dimensional simplices in the ball: otherwise $p$ would be an interior point of the union, or would not belong to it. A generic segment between such interior points, contained in the ball and avoiding the codimension-two skeleton, crosses from a chosen to an unchosen simplex across a facet. Both simplices contain $p$, and their common facet therefore contains $p$. This is an incompatible boundary facet. The entire closed facet belongs to the boundary by closedness. This proves the claimed description without any extra topological assumption on $P_B$.
+\end{proof}
+
+\begin{lemma}\label{coverage}
+If a facet $F$ has affine circumradius at most one in the $Q$-metric, it is covered by the closed unit balls about its own vertices.
+\end{lemma}
+\begin{proof}
+Let the vertices be $w_0,\ldots,w_{d-1}$, let $o$ be the affine circumcenter and write $x=\sum_i\alpha_iw_i$ with $\alpha_i\geq0$ and $\sum_i\alpha_i=1$. The variance identity gives
+\begin{equation}\label{variance}
+ \sum_i\alpha_i Q[x-w_i]=\rho_F^2-Q[x-o]\leq1.
+\end{equation}
+At least one squared distance $Q[x-w_i]$ is at most one. The use of closed balls is essential at equality.
+\end{proof}
+
+\begin{theorem}\label{criterion}
+For $Q$ in the positive definite part of the closed secondary cone of $\mathcal T$, the following are equivalent:
+\begin{enumerate}
+\item $Q$ is trapping;
+\item every closed walk in $H_{>1}(Q)$ has zero winding;
+\item there is a spanning tree $B$ of $H$ such that every incompatible edge has facet circumradius at most one.
+\end{enumerate}
+For such a tree, the tile in \eqref{tile} has its entire boundary covered, and every component of $U_Q$ is contained in the interior of a single translate of $P_B$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{highnecessary} proves the first implication. For the second, take a spanning forest of $H_{>1}(Q)$, including its isolated vertices, and extend this forest to a spanning tree of the connected graph $H$. The unique tree path between two vertices in a component of $H_{>1}(Q)$ is the path in that component's forest tree. Each edge of $H_{>1}(Q)$, together with the reverse tree path between its endpoints, is a closed walk in the retained graph. Its winding is zero. Thus every retained edge is compatible. This also applies to an edge that is a loop. All incompatible edges must have radius at most one.
+
+For the last implication apply Lemmas~\ref{tilelemma} and \ref{coverage} to $P_B$ and each of its translates. The complement $U_Q$ avoids every translated tile boundary. Consequently the sets
+\[
+ U_Q\cap\operatorname{int}(P_B+z),\qquad z\in\Z^d,
+\]
+are disjoint relatively open subsets covering $U_Q$. Each is also relatively closed in $U_Q$, because its complement is a union of the others. A connected component of $U_Q$ therefore lies in one of these sets and is bounded. This proves trapping and the additional assertion.
+\end{proof}
+
+The theorem applies to degenerate forms on closed cones, including coalescing Delaunay circumcenters. It establishes a winding criterion but does not assert that the retained graph recovers the individual complementary components. Moreover, the existence of \emph{any} fundamental tile of the kind stated in Theorem~\ref{main}(1) is sufficient, by the same boundary argument; the construction above gives necessity with a spanning tree certificate.
+
+\begin{example}\label{squareexample}
+Consider the planar square lattice of side length $9/5$, with each square divided by the same diagonal. It lies on a secondary-cone boundary. There are two triangle orbits, represented by the lower-right and upper-left triangles in a square. The quotient graph has three edges between these two vertices, of displacements $(0,0)$, $(1,0)$ and $(0,-1)$ in integer lattice coordinates. The diagonal has affine circumradius $9\sqrt{2}/10>1$; the other two facet orbits have radius $9/10<1$. The tree consisting of the diagonal edge has both heights zero. Its tile is a square with ball-covered sides, despite an uncovered region around its center. The diagonal is compatible and the other edges are incompatible. The two dual circumcenters coincide. See Figure~\ref{fig:tile}.
+\end{example}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\linewidth]{figure-1.pdf}
+ \caption{A square-lattice illustration of the tile certificate. The diagonal joins the two selected triangles; their square boundary is covered by closed unit disks. In the quotient adjacency graph, the retained diagonal edge has displacement zero. The other edges are incompatible with this tree, but their facets are covered.}
+ \label{fig:tile}
+\end{figure}
+
+\section{Finite convex optimization}
+
+The affine circumradius admits the following classical linear matrix inequality, as used in lattice covering theory \cite[Section 7]{SV}. For a facet $F$ with vertices $w_0,\ldots,w_{d-1}$ put
+\[
+ W_F=(w_1-w_0,\ldots,w_{d-1}-w_0),\quad
+ G_F(Q)=W_F^{\mathsf T}QW_F,\quad
+ b_F(Q)=\tfrac12\operatorname{diag}(G_F(Q)),
+\]
+where $\operatorname{diag}$ denotes the column of diagonal entries. The matrix $G_F(Q)$ is positive definite because $W_F$ has full column rank. Equidistance of the vertices from the affine circumcenter gives $o=w_0+W_FG_F(Q)^{-1}b_F(Q)$, so $\rho_F^2=b_F(Q)^{\mathsf T}G_F(Q)^{-1}b_F(Q)$. By the Schur complement criterion,
+\begin{equation}\label{lmi}
+ \rho_F\leq1\quad\Longleftrightarrow\quad
+ \mathcal M_F(Q):=\begin{pmatrix}G_F(Q)&b_F(Q)\\ b_F(Q)^{\mathsf T}&1\end{pmatrix}\succeq0.
+\end{equation}
+Here $\succeq0$ denotes positive semidefiniteness. Each entry is an affine function with rational coefficients of the entries of $Q$.
+
+For each maximal secondary cone representative $C$ in the finite Voronoi list and each spanning tree $B$ of its fixed quotient graph, define the convex branch
+\begin{equation}\label{branch}
+ \mathcal C_{\mathcal T,B}=\{Q\in C\cap\SPD:\mathcal M_F(Q)\succeq0\text{ for every incompatible facet }F\},
+\end{equation}
+where $C$ denotes the \emph{closure} of the cone in this formula. The compatible edges, facet orbits and their integer matrices depend on $\mathcal T$ and $B$, not on $Q$. The inequalities of $C$ are rational linear; \eqref{lmi} is a rational linear matrix inequality. Thus the branch in \eqref{branch} is convex and relatively closed in $\SPD$. By Theorem~\ref{criterion}, these branches describe exactly the trapping forms within $C\cap\SPD$. Taking all representatives gives the finite description up to $\GL$. This proves the formulation in Theorem~\ref{main}.
+
+We next establish uniform estimates, needed because the positive definite condition excludes singular limits.
+
+\begin{lemma}\label{uniform}
+For every trapping form in dimension $d\geq2$, the shortest nonzero lattice length $s_Q$ and the covering radius $R_Q$ satisfy
+\begin{equation}\label{uniformbound}
+ s_Q\leq2,\qquad R_Q^2\leq1+\tfrac14s_Q^2\leq2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Voronoi cell of a site consists of all points having it as a nearest site. The tessellation is periodic and locally finite, and its cells are bounded, since $f_Q$ has a finite maximum $R_Q$ by periodicity and continuity. Every point on the Voronoi boundary has two distinct nearest sites, at distance at least $s_Q$ from one another; hence its distance to the lattice is at least $s_Q/2$. For $d\geq2$, the union of the boundaries of all Voronoi cells is connected and unbounded. Indeed each cell boundary is connected, and the facet adjacency graph of the tessellation is connected by generic paths. If $s_Q>2$ this entire union would be contained in $U_Q$, contrary to trapping.
+
+Take a deepest hole $z$, with $f_Q(z)=R_Q$, and a shortest nonzero lattice vector $\lambda$. Both $z$ and $z+\lambda$ are at distance at least $R_Q$ from every lattice site. For $0\leq t\leq1$ and $a\in\Z^d$, the identity
+\[
+ Q[z+t\lambda-a]=(1-t)Q[z-a]+tQ[z+\lambda-a]-t(1-t)Q[\lambda]
+\]
+yields $f_Q(z+t\lambda)^2\geq R_Q^2-s_Q^2/4$. If the latter exceeded one, the segment $[z,z+\lambda]$ and its successive translates by $\lambda$ would form an unbounded connected subset of $U_Q$. Thus $R_Q^2\leq1+s_Q^2/4$, and the claimed inequalities follow.
+\end{proof}
+
+\begin{lemma}\label{attainment}
+Every nonempty branch in \eqref{branch} is bounded and attains a unique determinant maximum at a real algebraic positive definite matrix.
+\end{lemma}
+\begin{proof}
+Fix a full-dimensional simplex of $\mathcal T$ and let $V$ be the invertible integer matrix of its $d$ edge vectors from one vertex. For every $Q$ in the branch, its vertices lie on a common empty Delaunay sphere of radius at most $R_Q\leq\sqrt2$. Each diagonal entry of $V^{\mathsf T}QV$ is therefore at most $8$. The absolute values of its off-diagonal entries are also at most $8$, by Cauchy--Schwarz. Inverting the fixed $V$ bounds $Q$ throughout the branch.
+
+Choose a determinant-maximizing sequence with determinant bounded below by a positive constant, which is possible because the branch is nonempty. Boundedness gives a convergent subsequence with a positive semidefinite limit. Its determinant is positive by continuity, so the limit is positive definite. Relative closedness places the limit in the branch. Strict concavity of $\log\det Q$ on $\SPD$ implies uniqueness of the maximizing matrix, since the midpoint of distinct maximizers would have greater determinant.
+
+Finally, the branch is rational semialgebraic: positive semidefiniteness is expressible by principal minors, positive definiteness by strict principal-minor conditions, and the remaining conditions are rational linear inequalities. The unique optimizer is itself specified by a rational first-order formula over the real field, requiring feasibility and the nonexistence of a feasible form with larger determinant. Real quantifier elimination \cite{BPR} makes this a rational semialgebraic singleton, whose coordinates are real algebraic. The same procedure computes its entries exactly in principle.
+\end{proof}
+
+Scaling a cubic lattice sufficiently small makes its covering radius at most one and gives a trapping form. At least one representative branch is therefore nonempty. The finite collection of maxima in Lemma~\ref{attainment} yields an attained global maximum, which can be computed by testing nonemptiness, computing each algebraic optimizer, and comparing their algebraic determinants. Its reciprocal square root is algebraic, proving Theorem~\ref{main}(2); the actual density additionally includes the factor $\kappa_d$.
+
+\section{Local optimality}
+
+We must also handle different secondary cones meeting near a fixed form, since local determinant maximality in one branch alone does not imply local maximality among all trapping forms.
+
+\begin{lemma}\label{localfinite}
+In a sufficiently small neighborhood of any $Q_0\in\SPD$, only finitely many branches in actual Gram coordinates can occur, including all integral transforms of the representative branches.
+\end{lemma}
+\begin{proof}
+Choose constants $0<a<b$ so that every form in the neighborhood has eigenvalues in $[a,b]$. By coordinate rounding in $\Z^d$, its covering radius satisfies $R_Q\leq\sqrt{bd}/2$. Every Delaunay cell has $Q$-diameter at most $2R_Q$. In particular any simplex of a triangulation whose closed cone contains $Q$ has integer edge vectors of ordinary Euclidean length at most $\sqrt{bd/a}$. Translate a vertex of the simplex to zero; then there are only finitely many possible simplices. Hence there are only finitely many possible periodic triangulations with closed cones meeting this neighborhood, since each is specified by its finite set of simplex orbits. Each such triangulation has finitely many spanning trees and therefore finitely many branches.
+
+This enumeration is effective from the finite global representative list. For each representative choose one full-dimensional simplex with invertible edge matrix. Under an integral change of lattice coordinates each column of that matrix must be carried to an integer vector of length at most $\sqrt{bd/a}$ if the transformed cone meets the neighborhood. Enumerate these possible images, solve for the coordinate transformation, and retain only integer unimodular matrices. The resulting finite list includes all the needed transformed cones and branches. The bounds $a,b$ can be chosen rational for an algebraic $Q_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(3)]
+Suppose $Q_0$ is a local determinant maximum among trapping forms. On each branch containing $Q_0$, it must be the unique branch maximum. Otherwise a segment to the branch maximizer, using strict concavity of the log determinant, gives strictly better forms arbitrarily near $Q_0$. Lemma~\ref{localfinite} gives finitely many branches near $Q_0$. All are relatively closed, so there is a smaller neighborhood meeting only branches that contain $Q_0$. Every distinct feasible form there has strictly smaller determinant, by uniqueness in each of these branches. This establishes strict local optimality in Gram coordinates. Conversely, if $Q_0$ is the unique maximizer of every branch containing it, the same finite-neighborhood argument proves strict local optimality.
+
+Every local maximum is thus a branch maximum, so up to integral equivalence there are finitely many, each algebraic by Lemma~\ref{attainment}. To compute the actual list, start with the finite set of representative branch maxima. For each candidate, use the effective neighborhood enumeration of Lemma~\ref{localfinite} to identify all containing branches and test whether the candidate is their maximizer. These are exact algebraic tests. Congruent forms can be identified effectively: if $M^{\mathsf T}QM=Q'$ for an integral unimodular $M$ and fixed positive definite $Q,Q'$, the columns of $M$ are bounded by the positive minimum eigenvalue of $Q$ and the diagonal values of $Q'$. Thus finitely many integer matrices need be tested. Converting determinant maxima to density minima proves the assertion.
+\end{proof}
+
+\section{Conclusion}
+
+The fundamental tile certificate converts a topological condition on the complement of closed balls into finitely many matrix inequalities, even for nonsimplicial Delaunay cells. The resulting finite optimization is over every lattice shape, not just a chosen family. The classical reduction and matrix-inequality ingredients then yield algebraic optimal forms and strict, isolated local optima modulo lattice equivalence. There is no claim of efficient enumeration; the number of cone representatives and spanning trees can be very large. An explicit evaluation in dimensions beyond the known low-dimensional cases remains a separate problem. Dimension one is deliberately excluded: every periodic array of closed intervals of positive length has bounded uncovered components (or none), even with arbitrarily large separation, so its trapping density has infimum zero and no minimizer.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\section*{Historical source note}
+The account of the early Fejes T\'oth and Bleicher results follows the bibliographic and historical descriptions in \cite{chess} and \cite{survey}; their full original texts were not directly consulted. The description of Kerstein's result is based on the publisher's abstract and its explicit treatment in \cite[Section III]{Sastry}. We distinguish the fixed-family calculations in \cite{percolate} from the present optimization; no assertion is made about inaccessible unpublished work or the absence of all equivalent arguments.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BMP} P. Brass, W. Moser and J. Pach, \emph{Research Problems in Discrete Geometry}, Springer, New York, 2005, Section 3.5, Problem 2, p. 150. \href{https://doi.org/10.1007/0-387-29929-7}{DOI}.
+\bibitem{Bleicher} M. N. Bleicher, The thinnest three-dimensional point lattice trapping a sphere, \emph{Studia Sci. Math. Hungar.} \textbf{10} (1975), 157--170.
+\bibitem{survey} G. Fejes T\'oth, L. Fejes T\'oth and W. Kuperberg, \emph{Miscellaneous problems about packing and covering}, \href{https://arxiv.org/abs/2202.11366v1}{arXiv:2202.11366v1}, 2022, Section 16.
+\bibitem{chess} K. B\"or\"oczky, I. B\'ar\'any, E. Makai, Jr. and J. Pach, Maximal volume enclosed by plates and proof of the chessboard conjecture, \emph{Discrete Math.} \textbf{60} (1986), 101--120. \href{https://doi.org/10.1016/0012-365X(86)90006-3}{DOI}.
+\bibitem{MM} E. Makai, Jr. and H. Martini, \emph{Density estimates for $k$-impassable lattices of balls and general convex bodies in $\R^n$}, \href{https://arxiv.org/abs/1612.01307v1}{arXiv:1612.01307v1}, 2016, Section 3.
+\bibitem{SV} A. Sch\"urmann and F. Vallentin, Computational approaches to lattice packing and covering problems, \emph{Discrete Comput. Geom.} \textbf{35} (2006), 73--116. \href{https://doi.org/10.1007/s00454-005-1202-2}{DOI}; \href{https://arxiv.org/abs/math/0403272v3}{arXiv:math/0403272v3}.
+\bibitem{SVlocal} A. Sch\"urmann and F. Vallentin, Methods in the local theory of packing and covering lattices, Proceedings of the COE Workshop on Sphere Packings, Fukuoka, 2004, pp. 122--136. \href{https://arxiv.org/abs/math/0412320v2}{arXiv:math/0412320v2}, revised 2008.
+\bibitem{Kerstein} A. R. Kerstein, Equivalence of the void percolation problem for overlapping spheres and a network problem, \emph{J. Phys. A: Math. Gen.} \textbf{16} (1983), 3071--3075. \href{https://doi.org/10.1088/0305-4470/16/13/031}{DOI}.
+\bibitem{Sastry} S. Sastry, D. S. Corti, P. G. Debenedetti and F. H. Stillinger, Statistical geometry of particle packings. I. Algorithm for exact determination of connectivity, volume, and surface areas of void space in monodisperse and polydisperse sphere packings, \emph{Phys. Rev. E} \textbf{56} (1997), 5524--5532. \href{https://doi.org/10.1103/PhysRevE.56.5524}{DOI}; \href{https://fhstillinger.github.io/FrankStillingerWebsite/fhspapers/fhspaper231.pdf}{author's copy}.
+\bibitem{Charb} B. Charbonneau, P. Charbonneau, Y. Hu and Z. Yang, High-dimensional percolation criticality and hints of mean-field-like caging of the random Lorentz gas, \emph{Phys. Rev. E} \textbf{104} (2021), 024137. \href{https://doi.org/10.1103/PhysRevE.104.024137}{DOI}; \href{https://arxiv.org/abs/2105.04711}{arXiv:2105.04711}.
+\bibitem{percolate} \emph{Percolate: research collection on lattice void percolation}, September 2026 collection, \href{https://percolate.space/research/}{research catalogue}, accessed December 30, 2026.
+\bibitem{DSGSW} M. Dutour Sikiri\'c, A. Garber, A. Sch\"urmann and C. Waldmann, The complete classification of five-dimensional Dirichlet--Voronoi polyhedra, \href{https://arxiv.org/abs/1507.00238v2}{arXiv:1507.00238v2}, Section 3.
+\bibitem{BPR} S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, Berlin, 2006. \href{https://doi.org/10.1007/3-540-33099-2}{DOI}.
+\end{thebibliography}
+\end{document}
