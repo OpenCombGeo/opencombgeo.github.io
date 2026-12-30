@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{A one-column compressed construction for the unrestricted Borsuk number}
+\author{Alexander Tolmachev}
+\date{December 30, 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We establish a Gaussian covariance estimate for balanced block-diagonal
+matrix spaces by applying matrix Chernoff to independent block contributions.
+In a compressed signed translation construction this estimate permits the use
+of a single Gaussian column. Conditional on the singular-value-spread
+assertion in Korsky's Lemma~3.1, the resulting compact spherical sets give
+$\log b(d)\ge C_q d^{1/2+\eta_q}$ for all sufficiently large $d$, where
+$\eta_q=[-1/(8q)-\tfrac12\log(1-1/(2q))]/\log(4q^2-2q)$ for each qualifying
+fixed parameter $q$. The exponent gain exceeds that of the corresponding
+finite deduction for the same parameter. The covariance estimate is
+unconditional; the asymptotic application uses the stated external
+assertion. We do not obtain a finite witness or an optimized numerical record.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Borsuk's problem; matrix concentration;
+Gaussian measures; signed translations; diameter partitions.
+
+\section{Introduction}
+Borsuk \cite{Borsuk} asked in 1933 whether every bounded set of positive
+diameter in $\mathbb R^d$ could be partitioned into $d+1$ sets of strictly
+smaller diameter. Kahn and Kalai \cite{KK} disproved the conjecture using
+finite configurations, and subsequent finite constructions improved the
+lower bound on the number of parts \cite{Raig,Akhiarov}.
+Kalai \cite[Problem~2.2]{Kalai} asked whether the universal partition number
+for finite sets is equal to that for arbitrary bounded sets. The distinction
+matters: independence in an infinite diameter graph does not by itself
+ensure strictly smaller diameter.
+
+Compact projective constructions give stronger lower bounds on the
+square-root dimension scale \cite{KorskyQuat,Glazyrin}; exact finite
+orthogonality transfers have also been obtained \cite{Kolpakov,OCGQuat,OCGPencil}.
+Korsky \cite{Korsky} recently stated a compact lower bound of order
+$\exp(d^{1/2+c})$ for an absolute $c>0$, based on signed translations and
+a singular-value-spread estimate. His Gaussian deduction uses matrices
+with many columns. The dimension therefore depends on both the tensor
+rank and the number of columns.
+
+The contribution of this note is a reduction to a single column in an
+exactly compressed signed representation. The same fixed parameter in
+Korsky's external spread assertion yields a larger exponent gain, and
+the compact construction involves no arithmetic transfer or logarithmic
+loss. The mathematical input from that assertion is made explicit;
+we do not independently prove it.
+
+Our method uses matrix Chernoff for independent block contributions to
+covariance on the matrix space itself. The energy of each block is a
+small fraction of the full Frobenius energy. After compressing the signed
+regular representation, this balance suffices for covariance from one
+column, rather than a net estimate over all directions with many columns.
+The determinant and compact-cover argument from Korsky's work then applies
+on the resulting Gaussian domain.
+
+\begin{definition}[Borsuk numbers]
+For a bounded set $X\subset\mathbb R^d$ of positive diameter, let $b(X)$
+be the least number of sets of diameter strictly less than $\operatorname{diam}X$
+whose union covers $X$. Write $b(d)$ for the supremum of $b(X)$ over such
+sets and $b_{\mathrm{fin}}(d)$ for the restricted supremum over finite sets.
+\end{definition}
+
+\begin{definition}[Singular-value spread]\label{def:spread}
+A real matrix space $E$ has spread parameter $r$ if, for every $T\in E$,
+\begin{equation}\label{eq:spread}
+ \sum_{j=1}^r s_j(T)^2\le\tfrac12\|T\|_F^2,
+\end{equation}
+where the singular values $s_j(T)$ are in decreasing order and $\|\cdot\|_F$
+is the Frobenius norm, induced by $\langle T,Z\rangle_F=\operatorname{tr}(T^{\mathsf T}Z)$.
+\end{definition}
+
+We state the precise lower-bound deduction first. All logarithms are natural.
+
+\begin{theorem}[Conditional compact lower bound]\label{thm:main}
+Fix a sufficiently large Mersenne integer $q=2^a-1$ for which Korsky's
+Lemma~3.1 \cite{Korsky} holds for every integer $t\ge q^{20}$, as specified
+in Section~\ref{sec:signed}. Put
+\begin{equation}\label{eq:constants}
+ D_0=4q^2-2q,\qquad
+ \delta_q=-\frac1{8q}-\frac12\log(1-1/(2q)),\qquad
+ \eta_q=\frac{\delta_q}{\log D_0}.
+\end{equation}
+Then there is $C_q>0$ such that in every sufficiently large integer
+dimension $d$,
+\begin{equation}\label{eq:mainbound}
+ \log b(d)\ge C_q d^{1/2+\eta_q}.
+\end{equation}
+The witnessing sets are compact subsets of the unit sphere with diameter
+$\sqrt2$.
+\end{theorem}
+
+The comparison is at the same value of $q$, not an optimization over
+qualifying parameters. In particular, we do not assert a strengthened
+finite bound from Theorem~\ref{thm:main}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{The exact signed compression and the independent-block covariance
+estimate eliminate the column factor in the compact deduction.
+The spread assertion is an external hypothesis; the diagram is schematic.}
+\label{fig:transfer}
+\end{figure}
+
+\section{The signed construction}\label{sec:signed}
+Let $G_0=(\mathbb F_2^a)^t$, $M=|G_0|=(q+1)^t$ and $N=q^t$.
+For each word $i=(i_1,\ldots,i_t)$ whose coordinates are all nonzero,
+let $W_i\subset G_0$ be generated by the vectors supported on coordinate
+$j$ with value $i_j$. Then $S=|W_i|=2^t$. Given a binary bilinear form
+$F$ on $G_0$, let $U_v$ be the real signed permutation
+$U_ve_w=(-1)^{F(v,w)}e_{v+w}$ and put
+\[
+ L_i(X)=\sum_{v\in W_i}U_v XU_v^{\mathsf T},\qquad
+ L_{\mathrm{big}}(X)=\bigoplus_i L_i(X).
+\]
+Korsky's Lemma~3.1 \cite{Korsky} asserts that for every sufficiently
+large such $q$ and each $t\ge q^{20}$ one can choose $F$ so that the
+entire real image of $L_{\mathrm{big}}$ satisfies \eqref{eq:spread} with
+\begin{equation}\label{eq:korsky-r}
+ r=\lfloor NS\exp(-t/(8q))\rfloor.
+\end{equation}
+We use precisely this assertion as an external hypothesis. The compression,
+balance and subsequent deductions are proved below. The uncompressed
+signed construction and tensor rank are due to Korsky.
+
+\begin{lemma}[Signed representation compression]\label{lem:compress}
+There is a real invariant subspace of the signed regular
+representation, of dimension $s\le4\sqrt M$, with an orthonormal
+basis in which every restricted $U_v$ is an integral signed
+permutation $U'_v$ satisfying
+\[
+ U'_vU'_w=(-1)^{F(v,w)}U'_{v+w}.
+\]
+Define $L'_i(X)=\sum_{v\in W_i}U'_vX(U'_v)^{\mathsf T}$ on
+$s\times s$ matrices and let $E'$ be the real image of
+$L'_{\mathrm{big}}=\bigoplus_i L'_i$. Then $E'$ is rational,
+transpose-invariant, contains $I_{Ns}$ and inherits precisely
+the same parameter $r$ in \eqref{eq:korsky-r}.
+\end{lemma}
+
+\begin{proof}
+Set $Q(v)=F(v,v)$ and let its polar form be
+$F(v,w)+F(w,v)$. A binary quadratic form on $n$ variables
+has a totally singular subspace (one on which $Q=0$)
+of dimension at least $\lfloor n/2\rfloor-1$.
+For completeness, use induction: if $n\ge3$ there exists
+a nonzero singular $u$, since otherwise every pair of
+independent vectors has polar product one, contrary to
+bilinearity on three independent vectors. If $u$ is in the
+radical, pass to the quotient by its span and lift.
+Otherwise choose $v$ with polar product one and replace
+$v$ by $v+Q(v)u$ to make it singular. The resulting
+hyperbolic plane splits off, and adjoining $u$ to a totally
+singular subspace of its orthogonal complement gives the
+bound. Dimensions at most two are immediate.
+Apply this with $n=at$ and denote such a subspace by $J_0$.
+
+Define right signed translations
+$R_he_w=(-1)^{F(w,h)}e_{w+h}$. Left translations commute
+with all right translations by bilinearity. The
+$R_h$ for $h\in J_0$ commute and square to the identity.
+Choose a basis of $J_0$; for each $h$ let $C_h$ be the
+product of the corresponding basis operators. Then
+$C_h=\pm R_h$ and $h\mapsto C_h$ is an ordinary orthogonal
+representation of $J_0$. For each coset $c=w_c+J_0$ choose
+a representative $w_c$ and put
+\[
+ f_c=|J_0|^{-1/2}\sum_{h\in J_0}C_he_{w_c}.
+\]
+These unit vectors are orthogonal by disjoint supports.
+They are fixed by all $C_h$. Each left $U_v$ commutes with
+$C_h$ and sends $f_c$ to plus or minus $f_{v+c}$ by
+transitivity of the signed shifts within a coset.
+Thus their span is invariant, of dimension
+\[
+ s=M/|J_0|\le 2^{\lceil at/2\rceil+1}\le4\sqrt M.
+\]
+The restriction matrices in this orthonormal basis are signed
+permutations, hence integral, and retain the original product law.
+
+Let $J_1:\mathbb R^s\to\mathbb R^M$ be the isometric
+embedding with columns $f_c$. For any real $X$,
+\[
+ L_i(J_1XJ_1^{\mathsf T})=J_1L'_i(X)J_1^{\mathsf T}.
+\]
+The full block matrix on the left has exactly the same nonzero
+singular values and Frobenius norm as $L'_{\mathrm{big}}(X)$,
+with additional zeros only. Hence the spread parameter is
+preserved without loss. The integral generators
+$A_{ab}=L'_{\mathrm{big}}(E_{ab})$ show rationality;
+transpose invariance follows directly, and
+$L'_{\mathrm{big}}(I_s)=S I_{Ns}$.
+\end{proof}
+
+\begin{lemma}[Tensor rank]\label{lem:tensorrank}
+For the generators $A_{ab}$ in Lemma~\ref{lem:compress},
+the matrix $M'=\sum_{a,b}A_{ab}\otimes A_{ab}$ is positive
+semidefinite and has rank
+\begin{equation}\label{eq:D}
+ D'\le D=(4q^2-2q)^t=(NS)^2(1-1/(2q))^t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After grouping the tensor rows and columns according to
+ordered block pairs $(i,j)$, the matrix is block diagonal.
+The identity
+$\sum_{a,b}E_{ab}\otimes E_{ab}
+=\operatorname{vec}(I_s)\operatorname{vec}(I_s)^{\mathsf T}$
+shows that each $(i,j)$ block is a sum of rank-one positive
+semidefinite matrices with vectors
+$\operatorname{vec}(U'_v(U'_w)^{\mathsf T})$ for
+$v\in W_i,w\in W_j$. Each is
+$\pm\operatorname{vec}(U'_{v+w})$, so the block rank is at
+most $|W_i+W_j|$, even if some compressed translation
+matrices coincide. In one coordinate the sum subgroup has
+size two if the selected nonzero symbols agree and four
+if they differ. Summing ranks over ordered word pairs and
+factorizing over coordinates gives
+$(2q+4q(q-1))^t$, as required.
+\end{proof}
+
+\begin{lemma}[Block energy balance]\label{lem:balance}
+Let $E'$ be the compressed image in Lemma~\ref{lem:compress}. Put
+$A=((q-1)/2)^t$. For each $T\in E'$ and every block $T_i$,
+\begin{equation}\label{eq:balance}
+ \|T_i\|_F^2\le\frac1A\|T\|_F^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conjugation by $U'_v$ is an ordinary orthogonal representation of the
+additive elementary two-group $G_0$: projective signs cancel. Its
+commuting involutions decompose the matrix space orthogonally into
+character eigenspaces. On a character $\chi$, $L'_i$ is scalar $S$ if
+$\chi$ is trivial on $W_i$ and zero otherwise. A nontrivial coordinate
+character has $(q-1)/2$ nonzero symbols in its kernel; a trivial one
+has $q$. Each character consequently survives in at least $A$ blocks.
+Writing $T=L'_{\mathrm{big}}(X)$ and $X=\sum_\chi X_\chi$, the
+orthogonality of character components gives
+\[
+ \|T\|_F^2=S^2\sum_\chi n_\chi\|X_\chi\|_F^2,
+ \qquad \|T_i\|_F^2=S^2\sum_{\chi\text{ survives in }i}\|X_\chi\|_F^2,
+\]
+where $n_\chi\ge A$. The claimed inequality follows without using spread.
+\end{proof}
+
+We have $h=\dim E'\le s^2\le16M$ and $k'=Ns$. Substitution of the identity
+into \eqref{eq:spread} yields $k'\ge2r$. In particular $s\ge2r/N$ tends to
+infinity exponentially with $t$ for fixed qualifying $q$.
+
+\section{One-column covariance}
+\begin{definition}[Block-balanced matrix space]
+Let $E$ be an $h$-dimensional real Frobenius subspace of block-diagonal
+matrices with $N$ blocks of order $s$. We say $E$ has block balance $A>0$
+if \eqref{eq:balance} holds for every $T\in E$ and each block.
+\end{definition}
+
+\begin{lemma}[One-column covariance]\label{lem:cov}
+Consider a sequence of block-balanced spaces as above, containing $I_{Ns}$,
+with $s\to\infty$, $\log N=o(s)$, and $A/(s\log(h+1))\to\infty$.
+For a standard Gaussian vector $x\in\mathbb R^{Ns}$, let $H_x$ denote the
+self-adjoint covariance operator on the Frobenius space $E$ whose quadratic
+form at $T$ is $\|T^{\mathsf T}x\|^2$. Then
+\begin{equation}\label{eq:cov}
+ \mathbb P\bigl(\tfrac12 I_h\preceq H_x\preceq\tfrac32 I_h\bigr)\longrightarrow1.
+\end{equation}
+Here $\preceq$ denotes the positive semidefinite order.
+\end{lemma}
+\begin{proof}
+Group $x$ into independent standard Gaussian $s$-vectors $x_i$. Let
+$H_i(x_i)$ be the positive semidefinite operator on $E$ with quadratic
+form $\|T_i^{\mathsf T}x_i\|^2$. These operators are independent,
+$H_x=\sum_iH_i(x_i)$, and by balance, for $\|T\|_F=1$,
+\[
+ \|T_i^{\mathsf T}x_i\|^2\le\|x_i\|^2\|T_i\|_F^2\le\|x_i\|^2/A.
+\]
+Truncate independently in each block, setting
+$Z_i=H_i(x_i)\mathbf1_{\{\|x_i\|^2\le2s\}}$. Thus
+$0\preceq Z_i\preceq (2s/A) I_h$. Rotational invariance gives
+\[
+ \mathbb E[x_ix_i^{\mathsf T}\mathbf1_{\{\|x_i\|^2\le2s\}}]
+ =\beta_s I_s,\quad
+ \beta_s=s^{-1}\mathbb E[\|x_i\|^2\mathbf1_{\{\|x_i\|^2\le2s\}}].
+\]
+With $\kappa=(1-\log2)/2>0$, the chi-square exponential moment at
+parameter $1/4$ gives $\mathbb P(\|x_i\|^2>2s)\le e^{-\kappa s}$.
+Since $\mathbb E\|x_i\|^4=s(s+2)$, Cauchy--Schwarz yields
+$1-\beta_s\le\sqrt{1+2/s}\,e^{-\kappa s/2}$. Consequently
+\[
+ \sum_i\langle T,(\mathbb E Z_i)T\rangle_F
+ =\beta_s\sum_i\|T_i\|_F^2=\beta_s\|T\|_F^2,
+ \qquad \mathbb E\sum_iZ_i=\beta_s I_h.
+\]
+Apply the matrix Chernoff inequality \cite[Corollary~5.2]{Tropp} to
+these independent, not necessarily identically distributed, positive
+semidefinite matrices, with bound $B=2s/A$ and mean $\mu I_h$,
+$\mu=\beta_s$. For $0<\varepsilon<1$ the two bounds are
+\begin{align*}
+ \mathbb P\bigl(\lambda_{\min}(\textstyle\sum_i Z_i)\le(1-\varepsilon)\mu\bigr)
+ &\le h\left[\frac{e^{-\varepsilon}}{(1-\varepsilon)^{1-\varepsilon}}\right]^{\mu/B},\\
+ \mathbb P\bigl(\lambda_{\max}(\textstyle\sum_i Z_i)\ge(1+\varepsilon)\mu\bigr)
+ &\le h\left[\frac{e^\varepsilon}{(1+\varepsilon)^{1+\varepsilon}}\right]^{\mu/B}.
+\end{align*}
+Take $\varepsilon=1/4$. For sufficiently large $s$, $3/4\le\beta_s\le1$,
+so the resulting interval is contained in $[1/2,3/2]$. The sum of the
+two failure probabilities is at most $2h\exp(-c A/s)$ for an absolute
+$c>0$. The probability that any original block was truncated is at
+most $N\exp(-\kappa s)$. Both bounds tend to zero by the hypotheses.
+This proves \eqref{eq:cov}.
+\end{proof}
+
+For the compressed construction, $s\le 4\sqrt M$, $s\ge2r/N$,
+$\log N=O(t)=o(s)$ and
+\[
+ \frac As\ge\frac14\left(\frac{q-1}{2\sqrt{q+1}}\right)^t.
+\]
+The right-hand side grows exponentially for $q\ge7$, whereas
+$\log(h+1)=O(t)$. Thus Lemma~\ref{lem:cov} applies. Let $\gamma$ denote
+standard Gaussian measure and set
+\begin{equation}\label{eq:domain}
+ K=\{x\in\mathbb R^{k'}:\tfrac12\|T\|_F^2\le\|T^{\mathsf T}x\|^2
+ \le\tfrac32\|T\|_F^2\text{ for every }T\in E'\}.
+\end{equation}
+For all sufficiently large $t$, $\gamma(K)\ge1/2$. This domain is closed,
+bounded and excludes zero (apply the inequalities to $I_{k'}$).
+No arithmetic chart is needed.
+
+\section{Gaussian mass of compact independent sets}
+\begin{definition}[Independence for a matrix space]
+For a real matrix space $E$, let $P_E$ denote the orthogonal projection
+with respect to the Frobenius inner product. A set of vectors is independent
+for $E$ if $P_E(xy^{\mathsf T})\ne0$ for every ordered pair of its elements.
+\end{definition}
+
+\begin{lemma}[Compact independent mass]\label{lem:gauss}
+Let $E$ have dimension $h$ and spread parameter $r$, with $r\to\infty$
+and $h\log r=o(r)$. Let $K$ be compact, with $\gamma(K)\ge1/2$ and
+$\|T^{\mathsf T}x\|^2\le\tfrac32\|T\|_F^2$ for every $x\in K$,
+$T\in E$. There is an absolute $c>0$ such that, for sufficiently large
+parameters, every compact independent set $B\subseteq K$ satisfies
+$\gamma(B)\le\exp(-cr)$.
+\end{lemma}
+\begin{proof}
+We give the determinant and Fourier argument of Korsky \cite[Lemma~2.1]{Korsky}
+in the one-column domain. Let $x,y$ be independent standard Gaussian
+vectors, $Z=P_E(xy^{\mathsf T})$, and for $T\in E$ put
+\[
+ \phi(T)=\mathbb E[\mathbf1_B(x)\mathbf1_B(y)\exp(i\langle T,Z\rangle_F)].
+\]
+We may assume $B$ nonempty. Compactness and independence imply that
+$\|Z\|_F$ is bounded below by a positive constant on $B\times B$.
+Cauchy--Schwarz over $y$ removes its indicator. Expanding the square
+with an independent $x'$ and applying Cauchy--Schwarz over $(x,x')$
+removes the other indicators. The Gaussian Fourier transform then gives
+\begin{align*}
+ |\phi(T)|^4&\le\mathbb E_{x,x'}\bigl|\mathbb E_y
+ \exp(i\langle T,(x-x')y^{\mathsf T}\rangle_F)\bigr|^2\\
+ &=\det(I+4TT^{\mathsf T})^{-1/2}.
+\end{align*}
+Indeed the squared inner expectation is
+$\exp(-\|T^{\mathsf T}(x-x')\|^2)$ and $x-x'$ has covariance $2I$.
+
+Put $a=\|T\|_F^2/r$. If $4s_{r+1}(T)^2\ge a$, the first $r$ determinant
+factors each exceed or equal $1+a$. Otherwise $4s_j(T)^2\le a$ for
+$j>r$, with sum at least $2ra$ by spread. For $0\le u\le a$,
+$\log(1+u)\ge(u/a)\log(1+a)$, giving the same determinant bound
+(the case $T=0$ is immediate). Therefore
+\begin{equation}\label{eq:det}
+ |\phi(\sqrt r\,U)|\le(1+\|U\|_F^2)^{-r/8}.
+\end{equation}
+For $z>0$ let $I(z)=\int_E\phi(\sqrt r\,U)e^{-z\|U\|_F^2}\,dU$ in
+orthonormal Frobenius coordinates. Gaussian Fourier inversion gives
+\[
+ I(z)=(\pi/z)^{h/2}\mathbb E[\mathbf1_B(x)\mathbf1_B(y)
+ e^{-r\|Z\|_F^2/(4z)}].
+\]
+The compact gap implies decay faster than any power of $z$ as $z\downarrow0$.
+Set $J=\lfloor r/16\rfloor$. The Taylor remainder for $e^{-z u}$ through
+degree $J-1$, for $u\ge0$, is at most $z^J u^J/J!$. For large parameters,
+$r/16\ge h$; using \eqref{eq:det} and
+$(1+\sum_j u_j^2)^h\ge\prod_j(1+u_j^2)$ gives
+\[
+ \int_E \|U\|_F^{2J}(1+\|U\|_F^2)^{-r/8}\,dU
+ \le\int_E(1+\|U\|_F^2)^{-r/16}\,dU\le\pi^h.
+\]
+All Taylor coefficients through degree $J-1$ must vanish by the
+faster-than-power decay, so $|I(z)|\le\pi^h z^J/J!$. At $z=r/512$ we have
+$J\ge r/32$ and $z^J/J!\le4^{-J}$ by $J!\ge(J/e)^J$. Since
+$h\log r=o(r)$, Fourier inversion now gives, for an absolute $c_1>0$,
+\begin{equation}\label{eq:small}
+ \mathbb E[\mathbf1_B(x)\mathbf1_B(y)e^{-128\|Z\|_F^2}]\le e^{-c_1r}.
+\end{equation}
+Conditional on $x\in K$, the covariance of the Gaussian $Z$ is at most
+$\tfrac32 I_h\preceq2I_h$: the directional variance is
+$\|T^{\mathsf T}x\|^2$ for every Frobenius-unit $T\in E$. The Gaussian
+quadratic moment generating function consequently gives
+\[
+ \mathbb E[\mathbf1_B(x)\mathbf1_B(y)e^{\|Z\|_F^2/8}]\le2^{h/2}.
+\]
+H\"older's inequality with weights $1/1025$ and $1024/1025$ cancels the
+exponents in the last two estimates, yielding
+$\gamma(B)^2\le e^{-c_1r/1025}2^{h/2}$. Since $h=o(r)$ this is at most
+$e^{-2cr}$ for an absolute $c>0$. This bound does not require the compact
+gap to be uniform across different independent sets.
+\end{proof}
+
+In the compressed construction $h\le16(q+1)^t$, whereas $r$ grows as
+$(2q\exp(-1/(8q)))^t$. The ratio $r/(q+1)^t$ grows exponentially for
+sufficiently large fixed $q$. Hence $h\log r=o(r)$ and
+Lemma~\ref{lem:gauss} applies to \eqref{eq:domain}.
+
+\section{The compact embedding and dimension estimate}
+Let $A_{ab}=L'_{\mathrm{big}}(E_{ab})$ and let
+$Q_0=\sum_{a,b}A_{ab}\otimes A_{ab}$ be the positive semidefinite tensor
+of Lemma~\ref{lem:tensorrank}; its real range has dimension $D'$. For
+nonzero $x\in\mathbb R^{k'}$ define $f(x)=Q_0^{1/2}(x\otimes x)$.
+For all nonzero $x,y$,
+\[
+ \langle f(x),f(y)\rangle=\sum_{a,b}(x^{\mathsf T}A_{ab}y)^2
+ =\sum_{a,b}\langle A_{ab},xy^{\mathsf T}\rangle_F^2\ge0.
+\]
+Since the span of the generators contains the identity, $f(x)\ne0$.
+Thus $\Phi(x)=f(x)/\|f(x)\|$ is continuous on $K$, and the image
+$\mathcal S=\Phi(K)$ is compact, unit-spherical, with diameter at most
+$\sqrt2$. Two images have distance exactly $\sqrt2$ if and only if
+$P_{E'}(xy^{\mathsf T})=0$. The set $K$ itself is not independent
+by Lemma~\ref{lem:gauss} and $\gamma(K)\ge1/2$; hence the diameter
+is exactly $\sqrt2$.
+
+Suppose $\mathcal S$ is covered by $m$ arbitrary subsets of diameter
+strictly less than $\sqrt2$. Their closures in $\mathcal S$ are compact
+and have the same strict diameter by continuity. The inverse images
+of these closures under $\Phi|_K$ are compact independent sets $B_j$
+covering $K$. By Lemma~\ref{lem:gauss},
+\[
+ \tfrac12\le\gamma(K)\le\sum_{j=1}^m\gamma(B_j)\le m e^{-cr},
+ \qquad m\ge\tfrac12e^{cr}.
+\]
+This argument applies even if the original covering subsets were not
+measurable. The strict diameter gap is a hypothesis of the cover; we
+have not deduced such a gap for arbitrary independent infinite subsets.
+It follows that $\log b(D')\ge cr-\log2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:tensorrank}, $D'\le D_0^t$. Pad with zero coordinates
+to the integer dimension $d_t=D_0^t$. Using \eqref{eq:korsky-r}, for all
+large $t$ we have
+\[
+ r\ge\tfrac12(2q)^t e^{-t/(8q)}=\tfrac12D_0^{t/2}e^{\delta_q t}.
+\]
+Here $\delta_q>0$ by $-\log(1-x)\ge x$ for $0<x<1$.
+Thus $\log b(d_t)\ge c'_q D_0^{(1/2+\eta_q)t}$ with $c'_q>0$.
+For arbitrary sufficiently large $d$, take the maximal $t$ with
+$d_t\le d$, so $d<D_0d_t$. Monotonicity of $b(d)$ under zero padding
+implies \eqref{eq:mainbound} with a positive constant $C_q$.
+\end{proof}
+
+\section{Comparison and scope}
+Korsky's uncompressed deduction uses $k=[q(q+1)]^t$ rows and $k^4$
+columns, with dimension base $D_0[q(q+1)]^8$. Inserting the same exact
+input \eqref{eq:korsky-r} and tensor rank into that deduction gives
+gain $\delta_q/\log(D_0[q(q+1)]^8)$ over $1/2$. The ratio of our gain
+in \eqref{eq:constants} to this exact same-input gain tends to nine as
+$q\to\infty$. This compares the deductions, not an optimization of
+$q$ or a claim that the original paper stated this exact gain.
+For comparison, the compressed finite benchmark has a column budget
+$\ell=\lceil C_q' t M/A\rceil$ for a fixed positive constant $C_q'$.
+Its dimension estimate $D_0^t\ell^2$ is at most a constant times
+$t^2 H_q^t$, where
+\[
+ H_q=D_0\,\frac{4(q+1)^2}{(q-1)^2}.
+\]
+The corresponding lower-bound logarithm is of order $r\ell$, which is
+bounded below by a constant times $t H_q^{t/2}e^{\delta_q t}$. Thus
+this dimension and mass benchmark gives the gain
+$\delta_q/\log H_q$ with a logarithmic loss, by interpolation between
+successive dimensions. The compact gain in \eqref{eq:constants} is
+strictly larger for each same fixed $q$ because $H_q>D_0$. Establishing
+the finite benchmark requires separate exact arithmetic transfer
+arguments and is not a consequence of our one-column method.
+
+The scope of Theorem~\ref{thm:main} is a compact, unrestricted lower-bound
+deduction conditional on Korsky's all-real-image spread assertion. The
+covariance estimate is unconditional, but we have not independently
+proved the external spread assertion, obtained a finite witness or proved
+equality of the finite and unrestricted Borsuk numbers. We do not claim
+an optimized numerical record.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs
+the OpenCombGeo project and curates its results. No human verification
+or Lean formalization is claimed.
+
+\begin{thebibliography}{12}
+\bibitem{Borsuk} K.~Borsuk, Drei S\"atze \"uber die $n$-dimensionale
+euklidische Sph\"are, \emph{Fund. Math.} 20 (1933), 177--190.
+\href{https://doi.org/10.4064/fm-20-1-177-190}{DOI: 10.4064/fm-20-1-177-190}.
+
+\bibitem{KK} J.~Kahn and G.~Kalai, A counterexample to Borsuk's
+conjecture, \emph{Bull. Amer. Math. Soc.} (N.S.) 29 (1993), 60--62.
+\href{https://doi.org/10.1090/S0273-0979-1993-00398-7}{DOI: 10.1090/S0273-0979-1993-00398-7}.
+
+\bibitem{Raig} A.~M.~Raigorodskii, On a bound in Borsuk's problem,
+\emph{Russian Math. Surveys} 54 (1999), 453--454.
+\href{https://doi.org/10.1070/RM1999v054n02ABEH000146}{DOI: 10.1070/RM1999v054n02ABEH000146}.
+
+\bibitem{Kalai} G.~Kalai, Some old and new problems in combinatorial
+geometry I: Around Borsuk's problem, preprint (2015).
+\href{https://arxiv.org/abs/1505.04952}{arXiv:1505.04952}.
+
+\bibitem{Akhiarov} A.~Akhiiarov, M.~Koshelev, A.~Kupavskii and
+A.~Raigorodskii, A polynomial method over formal power series,
+preprint, version~3 (2026).
+\href{https://arxiv.org/abs/2610.39460v3}{arXiv:2610.39460v3}.
+
+\bibitem{KorskyQuat} S.~Korsky, Quaternionic projections and the
+Borsuk number, preprint, version~1 (December 2026).
+\href{https://hexagonmath.org/2612.04156v1}{Hexagon 2612.04156v1}.
+
+\bibitem{Glazyrin} A.~Glazyrin, Lower bounds for Borsuk numbers
+from complex and quaternionic projective caps, preprint (2026).
+\href{https://arxiv.org/abs/2612.36563v1}{arXiv:2612.36563v1}.
+
+\bibitem{Kolpakov} A.~Kolpakov, A finite counterexample to Borsuk's
+conjecture in dimension 44, preprint, version~2 (December 2026).
+\href{https://hexagonmath.org/2612.08623v2}{Hexagon 2612.08623v2}.
+
+\bibitem{Korsky} S.~Korsky, Beyond the Square Root in Borsuk's
+Problem, preprint, version~1 (December 2026).
+\href{https://hexagonmath.org/2612.05775v1}{Hexagon 2612.05775v1}.
+
+\bibitem{Tropp} J.~A.~Tropp, User-friendly tail bounds for sums of random
+matrices, \emph{Found. Comput. Math.} 12 (2012), 389--434.
+\href{https://doi.org/10.1007/s10208-011-9099-z}{DOI: 10.1007/s10208-011-9099-z}.
+
+\bibitem{OCGQuat} A.~Tolmachev, Finite quaternionic orthogonality
+graphs and Borsuk's problem,
+\href{https://opencombgeo.github.io/}{\emph{OpenCombGeo: AI-Assisted
+Mathematical Research in Combinatorial Geometry}}, 30 December 2026.
+\href{https://opencombgeo.github.io/preprints/finite-quaternionic-orthogonality-borsuk.pdf}{PDF}.
+
+\bibitem{OCGPencil} A.~Tolmachev, Finite transfer for matrix-pencil
+orthogonality and Borsuk's problem,
+\href{https://opencombgeo.github.io/}{\emph{OpenCombGeo: AI-Assisted
+Mathematical Research in Combinatorial Geometry}}, 30 December 2026.
+\href{https://opencombgeo.github.io/preprints/finite-matrix-pencil-orthogonality-borsuk.pdf}{PDF}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Recognizing contact graphs of equal balls is NP-hard in every fixed dimension}
+\author{Alexander Tolmachev}
+\date{December 30, 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We settle the equal-ball contact-graph recognition conjecture of Hlin\v{e}n\'y and Kratochv\'il: for every fixed integer $d\geq2$, recognizing contact graphs of packings of congruent balls in $\mathbb R^d$ is NP-hard. The previously established dimensions are $2,3,4,5,6,7,8,24$. We prove the remaining cases. In dimension nine we establish labeled rigidity for two adjacent cross-polytopes in the classical laminated lattice and propagate this rigidity through finite lattice patches. For $d\geq11$ we use two simplex shells with distinct average covariances to enforce pure translations, and construct pinned translation directions in a strip polytope. In dimension ten an alternating simplex bipyramid leaves one additional possible orientation, which we exclude by exact rational elimination. In both simplex constructions a reflected translation and two tangent directions give rigid combs with normal teeth, as required by the Hlin\v{e}n\'y--Kratochv\'il reduction.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Contact graphs; sphere packings; graph recognition; NP-hardness; rigidity.
+
+\section{Introduction}
+
+We consider the exact geometric recognition problem for congruent balls, rather than intersection representations by balls which may overlap.
+
+\begin{definition}
+For a positive integer $d$, a finite simple graph $G=(V,E)$ is an \emph{equal-ball contact graph} in $\mathbb R^d$ if there exists an injective map $p:V\to\mathbb R^d$ such that, for distinct $u,v\in V$,
+\[
+ |p(u)-p(v)|=1\quad\text{if }uv\in E,\qquad
+ |p(u)-p(v)|>1\quad\text{otherwise}.
+\]
+Equivalently, the graph records the contacts of closed balls of common radius $1/2$ with pairwise disjoint interiors. The recognition problem takes only $G$ as input; the dimension is fixed.
+\end{definition}
+
+The recognition problem is NP-hard in dimension two by Breu and Kirkpatrick \cite{bk}. Hlin\v{e}n\'y \cite{hlineny} established hardness in dimensions three and four in 1997 and raised the general fixed-dimensional problem. Hlin\v{e}n\'y and Kratochv\'il formulated the precise equal-ball question as Conjecture 4.9 of their survey \cite{hk}; they also established the cases of dimensions eight and twenty-four using the $E_8$ and Leech lattices. The same conjecture and dimension list are recorded by Bezdek and Khan \cite{bezdek}. A reduction to one higher dimension using balls of different radii does not establish a result for congruent balls. More recently Lubiw and Schaefer \cite{ls} obtained the stronger existential-theory-of-the-reals completeness in dimensions two and three and asked about higher-dimensional complexity. The cases $5,6,7$ were proved in \cite{ocg57} using rigid root-lattice neighborhoods.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $d\geq2$, recognizing equal-ball contact graphs in $\mathbb R^d$ is NP-hard under polynomial-time many-one reductions.
+\end{theorem}
+
+The contribution is the missing dimension nine, dimension ten and all dimensions at least eleven (except that dimension twenty-four was already known). Thus the theorem answers the fixed-dimensional equal-ball conjecture in full. Three constructions are used, not a dimension-lifting claim.
+
+Our method uses globally rigid finite configurations, enforced by exact contacts and strict nonedges. A common construction of rigid normal teeth applies to the simplex-based configurations in dimensions ten and higher. Dimension nine instead uses the classical lattice $\Lambda_9$ and a finite rigidity propagation argument. The proofs combine analytic arguments with finite exact rational certificates in dimensions ten through thirteen.
+
+The theorem concerns only exact equal-radius contact recognition with fixed dimension. It does not assert NP membership, NP-completeness or existential-theory-of-the-reals hardness in the new dimensions. For the distinct intersection-recognition problem, in which adjacent centers may be closer than one, Kang and M\"uller \cite{km} proved NP-hardness for every fixed dimension at least two. Dimension one is excluded: the graphs there are exactly disjoint unions of paths.
+
+\section{The comb criterion and a common geometric construction}
+
+\begin{definition}
+For a finite set $P$ of minimum pair distance $1$, its contact graph joins the pairs at distance $1$. It is \emph{rigid} if every labeled realization of that graph as a set of minimum pair distance $1$ in the same ambient space is obtained from $P$ by a Euclidean isometry. Disjoint sets are \emph{nonoverlapping} if all their cross distances are at least $1$, and strictly nonoverlapping if all cross distances are greater than $1$. For the overlap condition below, sets sharing a point are overlapping.
+\end{definition}
+
+We use the comb criterion of Hlin\v{e}n\'y and Kratochv\'il \cite[Theorem 5.2]{hk}, whose NAE-SAT reduction uses the logic-engine approach of Eades and Whitesides \cite{ew}. The conditions below are their geometric conditions, with the additional restriction that the period is normal to the bar hyperplane. This is the geometry used in the reflection step of their reduction.
+
+\begin{proposition}\label{prop:hk}
+Fix $d\geq3$. Suppose that for each positive integer $m$ one can construct disjoint finite sets $V,W$ and a finite set $T$ in $\mathbb R^d$, and vectors $\alpha,\beta$, satisfying the following conditions. Set $B=V\cup W$.
+\begin{enumerate}
+\item $B,T$ are rigid and the minimum pair distances of $V,B,T$ are all $1$.
+\item $V$ spans a hyperplane $h$, $\alpha$ is parallel to $h$, $\beta$ is normal to $h$, and $T_0=T\cap(T-\beta)$ spans $\mathbb R^d$. For every $i\in\{0,\ldots,m-1\}$, the set $(T_0+i\alpha)\cap V$ spans $h$. All spans of sets here are affine.
+\item Write $c=\max_{w\in W}\operatorname{dist}(w,h)$. The distance from $h$ to $h+\beta$ exceeds $2c+1$; both $T+\beta$ and $T-2\beta$ have distance greater than $c+1$ from $h$.
+\item Let $p$ be a line parallel to $\beta$ minimizing the maximum distance $c'$ from points of $T$ to that line. Then $\operatorname{dist}(p,p+\alpha)>2c'+1$. For each of the $m$ indices in condition 2, $W$ has distance greater than $c'+1$ from $p+i\alpha$; for every other integer $i$, the same holds for $B$.
+\item $T$ and $(T-\beta)\setminus T$ are nonoverlapping; $T$ and $T+2\beta$ are strictly nonoverlapping; $T$ and $J(T)+\beta$ overlap, where $J$ is reflection in $h$.
+\item If $T'=T\cup(T-\beta)$, then $V$ and $(T'+i\alpha)\setminus V$ are nonoverlapping for $0\leq i<m$.
+\end{enumerate}
+If the combs and contact tests in the reduction can be obtained in polynomial time, equal-ball contact-graph recognition in $\mathbb R^d$ is NP-hard.
+\end{proposition}
+
+The criterion applies also at a common contact distance $r>0$ upon rescaling every point by $1/r$ and replacing the displayed length-one margins by $r$. We give a reusable sufficient condition for the unit-scale construction.
+
+\begin{definition}
+Suppose $C\subset\mathbb R^d$ is a rigid full-dimensional finite set of minimum pair distance $1$. A unit vector $t$ is \emph{pinned} for $C$ if $C$ and $C+t$ are disjoint, their union has minimum pair distance $1$, and their union is rigid. Two independent unit vectors $t,s$ are \emph{compatible} if the sets $C+kt+ls$ at distinct integer centers $(k,l)$ are disjoint and nonoverlapping, and all cross distances between them are strictly greater than $1$ except possibly when their centers differ by $\pm t$ or $\pm s$.
+\end{definition}
+
+\begin{lemma}\label{lem:comb}
+Suppose $C$ as above lies in a ball of radius $R$ about the origin and contains a subset of centroid zero. Let $t,b,s$ be pinned unit vectors with $(t,b)$ and $(t,s)$ compatible. Suppose a linear hyperplane $h$ contains the independent vectors $t,s$, its reflection $J$ preserves $C$ setwise, and $C_h=C\cap h$ spans $h$ and has minimum pair distance $1$. If $\nu$ is a unit normal to $h$ with $\gamma=b\cdot\nu>0$, $b'=Jb$, and $t,b,b'$ are independent, then the combs of Proposition~\ref{prop:hk} exist, with $O_d(m)$ vertices in $B$ and a constant number in $T$.
+\end{lemma}
+
+\begin{proof}
+Put $D_z=\operatorname{dist}(t,\operatorname{span}(b,b'))>0$ and choose positive integers $N,P$ with $N\gamma>2R+1$ and $PD_z>2R+1$. The reflected pair $(t,b')$ is compatible and pinned because $J(C)=C$ and $Jt=t$. Let $\beta=N(b-b')=2N\gamma\nu$. Define $T$ as the union of copies of $C$ at the following four finite lists of centers:
+\begin{align*}
+ L_1&:\ kb &&(0\leq k\leq N),\\
+ L_2&:\ Nb+lt &&(0\leq l\leq P),\\
+ L_3&:\ Nb+Pt-kb' &&(0\leq k\leq N),\\
+ L_4&:\ \beta+lt &&(P\geq l\geq0).
+\end{align*}
+All indices in lists of centers are integers (Figure~\ref{fig:comb}). The path joins $0$ to $\beta$ by steps $b,t,-b',-t$. The normal coordinates of the centers of its four legs belong, respectively, to $[0,N\gamma]$, $\{N\gamma\}$, $[N\gamma,2N\gamma]$ and $\{2N\gamma\}$.
+
+Centers on a leg, or on adjacent legs, lie in a translate of one of the compatible pair lattices. For the nonadjacent pairs $L_1,L_3$, projection perpendicular to $\operatorname{span}(b,b')$ separates their centers by $PD_z$; the pairs $L_1,L_4$ and $L_2,L_4$ have normal gap at least $N\gamma$. These gaps exceed $2R+1$. For the next period, only $L_3$ versus $L_1+\beta$ and $L_4$ versus $L_1+\beta$ can have smaller normal gap. The former pair has projection gap $PD_z$; the latter lies in a compatible pair lattice with the shared endpoint $\beta$. All other cross-period pairs have normal gap at least $N\gamma$. Paths two or more periods apart have normal gap at least $2N\gamma$. Independence and compatibility show that all repeated centers are the actual shared corner or seam centers, with exactly the same copy of $C$ there. Thus $T\cap(T-\beta)=C$, consecutive periods have nonoverlapping distinct points, and periods two apart are strictly nonoverlapping. Since $C$ is invariant under $J$, $J(T)+\beta$ and $T$ share $C+\beta$. Consecutive pinned pairs show that $T$ is rigid, after fixing its first full-dimensional copy of $C$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{Schematic projections of the normal tooth and the bar in Lemma~\ref{lem:comb}. Points indicate cluster centers rather than individual vertices. Lengths and angles are not to scale.}
+\label{fig:comb}
+\end{figure}
+
+For a minimax line $p$ parallel to $\nu$, write $p=y+\mathbb R\nu$, $y\in h$. Such a line exists by the minimum enclosing ball of the projected finite point set. Its maximal distance $c'$ satisfies $c'\leq C_*:=N+P+R$, by choosing the reference line through zero: all center projections have norm at most $N+P$. Averaging squared distances to $p$ over the centroid-zero subset of the copy at zero gives $|y|\leq c'\leq C_*$. Put
+\[
+ D_t=\operatorname{dist}(t,\operatorname{span}(s,\nu)),\qquad
+ D_s=\operatorname{dist}(s,\operatorname{span}(t,\nu)).
+\]
+Both quantities are positive. Choose positive integers $A_0,N_0,M$ so that
+\[
+ A_0D_t,N_0D_s,(M-A_0)D_t,M-A_0>2C_*+R+1,
+ \qquad M>2C_*+1.
+\]
+Let $\alpha=Mt$, $k_L=-A_0$, $k_R=(m-1)M+A_0$, and define
+\[
+ V=\bigcup_{k=k_L}^{k_R}(C_h+kt).
+\]
+Let $U$ be the union of all copies of $C$ with centers
+\[
+ k_Lt+us\ (0\leq u\leq N_0),\quad
+ kt+N_0s\ (k_L\leq k\leq k_R),\quad
+ k_Rt+us\ (0\leq u\leq N_0).
+\]
+Set $W=U\setminus V$ and $B=V\cup W$. Compatibility gives a packing with every actual contact retained and with overlaps only at common labels of repeated centers. The connected three-leg path of full copies makes $U$ rigid. For each $x\in C_h$, the endpoints of the chain $x+kt$ in $V$ are fixed by $U$. Its unit steps realize equality in the triangle inequality between endpoints at distance $k_R-k_L$. Thus every point of $V$ is fixed once $U$ is fixed, and $B$ is rigid. This is the stretched-chain device used also in the $E_8$ construction of \cite{hk}.
+
+The set $V$ spans $h$, and $(T_0+i\alpha)\cap V=C_h+iMt$ for $0\leq i<m$. All centers of $U$ belong to $h$, so $c\leq R$. The distance between $h$ and $h+\beta$ is $2N\gamma>2c+1$; both $T+\beta$ and $T-2\beta$ are at distance at least $2N\gamma-R>c+1$ from $h$.
+
+Every end-rod center of $U$ is separated from the line $\mathbb R\nu+iMt$ by at least $\min(A_0,M-A_0)D_t$ for any integer $i$, by projection perpendicular to $\operatorname{span}(s,\nu)$. Every top-rod center is separated by at least $N_0D_s$. Subtracting $R$ for the point displacement and $|y|\leq C_*$ for the line displacement gives distance greater than $c'+1$ from $W$ to every slot line. For an outside slot $i\notin\{0,\ldots,m-1\}$, each $V$ center $kt$ has distance $|k-iM|\geq M-A_0$ from the reference line. The same estimate applies to $V$ there. Line spacing is $M>2c'+1$.
+
+It remains to check $V$ against $T'=T\cup(T-\beta)$. The centers of $T'$ within normal distance less than $N\gamma$ of $h$ occur only on the current $L_1$, the previous $L_3-\beta$, or the previous $L_4-\beta$. They are of the forms $kb$, $Pt+(N-k)b'$ and $lt$, respectively. After shifting by $i\alpha$ they have relative displacement from each $V$ center in one of the compatible lattices or in the one-direction rod. At equal centers, the common labels are precisely the corresponding $C_h$ labels; after subtracting $V$, the other points have distance at least one. All other centers have normal distance at least $N\gamma$, hence point distance greater than one from $h$. This establishes the final nonoverlap condition and completes every condition of the criterion. All integer constants are independent of $m$, so the claimed sizes follow.
+\end{proof}
+
+\section{Dimension nine}
+
+Here we use the scale $r=\sqrt2$. All rigidity and nonoverlap definitions are understood at this scale. Let
+\[
+ D=\{z\in\mathbb Z^9:\textstyle\sum_i z_i \text{ is even}\},\quad
+ a=(1/2,\ldots,1/2,0),\quad L=D\cup(D+a),\quad O=e_1+L,
+\]
+where $a$ has eight nonzero coordinates. This is the classical laminated lattice $\Lambda_9$, the packing of Korkine and Zolotareff described by Conway and Sloane \cite[Section 9C]{cs}. Indeed $2a\in D$, hence $L$ is a lattice. Any nonzero vector in $D$ has squared norm at least two by parity, and a vector in $D+a$ has eight half-integer coordinates, each of magnitude at least $1/2$. Thus the minimum is $r$, attained by $e_i-e_j$.
+
+The known flotation deformations of this packing \cite{cs,cjkt} are not rigid realizations of its exact contact graph: they can open old contacts. For instance, shifting the half-integer coset by $\varepsilon e_9$ increases every original cross-coset contact's squared length from $2$ to $2+\varepsilon^2$. We prove labeled rigidity of certain finite patches, not mechanical jamming or rigidity of the isolated kissing neighborhood.
+
+For $o\in O$, define the full cross-polytope $C_o=\{o\pm e_i:1\leq i\leq9\}\subset L$. Every distinct pair other than an opposite pair is an edge. Each $C_o$ is rigid in $\mathbb R^9$: in a realization write opposite vertices as $m_i\pm v_i$, where $v_i\ne0$. Combining the four contact equations for two different opposite pairs gives
+\[
+ v_i\cdot v_j=0,\quad (m_i-m_j)\cdot v_i=(m_i-m_j)\cdot v_j=0,\quad
+ |m_i-m_j|^2+|v_i|^2+|v_j|^2=2.
+\]
+For a third index $k$, expressing $m_i-m_j$ as $(m_i-m_k)-(m_j-m_k)$ gives orthogonality also to $v_k$. The nine vectors form an orthogonal basis; consequently all midpoints coincide. The pairwise equations imply $|v_i|=1$ for every $i$, fixing all labels.
+
+\begin{lemma}\label{lem:nine}
+The union $C_o\cup C_{o+a}$ is rigid. The same is true with $a$ replaced by $(\sigma_1/2,\ldots,\sigma_8/2,0)$ where $\sigma_i\in\{-1,1\}$ and the number of negative signs is even.
+\end{lemma}
+\begin{proof}
+Fix the first frame at $\{\pm e_i\}$ by an isometry. The second has the labeled form $t+Q(\pm e_i)$ for an orthogonal $Q$. Every pair of matching labels is a contact, which yields
+\[
+ |t\pm(Q-I)e_i|^2=2,qquad
+ Qt=t,\qquad Q_{ii}=\gamma:=|t|^2/2.
+\]
+In particular $0\leq\gamma\leq1$. For distinct $i,j\leq8$, the pair $e_i,a-e_j$ is a contact. Its equation gives $Q_{ij}=t_i+t_j-\gamma$. The pairs $e_i,a-e_i$ and $-e_i,a+e_i$ are nonedges of squared lengths $4$ and $8$, respectively. Under the assumed realization their squared lengths are $4\gamma+2-4t_i$ and $4\gamma+2+4t_i$. Thus $|t_i|<\gamma$ for $i\leq8$, also implying $\gamma>0$.
+
+Write $x=(t_1,\ldots,t_8)^T$, $\mathbf1=(1,\ldots,1)^T\in\mathbb R^8$, and let $A$ be the leading $8\times8$ block of $Q$. Then
+\[
+ A=\operatorname{diag}(2\gamma-2t_i)+x\mathbf1^T+\mathbf1x^T-\gamma\mathbf1\mathbf1^T.
+\]
+This matrix is symmetric, positive definite on $\mathbf1^\perp$, and has at most one nonpositive eigenvalue by the dimension of that subspace. Write
+\[
+ Q=\begin{pmatrix}A&u\\v^T&\gamma\end{pmatrix}.
+\]
+Orthogonality gives $A^2+uu^T=A^2+vv^T=I$ and $Au+\gamma v=0$. If $0<\gamma<1$, then $|u|^2=|v|^2=1-\gamma^2>0$, so $v=\pm u$. The restriction of $A$ to $u^\perp$ has seven eigenvalues in $\{-1,1\}$.
+
+If $v=u$, the eigenvalue along $u$ is $-\gamma$ and all seven others equal $1$. Hence $8\gamma=7-\gamma$, or $\gamma=7/9$. The whole $Q$ is symmetric orthogonal with trace seven, so $Q=I-2ww^T$ for a unit vector $w$ with $w_i=\sigma_i/3$ by the constant diagonal. The off-diagonal constraints say that for distinct $i,j\leq8$, $t_i+t_j=5/9$ for equal signs and $t_i+t_j=1$ for opposite signs. If each sign class has at least two elements then summing four selected coordinates by equal-sign pairs and by mixed pairs gives inconsistent sums $10/9$ and $2$. If all eight signs coincide, all these $t_i$ equal $5/18$; $w\cdot t=0$ forces $|t_9|=20/9$, giving $|t|^2=50/9\ne14/9$. If the minority class has one member, the seven majority coordinates are $5/18$ and the remaining one is $13/18$; then $|t_9|=11/9$ and $|t|^2=23/9\ne14/9$. Thus this case is impossible.
+
+If $v=-u$, then $Au=\gamma u$. At most one eigenvalue on $u^\perp$ is negative. By the trace equation $8\gamma=\gamma+7-2k$ and $\gamma<1$, this number is $k=1$ and $\gamma=5/7$. On the plane spanned by $(u,0)$ and $e_9$, $Q$ acts by the matrix
+\[
+ \begin{pmatrix}\gamma& |u|\\-|u|&\gamma\end{pmatrix}
+\]
+in the corresponding orthonormal basis. It has no nonzero fixed vector. From $Qt=t$ we get $t_9=0$, $x\perp u$, $Ax=x$. With $S=\sum_{i=1}^8 t_i$ and $|x|^2=2\gamma$, substitution into the formula for $A$ yields
+\[
+ -2t_i^2+(2\gamma+S-1)t_i+|x|^2-\gamma S=0\quad (1\leq i\leq8).
+\]
+Thus at most two coordinate values occur. A value $r_0$ occurring at least three times yields an eigenspace of dimension at least two for $2\gamma-2r_0>0$ (use vectors supported on that class with sum zero). The only positive eigenvalue of $A$ of multiplicity at least two is $1$, hence $r_0=3/14$. If all coordinates have that value, the squared norm is $18/49\ne10/7$. Otherwise one class has size $m=1$ or $2$, and the other has value $r_0=3/14$ and size $8-m$. Calling the small-class value $s_0$, the sum of the two roots gives $s_0=S/2$, and therefore $(2-m)s_0=(8-m)r_0$. This is impossible for $m=2$, while $m=1$ gives $s_0=3/2>\gamma$. The second case is also impossible.
+
+Consequently $\gamma=1$, and the diagonal of the orthogonal matrix forces $Q=I$. The off-diagonal equations give $t_i+t_j=1$ for all distinct $i,j\leq8$. Hence $t_i=1/2$ for the first eight coordinates and $|t|^2=2$ forces $t_9=0$. This proves $t=a$. The sign-conjugate statements follow by coordinate sign changes preserving $L$ and relabeling the cross-polytopes.
+\end{proof}
+
+\begin{lemma}\label{lem:patch}
+Every finite subset of $L$ is contained in a finite rigid subset of $L$.
+\end{lemma}
+\begin{proof}
+At any fixed integer height $j$, the frame centers in $O$ form an affine translate of $D_8\cup(D_8+(1/2)^8)$ in their horizontal coordinates. The allowed half-coordinate displacements of Lemma~\ref{lem:nine} generate that lattice: they include the all-positive half-vector; differences of even-minus sign patterns yield all $e_i+e_j$ and $e_i-e_j$ for distinct horizontal indices. For the difference $e_i-e_j$, use two patterns with a common third negative sign and the other negative sign at $j$ and $i$ respectively. These roots generate the even-sum lattice (transfer coordinates to the eighth coordinate and use $2e_8=(e_8+e_7)+(e_8-e_7)$). The graph on centers at height $j$ with these steps is connected. A finite tree of paths therefore yields a rigid union of frames through any prescribed finite set of centers within that layer: anchor the initial frame and successively use Lemma~\ref{lem:nine}.
+
+To join two layers, choose a center $o'$ at height $j+1$. Include in the layer-$j$ construction frames with centers $o'\pm e_i-e_9$ for $1\leq i\leq8$, and $o'-e_9+e_1$. All belong to $O$ by parity. Their vertices include $o'\pm e_i$ for $i\leq8$ and $o'-e_9$. These seventeen vertices span $\mathbb R^9$ and are vertices of $C_{o'}$. Thus upon fixing the lower-layer construction the unique isometry of that new frame fixes its last vertex also. All other frames in the upper layer can be fixed along finitely many horizontal paths.
+
+For any finite requests, take the interval of their integer heights and choose a base center at each height above the lowest. Include its lower attachment centers just specified as additional finite requests. Connect each layer's centers by finite horizontal paths and induct upward. Every requested lattice point is a vertex of some frame, for example $C_{x+e_1}$ for $x\in L$. This proves the assertion. All restrictions of a realization to the unions used in the proof preserve the induced exact contact graphs.
+\end{proof}
+
+We now construct a comb at scale $r=\sqrt2$. Use the orthogonal lattice vectors $t=e_1-e_2$, $s=e_3-e_4$, $b=2e_9$, and let $h=\{x_9=0\}$. By Lemma~\ref{lem:patch} choose a constant rigid patch $P$ containing $C_{e_1}$ and its translates by $t,s,b$. Replace $P$ by its union with its reflection in $h$; this remains rigid since the two sets share the full frame $C_{e_1}$. The lattice is invariant under that reflection. Fix an integer $R\geq1$ with $|x|\leq R$ for $x\in P$. The section $P_h=P\cap h$ contains zero and spans $h$, with minimum distance $r$. Consecutive translates of $P$ by steps in $\{\pm t,\pm s,\pm b\}$ share a full-dimensional cross-polytope. Therefore a union along a finite lattice-step path is rigid. Because all points lie in $L$, no distinct points are closer than $r$; equal positions represent the same label.
+
+Fix positive integers $A=N=4R+4$, $M=2A$, $K=2R+2$. Then
+\[
+ Ar,Nr,(M-A)r>3R+r,\qquad 2K>3R+r+1.
+\]
+Let $\alpha=Mt$, $\beta=Kb$ and $k_L=-A$, $k_R=(m-1)M+A$. Use the bar
+\[
+ V=\bigcup_{k=k_L}^{k_R}(P_h+kt)
+\]
+and let $U$ be the union of translates of $P$ at centers
+\[
+ k_Lt+us\ (0\leq u\leq N),\qquad
+ kt+Ns\ (k_L\leq k\leq k_R),\qquad
+ k_Rt+us\ (0\leq u\leq N).
+\]
+Let $W=U\setminus V$ and $T=\bigcup_{u=0}^K(P+ub)$. The sets $U,T$ are rigid by the full-frame overlaps. As in Lemma~\ref{lem:comb}, the chains of $V$ have fixed endpoints in $U$, and their successive steps of length $r$ attain equality between the endpoints; thus $B=V\cup W$ is rigid. All three minima are $r$, $V$ spans $h$, and $T_0$ contains $P$ since $T$ contains $P$ and $P+\beta$. Its intersection with $V$ at slot $i$ contains $P_h+iMt$. Set $c=\max_{w\in W}\operatorname{dist}(w,h)\leq R$. The plane gap is $2K>2c+r$, and both $T+\beta$ and $T-2\beta$ have distance at least $2K-R>c+r$ from $h$.
+
+For a minimax line $p=y+\mathbb R b$, $y\in h$, its radius satisfies $c'\leq R$ by projection to $h$, and $|y|\leq R$ since $0\in T$. The adjacent line spacing is $Mr>2c'+r$. Every end-rod center of $U$ is separated from $iMt+\mathbb R b$ by at least $\min(A,M-A)r$ for every integer $i$; every top-rod center is separated by $Nr$. Subtracting the cluster radius and offset, each at most $R$, gives distance greater than $c'+r$ from $W$ to these slot lines. The outside indices $i\notin\{0,\ldots,m-1\}$ have $|k-iM|\geq M-A$ for every $V$ center, so the same estimate applies there to $B$.
+
+The disjoint sets $T$ and $(T-\beta)\setminus T$ are subsets of $L$, hence nonoverlapping. The vertical gap between $T$ and $T+2\beta$ is at least $2K-2R>r$. Reflection in $h$ followed by translation by $\beta$ preserves $T$ exactly. Finally, $V$ and $((T\cup(T-\beta))+i\alpha)\setminus V$ are disjoint subsets of $L$, hence nonoverlapping. This verifies every condition of Proposition~\ref{prop:hk} after division by $r$. The patch and constants are fixed, $B$ has $O(m)$ points, and the tooth constant size. Coordinates before scaling are half-integers of bit length $O(\log(m+1))$; all comparisons are exact. Thus recognition is NP-hard in dimension nine.
+
+\section{Dimensions at least eleven}
+
+\subsection{Two simplex shells and pinned directions}
+
+Let $d\geq11$, $n=d+1$, and work in $H_0=\{x\in\mathbb R^n:\sum x_i=0\}$. Write
+\[
+ u_i=e_i-\tfrac1n\mathbf1,\quad v_i=u_i/\sqrt2,\quad
+ \lambda=(d+2)/d,\quad w_i=-\lambda v_i,
+ \qquad C=\{v_i,w_i:0\leq i<n\}.
+\]
+We have $|v_i|^2=r^2=d/(2n)$, $v_i\cdot v_j=-1/(2n)$ for $i\ne j$. The point $w_i$ is the reflection of $v_i$ across the facet opposite that vertex. Direct calculation gives
+\[
+ |v_i-v_j|^2=|w_i-v_j|^2=1\ (i\ne j),\quad
+ |w_i-w_j|^2=\lambda^2\ (i\ne j),\quad
+ |w_i-v_i|^2=\lambda+1=:L^2 .
+\]
+In particular $C$ has minimum distance one, maximal radius $R=\lambda r<1$ and diameter $L$ (since $\lambda^2<\lambda+1$). The simplex labels $v_i$ fix a full-dimensional regular simplex up to isometry. Each $w_i$ contacts its opposite facet at all its $d$ vertices; of the two possible unit-distance apices one is $v_i$, forbidden by injectivity, and the other is $w_i$. Thus $C$ is rigid. This simplex-facet argument is standard; see the reflection constructions in \cite{ls,dewar}.
+
+If two copies of $C$ have contacts between all matching labels, fix one copy and write the other as $QC+t$, with $Q$ orthogonal. Write $M=(Q-I)^T(Q-I)$. Both shells have zero centroid; their average covariance operators are $(r^2/d)I$ and $(\lambda^2r^2/d)I$, since $\sum_i u_iu_i^T=I$ on $H_0$. Averaging squared matching distances over the respective shells gives
+\[
+ 1=|t|^2+(r^2/d)\operatorname{tr}M
+  =|t|^2+(\lambda^2r^2/d)\operatorname{tr}M.
+\]
+Since $\lambda>1$ and $M$ is positive semidefinite, $Q=I$ and $|t|=1$. The contacts enforce a pure translation, even when an arbitrary reflection of the copy is allowed initially.
+
+For a proposed unit translation let $z=\sqrt2t$. Nonoverlap is equivalent to $2|t\cdot\delta|\leq|\delta|^2$ for every $\delta\in C-C$. Using the four difference classes listed above gives precisely $z\in K$, where
+\[
+ K=\{z\in H_0: |z_i-z_j|\leq1, |\lambda z_i+z_j|\leq1\ (i\ne j), |z_i|\leq1\}.
+\]
+(The additional spread bound from outer-outer differences is weaker.) A one-dimensional face of $K$ with one endpoint of squared norm less than two and the other greater than two contains exactly one point of squared norm two: this follows from convexity of the squared norm along the segment. Every active strip corresponds to an actual contact between the copies. Matching contacts force translation globally; the active strips force the original face, and the norm selects that unique point. Thus the corresponding $t=z/\sqrt2$ is pinned. We use all contacts and strict nonedges of the resulting pair.
+
+For a pinned $t$, copies with centers $kt$ form a nonoverlapping rod because for $|k|\geq2$,
+\[
+ |kt+\delta|^2\geq k^2-(|k|-1)|\delta|^2
+ \geq k^2-(|k|-1)L^2>1,
+\]
+where $L^2\leq24/11$. The expression for integers $|k|\geq2$ is increasing and already exceeds one at two.
+
+\subsection{Three translation directions in dimensions fourteen and higher}
+
+Put $k=\lfloor d/2\rfloor$, $m_0=2k$, and $a_0=1/(\lambda+1)=d/(2n)$. Construct a coordinate vector with one distinguished coordinate $a$, $k$ high coordinates $c=1-\lambda a$, $k$ low coordinates $e=a-1$, and, for odd $d$, one remaining coordinate $h_0=-a/d$. The sum vanishes. For
+\[
+ 1-a_0\leq a\leq d/n
+\]
+the vector belongs to $K$. At the left endpoint the low coordinate equals $-a_0$, the remaining coordinates are between the low and distinguished values, the largest spread is one, the largest positive mixed expression is $\lambda a+c=1$, and every negative mixed expression has magnitude at most $(\lambda+1)a_0=1$. At the right endpoint all nondistinguished coordinates equal $-1/n$, and again all inequalities hold. All constraints are affine in $a$. The active high equations $\lambda a+c=1$ and low equations $a-e=1$ cut exactly a line in $H_0$; the remaining coordinate, if any, is determined by the zero sum. The lower endpoint follows from $|\lambda e+e|\leq1$ applied to two distinct low coordinates, and the upper from $a-c\leq1$. Thus this is a full edge.
+
+For distinguished index $i$ write the vector as $z^{(i)}=(1-\eta)u_i+\eta\varepsilon_i$, where $\varepsilon_i$ has zero in coordinate $i$ and also in the middle coordinate if $d$ is odd; it has $k$ entries $+1$ and $k$ entries $-1$. Equivalently,
+\[
+ a=(1-\eta)d/n,\quad c=-a/d+\eta,\quad e=-a/d-\eta.
+\]
+The squared norm condition is
+\[
+ (1-\eta)^2d/n+m_0\eta^2=2.
+\]
+Its unique positive solution satisfies $1/\sqrt{m_0}<\eta<17/50$, by evaluating the left side at zero, $1/\sqrt{m_0}$ and $17/50$ and using convexity. Here $m_0\geq14$, $d/n\geq14/15$. In particular $a>(33/50)(14/15)>1-a_0$, and $a<d/n$. Thus the displayed edge straddles the sphere and $t_i=z^{(i)}/\sqrt2$ is pinned. The nondistinguished coordinates have absolute value at most $1-a$ and $a>1/2$.
+
+Choose three distinguished indices $0,1,2$ and signs as follows. For distinct distinguished indices let $\varepsilon_i(j)=1$ if $i<j$ and $-1$ otherwise. In the odd case choose the same zero middle coordinate outside these three. For the remaining $m_0-2$ indices, choose columns $(\sigma_0,\sigma_1,\sigma_2)\in\{-1,1\}^3$ with multiplicities
+\[
+ \frac{m_0-2+\sum_i\sigma_i S_i+
+ \sum_{i<j}\sigma_i\sigma_j P_{ij}+\sigma_0\sigma_1\sigma_2 U}{8},
+\]
+where
+\[
+ S=(-2,0,2),\quad A=(-1)^k,\quad
+ (P_{01},P_{02},P_{12})=(A-1,A+1,A-1),\quad
+ U=\begin{cases}-4&k\equiv1,2\pmod4,\\0&\text{otherwise}.\end{cases}
+\]
+In lexicographic column order with $-1$ preceding $1$, the base multiplicities are
+\[
+\begin{array}{c|rrrrrrrr}
+ k&1&2&3&4&5&6&7&8\\\hline
+ 7&1&2&2&2&1&2&1&1\\
+ 8&2&2&2&2&1&2&1&2\\
+ 9&2&2&2&3&1&3&2&1\\
+ 10&3&2&2&3&1&3&2&2
+\end{array}
+\]
+Increasing $k$ by four adds one to every multiplicity. Hence all are positive integers. Summing the signs and pair products (the signed columns are the orthogonal characters of the three-dimensional sign cube) yields the prescribed row sums and pair products. The contributions to the completed pair products from the third distinguished index are $(1,-1,1)$, so each completed $\varepsilon_i$ has $k$ signs of each kind, $\varepsilon_i\cdot\varepsilon_j=A$, and $u_i\cdot\varepsilon_j+u_j\cdot\varepsilon_i=0$.
+
+Consequently
+\[
+ t_i\cdot t_j=\frac{-(1-\eta)^2/n+\eta^2A}{2},\qquad
+ |t_i\cdot t_j|\leq 1/m_0\leq1/(d-1).
+\]
+The estimate follows by multiplying the two nonnegative absolute terms by $m_0\leq d$ and using the norm equation. The Gram matrix has diagonal one and off-diagonal row sums at most $2/(d-1)<1$, so these three directions are independent.
+
+\subsection{Compatibility of the translation directions}
+
+Let $\rho=1/(d-1)$ and $D=2-2\rho$. First check the displacements $w=t_i\pm t_j$ for $i<j$, whose squared norm is at least $D$. Set $Z=\sqrt2w$. For the plus sign the two distinguished coordinates are
+\[
+ P=a+c=1-2a/d,\qquad Q=a+e=2a-1.
+\]
+All others lie in $[2e,2c]$. Since $P\geq Q,2c$, the spread is at most $P-2e=1+2\eta<D$. Positive mixed expressions $\lambda Z_l+Z_m$ with $l\ne m$ are bounded by the larger of
+\[
+ \lambda P+Q=2-2/d-2\eta(1-2/d),\qquad
+ \lambda P+2c=1-2/d+2\lambda\eta .
+\]
+Both are less than $D$: for the first use $\eta>1/\sqrt{m_0}>1/(d-1)$, and for the second
+$1-2\lambda\eta>1-(16/7)(17/50)=39/175>2/[d(d-1)]$.
+The magnitude of a negative mixed expression is bounded by $-2(\lambda+1)e=4/d+4\eta<D$.
+
+For the minus sign the distinguished entries are $1,-1+2\eta$ and the remaining entries lie in $[-2\eta,2\eta]$. Thus the spread is at most $\max(2-2\eta,1+2\eta,4\eta)<D$, the positive mixed expressions are bounded by $\lambda+2\eta<D$, and the negative magnitudes by $\max(2(\lambda+1)\eta,\lambda(1-2\eta)+2\eta)<D$. The strict bounds follow from $\eta>1/(d-1)$, $\eta<17/50$, $\lambda\leq8/7$, $D\geq24/13$. For either sign, all $|Z_l|\leq1$ (for the plus sign use $2e>-1$ and $P\leq1$).
+
+For unit differences $\delta\in C-C$, the preceding spread and mixed bounds give $2|w\cdot\delta|<D$, hence $|w+\delta|^2>1$. For outer-outer differences of squared norm $\lambda^2$ we have $2|w\cdot\delta|<\lambda D$, and
+\[
+ |w+\delta|^2>D+\lambda^2-\lambda D
+ =1+(\lambda-1)^2+2(\lambda-1)/(d-1)>1 .
+\]
+For same-index opposite differences of squared norm $L^2$, $2|w\cdot\delta|=(\lambda+1)|Z_l|\leq L^2$, and the lower bound is $D>1$. The zero difference is immediate.
+
+For larger integer combinations absorb signs and exchange directions to write $w=pt_i\pm qt_j$ with $p\geq q\geq1$ and $p\geq2$. We have $|w|^2\geq(1-\rho)(p^2+q^2)$. The individual strip inequalities give the following three lower bounds for squared cross distances in the respective difference classes:
+\begin{align*}
+ |w+\delta|^2&\geq(1-\rho)(p^2+q^2)+1-p-q &&(|\delta|^2=1),\\
+ |w+\delta|^2&\geq(1-\rho)(p^2+q^2)+\lambda^2-\lambda(p+q)
+      &&(|\delta|^2=\lambda^2),\\
+ |w+\delta|^2&\geq(1-\rho)(p^2+q^2)-(p-1)L^2
+      &&(|\delta|^2=L^2).
+\end{align*}
+For the third line, the distinct distinguished coordinate positions and the bound on other coordinates give
+$|p z_l^{(i)}\pm qz_l^{(j)}|\leq pa+q(1-a)\leq p$.
+All three lower bounds are greater than one: even with $\rho=1/13$, $\lambda\leq13/11$, $L^2\leq24/11$, they are greater than one at $(p,q)=(2,1)$ and increase with either positive integer argument. For the zero difference again use the norm bound. Single-axis displacements were handled by the rod argument above. Hence every pair among the three pinned directions is compatible.
+
+\subsection{The finite cases in dimensions eleven through thirteen}
+
+For $d=12,13$ use the same edge with $e=a-1$, $c=1-\lambda a$ and $h_0=-a-k(c+e)$ when $d$ is odd. For $d=11$ use the adjoining edge with $e=-a_0$, $c=1-\lambda a$, $h_0=-a-k(c+e)$ and
+$a_0\leq a\leq1-a_0$. Active low-low equations $\lambda e_i+e_j=-1$ for distinct low indices force all low coordinates to equal $e$ (subtract equations with one index fixed, then substitute); active high-special equations force the high values, and zero sum fixes the middle coordinate. The lower endpoint is forced by the high-high inequality and the upper by $a-e\leq1$. At the first endpoint $a=c=a_0$, $h_0=e$; at the second, $a=1-a_0$, $h_0=-a/d$. Both endpoints satisfy all strip bounds by substitution. The squared norms at these endpoints are respectively $12(11/24)^2>2$ and less than two. The root is therefore unique on that edge. For all three cases use the root of
+\[
+ a^2+kc^2+ke^2+\begin{cases}h_0^2&d\text{ odd},\\0&d\text{ even}\end{cases}=2 .
+\]
+
+The following words specify the three directions in order $t,b,s$; the symbols $0,1,2,3$ indicate the coordinate values $a,c,e,h_0$. All root endpoints in the second column are integers divided by $10^{12}$.
+\[
+\begin{array}{c|c|l}
+ d&\text{bracket for }a&\text{coordinate words}\\\hline
+ 11&(539948623803,539948623804)&011111222223\\
+ &&121221312120\\
+ &&112220221311\\
+ 12&(582637450619,582637450620)&0111111222222\\
+ &&2111122021221\\
+ &&2111212212021\\
+ 13&(586370354274,586370354275)&01111112222223\\
+ &&12121211232012\\
+ &&11211222320112
+\end{array}
+\]
+The brackets are certified by opposite signs of the squared norm minus two, first positive then negative. The coordinates and strip expressions are affine in $a$; at the two bracket endpoints each lies in the required bounds, including the nondistinguished absolute value bound $1-a$. Thus they hold throughout the bracket.
+
+The following finite computations are exact rational interval inequalities, with lower bounds for the squared cross distance minus one for both signs of each pair sum, minimizing over all $\delta\in C-C$ including zero:
+\[
+\begin{array}{c|rrr|rrr}
+ d&01&02&12&01&02&12\\\hline
+ 11&21718&59073&59073&43434&92301&92301\\
+ 12&44082&44082&44082&88163&88163&88163\\
+ 13&14242&14242&14242&137588&137588&137588
+\end{array}
+\]
+The first three columns after the dimension are the scaled dot-product upper bounds; the final three are the scaled minimum-slack lower bounds. Each upper bound in the first group is less than $10^6/13$, and each lower bound in the second group is positive. These computations can be reproduced solely using rational arithmetic and exact extrema of quadratic polynomials on the root interval: form $C$ in scaled coordinates $\sqrt2C=\{u_i,-\lambda u_i\}$, enumerate its ordered differences $\Delta$, and take the minimum on the interval of $\frac12\sum_l(z_l^{(i)}\pm z_l^{(j)}+\Delta_l)^2-1$. The supplied certificate carries out these checks, as well as root, strip and multiplicity checks. The higher integer multiples follow the preceding argument with $\rho=1/13$; the three directions are independent by diagonal dominance. Thus these pairs too are compatible.
+
+\subsection{Application of the common comb construction}
+
+For $d\geq14$ use the directions in order $t=t_0,b=t_1,s=t_2$. Choose two coordinate indices $i,j$ among the residual sign columns with the same signs in $t,s$ and opposite signs in $b$; this is possible since all eight multiplicities are positive. For $d=11,12,13$ respectively choose index pairs $(2,3),(1,5),(1,4)$ (zero-based). The words have equal coordinates for $t,s$ at those indices and unequal coordinates for $b$. Let $h=\{x\in H_0:x_i=x_j\}$ and let $J$ swap these coordinates. Then $t,s\in h$, $J(C)=C$, and $b\notin h$. The section $C_h$ consists of $v_l,w_l$ with $l\ne i,j$; it contains the zero vector in its affine hull and spans $h$, because the corresponding $d-1$ simplex vectors are independent. The section includes unit contacts. With a normal $\nu$ oriented so $\gamma=b\cdot\nu>0$, the spread strip gives $\gamma=|z_i-z_j|/2\leq1/2$, where $z=\sqrt2b$. Thus the horizontal component $b-\gamma\nu$ has norm at least $\sqrt3/2$. Were the unit tangent $t$ in $\operatorname{span}(b,Jb)$, it would be parallel to that component and satisfy $|t\cdot b|\geq\sqrt3/2$, contrary to the pair bounds. The conditions of Lemma~\ref{lem:comb} are met. The center coordinates are affine functions of a single quadratic root in scaled coordinates; physical coordinates require additionally the fixed $\sqrt2$ factor. All comparisons can be made in a fixed-degree real algebraic number field. With integer constants independent of $m$, the construction is polynomially effective. Proposition~\ref{prop:hk} gives NP-hardness for every fixed $d\geq11$.
+
+\section{Dimension ten}
+
+\subsection{An alternating simplex bipyramid}
+
+Use coordinates $(z_0,\ldots,z_9,y)$ with $\sum_{i=0}^9z_i=0$ and inner product
+\[
+ \langle(z,y),(z',y')\rangle=\frac12\sum_i z_i z'_i+\frac{11}{20}yy'.
+\]
+This positive-definite restriction is a Euclidean space of dimension ten. Let $F$ be the horizontal subspace $y=0$, let $e$ be the physical unit vector in the vertical direction, and let $h_0=\sqrt{11/20}$. Put $v_i=(e_i-\mathbf1/10,0)$ in these scaled coordinates, so the ten vectors form a unit-edge regular simplex with squared radius $9/20$ and average covariance $I_F/20$. Let $a=(0,\ldots,0,1)=h_0e$, put $\sigma_i=1$ for $0\leq i\leq4$ and $-1$ otherwise, take $\lambda=6/5$ and put
+\[
+ w_i=-\lambda v_i+(\sigma_i/5)a,\qquad
+ C=(v_0,\ldots,v_9,a,-a,w_0,\ldots,w_9),
+\]
+where the displayed order fixes the labels indexed by $0,\ldots,21$. Directly, the squared distances between distinct labels range from $1$ to $11/5$, and the maximal squared radius is $67/100$. They can also be checked by the finite rational certificate below using $v_i\cdot v_j=-1/20$ for $i\ne j$.
+
+The $v_i$ and $a$ form a full-dimensional regular simplex. The other apex $-a$ contacts the ten $v_i$ and must occupy the distinct reflected apex of that facet. Each $w_i$ contacts $v_j$ for $j\ne i$ and $\sigma_i a$, which are ten affinely independent vertices of the full simplex formed by all $v_i$ and $\sigma_i a$. It must occupy the reflected position of $v_i$ (the other choice is occupied). The reflection formula across the opposite facet of a regular simplex of dimension ten is
+$c-(6/5)(v_i-c)$ for its centroid $c=\sigma_i a/11$, giving exactly $w_i$. Thus $C$ is rigid. This part is standard simplex-facet gluing: triangular bipyramids occur for instance in \cite{ls,arkus}, and the occupied-alternative argument is the $d$-tree mechanism in \cite[Theorem 2.6 proof]{dewar} (the full equivalence there is stated in dimensions at most three).
+
+\subsection{Two possible orientations}
+
+Suppose that two copies of $C$ have contacts between all matching labels. By rigidity the second is $QC+t$ after fixing the first, with $Q$ orthogonal for the displayed metric. In physical orthonormal coordinates put $M=(Q-I)^T(Q-I)$, $U=\operatorname{tr}(M|_F)$ and $m=\langle Me,e\rangle$. Average the matching-distance squares over the inner simplex and the two apices:
+\[
+ 1=|t|^2+U/20=|t|^2+(11/20)m,\qquad U=11m.
+\]
+The outer shell is centered because the signs balance. Set $\bar v=\frac1{10}\sum_i\sigma_i v_i$, which has norm $1/\sqrt{20}$ and direction the normalized horizontal vector of signs. Expanding the outer products of $w_i=-\lambda v_i+(\sigma_i/5)a$ gives
+\[
+ 1=|t|^2+\lambda^2U/20+(h_0^2/25)m
+       -(2\lambda h_0/5)\langle Me,\bar v\rangle.
+\]
+Comparing with the apex equation and using $U=11m$ gives $\langle Me,\bar v\rangle=h_0m$ (the identity $\lambda^2+4/100-1=4\lambda/10$ is useful). Since $M$ is positive semidefinite,
+\[
+ \langle Me,\bar v\rangle\leq |\operatorname{proj}_F Me|\,|\bar v|
+       \leq\sqrt{mU}/\sqrt{20}=h_0m.
+\]
+Equality holds throughout. If $m=0$, then $M=0$, so $Q=I$ and $|t|=1$. Otherwise the Schur complement of $m>0$ in $M$ is positive semidefinite and has trace zero, hence is zero. Its horizontal column is aligned positively with $\bar v$; $M$ has rank one with range in the direction
+\[
+ n_*=\sqrt{11/12}\,\frac{\sigma}{\sqrt{10}}+\frac{1}{\sqrt{12}}e
+\]
+in physical orthonormal coordinates. Since $Q-I$ has rank one and the same kernel as $M$, $Q$ fixes $n_*^\perp$ and acts by $-1$ on $n_*$. Thus it is exactly the reflection $J_*$ across $n_*^\perp$. Every cluster point has projection $\pm h_0/\sqrt{12}$ on $n_*$: for $v_i$ the sign is $\sigma_i$, for $w_i$ it is $-\sigma_i$, and for the apex pair this follows directly. The matching equations therefore give $t\perp n_*$ and $|t|^2=1-4h_0^2/12=49/60$.
+
+In the original scaled chart set $q(z,y)=\sum_i\sigma_i z_i+y$. The reflection formula becomes
+\[
+ J_*(z,y)=(z-(11/60)q(z,y)\sigma,\ y-q(z,y)/6).
+\]
+The perpendicular condition is precisely $q(t)=0$. These are the only two possible orientations and translation norms.
+
+\subsection{An exact pin that excludes the reflection}
+
+For $Q=I$, nonoverlap at unit translation means
+\[
+ 2|\langle t,D\rangle|\leq |D|^2\quad(D\in C-C).
+\]
+These inequalities define a compact rational convex polytope on the sum-zero space because $C-C$ spans that space.
+
+In the scaled coordinates use the following affine line, parametrized by $u=y$:
+\[
+\begin{aligned}
+ z_0&=-11u/15-5/6, & z_1=z_2&=11u/10,\\
+ z_3=z_4&=143u/180+25/36,& z_5=z_7&=77u/180-5/36,\\
+ z_6&=-22u/9-11/18,& z_8=z_9&=1/6-11u/15 .
+\end{aligned}
+\]
+Its horizontal sum vanishes. The 33 matching/cross-contact ordered pairs, with first index on the translated copy, are
+\[
+\begin{gathered}
+ (0,0),(0,8),(0,9),(0,17),(0,19),(1,1),(1,12),(2,2),(2,12),\\
+ (3,3),(4,4),(5,5),(6,6),(7,7),(8,8),(9,9),\\
+ (10,10),(10,12),(11,11),(12,12),(13,13),(14,14),\\
+ (15,8),(15,9),(15,15),(16,8),(16,9),(16,16),\\
+ (17,17),(18,18),(19,19),(20,20),(21,21).
+\end{gathered}
+\]
+Together with the horizontal sum-zero condition the equations
+$2\langle t,C_i-C_j\rangle=-|C_i-C_j|^2$ for these pairs have rank ten on eleven variables, with solution precisely this line. Substitution of both signs of all difference inequalities restricts it to the full interval $[-5/11,-19/55]$; at these endpoints all inequalities hold. The squared metric norm on the line is
+\[
+ N(u)=103169u^2/16200+4609u/1620+689/648 .
+\]
+At the endpoints its values are $215/198>1$ and $5778/6875<1$. The unique unit vector on the edge is thus
+\[
+ u=-\frac{2095}{9379}-\frac{30\sqrt{472582}}{103169},
+ \qquad -\frac{423270361605}{10^{12}}<u<-\frac{423270361604}{10^{12}}.
+\]
+These finite rank, interval and norm assertions are rational computations given also in the attached checker. At an interior point of the edge, a tight affine inequality must be constant along the edge; precisely the listed 33 pairs have this property. Thus these are all cross contacts and the graph forces this exact translation in the orientation $I$.
+
+For the other possible orientation, the same prescribed cross-contact equalities become
+\[
+ 2\langle t_{\mathrm{alt}},J_*C_i-C_j\rangle
+       =11/60-|J_*C_i-C_j|^2,
+ \qquad \sum_i (t_{\mathrm{alt}})_i=0,\quad q(t_{\mathrm{alt}})=0,
+\]
+where the sum is over the ten horizontal coordinates. These 35 rational linear equations have coefficient and augmented ranks eleven. Their unique solution is
+\[
+\begin{split}
+ (&-79/240,-143/480,-143/480,509/960,509/960,\\
+  &-163/320,11/40,-163/320,73/240,73/240,-13/48).
+\end{split}
+\]
+The squared metric norm is $131203/153600$, exceeding the forced norm $49/60$ by $1921/51200$. This contradiction excludes the reflected orientation. The same-label pair is therefore rigid, so $t$ is pinned. Coordinate permutations within the two sign classes are isometries of $C$; their images of $t$ are pinned as well.
+
+\subsection{Compatible directions and the comb}
+
+Let $b,s$ be the images of $t$ under the permutations specified by the lists of old coordinates at each new index:
+\[
+ \begin{split}
+ p_b&=(0,1,3,2,4,8,6,9,5,7,10),\\
+ p_s&=(0,3,4,1,2,5,7,6,8,9,10).
+ \end{split}
+\]
+Both preserve the sign classes and the vertical coordinate. The dot products satisfy $|t\cdot b|<1/10$, $|t\cdot s|<1/10$ by the rational interval checks below. They are approximately $0.02546$ and $0.04499$, respectively.
+
+For $r=b$ or $r=s$, compatibility of $(t,r)$ follows as follows. One-direction displacements of integer magnitude $k\geq2$ satisfy
+\[
+ |kt+D|^2\geq k^2-(k-1)|D|^2\geq k^2-(k-1)(11/5)>1;
+\]
+the same applies to $r$. For integer $p,q$ nonzero with $|p|,|q|\leq2$, exact rational interval lower bounds on squared cross distance minus one, in units of $10^{-6}$, are
+\[
+\begin{array}{c|rrrr}
+ r & (1,1)&(2,1)&(1,2)&(2,2)\\\hline
+ b&50911&2101822&2101822&4203645\\
+ s&89984&2076527&2076527&4015444
+\end{array}
+\]
+Here both relative signs and all ordered differences $D$ including zero are checked. Negating the displacement preserves the minimum over the symmetric difference set. For all other pairs absorb signs into the generators and exchange them if necessary to take $p\geq q\geq1$, $p\geq3$. Using $|t\cdot r|<1/10$ and the strips,
+\[
+ |pt\pm qr+D|^2\geq \tfrac9{10}(p^2+q^2)-(p+q-1)(11/5)>1 .
+\]
+The last expression exceeds one at $(3,1)$ and increases with either integer argument in the indicated ranges. This establishes compatibility.
+
+Let $h$ be the hyperplane $z_1=z_2$ and let $J$ swap these two indices. It preserves $C$ setwise, fixes $t,s$, and does not fix $b$ since $b_1<b_2$. The vectors $t,s$ are independent by their dot bound. The section $C_h$ consists of $v_l,w_l$ with $l\ne1,2$ and the two apices. The eight remaining $v_l$ are independent and span the horizontal part of $h$; the apices span the vertical direction and include zero in their affine hull. Thus $C_h$ spans $h$ and has minimum distance one. The unit normal is proportional to the horizontal coordinate difference vector and, in the chosen metric, $\gamma=|b_1-b_2|/2\leq1/2$ by the inner-simplex difference strip. Consequently $b$ has tangential component of norm at least $\sqrt3/2$. As before, $t$ cannot belong to $\operatorname{span}(b,Jb)$ because it is tangent and $|t\cdot b|<1/10$. We may take $R=\sqrt{67/100}<1$. The centered inner simplex supplies the centroid-zero subset.
+
+Lemma~\ref{lem:comb} now applies, giving every comb condition. All coordinates in the rational metric chart lie in a fixed quadratic real field. Coincidences, squared distances and signs are decidable by exact arithmetic in that field, and all integer constants are independent of the comb size. The Hlin\v{e}n\'y--Kratochv\'il reduction therefore takes polynomial time in dimension ten.
+
+\section{Completion of the proof and reproducibility}
+
+The three new constructions exhaust the missing dimensions: dimension nine by the finite $\Lambda_9$ patches, dimension ten by the alternating bipyramid, and every dimension at least eleven by the two-shell construction. In dimension twenty-four the conclusion is also a previously established theorem \cite{hk}. Together with the known dimensions $2,3,4,8$ and the separately established dimensions $5,6,7$ of \cite{ocg57}, this proves Theorem~\ref{thm:main}. No uniformity in a variable input dimension is claimed.
+
+For each fixed dimension the integer spacings and finite cluster or patch choices are constants. The bar uses linearly many points in the number of slots and the tooth has constant size. The reduction of \cite[Lemma 5.1]{hk} uses polynomially many copies of these bars, tooth chains and flags, with translation coefficients of polynomial size in the Boolean formula. Reversing a tooth via reflection reverses its normal period, so the construction satisfies the geometric reflection used there. The coordinate charts are rational or lie in a fixed real algebraic extension of bounded degree for that dimension, with exact comparisons possible in polynomial bit complexity. All graph edges are actual contacts and all graph nonedges require strict separation; this is a reduction to the stated faithful recognition problem, not a weaker linkage realization problem.
+
+For the finite exceptions in the proof, the accompanying source archive includes deterministic exact-arithmetic replay scripts. The dimension-ten checker constructs all 22 labels, computes every squared-distance class, performs rational row elimination on the contact equations, isolates the unit root and checks both orientation constraints and all small pair displacements. The checker for dimensions eleven through thirteen uses the displayed root intervals and coordinate words and enumerates all cluster differences. The dimension-nine algebra and finite-patch argument are analytic; an additional exact finite construction replay illustrates them. These checks complement the proofs rather than replace any unbounded argument. In particular, compatibility of arbitrarily long rods and of every integer displacement follows from the inequalities in the text, not from numerical search.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{bk} H. Breu and D. G. Kirkpatrick,
+On the complexity of recognizing intersection and touching graphs of disks,
+in \emph{Graph Drawing (GD'95)}, LNCS 1027, Springer, 1996, 88--98.
+\href{https://doi.org/10.1007/BFb0021793}{DOI: 10.1007/BFb0021793}.
+
+\bibitem{hlineny} P. Hlin\v{e}n\'y, Touching graphs of unit balls,
+in \emph{Graph Drawing (GD'97)}, LNCS 1353, Springer, 1997, 350--358.
+\href{https://doi.org/10.1007/3-540-63938-1_80}{DOI: 10.1007/3-540-63938-1\_80}.
+
+\bibitem{hk} P. Hlin\v{e}n\'y and J. Kratochv\'il,
+Representing graphs by disks and balls (a survey of recognition-complexity results),
+\emph{Discrete Mathematics} 229 (2001), 101--124.
+\href{https://doi.org/10.1016/S0012-365X(00)00204-1}{DOI: 10.1016/S0012-365X(00)00204-1}.
+
+\bibitem{bezdek} K. Bezdek and M. A. Khan, Contact numbers for sphere packings,
+in \emph{New Trends in Intuitive Geometry}, Springer, 2018, 25--48.
+\href{https://doi.org/10.1007/978-3-662-57413-3_2}{DOI: 10.1007/978-3-662-57413-3\_2}.
+
+\bibitem{ls} A. Lubiw and M. Schaefer,
+Recognizing penny and marble graphs is hard for existential theory of the reals,
+in \emph{Graph Drawing (GD 2026)}, LIPIcs, 2026.
+\href{https://doi.org/10.4230/LIPIcs.GD.2026.8}{DOI: 10.4230/LIPIcs.GD.2026.8};
+\href{https://arxiv.org/abs/2508.10136v3}{arXiv:2508.10136v3}.
+
+\bibitem{ocg57} A. Tolmachev, The hardness of recognizing unit-ball contact graphs in dimensions five, six and seven.
+\href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+29 December 2026.
+\href{https://opencombgeo.github.io/preprints/unit-ball-contact-recognition-dimensions-five-seven.pdf}{PDF}.
+
+\bibitem{km} R. J. Kang and T. M\"uller,
+Sphere and dot product representations of graphs,
+\emph{Discrete \& Computational Geometry} 47 (2012), 548--568.
+\href{https://doi.org/10.1007/s00454-012-9394-8}{DOI: 10.1007/s00454-012-9394-8}.
+
+\bibitem{ew} P. Eades and S. Whitesides,
+The logic engine and the realization problem for nearest neighbor graphs,
+\emph{Theoretical Computer Science} 169 (1996), 23--37.
+\href{https://doi.org/10.1016/S0304-3975(97)84223-5}{DOI: 10.1016/S0304-3975(97)84223-5}.
+
+\bibitem{cs} J. H. Conway and N. J. A. Sloane,
+What are all the best sphere packings in low dimensions?,
+\emph{Discrete \& Computational Geometry} 13 (1995), 383--403.
+\href{https://doi.org/10.1007/BF02574051}{DOI: 10.1007/BF02574051}.
+
+\bibitem{cjkt} H. Cohn, Y. Jiao, A. Kumar and S. Torquato,
+Rigidity of spherical codes, \emph{Geometry \& Topology} 15 (2011), 2235--2273.
+\href{https://doi.org/10.2140/gt.2011.15.2235}{DOI: 10.2140/gt.2011.15.2235}.
+
+\bibitem{dewar} S. Dewar, G. Grasegger, K. Kubjas, F. Mohammadi and A. Nixon,
+On the uniqueness of collections of pennies and marbles,
+\emph{Examples and Counterexamples} 7 (2025), 100181.
+\href{https://doi.org/10.1016/j.exco.2025.100181}{DOI: 10.1016/j.exco.2025.100181}.
+
+\bibitem{arkus} N. Arkus, V. N. Manoharan and M. P. Brenner,
+Deriving finite sphere packings, \emph{SIAM Journal on Discrete Mathematics} 25 (2011), no. 4.
+\href{https://doi.org/10.1137/100784424}{DOI: 10.1137/100784424}.
+\end{thebibliography}
+\end{document}
