@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2027-01-01"><title>Deterministic Clique Approximation in Disk and Three-Dimensional Unit-Ball Graphs</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+mtable.slices mtd:nth-child(3),mtable.slices mtd:nth-child(6),mtable.palettes mtd:not(:last-child){border-right:1px solid currentColor}
+mtable.palettes mtr:first-child mtd{border-bottom:1px solid currentColor}
+mtable.palettes mtd:nth-child(2){text-align:left}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/deterministic-clique-approximation-disk-graphs/">Result overview</a><a href="../../preprints/deterministic-clique-approximation-disk-graphs.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Deterministic Clique Approximation in Disk and Three-Dimensional Unit-Ball Graphs</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">1 January 2027</p><div class="abstract"><p class="abstract-title">Abstract</p><p>We obtain deterministic approximation schemes for maximum clique in
+intersection graphs of arbitrary planar disks and congruent
+three-dimensional balls. For relative error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>,
+the running time for unweighted disk graphs is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2^{O(\varepsilon^{-2}\log(2/\varepsilon))}\widetilde O(n^2)</annotation></semantics></math>;
+for unit-ball graphs in three dimensions the same parameter dependence
+holds with a factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widetilde O(n+m)</annotation></semantics></math>,
+also for rational vertex weights with an additional input-reading term.
+No geometric representation is required. For arbitrary nonnegative
+rational weights on disk graphs the running time is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mi>L</mi><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">2^{O(\varepsilon^{-2}\log(2/\varepsilon))}L^{O(1)}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+is the encoding length. The main structural ingredient is a logarithmic
+rounding bound for the fractional odd-cycle transversal problem in
+graphs with bounded induced odd-cycle packing number. Together with a
+stationary expander walk it yields a deterministic additive
+approximation for maximum-weight independent set in these graphs without
+a restriction on VC dimension. A separate kernel argument gives a nearly
+quadratic implementation of an additive scheme in the unweighted
+case.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="introduction">1. Introduction</h2>
+<p>We consider finite simple graphs with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+vertices and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+edges. We write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+for the input encoding length; numerical inputs to the algorithms are
+rational. Empty graphs are handled directly. A disk graph is an
+intersection graph of closed disks in the plane; a three-dimensional
+unit-ball graph is an intersection graph of closed balls of radius one
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>3</mn></msup><annotation encoding="application/x-tex">\mathbb R^3</annotation></semantics></math>.
+Distinct vertices may have identical representing objects. The geometric
+representation is not assumed to be available. The maximum clique
+problem on unrestricted disk graphs has long had an unresolved exact
+polynomial-time complexity. For approximation, the complements have a
+useful restriction on their odd cycles.</p>
+<div class="definition">
+<p><strong>Definition 1</strong>. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N_G(v)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">N_G[v]</annotation></semantics></math>
+for the open and closed neighborhoods of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>iocp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{iocp}(G)</annotation></semantics></math>
+be the largest number of odd cycles with pairwise disjoint vertex sets
+and no edges between different cycles. It is equivalent to require that
+the cycles be induced, since a chord of an odd cycle splits off a
+shorter odd cycle. For nonnegative rational vertex weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha_w(G)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\omega_w(G)</annotation></semantics></math>
+be the maximum weights of an independent set and a clique, respectively;
+subscripts are omitted in the unit-weight case. An efficient
+polynomial-time approximation scheme (EPTAS) returns a solution of
+weight at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1-\varepsilon)</annotation></semantics></math>
+times the maximum in time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>L</mi><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">f(\varepsilon)L^{O(1)}</annotation></semantics></math>,
+with the polynomial exponent independent of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>.</p>
+</div>
+<p>Bonamy et al. [<a href="#ref-Bonamy">3, Theorems 1.1–1.2</a>] show
+that the complements of disk graphs and three-dimensional unit-ball
+graphs have induced odd-cycle packing number at most one (crediting
+Bonnet et al. for disks). Their randomized approximation scheme relies
+also on VC dimension and a lower bound on independence number. In the
+first item of Problem 2 they ask whether bounded VC dimension can be
+dispensed with when the independence number is linear. They explicitly
+credit Dvořák and Pekárek [<a href="#ref-DP">5</a>] with a positive
+randomized solution, while leaving the matching nearly quadratic running
+time open. The latter authors use a quadratic odd-girth threshold and
+obtain a randomized additive approximation with a polynomial exponent
+depending on the packing bound.</p>
+<p>Das, Das and Islam [<a href="#ref-Das">4, Theorems 1–3 and Section
+7</a>] recently obtained deterministic schemes including weighted
+maximum clique on these two geometric classes, with dependence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">2^{O(\varepsilon^{-3}\log(2/\varepsilon))}</annotation></semantics></math>
+and polynomial input dependence. Their high-degree branching via
+symmetric-difference representatives and low-degree peeling are
+important starting points for our arguments. By contrast, Gao et al. [<a href="#ref-Gao">6</a>] obtain randomized near-linear expected-time
+approximation for planar unit disks and for disks with a fixed number of
+distinct radii when the geometric input is supplied. Our input and scope
+are different: no restriction on the number of radii, and no use of
+geometric coordinates.</p>
+<p>The cycle rounding developed below is related to the minor-exclusion
+approach in the OpenCombGeo note [<a href="#ref-OCG">10</a>], but the
+induced-packing hypothesis is different: complete graphs on at least
+three vertices have induced odd-cycle packing number one, and disjoint
+triangles have arbitrarily large packing number even in a planar graph.
+We study its algorithmic consequences rather than claiming a new spatial
+diameter-graph rate.</p>
+<h2 id="main-results">2. Main results</h2>
+<p>All logarithms in asymptotic bounds may be taken to base two. A tilde
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>
+hides a fixed power of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log(2n)</annotation></semantics></math>;
+parameter parsing and sequential reading of binary weights are charged
+separately. Matrix operations and adjacency-list access use a bit-cost
+random-access model.</p>
+<span id="main-theorem-anchor"></span><div id="main" class="theorem">
+<p><strong>Theorem 2</strong>. <em>Given a disk graph or a
+three-dimensional unit-ball graph, promised to belong to the indicated
+class, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon&lt;1</annotation></semantics></math>,
+one can deterministically find a clique of weight at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>ω</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">(1-\varepsilon)\omega_w</annotation></semantics></math>.</em></p>
+<ol>
+<li><p><em>For either class with arbitrary nonnegative rational weights
+the time is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mi>L</mi><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">2^{O(\varepsilon^{-2}\log(2/\varepsilon))}L^{O(1)}</annotation></semantics></math>.</em></p></li>
+<li><p><em>For unweighted disk graphs the time is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2^{O(\varepsilon^{-2}\log(2/\varepsilon))}\widetilde O(n^2)</annotation></semantics></math>.</em></p></li>
+<li><p><em>For three-dimensional unit-ball graphs with adjacency-list
+input the time is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>w</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2^{O(\varepsilon^{-2}\log(2/\varepsilon))}\widetilde O(n+m)+\widetilde O(L_w)</annotation></semantics></math>,
+including rational weights of total encoding length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>w</mi></msub><annotation encoding="application/x-tex">L_w</annotation></semantics></math>.
+With matrix input replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n+m</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>.</em></p></li>
+</ol>
+</div>
+<div id="th:abstract" class="theorem">
+<p><strong>Theorem 3</strong>. <em>Fix an integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge 1</annotation></semantics></math>.
+For any graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>iocp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\operatorname{iocp}(H)\le k</annotation></semantics></math>,
+and any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\tau&lt;1</annotation></semantics></math>,
+a deterministic algorithm returns an independent set of weight at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>τ</mi><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha_w(H)-\tau w(V(H))</annotation></semantics></math>
+in time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><msub><mi>O</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mi>L</mi><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">2^{O_k(\tau^{-2}\log(2/\tau))}L^{O(1)}</annotation></semantics></math>.
+In the unweighted case a different algorithm achieves the same additive
+guarantee in time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><msub><mi>O</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>5</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mo>log</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2^{O_k(\tau^{-5/2}\log^2(2/\tau))}\widetilde O(n^2)</annotation></semantics></math>.</em></p>
+</div>
+<p>In particular the latter bound gives the nearly quadratic
+deterministic EPTAS when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>β</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\alpha(H)\ge\beta n</annotation></semantics></math>
+for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta&gt;0</annotation></semantics></math>,
+answering the speed follow-up to the first item of Problem 2 of [<a href="#ref-Bonamy">3</a>]. Neither statement requires bounded VC
+dimension. The additive guarantee does not by itself give a
+multiplicative scheme when the optimum has sublinear size.</p>
+<h2 id="fractional-odd-cycle-transversals">3. Fractional odd-cycle
+transversals</h2>
+<div class="definition">
+<p><strong>Definition 4</strong>. A fractional odd-cycle transversal is
+a nonnegative vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+on the vertices such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>C</mi></mrow></msub><msub><mi>x</mi><mi>v</mi></msub><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_{v\in C}x_v\ge 1</annotation></semantics></math>
+on every odd cycle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+An odd-cycle transversal is a vertex set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">G-D</annotation></semantics></math>
+is bipartite.</p>
+</div>
+<p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">h=\lceil\log_2(2k+1)\rceil</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>64</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">A=64h</annotation></semantics></math>.</p>
+<div id="round" class="theorem">
+<p><strong>Theorem 5</strong>. <em>Given a fractional odd-cycle
+transversal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+in a graph of induced odd-cycle packing number at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+there is a distribution on odd-cycle transversals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>∈</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>A</mi><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">\Pr(v\in D)\le A x_v</annotation></semantics></math>
+for each vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
+Moreover for rational
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and nonnegative rational weights one can deterministically find such a
+transversal of weight at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mo>∑</mo><mi>v</mi></msub><msub><mi>w</mi><mi>v</mi></msub><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">A\sum_v w_v x_v</annotation></semantics></math>
+in polynomial time.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Delete all vertices with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub><mo>≥</mo><mn>1</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">x_v\ge1/64</annotation></semantics></math>.
+On the remaining edges give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math>
+length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>u</mi></msub><mo>+</mo><msub><mi>x</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(x_u+x_v)/2</annotation></semantics></math>.
+The length of a simple cycle equals its fractional cost. At the start of
+each round let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+be a shortest odd cycle in the residual graph, with length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ell\ge1</annotation></semantics></math>.
+Stop if there is none. Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>2</mn></msub><annotation encoding="application/x-tex">c_2</annotation></semantics></math>
+as the first vertex at or past arc length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\ell/2</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math>
+in a fixed orientation. Every cycle vertex is at arc distance at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>/</mi><mn>4</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">\ell/4+1/64</annotation></semantics></math>
+from one of the centers.</p>
+<p>For each center, in turn, use its shortest-path distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(v)</annotation></semantics></math>
+in the graph at the start of the round. Choose a radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mo>ℓ</mo><mi>/</mi><mn>3</mn><mo>,</mo><mn>5</mn><mo>ℓ</mo><mi>/</mi><mn>12</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">R\in[\ell/3,5\ell/12]</annotation></semantics></math>
+independently with density proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>−</mo><mo>ℓ</mo><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(-\lambda(R-\ell/3))</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>12</mn><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">\lambda=12\ln(2k+1)/\ell</annotation></semantics></math>.
+Among unprocessed vertices capture those with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>x</mi><mi>v</mi></msub><mi>/</mi><mn>2</mn><mo>&lt;</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">d(v)+x_v/2&lt;R</annotation></semantics></math>,
+delete those with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>x</mi><mi>v</mi></msub><mi>/</mi><mn>2</mn><mo>≤</mo><mi>R</mi><mo>≤</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>x</mi><mi>v</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">d(v)-x_v/2\le R\le d(v)+x_v/2</annotation></semantics></math>,
+and leave the rest. Unreachable vertices remain. Figure <a href="#fig:cuts" data-reference-type="ref" data-reference="fig:cuts">1</a> illustrates the two tests.</p>
+<p>The captured vertices induce a bipartite graph. Indeed fix a
+shortest-path tree rooted at the center, assigning each vertex the
+parity of its tree path. An edge between two captured vertices of equal
+parity would give an odd closed walk of length at most
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>u</mi></msub><mo>+</mo><msub><mi>x</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>&lt;</mo><mn>2</mn><mi>R</mi><mo>&lt;</mo><mo>ℓ</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">d(u)+d(v)+(x_u+x_v)/2&lt;2R&lt;\ell.</annotation></semantics></math>
+Cutting an odd closed walk at repeated vertices gives an odd simple
+cycle no longer than the walk, a contradiction. This parity coloring
+uses the original tree paths, which need not lie entirely in the
+captured part. There is no edge from a captured vertex to a vertex left
+unprocessed, since on an edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math>
+one has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>x</mi><mi>v</mi></msub><mi>/</mi><mn>2</mn><mo>≤</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>x</mi><mi>u</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">d(v)-x_v/2\le d(u)+x_u/2</annotation></semantics></math>.
+Thus captured sets can be set aside independently. Every vertex of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">N[C]</annotation></semantics></math>
+is processed by the end of the round: for one center its distance plus
+half its vertex cost is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>/</mi><mn>4</mn><mo>+</mo><mn>3</mn><mi>/</mi><mn>64</mn><mo>&lt;</mo><mo>ℓ</mo><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\ell/4+3/64&lt;\ell/3</annotation></semantics></math>.
+The residual induced packing number drops by at least one, so at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+rounds and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>
+tests occur.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+for the lower endpoint of the boundary interval of an eligible vertex,
+clipped to the support of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.
+If this interval is nonempty, its probability is at most its width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>v</mi></msub><annotation encoding="application/x-tex">x_v</annotation></semantics></math>
+times the density at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.
+That density equals
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>≥</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>k</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda\left(\Pr(R\ge s)+\frac1{2k}\right).</annotation></semantics></math>
+The tail is the probability of processing the vertex in this test, up to
+a probability-zero endpoint. If the interval is empty the deletion
+probability is zero. Conditioning on the past, then summing over the
+tests, bounds the deletion probability by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">24\ln(2k+1)x_v</annotation></semantics></math>:
+the first-processing events are disjoint and the additive charge occurs
+at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>
+times. Initially deleted heavy vertices also satisfy the stated
+bound.</p>
+<p>The deterministic algorithm minimizes in each test
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">deleted</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>12</mn><mi>h</mi><munder><mo>∑</mo><mrow><mi>v</mi><mspace width="0.167em"></mspace><mtext mathvariant="normal">processed</mtext></mrow></munder><msub><mi>w</mi><mi>v</mi></msub><msub><mi>x</mi><mi>v</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">w(\text{deleted})-12h\sum_{v\,\text{processed}}w_v x_v.</annotation></semantics></math>
+Its expectation is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>h</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">12h/(2k)</annotation></semantics></math>
+times the fractional weighted cost of eligible vertices. Since the
+partitions of vertices are constant on open cells between interval
+endpoints, it suffices to test a rational point in each such cell within
+the support. Sum the inequalities over at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>
+tests; each vertex is processed once at most. Adding the heavy vertices
+proves the bound.</p>
+<p>For completeness, a shortest odd cycle with rational edge lengths,
+including zero lengths, can be found by taking an actual shortest-path
+tree from each root and testing inconsistent edges (equal parities of
+the two tree routes). A tree path pair and the inconsistent edge reduce,
+by deleting their common stem, to an odd fundamental cycle of no larger
+length. For a root on a shortest odd cycle some edge of that cycle must
+be inconsistent; the two arcs of the cycle with the edge removed show
+that the sum of the two tree distances plus the edge length is at most
+the cycle length. Thus the procedure finds a minimizer. All rational
+numbers used by the deterministic rounding have polynomial bit
+length. ◻</p>
+</div>
+<figure id="fig:cuts">
+<img src="figure-1.png" alt="Two centers on a shortest odd cycle. Each radius test separates a captured region from the remaining graph by deleting vertices on the boundary.">
+<figcaption>Figure 1. A schematic round on a shortest odd cycle. The centers are
+approximately antipodal in its length metric. Each radius test separates
+a captured part from the unprocessed vertices by deleting a boundary.
+Every vertex on or adjacent to the cycle has been processed by the end
+of the two tests. Distances are measured in the graph at the beginning
+of the round.</figcaption>
+</figure>
+<p>For odd girth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">x_v=1/g</annotation></semantics></math>.
+The bound gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>w</mi></msub><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>A</mi><mi>/</mi><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha_w\ge(1-A/g)w(V)/2</annotation></semantics></math>;
+a bipartite maximum-weight independent set after deletion has weight at
+least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>w</mi></msub><mo>−</mo><mi>A</mi><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\alpha_w-Aw(V)/g</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>A</mi><mi>/</mi><mi>g</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=A/g&lt;1</annotation></semantics></math>,
+it also has weight at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1-p)w(V)/2</annotation></semantics></math>,
+hence at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>α</mi><mi>w</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1-p)\alpha_w/(1+p)</annotation></semantics></math>.
+This improves the quadratic girth cutoff in [<a href="#ref-DP">5</a>].
+The rounding is logarithmically sharp in the parameter on general
+graphs. Indeed in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mn>64</mn><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(n,64/n)</annotation></semantics></math>
+the expected number of cycles of length less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mo>log</mo><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>log</mo><mn>64</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">g=\lfloor\log n/(3\log 64)\rfloor</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{1/3})</annotation></semantics></math>,
+while the expected number of independent sets of cardinality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil n/4\rceil</annotation></semantics></math>
+is exponentially small, by the bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>64</mn><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">2^n(1-64/n)^{\binom{\lceil n/4\rceil}{2}}</annotation></semantics></math>.
+Thus there exist graphs from which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">o(n)</annotation></semantics></math>
+vertices may be removed to obtain odd girth at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+and independence number at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">n/4</annotation></semantics></math>.
+Bipartization then needs at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n/2-o(n)</annotation></semantics></math>
+deletions while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>x</mi><mi>v</mi></msub><mo>≤</mo><mi>n</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\sum x_v\le n/g</annotation></semantics></math>.
+This gives an integrality gap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega(\log n)</annotation></semantics></math>,
+hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega(\log(k+1))</annotation></semantics></math>
+along a sequence with unbounded induced packing numbers (unboundedness
+follows from Theorem <a href="#round" data-reference-type="ref" data-reference="round">5</a>). For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math>,
+odd cycles of growing length show the order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">1/g</annotation></semantics></math>
+of the independence deficit is sharp. These are not hardness claims or
+lower bounds restricted to geometric graph classes.</p>
+<p>Theorem <a href="#round" data-reference-type="ref" data-reference="round">5</a> differs from Bock et al. [<a href="#ref-Bock">2, Theorem 14</a>], whose logarithmic bound concerns
+cardinality in terms of a lower bound on odd-cycle weight relative to
+total weight.</p>
+<h2 id="a-deterministic-additive-scheme">4. A deterministic additive
+scheme</h2>
+<p>Normalize a measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+on the vertices to total mass at most one. For a subgraph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_H(v)=\mu(N_H(v))</annotation></semantics></math>.</p>
+<div id="degree" class="lemma">
+<p><strong>Lemma 6</strong>. <em>For rational
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ρ</mi><mo>,</mo><mi>ζ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\rho,\zeta&lt;1</annotation></semantics></math>,
+one can deterministically find an independent set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+of packing number at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+satisfying, for every independent set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>ρ</mi><mo>−</mo><mi>ζ</mi><mo>−</mo><mfrac><mrow><mi>A</mi><mi>k</mi></mrow><mi>ρ</mi></mfrac><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>I</mi></mrow></munder><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>d</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mu(J)\ge\mu(I)-\rho-\zeta-
+ \frac{Ak}{\rho}\sum_{v\in I}\mu(v)d_H(v).</annotation></semantics></math>
+The time is polynomial in the encoding length and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>ζ</mi></mrow><annotation encoding="application/x-tex">1/\zeta</annotation></semantics></math>
+for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Freeze
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub><mo>=</mo><mi>k</mi><msub><mi>d</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">x_v=kd_H(v)/\rho</annotation></semantics></math>.
+While an odd cycle has fractional cost less than one, delete its closed
+neighborhood in the current graph. A shortest-cost odd cycle is found as
+above. The closed neighborhood is the union of the open neighborhoods of
+its cycle vertices, so each step removes mass less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\rho/k</annotation></semantics></math>.
+There are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+steps by induced packing. The restriction of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to the remaining graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is feasible.</p>
+<p>We construct a polynomial list of transversals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>t</mi></msub><annotation encoding="application/x-tex">D_t</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+such that every vertex occurs with frequency at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>x</mi><mi>v</mi></msub><mo>+</mo><mi>ζ</mi></mrow><annotation encoding="application/x-tex">Ax_v+\zeta</annotation></semantics></math>.
+Only vertices with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>x</mi><mi>v</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Ax_v&lt;1</annotation></semantics></math>
+need control. Initialize their auxiliary weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>v</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z_v=1</annotation></semantics></math>,
+and all other auxiliary weights to zero. At each step use Theorem <a href="#round" data-reference-type="ref" data-reference="round">5</a>
+with weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>t</mi></msub><annotation encoding="application/x-tex">D_t</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>t</mi><mi>v</mi></mrow></msub><mo>=</mo><msub><mn>1</mn><mrow><mi>v</mi><mo>∈</mo><msub><mi>D</mi><mi>t</mi></msub></mrow></msub><mo>−</mo><mi>A</mi><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">b_{tv}=1_{v\in D_t}-Ax_v</annotation></semantics></math>
+on constrained vertices, and multiply their weights by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>η</mi><msub><mi>b</mi><mrow><mi>t</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">1+\eta b_{tv}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mi>ζ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\eta=\zeta/2</annotation></semantics></math>.
+Total auxiliary weight never increases. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>b</mi><mrow><mi>t</mi><mi>v</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|b_{tv}|\le1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>u</mi><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\ln(1+u)\ge u-u^2</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|u|\le1/2</annotation></semantics></math>,
+after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo><mi>/</mi><msup><mi>η</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">T=\lceil\lceil\log_2(2+n)\rceil/\eta^2\rceil</annotation></semantics></math>
+iterations,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>b</mi><mrow><mi>t</mi><mi>v</mi></mrow></msub><mo>≤</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>T</mi><msup><mi>η</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\eta\sum_t b_{tv}\le\ln(\max(1,n))+T\eta^2.</annotation></semantics></math>
+Dividing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>η</mi></mrow><annotation encoding="application/x-tex">T\eta</annotation></semantics></math>
+proves the frequency bound. All factors are rational and their products
+have bit length polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+and the input length. When no vertex is constrained use the single
+transversal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(F)</annotation></semantics></math>.</p>
+<p>Return the heaviest independent set obtained by solving the bipartite
+maximum-weight independent-set problem on every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>−</mo><msub><mi>D</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">F-D_t</annotation></semantics></math>
+(by a minimum cut). For any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+the average loss on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>∩</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I\cap V(F)</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>I</mi><mo>∩</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><msub><mi>x</mi><mi>v</mi></msub><mo>+</mo><mi>ζ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{v\in I\cap V(F)}\mu(v)(Ax_v+\zeta)</annotation></semantics></math>.
+Together with the initial peeling loss this gives the lemma; the chosen
+optimum over outputs does not depend on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. ◻</p>
+</div>
+<p>We prove the first part of Theorem <a href="#th:abstract" data-reference-type="ref" data-reference="th:abstract">3</a>. Assume
+positive total weight and normalize it to one. Round the weights to
+multiples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">1/N</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+is the smallest square integer at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>n</mi><mi>/</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">8n/\tau</annotation></semantics></math>.
+Use floors and distribute the missing units to distinct vertices,
+obtaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+with error at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>N</mi><mo>≤</mo><mi>τ</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">n/N\le\tau/8</annotation></semantics></math>
+on any subset. Partition an abstract sample space of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+points into fibers of the vertices of these sizes.</p>
+<p>Use an explicit stationary symmetric lazy walk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+on the sample space with nonnegative spectrum and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>P</mi><mo>−</mo><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\|P-J_0\|\le\lambda</annotation></semantics></math>
+in uniform
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mn>0</mn></msub><annotation encoding="application/x-tex">J_0</annotation></semantics></math>
+is projection onto constants. Such a walk is obtained by powering the
+following constant-degree walk on pairs modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>N</mi></msqrt><annotation encoding="application/x-tex">\sqrt N</annotation></semantics></math>:
+take the eight moves consisting of unit translations in each signed
+coordinate direction and the shears
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>±</mo><mi>y</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>±</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x\pm y,y),(x,y\pm x)</annotation></semantics></math>,
+and eight identity choices. The underlying graphs are expanders by the
+Gabber–Galil construction; see Lee [<a href="#ref-Lee">9, Theorem
+1.2</a>]. Constant degree ensures that passing from the simple support
+to the labeled multigraph preserves a uniform gap, by comparison of
+Dirichlet forms. Half-laziness makes the spectrum nonnegative. A power
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log(1/\lambda))</annotation></semantics></math>
+steps suffices. There is no need to specify a numerical gap: test powers
+in succession by exact rational positive-semidefiniteness of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">d</mi></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda\mathrm{Id}-(P-J_0)</annotation></semantics></math>.
+Symmetric elimination uses rational Schur complements, whose entries are
+ratios of minors; zero diagonals require zero rows for positive
+semidefiniteness. Denominators of the transition entries have bit length
+linear in the power. The test therefore costs polynomial bit time in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+and the power.</p>
+<p>Set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>ζ</mi><mo>=</mo><mi>τ</mi><mi>/</mi><mn>4</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>θ</mi><mo>=</mo><msup><mi>τ</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>32</mn><mi>A</mi><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">⌈</mo><mn>2</mn><mi>/</mi><mi>θ</mi><mo stretchy="false" form="postfix">⌉</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>λ</mi><mo>=</mo><mi>τ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>100</mn><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\rho=\zeta=\tau/4,\qquad \theta=\tau^2/(32Ak),\qquad
+ m_0=1+\lceil2/\theta\rceil,\qquad \lambda=\tau/(100m_0).</annotation></semantics></math>
+Enumerate all stationary walk trajectories with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mn>0</mn></msub><annotation encoding="application/x-tex">m_0</annotation></semantics></math>
+recorded positions (all starts and all words in the sixteen microscopic
+moves). For each, delete the open neighborhoods of the sampled vertices,
+leaving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+and apply Lemma <a href="#degree" data-reference-type="ref" data-reference="degree">6</a>. Return the best set by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>.</p>
+<p>To analyze the algorithm fix an independent set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+maximizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>,
+with mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>τ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">a&lt;\tau/4</annotation></semantics></math>
+every output suffices. Otherwise condition on all recorded positions
+lying in the fibers of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>S</mi></msub><annotation encoding="application/x-tex">D_S</annotation></semantics></math>
+denotes coordinate projection onto any subset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+of the sample space, the probability of containment there is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mn>1</mn><mi>S</mi></msub><mo>,</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>S</mi></msub><mi>P</mi><msub><mi>D</mi><mi>S</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>−</mo><mn>1</mn></mrow></msup><msub><mn>1</mn><mi>S</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle1_S,(D_S P D_S)^{m_0-1}1_S\rangle.</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">S=I</annotation></semantics></math>
+(identifying the set with its fibers) Jensen’s inequality for the
+spectral measure of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>1</mn><mi>I</mi></msub><mi>/</mi><msqrt><mi>a</mi></msqrt></mrow><annotation encoding="application/x-tex">1_I/\sqrt a</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>−</mo><msub><mi>J</mi><mn>0</mn></msub><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P-J_0\succeq0</annotation></semantics></math>,
+bound this probability below by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>a</mi><msub><mi>m</mi><mn>0</mn></msub></msup><annotation encoding="application/x-tex">a^{m_0}</annotation></semantics></math>.
+For a vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>y</mi></msub><mo>=</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r_y=\mu(N(y)\cap I)</annotation></semantics></math>.
+The operator norm of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>I</mi><mo>\</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mi>P</mi><msub><mi>D</mi><mrow><mi>I</mi><mo>\</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">D_{I\setminus N(y)}P D_{I\setminus N(y)}</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><msub><mi>r</mi><mi>y</mi></msub><mo>+</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">a-r_y+\lambda</annotation></semantics></math>,
+by splitting off
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mn>0</mn></msub><annotation encoding="application/x-tex">J_0</annotation></semantics></math>.
+Thus conditional survival of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+has probability at most
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>y</mi></msub><mi>/</mi><mi>a</mi><mo>+</mo><mi>λ</mi><mi>/</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>−</mo><mn>1</mn></mrow></msup><mo>≤</mo><mn>2</mn><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>r</mi><mi>y</mi></msub><mi>/</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">(1-r_y/a+\lambda/a)^{m_0-1}
+ \le 2\exp(-(m_0-1)r_y/a).</annotation></semantics></math> All of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+survives. Its residual degree sum therefore has conditional mean at most
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>y</mi></munder><mn>2</mn><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>r</mi><mi>y</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>r</mi><mi>y</mi></msub><mi>/</mi><mi>a</mi></mrow></msup><mo>≤</mo><mfrac><mrow><mn>2</mn><mi>a</mi></mrow><mrow><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>≤</mo><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_y 2\mu(y)r_y e^{-(m_0-1)r_y/a}
+ \le \frac{2a}{e(m_0-1)}\le\theta.</annotation></semantics></math> There
+is an enumerated trajectory with this degree sum at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.
+Lemma <a href="#degree" data-reference-type="ref" data-reference="degree">6</a> gives a loss at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>+</mo><mi>ζ</mi><mo>+</mo><mi>A</mi><mi>k</mi><mi>θ</mi><mi>/</mi><mi>ρ</mi><mo>=</mo><mn>5</mn><mi>τ</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\rho+\zeta+Ak\theta/\rho=5\tau/8</annotation></semantics></math>.
+The two rounding losses are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\tau/4</annotation></semantics></math>
+in total, so the claimed guarantee follows. For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+the number of microscopic moves per word is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_k(\tau^{-2}\log(2/\tau))</annotation></semantics></math>;
+there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+starts and polynomial work per trajectory. This proves the first
+assertion. In particular neither VC dimension nor a geometric
+representation enters the proof.</p>
+<h2 id="nearly-quadratic-additive-approximation">5. Nearly quadratic
+additive approximation</h2>
+<p>The preceding algorithm improves the dependence on accuracy but does
+not give a nearly quadratic polynomial factor. We give a separate
+implementation, first for unit weights. All degrees and thresholds refer
+to the current induced graph but are scaled by the original order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+Take dyadic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+(rounding down within a factor two), and put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mn>1024</mn><mi>k</mi><mi>/</mi><mi>τ</mi><mo stretchy="false" form="postfix">⌉</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>δ</mi><mo>=</mo><mi>τ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mi>k</mi><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">g=\lceil1024k/\tau\rceil,\qquad \delta=\tau/(16kg).</annotation></semantics></math></p>
+<div id="leaf" class="lemma">
+<p><strong>Lemma 7</strong>. <em>If every degree in an induced subgraph
+is less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\delta n</annotation></semantics></math>,
+an independent set within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\tau n/2</annotation></semantics></math>
+of its maximum cardinality can be found in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi>k</mi><mo>,</mo><mi>τ</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_{k,\tau}(n^2\log(2n))</annotation></semantics></math>
+bit operations up to fixed polylogarithmic factors.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Find an odd cycle by breadth-first search, or finish
+if the graph is bipartite. For a cycle of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>&lt;</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">l&lt;g</annotation></semantics></math>,
+delete its closed neighborhood, costing at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>δ</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">g\delta n</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>≥</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">l\ge g</annotation></semantics></math>,
+choose approximately antipodal vertices on the cycle, with arc
+separation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>l</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor l/2\rfloor</annotation></semantics></math>.
+Inspect the balls of graph radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>5</mn><mi>l</mi><mi>/</mi><mn>12</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor5l/12\rfloor</annotation></semantics></math>
+at both centers. A nonbipartite ball gives by a breadth-first tree and a
+parity-conflicting edge an odd cycle of length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">⌊</mo><mn>5</mn><mi>l</mi><mi>/</mi><mn>12</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn><mo>≤</mo><mn>9</mn><mi>l</mi><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">2\lfloor5l/12\rfloor+1\le 9l/10</annotation></semantics></math>.
+In that case restart with this shorter cycle without changing the graph.
+Otherwise choose a minimum-cardinality layer at each center among the
+integer radii from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>l</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil l/3\rceil</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>5</mn><mi>l</mi><mi>/</mi><mn>12</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor5l/12\rfloor</annotation></semantics></math>.
+At least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">l/16</annotation></semantics></math>
+layers are available, so each costs at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>n</mi><mi>/</mi><mi>l</mi></mrow><annotation encoding="application/x-tex">16n/l</annotation></semantics></math>.
+Delete their boundaries. Set aside the open interior of the first ball,
+minus the deletions, and the open interior of the second ball outside
+the first closed ball, minus the deletions. The metric for both layers
+was computed before either deletion. The interiors are bipartite and
+anticomplete to one another and to the outside of both closed balls.
+Every vertex of the closed neighborhood of the cycle is processed
+because its distance to at least one center is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>/</mi><mn>4</mn><mo>+</mo><mn>2</mn><mo>&lt;</mo><mi>l</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">l/4+2&lt;l/3</annotation></semantics></math>.
+Continue on the outside. In either kind of graph-changing step the
+induced packing bound decreases by one. The total deletion cost is at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mi>δ</mi><mo>+</mo><mn>32</mn><mi>/</mi><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi><mo>&lt;</mo><mi>τ</mi><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">k(g\delta+32/g)n&lt;\tau n/4</annotation></semantics></math>.
+The shortening can occur only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log(2n))</annotation></semantics></math>
+times per graph change.</p>
+<p>On the retained bipartite graph run shortest augmenting-path blocking
+phases of Hopcroft–Karp [<a href="#ref-HK">8</a>] until no augmenting
+path of length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2t+1</annotation></semantics></math>
+remains, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mn>4</mn><mi>/</mi><mi>τ</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">t=\lceil4/\tau\rceil</annotation></semantics></math>,
+or maximum matching is reached. Each phase costs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>
+and increases the shortest augmenting-path length. For a matching with
+this property, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+count unmatched left vertices, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>j</mi></msub><annotation encoding="application/x-tex">A_j</annotation></semantics></math>
+be the left vertices reachable from them by alternating paths of length
+at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">2j</annotation></semantics></math>,
+and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>j</mi></msub><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B_j=N(A_j)</annotation></semantics></math>
+on the right. Every member of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>j</mi></msub><annotation encoding="application/x-tex">B_j</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">j\le t</annotation></semantics></math>
+is matched, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>u</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>B</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|A_{j+1}|=u+|B_j|</annotation></semantics></math>.
+(Following a matching edge from an already reached matched left vertex
+would only return to a reached right vertex.) For some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">0\le j&lt;t</annotation></semantics></math>
+the increment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|A_{j+1}|-|A_j|</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">n/t</annotation></semantics></math>.
+The cover consisting of the left vertices outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>j</mi></msub><annotation encoding="application/x-tex">A_j</annotation></semantics></math>
+and the vertices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>j</mi></msub><annotation encoding="application/x-tex">B_j</annotation></semantics></math>
+has size at most the matching size plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">n/t</annotation></semantics></math>.
+Its complement is an independent set within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\tau n/4</annotation></semantics></math>
+of the bipartite optimum. Combining losses proves the result. ◻</p>
+</div>
+<p>At a branching node
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+consist of vertices of degree at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\delta n</annotation></semantics></math>.
+Always try solving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>−</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">F-H</annotation></semantics></math>
+with Lemma <a href="#leaf" data-reference-type="ref" data-reference="leaf">7</a>. If an optimum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+contains fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\tau n/4</annotation></semantics></math>
+vertices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+this candidate has loss at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>τ</mi><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3\tau n/4</annotation></semantics></math>.
+Otherwise we seek a short list containing a vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">v\in H</annotation></semantics></math>
+for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>N</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>I</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>s</mi><msub><mo>deg</mo><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|N_F(v)\cap I|\le s\deg_F(v)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>τ</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">s=\tau/8</annotation></semantics></math>.
+Recurse on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>−</mo><msub><mi>N</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">F-N_F[v]</annotation></semantics></math>
+for every list entry and add that entry to its recursive output. The
+witness branch loses at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>N</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>I</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|N_F(v)\cap I|</annotation></semantics></math>
+relative to its comparison optimum, since one may replace the neighbors
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+and retain all other members. The sum of witness charges along one path
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">sn</annotation></semantics></math>
+because the removed neighborhoods are disjoint. The depth is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">1/\delta</annotation></semantics></math>.
+A suitable list at every node therefore proves the approximation
+guarantee. We give two constructions.</p>
+<h3 id="the-list-without-a-dimension-bound">5.1. The list without a dimension
+bound</h3>
+<p>Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math>
+with inner product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>f</mi><mi>j</mi></msub><msub><mi>g</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\langle f,g\rangle=n^{-1}\sum_j f_jg_j</annotation></semantics></math>.
+Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>v</mi></msub><mo>=</mo><mfrac><mi>n</mi><mrow><msub><mo>deg</mo><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><msub><mn>1</mn><mrow><msub><mi>N</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>z</mi><mi>v</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>a</mi><mi>v</mi></msub><mo>,</mo><msub><mn>1</mn><mi>I</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">a_v=\frac{n}{\deg_F(v)}1_{N_F(v)},\qquad
+ z_v=\langle a_v,1_I\rangle.</annotation></semantics></math> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>z</mi><mi>v</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le z_v\le1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>a</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><msup><mi>δ</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\|a_v\|\le\delta^{-1/2}</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>d</mi></msub><annotation encoding="application/x-tex">T_d</annotation></semantics></math>
+be the
+degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+Chebyshev polynomial of the first kind and take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+an integer between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>64</mn><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mi>s</mi></msqrt></mrow><annotation encoding="application/x-tex">\ln(64/\tau)/\sqrt{s}</annotation></semantics></math>
+and twice that quantity plus two, using rational upper estimates for the
+logarithm and square root. Put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>T</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mo>−</mo><mn>2</mn><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>T</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mn>2</mn><mi>d</mi></mrow></munderover><msub><mi>c</mi><mi>j</mi></msub><msup><mi>z</mi><mi>j</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">P(z)=
+ \left(\frac{T_d((1+s-2z)/(1-s))}
+ {T_d((1+s)/(1-s))}\right)^2=\sum_{j=0}^{2d}c_jz^j.</annotation></semantics></math>
+The polynomial satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P(0)=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>P</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le P\le1</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≤</mo><mi>τ</mi><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">P\le\tau/16</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>s</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[s,1]</annotation></semantics></math>.
+Indeed the numerator is at most one in absolute value there, while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>arcosh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>artanh</mo><msqrt><mi>s</mi></msqrt><mo>≥</mo><mn>2</mn><msqrt><mi>s</mi></msqrt></mrow><annotation encoding="application/x-tex">\operatorname{arcosh}((1+s)/(1-s))=2\operatorname{artanh}\sqrt{s}\ge2\sqrt{s}</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>cosh</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>cosh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_d(\cosh t)=\cosh(dt)</annotation></semantics></math>.
+On the remaining interval monotonicity on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[1,\infty)</annotation></semantics></math>
+suffices. The sum of absolute coefficients of the affine argument is
+less than four, so the recurrence for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>d</mi></msub><annotation encoding="application/x-tex">T_d</annotation></semantics></math>
+and the denominator at least one give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mn>9</mn><mrow><mn>2</mn><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\sum_j|c_j|\le9^{2d}</annotation></semantics></math>.</p>
+<p>Use the finite Hilbert-space features and test vector
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>v</mi></msub><mo>=</mo><msubsup><mo>⨁</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mn>2</mn><mi>d</mi></mrow></msubsup><msubsup><mi>a</mi><mi>v</mi><mrow><mi>⊗</mi><mi>j</mi></mrow></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ψ</mi><mi>I</mi></msub><mo>=</mo><msubsup><mo>⨁</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mn>2</mn><mi>d</mi></mrow></msubsup><msub><mi>c</mi><mi>j</mi></msub><msubsup><mn>1</mn><mi>I</mi><mrow><mi>⊗</mi><mi>j</mi></mrow></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi_v=\bigoplus_{j=0}^{2d} a_v^{\otimes j},\qquad
+ \psi_I=\bigoplus_{j=0}^{2d} c_j1_I^{\otimes j}.</annotation></semantics></math>
+Their norms are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>f</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>δ</mi><mrow><mi>−</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">B_f=(2d+1)\delta^{-d}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>t</mi></msub><mo>=</mo><msup><mn>9</mn><mrow><mn>2</mn><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">B_t=9^{2d}</annotation></semantics></math>,
+respectively. Their inner product evaluates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(z_v)</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mo>∩</mo><mi>I</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>τ</mi><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">|H\cap I|\ge\tau n/4</annotation></semantics></math>,
+its mean over the uniform distribution on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\tau/4</annotation></semantics></math>.
+Consequently any empirical mean of features within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><msub><mi>B</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tau/(16B_t)</annotation></semantics></math>
+of the true mean gives a list with a witness, since otherwise its test
+mean would be at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\tau/16</annotation></semantics></math>.</p>
+<p>Here is a deterministic implementation with quadratic input
+dependence. For a finite distribution on features with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+choose successive features minimizing the squared norm of the previous
+centered sum plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>v</mi></msub><mo>−</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">\phi_v-M</annotation></semantics></math>.
+Averaging over the distribution shows that the squared norm increases at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>B</mi><mi>f</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">B_f^2</annotation></semantics></math>
+per step. Hence a mean of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+selected features approximates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+to norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>f</mi></msub><mi>/</mi><msqrt><mi>q</mi></msqrt></mrow><annotation encoding="application/x-tex">B_f/\sqrt q</annotation></semantics></math>.
+This elementary mean-compression argument is related to kernel herding
+[<a href="#ref-Herd">7</a>].</p>
+<p>Use a balanced binary tree of the vertices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">b=\lceil\log_2(2n)\rceil</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>32</mn><msub><mi>B</mi><mi>f</mi></msub><msub><mi>B</mi><mi>t</mi></msub><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">q_0=\lceil(32B_f B_t/\tau)^2\rceil</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><msub><mi>q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">q_1=b^2q_0</annotation></semantics></math>
+(round norm bounds upward rationally when needed). Each leaf contains
+its row. At each internal node combine the empirical distributions of
+the children with weights proportional to the original leaf counts and
+recompress to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">q_1</annotation></semantics></math>
+entries. Error from the exact subtree mean is at most its height times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>f</mi></msub><mi>/</mi><msqrt><msub><mi>q</mi><mn>1</mn></msub></msqrt></mrow><annotation encoding="application/x-tex">B_f/\sqrt{q_1}</annotation></semantics></math>
+by convexity. Recompress the root to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math>
+entries, giving total error at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><msub><mi>B</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tau/(16B_t)</annotation></semantics></math>.
+This last compression keeps the list size independent of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<p>No tensors or real coefficients need be formed. The Gram kernel is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>ϕ</mi><mi>v</mi></msub><mo>,</mo><msub><mi>ϕ</mi><mi>u</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mn>2</mn><mi>d</mi></mrow></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>N</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><msub><mi>N</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mrow><mrow><msub><mo>deg</mo><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>deg</mo><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle\phi_v,\phi_u\rangle
+ =\sum_{j=0}^{2d}
+ \left(\frac{n|N_F(v)\cap N_F(u)|}
+ {\deg_F(v)\deg_F(u)}\right)^j .</annotation></semantics></math> At each
+tree node there are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">2q_1</annotation></semantics></math>
+participating rows, padding singleton lists by repetitions if needed.
+Each pairwise kernel is computed by one
+length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+scan and integer powers. Greedy choice uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>q</mi><mn>1</mn><mn>3</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(q_1^3)</annotation></semantics></math>
+rational arithmetic operations by score updates, dropping the term
+independent of the candidate. A common denominator for the kernels
+divides the product of participating degrees, each raised to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>
+and including multiplicities. Mixture weights introduce factors of at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msub><mi>q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">nq_1</annotation></semantics></math>;
+at every node the empirical distribution is fresh. Thus the bit lengths
+are polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q_1,d,\log(2n)</annotation></semantics></math>,
+rather than growing exponentially in the tree depth. Per recursion node
+the work is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>
+times a polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q_1,d,\log(2n)</annotation></semantics></math>.
+The logarithm of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mo>log</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_k(\tau^{-1/2}\log^2(2/\tau))</annotation></semantics></math>,
+and the depth is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_k(\tau^{-2})</annotation></semantics></math>.
+This proves the second assertion of Theorem <a href="#th:abstract" data-reference-type="ref" data-reference="th:abstract">3</a>, with fixed
+polynomial log factors outside the parameter exponent.</p>
+<h3 id="the-list-with-bounded-vc-dimension">5.2. The list with bounded VC
+dimension</h3>
+<p>For a family of subsets, its VC dimension is the largest cardinality
+of a ground subset on which its traces realize every subset. For a graph
+we use the family of open neighborhoods. Assume this dimension is
+bounded by a fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+As in [<a href="#ref-Das">4</a>], use greedy symmetric-difference
+representatives at distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\eta n</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mi>τ</mi><mi>δ</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\eta=\tau\delta/8</annotation></semantics></math>
+among high-degree vertices. The number of representatives is polynomial
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>η</mi></mrow><annotation encoding="application/x-tex">1/\eta</annotation></semantics></math>
+for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+by the VC packing theorem. Alternatively this follows with an extra
+power of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log(1/\eta)</annotation></semantics></math>
+by sampling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>η</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>log</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\eta^{-1}\log M)</annotation></semantics></math>
+coordinates to distinguish all pairs in a separated family of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+and applying Sauer’s lemma to its distinct traces. The inequality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≤</mo><msub><mi>O</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>η</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M\le O_p((\eta^{-1}\log(2M))^p)</annotation></semantics></math>
+bounds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+by a polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>η</mi></mrow><annotation encoding="application/x-tex">1/\eta</annotation></semantics></math>.
+Greedy construction costs parameter times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>
+using comparisons only to retained representatives. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+contains a high-degree vertex, its representative has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\eta n</annotation></semantics></math>
+neighbors in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>,
+which is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><msub><mo>deg</mo><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s\deg_F(v)</annotation></semantics></math>
+for the representative. Otherwise use the leaf. The resulting time is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><msub><mi>O</mi><mrow><mi>k</mi><mo>,</mo><mi>p</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>τ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2^{O_{k,p}(\tau^{-2}\log(2/\tau))}\widetilde O(n^2).</annotation></semantics></math>
+This uses the prior VC branching method with a faster low-degree
+leaf.</p>
+<h3 id="rational-weights-in-the-fast-additive-algorithms">5.3. Rational
+weights in the fast additive algorithms</h3>
+<p>The unweighted fast bounds extend by a controlled blow-up. If the
+total weight is zero the empty set suffices. For positive fractions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mi>/</mi><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i/q_i</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>i</mi></msub><annotation encoding="application/x-tex">e_i</annotation></semantics></math>
+be the difference of the two bit lengths, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msub><mo>max</mo><mi>i</mi></msub><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">E=\max_i e_i</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mi>w</mi><mo>≥</mo><msup><mn>2</mn><mrow><mi>E</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\max w\ge2^{E-1}</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>512</mn><mi>n</mi><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">t=\lceil\log_2(512n/\tau)\rceil</annotation></semantics></math>,
+discard those with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>&lt;</mo><mi>E</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">e_i&lt;E-t</annotation></semantics></math>.
+For the others truncate numerator and denominator to leading
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+bits, storing their powers of two separately, and floor the resulting
+ratio in units of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>E</mi><mo>−</mo><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">2^{E-t}</annotation></semantics></math>.
+The relative truncation error per operand is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">2^{1-t}</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&lt;</mo><msup><mn>2</mn><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">w_i&lt;2^{e_i+1}</annotation></semantics></math>.
+Hence each absolute error is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>⋅</mo><msup><mn>2</mn><mrow><mi>E</mi><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">10\cdot2^{E-t}</annotation></semantics></math>,
+and total error at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>max</mo><mi>w</mi><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\tau\max w/16</annotation></semantics></math>.
+The resulting weights, in the chosen common unit, have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(t)</annotation></semantics></math>
+bits. A scan of the binary input and elementary operations on these
+short integers suffice.</p>
+<p>Normalized mass changes by at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\tau/8</annotation></semantics></math>
+on any subset. Round these probabilities again to equal tickets with
+denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mn>8</mn><mi>n</mi><mi>/</mi><mi>τ</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">N=\lceil8n/\tau\rceil</annotation></semantics></math>,
+floors followed by assigning missing units, incurring further error at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\tau/8</annotation></semantics></math>.
+Replace each vertex by independent false twins, one per ticket, joining
+pairs of fibers completely along original edges. Odd cycles project to
+odd closed walks. Anticomplete odd cycles cannot project to intersecting
+vertex sets: the neighbor of a common projected vertex on one cycle
+would be adjacent to the other cycle. Thus induced packing does not
+increase, by extracting an odd simple cycle from each odd closed walk.
+Open-neighborhood VC dimension cannot increase either: two twins cannot
+belong to a shattered set, and for a set of distinct fibers the
+available traces come from original vertices. An independent set
+projects to an independent set, and the optimum in the blow-up is
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+times the optimum ticket weight. Apply the unweighted algorithm at
+tolerance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\tau/2</annotation></semantics></math>,
+and project. The two set comparison errors and algorithm loss total at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>.
+The blow-up has order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n/\tau)</annotation></semantics></math>
+and can be constructed within the same parameter-dependent quadratic
+bound. The weight preprocessing adds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>w</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widetilde O(L_w)</annotation></semantics></math>
+to the cost for fixed parameters. For multiple calls on subgraphs we may
+trim weights once globally, using the outer multiplicative accuracy
+parameter in place of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>,
+then use only ticket rounding locally. Comparisons among candidate
+outputs use the short integer weights; the global trimming error is at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>max</mo><mi>w</mi><mi>/</mi><mn>16</mn><mo>≤</mo><mi>ε</mi><msub><mi>ω</mi><mi>w</mi></msub><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\varepsilon\max w/16\le\varepsilon\omega_w/16</annotation></semantics></math>,
+so two such errors and an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\varepsilon/2</annotation></semantics></math>
+relative loss for trimmed weights suffice.</p>
+<h2 id="geometric-applications">6. Geometric applications</h2>
+<p>By [<a href="#ref-Bonamy">3</a>] the complements in question have
+packing number at most one and bounded neighborhood VC dimension. More
+explicitly, closed-neighborhood traces of disks have VC dimension at
+most four by [<a href="#ref-Aronov">1, Theorem 2.1</a>]; taking their
+complements gives the open-neighborhood traces in the complementary
+graph. For three-dimensional balls we use the constant VC bound in [<a href="#ref-Bonamy">3</a>; <a href="#ref-Das">4</a>]. We use the
+neighborhood reductions of [<a href="#ref-Das">4, Section 4 and Section
+7</a>]: every nonempty induced disk graph has a vertex whose open
+neighborhood has no independent seven-set, found by exhaustive testing
+(a smallest-radius disk has this property). Its closed neighborhood has
+independence number at most six. The inequality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>6</mn><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\chi(G)\le6\omega(G)</annotation></semantics></math>
+for disk graphs yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>36</mn><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|B|\le36\omega(B)</annotation></semantics></math>
+in this closed neighborhood
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+The same inequality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>36</mn><msub><mi>ω</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w(B)\le36\omega_w(B)</annotation></semantics></math>
+for rational weights follows by multiplying weights to integers and
+replacing disks by identical copies, which preserves the independence
+bound; this enlargement is only an existence argument, not an algorithm.
+In three-dimensional unit-ball graphs any closed neighborhood is covered
+by at most thirty cliques [<a href="#ref-Das">4, Proposition 11</a>],
+giving the corresponding weighted inequality.</p>
+<p>Iteratively select such a vertex, approximate maximum clique in its
+closed neighborhood in the current graph, and then remove that vertex.
+At the first removed member of a fixed maximum-weight clique, the clique
+lies inside the selected neighborhood. Apply the first part of
+Theorem <a href="#th:abstract" data-reference-type="ref" data-reference="th:abstract">3</a> to its complement at tolerance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mn>36</mn></mrow><annotation encoding="application/x-tex">\varepsilon/36</annotation></semantics></math>
+and return the heaviest resulting clique. The neighborhood tests and
+iteration cost polynomial time. This proves part 1 of Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>. We
+now improve the polynomial factor using two different geometric
+observations.</p>
+<h3 id="arbitrary-planar-disks-unweighted">6.1. Arbitrary planar disks,
+unweighted</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+be the maximum minimum closed degree over nonempty induced subgraphs. It
+is found by minimum-degree peeling: the maximum removal closed degree
+equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+since the first member removed from any witnessing subgraph has at least
+its minimum degree there. The local neighborhood bound gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>36</mn><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega(G)\le d\le36\omega(G).</annotation></semantics></math>
+Partition the peeling into parallel phases, at each phase removing all
+vertices of current closed degree at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">4d</annotation></semantics></math>.
+At least half the residual vertices go at every phase, by orienting
+edges along a minimum-degree peeling order to see that average closed
+degree is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>.
+Thus there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log(2n))</annotation></semantics></math>
+phases.</p>
+<p>In one phase consider the rows given by the current closed
+neighborhoods of all vertices to be removed. Each row has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">4d</annotation></semantics></math>
+entries. Greedily retain a maximal list separated by symmetric
+difference greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\gamma d</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>ε</mi><mi>/</mi><mn>72</mn></mrow><annotation encoding="application/x-tex">\gamma=\varepsilon/72</annotation></semantics></math>.
+We claim that its size is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">O\big((n/d)(\log(2n)/\gamma)^4\big).</annotation></semantics></math>
+For the proof sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mn>10</mn><mi>n</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">M=\lceil10n\log(2n)/(\gamma d)\rceil</annotation></semantics></math>
+uniform columns independently (use the original
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+columns and regard rows as empty on previously removed vertices). A
+union bound gives failure probability at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>M</mi><mi>γ</mi><mi>d</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">n^2\exp(-M\gamma d/n)&lt;1/4</annotation></semantics></math>
+for distinguishing every pair of retained rows, while Chernoff’s bound
+shows simultaneous sampled size at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">200\log(2n)/\gamma</annotation></semantics></math>
+for each row, with probability tending to one and in particular with
+failure probability less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>.
+Repeated sampled columns can be collapsed, and columns from removed
+vertices discarded. By Aronov, Donakonda, Ezra and Pinchasi [<a href="#ref-Aronov">1, Theorem 1.1</a>], the number of distinct nonempty
+traces of size at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+in a hypergraph of intersections of pseudo-disks on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+sites is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><msup><mi>r</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(Mr^3)</annotation></semantics></math>;
+add one for the empty trace. Closed neighborhood traces are precisely
+intersection traces, including self-incidence. Finite degeneracies can
+also be handled by enlarging all disks by a sufficiently small amount
+and perturbing them while preserving every incidence strictly. This
+proves the list bound without computing a sample or needing a
+representation.</p>
+<p>Sorted-row comparisons cost
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(d)</annotation></semantics></math>,
+so greedy construction costs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2(\log(2n)/\gamma)^4)</annotation></semantics></math>
+per phase. On each representative row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+solve the complemented graph by the bounded-VC fast additive algorithm
+at tolerance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mn>288</mn></mrow><annotation encoding="application/x-tex">\varepsilon/288</annotation></semantics></math>.
+Extracting and solving these subgraphs costs parameter times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>O</mi><mo accent="true">̃</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>∑</mo><mi>B</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widetilde O(\sum_B |B|^2)</annotation></semantics></math>
+per phase; the list estimate bounds the sum by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>d</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nd(\log(2n)/\gamma)^4)</annotation></semantics></math>.
+At the first phase meeting a maximum clique
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>,
+the closed neighborhood of a removed member contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.
+Its representative misses at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\gamma d</annotation></semantics></math>
+members. The additive approximation within this representative costs at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>d</mi><mi>ε</mi><mi>/</mi><mn>288</mn></mrow><annotation encoding="application/x-tex">4d\varepsilon/288</annotation></semantics></math>.
+The combined loss is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>d</mi><mi>/</mi><mn>36</mn><mo>≤</mo><mi>ε</mi><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varepsilon d/36\le\varepsilon\omega(G)</annotation></semantics></math>.
+Return the best clique over the phases. This proves part 2. Arbitrary
+binary weights are not covered by this nearly quadratic phase argument,
+since bounded neighborhood weight need not bound cardinality.</p>
+<h3 id="three-dimensional-unit-balls">6.2. Three-dimensional unit balls</h3>
+<p>Select greedily a maximal independent set of centers in the
+intersection graph (these are graph vertices, not coordinates). Every
+clique is contained in the graph-radius-two neighborhood
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+of some selected vertex: any one member is at distance at most one from
+a selected vertex, and every other member is adjacent to it. In a
+unit-radius realization, Euclidean centers of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+lie in a side-eight cube, partitionable into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>512</mn><annotation encoding="application/x-tex">512</annotation></semantics></math>
+disjoint cells of side one (choose half-open cells with outer faces
+included). Every cell induces a clique, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt3&lt;2</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>512</mn><msub><mi>ω</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w(B)\le512\omega_w(B)</annotation></semantics></math>.
+Further, each vertex belongs to at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>512</mn><annotation encoding="application/x-tex">512</annotation></semantics></math>
+such neighborhoods, because the corresponding selected centers form an
+independent set in its own side-eight cube.</p>
+<p>The sum of squared neighborhood sizes is bounded using the cell
+occupancies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><mn>512</mn><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>b</mi><mi>i</mi><mn>2</mn></msubsup><mo>≤</mo><mn>512</mn><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>B</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>N</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">|B|^2\le512\sum_i b_i^2\le512\sum_{v\in B}|N_G[v]|.</annotation></semantics></math>
+Summing yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>B</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><msup><mn>512</mn><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_B|B|^2\le512^2(n+2m)</annotation></semantics></math>.
+All balls can be obtained by scanning adjacency lists with timestamps
+(rather than clearing a
+length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+array for each center). Induced adjacency matrices can be constructed by
+scanning the lists of members and initializing local matrices; the
+membership bound controls this work by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n+m)</annotation></semantics></math>
+plus the squared-size sum. Globally trim weights as above, and locally
+round to tickets and use the bounded-VC fast algorithm on each
+complement at tolerance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">\varepsilon/1024</annotation></semantics></math>
+for the trimmed weights. The local relative loss is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\varepsilon/2</annotation></semantics></math>,
+and the global comparison and trimming losses preserve the required
+approximation. Sum the local quadratic bounds with the preceding
+estimate. No cell partition or realizing coordinates are needed by the
+algorithm. This finishes part 3 and the proof of Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>.</p>
+<h2 id="conclusion">7. Conclusion</h2>
+<p>Induced odd-cycle packing supports an additive independent-set
+approximation with deterministic polynomial exponent independent of the
+packing bound, without a VC hypothesis. It also permits a nearly
+quadratic algorithm for fixed accuracy when the optimum is linear,
+giving the speed follow-up in [<a href="#ref-Bonamy">3</a>]. In the
+geometric applications the improved local optimization combines with
+shallow intersection traces in the plane and bounded overlap of
+graph-radius neighborhoods in three dimensions. The results are
+approximation results; they do not establish polynomial-time exact
+maximum clique for unrestricted disks, nor a multiplicative EPTAS on all
+graphs of bounded induced odd-cycle packing number.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-Aronov"><p>B. Aronov, A. Donakonda, E. Ezra and R. Pinchasi, <a
+href="https://arxiv.org/abs/1802.08799">On pseudo-disk hypergraphs</a>,
+Comput. Geom. <strong>92</strong> (2021), 101687.</p>
+</li><li id="ref-Bock"><p>A. Bock, Y. Faenza, C. Moldenhauer and A. J. Ruiz-Vargas, <a
+href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2014.187">Solving
+the stable set problem in terms of the odd cycle packing number</a>,
+FSTTCS 2014, LIPIcs <strong>29</strong> (2014), 187–198.</p>
+</li><li id="ref-Bonamy"><p>M. Bonamy, É. Bonnet, N. Bousquet, P. Charbit, P. Giannopoulos, E. J.
+Kim, P. Rzążewski, F. Sikora and S. Thomassé, <a
+href="https://perso.ens-lyon.fr/edouard.bonnet/publi/disk-eptas.pdf">EPTAS
+and subexponential algorithm for maximum clique on disk and unit ball
+graphs</a>, J. ACM <strong>68</strong> (2021), article 9.</p>
+</li><li id="ref-Das"><p>S. Das, S. S. Das and S. S. Islam, <a
+href="https://arxiv.org/abs/2612.31106">A deterministic EPTAS for
+maximum clique on disk and unit-ball graphs</a>, arXiv:2612.31106
+(2026).</p>
+</li><li id="ref-DP"><p>Z. Dvořák and J. Pekárek, <a
+href="https://arxiv.org/abs/2001.02411">Induced odd cycle packing
+number, independent sets, and chromatic number</a>, J. Graph Theory
+(2023), DOI 10.1002/jgt.22932.</p>
+</li><li id="ref-Gao"><p>J. Gao, P. Gawrychowski, P. Giannopoulos, W. Mulzer, S. Singh, F.
+Staals and M. Zehavi, <a
+href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SWAT.2026.20">Near-linear
+and parameterized approximations for maximum cliques in disk graphs</a>,
+SWAT 2026, LIPIcs <strong>370</strong> (2026), article 20.</p>
+</li><li id="ref-Herd"><p>Y. Chen, M. Welling and A. Smola, <a
+href="https://arxiv.org/abs/1203.3472">Super-samples from kernel
+herding</a>, UAI 2010.</p>
+</li><li id="ref-HK"><p>J. E. Hopcroft and R. M. Karp, <a
+href="https://doi.org/10.1137/0202019">An
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mn>5</mn><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">n^{5/2}</annotation></semantics></math>
+algorithm for maximum matchings in bipartite graphs</a>, SIAM J. Comput.
+<strong>2</strong> (1973), 225–231.</p>
+</li><li id="ref-Lee"><p>J. R. Lee, <a
+href="https://homes.cs.washington.edu/~jrl/papers/pdf/margulis.pdf">On
+expanders from the action of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>ℤ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">GL(2,\mathbb Z)</annotation></semantics></math></a>,
+preprint.</p>
+</li><li id="ref-OCG"><p>A. Tolmachev, <a
+href="https://opencombgeo.github.io/preprints/local-fractional-bipartization-diameter-graphs.pdf">Local
+fractional rounding for bipartizing deletion and diameter graphs</a>,
+OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial
+Geometry, 28 December 2026.</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Deterministic Clique Approximation in Disk and Three-Dimensional Unit-Ball Graphs, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, January 1, 2027. <a href="https://opencombgeo.github.io/preprints/deterministic-clique-approximation-disk-graphs.pdf">https://opencombgeo.github.io/preprints/deterministic-clique-approximation-disk-graphs.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2027deterministicclique,
+ author = {Alexander Tolmachev},
+ title = {Deterministic Clique Approximation in Disk and Three-Dimensional Unit-Ball Graphs},
+ year = {2027},
+ howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+ url = {https://opencombgeo.github.io/preprints/deterministic-clique-approximation-disk-graphs.pdf}
+}
+</pre></details></div></main></body></html>

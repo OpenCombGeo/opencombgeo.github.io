@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\title{The Sharp Crossing Number of Planar Shallow Partitions with Quadrilateral Enclosures}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $P$ be a set of $n$ points in general position in the plane, and let $k$ be a positive integer. We partition $P$ into sets of $k$ points, with at most one smaller set, and enclose each set in a convex polygon with at most four vertices. As $r=n/k\to\infty$, the polygons can be chosen so that every line bounding a halfplane with at most $k$ points of $P$ intersects at most $(1+o(1))\log r/\log\log r$ polygons, provided the line avoids $P$. The coefficient one is optimal in the worst case when $k\ge\log r/\log\log r$. More generally, if $k,r\to\infty$, the optimal worst-case number of parts having points on both sides of such a line is $(1+o(1))\min\{k,\log r/\log\log r\}$. This establishes the leading term for a relaxation of the planar shallow partition problem studied by Matou\v sek and by Mulzer and Werner. Their question for triangular enclosures of arbitrary point sets remains open.
+\end{abstract}
+
+\section{Introduction}
+
+Simplicial partitions are a standard tool in geometric range searching. In a simplicial partition a point set is divided into small parts, each enclosed in a simplex, with the aim that a query hyperplane intersect as few of the simplices as possible. For halfspace queries containing relatively few data points, Matou\v sek \cite[Theorem~3.1]{Matousek} established a stronger bound using shallow partitions. In the plane the crossing number is $O(\log(n/k))$ when the parts contain approximately $k$ points and queries are restricted to halfplanes containing at most $k$ data points. Har-Peled and Sharir \cite[Lemmas~3.2--3.3]{HarPeledSharir} later gave a more elementary approach. Their proof already uses a Tukey-depth core, a bound of $2k$ for the number of exterior points seen beyond an intermediate supporting direction, and exterior pockets bounded by supports. We use that geometry as a starting point, but group points by their angular intervals with exact balance and a smaller bound on their maximum overlap.
+
+Afshani and Chan \cite{AfshaniChan} obtained a lower bound of order $\log(n/k)/\log\log(n/k)$ for shallow partitions in three dimensions. In 2012, Mulzer and Werner \cite{MulzerWerner} established a lower bound of this order in the plane under the convention of downward halfplanes, using intervals associated with nodes of a complete binary tree. They credit an independent construction by Afshani in their reference~[1]. Their lower bound already forces a query to separate points in many parts, rather than merely to intersect artificial enclosing triangles. In the concluding section of \cite{MulzerWerner} they ask whether the remaining factor $\log\log(n/k)$ can be eliminated from either the upper or lower bound.
+
+In this paper we consider two related quantities. The first is the number of enclosing polygons with at most four vertices met by a shallow line. The second counts just the parts having points on both sides of the line, without requiring any prescribed complexity of their enclosing convex hulls. For both quantities we obtain a sharp asymptotic, including its leading coefficient. The upper bound works simultaneously in every direction. We do not obtain the corresponding result for triangles in the presence of arbitrarily many points of large halfspace depth.
+
+Our proof uses two properties specific to the plane. First, the directions from which a point is separated from a convex polygon form an interval of angles. Second, the union of such intervals associated with one part can be enclosed in a triangle with no additional exposed directions outside its angular span. A hierarchical grouping of intervals gives the logarithmic improvement: at each level we use a branching factor growing with $n/k$ while charging just one additional group at a query direction, together with a small total number of exceptions. The lower bound uses the tree construction of Mulzer and Werner with a growing branching factor and a conditional collision estimate along random paths.
+
+\section{Statement of results}
+
+\begin{definition}
+Let $P\subset\R^2$ consist of $n$ distinct points, no three collinear, and let $1\le k\le n$. A $k$-partition of $P$ is a partition into parts of exactly $k$ points, except for at most one nonempty part of smaller size. A line $\ell$ is called $k$-shallow if it avoids $P$ and at least one of the two open halfplanes bounded by $\ell$ contains at most $k$ points of $P$. We say that $\ell$ splits a part if there are points of that part in both open halfplanes.
+\end{definition}
+
+Enclosing polygons are allowed to overlap; the data parts, not the polygons, form a partition. We count all polygons intersected by a query line, including tangencies. Degenerate convex hulls can be treated as polygons with fewer vertices.
+
+Let $F_s(n,k)$ be the supremum, over such point sets $P$, of the minimum of the maximum number of polygons met by a $k$-shallow line, where the minimum is over $k$-partitions with each part enclosed by a convex polygon with at most $s$ vertices. Let $G(n,k)$ denote the analogous quantity counting split parts. A query line missing $P$ meets the convex hull of a part precisely when it splits that part. Consequently
+\[
+ G(n,k)\le F_4(n,k)\le F_3(n,k).
+\]
+Write $r=n/k$ and, for $r>e$, set $L(r)=\log r/\log\log r$, with natural logarithms throughout.
+
+\begin{theorem}\label{thm:main}
+Uniformly as $r\to\infty$,
+\[
+ F_4(n,k)\le(1+o(1))L(r).
+\]
+If $k,r\to\infty$, then
+\[
+ G(n,k)=(1+o(1))\min\{k,L(r)\}.
+\]
+In particular, $F_4(n,k)=(1+o(1))L(r)$ whenever $r\to\infty$ and $k\ge L(r)$. The lower bound for $G$ is valid even when queries are restricted to nonvertical lines with at most $k$ points below.
+\end{theorem}
+
+We first prove the interval grouping lemma on which the upper bound depends.
+
+\section{Grouping intervals}
+
+For a finite nonempty family of open intervals, its \emph{span} is the open interval whose left endpoint is the least left endpoint of the family and whose right endpoint is the greatest right endpoint. The depth of a family of intervals at a point is the number of its members containing that point; the maximum depth is the supremum over all points. Identical intervals are regarded as distinct members if they belong to distinct data points.
+
+\begin{lemma}\label{lem:interval}
+Suppose that at most $n$ bounded nonempty open intervals have maximum depth at most $4k$. For every integer $B\ge2$ they can be partitioned into groups of $k$ intervals and at most one smaller group so that the family of group spans has maximum depth at most
+\begin{equation}\label{eq:depth}
+ \frac{\log(n/k)}{\log B}+O(B+1)
+\end{equation}
+when $n\ge k$, with an absolute implied constant. If the total number of intervals is less than $k$ the bound $1$ suffices.
+\end{lemma}
+
+\begin{proof}
+First suppose that $m=\lfloor k/(2B)\rfloor\ge1$. We recursively process families of intervals. At any node containing more than $4k$ intervals, sort the endpoint occurrences, with right endpoints preceding left endpoints at each tie. Split this ordered list into $B$ consecutive lists whose sizes differ by at most one. A remaining interval with both endpoints in one list will be passed to the corresponding child. All intervals with endpoints in different lists are classified by the list containing their left endpoint. We call each such class a type at this node.
+
+There are at most $B-1$ nonempty types. All intervals of one type share a nonempty open intersection: their left endpoint occurrences precede all their right endpoint occurrences across the cut separating the starting list from the next list. The tie rule makes the inequality between the greatest left endpoint and least right endpoint strict. Thus there are at most $4k$ intervals of each type.
+
+Collect the $m$ intervals of each type with earliest left endpoints and the $m$ with latest right endpoints, taking all available members when there are fewer. Their union has size at most $2Bm\le k$. Add arbitrary other intervals at this node to obtain a group of exactly $k$ members. This group is final and is removed. Every interval of each type that has not been removed is put in a residual bucket; split the residual intervals of that type into at most four buckets of at most $k$ members each. These intervals are removed from the recursion too. Pass the remaining intervals to their respective children. At a terminal node (at most $4k$ intervals), create at most four arbitrary residual buckets, each of size at most $k$.
+
+Consider a query point $x$. If it is in the open span of a residual bucket of a nonterminal type, it belongs to at least $m$ original intervals of that type. To see this, some residual left endpoint is strictly smaller than $x$ and some residual right endpoint is strictly greater. If $x$ lies on or to the left of the greatest left endpoint of the original type, use the $m$ earliest-starting intervals removed from consideration. Their starts are strictly smaller than $x$, and since all the type intervals share an open intersection, their ends exceed $x$. The case on or to the right of the least right endpoint is symmetric. At every remaining point $x$, all original intervals of the type contain it; there are at least $m$ since the residual bucket is nonempty. The original intervals of distinct types, including types at different recursion nodes, are disjoint. The depth assumption therefore implies that no more than $4k/m=O(B)$ types have residual spans containing $x$. The resulting number of nonterminal residual buckets covering $x$ is $O(B)$.
+
+All endpoint lists maintained at any fixed depth of the recursion are ordered, disjoint sublists of the initial endpoint list, with some occurrences possibly deleted. Accordingly at most one node at that depth has occurrences strictly on both sides of $x$. The final groups created at nonterminal nodes therefore contribute at most one per level at $x$. Each child contains at most $\lceil N/B\rceil$ intervals if the parent contains $N$: it receives at most $\lceil 2N/B\rceil$ endpoint occurrences, two per interval. Thus after $d$ levels a node contains at most $\lceil n/B^d\rceil$ intervals. The number of nonterminal levels is at most $\lceil\log_B(n/k)\rceil+1$. Further, the terminal nodes together have ordered, disjoint endpoint sublists, even though their depths need not agree. At most four terminal residual buckets can have spans containing $x$.
+
+It remains to assemble exact groups from the residual buckets. Order their nonempty spans by left endpoint, concatenate the members in that order of buckets, and cut the resulting list into $k$-groups and at most one shorter group. Each bucket meets at most two of the new groups. If the span of a new group contains $x$, then either it meets a bucket whose span contains $x$, or it contains items from buckets with left endpoint strictly below $x$ and from buckets with left endpoint at least $x$. In the second case it straddles the unique cut between these two portions of the ordered list; there is at most one such group. This operation adds only $O(B+1)$ groups at any $x$, and does not change the final groups created at the nonterminal nodes.
+
+If $m=0$, take every interval as a residual bucket initially. Their depth is at most $4k<8B$. The same concatenation argument gives depth $O(B+1)$ after regrouping. This proves \eqref{eq:depth}.
+\end{proof}
+
+We will apply the lemma separately in four disjoint open angular intervals. With
+\[
+ B=\left\lfloor\frac{\log r}{(\log\log r)^2}\right\rfloor
+\]
+for sufficiently large $r$, the first term of \eqref{eq:depth} is $(1+o(1))L(r)$ and $B=o(L(r))$. The error estimate is uniform in $k$.
+
+\section{The common core and exterior points}
+
+It suffices to treat $r$ large enough that $n/3>k+2$. For a unit vector $u$, define $b(u)$ to be the $(k+1)$-st largest of the projections $u\cdot p$ of points $p\in P$. Consider the common core
+\[
+ K=\bigcap_{u\in S^1}\{z\in\R^2:u\cdot z\le b(u)\}.
+\]
+Every $k$-shallow line, oriented so that the small side has outward normal $u$, has an equation $u\cdot z=c$ with $c>b(u)$. In particular, it does not meet $K$.
+
+By the planar centerpoint theorem there is a point $o$ such that every closed halfplane containing $o$ contains at least $n/3$ data points. Since no line contains more than two points of $P$, it follows that $u\cdot o<b(u)$ for every unit vector $u$. Continuity of $b$ and compactness of the circle imply that $o$ is in the interior of $K$. This is a bounded convex polygon: partition the circle at the finitely many directions where two distinct data projections tie, adding directions if necessary so that each sector has angle less than $\pi$. On each closed sector $b(u)=u\cdot p$ for a fixed point $p\in P$, and the inequalities at the sector endpoints imply all intervening inequalities by taking nonnegative linear combinations.
+
+Write $h(u)=\max_{z\in K}u\cdot z$ for the support function of $K$, defined for arbitrary vectors $u$. Then $h(u)\le b(u)$ for unit vectors, with equality at the outward unit normals to the facets of $K$. The latter assertion follows because each facet is supported by an active inequality in the finite representation above.
+
+For $p\in P\setminus K$ let
+\[
+ I_p=\{u\in S^1:u\cdot p>h(u)\}.
+\]
+This is a nonempty open circular interval contained in an open semicircle. Nonemptiness follows from strict separation, and the interval property follows by intersecting the open semicircles $u\cdot(p-z)>0$ over the vertices $z$ of $K$; the intersection lies in $u\cdot(p-o)>0$. At each facet normal at most $k$ intervals $I_p$ overlap. For consecutive facet normals $u,v$, the support function on their spanned cone is linear since the facets share a supporting vertex. A strict violation at an intervening direction therefore implies a violation at one of the two facet normals. It follows that the family of all intervals $I_p$ has depth at most $2k$.
+
+Set aside the points whose intervals contain one of the four cardinal directions; there are at most $8k$ of them. Every remaining interval belongs to one open quadrant of directions. In each quadrant apply Lemma~\ref{lem:interval}, with the ordinary angle as coordinate. Set aside the final smaller group in each quadrant, if any. At any direction the number of full group spans containing that direction is at most $(1+o(1))L(r)$: the bound for $n$ intervals is valid for each quadrant, and the interiors of the quadrants are disjoint.
+
+\begin{lemma}\label{lem:triangle}
+Suppose a nonempty group $Q\subset P\setminus K$ has all its intervals $I_p$ contained in an open arc with endpoints $u,v$ and angular length at most $\pi/2$. Then $Q$ is contained in a triangle which is not met by any $k$-shallow line whose outward normal is outside this open arc.
+\end{lemma}
+\begin{proof}
+The arc has positive angular length and $u,v$ are linearly independent. Use affine coordinates
+\[
+ X=h(u)-u\cdot z,\qquad Y=h(v)-v\cdot z.
+\]
+Every point of $Q$ has $X,Y\ge0$. Define the concave function
+\[
+ H(t)=(1-t)h(u)+th(v)-h((1-t)u+tv),
+ \qquad 0\le t\le1.
+\]
+We have $H(0)=H(1)=0$, and its one-sided endpoint derivatives give the upper bounds
+\[
+ H(t)\le\min\{At,C(1-t)\},\qquad
+ A=H'_+(0),\quad C=-H'_-(1).
+\]
+For each $z\in Q$ there is some $t\in(0,1)$ for which $(1-t)X+tY<H(t)$. In particular $A,C>0$, and
+\[
+ \frac{X}{C}+\frac{Y}{A}
+ \le\frac{(1-t)X+tY}{H(t)}<1.
+\]
+Thus $Q$ is contained in the triangle with vertices $(0,0),(C,0),(0,A)$ in $(X,Y)$ coordinates.
+
+Both nonzero-coordinate vertices of this triangle belong to $K$. Indeed, $H(t)$ is the minimum over vertices of $K$ of the functions $(1-t)X+tY$. Hence $A$ is the smallest $Y$-coordinate on the face $X=0$, and $C$ is the smallest $X$-coordinate on the face $Y=0$. Let $w$ be a unit direction outside the open arc from $u$ to $v$. Write $w=\alpha u+\beta v$, so at least one coefficient is nonpositive. If $\alpha\le0$, the vertex $(C,0)$ has $w$-projection at least that of $(0,0)$, and if $\beta\le0$, the vertex $(0,A)$ does. Thus the support of the triangle in direction $w$ does not exceed $h(w)\le b(w)$. Every $k$-shallow line with outward normal $w$ misses the triangle.
+\end{proof}
+
+Using the endpoints of each full group span in this lemma produces the desired triangular enclosures for all exterior points except for the points previously set aside. Since the bound counts only open spans, it includes query normals exactly equal to a quadrant boundary. The bound also applies to tangencies in other directions because the test offsets outside the spans are strictly greater than $b(w)$.
+
+\section{Points in the common core}
+
+It remains to enclose the data points in $K$. Project these points radially from the interior point $o$ to the boundary of $K$, setting aside $o$ itself if it belongs to $P$. No boundary point is the image of more than two data points, by general position. We divide the boundary into a bounded number of consecutive pieces. Cut it at the four points in the cardinal radial directions from $o$, and also at one supporting point for each of the four cardinal outward normals (choose a relative interior point of the supporting segment if the supporting face is a segment). These cuts ensure that the radial angle subtended by each piece is at most $\pi/2$ and the outward normals to facets met in its relative interior all belong to a closed quadrant. The second assertion follows from the monotone turning of the outward normal along a convex polygon.
+
+Set aside the points projected exactly onto any cut position, and in each piece sort the remaining data points by their projected positions. Form consecutive full $k$-groups, setting aside the final smaller group. For each full group enlarge the boundary range of its radial images slightly at both ends within the piece to endpoints $U,V$ which belong to relative interiors of facets. The resulting boundary intervals can be arranged to have depth at most two: distinct projected positions have positive gaps and a tie can involve at most two consecutive groups. Choose the endpoint enlargements smaller than the gaps to any other distinct projected position, and avoid the finitely many polygon vertices.
+
+Let $u,v$ denote the outward normals at $U,V$. If $u=v$, the boundary interval lies in one facet and the triangle $\conv\{o,U,V\}$ contains the group and is contained in $K$. Otherwise let $S$ be the intersection of the supporting lines at $U,V$. The intervening boundary interval lies in $\conv\{U,S,V\}$. Indeed, in the coordinates of Lemma~\ref{lem:triangle} the interval lies in $X,Y\ge0$, with endpoints $(0,Y_U)$ and $(X_V,0)$, where $X_V,Y_U>0$. Along the interval $X$ is nondecreasing and $Y$ is nonincreasing because the normals turn monotonically through an angle less than $\pi$. For any $\lambda,\mu>0$, the function $\lambda X+\mu Y$ along this interval first decreases and then increases (either portion may be absent). To verify this, orient each edge from $U$ towards $V$; the sign of its increment in the linear functional changes from negative to positive as the outward normal passes the direction $\lambda u+\mu v$. In particular $X/X_V+Y/Y_U$ attains its maximum at an endpoint, where it equals one. This proves containment in the indicated triangle. Hence the convex hull
+\[
+ \conv\{o,U,S,V\}
+\]
+contains the group, with at most four vertices.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{The two enclosure constructions. Left: an exterior group has violation intervals inside the span of normals $u,v$, and its triangular enclosure adds no exposed direction outside that span. Right: radial images of a core group lie on the arc $UV$. The supporting lines at its endpoints meet at $S$; adjoining $o$ gives a quadrilateral enclosure.}
+\label{fig:enclosures}
+\end{figure}
+
+A query normal outside the open angle from $u$ to $v$ cannot expose $S$: writing it as $\alpha u+\beta v$, one of the two coefficients is nonpositive, and $U$ or $V$ then dominates $S$ in its projection, exactly as in the proof of Lemma~\ref{lem:triangle}. The other three vertices already belong to $K$. Therefore only normals strictly between $u$ and $v$ may give intersections. For any fixed such normal its supporting face on $K$ lies in the relative interior of the boundary interval from $U$ to $V$. Since the boundary intervals have depth at most two, at most two of these core enclosures can meet a query line.
+
+Altogether only $O(k)$ points have been set aside, because the number of boundary pieces and quadrants is bounded. Group these points arbitrarily into full $k$-groups and at most one smaller group and enclose them in arbitrary triangles. This adds only $O(1)$ to the maximum crossing number. The constructions in the last two sections prove
+\[
+ F_4(n,k)\le(1+o(1))L(r)
+\]
+uniformly as $r\to\infty$. The bound for $G(n,k)$ is also at most $k$, since each split part contains at least one distinct point in the small halfplane.
+
+\begin{corollary}\label{cor:triangle}
+For any sequence of point sets with $r\to\infty$ for which $|P\cap K|=O(k)$, one can use only triangles and still obtain crossing number at most $(1+o(1))L(r)$.
+\end{corollary}
+\begin{proof}
+Set aside all core points instead of using the construction of this section. Enclose their parts and the other exceptional parts in arbitrary triangles; their total additional crossing cost is $O(1)$.
+\end{proof}
+
+\section{The lower bound}
+
+Suppose now that $k,r\to\infty$. Set
+\[
+ h=\min\{k,\lfloor L(r)\rfloor\},\qquad
+ B=\lceil h\log h\rceil,\qquad m=\lfloor k/h\rfloor.
+\]
+Then $h\to\infty$, $B^h\le r$ for all sufficiently large $k,r$ (since $B\le\log r$ and $h\le L(r)$), and $m\ge k/(2h)$.
+
+Consider a complete $B$-ary tree with $h$ levels, counting the root as its first level. Number its leaves consecutively from left to right. We adapt the conflict construction of Mulzer and Werner \cite[Section~3]{MulzerWerner} to this growing branching factor. If a node spans the leaf indices $i,\ldots,j$, let $\ell(s)$ be the affine function whose graph is the chord of the parabola $-s^2$ at abscissae $i-1/2$ and $j+1/2$. Writing $\ell(s)=y-sx$ defines a planar point $(x,y)$. By strict concavity of the parabola,
+\[
+ y-sx<-s^2
+ \quad\Longleftrightarrow\quad i\le s\le j
+\]
+for integer leaf indices $s$. Place $m$ points close to this point for every node, maintaining all the strict inequalities (and their strict reversals for the other leaves). They can be chosen distinct and in general position, since only finitely many strict sign conditions are imposed and they hold in open neighborhoods. The total number of points used is at most $mB^h\le n$; add enough generic points high above all the query lines to obtain exactly $n$ points. At each leaf index $s$ the line $y=sx-s^2$ has precisely $hm\le k$ points below, namely the copies on its path from the root.
+
+Fix an arbitrary $k$-partition of this point set. Give each point the color of its part, so every color occurs at most $k$ times. Choose a uniform random root-to-leaf path, and independently sample one uniformly chosen copy at every visited node. Condition on the history through some sampled node, including its sampled point. The sample $d$ levels later is uniform on the $B^d m$ copies at the descendant nodes of distance $d$. Consequently the conditional probability of repeating the color of the original sample is at most
+\[
+ \frac{k}{B^d m}\le\frac{2h}{B^d}.
+\]
+Summing over pairs of levels, the expected number of equal-color pairs among the $h$ samples is bounded by
+\[
+ \sum_{d=1}^{h-1}(h-d)\frac{2h}{B^d}
+ \le \frac{2h^2}{B-1}=o(h).
+\]
+Since a color appearing $a$ times contributes $\binom a2\ge a-1$ pairs, the expected number of distinct sampled colors is at least $h-o(h)$.
+
+There is thus a leaf whose query sees at least $h-o(h)$ distinct colors below its line. At most two of the corresponding parts can lie wholly below the line: at most one has size $k$ and at most one has smaller size. Every other part is split. This proves
+\[
+ G(n,k)\ge h-o(h)-2
+     =(1-o(1))\min\{k,L(r)\}
+\]
+under the stated joint limit, already for nonvertical downward queries. Together with the upper bounds this completes the proof of Theorem~\ref{thm:main}.
+
+\section{Concluding remarks}
+
+The number of sides of the enclosures matters in a shallow partition problem. The lower bound established here applies to every possible convex enclosure because it counts parts that actually have points on both sides of a query. The upper bound needs only triangles for exterior points; a quadrilateral is used for points in the common core to include an interior radial center in addition to the three vertices of a boundary cap. We do not know whether this step can be replaced by a construction using triangles which preserves the same leading term. In particular, the unrestricted planar simplicial question in \cite[Section~4]{MulzerWerner} is not resolved by our result.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{Matousek} J. Matou\v sek, \href{https://doi.org/10.1016/0925-7721(92)90006-E}{Reporting points in halfspaces}, Comput. Geom. \textbf{2} (1992), 169--186.
+\bibitem{AfshaniChan} P. Afshani and T. M. Chan, \href{https://doi.org/10.1137/1.9781611973068.21}{Optimal halfspace range reporting in three dimensions}, Proc. 20th ACM--SIAM Sympos. Discrete Algorithms (SODA), 2009, 180--186.
+\bibitem{HarPeledSharir} S. Har-Peled and M. Sharir, \href{https://arxiv.org/abs/0909.0717}{Relative $(p,\varepsilon)$-approximations in geometry}, Discrete Comput. Geom. \textbf{45} (2011), 462--496.
+\bibitem{MulzerWerner} W. Mulzer and D. Werner, \href{https://arxiv.org/abs/1201.2267v2}{A lower bound for shallow partitions}, arXiv:1201.2267v2 (2012); also Proc. 28th European Workshop on Computational Geometry, 2012.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Factor-Critical Augmentation and Flips of Plane Matchings}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $P$ be an odd-sized finite set of points in general position in the plane. We prove that any crossing-free union of matchings of $P$, each covering all but one point, extends to a factor-critical straight-line graph on $P$. Such an extension can be found in polynomial time. This gives a common plane graph in which two compatible matchings can be reconfigured by a linear number of single-edge flips. Combining this geometric augmentation theorem with the logarithmic compatibility bound for perfect matchings, we obtain an $O(n\log n)$ upper bound for the diameter of the flip graph of odd plane matchings on $n$ points, improving the previously known quadratic bound for general point sets.
+\end{abstract}
+
+\section{Introduction}
+
+Reconfiguration problems for plane geometric graphs ask how one drawing can be transformed into another by local edge changes while preserving the defining properties of the drawing. Matchings provide a basic example in which the admissible changes depend on both geometry and parity. With an unmatched point available, an edge incident with one of its visible neighbors can be replaced so that a different point becomes unmatched.
+
+\begin{definition}
+Throughout, $P$ is a set of $n=2m+1$ points in the plane, no three collinear. All plane graphs in the argument have vertex set $P$ and straight-line edges with disjoint relative interiors. An \emph{odd matching} is a set of $m$ pairwise vertex-disjoint edges, leaving exactly one vertex unmatched. It is plane if its straight-line drawing is plane. Two plane odd matchings are \emph{compatible} if their union is plane; common edges are allowed. A \emph{flip} replaces one edge of a matching by another to obtain a different odd matching. The flip graph of plane odd matchings has the plane odd matchings as vertices and the flips between them as edges.
+\end{definition}
+
+Aichholzer, Br\"otzner, Perz and Schnider \cite{Odd} proved that this flip graph is connected and that its diameter is $O(n^2)$, with a linear lower bound in convex position. In the conclusion of their preprint they asked whether the quadratic upper bound for general-position point sets can be improved. Aichholzer et al. \cite{Reconf} subsequently obtained an improved upper bound in convex position and a linear diameter bound for reconfiguration of odd matchings in any fixed abstract graph whenever its flip graph is connected. The general-position geometric bound remained quadratic in their summary of results (Table~1). The abstract result cannot directly be applied to the complete graph on $P$, since an intermediate matching of the complete graph need not be plane.
+
+We use the following property from matching theory.
+
+\begin{definition}
+A graph is \emph{factor-critical} if deleting any one of its vertices leaves a graph with a perfect matching. A vertex of a graph of odd order is \emph{exposable} if an odd matching omits it.
+\end{definition}
+
+The Gallai--Edmonds decomposition describes the vertices that can be omitted by maximum matchings. We show that when the graph is drawn on $P$, this description can be combined with a geometric edge augmentation that protects a given family of odd matchings. Applying the abstract reconfiguration theorem to the resulting factor-critical plane graph then yields a linear flip bound for compatible pairs. The one-matching case of the augmentation theorem is implicit in the proof of \cite[Lemma~3]{Odd}. There, the unmatched point $p$ is duplicated within its cell of the arrangement of lines through matched endpoints. Hoffmann and T\'oth's Hamiltonian polygon theorem \cite{HT} gives a plane cycle compatible with the matching augmented by $pp'$. By choosing $p'$ and the cycle before choosing the intended unmatched vertex, one obtains a single completion for all possible targets: contract $pp'$ by identifying $p'$ with $p$ in the union of the augmented matching and the cycle, suppressing loops and duplicate edges. Visibility and crossing avoidance are preserved by the same-cell condition: the signs of orientations of $p$ or $p'$ with every pair of original matched endpoints agree, and edges from $p$ and $p'$ become edges sharing the same endpoint. The alternating paths in the proof of Lemma~3 yield an odd matching omitting each target in this contracted plane graph. This argument concerns one matching, whereas our theorem preserves a whole compatible family.
+
+An earlier result of Aichholzer et al. \cite{Compat} gives a chain of only $O(\log n)$ compatible pairs between two plane perfect matchings on the same even-sized point set. We use this result on a point set obtained by temporarily selecting one unmatched point.
+
+\section{Main results}
+
+\begin{theorem}\label{main}
+Let $F$ be the union of a nonempty family of plane odd matchings on the same set $P$. Suppose that the union $F$ is plane. Then there is a factor-critical plane graph on $P$ containing $F$. If $n\ge 3$, such a graph may be chosen to be a triangulation of $P$, and can be found in polynomial time from $F$.
+\end{theorem}
+
+\begin{corollary}\label{flips}
+For any $n\ge 3$ and any $P$ as above:
+\begin{enumerate}
+\item Two compatible plane odd matchings on $P$ can be joined in the flip graph by $O(n)$ flips, regardless of whether their unmatched vertices coincide.
+\item The diameter of the flip graph of plane odd matchings on $P$ is $O(n\log n)$.
+\end{enumerate}
+The constants in the bounds are absolute.
+\end{corollary}
+
+The augmentation in Theorem~\ref{main} is not asserted for an arbitrary plane graph containing an odd matching: it is important that every prescribed edge belongs to some odd matching of $F$. This condition is natural when the edges to be preserved come from compatible geometric matchings.
+
+\section{A protected graph}
+
+We assume $n\ge 3$; for $n=1$ the graph without edges is factor-critical. Let $G$ be a plane graph containing $F$ for which the number of exposable vertices is maximal. Among such graphs choose one maximal under inclusion. In particular $G$ is connected, since every plane straight-line graph on $P$ extends to a triangulation of $P$.
+
+Write $D$ for the set of exposable vertices in $G$, $A=N_G(D)\setminus D$ for the set of their neighbors outside $D$, and $C=P\setminus(D\cup A)$. We use the Gallai--Edmonds decomposition in the following form (see, for example, Cheriyan \cite[Theorem~3.1]{Cheriyan}). Each component of $G[D]$ is factor-critical, $G[C]$ has a perfect matching, and every maximum matching of $G$ matches every vertex of $A$ to a different component of $G[D]$, leaving a near-perfect matching inside each such component. As the maximum matching size in $G$ is $(n-1)/2$, there are exactly $|A|+1$ components of $G[D]$. If $A=\varnothing$, connectedness of $G$ implies $D=P$, proving the theorem. Thus we assume $A\ne\varnothing$.
+
+We assign a distinct color to each component of $G[D]$, with all vertices in the component carrying that color. Colors are only labels of these components. Fix an odd matching $M$ in $F$. Each $a\in A$ is matched by $M$ to a vertex in a component with color $Y(a)$. On the set of colors form a directed graph by giving an arc $X\to Y(a)$ whenever $a$ has a neighbor of color $X\ne Y(a)$ in $G$. Root this directed graph at the unique color omitted by the edges of $M$ incident with $A$.
+
+All colors are reachable from the root. In fact, if $U$ is the nonempty set of unreachable colors, exactly $|U|$ vertices $a\in A$ have $Y(a)\in U$. All their neighbors in $D$ have colors in $U$, since otherwise a directed edge from a reachable color would reach a color in $U$. In any odd matching of $G$, these $|U|$ vertices must therefore be matched into distinct components with colors in $U$. None of those components can contain an exposed vertex, contradicting the definition of $D$.
+
+Choose a rooted directed spanning tree, with edges directed away from the root. Each non-root color is the matched color of exactly one vertex of $A$, so there is exactly one selected arc of the form $X(a)\to Y(a)$ for each $a\in A$. In particular the unordered pairs
+\[
+ \{X(a),Y(a)\},\qquad a\in A,
+\]
+are pairwise distinct.
+
+Let $H$ be the spanning subgraph of $G$ consisting of $F$, all edges of $G$ with both endpoints outside $A$, and, for each $a\in A$, its matching edge in $M$ together with one edge to a vertex of color $X(a)$. Every neighbor of $a$ in $H$ lies in $D$: this is true for the selected edges by construction, and for edges of $F$ by the Gallai--Edmonds description of the maximum matchings containing those edges.
+
+Every vertex of $D$ is still exposable in $H$. To expose a vertex $v$ of color $Z$, follow the path from the root color to $Z$ in the directed tree. Reassign each vertex $a$ corresponding to an arc of this path from its matched color $Y(a)$ to its parent $X(a)$, using the retained edge. Keep the assignments of all other vertices of $A$. Now exactly the color $Z$ receives no edge from $A$. Factor-criticality permits perfect matchings in each component after removing the endpoint paired to $A$, or, in the component with color $Z$, the vertex $v$. Add a perfect matching in $G[C]$. The resulting odd matching of $H$ exposes $v$. Moreover every vertex of $H$ has positive degree. For vertices in singleton components of $G[D]$ this follows from the chosen tree, which has at least two colors; the other vertices of $D$, of $A$ and of $C$ have positive degree by the construction and the decomposition.
+
+\begin{definition}
+Two distinct vertices of $H$ are \emph{visible} if their joining segment can be included in $H$ without introducing a proper crossing. An existing edge is included in this convention.
+\end{definition}
+
+\begin{lemma}\label{vis}
+Under the maximality assumption on $G$, no two vertices of $D$ with different colors are visible in $H$, and no vertex in $D$ is visible from a vertex in $C$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that differently colored vertices $u,v\in D$ are visible. Take an odd matching of $H$ exposing $u$. In the component containing $v$, some vertex $z$ is matched to a vertex $a\in A$. Remove $az$ and the internal matching in this component. Use a perfect matching of the component minus $v$ and add $uv$. This gives an odd matching exposing $a$ in the plane graph $H+uv$. All vertices of $D$ are still exposable there, and $F$ is preserved, contrary to maximality of $|D|$.
+
+Similarly, if $u\in D$ sees $v\in C$, choose an odd matching of $H$ exposing $u$. Replace the edge of this matching incident with $v$ by $uv$. The other endpoint of the removed edge is in $C$ and is now exposed. This again contradicts maximality.
+\end{proof}
+
+In particular any sequence of successive visible vertices outside $A$, starting in $D$, consists entirely of vertices of the same color. We show next that the geometry of $H$ makes this impossible.
+
+\section{A geometric augmentation lemma}
+
+For any $a\in A$, consider the consecutive edges around $a$ in cyclic order. Each pair of consecutive edges bounds a sector, which we call a \emph{corner} of $a$. The two corners defined by a vertex of degree two are distinguished. A corner is \emph{convex} if its angle is less than $\pi$, and \emph{reflex} if the angle exceeds $\pi$. General position and the fact that $a$ has at least two neighbors rule out an angle of exactly $\pi$. We call a corner a \emph{transition} if its two boundary edges lead to vertices of different colors. Every $a$ has at least two transitions and at most one reflex corner, since its selected neighbors have distinct colors. Hence it has at least one convex transition.
+
+Surround $H$ strictly by a large triangle. For each reflex corner at a vertex of $A$, draw a straight segment from that vertex in a direction splitting the corner into two angles less than $\pi$. Stop at the first contact with an edge of $H$, the surrounding triangle, or a segment already drawn. Such directions form an open interval; choose one avoiding all existing vertices and collinearities with edges of the current drawing. Repeat until each original reflex corner at $A$ has been treated. Call the added segments \emph{cuts}. Every cut ends strictly in the interior of a segment of the current drawing and creates a transversal junction. All sectors of the subdivided drawing at vertices of $A$ are now convex; all sectors at the new junctions have angles at most $\pi$.
+
+\begin{lemma}\label{pieces}
+Assume the restrictions of Lemma~\ref{vis}. Cut the closed surrounding triangle open along $H$ and the added cuts. In each resulting piece, all boundary vertices belonging to $D$ have the same color.
+\end{lemma}
+
+\begin{proof}
+We make the meaning of a piece precise to account for holes, bridges and slit tips. Triangulate the subdivided drawing inside the surrounding triangle, using its vertices, and take disjoint closed copies of its triangles. Glue along the sides not belonging to $H$ or to a cut. Vertices are identified only by these gluings. Thus separate local sectors at a vertex give separate vertex copies, even if they belong to the same connected piece. Within a sector, triangles incident to the vertex are joined by the successive non-barrier side identifications. Each connected component of this finite complex is the corresponding cut-open piece, with the length metric inherited from its Euclidean triangles.
+
+Suppose two copies of $D$ vertices belong to one piece. The piece is a compact connected length space and there is a shortest path between the copies. Off vertices, the path is locally straight, including along a straight boundary side. At a vertex copy with sector angle at most $\pi$, the sector admits a local straight shortcut unless the path is straight there. Interior vertices have a full circular neighborhood and the same shortcut property. The corners of the containing triangle are convex. At a contact on an original edge or on an earlier cut, the sector is either flat on the uncut side or has angle less than $\pi$ on the subdivided side. This applies also to contacts on the containing triangle. Finally, all sectors at vertices of $A$ are convex. Slit tips at original vertices may have angles up to $2\pi$, but they are outside $A$. Consequently the only possible bends of the shortest path occur at copies of original vertices outside $A$.
+
+A shortest path of positive length between distinct copies cannot revisit a vertex copy, since deleting the intervening loop shortens it. There are finitely many copies, so projecting the path to the plane gives a finite polygonal chain whose bends and endpoints are original vertices outside $A$. Split its straight portions at any original vertices on them. Each resulting segment of positive length has visible endpoints in $H$: it cannot cross an original edge through its interior, because a crossing would cross a side along which no gluing was performed. At a junction on that edge, the incident sectors are distinct copies, so a path cannot cross the edge there either. General position rules out passage through a third original vertex unless it is used as an endpoint. By Lemma~\ref{vis}, starting from either of the two vertices of $D$ this chain must stay in the same color. This proves the assertion.
+\end{proof}
+
+Consider a convex transition $uav$, where $u,v$ are differently colored neighbors of $a$. At least one cut must end in the relative interior of $au$ or $av$, on the side of this corner. Otherwise the two corresponding edge sides form an uninterrupted boundary walk through the corner from $u$ to $v$ in one cut-open piece. Contacts on opposite sides do not interrupt such a walk, since the sector on the side considered remains flat at the contact. No cut starts into the convex corner and no cut ends at an original vertex. Lemma~\ref{pieces} would therefore identify the colors of $u$ and $v$, a contradiction.
+
+Each cut can serve at most one convex transition: its terminal point belongs to only one segment and approaches it from only one side, and every edge of $H$ incident with $A$ has exactly one endpoint in $A$. As there are at most $|A|$ reflex corners, we have
+\[
+ |A|\le \#\{\text{convex transitions}\}
+ \le \#\{\text{cuts}\}\le |A|.
+\]
+All inequalities are equalities. Thus each $a$ has exactly one convex transition and exactly one reflex corner, which is also a transition. Every cut ends at an edge of a convex transition, from its side, and precisely one cut serves each convex transition. In particular no cut ends on the containing triangle or on another cut. At each $a$, exactly two colors occur among its neighbors: the cyclic sequence changes color exactly twice. These are precisely $X(a)$ and $Y(a)$.
+
+Take the cut starting at some $a$. Let it end at a point $t$ in the interior of $bu$ on the side of the convex transition $ubv$ at $b\in A$ (the other choice of boundary edge is symmetric). We have $a\ne b$, since a cut from $a$ cannot meet an incident edge of $a$ at an interior point. Let $r,s$ be the two neighbors bounding the reflex corner at $a$.
+
+The two sides of the cut have boundary walks as illustrated in Figure~\ref{fig:cuts}. At the initial end of the cut they lead respectively to $r$ and $s$; these walks are uninterrupted because no cut ends on a reflex side. At the terminal end they lead respectively to $u$ and to $v$, the latter via $b$. There are no further contacts on the sides of that convex transition by the equality count. Hence each side of the cut joins a neighbor of $a$ to one of $u,v$ in the same piece. Lemma~\ref{pieces} shows that the two unordered color pairs coincide:
+\[
+ \{X(a),Y(a)\}=\{X(b),Y(b)\}.
+\]
+This contradicts the distinctness of the tree edges. The contradiction proves that $A=\varnothing$, and hence $D=P$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.81\linewidth]{figure-1.pdf}
+\caption{The equality case of the cut count. The dashed segment leaves the reflex corner at $a$ and ends at the edge $bu$ of the convex transition at $b$. The two boundary walks, indicated by offset colored traces, force the two transitions to have the same unordered pair of component colors. The drawing is schematic.}
+\label{fig:cuts}
+\end{figure}
+
+\section{Construction and the flip bound}
+
+The argument also yields a polynomial-time algorithm for Theorem~\ref{main}. Begin with any triangulation containing $F$. Compute $D$ by testing whether deletion of each vertex leaves a graph with a perfect matching; polynomial-time matching algorithms suffice. If $D=P$, stop. Otherwise form $A,C$, the rooted directed tree, and the protected spanning subgraph $H$ as above. The geometric argument proves that at least one of the visible pairs forbidden by Lemma~\ref{vis} exists in this $H$. Indeed, assuming absence of both types of pairs gives exactly the contradiction of the cut count, independent of maximality. Find such a pair by scanning all pairs of vertices and testing the corresponding segment against the edges of $H$. Add that segment. The matching modifications in Lemma~\ref{vis} show that every vertex formerly in $D$ remains exposable and that a new exposable vertex has been gained. Complete the graph to a triangulation without deleting edges and repeat. At most $n$ iterations are needed, each of polynomial cost in the standard model of geometric computation. The cuts serve only in the existence proof and need not be constructed by the algorithm.
+
+To prove Corollary~\ref{flips}, let $M,N$ be compatible plane odd matchings. By Theorem~\ref{main}, there is a common factor-critical plane graph containing both. The abstract graph result of Aichholzer et al. \cite[Remark~4 and Theorem~10]{Reconf} gives connectedness of the odd-matching flip graph of a factor-critical graph and an $O(n)$ flip bound between any reconfigurable pair. In the present case every intermediate matching belongs to the same plane graph. This proves the first assertion.
+
+For arbitrary plane odd matchings $M,N$, choose $p\in P$. Complete each matching separately to a factor-critical plane graph by Theorem~\ref{main} and choose in each completion an odd matching exposing $p$. By the first assertion, changing from $M$ and $N$ to these two matchings costs $O(n)$ flips each. Deleting $p$ leaves two plane perfect matchings on the same even-sized set $P\setminus\{p\}$. By the compatibility result of Aichholzer et al. \cite[Section~3, Theorem~4]{Compat}, they can be joined by a chain of $O(\log n)$ plane perfect matchings with consecutive matchings compatible. Reinsert $p$ as an unmatched vertex in each member of this chain. The first assertion replaces each compatibility step by $O(n)$ odd-matching flips, possibly moving the unmatched vertex during that replacement. Together with the two initial adjustments (reversing the second), this gives $O(n\log n)$ flips, as claimed.
+
+The linear lower bound in convex position \cite{Odd} shows that a logarithmic gap remains for the worst-case diameter over general-position point sets. This does not resolve the exact asymptotic order. The augmentation theorem avoids the need to find one fixed plane graph containing incompatible matchings; it is applied only to consecutive compatible pairs.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{Compat} O. Aichholzer, S. Bereg, A. Dumitrescu, A. Garc\'ia, C. Huemer, F. Hurtado, M. Kano, A. M\'arquez, D. Rappaport, S. Smorodinsky, D. Souvaine, J. Urrutia and D. R. Wood, \href{https://arxiv.org/abs/0709.3375}{Compatible geometric matchings}, Comput. Geom. \textbf{42} (2009), 617--626.
+\bibitem{Odd} O. Aichholzer, A. Br\"otzner, D. Perz and P. Schnider, \href{https://arxiv.org/abs/2410.06139}{Flips in odd matchings}, Comput. Geom. \textbf{129} (2025), 102184.
+\bibitem{Reconf} O. Aichholzer, S. Brenner, J. Dorfer, H. Hoang, D. Perz, C. Rieck and F. Verciani, \href{https://arxiv.org/abs/2508.18457}{Flipping odd matchings in geometric and combinatorial settings}, Graph Drawing and Network Visualization (GD 2025), LIPIcs \textbf{357} (2025), article 12.
+\bibitem{HT} M. Hoffmann and C. D. T\'oth, \href{https://people.inf.ethz.ch/hoffmann/pub/pre/ht-sevgh-03.pdf}{Segment endpoint visibility graphs are Hamiltonian}, Comput. Geom. \textbf{26} (2003), 47--68.
+\bibitem{Cheriyan} J. Cheriyan, \href{https://web.eecs.umich.edu/~pettie/matching/Cheriyan-matrix-mult-algs-for-Edmonds-Galai-decomp.pdf}{Randomized $\widetilde O(M(|V|))$ algorithms for problems in matching theory}, SIAM J. Comput. \textbf{26} (1997), 1635--1655.
+\end{thebibliography}
+\end{document}

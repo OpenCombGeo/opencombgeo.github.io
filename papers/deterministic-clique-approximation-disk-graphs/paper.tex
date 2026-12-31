@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Deterministic Clique Approximation in Disk and Three-Dimensional Unit-Ball Graphs}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We obtain deterministic approximation schemes for maximum clique in intersection graphs of arbitrary planar disks and congruent three-dimensional balls. For relative error $\varepsilon$, the running time for unweighted disk graphs is $2^{O(\varepsilon^{-2}\log(2/\varepsilon))}\widetilde O(n^2)$; for unit-ball graphs in three dimensions the same parameter dependence holds with a factor $\widetilde O(n+m)$, also for rational vertex weights with an additional input-reading term. No geometric representation is required. For arbitrary nonnegative rational weights on disk graphs the running time is $2^{O(\varepsilon^{-2}\log(2/\varepsilon))}L^{O(1)}$, where $L$ is the encoding length. The main structural ingredient is a logarithmic rounding bound for the fractional odd-cycle transversal problem in graphs with bounded induced odd-cycle packing number. Together with a stationary expander walk it yields a deterministic additive approximation for maximum-weight independent set in these graphs without a restriction on VC dimension. A separate kernel argument gives a nearly quadratic implementation of an additive scheme in the unweighted case.
+\end{abstract}
+
+\section{Introduction}
+
+We consider finite simple graphs with $n$ vertices and $m$ edges. We write $L$ for the input encoding length; numerical inputs to the algorithms are rational. Empty graphs are handled directly. A disk graph is an intersection graph of closed disks in the plane; a three-dimensional unit-ball graph is an intersection graph of closed balls of radius one in $\mathbb R^3$. Distinct vertices may have identical representing objects. The geometric representation is not assumed to be available. The maximum clique problem on unrestricted disk graphs has long had an unresolved exact polynomial-time complexity. For approximation, the complements have a useful restriction on their odd cycles.
+
+\begin{definition}
+Write $N_G(v)$ and $N_G[v]$ for the open and closed neighborhoods of $v$. Let $\operatorname{iocp}(G)$ be the largest number of odd cycles with pairwise disjoint vertex sets and no edges between different cycles. It is equivalent to require that the cycles be induced, since a chord of an odd cycle splits off a shorter odd cycle. For nonnegative rational vertex weights $w$, let $\alpha_w(G)$ and $\omega_w(G)$ be the maximum weights of an independent set and a clique, respectively; subscripts are omitted in the unit-weight case. An efficient polynomial-time approximation scheme (EPTAS) returns a solution of weight at least $(1-\varepsilon)$ times the maximum in time $f(\varepsilon)L^{O(1)}$, with the polynomial exponent independent of $\varepsilon$.
+\end{definition}
+
+Bonamy et al. \cite[Theorems 1.1--1.2]{Bonamy} show that the complements of disk graphs and three-dimensional unit-ball graphs have induced odd-cycle packing number at most one (crediting Bonnet et al. for disks). Their randomized approximation scheme relies also on VC dimension and a lower bound on independence number. In the first item of Problem 2 they ask whether bounded VC dimension can be dispensed with when the independence number is linear. They explicitly credit Dvo\v r\'ak and Pek\'arek \cite{DP} with a positive randomized solution, while leaving the matching nearly quadratic running time open. The latter authors use a quadratic odd-girth threshold and obtain a randomized additive approximation with a polynomial exponent depending on the packing bound.
+
+Das, Das and Islam \cite[Theorems 1--3 and Section 7]{Das} recently obtained deterministic schemes including weighted maximum clique on these two geometric classes, with dependence $2^{O(\varepsilon^{-3}\log(2/\varepsilon))}$ and polynomial input dependence. Their high-degree branching via symmetric-difference representatives and low-degree peeling are important starting points for our arguments. By contrast, Gao et al. \cite{Gao} obtain randomized near-linear expected-time approximation for planar unit disks and for disks with a fixed number of distinct radii when the geometric input is supplied. Our input and scope are different: no restriction on the number of radii, and no use of geometric coordinates.
+
+The cycle rounding developed below is related to the minor-exclusion approach in the OpenCombGeo note \cite{OCG}, but the induced-packing hypothesis is different: complete graphs on at least three vertices have induced odd-cycle packing number one, and disjoint triangles have arbitrarily large packing number even in a planar graph. We study its algorithmic consequences rather than claiming a new spatial diameter-graph rate.
+
+\section{Main results}
+
+All logarithms in asymptotic bounds may be taken to base two. A tilde on $O$ hides a fixed power of $\log(2n)$; parameter parsing and sequential reading of binary weights are charged separately. Matrix operations and adjacency-list access use a bit-cost random-access model.
+
+\begin{theorem}\label{main}
+Given a disk graph or a three-dimensional unit-ball graph, promised to belong to the indicated class, and $0<\varepsilon<1$, one can deterministically find a clique of weight at least $(1-\varepsilon)\omega_w$.
+\begin{enumerate}
+\item For either class with arbitrary nonnegative rational weights the time is $2^{O(\varepsilon^{-2}\log(2/\varepsilon))}L^{O(1)}$.
+\item For unweighted disk graphs the time is $2^{O(\varepsilon^{-2}\log(2/\varepsilon))}\widetilde O(n^2)$.
+\item For three-dimensional unit-ball graphs with adjacency-list input the time is $2^{O(\varepsilon^{-2}\log(2/\varepsilon))}\widetilde O(n+m)+\widetilde O(L_w)$, including rational weights of total encoding length $L_w$. With matrix input replace $n+m$ by $n^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{th:abstract}
+Fix an integer $k\ge 1$. For any graph $H$ with $\operatorname{iocp}(H)\le k$, and any $0<\tau<1$, a deterministic algorithm returns an independent set of weight at least $\alpha_w(H)-\tau w(V(H))$ in time $2^{O_k(\tau^{-2}\log(2/\tau))}L^{O(1)}$. In the unweighted case a different algorithm achieves the same additive guarantee in time $2^{O_k(\tau^{-5/2}\log^2(2/\tau))}\widetilde O(n^2)$.
+\end{theorem}
+
+In particular the latter bound gives the nearly quadratic deterministic EPTAS when $\alpha(H)\ge\beta n$ for fixed $\beta>0$, answering the speed follow-up to the first item of Problem 2 of \cite{Bonamy}. Neither statement requires bounded VC dimension. The additive guarantee does not by itself give a multiplicative scheme when the optimum has sublinear size.
+
+\section{Fractional odd-cycle transversals}
+
+\begin{definition}
+A fractional odd-cycle transversal is a nonnegative vector $x$ on the vertices such that $\sum_{v\in C}x_v\ge 1$ on every odd cycle $C$. An odd-cycle transversal is a vertex set $D$ such that $G-D$ is bipartite.
+\end{definition}
+Put $h=\lceil\log_2(2k+1)\rceil$ and $A=64h$.
+
+\begin{theorem}\label{round}
+Given a fractional odd-cycle transversal $x$ in a graph of induced odd-cycle packing number at most $k$, there is a distribution on odd-cycle transversals $D$ satisfying $\Pr(v\in D)\le A x_v$ for each vertex $v$. Moreover for rational $x$ and nonnegative rational weights one can deterministically find such a transversal of weight at most $A\sum_v w_v x_v$ in polynomial time.
+\end{theorem}
+
+\begin{proof}
+Delete all vertices with $x_v\ge1/64$. On the remaining edges give $uv$ length $(x_u+x_v)/2$. The length of a simple cycle equals its fractional cost. At the start of each round let $C$ be a shortest odd cycle in the residual graph, with length $\ell\ge1$. Stop if there is none. Choose $c_1$ on $C$ and $c_2$ as the first vertex at or past arc length $\ell/2$ from $c_1$ in a fixed orientation. Every cycle vertex is at arc distance at most $\ell/4+1/64$ from one of the centers.
+
+For each center, in turn, use its shortest-path distance $d(v)$ in the graph at the start of the round. Choose a radius $R\in[\ell/3,5\ell/12]$ independently with density proportional to $\exp(-\lambda(R-\ell/3))$, where $\lambda=12\ln(2k+1)/\ell$. Among unprocessed vertices capture those with $d(v)+x_v/2<R$, delete those with $d(v)-x_v/2\le R\le d(v)+x_v/2$, and leave the rest. Unreachable vertices remain. Figure~\ref{fig:cuts} illustrates the two tests.
+
+The captured vertices induce a bipartite graph. Indeed fix a shortest-path tree rooted at the center, assigning each vertex the parity of its tree path. An edge between two captured vertices of equal parity would give an odd closed walk of length at most
+\[
+ d(u)+d(v)+(x_u+x_v)/2<2R<\ell.
+\]
+Cutting an odd closed walk at repeated vertices gives an odd simple cycle no longer than the walk, a contradiction. This parity coloring uses the original tree paths, which need not lie entirely in the captured part. There is no edge from a captured vertex to a vertex left unprocessed, since on an edge $uv$ one has $d(v)-x_v/2\le d(u)+x_u/2$. Thus captured sets can be set aside independently. Every vertex of $N[C]$ is processed by the end of the round: for one center its distance plus half its vertex cost is at most $\ell/4+3/64<\ell/3$. The residual induced packing number drops by at least one, so at most $k$ rounds and $2k$ tests occur.
+
+Write $s$ for the lower endpoint of the boundary interval of an eligible vertex, clipped to the support of $R$. If this interval is nonempty, its probability is at most its width $x_v$ times the density at $s$. That density equals
+\[
+ \lambda\left(\Pr(R\ge s)+\frac1{2k}\right).
+\]
+The tail is the probability of processing the vertex in this test, up to a probability-zero endpoint. If the interval is empty the deletion probability is zero. Conditioning on the past, then summing over the tests, bounds the deletion probability by $24\ln(2k+1)x_v$: the first-processing events are disjoint and the additive charge occurs at most $2k$ times. Initially deleted heavy vertices also satisfy the stated bound.
+
+The deterministic algorithm minimizes in each test
+\[
+ w(\text{deleted})-12h\sum_{v\,\text{processed}}w_v x_v.
+\]
+Its expectation is at most $12h/(2k)$ times the fractional weighted cost of eligible vertices. Since the partitions of vertices are constant on open cells between interval endpoints, it suffices to test a rational point in each such cell within the support. Sum the inequalities over at most $2k$ tests; each vertex is processed once at most. Adding the heavy vertices proves the bound.
+
+For completeness, a shortest odd cycle with rational edge lengths, including zero lengths, can be found by taking an actual shortest-path tree from each root and testing inconsistent edges (equal parities of the two tree routes). A tree path pair and the inconsistent edge reduce, by deleting their common stem, to an odd fundamental cycle of no larger length. For a root on a shortest odd cycle some edge of that cycle must be inconsistent; the two arcs of the cycle with the edge removed show that the sum of the two tree distances plus the edge length is at most the cycle length. Thus the procedure finds a minimizer. All rational numbers used by the deterministic rounding have polynomial bit length.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.83\linewidth]{figure-1.pdf}
+\caption{A schematic round on a shortest odd cycle. The centers are approximately antipodal in its length metric. Each radius test separates a captured part from the unprocessed vertices by deleting a boundary. Every vertex on or adjacent to the cycle has been processed by the end of the two tests. Distances are measured in the graph at the beginning of the round.}
+\label{fig:cuts}
+\end{figure}
+
+For odd girth $g$ take $x_v=1/g$. The bound gives $\alpha_w\ge(1-A/g)w(V)/2$; a bipartite maximum-weight independent set after deletion has weight at least $\alpha_w-Aw(V)/g$. If $p=A/g<1$, it also has weight at least $(1-p)w(V)/2$, hence at least $(1-p)\alpha_w/(1+p)$. This improves the quadratic girth cutoff in \cite{DP}. The rounding is logarithmically sharp in the parameter on general graphs. Indeed in $G(n,64/n)$ the expected number of cycles of length less than $g=\lfloor\log n/(3\log 64)\rfloor$ is $O(n^{1/3})$, while the expected number of independent sets of cardinality $\lceil n/4\rceil$ is exponentially small, by the bound $2^n(1-64/n)^{\binom{\lceil n/4\rceil}{2}}$. Thus there exist graphs from which $o(n)$ vertices may be removed to obtain odd girth at least $g$ and independence number at most $n/4$. Bipartization then needs at least $n/2-o(n)$ deletions while $\sum x_v\le n/g$. This gives an integrality gap $\Omega(\log n)$, hence $\Omega(\log(k+1))$ along a sequence with unbounded induced packing numbers (unboundedness follows from Theorem~\ref{round}). For fixed $k\ge1$, odd cycles of growing length show the order $1/g$ of the independence deficit is sharp. These are not hardness claims or lower bounds restricted to geometric graph classes.
+
+Theorem~\ref{round} differs from Bock et al. \cite[Theorem 14]{Bock}, whose logarithmic bound concerns cardinality in terms of a lower bound on odd-cycle weight relative to total weight.
+
+\section{A deterministic additive scheme}
+
+Normalize a measure $\mu$ on the vertices to total mass at most one. For a subgraph $H$, write $d_H(v)=\mu(N_H(v))$.
+
+\begin{lemma}\label{degree}
+For rational $0<\rho,\zeta<1$, one can deterministically find an independent set $J$ in $H$, of packing number at most $k$, satisfying, for every independent set $I$ in $H$,
+\[
+ \mu(J)\ge\mu(I)-\rho-\zeta-
+ \frac{Ak}{\rho}\sum_{v\in I}\mu(v)d_H(v).
+\]
+The time is polynomial in the encoding length and $1/\zeta$ for fixed $k$.
+\end{lemma}
+\begin{proof}
+Freeze $x_v=kd_H(v)/\rho$. While an odd cycle has fractional cost less than one, delete its closed neighborhood in the current graph. A shortest-cost odd cycle is found as above. The closed neighborhood is the union of the open neighborhoods of its cycle vertices, so each step removes mass less than $\rho/k$. There are at most $k$ steps by induced packing. The restriction of $x$ to the remaining graph $F$ is feasible.
+
+We construct a polynomial list of transversals $D_t$ of $F$ such that every vertex occurs with frequency at most $Ax_v+\zeta$. Only vertices with $Ax_v<1$ need control. Initialize their auxiliary weights $z_v=1$, and all other auxiliary weights to zero. At each step use Theorem~\ref{round} with weights $z$ to obtain $D_t$, put $b_{tv}=1_{v\in D_t}-Ax_v$ on constrained vertices, and multiply their weights by $1+\eta b_{tv}$, where $\eta=\zeta/2$. Total auxiliary weight never increases. Since $|b_{tv}|\le1$ and $\ln(1+u)\ge u-u^2$ for $|u|\le1/2$, after $T=\lceil\lceil\log_2(2+n)\rceil/\eta^2\rceil$ iterations,
+\[
+ \eta\sum_t b_{tv}\le\ln(\max(1,n))+T\eta^2.
+\]
+Dividing by $T\eta$ proves the frequency bound. All factors are rational and their products have bit length polynomial in $T$ and the input length. When no vertex is constrained use the single transversal $V(F)$.
+
+Return the heaviest independent set obtained by solving the bipartite maximum-weight independent-set problem on every $F-D_t$ (by a minimum cut). For any $I$ the average loss on $I\cap V(F)$ is at most $\sum_{v\in I\cap V(F)}\mu(v)(Ax_v+\zeta)$. Together with the initial peeling loss this gives the lemma; the chosen optimum over outputs does not depend on $I$.
+\end{proof}
+
+We prove the first part of Theorem~\ref{th:abstract}. Assume positive total weight and normalize it to one. Round the weights to multiples of $1/N$, where $N$ is the smallest square integer at least $8n/\tau$. Use floors and distribute the missing units to distinct vertices, obtaining $\mu$ with error at most $n/N\le\tau/8$ on any subset. Partition an abstract sample space of $N$ points into fibers of the vertices of these sizes.
+
+Use an explicit stationary symmetric lazy walk $P$ on the sample space with nonnegative spectrum and $\|P-J_0\|\le\lambda$ in uniform $L^2$, where $J_0$ is projection onto constants. Such a walk is obtained by powering the following constant-degree walk on pairs modulo $\sqrt N$: take the eight moves consisting of unit translations in each signed coordinate direction and the shears $(x\pm y,y),(x,y\pm x)$, and eight identity choices. The underlying graphs are expanders by the Gabber--Galil construction; see Lee \cite[Theorem 1.2]{Lee}. Constant degree ensures that passing from the simple support to the labeled multigraph preserves a uniform gap, by comparison of Dirichlet forms. Half-laziness makes the spectrum nonnegative. A power of $O(\log(1/\lambda))$ steps suffices. There is no need to specify a numerical gap: test powers in succession by exact rational positive-semidefiniteness of $\lambda\mathrm{Id}-(P-J_0)$. Symmetric elimination uses rational Schur complements, whose entries are ratios of minors; zero diagonals require zero rows for positive semidefiniteness. Denominators of the transition entries have bit length linear in the power. The test therefore costs polynomial bit time in $N$ and the power.
+
+Set
+\[
+ \rho=\zeta=\tau/4,\qquad \theta=\tau^2/(32Ak),\qquad
+ m_0=1+\lceil2/\theta\rceil,\qquad \lambda=\tau/(100m_0).
+\]
+Enumerate all stationary walk trajectories with $m_0$ recorded positions (all starts and all words in the sixteen microscopic moves). For each, delete the open neighborhoods of the sampled vertices, leaving $H$, and apply Lemma~\ref{degree}. Return the best set by $\mu$.
+
+To analyze the algorithm fix an independent set $I$ maximizing $\mu$, with mass $a$. If $a<\tau/4$ every output suffices. Otherwise condition on all recorded positions lying in the fibers of $I$. If $D_S$ denotes coordinate projection onto any subset $S$ of the sample space, the probability of containment there is
+\[
+ \langle1_S,(D_S P D_S)^{m_0-1}1_S\rangle.
+\]
+For $S=I$ (identifying the set with its fibers) Jensen's inequality for the spectral measure of $1_I/\sqrt a$, and $P-J_0\succeq0$, bound this probability below by $a^{m_0}$. For a vertex $y$, let $r_y=\mu(N(y)\cap I)$. The operator norm of $D_{I\setminus N(y)}P D_{I\setminus N(y)}$ is at most $a-r_y+\lambda$, by splitting off $J_0$. Thus conditional survival of $y$ has probability at most
+\[
+ (1-r_y/a+\lambda/a)^{m_0-1}
+ \le 2\exp(-(m_0-1)r_y/a).
+\]
+All of $I$ survives. Its residual degree sum therefore has conditional mean at most
+\[
+ \sum_y 2\mu(y)r_y e^{-(m_0-1)r_y/a}
+ \le \frac{2a}{e(m_0-1)}\le\theta.
+\]
+There is an enumerated trajectory with this degree sum at most $\theta$. Lemma~\ref{degree} gives a loss at most $\rho+\zeta+Ak\theta/\rho=5\tau/8$. The two rounding losses are at most $\tau/4$ in total, so the claimed guarantee follows. For fixed $k$ the number of microscopic moves per word is $O_k(\tau^{-2}\log(2/\tau))$; there are $N$ starts and polynomial work per trajectory. This proves the first assertion. In particular neither VC dimension nor a geometric representation enters the proof.
+
+\section{Nearly quadratic additive approximation}
+
+The preceding algorithm improves the dependence on accuracy but does not give a nearly quadratic polynomial factor. We give a separate implementation, first for unit weights. All degrees and thresholds refer to the current induced graph but are scaled by the original order $n$. Take dyadic $\tau$ (rounding down within a factor two), and put
+\[
+ g=\lceil1024k/\tau\rceil,\qquad \delta=\tau/(16kg).
+\]
+
+\begin{lemma}\label{leaf}
+If every degree in an induced subgraph is less than $\delta n$, an independent set within $\tau n/2$ of its maximum cardinality can be found in $O_{k,\tau}(n^2\log(2n))$ bit operations up to fixed polylogarithmic factors.
+\end{lemma}
+\begin{proof}
+Find an odd cycle by breadth-first search, or finish if the graph is bipartite. For a cycle of length $l<g$, delete its closed neighborhood, costing at most $g\delta n$. For $l\ge g$, choose approximately antipodal vertices on the cycle, with arc separation $\lfloor l/2\rfloor$. Inspect the balls of graph radius $\lfloor5l/12\rfloor$ at both centers. A nonbipartite ball gives by a breadth-first tree and a parity-conflicting edge an odd cycle of length at most $2\lfloor5l/12\rfloor+1\le 9l/10$. In that case restart with this shorter cycle without changing the graph. Otherwise choose a minimum-cardinality layer at each center among the integer radii from $\lceil l/3\rceil$ to $\lfloor5l/12\rfloor$. At least $l/16$ layers are available, so each costs at most $16n/l$. Delete their boundaries. Set aside the open interior of the first ball, minus the deletions, and the open interior of the second ball outside the first closed ball, minus the deletions. The metric for both layers was computed before either deletion. The interiors are bipartite and anticomplete to one another and to the outside of both closed balls. Every vertex of the closed neighborhood of the cycle is processed because its distance to at least one center is at most $l/4+2<l/3$. Continue on the outside. In either kind of graph-changing step the induced packing bound decreases by one. The total deletion cost is at most $k(g\delta+32/g)n<\tau n/4$. The shortening can occur only $O(\log(2n))$ times per graph change.
+
+On the retained bipartite graph run shortest augmenting-path blocking phases of Hopcroft--Karp \cite{HK} until no augmenting path of length at most $2t+1$ remains, with $t=\lceil4/\tau\rceil$, or maximum matching is reached. Each phase costs $O(n^2)$ and increases the shortest augmenting-path length. For a matching with this property, let $u$ count unmatched left vertices, let $A_j$ be the left vertices reachable from them by alternating paths of length at most $2j$, and put $B_j=N(A_j)$ on the right. Every member of $B_j$ for $j\le t$ is matched, and $|A_{j+1}|=u+|B_j|$. (Following a matching edge from an already reached matched left vertex would only return to a reached right vertex.) For some $0\le j<t$ the increment $|A_{j+1}|-|A_j|$ is at most $n/t$. The cover consisting of the left vertices outside $A_j$ and the vertices of $B_j$ has size at most the matching size plus $n/t$. Its complement is an independent set within $\tau n/4$ of the bipartite optimum. Combining losses proves the result.
+\end{proof}
+
+At a branching node $F$ let $H$ consist of vertices of degree at least $\delta n$. Always try solving $F-H$ with Lemma~\ref{leaf}. If an optimum $I$ in $F$ contains fewer than $\tau n/4$ vertices of $H$, this candidate has loss at most $3\tau n/4$. Otherwise we seek a short list containing a vertex $v\in H$ for which $|N_F(v)\cap I|\le s\deg_F(v)$, where $s=\tau/8$. Recurse on $F-N_F[v]$ for every list entry and add that entry to its recursive output. The witness branch loses at most $|N_F(v)\cap I|$ relative to its comparison optimum, since one may replace the neighbors in $I$ by $v$ and retain all other members. The sum of witness charges along one path is at most $sn$ because the removed neighborhoods are disjoint. The depth is at most $1/\delta$. A suitable list at every node therefore proves the approximation guarantee. We give two constructions.
+
+\subsection{The list without a dimension bound}
+
+Use $\mathbb R^n$ with inner product $\langle f,g\rangle=n^{-1}\sum_j f_jg_j$. Define
+\[
+ a_v=\frac{n}{\deg_F(v)}1_{N_F(v)},\qquad
+ z_v=\langle a_v,1_I\rangle.
+\]
+Here $0\le z_v\le1$ and $\|a_v\|\le\delta^{-1/2}$. Let $T_d$ be the degree-$d$ Chebyshev polynomial of the first kind and take $d$ an integer between $\ln(64/\tau)/\sqrt{s}$ and twice that quantity plus two, using rational upper estimates for the logarithm and square root. Put
+\[
+ P(z)=
+ \left(\frac{T_d((1+s-2z)/(1-s))}
+ {T_d((1+s)/(1-s))}\right)^2=\sum_{j=0}^{2d}c_jz^j.
+\]
+The polynomial satisfies $P(0)=1$, $0\le P\le1$ on $[0,1]$, and $P\le\tau/16$ on $[s,1]$. Indeed the numerator is at most one in absolute value there, while $\operatorname{arcosh}((1+s)/(1-s))=2\operatorname{artanh}\sqrt{s}\ge2\sqrt{s}$, and $T_d(\cosh t)=\cosh(dt)$. On the remaining interval monotonicity on $[1,\infty)$ suffices. The sum of absolute coefficients of the affine argument is less than four, so the recurrence for $T_d$ and the denominator at least one give $\sum_j|c_j|\le9^{2d}$.
+
+Use the finite Hilbert-space features and test vector
+\[
+ \phi_v=\bigoplus_{j=0}^{2d} a_v^{\otimes j},\qquad
+ \psi_I=\bigoplus_{j=0}^{2d} c_j1_I^{\otimes j}.
+\]
+Their norms are at most $B_f=(2d+1)\delta^{-d}$ and $B_t=9^{2d}$, respectively. Their inner product evaluates $P(z_v)$. If $|H\cap I|\ge\tau n/4$, its mean over the uniform distribution on $H$ is at least $\tau/4$. Consequently any empirical mean of features within $\tau/(16B_t)$ of the true mean gives a list with a witness, since otherwise its test mean would be at most $\tau/16$.
+
+Here is a deterministic implementation with quadratic input dependence. For a finite distribution on features with mean $M$, choose successive features minimizing the squared norm of the previous centered sum plus $\phi_v-M$. Averaging over the distribution shows that the squared norm increases at most $B_f^2$ per step. Hence a mean of $q$ selected features approximates $M$ to norm $B_f/\sqrt q$. This elementary mean-compression argument is related to kernel herding \cite{Herd}.
+
+Use a balanced binary tree of the vertices of $H$. Write $b=\lceil\log_2(2n)\rceil$, $q_0=\lceil(32B_f B_t/\tau)^2\rceil$, $q_1=b^2q_0$ (round norm bounds upward rationally when needed). Each leaf contains its row. At each internal node combine the empirical distributions of the children with weights proportional to the original leaf counts and recompress to $q_1$ entries. Error from the exact subtree mean is at most its height times $B_f/\sqrt{q_1}$ by convexity. Recompress the root to $q_0$ entries, giving total error at most $\tau/(16B_t)$. This last compression keeps the list size independent of $n$.
+
+No tensors or real coefficients need be formed. The Gram kernel is
+\[
+ \langle\phi_v,\phi_u\rangle
+ =\sum_{j=0}^{2d}
+ \left(\frac{n|N_F(v)\cap N_F(u)|}
+ {\deg_F(v)\deg_F(u)}\right)^j .
+\]
+At each tree node there are at most $2q_1$ participating rows, padding singleton lists by repetitions if needed. Each pairwise kernel is computed by one length-$n$ scan and integer powers. Greedy choice uses $O(q_1^3)$ rational arithmetic operations by score updates, dropping the term independent of the candidate. A common denominator for the kernels divides the product of participating degrees, each raised to $2d$ and including multiplicities. Mixture weights introduce factors of at most $nq_1$; at every node the empirical distribution is fresh. Thus the bit lengths are polynomial in $q_1,d,\log(2n)$, rather than growing exponentially in the tree depth. Per recursion node the work is $n^2$ times a polynomial in $q_1,d,\log(2n)$. The logarithm of $q_0$ is $O_k(\tau^{-1/2}\log^2(2/\tau))$, and the depth is $O_k(\tau^{-2})$. This proves the second assertion of Theorem~\ref{th:abstract}, with fixed polynomial log factors outside the parameter exponent.
+
+\subsection{The list with bounded VC dimension}
+
+For a family of subsets, its VC dimension is the largest cardinality of a ground subset on which its traces realize every subset. For a graph we use the family of open neighborhoods. Assume this dimension is bounded by a fixed $p$. As in \cite{Das}, use greedy symmetric-difference representatives at distance $\eta n$ with $\eta=\tau\delta/8$ among high-degree vertices. The number of representatives is polynomial in $1/\eta$ for fixed $p$, by the VC packing theorem. Alternatively this follows with an extra power of $\log(1/\eta)$ by sampling $O(\eta^{-1}\log M)$ coordinates to distinguish all pairs in a separated family of size $M$, and applying Sauer's lemma to its distinct traces. The inequality $M\le O_p((\eta^{-1}\log(2M))^p)$ bounds $M$ by a polynomial in $1/\eta$. Greedy construction costs parameter times $n^2$ using comparisons only to retained representatives. If $I$ contains a high-degree vertex, its representative has at most $\eta n$ neighbors in $I$, which is at most $s\deg_F(v)$ for the representative. Otherwise use the leaf. The resulting time is
+\[
+ 2^{O_{k,p}(\tau^{-2}\log(2/\tau))}\widetilde O(n^2).
+\]
+This uses the prior VC branching method with a faster low-degree leaf.
+
+\subsection{Rational weights in the fast additive algorithms}
+
+The unweighted fast bounds extend by a controlled blow-up. If the total weight is zero the empty set suffices. For positive fractions $p_i/q_i$ let $e_i$ be the difference of the two bit lengths, and $E=\max_i e_i$. Then $\max w\ge2^{E-1}$. With $t=\lceil\log_2(512n/\tau)\rceil$, discard those with $e_i<E-t$. For the others truncate numerator and denominator to leading $t$ bits, storing their powers of two separately, and floor the resulting ratio in units of $2^{E-t}$. The relative truncation error per operand is at most $2^{1-t}$, and $w_i<2^{e_i+1}$. Hence each absolute error is at most $10\cdot2^{E-t}$, and total error at most $\tau\max w/16$. The resulting weights, in the chosen common unit, have $O(t)$ bits. A scan of the binary input and elementary operations on these short integers suffice.
+
+Normalized mass changes by at most $\tau/8$ on any subset. Round these probabilities again to equal tickets with denominator $N=\lceil8n/\tau\rceil$, floors followed by assigning missing units, incurring further error at most $\tau/8$. Replace each vertex by independent false twins, one per ticket, joining pairs of fibers completely along original edges. Odd cycles project to odd closed walks. Anticomplete odd cycles cannot project to intersecting vertex sets: the neighbor of a common projected vertex on one cycle would be adjacent to the other cycle. Thus induced packing does not increase, by extracting an odd simple cycle from each odd closed walk. Open-neighborhood VC dimension cannot increase either: two twins cannot belong to a shattered set, and for a set of distinct fibers the available traces come from original vertices. An independent set projects to an independent set, and the optimum in the blow-up is exactly $N$ times the optimum ticket weight. Apply the unweighted algorithm at tolerance $\tau/2$, and project. The two set comparison errors and algorithm loss total at most $\tau$. The blow-up has order $O(n/\tau)$ and can be constructed within the same parameter-dependent quadratic bound. The weight preprocessing adds $\widetilde O(L_w)$ to the cost for fixed parameters. For multiple calls on subgraphs we may trim weights once globally, using the outer multiplicative accuracy parameter in place of $\tau$, then use only ticket rounding locally. Comparisons among candidate outputs use the short integer weights; the global trimming error is at most $\varepsilon\max w/16\le\varepsilon\omega_w/16$, so two such errors and an $\varepsilon/2$ relative loss for trimmed weights suffice.
+
+\section{Geometric applications}
+
+By \cite{Bonamy} the complements in question have packing number at most one and bounded neighborhood VC dimension. More explicitly, closed-neighborhood traces of disks have VC dimension at most four by \cite[Theorem 2.1]{Aronov}; taking their complements gives the open-neighborhood traces in the complementary graph. For three-dimensional balls we use the constant VC bound in \cite{Bonamy,Das}. We use the neighborhood reductions of \cite[Section 4 and Section 7]{Das}: every nonempty induced disk graph has a vertex whose open neighborhood has no independent seven-set, found by exhaustive testing (a smallest-radius disk has this property). Its closed neighborhood has independence number at most six. The inequality $\chi(G)\le6\omega(G)$ for disk graphs yields $|B|\le36\omega(B)$ in this closed neighborhood $B$. The same inequality $w(B)\le36\omega_w(B)$ for rational weights follows by multiplying weights to integers and replacing disks by identical copies, which preserves the independence bound; this enlargement is only an existence argument, not an algorithm. In three-dimensional unit-ball graphs any closed neighborhood is covered by at most thirty cliques \cite[Proposition 11]{Das}, giving the corresponding weighted inequality.
+
+Iteratively select such a vertex, approximate maximum clique in its closed neighborhood in the current graph, and then remove that vertex. At the first removed member of a fixed maximum-weight clique, the clique lies inside the selected neighborhood. Apply the first part of Theorem~\ref{th:abstract} to its complement at tolerance $\varepsilon/36$ and return the heaviest resulting clique. The neighborhood tests and iteration cost polynomial time. This proves part 1 of Theorem~\ref{main}. We now improve the polynomial factor using two different geometric observations.
+
+\subsection{Arbitrary planar disks, unweighted}
+
+Let $d$ be the maximum minimum closed degree over nonempty induced subgraphs. It is found by minimum-degree peeling: the maximum removal closed degree equals $d$, since the first member removed from any witnessing subgraph has at least its minimum degree there. The local neighborhood bound gives
+\[
+ \omega(G)\le d\le36\omega(G).
+\]
+Partition the peeling into parallel phases, at each phase removing all vertices of current closed degree at most $4d$. At least half the residual vertices go at every phase, by orienting edges along a minimum-degree peeling order to see that average closed degree is at most $2d$. Thus there are $O(\log(2n))$ phases.
+
+In one phase consider the rows given by the current closed neighborhoods of all vertices to be removed. Each row has at most $4d$ entries. Greedily retain a maximal list separated by symmetric difference greater than $\gamma d$, with $\gamma=\varepsilon/72$. We claim that its size is
+\[
+ O\big((n/d)(\log(2n)/\gamma)^4\big).
+\]
+For the proof sample $M=\lceil10n\log(2n)/(\gamma d)\rceil$ uniform columns independently (use the original $n$ columns and regard rows as empty on previously removed vertices). A union bound gives failure probability at most $n^2\exp(-M\gamma d/n)<1/4$ for distinguishing every pair of retained rows, while Chernoff's bound shows simultaneous sampled size at most $200\log(2n)/\gamma$ for each row, with probability tending to one and in particular with failure probability less than $1/4$. Repeated sampled columns can be collapsed, and columns from removed vertices discarded. By Aronov, Donakonda, Ezra and Pinchasi \cite[Theorem 1.1]{Aronov}, the number of distinct nonempty traces of size at most $r$ in a hypergraph of intersections of pseudo-disks on $M$ sites is $O(Mr^3)$; add one for the empty trace. Closed neighborhood traces are precisely intersection traces, including self-incidence. Finite degeneracies can also be handled by enlarging all disks by a sufficiently small amount and perturbing them while preserving every incidence strictly. This proves the list bound without computing a sample or needing a representation.
+
+Sorted-row comparisons cost $O(d)$, so greedy construction costs $O(n^2(\log(2n)/\gamma)^4)$ per phase. On each representative row $B$ solve the complemented graph by the bounded-VC fast additive algorithm at tolerance $\varepsilon/288$. Extracting and solving these subgraphs costs parameter times $\widetilde O(\sum_B |B|^2)$ per phase; the list estimate bounds the sum by $O(nd(\log(2n)/\gamma)^4)$. At the first phase meeting a maximum clique $K$, the closed neighborhood of a removed member contains $K$. Its representative misses at most $\gamma d$ members. The additive approximation within this representative costs at most $4d\varepsilon/288$. The combined loss is at most $\varepsilon d/36\le\varepsilon\omega(G)$. Return the best clique over the phases. This proves part 2. Arbitrary binary weights are not covered by this nearly quadratic phase argument, since bounded neighborhood weight need not bound cardinality.
+
+\subsection{Three-dimensional unit balls}
+
+Select greedily a maximal independent set of centers in the intersection graph (these are graph vertices, not coordinates). Every clique is contained in the graph-radius-two neighborhood $B$ of some selected vertex: any one member is at distance at most one from a selected vertex, and every other member is adjacent to it. In a unit-radius realization, Euclidean centers of $B$ lie in a side-eight cube, partitionable into $512$ disjoint cells of side one (choose half-open cells with outer faces included). Every cell induces a clique, since $\sqrt3<2$. Thus $w(B)\le512\omega_w(B)$. Further, each vertex belongs to at most $512$ such neighborhoods, because the corresponding selected centers form an independent set in its own side-eight cube.
+
+The sum of squared neighborhood sizes is bounded using the cell occupancies $b_i$:
+\[
+ |B|^2\le512\sum_i b_i^2\le512\sum_{v\in B}|N_G[v]|.
+\]
+Summing yields $\sum_B|B|^2\le512^2(n+2m)$. All balls can be obtained by scanning adjacency lists with timestamps (rather than clearing a length-$n$ array for each center). Induced adjacency matrices can be constructed by scanning the lists of members and initializing local matrices; the membership bound controls this work by $O(n+m)$ plus the squared-size sum. Globally trim weights as above, and locally round to tickets and use the bounded-VC fast algorithm on each complement at tolerance $\varepsilon/1024$ for the trimmed weights. The local relative loss is at most $\varepsilon/2$, and the global comparison and trimming losses preserve the required approximation. Sum the local quadratic bounds with the preceding estimate. No cell partition or realizing coordinates are needed by the algorithm. This finishes part 3 and the proof of Theorem~\ref{main}.
+
+\section{Conclusion}
+
+Induced odd-cycle packing supports an additive independent-set approximation with deterministic polynomial exponent independent of the packing bound, without a VC hypothesis. It also permits a nearly quadratic algorithm for fixed accuracy when the optimum is linear, giving the speed follow-up in \cite{Bonamy}. In the geometric applications the improved local optimization combines with shallow intersection traces in the plane and bounded overlap of graph-radius neighborhoods in three dimensions. The results are approximation results; they do not establish polynomial-time exact maximum clique for unrestricted disks, nor a multiplicative EPTAS on all graphs of bounded induced odd-cycle packing number.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{Aronov} B. Aronov, A. Donakonda, E. Ezra and R. Pinchasi, \href{https://arxiv.org/abs/1802.08799}{On pseudo-disk hypergraphs}, Comput. Geom. \textbf{92} (2021), 101687.
+\bibitem{Bock} A. Bock, Y. Faenza, C. Moldenhauer and A. J. Ruiz-Vargas, \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2014.187}{Solving the stable set problem in terms of the odd cycle packing number}, FSTTCS 2014, LIPIcs \textbf{29} (2014), 187--198.
+\bibitem{Bonamy} M. Bonamy, \'{E}. Bonnet, N. Bousquet, P. Charbit, P. Giannopoulos, E. J. Kim, P. Rz\k{a}\.{z}ewski, F. Sikora and S. Thomass\'{e}, \href{https://perso.ens-lyon.fr/edouard.bonnet/publi/disk-eptas.pdf}{EPTAS and subexponential algorithm for maximum clique on disk and unit ball graphs}, J. ACM \textbf{68} (2021), article 9.
+\bibitem{Das} S. Das, S. S. Das and S. S. Islam, \href{https://arxiv.org/abs/2612.31106}{A deterministic EPTAS for maximum clique on disk and unit-ball graphs}, arXiv:2612.31106 (2026).
+\bibitem{DP} Z. Dvo\v{r}\'{a}k and J. Pek\'{a}rek, \href{https://arxiv.org/abs/2001.02411}{Induced odd cycle packing number, independent sets, and chromatic number}, J. Graph Theory (2023), DOI 10.1002/jgt.22932.
+\bibitem{Gao} J. Gao, P. Gawrychowski, P. Giannopoulos, W. Mulzer, S. Singh, F. Staals and M. Zehavi, \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SWAT.2026.20}{Near-linear and parameterized approximations for maximum cliques in disk graphs}, SWAT 2026, LIPIcs \textbf{370} (2026), article 20.
+\bibitem{Herd} Y. Chen, M. Welling and A. Smola, \href{https://arxiv.org/abs/1203.3472}{Super-samples from kernel herding}, UAI 2010.
+\bibitem{HK} J. E. Hopcroft and R. M. Karp, \href{https://doi.org/10.1137/0202019}{An $n^{5/2}$ algorithm for maximum matchings in bipartite graphs}, SIAM J. Comput. \textbf{2} (1973), 225--231.
+\bibitem{Lee} J. R. Lee, \href{https://homes.cs.washington.edu/~jrl/papers/pdf/margulis.pdf}{On expanders from the action of $GL(2,\mathbb Z)$}, preprint.
+\bibitem{OCG} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/local-fractional-bipartization-diameter-graphs.pdf}{Local fractional rounding for bipartizing deletion and diameter graphs}, OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry, 28 December 2026.
+\end{thebibliography}
+\end{document}
