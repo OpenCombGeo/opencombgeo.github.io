@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{graphicx}
+\hypersetup{pdftitle={Sharp asymptotics for the largest convex hole in random point sets},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Sharp asymptotics for the largest convex hole in random point sets}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $X_n$ be a set of $n$ independent uniform random points in a fixed convex body in $\R^d$, where $d\ge2$ is fixed. We prove that the greatest number of vertices of an empty convex polytope spanned by $X_n$ is
+\[
+ \frac{d(d-1)}2\,
+ \frac{\log n}{\log\log n-\log\log\log n+O(1)}
+\]
+with probability tending to one and in expectation. Thus the leading coefficient in the plane is one, rather than one half as tentatively suggested by Balogh, Gonz\'alez-Aguilar and Salazar. We also obtain matching exponential-order estimates for the expected number of $k$-vertex holes throughout a growing range of $k$, and the sharp logarithmic count with high probability below the largest-hole threshold. The conclusions extend to sampling densities bounded above and bounded away from zero on a convex body. The upper bound combines a maximum-volume base simplex with the classical probability of convex position. For the lower bound we construct many weakly intersecting thin plates containing prescribed convex-position configurations and estimate the correlations caused by shared sample points.
+\end{abstract}
+\noindent\textbf{Keywords:} random point sets, empty convex polytopes, convex position, stochastic geometry, Erd\H{o}s--Szekeres problem.
+
+\section{Introduction}
+
+The existence of empty convex polygons is a classical variant of the Erd\H{o}s--Szekeres problem. In the plane the existence of an empty convex hexagon is guaranteed in every sufficiently large point set in general position, whereas there are arbitrarily large point sets containing no empty convex heptagon. For random point sets the maximum size of an empty convex polygon grows without bound \cite{BGS}.
+
+\begin{definition}
+Let $X$ be a finite point set in $\R^d$. A $k$-hole is a $k$-element subset $Y\subset X$ such that every element of $Y$ is a vertex of $\conv(Y)$ and $\conv(Y)\cap X=Y$. Denote the number of $k$-holes by $H_k(X)$, and let
+\[
+ L(X)=\max\{|Y|:Y\text{ is a hole in }X\}.
+\]
+\end{definition}
+
+For a point set in general position and $k\ge d+1$, this is equivalent to requiring that no point of $X$ lie in the interior of $\conv(Y)$ and that $Y$ be in convex position. In the random setting below, general position holds almost surely.
+
+Balogh, Gonz\'alez-Aguilar and Salazar \cite{BGS} showed that the expected largest size of a convex hole in an independent uniform planar sample has order $\log n/\log\log n$, irrespective of the shape of the convex sampling region. Their proof of Theorem~2 gives the lower coefficient $1/2$ and the upper coefficient $160$ with high probability for the square. In Section~5 they suggested that the correct coefficient might be $1/2$. We determine the coefficient, which is $1$, and obtain the second logarithmic term. Moreover, the result holds in every fixed dimension, with coefficient $d(d-1)/2$.
+
+Another natural question is the number of holes of a given size. Balko, Scheucher and Valtr \cite{BSV,BSVtight} showed that for fixed $d,k$, $d\ge2$, $k\ge d+1$, the expected number of $k$-holes in an independent uniform sample from a convex body has order $n^d$. The upper bound holds also for islands, whose selected points need not all be vertices. Here we permit $k$ to grow with $n$. We determine the dependence on $k$ in the exponent, and obtain a high-probability estimate below the threshold for existence. This also addresses the counting question discussed by Balogh, Gonz\'alez-Aguilar and Salazar \cite[Section~5]{BGS}, who gave a general polynomial upper bound and indicated bounds for the number of holes above a small multiple of $\log n/\log\log n$.
+
+The probability that independent random points are in convex position is central to the problem. Valtr \cite{Valtr} computed it exactly for points in a parallelogram. B\'ar\'any \cite{Barany} established the exponential-order estimate in every fixed dimension. Recent preprints of Tamez \cite{Tamez} and D'Ambrosio \cite{DA} report more precise convex-position limits; these concern the probability of convex position of the entire sample rather than empty convex subsets. We need only the classical exponential-order estimate. Our upper bound uses that estimate in an affine box determined by a maximum-volume simplex of one dimension less than the sampling body. The approach is related to the maximal-simplex prism construction of Balko, Scheucher and Valtr \cite[Section~3]{BSV} and to the triangle and prism method proposed in the 2018 workshop notes of Morin \cite{Morin}.
+
+The lower bound does not use a partition into disjoint sampling regions, as in \cite{BGS}. It uses many thin, nearly disjoint regions. Peres and Yang \cite[Section~3.2]{PY} recently constructed families of such thin regions with controlled pairwise intersections and used a second moment argument to determine the maximum volume of an empty convex set. That volume problem, also studied in the plane by Arizmendi and Salazar \cite{AS}, is different from the number of sample points on the boundary of an empty convex polytope. We use the geometry of the thin regions and require precisely one sample point in each of several small cells inside each region. Such conditions guarantee convex position, but correlations between regions can now arise from common occupied cells. We control them by a sum over partial matchings. A separation property of the cells additionally ensures that different successful regions produce different holes.
+
+\section{Main results}
+
+Throughout, $d\ge2$ is fixed. Let $K\subset\R^d$ be a compact convex body with nonempty interior. The random sample $X_n=\{X_1,\ldots,X_n\}$ consists of $n$ independent points with common Lebesgue density $f$, zero outside $K$, and satisfying
+\begin{equation}\label{eq:density}
+ 0<c\le f(x)\le C<\infty\qquad\text{for almost every }x\in K.
+\end{equation}
+This includes uniform sampling. We write $L_n=L(X_n)$ and $H_{n,k}=H_k(X_n)$. Logarithms are natural. Put
+\[
+ \beta=\frac2{d-1},\qquad \alpha=\frac d\beta=\frac{d(d-1)}2.
+\]
+
+\begin{theorem}\label{thm:largest}
+There are positive constants $D_1,D_2$, depending on the fixed sampling parameters, such that with probability tending to one as $n\to\infty$,
+\begin{equation}\label{eq:location}
+ \frac{\alpha\log n}{\log\log n-\log\log\log n+D_1}
+ \le L_n\le
+ \frac{\alpha\log n}{\log\log n-\log\log\log n-D_2}.
+\end{equation}
+The same bounds hold for $\E L_n$ after possibly changing $D_1,D_2$. In particular,
+\[
+ \frac{\log\log n}{\log n}L_n\xrightarrow{\Prob}\alpha,\qquad
+ \lim_{n\to\infty}\frac{\log\log n}{\log n}\E L_n=\alpha.
+\]
+For uniform sampling the constants in \eqref{eq:location} can be chosen to depend only on $d$.
+\end{theorem}
+
+\begin{theorem}\label{thm:count}
+There are constants $D>0$ and $k_0\ge d+2$, depending on the fixed sampling parameters, such that for every $k_0\le k\le n/2$,
+\begin{equation}\label{eq:mean}
+ n^d\exp(-\beta k\log k-Dk)
+ \le \E H_{n,k}
+ \le n^d\exp(-\beta k\log k+Dk).
+\end{equation}
+For any fixed $\delta\in(0,\alpha)$ and any integer sequence $k=k(n)$ tending to infinity with $k\le(\alpha-\delta)\log n/\log\log n$,
+\begin{equation}\label{eq:whp-count}
+ \log H_{n,k}=d\log n-\beta k\log k+O(k)
+\end{equation}
+with probability tending to one. For uniform sampling the constants may again be chosen dimensionally.
+\end{theorem}
+
+In particular, if $k\sim a\log n/\log\log n$ for $0<a<\alpha$, then
+\[
+ H_{n,k}=n^{d-\beta a+o(1)}
+\]
+with high probability. Theorem~\ref{thm:count} concerns holes with exactly $k$ vertices. It neither asserts concentration for fixed $k$ nor asserts a nonzero number of holes with high probability above the largest-hole threshold.
+
+\section{Upper bound by a maximal base simplex}\label{sec:upper}
+
+For $r$ independent uniform points in a convex body $B\subset\R^d$, denote the probability of convex position by $p_r(B)$. B\'ar\'any \cite[Theorem, equation~(2)]{Barany} showed that there is a constant $A_d$ depending only on $d$ such that
+\begin{equation}\label{eq:barany}
+ p_r(B)\le(A_dr^{-\beta})^r.
+\end{equation}
+His theorem is stated for bodies of unit volume and sufficiently large $r$ (dimensionally); affine invariance and an increase of $A_d$ give this form for all $r\ge1$. We will only apply it to a parallelepiped.
+
+\begin{lemma}\label{lem:prism}
+Let $Y$ be a finite set of points spanning $\R^d$, and let $p_1,\ldots,p_d\in Y$ span a $(d-1)$-dimensional simplex of maximum $(d-1)$-volume among such simplices with vertices in $Y$. Put $V=\vol(\conv Y)$. For every $v$ with $v\le V<2v$, the points of $Y$ are contained in a parallelepiped of volume at most $C_dv$ determined only by $p_1,\ldots,p_d$ and $v$.
+\end{lemma}
+
+\begin{proof}
+Let $S=\conv\{p_1,\ldots,p_d\}$ and $A$ be its $(d-1)$-volume, and let $H$ be its affine span. The orthogonal projection of any $y\in Y$ to $H$ has barycentric coordinates with respect to $S$ of absolute value at most one. Indeed, replacing $p_i$ by that projection multiplies $A$ by the absolute value of the $i$th barycentric coordinate. Orthogonal projection does not increase $(d-1)$-volume, and the simplex obtained by replacing $p_i$ by the original point $y$ has volume at most $A$, by maximality. Thus the projection of $Y$ is contained in the parallelepiped described by allowing each of the first $d-1$ barycentric coordinates to vary in $[-1,1]$. Its $(d-1)$-volume is $2^{d-1}(d-1)!A$.
+
+The $d$-simplex with base $S$ and any $y\in Y$ lies in $\conv Y$. Its volume is $A\operatorname{dist}(y,H)/d$, hence
+\[
+ \operatorname{dist}(y,H)\le dV/A<2dv/A.
+\]
+Extrude the tangential parallelepiped in both normal directions to distance $2dv/A$. This is a parallelepiped, of volume at most $2^{d+1}d!v$, with the required dependence.
+\end{proof}
+
+We apply Lemma~\ref{lem:prism} to a $k$-hole, for $d+2\le k\le n/2$. Let $r=k-d$ and divide the possible hull volumes into half-open dyadic bins $[v,2v)$ with $v=2^i$, $i\in\mathbb Z$. The selected maximal base gives a choice of $d$ labels, and its parallelepiped in each bin is determined without revealing the other labels.
+
+Fix the base labels and their locations. For any choice of $r$ other labels, the probability they lie in the corresponding parallelepiped $B$ and are in convex position is at most
+\[
+ C^r\vol(B)^r p_r(B)\le (A v)^r r^{-\beta r},
+\]
+using \eqref{eq:density}, integration over the full $B^r$ even if part of $B$ is outside $K$, and \eqref{eq:barany}. Constants denoted by $A$ may increase below. In a $k$-hole these $r$ additional points are indeed in convex position, since they are a subset of a set in convex position. No maximization condition is imposed on the independent labels in this probability estimate.
+
+Condition on all the selected $k$ points. If they span a hull of volume at least $v$, it lies in $K$ by convexity. The conditional probability that the other $n-k$ points avoid the hull is at most $\exp(-c(n-k)v)$ by \eqref{eq:density}. Taking this uniform bound on the event in the given volume bin, and then summing over choices of base, remaining labels and bin, gives
+\begin{equation}\label{eq:upper-sum}
+ \E H_{n,k}
+ \le n^d\,\frac{n^r}{r!}A^r r^{-\beta r}
+              \sum_{v=2^i,\ i\in\mathbb Z} v^r e^{-cnv/2}.
+\end{equation}
+Every hole is counted at least once, since some maximum base exists; possible multiple choices only increase the right-hand side. All selected points are in general position almost surely, so the base has positive volume.
+
+For each dyadic $v$, on $[v/2,v]$ we have $t^r\ge(v/2)^r$ and $e^{-cnt/2}\ge e^{-cnv/2}$. These intervals have disjoint interiors and $\int_{v/2}^v dt/t=\log 2$. Consequently
+\[
+ \sum_v v^r e^{-cnv/2}
+ \le \frac{2^r}{\log 2}\int_0^\infty t^{r-1}e^{-cnt/2}\,dt
+ =\frac{2^r}{\log 2}\left(\frac2{cn}\right)^r(r-1)!.
+\]
+Substitution into \eqref{eq:upper-sum} yields
+\begin{equation}\label{eq:exp-upper}
+ \E H_{n,k}\le n^d D^k k^{-\beta k}
+ \qquad(d+2\le k\le n/2)
+\end{equation}
+for a fixed $D\ge1$. In passing from $r$ to $k$ we have absorbed a polynomial factor in $k$, since $r=k-d$ and $d$ is fixed, into $D^k$. This proves the upper part of \eqref{eq:mean}. It also gives
+\begin{equation}\label{eq:upper-tail}
+ \Prob(L_n\ge k)\le n^dD^k k^{-\beta k}.
+\end{equation}
+Indeed, every subset of a hole is itself a hole. Unselected vertices of the original hole lie outside the convex hull of that subset, by convex position, and no other sample point lies in the original hull.
+
+\section{Thin plates and convex-position cells}\label{sec:plates}
+
+The proof of the lower estimate takes place inside a fixed ball contained in the interior of $K$. We use thin plates with many different orientations and offsets. The following construction is a rectangular version of the thin target family used by Peres and Yang \cite[Lemmas~3.3 and~3.4]{PY} for empty-volume estimates.
+
+\begin{lemma}\label{lem:plates}
+Fix a ball inside the interior of $K$. There are constants $\ell,a,\gamma_0>0$ with the following property. For $0<w<\gamma\le\gamma_0$, there is a family $\mathcal P$ of at least $a\gamma^{-d}$ rectangular parallelepipeds in the ball, of side lengths $\ell,\ldots,\ell,w$. Their unit normal vectors to the large faces are in a fixed small spherical patch. Distinct parallel members are disjoint, and the normals of any two nonparallel members make an angle with sine at least $a\gamma$. For different $P,Q\in\mathcal P$,
+\begin{equation}\label{eq:overlap}
+ \vol(P\cap Q)\le A w^2/\gamma.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use a small coordinate patch of the sphere near a fixed direction and choose a mesh of pairwise distances at least $\gamma$ in it, with cardinality at least a constant times $\gamma^{-(d-1)}$. Such a mesh follows, for example, by parametrizing the patch as a graph over a fixed small tangent cube and taking a Cartesian grid. Since the patch is small, the sine of the angle between distinct normals is at least a constant times their distance. For each normal choose an orthonormal frame in its perpendicular hyperplane. Place the centers of the plates at points along the normal, measured from the center of the ball, with offsets in a fixed short interval on a mesh of spacing $\gamma$. This adds a factor at least a constant times $\gamma^{-1}$ to the cardinality. Taking the tangential side length $\ell$ and offset interval sufficiently small, all constructed plates lie in the ball. We may choose $\gamma_0$ small enough that the mesh cardinalities hold uniformly and the thicknesses fit the ball. Parallel distinct plates are disjoint since their normal offsets differ by more than their thickness.
+
+For nonparallel normals $u,v$, intersect the two width-$w$ slabs containing the plates with an affine plane parallel to $\operatorname{span}(u,v)$. In that plane the linear map with coordinates $u\cdot x,v\cdot x$ has Jacobian equal to the sine of their angle. The area of the two-slab intersection is therefore at most $Aw^2/\gamma$. The orthogonal projection of the containing ball onto the $(d-2)$-dimensional perpendicular space has bounded volume. Integration over these projections proves \eqref{eq:overlap}, with the perpendicular factor omitted when $d=2$.
+\end{proof}
+
+For the next step we place small cells inside each plate. The use of a prescribed convex-position configuration to force a hole is the standard stencilling approach (see also \cite{Morin}); we require a definite width of the configuration in all tangential directions to ensure that different successful plates give different sample subsets.
+
+\begin{lemma}\label{lem:cells}
+Let $P$ have side lengths $\ell,\ldots,\ell,w$ as in Lemma~\ref{lem:plates}. For every sufficiently large integer $k$ it contains $k$ disjoint measurable cells $U_1,\ldots,U_k$ satisfying the following conditions:
+\begin{enumerate}
+\item Each cell has volume between $a w k^{-1-\beta}$ and $A w k^{-1-\beta}$.
+\item Every choice of one point in each cell is in convex position.
+\item The orthogonal projection of any such choice onto the tangential hyperplane has width at least $a$ in every unit tangential direction.
+\end{enumerate}
+The positive constants are independent of $k,w$ and the orientation of $P$.
+\end{lemma}
+
+\begin{proof}
+By affine rescaling of the normal and tangential coordinates, work first in a fixed unit box with coordinates $(x,z)\in\R^{d-1}\times\R$. In a small fixed tangential cube choose $k$ positions $x_i$ on a regular mesh of spacing comparable to $h=k^{-1/(d-1)}$. This can be done by using $\lceil k^{1/(d-1)}\rceil$ mesh points per coordinate and retaining $k$ of the resulting points. Include among them the $d$ corners of a fixed coordinate simplex (a corner of the cube and its $d-1$ adjacent corners along its edges). Let the graph of $g(x)=\|x\|^2$, translated vertically if needed, lie strictly inside the box over the cube and a small neighborhood. Define the cell around $x_i$ by restricting $x$ to a cube of side $a_0h$ centered at $x_i$ and requiring
+\[
+ |z-g(x)|\le a_1h^2 .
+\]
+Choose $a_0,a_1>0$ sufficiently small, independent of $k$. The tangential cubes are disjoint. They have spacing at least a fixed multiple $a_2h$ even after perturbing the mesh positions inside the cubes.
+
+Write a choice of points as $(y_i,g(y_i)+e_i)$ with $|e_i|\le a_1h^2$. The affine hyperplane through point $i$ of slope $2y_i$ has a strictly positive vertical gap from every point $j\ne i$, because that gap equals
+\[
+ \|y_j-y_i\|^2+e_j-e_i\ge(a_2^2-2a_1)h^2>0.
+\]
+Thus every point is exposed and the set is in convex position. Each cell has normalized volume comparable to $h^{d+1}=k^{-1-\beta}$. In original coordinates rescale by determinant $\ell^{d-1}w$, giving property~1.
+
+For property~3, the points in the $d$ designated corner cells have tangential coordinates close to the vertices of a fixed nondegenerate simplex. Their width in every tangential direction is bounded below by a positive constant: some coordinate of a unit direction has magnitude at least $1/\sqrt{d-1}$, and the difference between the two corresponding corner points has projection at least a fixed positive multiple of that coordinate magnitude, minus an arbitrarily small perturbation error. Rescaling the tangential directions back by $\ell$ preserves a fixed positive width bound.
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\linewidth]{figure-1.pdf}
+ \caption{Two thin plates in a planar section (left), and a normalized plate with disjoint cells near a parabola (right). The cells have tangential size of order $h$ and normal size of order $h^2$. Their diagram is magnified for clarity.}
+ \label{fig:plates}
+\end{figure}
+
+For a plate $P$ with these cells, let $E_P$ mean that precisely one sample point lies in each cell and no other sample point lies in $P$. The points then form a $k$-hole, since their convex hull is contained in $P$ and they are in convex position by Lemma~\ref{lem:cells}. Write $q_P$ for the probability mass of $P$, and $a_i$ for the mass of its cell $U_i$. Take $w=\eta k/n$ for a fixed sufficiently small $\eta>0$. By \eqref{eq:density} and Lemma~\ref{lem:cells},
+\begin{equation}\label{eq:cellmass}
+ q_P\le A k/n,\qquad
+ a_i\ge a n^{-1}k^{-\beta}.
+\end{equation}
+The constants may depend on $\eta$. We choose $\eta$ so small that $q_P\le1/2$ whenever $k\le n/2$.
+
+For $s\le n$ let $(n)_s=n(n-1)\cdots(n-s+1)$. Independence gives the exact success probability
+\begin{equation}\label{eq:success}
+ p_P:=\Prob(E_P)=(n)_k\left(\prod_{i=1}^k a_i\right)(1-q_P)^{n-k}.
+\end{equation}
+Using $(n)_k/n^k\ge2^{-k}$ for $k\le n/2$, \eqref{eq:cellmass}, and $(1-q_P)^{n-k}\ge\exp(-2nq_P)$, we deduce that
+\begin{equation}\label{eq:successlower}
+ p_P\ge \exp(-\beta k\log k-Ak).
+\end{equation}
+
+\begin{lemma}\label{lem:distinct}
+There is a constant $A_0$ such that, if $\gamma\ge A_0 w$ in Lemma~\ref{lem:plates}, distinct successful plates give distinct $k$-holes.
+\end{lemma}
+
+\begin{proof}
+For parallel plates this follows from disjointness. For two nonparallel plates $P,Q$ with normals $u,v$, write $v=b\sin\theta+u\cos\theta$ with $b$ a unit tangent to $P$. For $x,y\in P\cap Q$, we have $|u\cdot(x-y)|\le w$ and $|v\cdot(x-y)|\le w$. Hence
+\[
+ |b\cdot(x-y)|\le 2w/\sin\theta\le Aw/\gamma.
+\]
+If one $k$-subset of sample points witnesses both successes, its tangential projection relative to $P$ has width at most $Aw/\gamma$ in direction $b$. This is impossible by property~3 of Lemma~\ref{lem:cells} for $A_0$ sufficiently large.
+\end{proof}
+
+Let $Z=\sum_{P\in\mathcal P}\boldsymbol{1}_{E_P}$ count the successful plates. By Lemma~\ref{lem:distinct}, $H_{n,k}\ge Z$ whenever $\gamma\ge A_0w$. For the expectation lower bound, take $\gamma=A_0w$, increasing $A_0$ if necessary to have $\gamma>w$. Having fixed $A_0$, choose $\eta$ still smaller, so $\gamma=A_0\eta k/n\le\gamma_0$ for all $k\le n/2$. Thus Lemma~\ref{lem:plates} yields at least $a(n/k)^d$ plates. Using \eqref{eq:successlower},
+\[
+ \E H_{n,k}\ge \E Z
+ \ge a n^d k^{-d}\exp(-\beta k\log k-Ak)
+ \ge n^d\exp(-\beta k\log k-A'k).
+\]
+Together with \eqref{eq:exp-upper}, this proves \eqref{eq:mean}. The separation condition alone sufficed for this expectation estimate; a greater mesh spacing will be used next to control the variance.
+
+\section{Correlations and the number of successful plates}\label{sec:second}
+
+For a pair of different plates $P,Q$ write $a_i,b_j$ for their respective cell masses, and $c_{ij}$ for the probability mass of the intersection of cell $i$ of $P$ with cell $j$ of $Q$. Also write $q_\cap$ for the mass of $P\cap Q$. By \eqref{eq:overlap} and \eqref{eq:density},
+\begin{equation}\label{eq:massinter}
+ nq_\cap\le A n w^2/\gamma.
+\end{equation}
+
+\begin{lemma}\label{lem:pair}
+Suppose $k=o(\sqrt n)$ and $w=\eta k/n$ as above. Uniformly for distinct plates, the success probabilities satisfy
+\begin{equation}\label{eq:pair}
+ \frac{\Prob(E_P\cap E_Q)}{p_Pp_Q}
+ \le \exp\left(Ak^2/n+nq_\cap(1+A k^{2\beta})\right)
+\end{equation}
+for all sufficiently large $n$.
+\end{lemma}
+
+\begin{proof}
+If both events occur, note which sample points serve as the occupied cell in both plates. These are represented by a partial matching $M$ between the $k$ cells of $P$ and the $k$ cells of $Q$: no cell can be matched twice, since each contains exactly one sample point. Let $b=|M|$. The matched cell pairs contain $b$ common points, and the unmatched cells contain $2k-2b$ further distinct points. For a fixed sharing pattern, relax the requirements on unmatched points to lying in their own cells, without prohibiting them from the other plate. The event for this pattern is contained in the union over assignments of $2k-b$ distinct sample labels of the corresponding cell requirements and the avoidance of $P\cup Q$ by all unassigned labels. Therefore its probability is at most
+\[
+ \begin{split}
+ &(n)_{2k-b}(1-q_P-q_Q+q_\cap)^{n-2k+b}\\
+ &\quad{}\cdot\prod_{(i,j)\in M}c_{ij}
+           \prod_{i\text{ unmatched}} a_i
+           \prod_{j\text{ unmatched}} b_j .
+ \end{split}
+\]
+The bound does not require the cell sets in the relaxed event to be pairwise disjoint; distinct sample labels have already been assigned.
+
+Divide by the two individual probabilities \eqref{eq:success}. The falling-factorial ratio satisfies
+\[
+ \frac{(n)_{2k-b}}{(n)_k^2}
+ \le n^{-b}\exp(Ak^2/n).
+\]
+For the outside factors use $q_P,q_Q=O(k/n)$ and the expansion $\log(1-x)=-x+O(x^2)$, uniformly for the masses under consideration. The linear part of the logarithm of their ratio is $nq_\cap+O(k^2/n)$, and the quadratic remainder is $O(k^2/n)$, uniformly in $0\le b\le k$. Thus the ratio of outside factors is at most $\exp(nq_\cap+Ak^2/n)$. Summing over partial matchings and relaxing to all subsets of the set of possible pairs, we obtain
+\[
+ \begin{split}
+ \frac{\Prob(E_P\cap E_Q)}{p_Pp_Q}
+ &\le \exp(Ak^2/n+nq_\cap)
+           \prod_{i,j}\left(1+\frac{c_{ij}}{na_i b_j}\right)\\
+ &\le \exp\left(Ak^2/n+nq_\cap+
+                    \sum_{i,j}\frac{c_{ij}}{na_i b_j}\right).
+ \end{split}
+\]
+Each collection of cells is internally disjoint, so $\sum_{i,j}c_{ij}\le q_\cap$. By \eqref{eq:cellmass}, $na_ib_j\ge a^2n^{-1}k^{-2\beta}$. Substituting these estimates proves \eqref{eq:pair}.
+\end{proof}
+
+We emphasize that Lemma~\ref{lem:pair} is a fixed-sample-size estimate; it does not rely on Poissonization or on independence of intersecting plates. When no occupied cells are required, the elementary outside-factor ratio is the empty-target estimate used in \cite[Section~3.3]{PY}. The occupied cells here introduce the additional matching sum.
+
+To prove the high-probability count, take a fixed $\delta\in(0,\alpha)$ and $k\to\infty$ with $k\le(\alpha-\delta)\log n/\log\log n$. Use the plate mesh
+\[
+ \gamma=A_0 k^9/n
+\]
+with $A_0$ large enough for Lemma~\ref{lem:distinct}. This is at most $\gamma_0$ for all large $n$. The number of plates is at least $a n^d k^{-9d}$ and \eqref{eq:massinter} gives $nq_\cap\le Ak^{-7}$. Since $\beta\le2$, it follows from \eqref{eq:pair} that the pair probability ratio is at most $1+O(k^2/n+k^{-3})$. By \eqref{eq:successlower},
+\begin{equation}\label{eq:meanZ}
+ \E Z\ge a n^d k^{-9d}\exp(-\beta k\log k-Ak).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:var}
+ \frac{\operatorname{Var}Z}{(\E Z)^2}
+ \le \frac1{\E Z}+O(k^2/n+k^{-3}).
+\end{equation}
+Indeed, the sum of the individual variances is at most $\E Z$, while the sum of distinct-pair covariances is bounded by the stated error times $(\E Z)^2$. By the bound on $k$, $\beta k\log k\le(d-\beta\delta)\log n$ for all sufficiently large $n$. Thus \eqref{eq:meanZ} implies $\E Z\ge n^{\beta\delta/2}$ eventually. Chebyshev's inequality gives $Z\ge\E Z/2$ with probability tending to one. Injectivity from Lemma~\ref{lem:distinct} and \eqref{eq:meanZ} now yield
+\[
+ \log H_{n,k}\ge d\log n-\beta k\log k-A'k
+\]
+with probability tending to one. The reverse bound follows from Markov's inequality and \eqref{eq:exp-upper}, using a multiplicative factor $e^k$ in that estimate. This proves \eqref{eq:whp-count}, and completes the proof of Theorem~\ref{thm:count}.
+
+\section{Location of the largest hole}\label{sec:location}
+
+We first prove the upper bound. Let $k_+$ be the least integer $k$ in the increasing range of $\beta k\log k-(\log D+2)k$ such that
+\begin{equation}\label{eq:kplus}
+ \beta k\log k-(\log D+2)k\ge d\log n,
+\end{equation}
+where $D$ is the constant in \eqref{eq:upper-tail}. For large $n$, $k_+=\Theta(\log n/\log\log n)$, hence $k_+\le n/2$. For every integer $k_+\le k\le n/2$, \eqref{eq:kplus} holds with $k$ in place of $k_+$, and \eqref{eq:upper-tail} gives
+\[
+ \Prob(L_n\ge k)\le e^{-2k}.
+\]
+For $k>n/2$ we may bound by the probability of $L_n\ge\lfloor n/2\rfloor$. The tail-sum formula for expectation therefore gives $\E L_n\le k_++o(1)$, and $\Prob(L_n<k_+)\to1$.
+
+For the lower bound we use a mesh depending on $n$ rather than on $k$. Take
+\[
+ \gamma=(\log n)^9/n,\qquad w=\eta k/n .
+\]
+For $k=O(\log n/\log\log n)$ this mesh satisfies all separation conditions for large $n$. There are at least $a n^d/(\log n)^{9d}$ plates, and \eqref{eq:massinter} gives $nq_\cap\le A k^2/(\log n)^9$. Since $\beta\le2$, the pair ratio in \eqref{eq:pair} is at most $1+O((\log n)^{-3})$. The same second moment computation now gives
+\[
+ \begin{split}
+ \E Z&\ge a n^d(\log n)^{-9d}
+                 \exp(-\beta k\log k-Ak),\\
+ \frac{\operatorname{Var}Z}{(\E Z)^2}
+ &\le\frac1{\E Z}+O((\log n)^{-3}).
+ \end{split}
+\]
+Let $k_-$ be the largest positive integer satisfying
+\begin{equation}\label{eq:kminus}
+ \beta k\log k+(A+2)k\le d\log n.
+\end{equation}
+We again have $k_-=\Theta(\log n/\log\log n)$. The preceding lower bound for $\E Z$, with this $k=k_-$, is at least $\exp(k_-)$ for all sufficiently large $n$, since $k_-/\log\log n\to\infty$. Hence Chebyshev's inequality yields
+\[
+ \Prob(L_n<k_-)\le\Prob(Z=0)
+       \le e^{-k_-}+O((\log n)^{-3}).
+\]
+In particular $L_n\ge k_-$ with probability tending to one, and $\E L_n\ge k_--o(1)$.
+
+For each of $k_-$ and $k_+$, equations \eqref{eq:kplus} and \eqref{eq:kminus}, including errors from rounding to integers, imply $\beta k\log k=d\log n+O(k)$. First this gives $k\sim\alpha\log n/\log\log n$, and then
+\[
+ \log k=\log\log n-\log\log\log n+\log\alpha+o(1).
+\]
+Substitution into the preceding relation yields \eqref{eq:location} after adjusting the two fixed constants. The $o(1)$ errors in the expectation bounds are absorbed in the same way. This proves Theorem~\ref{thm:largest}.
+
+Finally, in the uniform model we may first apply an affine transformation putting $K$ between two concentric balls of dimensionally bounded radii, with the smaller one of unit radius, by the ellipsoid theorem of John (see also the normalization used in \cite{Barany}). The transformed uniform density has bounds depending only on dimension, and all hole counts are invariant under the transformation. Thus the constants in Theorems~\ref{thm:largest} and \ref{thm:count} can be chosen uniformly over all convex bodies for uniform sampling.
+
+\section{Concluding remarks}
+
+The largest empty convex polytope spanned by an independent uniform sample has a different scale from the convex hull of the entire sample and from the largest convex-position subset without emptiness. The coefficient $d(d-1)/2$ is the product of two effects: a family of thin regions with $d$ varying orientation and offset parameters, and the probability exponent $2/(d-1)$ for convex position. Counting relative shared occupancies, rather than just empty intersections, is what permits the thin regions to be used for vertex-count estimates.
+
+Our bounds leave an additive bounded term in the denominator of \eqref{eq:location}. They do not determine that term or the limiting distribution of the largest hole. The count estimate \eqref{eq:mean} likewise determines the exponent only up to an additive term of order $k$, and \eqref{eq:whp-count} is asserted below the threshold, not within the transition window. The comparable-density assumption is essential to the proof of the upper bound as stated, and we do not claim the same asymptotics for arbitrary singular or unbounded sampling distributions.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{AS}
+O.~Arizmendi and G.~Salazar,
+Large area convex holes in random point sets,
+\emph{SIAM J. Discrete Math.} \textbf{30} (2016).
+\href{https://doi.org/10.1137/15M1024184}{DOI}.
+
+\bibitem{BGS}
+J.~Balogh, H.~Gonz\'alez-Aguilar, and G.~Salazar,
+Large convex holes in random point sets,
+\emph{Comput. Geom.} \textbf{46} (2013), 725--733.
+\href{https://doi.org/10.1016/j.comgeo.2012.11.004}{DOI};
+\href{https://arxiv.org/abs/1206.0805}{arXiv:1206.0805}.
+
+\bibitem{BSV}
+M.~Balko, M.~Scheucher, and P.~Valtr,
+Holes and islands in random point sets,
+\emph{Random Structures Algorithms} \textbf{60} (2022), 308--326.
+\href{https://doi.org/10.1002/rsa.21037}{DOI};
+\href{https://arxiv.org/abs/2003.00909v2}{arXiv:2003.00909v2}.
+
+\bibitem{BSVtight}
+M.~Balko, M.~Scheucher, and P.~Valtr,
+Tight bounds on the expected number of holes in random point sets,
+\emph{Random Structures Algorithms} (2022).
+\href{https://doi.org/10.1002/rsa.21088}{DOI}.
+
+\bibitem{Barany}
+I.~B\'ar\'any,
+A note on Sylvester's four-point problem,
+\emph{Studia Sci. Math. Hungar.} \textbf{38} (2001), 73--77.
+\href{https://doi.org/10.1556/SSCMATH.38.2001.1-4.5}{DOI}.
+
+\bibitem{Morin}
+P.~Morin,
+$k$-holes in random point sets,
+workshop notes (2018).
+\href{https://patmorin.github.io/solved/k-holes.html}{Online notes}.
+
+\bibitem{PY}
+Y.~Peres and B.~Yang,
+Maximal volume of convex bodies avoiding random points and lacunary dilates,
+preprint (2026).
+\href{https://arxiv.org/abs/2610.09790v2}{arXiv:2610.09790v2}.
+
+\bibitem{Tamez}
+D.~Tamez,
+The limit law for random points in convex position,
+preprint (2026).
+\href{https://github.com/1Tamez1/mathematical-results}{Author's repository}.
+
+\bibitem{DA}
+I.~D'Ambrosio,
+The probability of convex position and the number of lattice polytopes in every dimension,
+Hexagon preprint 2612.09059v1 (2026).
+\href{https://hexagonmath.org/2612.09059v1}{Hexagon}.
+
+\bibitem{Valtr}
+P.~Valtr,
+Probability that $n$ random points are in convex position,
+\emph{Discrete Comput. Geom.} \textbf{13} (1995), 637--643.
+\href{https://doi.org/10.1007/BF02574070}{DOI}.
+\end{thebibliography}
+\end{document}

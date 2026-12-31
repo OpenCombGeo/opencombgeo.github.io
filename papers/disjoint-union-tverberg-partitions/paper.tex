@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Tverberg partitions for disjoint unions of convex sets},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Prob}{\mathbb P}
+\title{Tverberg partitions for disjoint unions of convex sets}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $F_r(d,s_1,\ldots,s_r)$ be the Tverberg number in $\R^d$ when the $i$th part is covered by a union of at most $s_i$ pairwise disjoint convex sets, and a common point of the $r$ unions is required for every such choice of covers. We answer a question of Chen, Ge, Shu, Wang and Xu in the negative: $F_r(r,2,\ldots,2)>(r-1)2^r$, so the function is not jointly polynomial in the dimension, number of parts and number of convex components. We determine its fixed-parameter order for all $d\ge2$ and $r\ge3$ with $d\ne r$: it is $\Theta_{d,r}(s^{\min(d,r)})$ when all component counts equal $s$. The upper bound follows from a compression of component membership patterns into compatible classes, together with a classical Helly-type count of maximal intersecting partial transversals. Besides exposed products with heterogeneous component counts, the lower bounds use a saddle configuration and a lift preserving disjoint affine slabs when $d>r$, and a balanced system of quadratic level functions when $r>d$. On the diagonal $d=r\ge3$ the bounds are $s^{r-1}<F_r(r,s,\ldots,s)=O_r(s^r)$.
+\end{abstract}
+\noindent\textbf{Keywords:} Tverberg's theorem, disjoint convex sets, nerves, halfspaces, VC-dimension.
+
+\section{Introduction}
+
+Tverberg's theorem \cite{Tverberg} asserts that every set of $(r-1)(d+1)+1$ points in $\R^d$ can be partitioned into $r$ parts whose convex hulls have a common point. An equivalent formulation is that for every family of $r$ convex sets containing the respective parts, the intersection of those sets is nonempty. Kalai proposed extending this formulation by allowing a union of several convex sets in place of each convex set. Alon and Smorodinsky \cite{AS} recently established quantitative bounds for the resulting problem, both for two parts (the Radon version) and for arbitrary $r$.
+
+For positive integers $s_1,\ldots,s_r$, write $f_r(d,s_1,\ldots,s_r)$ for the least number of points that guarantees a partition into $r$ parts such that any convex unions containing the respective parts, with at most $s_i$ components for part $i$, have a common point. Alon and Smorodinsky \cite[Theorem 1.6]{AS} proved
+\[
+ f_r(d,s_1,\ldots,s_r)
+ \le C d r^2\log r\,
+       \left(\prod_{i=1}^r s_i\right)
+       \log\left(1+\prod_{i=1}^r s_i\right).
+\]
+They asked, in particular, whether the dependence on $r,d,s$ could be polynomial in the equal-component case.
+
+Chen, Ge, Shu, Wang and Xu \cite{CGSWX} answered the latter question in the negative for unrestricted unions. They obtained $f_r(d,s,\ldots,s)>s^r$ for $d\ge2r-2$ by combining a planar configuration with independent polygonal coordinates. At the same time they introduced a more restrictive variant in which the components of each individual union must be pairwise disjoint. They denoted its threshold by $F_r(d,s_1,\ldots,s_r)$. Since $F_r\le f_r$, a lower bound for $f_r$ does not imply the corresponding lower bound for $F_r$. Their Theorem~1.6 gives $F_2(2,s,s)=O(s\log s)$, whereas the unrestricted planar threshold is at least quadratic. They also established, in Theorem~1.7, improved upper bounds for the disjoint-union variant when $r\ge d+2$. These results led them to ask, in Question~6.1 of \cite{CGSWX}, whether the function $F_r(d,s,\ldots,s)$ is polynomially bounded jointly in $r,d,s$.
+
+The lower-bound construction of Chen et al.\ \cite{CGSWX} already uses products of convex-position point sets, and their Section~6 uses a simplex fiber to strengthen an unrestricted two-part construction. More recently Ge, Shu and Xu \cite{GSX} gave sharper bounds for unrestricted unions. Theorem~1.3 and Lemma~4.3 of their second preprint version establish the power lower bound $f_r(d,s,\ldots,s)>s^{\min(r,d)}$, using an exposed-facet lifting argument, and their Theorem~1.2 determines the unrestricted dependence on $s$ up to constants for fixed $d\ge r+2$. The earlier constructions, however, do not require components of the same color to remain pairwise disjoint. Our exposed product instead uses a separate coordinate for each selected color, so the component hulls of that color occupy disjoint parallel affine slices. We also develop a slab-preserving version of the exposed-facet lift: starting from a two-color saddle in $\R^3$, this gives a factor $s_i$ per added color and dimension. A separate construction based on balanced quadratic levels gives the full power $s^d$ for $r\ge d+1$.
+
+Some lower bounds in the disjoint variant were already available. Remark~5.5 of \cite{AS} uses $s$ translated copies of a classical Tverberg obstruction, with mutually disjoint convex hulls, to obtain a lower bound $s(d+1)(r-1)$; the same construction applies to the disjoint-union problem. Their Proposition~5.6 gives, for even $r$ and $s\ge3$, a stronger polynomial lower bound of order $d(s-1)r^2$. The components in that construction are hulls of consecutive separated blocks on the moment curve and are already disjoint within each color. We obtain instead exponential growth even at two components and dimension $d=r$.
+
+The earlier version \cite[Theorem~5.4]{ASv2} of Alon and Smorodinsky's paper also gave superlinear lower bounds in the three-dimensional two-part case by projecting a combinatorial-line configuration and extracting monochromatic lines. Although stated for the unrestricted threshold, their construction uses pairwise disjoint convex hulls of the chosen point groups, including groups of the same color. It therefore supplies superlinear disjoint-union lower ratios along arbitrarily large component budgets. Our saddle construction gives a direct quadratic lower bound for all component budgets in dimension three; we do not claim that superlinearity in that case is new.
+
+For the upper bound we use two separate geometric facts. The first is that a collection of within-color disjoint convex sets has at most a polynomial number of maximal intersecting subfamilies. The underlying argument is classical: a point of smallest norm in an intersection is determined by at most $d$ convex sets by Helly's theorem \cite{Helly}. Related counting follows from Wegner's $d$-collapsibility theorem \cite{Wegner}; moreover, the proof of Theorem~5.3 in \cite{AS} explicitly uses a lexicographic-minimum version to count intersecting component transversals. The second fact is that a family of $s$ disjoint convex sets has a polyhedral description preserving disjointness with $O(s^2)$ defining halfspaces, or $O(s)$ sides in the plane by a result of Fejes T\'oth and subsequent work of Edelsbrunner, Robison and Shen, and Pocchiola and Vegter \cite{FT,ERS,PV}.
+
+The new step is to encode component memberships on the point set using only these within-color polyhedral descriptions. A canonical partition of the resulting membership patterns into compatible classes then permits separate local counts of bad colorings. Existing record-counting arguments, including Ge, Shu and Xu \cite[Section 5]{GSX}, instead describe global convex unions with empty total intersection. Our method does not require the expanded unions to retain that global emptiness. This separation of the geometric encoding and the local coloring constraint yields a smaller power of $s$ in the disjoint model.
+
+\section{Definitions and results}
+
+For positive integers $r\ge2$, $d\ge1$ and $s_1,\ldots,s_r$, the following is the disjoint-union threshold introduced in \cite[Definition 1.5]{CGSWX}.
+
+\begin{definition}
+Let $F_r(d,s_1,\ldots,s_r)$ be the least integer $N$ such that every set $P$ of $N$ distinct points in $\R^d$ admits a partition $P=P_1\sqcup\cdots\sqcup P_r$ with the following property: for every choice of sets
+\[
+ C_i=\bigcup_{a=1}^{t_i}C_{i,a},\qquad 0\le t_i\le s_i,\qquad P_i\subseteq C_i,
+\]
+where each $C_{i,a}$ is convex and $C_{i,a}\cap C_{i,b}=\varnothing$ for $a\ne b$, we have $\bigcap_{i=1}^r C_i\ne\varnothing$.
+\end{definition}
+
+The restriction is disjointness \emph{within} each color, not between different colors. We allow at most $s_i$ components and regard the empty set as convex. The lower constructions will also work if exactly $s_i$ nonempty components are required, so the two conventions do not affect the results. A partition or its corresponding map $\chi:P\to[r]$ is called \emph{bad} if there is an allowed family of unions containing its parts and having empty total intersection. Otherwise it is good. A good partition must have all parts nonempty. An empty part can be covered by an empty union, or, under the nonempty-component convention, by isolated points away from all the given points. If every $N$-point set has a good partition, then so does every larger finite point set, by first partitioning any $N$-element subset and then assigning the additional points arbitrarily.
+
+Our lower bound uses the dimension cost
+\[
+ p_i=\begin{cases}
+ 0,&s_i=1,\\
+ 1,&s_i=2,\\
+ 2,&s_i\ge3.
+ \end{cases}
+\]
+For $J\subseteq[r]$, put $D_J=\sum_{i\in J}p_i$ and $M_J=\prod_{i\in J}s_i$. The empty sum and product are zero and one, respectively.
+
+\begin{theorem}\label{thm:main}
+For every $J\subseteq[r]$ with $D_J\le d$,
+\begin{equation}\label{eq:lower}
+ F_r(d,s_1,\ldots,s_r)>M_J.
+\end{equation}
+If $t=d-D_J\ge1$, the stronger bound is
+\begin{equation}\label{eq:fiber-lower}
+ F_r(d,s_1,\ldots,s_r)>(r-1)(t+1)M_J .
+\end{equation}
+The obstructing point sets can be chosen in affine general position; the witnessing nonempty convex components can all be full-dimensional and compact.
+\end{theorem}
+
+Taking $s_i=2$ for all $i$, $d=r$ and $|J|=r-1$, we obtain
+\begin{equation}\label{eq:negative}
+ F_r(r,2,\ldots,2)>(r-1)2^r .
+\end{equation}
+This answers Question~6.1 of \cite{CGSWX} in the negative, since a polynomial in $r,d,s$ becomes polynomial in $r$ upon setting $d=r$ and $s=2$.
+
+More generally, for equal $s\ge2$ put $\delta_s=1$ for $s=2$ and $\delta_s=2$ for $s\ge3$. For every integer $0\le k\le r$ with $\delta_s k\le d$, Theorem~\ref{thm:main} gives $F_r(d,s,\ldots,s)>s^k$; if $\delta_s k\le d-1$, it gives
+\[
+ F_r(d,s,\ldots,s)>(r-1)(d-\delta_s k+1)s^k.
+\]
+For instance, in the binary case $1\le d\le r$ we may take $k=d-1$ and obtain $F_r(d,2,\ldots,2)>(r-1)2^d$. For $d\ge r+1$ we may take $k=r$, yielding $F_r(d,2,\ldots,2)>(r-1)(d-r+1)2^r$. These are lower bounds that can be optimized over $k$, not assertions about exact finite values or about improvement over every previously known bound in every small-parameter regime.
+
+\begin{theorem}\label{thm:slab}
+Let $r\ge2$, $d\ge2$ and $s_1,\ldots,s_r$ be positive integers. If $J\subseteq[r]$, $2\le |J|\le d-1$, then
+\[
+ F_r(d,s_1,\ldots,s_r)>\prod_{i\in J}s_i .
+\]
+For a single selected index $i$ the lower bound $F_r(d,s_1,\ldots,s_r)>s_i$ holds already in dimension two. In particular,
+\[
+ F_r(d,s,\ldots,s)>s^{\min(r,d-1)} .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:balanced}
+For integers $d\ge2$, $r\ge d+1$ and $s\ge1$,
+\[
+ F_r(d,s,\ldots,s)>
+ \left\lceil\frac{s}{d}\right\rceil^d .
+\]
+\end{theorem}
+
+As in Theorem~\ref{thm:main}, the point sets in both theorems can be chosen in affine general position and the nonempty witnessing components can be chosen full-dimensional and compact. The new bounds and the exposed-fiber bound are complementary; in particular, the latter is retained for heterogeneous and joint-parameter estimates. The proofs of Theorems~\ref{thm:slab} and \ref{thm:balanced} are given in Sections~\ref{sec:slab} and \ref{sec:balanced}, respectively.
+
+\begin{theorem}\label{thm:upper}
+For fixed integers $d\ge2$ and $r\ge2$ there is a constant $C_{d,r}$ such that, for every integer $s\ge1$,
+\begin{equation}\label{eq:upper}
+ F_r(d,s,\ldots,s)\le C_{d,r}s^d.
+\end{equation}
+If $r\ge3$, then
+\begin{equation}\label{eq:upper-min}
+ F_r(d,s,\ldots,s)\le C_{d,r}s^{\min(d,r)}.
+\end{equation}
+\end{theorem}
+
+For $r\ge d+2$, \eqref{eq:upper} improves the bound in Theorem~1.7 of \cite{CGSWX}, whose stated exponent is the minimum of $(1-1/(2^d(d+1)))r+1$ and $2d+3$. The sharper incidence-count step also relates to Proposition~5.4 of that paper and the already established transversal argument of \cite{AS}. In addition, compared with the improvement for unrestricted unions in Theorem~1.4 of \cite{GSX}, the disjoint-union bound in this range replaces the dependence $s^{d+1}\log(s+1)$ for fixed $r,d$ by $s^d$. Our claim is for fixed $r,d$; we do not assert an effective small constant as they vary.
+
+In the planar two-part case, \eqref{eq:upper} is not the best bound: besides the near-linear estimate of \cite{CGSWX}, Lemma~3.4 of \cite{GSX} implies the order $F_2(2,s,s)=\Theta(s)$. Indeed that lemma gives a red--blue coloring of a planar point set of size $O(s)$ for which there is no partition into at most $s$ red blocks and $s$ blue blocks with all block hulls pairwise disjoint. A bad coloring in our disjoint-union model would be such a partition, because for two colors the empty total intersection also makes pieces of different colors disjoint. The matching linear lower bound follows from Remark~5.5 of \cite{AS}. We credit this special case as a direct consequence of those results and make no claim of improving it.
+
+The new constructions and Theorem~\ref{thm:upper} determine the fixed-parameter order in every off-diagonal higher-part case.
+
+\begin{corollary}\label{cor:sharp}
+For fixed $d\ge2$, $r\ge3$, $d\ne r$,
+\[
+ F_r(d,s,\ldots,s)=\Theta_{d,r}\bigl(s^{\min(d,r)}\bigr).
+\]
+On the diagonal $d=r\ge3$,
+\[
+ s^{r-1}<F_r(r,s,\ldots,s)\le C_r s^r.
+\]
+For fixed $d\ge3$ and $r=2$, the bounds are
+\[
+ s^2<F_2(d,s,s)=O_d\bigl(s^2\log(s+1)\bigr).
+\]
+\end{corollary}
+If $d>r$, apply Theorem~\ref{thm:slab} with $J=[r]$ and \eqref{eq:upper-min}; if $r>d$, use Theorem~\ref{thm:balanced} and the same upper bound. On the diagonal use $|J|=r-1$ and \eqref{eq:upper-min}. For $r=2$, $d\ge3$, the saddle lower bound and the unrestricted bound of Alon and Smorodinsky \cite[Theorem~1.6]{AS} give the stated estimates, since $F_2\le f_2$. We have already credited the linear planar two-part case to the earlier results.
+
+In particular, for fixed $d\ge r+2$, $r\ge3$, the disjoint-union threshold has order $s^r$, whereas the unrestricted threshold has order $s^r\log(s+1)$ by \cite[Theorem~1.2]{GSX}. The within-color disjointness condition thus changes even the logarithmic factor in that range.
+
+\section{Exposed products and lower bounds}\label{sec:products}
+
+We give the complete construction from Theorem~\ref{thm:main}. It uses classical exposed-face properties (compare \cite[Fact 2.1 and Section 6]{CGSWX} and \cite[Lemma 4.3]{GSX}), but allocates all selected coordinates in such a way that the disjointness of each color's components is automatic.
+
+For each $i\in J$ choose a finite set $V_i$ of $s_i$ points whose members are all extreme points of their convex hull in $\R^{p_i}$. For $s_i=1$, take the singleton in $\R^0$; for $s_i=2$, take the two endpoints $0,1$ of a segment. For $s_i\ge3$, take the points $(a,a^2)$, $1\le a\le s_i$, in $\R^2$. Each of the latter points is exposed by the functional
+\[
+ (x,y)\longmapsto 2ax-y,
+\]
+which evaluates at $(b,b^2)$ as $a^2-(b-a)^2$ and hence uniquely attains its maximum at $b=a$.
+
+In the product space form
+\[
+ V=\prod_{i\in J}V_i\subset\R^{D_J},\qquad |V|=M_J .
+\]
+Every point $v\in V$ is extreme in $\conv V$. In fact, a convex combination of product points yielding $v$ also yields the extreme point $v_i$ in each coordinate separately. Therefore every positive-weight term has all coordinates equal to those of $v$. This elementary observation is the central property of the product that we need.
+
+\begin{lemma}\label{lem:fiber}
+For $t\ge1$ there is a set $Q$ of $(r-1)(t+1)$ distinct points in $\R^t$ such that no partition $Q=Q_1\sqcup\cdots\sqcup Q_r$ has $\bigcap_i\conv Q_i\ne\varnothing$.
+\end{lemma}
+\begin{proof}
+This is the classical sharpness example for Tverberg's theorem. For completeness, start with a labeled multiset of $r-1$ copies of each vertex of a $t$-simplex. In any partition into $r$ parts, each simplex vertex is missing from some part. Any common convex-hull point would have zero barycentric coordinate at that vertex. Applied to all simplex vertices this contradicts the sum of barycentric coordinates being one.
+
+Perturb the labeled copies into distinct points sufficiently close to their respective vertices. For any fixed partition with nonempty parts, absence of common hull intersection persists under small perturbation: otherwise take a sequence of perturbations converging to the original multiset and common points of their hulls. The common points are bounded, and the convex coefficients of their representations belong to compact simplices. A convergent subsequence would give a common point of the original hulls. Empty parts already have empty hull intersection. There are finitely many labeled partitions, so one sufficiently small perturbation works for all.
+\end{proof}
+
+Set $t=d-D_J$. For \eqref{eq:lower}, take $Q$ to consist of one point in $\R^t$ (also when $t=0$). For \eqref{eq:fiber-lower}, when $t\ge1$, take $Q$ as in Lemma~\ref{lem:fiber}. Let
+\[
+ P=V\times Q\subset\R^{D_J}\times\R^t=\R^d .
+\]
+Consider an arbitrary coloring of $P$ into $r$ parts $P_1,\ldots,P_r$. For each selected color $i\in J$ and each $a\in V_i$, define
+\[
+ C_{i,a}=\conv\{(v,q)\in P_i: v_i=a\},\qquad
+ C_i=\bigcup_{a\in V_i}C_{i,a}.
+\]
+For each unselected color $i\notin J$, use $C_i=\conv P_i$ with just one component. The components of any selected color lie in mutually disjoint affine slices defined by its own product coordinate. Thus all the unions meet the allowed component restrictions, and $P_i\subseteq C_i$.
+
+Suppose that $x$ belongs to all the $C_i$. For each selected color $i$ its coordinate $x_i$ must equal some $a_i\in V_i$. Hence $x=(a,y)$, where $a=(a_i)_{i\in J}\in V$ and $y\in\R^t$. Each color has a convex-hull representation of this point using points of $P_i$ (in a single component if the color was selected). Project that combination onto the $V$-coordinates. Since the result is the extreme point $a$ of $\conv V$, every term with positive weight has product coordinate equal to $a$. Consequently, for every $i$,
+\[
+ y\in\conv Q_i(a),\qquad
+ Q_i(a)=\{q\in Q:(a,q)\in P_i\}.
+\]
+But $Q_1(a),\ldots,Q_r(a)$ is a partition of $Q$. An $r$-part common hull point is impossible by Lemma~\ref{lem:fiber} or, in the singleton case, simply because $r\ge2$. This contradiction proves that the original arbitrary coloring is bad. Since $|P|=M_J|Q|$, the strict lower bounds \eqref{eq:lower} and \eqref{eq:fiber-lower} follow by monotonicity.
+
+The construction persists under sufficiently small perturbations of $P$. Indeed a fixed original coloring specifies a finite collection of compact hulls of its labeled subgroups. The nonempty hulls within each color have strictly positive pairwise distances, and every tuple choosing one nonempty hull from each color has empty common intersection. Those conditions are open under small perturbations, by compactness, using the same limiting convex-coefficient reasoning as in Lemma~\ref{lem:fiber}. There are finitely many colorings and choices of components, so one perturbation radius works simultaneously. The points can then be moved into affine general position, by avoiding the finitely many affine dependence conditions.
+
+Finally, if exactly $s_i$ nonempty components are required, pad every missing component by a globally distinct singleton outside a sufficiently large ball containing all original compact hulls. This preserves within-color disjointness and cannot create a common point among distinct colors. Add a sufficiently small closed ball by Minkowski addition to each nonempty component. The same compactness argument preserves the disjointness and the empty total intersection, while making every resulting component full-dimensional and compact. This proves all assertions of Theorem~\ref{thm:main}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.png}
+\caption{Left: an example on the binary product of two segments; each color uses only its own coordinate to form disjoint slices, and a common point would fix both product coordinates. Right: compatible partial membership words can be grouped together if no two specified symbols disagree in any coordinate. }
+\label{fig:scheme}
+\end{figure}
+
+\section{Slab-preserving lifts}\label{sec:slab}
+
+The exposed product uses two dimensions for each selected color with at least three components. A different construction reduces this cost to one dimension per color, together with a single additional dimension. Its essential feature is that the components of each color are prescribed by parallel slabs in one scalar coordinate. Consequently, the slab description survives a lift that takes convex hulls across several copies.
+
+\begin{definition}
+A finite set $X\subset\R^{p+1}$, with coordinates $(x_1,\ldots,x_p,h)$, is a \emph{slab obstruction} for component bounds $s_1,\ldots,s_k$ if the following properties hold. For each color $i$ there is a fixed collection of at most $s_i$ pairwise disjoint closed intervals in one designated coordinate $x_{j(i)}$, containing all values of that coordinate on $X$. For every map $\chi:X\to[k]$, form the convex hull of each group of points of color $i$ whose designated coordinate belongs to one of these intervals, and omit empty hulls. The intersection of the $k$ unions of these hulls must be empty. The coordinate $h$ is not used as a designated coordinate.
+\end{definition}
+
+The hulls from distinct intervals for the same color are disjoint because each is contained in the corresponding closed affine slab. In particular a slab obstruction is an obstruction for the problem considered here. The intervals, including degenerate intervals consisting of one point, do not depend on $\chi$.
+
+\begin{lemma}\label{lem:saddle}
+For any positive integers $s_1,s_2$, there is a slab obstruction for two colors in $\R^3$ of size $s_1s_2$.
+\end{lemma}
+\begin{proof}
+Take
+\[
+ X=\{(a,b,a^2-b^2): 1\le a\le s_1,\ 1\le b\le s_2,\ a,b\in\mathbb Z\}.
+\]
+Color 1 is sliced by the first coordinate, and color 2 by the second. Suppose that a point $(a,b,h)$ belongs to both unions. Its representation in a color-1 hull uses points with first coordinate $a$ and second coordinate having weighted mean $b$. Writing expectations for the convex coefficients, we have
+\[
+ h=a^2-\mathbb E B^2\le a^2-b^2.
+\]
+The representation in a color-2 hull gives
+\[
+ h=\mathbb E A^2-b^2\ge a^2-b^2.
+\]
+Equality holds in both inequalities. The vanishing of the two variances implies that every term with positive weight in either representation is the same input point $(a,b,a^2-b^2)$. This contradicts the assignment of that point to just one color.
+\end{proof}
+
+\begin{lemma}\label{lem:slab-lift}
+If $X\subset\R^{p+1}$ is a slab obstruction for $s_1,\ldots,s_k$, then for each integer $t\ge1$ there is a slab obstruction of size $t|X|$ in $\R^{p+2}$ for $s_1,\ldots,s_k,t$.
+\end{lemma}
+\begin{proof}
+Choose $M\ge1$ such that $|h|\le M$ on $X$, and put $\eta=1/(8M)$. For $\ell=1,\ldots,t$, define the affine injection
+\[
+ T_\ell(x,h)=(x,u,v),\qquad
+ u=\ell+\eta h,\quad v=2\ell u-\ell^2 .
+\]
+Let $X'=\bigcup_{\ell=1}^t T_\ell(X)$. Each copy lies in a distinct closed slab $u\in[\ell-1/8,\ell+1/8]$. The copies are thus disjoint, and the affine maps are injective, so $|X'|=t|X|$. All old designated coordinates are unchanged. The new color uses the coordinate $u$ and its indicated $t$ intervals, and $v$ is the unused coordinate.
+
+Each copy lies in an exposed affine hyperplane. More precisely, the affine functional
+\[
+ \lambda_\ell(x,u,v)=2\ell u-\ell^2-v
+\]
+is zero on $T_\ell(X)$. On a different copy $T_j(X)$ it satisfies
+\[
+ \lambda_\ell=-(\ell-j)^2+2(\ell-j)(u-j)
+ \le-(\ell-j)^2+\tfrac14|\ell-j|<0 .
+\]
+For an arbitrary coloring of $X'$ in $k+1$ colors, form the old-color components by their original designated coordinates and form the new-color components by the $u$-slabs. These components are disjoint within each color.
+
+Suppose that $z$ is common to all $k+1$ unions. Its membership in a new-color component implies $\lambda_\ell(z)=0$ for some $\ell$. Each old-color representation of $z$ uses points where $\lambda_\ell\le0$, with strict inequality outside copy $\ell$. By affinity of $\lambda_\ell$, every term of positive weight in that representation lies in $T_\ell(X)$. Applying the affine inverse of $T_\ell$ on its image produces a common point of the old-color components on the preimages of the old-colored points of this copy. The old coloring so obtained may be partial; assign the as yet uncolored preimages arbitrarily to the old colors. This only enlarges the corresponding hulls, contradicting the original obstruction. Hence $X'$ is a slab obstruction.
+\end{proof}
+
+This step is the exposed-facet mechanism of Ge, Shu and Xu \cite[Lemma~4.3]{GSX} for unrestricted unions. Here it is necessary to preserve an additional geometric invariant: the old components occupy fixed disjoint scalar slabs across all copies. Without that invariant, taking hulls of corresponding old components across copies need not preserve within-color disjointness. Lemma~\ref{lem:saddle} supplies the appropriate initial obstruction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:slab}]
+Relabel the $k$ selected colors as $1,\ldots,k$. Start with Lemma~\ref{lem:saddle} and apply Lemma~\ref{lem:slab-lift} successively with $t=s_3,\ldots,s_k$. This gives $\prod_{i=1}^k s_i$ points in dimension $k+1$, which embeds in dimension $d$. For more than $k$ colors, merge all unselected colors temporarily into one of the selected colors. The restriction of the resulting selected-color components to the original selected-colored points (taking the corresponding smaller hulls) still has empty intersection. Cover the unselected-colored points by one hull per color. These additional unions cannot create a common point. This proves badness for every original coloring.
+
+For just one selected color, choose $s_i$ points in strictly convex position in a plane, for example $(a,a^2)$, $1\le a\le s_i$. Use singleton components for its points and one hull per other color. A singleton input point cannot lie in the convex hull of any other input points, so there is no common point. The robustness and padding argument at the end of Section~\ref{sec:products} applies equally to these finite collections of compact hulls. The perturbation need not preserve the exact slab description; it preserves the disjointness and the empty intersection of the original obstruction. Monotonicity then gives the strict inequalities asserted.
+\end{proof}
+
+\section{Balanced quadratic levels}\label{sec:balanced}
+
+The preceding construction gives the full power $s^r$ once $d\ge r+1$. We next give a different construction when $r\ge d+1$. It uses $d+1$ functions whose sum is zero, with independent linear parts for the first $d$. A small quadratic perturbation makes convex averaging strictly decrease the function on each of its constant levels, without requiring the function to be convex on the entire domain.
+
+\begin{proof}[Proof of Theorem~\ref{thm:balanced}]
+First take $r=d+1$, and put
+\[
+ m=\left\lceil\frac{s}{d}\right\rceil,\quad
+ \delta=\frac1{m+1},\quad
+ \varepsilon=\frac{\delta}{100d(d+1)},\quad
+ D=[-1,2]^d .
+\]
+For $i=1,\ldots,d$ define
+\[
+ f_i(x)=x_i+\varepsilon\left(\sum_{j\ne i}x_j^2-dx_i^2\right),
+ \qquad
+ f_{d+1}(x)=-\sum_{j=1}^d x_j+\varepsilon\sum_{j=1}^d x_j^2 .
+\]
+Thus $\sum_{i=1}^{d+1}f_i(x)=0$ identically. Write $f_i=\ell_i+\varepsilon Q_i$, where $\ell_i$ denotes its linear part. On $D$ we have $|Q_i(x)|\le4d$: for the first $d$ functions each of the positive and negative sums separately has magnitude at most $4d$, and the last sum also has this bound.
+
+For each $a\in\{\delta,2\delta,\ldots,m\delta\}^d$ there is a unique $x(a)\in D$ with $f_i(x(a))=a_i$ for $1\le i\le d$. Indeed the map
+\[
+ T_a(x)_i=a_i-\varepsilon Q_i(x)
+\]
+sends $D$ into itself, as $0<a_i<1$ and $4d\varepsilon<1$. For $x,y\in D$, each $|x_j^2-y_j^2|\le4|x_j-y_j|$, so the sup-norm Lipschitz constant is at most $4(2d-1)\varepsilon<1$. The contraction principle gives the assertion. Distinct $a$ have distinct solutions. Let $P$ be the set of all $m^d$ such solutions. On $P$ each of the first $d$ functions has $m$ distinct levels; the last has at most $d(m-1)+1\le s$ levels because its value equals $-\sum_i a_i$. Every level of every function is an integer multiple of $\delta$, and distinct levels are separated by at least $\delta$.
+
+We prove the crucial averaging property. Fix a function $f_i$, points $p$ on one of its levels $c$ in $D$, and convex coefficients on these points. Let $\mu$ be the weighted mean and let $V_j=\mathbb E p_j^2-\mu_j^2$ be the coordinate variances. For $i=d+1$,
+\[
+ c-f_i(\mu)=\varepsilon\sum_j V_j.
+\]
+This is zero only when all points with positive weight coincide. Also $V_j\le9$ since every coordinate lies in an interval of length 3.
+
+For $1\le i\le d$ and any two points $p,q$ at the same level, the defining equation gives
+\[
+ (p_i-q_i)(1-\varepsilon d(p_i+q_i))
+ =-\varepsilon\sum_{j\ne i}(p_j^2-q_j^2).
+\]
+Since $4d\varepsilon<1/2$, the factor on the left has magnitude at least $1/2$. Consequently
+\[
+ |p_i-q_i|\le8\varepsilon\sqrt{d-1}
+       \left(\sum_{j\ne i}(p_j-q_j)^2\right)^{1/2}.
+\]
+Taking $p,q$ as independent samples according to the convex coefficients, squaring and averaging yields
+\[
+ V_i\le64\varepsilon^2(d-1)\sum_{j\ne i}V_j .
+\]
+The exact averaging gap is
+\[
+ \begin{split}
+ c-f_i(\mu)
+ &=\varepsilon\left(\sum_{j\ne i}V_j-dV_i\right)\\
+ &\ge\varepsilon\bigl(1-64d(d-1)\varepsilon^2\bigr)
+                  \sum_{j\ne i}V_j .
+ \end{split}
+\]
+The factor in parentheses is strictly positive by the choice of $\varepsilon$. If the sum of variances vanishes, so does $V_i$. Thus for every $i$, every convex combination of level-$c$ points in $D$ satisfies
+\begin{equation}\label{eq:level-gap}
+ 0\le c-f_i(\mu)\le9d\varepsilon,
+\end{equation}
+with equality on the left only when all positive-weight points coincide. The upper bound follows directly from the exact formulas and $V_j\le9$.
+
+Consider any coloring $\chi:P\to[d+1]$. For color $i$ and each of its function's levels $c$, take the convex hull of those points of color $i$ with $f_i=c$, dropping empty hulls. There are at most $s$ hulls per color. Each hull is contained in the affine slab
+\[
+ c-4d\varepsilon\le\ell_i(x)\le c+4d\varepsilon .
+\]
+Since $\delta>8d\varepsilon$, different levels give disjoint closed slabs and hence disjoint hulls within each color.
+
+Suppose that $z$ is common to all $d+1$ unions. It belongs to $D$, and each of its hull representations uses points of one level $c_i$ for the corresponding function. Summing \eqref{eq:level-gap}, and using the identity $\sum_i f_i=0$, gives
+\[
+ 0\le\sum_i c_i\le9d(d+1)\varepsilon<\delta .
+\]
+The sum is an integer multiple of $\delta$, so it vanishes. Each of the nonnegative averaging gaps is therefore zero. By strictness, the representations in all colors use just one distinct input point, necessarily $z$. This is incompatible with a coloring of distinct points. Hence every coloring is bad.
+
+If $r>d+1$, select any $d+1$ colors, merge the others into one of them temporarily, and restrict the selected hulls back to their original colors, exactly as in the previous proof. The remaining colors can use one hull each. Again the original selected-color intersection is empty. The same compactness argument as in Section~\ref{sec:products} gives persistence under small perturbation and the full-dimensional compact-component version, since all the hulls are compact and disjoint within each color. Finally $|P|=m^d$ proves the claim.
+\end{proof}
+
+The quadratic functions are not all convex on $D$. It is their restriction to a common level, with the variance estimate above, that has the required strict averaging property. The small arithmetic spacing of the levels forces the simultaneous averaging gaps to vanish, while the independent linear parts ensure that the number of grid points is of order $s^d$.
+
+
+
+\section{Counting maximal intersections}
+
+In this section and the next, $r$ and $d$ are fixed, and each color is permitted at most $s$ convex components.
+
+\begin{definition}
+For a collection of convex sets indexed by pairs $(i,a)$, $i\in[r]$, with distinct components of each group $i$ disjoint, an \emph{intersecting partial transversal} is a set of indices containing at most one pair from each group whose corresponding sets have nonempty common intersection. It is maximal if it is not properly contained in another intersecting partial transversal. The empty transversal is allowed.
+\end{definition}
+
+The following bound is a classical-type consequence of Helly's theorem. It is related to the $d$-collapsibility theorem of Wegner \cite{Wegner}, which asserts that the nerve (the simplicial complex of intersecting subfamilies) of a finite family of convex sets in $\R^d$ can be reduced to the void complex by repeatedly removing a face of size at most $d$ belonging to a unique maximal face, together with all faces containing it. In particular every original maximal face can be charged to a different removed face of size at most $d$. For grouped disjoint families, such a face contains at most one component index from each group. Alon and Smorodinsky \cite[proof of Theorem 5.3]{AS} also used a direct lexicographic-minimizer argument to bound the number of intersecting full transversals of $r-1$ groups. We include the elementary closest-point proof for the precise form used here.
+
+\begin{lemma}\label{lem:nerve}
+For a finite collection of convex sets in $\R^d$ divided into $r$ groups of at most $s$ pairwise disjoint sets each, the number of maximal intersecting partial transversals is at most
+\begin{equation}\label{eq:H}
+ H_{d,r}(s)=\sum_{j=0}^{\min(d,r)}\binom rj s^j .
+\end{equation}
+The number of intersecting full transversals on any fixed subcollection of the groups satisfies the analogous bound with only those groups.
+\end{lemma}
+\begin{proof}
+Discard empty sets. If no sets remain, the single empty maximal transversal satisfies the bound. Otherwise it suffices to assume that the sets are compact. Indeed, for each maximal intersecting subfamily choose a common point, and replace each set by the convex hull of all chosen common points for the maximal subfamilies containing it. This preserves the entire nerve: no intersection can be created by shrinking the sets, and every original intersecting family extends to a maximal one whose witness remains in all of its sets. Each nonempty set has at least one such witness. The compact replacement also preserves disjointness within groups.
+
+For any maximal intersecting subfamily $\mathcal M$, let $x_{\mathcal M}$ be the unique point of least Euclidean norm in its common intersection. Existence follows from compactness and uniqueness from strict convexity of squared norm. If $x_{\mathcal M}=0$, use the empty subfamily as its certificate. Otherwise, the open ball centered at zero with radius $\|x_{\mathcal M}\|$ has empty intersection with all sets of $\mathcal M$ taken together. Helly's theorem applied to this family including the open ball gives an empty intersection witnessed by at most $d+1$ sets. The witness must include the ball, since the sets of $\mathcal M$ have common point $x_{\mathcal M}$. Thus there is a subfamily $\mathcal B\subseteq\mathcal M$ of at most $d$ sets such that their intersection contains $x_{\mathcal M}$ and is disjoint from the open ball. The unique least-norm point of $\bigcap\mathcal B$ is consequently $x_{\mathcal M}$. For the empty certificate the corresponding point is zero.
+
+If two maximal families have the same certificate, their distinguished points are equal. A maximal intersecting family with point $x_{\mathcal M}$ must be the family of all sets containing $x_{\mathcal M}$, for otherwise another set could be added. Hence the two families would agree. Every certificate contains at most one index from each group because the sets within a group are disjoint. At most $\binom rj s^j$ certificates have size $j$, including the empty one. This proves \eqref{eq:H}. A full transversal is already maximal relative to its specified group subcollection, which proves the final statement.
+\end{proof}
+
+In particular the intersecting $(r-1)$-tuples in the geometric incidence problem of \cite[Proposition 5.4]{CGSWX} are bounded by $H_{d,r-1}(s)=O_{d,r}(s^d)$, even without the assumption that the intersection of all $r$ unions is empty. This follows by applying the lemma to those $r-1$ groups, and is also implicit in the earlier direct transversal count in \cite{AS}. It is the application of the maximal-intersection bound to all partial membership patterns below that we need.
+
+\section{Compression and the upper bound}
+
+\subsection{Within-color expansions}
+
+Let $P$ be an arbitrary set of $N$ points in $\R^d$. Consider a bad coloring $\chi:P\to[r]$ with parts $P_i$ and witnessing unions of pairwise disjoint components. Replace each nonempty component by the convex hull of the points of its own color contained in it, dropping any component containing none. These hulls, denoted $D_{i,a}$, are compact, are disjoint within each group, and their $r$ unions still have empty total intersection. This is the usual compact-hull reduction in union Tverberg problems, compare \cite[Lemma 2.11]{GSX}. A color with no points can have no remaining components.
+
+For each group $i$ we now choose larger, pairwise disjoint, open convex polyhedral sets $K_{i,a}$ containing its hulls $D_{i,a}$. Crucially, we do not require the $r$ enlarged unions still to have empty total intersection. The following description bound suffices:
+\begin{equation}\label{eq:description}
+ \text{total number of defining open halfspaces within a group}
+ \ \le C_d s^\alpha,\qquad
+ \alpha=\begin{cases}1,&d=2,\\2,&d\ge3.\end{cases}
+\end{equation}
+
+For $d\ge3$, use one strictly separating hyperplane for each pair of compact hulls in that group. For each hull, intersect the open halfspaces on its own side of all the hyperplanes involving it. These intersections contain the hulls and are pairwise disjoint, by the separating hyperplanes for their respective pairs. With $t_i\le s$ hulls there are at most $t_i(t_i-1)$ halfspace occurrences, including the two occurrences from each pair. A group with a single component can use all of $\R^d$ instead.
+
+For $d=2$, first enlarge the hulls by sufficiently small closed balls to pairwise disjoint full-dimensional compact convex sets. The planar polygonal cover theorem of Fejes T\'oth \cite{FT}, also treated in \cite{ERS,PV}, gives convex polygons with pairwise disjoint interiors containing these enlarged hulls, with total number of sides at most $6t_i-9$ for $t_i\ge3$. It allows unbounded polygons. Taking the polygon interiors still covers the original hulls, since those hulls were contained in the interiors of the enlarged sets. Each open polygon is represented by the open halfspaces defined by its sides. The cases $t_i=0,1,2$ are immediate by using no components, the entire plane, or two strictly separating halfspaces. This proves \eqref{eq:description}.
+
+\subsection{Membership words and compatible classes}
+
+Give the at most $s$ polyhedral sets in each group labels in $[s]$. Each point $p\in P$ determines a partial membership word
+\[
+ W(p)=(W_1(p),\ldots,W_r(p))\in([s]\cup\{*\})^r,
+\]
+where $W_i(p)=a$ if $p\in K_{i,a}$, and $W_i(p)=*$ if $p$ belongs to none of group $i$'s expanded sets. The definition is unambiguous because the expanded sets within a group are pairwise disjoint. In particular $W_{\chi(p)}(p)$ is specified and is the index of the original hull of its own color containing $p$.
+
+Two partial words are called \emph{compatible} if there is no coordinate in which both are specified and unequal. Define the conflict graph of the membership table to have vertex set $P$, joining two vertices if their words are not compatible.
+
+\begin{lemma}\label{lem:buckets}
+The conflict graph has a proper coloring with at most $H=H_{d,r}(s)$ colors, that is, a partition into at most $H$ classes of pairwise compatible words. Moreover, such a partition may be chosen canonically from the finite word table alone. For any bad coloring giving that table, the ordinary convex hulls of the $r$ original color classes within each compatible class have empty total intersection.
+\end{lemma}
+\begin{proof}
+For each point $p$, its specified component indices describe an intersecting partial transversal of the expanded sets, since they all contain $p$. Extend it to a maximal one. Any two points whose transversals are extended to the same maximal transversal have compatible words: a transversal has at most one component index per group. Lemma~\ref{lem:nerve} therefore bounds the number of required compatible classes by $H$.
+
+This construction proves existence, but using it directly would depend on the unknown geometry of the expanded sets. Instead, fix an ordering of $P$ once and for all, and assign to the word table the lexicographically first proper map from its conflict graph to $[H]$. This is a deterministic function of the table, and it exists by the preceding argument. Empty classes may be retained. No further geometrical record or estimate of the number of such maps is needed.
+
+Now fix any one such class $B$. For a color $i$ occurring in $B$, the points of $B\cap P_i$ all have a specified $i$th coordinate, because it is their own color. These coordinates agree by compatibility. Thus all the points of $B\cap P_i$ belong to the same original compact hull $D_{i,a_i}$, not merely to its expansion. By convexity, their ordinary convex hull is contained in $D_{i,a_i}$. The original $r$ unions were assumed to have empty total intersection, so the convex hulls of the $r$ color classes of $B$ cannot have a common point. If a color is absent, its convex hull is empty and the conclusion holds as well.
+\end{proof}
+
+The compatibility partition is the link between the two geometric estimates: it is small because of the convex nerve, but it can be recovered solely from the economical within-color membership table. This is why the cost of describing the table can be counted independently of the larger family of local coloring constraints.
+
+\subsection{Counting tables and local obstructions}
+
+For a finite point set $X$ of $m$ points in $\R^d$ let $U_d(m)$ be an upper bound on the number of its distinct traces by open or closed affine halfspaces, allowing also the empty and whole-space traces. By Radon's theorem, the VC-dimension of halfspace traces is at most $d+1$: a Radon partition of any $d+2$ points cannot be separated by a closed halfspace and its open complement. The Sauer--Shelah lemma \cite{Sauer,Shelah} therefore gives
+\begin{equation}\label{eq:trace}
+ U_d(m)\le C_d(m+1)^{d+1}.
+\end{equation}
+Here the same collection of traces is attainable by open and closed halfspaces, since for finitely many points the boundary of a halfspace may be shifted slightly toward its excluded side or its included side to realize the same trace in the other convention. In particular empty and whole-space traces cause no issue. The precise bound $\sum_{j=0}^{d+1}\binom mj$ is also stated in \cite[Lemma 5.1]{GSX}.
+
+A group of at most $s$ expanded polyhedra given by at most $C_d s^\alpha$ halfspace occurrences can be described on $P$ by listing the traces of these halfspaces and the lists of occurrences defining each of its components. There are at most $s$ labeled component slots. Order each list arbitrarily and record its length, together with a bit for whether the slot is present (an empty list for a present slot means the whole space). The number of choices of all these lengths and bits, with sum of lengths at most $L=\lceil C_d s^\alpha\rceil$, is bounded by $2^s\binom{L+s}{s}\le 2^{L+2s}$. Each of the at most $L$ trace occurrences has at most $U_d(N)$ choices. The membership of every point in each expanded component, and hence the whole membership word table, is determined by this finite description. By \eqref{eq:trace}, and multiplying the counts over the fixed $r$ groups, the number of possible tables arising in this way is at most
+\begin{equation}\label{eq:table}
+ \exp\bigl(C_{d,r}s^\alpha\log(N+1)\bigr).
+\end{equation}
+The bound counts possible tables, not possible choices of the original convex sets.
+
+We need one more classical separation fact for the local counting step. If nonempty compact convex sets $A_1,\ldots,A_r$ in $\R^d$ have empty common intersection, there are closed halfspaces $H_i$ containing $A_i$ with empty common intersection. This simultaneous separation fact appears in work of Gale and Klee \cite{GK} and in \cite[Lemma 4.1 of version 1 and Lemma 2.7 of version 2]{GSX}. We recall the diagonal-product proof as used in the earlier preprint.
+
+In $(\R^d)^r$, set $A=A_1\times\cdots\times A_r$ and let $\Delta=\{(x,\ldots,x):x\in\R^d\}$. Since $A$ is compact convex and disjoint from the diagonal subspace, its orthogonal projection onto $\Delta^\perp$ is compact convex and does not contain zero. Let $u=(u_1,\ldots,u_r)$ be the point of least norm in this projection. Then $u\ne0$, $\sum_i u_i=0$, and the variational inequality for the closest point gives
+\[
+ \sum_{i=1}^r\inf_{x\in A_i}u_i\cdot x
+       =\inf_{a\in A}u\cdot a
+       \ge\|u\|^2>0 .
+\]
+Define $H_i=\{x:u_i\cdot x\ge\inf_{a\in A_i}u_i\cdot a\}$. It contains $A_i$, and a common point of the $H_i$ would contradict the last strict inequality upon summing and using $\sum_i u_i=0$. A zero $u_i$ simply defines all of $\R^d$.
+
+\begin{lemma}\label{lem:local}
+Let $B$ be an $\ell$-point set in $\R^d$, colored independently and uniformly with $r$ colors. The probability that the ordinary convex hulls of the $r$ color classes have empty common intersection is at most
+\begin{equation}\label{eq:local}
+ \bigl(C_d(\ell+1)^{d+1}\bigr)^r
+                     (1-1/r)^\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a coloring with empty intersection of its hulls, the simultaneous separation fact applied to its nonempty compact color hulls gives an $r$-tuple of halfspaces $H_i$ with empty common intersection containing the respective hulls. If a color is absent, use an empty halfspace for it and the entire space for the others. Record these halfspaces only by their traces on $B$. For any fixed record with empty total intersection of its traces, every point of $B$ is in at most $r-1$ traces. The probability that all points receive colors allowed by that record is at most $(1-1/r)^\ell$, by independence. There are at most $U_d(\ell)^r$ possible records. Sum over the records using \eqref{eq:trace}.
+\end{proof}
+
+The factor $(r-1)^\ell$ for the number of compatible colorings of a fixed record is the same elementary information estimate used globally in \cite[Claim 5.6]{GSX} (Claim~4.8 in version~1). The difference here is that it is applied to classes recovered from one within-color membership record, rather than to a globally separated $r$-tuple of unions.
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+
+Choose a random uniform independent $r$-coloring of $P$. For every possible table counted in \eqref{eq:table} that has a proper conflict-graph coloring with at most $H$ compatible classes, use the canonical partition from Lemma~\ref{lem:buckets}. Tables with no such partition can be ignored, since bad colorings do not produce them. Let $\ell_1,\ldots,\ell_H$ be its class sizes, padding with zeros, so $\sum_{b=1}^{H}\ell_b=N$.
+
+For a bad coloring yielding this table, the intersection of the ordinary color hulls within each of its canonical classes must be empty. We bound the probability of those necessary local events without requiring the original coloring actually to give the table. The classes are fixed disjoint subsets of $P$, so their local events are independent under the random coloring. Lemma~\ref{lem:local} gives the bound
+\[
+ (1-1/r)^N
+    \prod_{b=1}^H\bigl(C_d(\ell_b+1)^{d+1}\bigr)^r
+ \le
+ \exp\left[-\frac Nr+r(d+1)H
+                      \log\bigl(C_d'(1+N/H)\bigr)\right].
+\]
+The product bound uses the arithmetic--geometric mean inequality for the numbers $\ell_b+1$; the constant $C_d'$ may be chosen at least $e$. Combining this with \eqref{eq:table} yields
+\begin{equation}\label{eq:bad-prob}
+ \Prob(\chi\text{ is bad})\le
+ \exp\left[
+ C_{d,r}s^\alpha\log(N+1)
+ +r(d+1)H\log\bigl(C_d'(1+N/H)\bigr)-N/r\right].
+\end{equation}
+
+For all fixed $d\ge2$ and $r\ge2$, $H\le C_{d,r}s^d$. Take $m=d$; then $\alpha<m$, by the separate planar expansion. If $r\ge3$, we may alternatively take $m=\min(d,r)$ and still have $H\le C_{d,r}s^m$ and $\alpha<m$: for $d=2$ we have $\alpha=1<m=2$, and for $d\ge3$, $m\ge3>\alpha=2$.
+
+Set $N=\lceil A s^m\rceil$ for a constant $A=A_{d,r}$ to be chosen. Divide the exponent on the right of \eqref{eq:bad-prob} by $N$. The first positive term is bounded above uniformly for $s\ge1$ by
+\[
+ \frac{C_{d,r}}{A}
+       \frac{\log(A+2)+m\log s}{s^{m-\alpha}}
+ \le \frac{C_{d,r}'}{A}\bigl(\log(A+2)+1\bigr),
+\]
+which tends to zero as $A\to\infty$. For the second term, the function $h\mapsto h\log(C_d'(1+N/h))$ is increasing for $h>0$ when $C_d'\ge e$, since its derivative is
+\[
+ \log\bigl(C_d'(1+N/h)\bigr)-\frac{N}{h+N}>0.
+\]
+Thus from $H\le B_{d,r}s^m$ the ratio of the second positive term to $N$ is at most
+\[
+ \frac{r(d+1)B_{d,r}}{A}
+             \log\bigl(C_d'(1+(A+1)/B_{d,r})\bigr).
+\]
+It too tends to zero as $A\to\infty$, uniformly in $s$. Choose $A$ sufficiently large that the sum of the two ratios is less than $1/r$. The exponent is then strictly negative. Some coloring is not bad, and such a coloring is a good partition of the original point set. Since the geometry of $P$ was arbitrary, this proves \eqref{eq:upper} and \eqref{eq:upper-min}.
+
+\section{Final remarks}
+
+The joint dependence on all parameters in the disjoint-union Tverberg problem cannot be polynomial, despite an improved fixed-dimensional power bound. The lower constructions use disjointness in two distinct ways. An exposed product or the slab-preserving lift forces each relevant component to lie in its prescribed coordinate slice or slab. The balanced quadratic construction instead forces a common point of the unions to have zero averaging gap in every color, by combining arithmetic spacing with an exact cancellation identity. For the upper bound, the number of maximal intersecting partial transversals controls the number of compatible classes without requiring a global description of empty intersection.
+
+Our bounds determine the order in $s$ for fixed $d\ge2$, $r\ge3$ off the diagonal $d=r$, and improve the previously stated upper exponent for $r\ge d+2$. They leave open the precise order on the diagonal $d=r\ge3$ and the remaining logarithmic gap for two parts in dimensions $d\ge3$. The dependence of the constant in \eqref{eq:upper} on $d$ and $r$ is not optimized, and the exponential lower bound prevents a joint polynomial estimate. We do not assert a new solution to the unrestricted Tverberg-union problem, nor new bounds on the abstract forbidden-hypercube extremal function in \cite[Claim 5.7]{CGSWX}; the counting argument is a geometric one.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{Tverberg}
+H.~Tverberg, A generalization of Radon's theorem,
+\emph{J. London Math. Soc.} \textbf{41} (1966), 123--128.
+\href{https://doi.org/10.1112/jlms/s1-41.1.123}{DOI}.
+
+\bibitem{Helly}
+E.~Helly, \"Uber Mengen konvexer K\"orper mit gemeinschaftlichen Punkten,
+\emph{Jahresber. Deutsch. Math.-Verein.} \textbf{32} (1923), 175--176.
+
+\bibitem{AS}
+N.~Alon and S.~Smorodinsky,
+Extended VC-dimension, and Radon and Tverberg type theorems for unions of convex sets,
+\emph{Proc. 2026 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)}, 6223--6232;
+full version, \href{https://arxiv.org/abs/2506.17777v3}{arXiv:2506.17777v3} (2026).
+
+\bibitem{ASv2}
+N.~Alon and S.~Smorodinsky,
+Extended VC-dimension, and Radon and Tverberg type theorems for unions of convex sets,
+\href{https://arxiv.org/abs/2506.17777v2}{arXiv:2506.17777v2} (2025), earlier version, Theorem~5.4.
+
+\bibitem{CGSWX}
+W.~Chen, G.~Ge, Y.~Shu, Z.~Wang, and Z.~Xu,
+A Tverberg-type problem of Kalai: Two negative answers to questions of Alon and Smorodinsky, and the power of disjointness,
+\href{https://arxiv.org/abs/2510.20770v2}{arXiv:2510.20770v2} (2025).
+
+\bibitem{GSX}
+G.~Ge, Y.~Shu, and Z.~Xu,
+Tverberg's theorem for unions of convex sets: Sharp bounds and colored extensions,
+\href{https://arxiv.org/abs/2607.12449v2}{arXiv:2607.12449v2} (2026);
+\href{https://arxiv.org/abs/2607.12449v1}{earlier version}.
+
+\bibitem{GK}
+D.~Gale and V.~Klee,
+Continuous convex sets,
+\emph{Math. Scand.} \textbf{7} (1959), 379--391.
+\href{https://doi.org/10.7146/math.scand.a-10585}{DOI}.
+
+\bibitem{Wegner}
+G.~Wegner, $d$-collapsing and nerves of families of convex sets,
+\emph{Arch. Math.} \textbf{26} (1975), 317--321.
+\href{https://doi.org/10.1007/BF01229745}{DOI}.
+
+\bibitem{FT}
+L.~Fejes T\'oth,
+Some packing and covering theorems,
+\emph{Acta Sci. Math. (Szeged)} \textbf{12A} (1950), 62--67.
+\href{https://acta.bibl.u-szeged.hu/13588/}{Article}.
+
+\bibitem{ERS}
+H.~Edelsbrunner, A.~D.~Robison, and X.-J.~Shen,
+Covering convex sets with non-overlapping polygons,
+\emph{Discrete Math.} \textbf{81} (1990), 153--164.
+\href{https://doi.org/10.1016/0012-365X(90)90147-A}{DOI}.
+
+\bibitem{PV}
+M.~Pocchiola and G.~Vegter,
+On polygonal covers,
+in \emph{Advances in Discrete and Computational Geometry},
+Contemp. Math. \textbf{223}, Amer. Math. Soc., 1999, 257--268;
+\href{https://www.di.ens.fr/reports/1996/liens-96-16.A4.pdf}{LIENS 96-16} (1996).
+
+\bibitem{Sauer}
+N.~Sauer,
+On the density of families of sets,
+\emph{J. Combin. Theory Ser. A} \textbf{13} (1972), 145--147.
+\href{https://doi.org/10.1016/0097-3165(72)90019-2}{DOI}.
+
+\bibitem{Shelah}
+S.~Shelah,
+A combinatorial problem; stability and order for models and theories in infinitary languages,
+\emph{Pacific J. Math.} \textbf{41} (1972), 247--260.
+\href{https://doi.org/10.2140/pjm.1972.41.247}{DOI}.
+\end{thebibliography}
+\end{document}

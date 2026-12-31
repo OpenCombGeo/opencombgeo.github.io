@@ -1,0 +1,27 @@
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+plt.rcParams.update({'font.size': 11,'font.family':'DejaVu Sans','pdf.fonttype':42})
+fig, ax=plt.subplots(figsize=(7.1,2.9), constrained_layout=True)
+u=np.sqrt(6693/5000); l=1.160235457
+ax.set_xlim(1.152,1.165); ax.set_ylim(-.35,1.42)
+ax.axvspan(u,l,color='#eef5ee',zorder=0)
+ax.annotate('',xy=(1.1523,1),xytext=(u,1),arrowprops=dict(arrowstyle='-|>',lw=3,color='#266391'))
+ax.scatter([u],[1],color='#266391',s=65,zorder=3)
+ax.annotate('',xy=(1.1647,0),xytext=(l,0),arrowprops=dict(arrowstyle='-|>',lw=3,color='#a55c28'))
+ax.scatter([l],[0],color='#a55c28',s=65,zorder=3)
+ax.text((u+1.1523)/2,1.09,'upper bound',ha='center',color='#266391')
+ax.text((l+1.1647)/2,.09,'lower bound',ha='center',color='#a55c28')
+ax.text(u, .76, 'sqrt(6693/5000)', ha='center',color='#266391',fontsize=9)
+ax.text(l, -.21, '1.160235457…', ha='center',color='#a55c28',fontsize=9)
+ax.text((u+l)/2,.37,'strict\nseparation',ha='center',va='center',color='#3a633e',fontsize=11)
+ax.set_yticks([0,1],['Equal-diameter\nball coverings','Smaller-diameter\npartitions'])
+ax.set_xticks(np.arange(1.152,1.165,.002))
+ax.set_xlabel('Exponential base (bounds, not exact rates)')
+ax.spines[['top','left','right']].set_visible(False)
+ax.tick_params(axis='y',length=0)
+ax.grid(axis='x',alpha=.15)
+fig.savefig('figure-1.png',dpi=250,facecolor='white',metadata={'Software':'OpenCombGeo'})
+fig.savefig('figure-1.pdf',metadata={'CreationDate':None,'ModDate':None,'Creator':'OpenCombGeo'})
+plt.close(fig)

@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\title{Sharp-order polychromatic coloring of tuples on Cartesian grids}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\hypersetup{pdftitle={Sharp-order polychromatic coloring of tuples on Cartesian grids},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $G$ be a complete finite Cartesian grid in $\mathbb R^d$, and let $t\geq1$ and $k\geq2$. We construct a $k$-coloring of the $t$-element subsets of $G$ such that every axis-parallel box containing at least $C_d t k^{1/t}$ grid points contains a $t$-element subset of every color. The same coloring works for Euclidean balls and, more generally, for separable convex sublevel sets. A counting lower bound of order $t k^{1/t}$ shows that the order of the threshold is sharp, uniformly in $t$ and $k$ for fixed $d$. In particular, this removes the logarithmic factor in the bound for pairs on a planar regular grid posed by Biniaz, De Carufel, Maheshwari, Smid, Smorodinsky, and Stojakovi\'c. The construction uses the classical Faure generating matrices in a transposed role as a linear coloring of the grid digits. A prefix-independence property ensures that every sufficiently large aligned box contains every vertex color; a geometric reduction and the known vertex-to-tuple transfer complete the proof.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Polychromatic coloring; Cartesian grids; axis-parallel boxes; digital nets; finite fields; geometric hypergraphs.
+
+\section{Introduction}
+
+A geometric range system on a finite point set gives rise to a hypergraph: the hyperedges are the intersections of the ranges with the point set. In a polychromatic coloring, each sufficiently large hyperedge is required to contain every color. Instead of coloring individual vertices, one may color pairs or larger subsets of vertices and require that each sufficiently large hyperedge contain a subset of every color.
+
+Biniaz, De Carufel, Maheshwari, Smid, Smorodinsky, and Stojakovi\'c~\cite{bcmsss} studied this problem for several geometric hypergraphs. For the set of all vertices of a planar regular grid, they established an $O(\sqrt{k\log k})$ threshold for coloring pairs with respect to axis-parallel rectangles (Theorem 3 in \cite{bcmsss}). In the concluding section of their expanded manuscript, they ask whether this bound can be improved to match the counting lower bound $\Omega(\sqrt{k})$. They also obtained bounds of order $(k\log k)^{1/t}$ for fixed $t$ and fixed dimension for boxes and balls. Their study of arbitrary planar point sets raises different questions; here we make essential use of the complete Cartesian product structure.
+
+Our approach is to construct a linear-in-$k$ threshold for the simpler coloring of the vertices of a grid. The algebraic ingredient is classical: the generating matrices introduced by Faure~\cite{faure} for digital low-discrepancy sequences have an independence property for initial segments of rows. We apply their rows as vectors in the space of colors, rather than as the coordinate maps generating a digital sequence. This makes every sufficiently large aligned grid box contain all the colors.
+
+This application is related to the use of digital representations in dispersion problems. In particular, Bukh and Chao~\cite{bukhchao} construct point sets with small largest empty axis-parallel boxes; the connection with dispersion is also mentioned in \cite[Section 6]{bcmsss}. Our construction colors every point of the complete integer grid, so that each large box meets every color class. We use one and the same vertex coloring for boxes and balls by showing that every ball trace on a complete Cartesian grid contains a box trace of a fixed positive fraction of its size. Finally, the tuple-coloring argument is the vertex-to-tuple transfer already given in \cite[Lemma 8 and Theorem 7]{bcmsss}. We include a proof of the transfer to make explicit its dependence on the tuple size.
+
+\begin{definition}
+A complete finite Cartesian grid in $\mathbb R^d$ is a set
+\[
+ G=\prod_{i=1}^{d}\{h_i+\delta_i z:z\in I_i\},
+\]
+where $h_i\in\mathbb R$, $\delta_i>0$, and each $I_i$ is a nonempty finite interval of integers. In particular, the coordinate spacings need not be equal.
+
+Let $\mathcal R$ be a family of subsets of $\mathbb R^d$. For integers $t\geq1$ and $k\geq2$, denote by $f_{\mathcal R,d}(t,k)$ the least positive integer $q$ such that, for every complete finite Cartesian grid $G$, there is a map
+\[
+ \chi:\binom{G}{t}\longrightarrow\{1,\ldots,k\}
+\]
+with the following property: if $R\in\mathcal R$ and $|G\cap R|\geq q$, then for each $c\in\{1,\ldots,k\}$ there is a set $T\in\binom{G\cap R}{t}$ with $\chi(T)=c$.
+\end{definition}
+
+The tuples in this definition are unordered and have distinct vertices. The coloring need not be surjective when the grid itself is too small to contain $k$ distinct tuples.
+
+Denote the families of axis-parallel boxes and closed Euclidean balls by $\mathcal B$ and $\mathcal D$, respectively. We also consider the following wider class.
+
+\begin{definition}
+A separable convex sublevel set in $\mathbb R^d$ is a set of the form
+\[
+ \left\{x:\ \sum_{i=1}^d \varphi_i(x_i)\leq A\right\},
+\]
+where $\varphi_1,\ldots,\varphi_d:\mathbb R\to\mathbb R$ are convex functions and $A\in\mathbb R$. Write $\mathcal S$ for the family of such sets.
+\end{definition}
+
+This family includes Euclidean balls, axis-parallel ellipsoids, and balls in $\ell_p^d$ for $1\leq p<\infty$. Axis-parallel boxes also have this form, using nonnegative convex distances to the coordinate intervals.
+
+\begin{theorem}\label{thm:main}
+Fix $d\geq2$ and let $b$ be a prime with $b\geq d$. Put
+\[
+ L(t,k)=\min\left\{q:\binom qt\geq k\right\},
+ \qquad s(t,k)=\left\lceil t k^{1/t}\right\rceil .
+\]
+Then, for every $t\geq1$ and $k\geq2$,
+\begin{align*}
+ L(t,k)&\leq f_{\mathcal B,d}(t,k)
+       \leq b(2b)^d s(t,k),\\
+ L(t,k)&\leq f_{\mathcal D,d}(t,k)
+       \leq f_{\mathcal B\cup\mathcal S,d}(t,k)
+       \leq b(2b)^d(2d)^d s(t,k).
+\end{align*}
+In particular,
+\[
+ f_{\mathcal B,d}(t,k)=\Theta_d(t k^{1/t}),
+ \qquad
+ f_{\mathcal D,d}(t,k)=\Theta_d(t k^{1/t}).
+\]
+The constants are independent of $t$ and $k$. Moreover, the construction gives one coloring for all the range families above.
+\end{theorem}
+
+For $d=t=2$, the first inequality gives
+\[
+ f_{\mathcal B,2}(2,k)\leq32\left\lceil2\sqrt{k}\right\rceil .
+\]
+Thus the logarithmic factor in the regular-grid pair-coloring bound is unnecessary. The constant here is not optimized.
+
+\section{A digital coloring of the integer grid}
+
+Fix a prime $b\geq d$, and choose distinct elements $a_1,\ldots,a_d$ of the field $\mathbb F_b$. For an integer $r\geq1$, the color space will first be $\mathbb F_b^r$. For $1\leq i\leq d$ and $0\leq j<r$ define a vector $v_{ij}\in\mathbb F_b^r$ by specifying its coordinate of index $n$, $0\leq n<r$:
+\[
+ (v_{ij})_n=
+ \begin{cases}
+  \binom{n}{j}a_i^{\,n-j},&n\geq j,\\
+  0,&n<j.
+ \end{cases}
+\]
+The binomial coefficient is interpreted in $\mathbb F_b$, and a zeroth power is one.
+
+The matrices with these vectors as their rows are the Pascal-type matrices occurring in the classical Faure construction. For example, taking consecutive values of $a_i$ gives powers of the upper Pascal matrix. See \cite{faure,faurelemieux,dick}. The relevant property is independence of initial segments of rows, which we recall in a polynomial form.
+
+\begin{lemma}\label{lem:prefix}
+Let $0\leq e_i\leq r$ for $1\leq i\leq d$. If $\sum_i e_i=r$, then the vectors
+\[
+ \{v_{ij}:1\leq i\leq d,\ 0\leq j<e_i\}
+\]
+form a basis of $\mathbb F_b^r$. If $\sum_i e_i\geq r$, they span $\mathbb F_b^r$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\sum_i e_i=r$. Let $c=(c_0,\ldots,c_{r-1})$ be orthogonal, in the usual coordinate pairing over $\mathbb F_b$, to every indicated vector. Consider the polynomial
+\[
+ P(X)=\sum_{n=0}^{r-1}c_n X^n.
+\]
+By the binomial theorem, the coefficient of $Y^j$ in $P(a_i+Y)$ is
+\[
+ \sum_{n=j}^{r-1}c_n\binom nj a_i^{\,n-j}
+ =c\cdot v_{ij}.
+\]
+It vanishes for $0\leq j<e_i$. Hence $(X-a_i)^{e_i}$ divides $P(X)$. This argument uses polynomial coefficients and so is valid without any restriction involving the characteristic and the degree of $P$.
+
+Since the $a_i$ are distinct, the product $\prod_i(X-a_i)^{e_i}$ divides $P$. The product has degree $r$, whereas $P$ has degree at most $r-1$. Consequently $P=0$, so $c=0$. The $r$ indicated vectors therefore form a basis. For a sum larger than $r$, reduce some of the prefix lengths until their sum is $r$.
+\end{proof}
+
+For $z\in\mathbb Z^d$ and $1\leq i\leq d$, write the canonical residue of $z_i$ modulo $b^r$ as
+\[
+ z_i\bmod b^r=\sum_{j=0}^{r-1}\varepsilon_{ij}(z)b^j,
+ \qquad 0\leq\varepsilon_{ij}(z)<b .
+\]
+Define a vertex coloring of the integer grid by
+\begin{equation}\label{eq:color}
+ C_r(z)=\sum_{i=1}^d\sum_{j=0}^{r-1}
+            \varepsilon_{ij}(z)v_{ij}\in\mathbb F_b^r,
+\end{equation}
+where the digits in the sum are regarded as elements of $\mathbb F_b$. The coloring is periodic with period $b^r$ in each coordinate.
+
+\begin{definition}
+An aligned interval of exponent $e$ in $\mathbb Z$ is an interval
+\[
+ \{b^e A,b^e A+1,\ldots,b^e(A+1)-1\},
+ \qquad A\in\mathbb Z,\quad e\geq0 .
+\]
+An aligned box is the Cartesian product of such intervals.
+\end{definition}
+
+\begin{lemma}\label{lem:aligned}
+In the coloring \eqref{eq:color}, an aligned box with coordinate exponents $e_1,\ldots,e_d$, where $0\leq e_i\leq r$ and $\sum_i e_i\geq r$, contains each of the $b^r$ colors exactly $b^{\sum_i e_i-r}$ times.
+\end{lemma}
+
+\begin{proof}
+On the aligned interval of exponent $e_i$, precisely the first $e_i$ least significant digits of its coordinate are free, and the remaining digits up to index $r-1$ are fixed. This is true also for negative values of the coordinate, because the period $b^r$ is divisible by $b^{e_i}$.
+
+The free digits in all coordinates range independently over a space of dimension $\sum_i e_i$ over $\mathbb F_b$. By \eqref{eq:color}, the restriction of the coloring to the aligned box is an affine map whose linear part has vectors $v_{ij}$ for $j<e_i$ as its columns. These vectors span the color space by Lemma~\ref{lem:prefix}. Thus the map is surjective, and each fiber has the stated cardinality.
+\end{proof}
+
+This is an affine coloring of all digit vectors, using the row-independence condition for digital nets in a transposed role. The classical digital-net duality and its connection with linear codes are discussed, for instance, in \cite{niederreiterpirsic}; we do not claim a new digital-net construction.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.93\linewidth]{figure-1.png}
+ \caption{Left: the coloring \eqref{eq:color} for $d=b=2$ and $r=4$ on a $16\times16$ grid. The outlined aligned boxes have $16$ points each and each contains all $16$ colors. Right: a ball trace, the product of its available coordinate intervals, and the smaller box obtained by shrinking both coordinate intervals towards a nearest grid point.}
+ \label{fig:grid}
+\end{figure}
+
+\section{From aligned boxes to arbitrary boxes}
+
+\begin{lemma}\label{lem:interval}
+Every interval of $L\geq1$ consecutive integers contains an aligned interval of length at least $L/(2b)$.
+\end{lemma}
+\begin{proof}
+If $L=1$, take the singleton itself. For $L\geq2$, choose the largest integer $e\geq0$ with $2b^e\leq L$. Then $b^e>L/(2b)$. If $u$ is the first integer of the given interval, the smallest multiple of $b^e$ at least $u$ is at most $u+b^e-1$. The aligned interval beginning at this multiple ends no later than $u+2b^e-2$. It lies in the given interval.
+\end{proof}
+
+\begin{lemma}\label{lem:vertices}
+For every integer $s\geq2$, there is an $s$-coloring of the vertices of any complete finite Cartesian grid such that every box containing at least $b(2b)^d s$ grid points contains all $s$ colors.
+\end{lemma}
+
+\begin{proof}
+First suppose the number of colors is $b^r$, and use \eqref{eq:color}. A nonempty box trace on an integer grid has the form $\prod_i J_i$, where each $J_i$ is an interval of $L_i$ consecutive integers. Apply Lemma~\ref{lem:interval} to each interval and obtain an aligned subinterval of exponent $e_i$. If some $e_i>r$, replace that interval by one of its aligned subintervals of exponent $r$.
+
+If the original exponent in some coordinate is at least $r$, the resulting exponents have sum at least $r$. Otherwise the product of the selected lengths is at least $\prod_i L_i/(2b)^d$. Thus whenever the box trace has at least $(2b)^d b^r$ points, the resulting aligned box has exponents with sum at least $r$. By Lemma~\ref{lem:aligned}, it contains all the $b^r$ colors.
+
+For general $s\geq2$, choose the least $r\geq1$ satisfying $b^r\geq s$. Then $b^r\leq bs$. Merge the $b^r$ colors onto $s$ labels by any fixed surjection. A box seeing all the original colors continues to see all $s$ labels. Finally, identifying the vertices of the grid with their integer coordinate indices preserves all axis-parallel box traces. The construction therefore applies with any offsets and positive coordinate spacings.
+\end{proof}
+
+\section{Large box traces inside separable convex ranges}
+
+The next geometric lemma is where completeness of the Cartesian product matters. It does not require the grid points in a convex range to form another Cartesian product.
+
+\begin{lemma}\label{lem:inner}
+Let $G\subset\mathbb R^d$ be a complete finite Cartesian grid and let $R\in\mathcal S$. If $N=|G\cap R|>0$, there is an axis-parallel box $B$ such that $G\cap B\subseteq G\cap R$ and
+\[
+ |G\cap B|\geq\frac{N}{(2d)^d}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\varphi_i$ for the coordinate functions defining $R$. In each coordinate choose an available grid index $z_i^0$ at which
+$\varphi_i(h_i+\delta_i z)$ is minimized over $z\in I_i$. The corresponding product point belongs to $G$. Set
+\[
+ g_i(z)=\varphi_i(h_i+\delta_i z)
+                 -\varphi_i(h_i+\delta_i z_i^0),
+ \qquad
+ S=A-\sum_i\varphi_i(h_i+\delta_i z_i^0).
+\]
+Each $g_i$ is convex, is nonnegative on the available grid indices, and vanishes at $z_i^0$. The nonempty range condition implies $S\geq0$. The range trace is now described in integer coordinates by
+\[
+ z\in\prod_i I_i,\qquad \sum_i g_i(z_i)\leq S.
+\]
+
+For each coordinate, the available integer indices with $g_i(z)\leq S$ form an interval containing $z_i^0$. Write it as
+\[
+ J_i=\{z_i^0-L_i,\ldots,z_i^0+U_i\},
+ \qquad L_i,U_i\geq0.
+\]
+Every point of the range trace belongs to $\prod_i J_i$, because all the individual costs are nonnegative on the grid. Therefore
+\[
+ N\leq\prod_i(1+L_i+U_i).
+\]
+Shorten each $J_i$ to
+\[
+ J_i'=\{z_i^0-\lfloor L_i/d\rfloor,\ldots,
+                z_i^0+\lfloor U_i/d\rfloor\}.
+\]
+For $z=z_i^0-\ell\in J_i'$ with $L_i>0$, convexity gives
+\[
+ g_i(z)\leq
+ \frac{\ell}{L_i}g_i(z_i^0-L_i)
+ +\left(1-\frac{\ell}{L_i}\right)g_i(z_i^0)
+ \leq S/d.
+\]
+The right part of $J_i'$ is handled in the same way, and at the minimizing index the cost is zero. Consequently $\prod_i J_i'$ is contained in the range trace.
+
+The length of $J_i'$ is $W_i'=1+\lfloor L_i/d\rfloor+\lfloor U_i/d\rfloor$. By division with remainder,
+\[
+ 1+L_i+U_i\leq d W_i'+d-1\leq2d W_i'.
+\]
+Thus $\prod_i |J_i'|\geq N/(2d)^d$. The product $\prod_i J_i'$ is the trace of an axis-parallel box on $G$, giving the result.
+\end{proof}
+
+For a Euclidean ball with center $y$, the functions are $\varphi_i(x_i)=(x_i-y_i)^2$. The minimizing product point is a nearest grid point to $y$. In particular, the argument covers balls centered outside the bounding box of the grid, grids with unequal coordinate spacings, clipped traces at the boundary, and ties between minimizing grid coordinates.
+
+Combining Lemmas~\ref{lem:vertices} and \ref{lem:inner} shows that the same vertex coloring has all $s$ colors in every trace of a range from $\mathcal B\cup\mathcal S$ containing at least $b(2b)^d(2d)^d s$ points. No rotation or other change of coordinate axes is needed. The assertion for open balls follows as well, since the nonempty trace of an open ball on a finite grid equals that of a slightly smaller closed ball with the same center.
+
+\section{Coloring tuples and the counting lower bound}
+
+We complete the proof of Theorem~\ref{thm:main}. Recall the standard vertex-to-tuple transfer from \cite[Lemma 8]{bcmsss}. Let $s=s(t,k)$. Since $s\geq t$ and
+\[
+ \binom st=\prod_{j=0}^{t-1}\frac{s-j}{t-j}
+ \geq \left(\frac{s}{t}\right)^t\geq k,
+\]
+we can choose a surjection from the $t$-element subsets of $\{1,\ldots,s\}$ onto the $k$ tuple colors. Apply the vertex coloring with labels $1,\ldots,s$ constructed above. A tuple whose vertices have distinct labels receives the color of its set of labels under this surjection; a tuple with repeated labels receives, for example, color 1.
+
+If a range trace contains all $s$ vertex labels, it contains a tuple with any prescribed $t$-element set of distinct labels: choose one representative vertex for each of those labels. Hence it contains every tuple color. Lemma~\ref{lem:vertices} gives the claimed box threshold, and the estimate after Lemma~\ref{lem:inner} gives the simultaneous threshold for $\mathcal B\cup\mathcal S$.
+
+For the lower bound a trace with $q$ vertices has only $\binom qt$ distinct tuples, and therefore cannot contain $k$ colors if $q<L(t,k)$. This counting obstruction can be realized by a trace of either of the two geometric range families. In fact, a grid with only one nontrivial coordinate, containing $q$ consecutive points along a coordinate axis, is itself such a trace. Even if one restricts attention to complete nondegenerate cubic grids, one can take a box selecting $q$ consecutive vertices of a row. To realize the same row segment by a ball on $\{0,\ldots,N\}^d$ for $N\geq q$, take the center
+\[
+ \left((q-1)/2,-H,\ldots,-H\right)
+\]
+and squared radius
+\[
+ (d-1)H^2+\left((q-1)/2+1/4\right)^2 .
+\]
+For sufficiently large $H$, every off-row grid point has an excess squared distance of at least $2H+1$ in the last $d-1$ coordinates alone, exceeding the residual radius budget. The row points with indices $0,\ldots,q-1$ in the first coordinate lie in the ball, and the other row points do not.
+
+Taking $q=L(t,k)-1$ establishes the two lower bounds of Theorem~\ref{thm:main}; here $q\geq1$ because $k\geq2$. Finally,
+\[
+ k\leq\binom{L(t,k)}{t}
+ \leq\left(\frac{e L(t,k)}{t}\right)^t
+\]
+gives $L(t,k)\geq t k^{1/t}/e$. For the upper bounds, $s(t,k)\leq2t k^{1/t}$. This proves all assertions, with constants depending only on $d$.
+
+\section{Concluding remarks}
+
+The application of the Faure matrices turns the independence of initial row segments into exact equidistribution of colors on aligned integer boxes. Passing to arbitrary integer boxes costs only a dimension-dependent factor. The resulting linear vertex-coloring threshold, together with the existing tuple-coloring transfer, closes the order gap for pairs on a complete planar grid and removes the logarithmic factor in higher dimensions and for larger tuples. The bound is uniform in the tuple size.
+
+Two limitations are important. First, the geometric reduction for balls requires a complete Cartesian product: it does not apply to arbitrary subsets of grid vertices. In particular, it does not answer the separate question from \cite{bcmsss} about polynomial bounds for disk ranges on arbitrary planar point sets. Second, the result concerns the order of growth, not the best leading constant. Determining the dependence of the constants on the dimension, or obtaining sharp constants already for planar rectangles, remains a natural question.
+
+\medskip
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{bcmsss}
+A.~Biniaz, J.-L.~De Carufel, A.~Maheshwari, M.~Smid, S.~Smorodinsky, and M.~Stojakovi\'c,
+Polychromatic coloring of tuples in hypergraphs,
+\emph{41st International Symposium on Computational Geometry (SoCG 2025)},
+LIPIcs \textbf{332} (2025), Article 19.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2025.19}{doi:10.4230/LIPIcs.SoCG.2025.19}.
+Expanded manuscript \href{https://arxiv.org/abs/2503.22449v2}{arXiv:2503.22449v2}, 2026.
+
+\bibitem{bukhchao}
+B.~Bukh and T.-W.~Chao,
+Empty axis-parallel boxes,
+\emph{International Mathematics Research Notices} \textbf{2022} (18), 13811--13828.
+\href{https://doi.org/10.1093/imrn/rnab123}{doi:10.1093/imrn/rnab123}.
+
+\bibitem{dick}
+J.~Dick, F.~Y.~Kuo, and I.~H.~Sloan,
+High-dimensional integration: the quasi-Monte Carlo way,
+\emph{Acta Numerica} \textbf{22} (2013), 133--288.
+\href{https://doi.org/10.1017/S0962492913000044}{doi:10.1017/S0962492913000044}.
+
+\bibitem{faure}
+H.~Faure,
+Discr\'epance de suites associ\'ees \`a un syst\`eme de num\'eration (en dimension $s$),
+\emph{Acta Arithmetica} \textbf{41} (1982), 337--351.
+\href{https://doi.org/10.4064/aa-41-4-337-351}{doi:10.4064/aa-41-4-337-351}.
+
+\bibitem{faurelemieux}
+C.~Lemieux and H.~Faure,
+New perspectives on $(0,s)$-sequences,
+in \emph{Monte Carlo and Quasi-Monte Carlo Methods 2008}, Springer, 2009, 113--130.
+\href{https://doi.org/10.1007/978-3-642-04107-5_7}{doi:10.1007/978-3-642-04107-5\_7}.
+
+\bibitem{niederreiterpirsic}
+H.~Niederreiter and G.~Pirsic,
+Duality for digital nets and its applications,
+\emph{Acta Arithmetica} \textbf{97} (2001), 173--182.
+\href{https://doi.org/10.4064/aa97-2-5}{doi:10.4064/aa97-2-5}.
+\end{thebibliography}
+\end{document}
