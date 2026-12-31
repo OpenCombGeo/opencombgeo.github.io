@@ -1,0 +1,819 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{graphicx}
+\hypersetup{pdftitle={Sharp thresholds for random resolution of Cartesian powers},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\numberwithin{equation}{section}
+\title{Sharp thresholds for random resolution of Cartesian powers}
+\author{Alexander Tolmachev}
+\date{December 31, 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(G\) be a fixed finite connected graph on at least two vertices and let \(K\) be the number of distinct differences of rows of its distance matrix, including zero. We prove that independent random landmarks resolve the \(n\)-fold Cartesian power of \(G\) with high probability above \(2\log K\,n/\log n\), and fail with high probability below this threshold, in the sense of a fixed positive gap in the coefficient. The conclusion holds for independent coordinates drawn from any fixed full-support distribution on the vertices of \(G\). For arbitrary finite real metrics we obtain a variational formula for the threshold, involving the entropy of projected difference functions divided by their rational rank. We also determine the limiting minimum relative Hamming distance of the random landmark representations. A convex optimization problem on the base metric gives the limiting optimal relative separation over arbitrary landmark laws, including correlated coordinates, and hence the limit of fractional metric dimension. For stars, the optimal separation and fractional metric dimension are exact in every power with at least two factors. Finally, we determine the leading asymptotic of all three probabilistic metric dimensions of Cartesian graph powers. The proof combines counting projected types, lattice local limit estimates, and a second moment argument that controls the rank of overlapping types.
+\end{abstract}
+\noindent\textbf{Keywords.} Metric dimension; Cartesian powers; random landmarks; fractional metric dimension; probability thresholds; entropy; local limit theorem.
+
+\section{Introduction}
+
+A set of landmarks in a metric space resolves the space if every point is uniquely determined by its distances to the landmarks. The minimum cardinality of a resolving set in a graph is its metric dimension, an invariant introduced independently by Slater and by Harary and Melter. See the survey of Tillquist, Frongillo and Lladser~\cite{TFL}. We consider the sum metric on high Cartesian powers of a fixed finite metric space on at least two points and ask how many independent random landmarks suffice to resolve \emph{every} point simultaneously.
+
+There is an important distinction between optimizing a set of landmarks and sampling them independently. Erd\H{o}s and R\'enyi~\cite{ER} studied the corresponding binary coin-weighing and distance-recording problems; their estimates distinguish identification of a given input from simultaneous identification of all inputs. In particular, their random construction has the sufficient leading coefficient \(2\log 3\) for the binary all-input problem, in units of \(n/\log n\). Jiang and Polyanskii~\cite{JP} study the ordinary (deterministic) metric dimension of Cartesian graph powers. Their exact asymptotic for Hamming graphs, for instance, has coefficient \(2\log q\) for an alphabet of size \(q\). They ask in Conjecture~A of~\cite[Section 5]{JP} whether that latter coefficient holds for every connected \(q\)-vertex graph. We do not address this deterministic conjecture.
+
+Related random detection questions arise for the integer adder channel. Sedaghat, M\"uller and Marvasti~\cite{SMM} prove a sufficient loading bound for random detecting matrices with symmetric finite real or complex signature alphabets, depending on their rational rank. Section~III of their 2016 preprint revision gives the sufficient binary antipodal condition but does not establish a matching random-detection converse. The work of Erdo\u{g}an, Maringer and Polyanskii~\cite{EMP} gives the sufficient random signature length
+\[
+  (1+o(1))\frac{2n\log 3}{(1-2\tau)\log n}
+\]
+for correction of a fixed fraction \(\tau\) of erroneous output coordinates when the signature alphabet is \(\{0,\ldots,q-1\}\) and \(\tau<(q-1)/(2q)\). This is their Theorem~4, and includes the binary noiseless random upper bound. Their Theorems~1 and~3 also give deterministic converse bounds. Earlier, Bshouty~\cite{Bshouty} established the order of growth in the noisy coin-weighing problem and the obstruction at error fractions above \(1/4\). Our conclusions in these special cases concern the matching lower threshold for the specified independent ensemble, not improved deterministic constructions, and not the more general communication models studied in those works.
+
+The problem of maximizing the fraction of distinguishing landmarks is related to the fractional metric dimension of Arumugam and Mathew~\cite{AM}. For vertex-transitive graphs, Feng, Lv and Wang~\cite{FLW} determined this invariant in terms of the minimum size of a resolving neighborhood, and obtained exact Hamming values. We show that for every finite metric the limiting optimum relative separation, over arbitrary landmark distributions in its Cartesian powers, is given by a fixed-dimensional convex optimization problem. This yields the limit of fractional metric dimension for every fixed connected graph, and an exact value in every power of a star of order at least two. The argument does not determine the minimum cardinality of a deterministic landmark set attaining a prescribed relative separation.
+
+Worley~\cite{Worley} introduced the probabilistic metric dimension, the expected number of independent uniform landmark draws, with repetition, until resolution. Geneson, Lu and Worley~\cite{GLW} develop this invariant and its edge and mixed analogues, including exact formulas for several graph families and a general formula in terms of the numbers of non-resolving subsets. We determine their leading asymptotic for every fixed connected graph under Cartesian powers. Kelenc, Masa Toshi, \v{S}krekovski and Yero~\cite{Kelenc} proved that any vertex-resolving set of a connected bipartite graph also resolves its edges (Lemma~1), and that the deterministic metric and edge metric dimensions of a hypercube differ by at most one (Theorem~4). Its deterministic mixed and vertex metric dimensions coincide in dimensions at least three (Theorem~7). We make no assertion of equality of deterministic dimensions for general graphs.
+
+The principal new ingredient is a threshold theorem for a fixed finite table of real-valued additive observations. The formula requires not only counting row differences but also considering their rational spans and projections. A closely related entropy divided by rank principle occurs in the theory of local properties of random linear codes. Mosheiff, Resch, Ron-Zewi, Silas and Wootters~\cite{MRRZSW} characterize the threshold over a finite field by taking an extremum over the entropies of linear images of a type, normalized by rank. Their Def.~2.6, Lemma~2.7 and Theorem~2.8 give the precise finite-field statement, and their Claim~3.1 controls the entropy of rank-deficient pairs of types. See also Guruswami et al.~\cite{GMRSSW} for thresholds for random (not necessarily linear) codes.
+
+We use the analogous projected-type principle for real additive observations. Here full joint rank does not give exact independence; it is necessary to control lattice atom probabilities and small correlations between two random profiles. Second moment arguments with such local probability estimates also appear in random discrepancy, notably in the work of Altschuler and Niles-Weed~\cite{AN}. The new results here concern additive real observations and their metric applications.
+
+Throughout, \(\log\) denotes the natural logarithm. All base alphabets and distributions are fixed as the power tends to infinity. A high-probability statement means that its probability tends to one.
+
+\section{The threshold formula}
+
+\begin{definition}
+Let \(M\) be a real \(p\times q\) matrix with \(p\geq2\). For a word \(x\in[p]^n\) and a question \(s\in[q]^n\), define
+\[
+ A(x,s)=\sum_{j=1}^n M_{x_j,s_j}.
+\]
+Fix a probability distribution \(\nu\) on \([q]\) with every probability positive. Questions \(s^1,\ldots,s^m\) are independent with law \(\nu^{\otimes n}\). They resolve the words if the map \(x\mapsto (A(x,s^1),\ldots,A(x,s^m))\) is injective.
+\end{definition}
+
+If two distinct rows of \(M\) differ by a constant, swapping those row indices in two coordinate positions gives distinct words with identical answers to every question. We henceforth assume that no two distinct rows have constant difference. A distance matrix of a finite metric space with at least two points always has this property: the difference of the distances from two distinct points takes opposite nonzero values at the two points.
+
+Choose a basis of the finite-dimensional rational vector space spanned by the entries of \(M\). On clearing a common denominator, encode every entry as a vector \(M'_{i,s}\in\Z^b\). Sums of entries of \(M\) are equal if and only if the corresponding sums of vectors are equal. Define
+\begin{equation}\label{eq:D}
+ D=\{d_{ij}:i,j\in[p]\},\qquad
+ d_{ij}(s)=M'_{i,s}-M'_{j,s}-M'_{i,1}+M'_{j,1}.
+\end{equation}
+This is a set of \emph{distinct functions} on \([q]\), not a list indexed by ordered row pairs. Every \(d\in D\) satisfies \(d(1)=0\), \(D=-D\), and only equal row indices give the zero function.
+
+\begin{definition}
+For a symmetric subset \(S=-S\) of \(D\) containing zero and at least one nonzero function, let
+\[
+ V_S=\operatorname{span}_{\Q}\{d(s):d\in S,\ s\in[q]\},\qquad r_S=\dim_{\Q}V_S.
+\]
+For a probability law \(P\) on \(S\) put
+\[
+ B(S,P)=
+ \min_{\substack{1\leq h\leq r_S\\ L:V_S\twoheadrightarrow\Q^h}}
+        \frac{H_P(L\circ d)}{h},
+ \qquad
+ B=\max_S\max_{P} B(S,P).
+\]
+Here \(L\) is rational linear and \(H_P(L\circ d)\) is the entropy of the \emph{function} \(L\circ d\) when the label \(d\) has law \(P\).
+\end{definition}
+
+In particular this entropy is not the entropy of a single answer at a random question coordinate. The minimum can be taken over a finite family of quotient maps: for any \(L\), let \(U\) be the span of all differences \(d(s)-e(s)\), for all \(s\), for each pair of labels identified as functions by \(L\). Then \(U\subseteq\ker L\). Quotienting by \(U\) induces exactly the same identifications among labels and has rank at least \(h\), so its entropy divided by rank is no greater. There are finitely many possible such spans and ranks. Thus \(B(S,P)\) is continuous and concave in \(P\), being a finite minimum of continuous concave functions. It is invariant under negating the labels. We can take a maximizing law symmetric, and approximate it arbitrarily closely by symmetric laws of full support. The value is independent of the chosen rational encoding, because changes of basis and common denominator are invertible rational linear transformations. It is positive: take \(S=\{0,d,-d\}\) for nonzero \(d\). Every nonzero quotient of \(V_S\) distinguishes these three functions, and the uniform law gives \(B(S,P)=\log 3/r_S\).
+
+\begin{theorem}\label{thm:threshold}
+Let \(B\) be as above. For every \(\eta>0\), the probability of resolution tends to one if
+\[
+ m\geq (2B+\eta)\frac n{\log n},
+\]
+and tends to zero if
+\[
+ m\leq (2B-\eta)\frac n{\log n}.
+\]
+Integer rounding does not change the assertions. In the lower assertion the positive-coefficient range is understood. No assertion is made for a shrinking window about \(2B\,n/\log n\).
+\end{theorem}
+
+For integer entries of \(M\), the value space has dimension one, and every nonzero \(S\) gives \(B(S,P)=H(P)\). Thus \(B=\log |D|\). For a distance matrix of a finite real metric, two row differences can differ by a constant only if they are equal: each uncentered row difference has minimum \(-d(i,j)\) and maximum \(d(i,j)\) by the triangle inequality and evaluation at \(i,j\). Its extremal midpoint is zero, so a constant shift relating two such functions must be zero. In particular \(D\) has the cardinality of the set of actual differences of rows of a distance matrix.
+
+\begin{corollary}\label{cor:graph}
+For every fixed finite connected graph \(G\) on at least two vertices, let \(K\) be the number of distinct differences of rows of its distance matrix, including zero. For independent landmarks in \(G^{\square n}\) drawn from any fixed full-support product law, the sharp resolution threshold is
+\[
+                      \frac{2\log K\,n}{\log n}
+\]
+in the sense of Theorem~\ref{thm:threshold}. For the Hamming graph with alphabet size \(q\), \(K=1+q(q-1)\).
+\end{corollary}
+\begin{proof}
+Distances in \(G^{\square n}\) are sums of the integer distances in each coordinate, so this follows from the integer case. For the distance matrix of the complete graph, each nonzero row difference has one entry \(1\), one entry \(-1\), and all other entries zero.
+\end{proof}
+
+\section{Lattice probability estimates}
+
+We record the local estimates used in the proof. A finite list of integer vector laws means a finite collection of random vectors of fixed dimension and finite support, with fixed probabilities. Every law in the applications below has zero in its support.
+
+\begin{lemma}\label{lem:atoms}
+Suppose that the union of the supports of a finite list of integer vector laws containing zero spans a real vector space of dimension \(h\). For a sum of independent vectors, with at least \(k\) copies of each law in the list, the maximum atom is \(O(k^{-h/2})\). Additional independent summands do not increase this bound. The constants can be chosen uniformly over a finite collection of lists.
+\end{lemma}
+\begin{proof}
+Work in a lattice basis for the subgroup generated by the supports. This subgroup has rank \(h\), since the vectors are integral, and becomes \(\Z^h\). Let \(Y\) be a sum of one independent copy of each law. Its support contains zero and generates this lattice, because we can set every other summand to zero. Consequently its covariance matrix is positive definite, and its characteristic function on \([-\pi,\pi]^h\), viewed as a torus, has modulus one only at zero. Near zero, the modulus is bounded above by \(\exp(-c\|\theta\|^2)\) for some \(c>0\); away from zero it is bounded strictly below one by compactness. Fourier inversion for \(k\) independent copies of \(Y\) bounds every atom by \(O(k^{-h/2})\). The original sum contains such a subsum, and convolution with the other summands cannot increase the maximum atom.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let \(Y_1,\ldots,Y_n\) be independent vectors from a fixed finite list of integer vector laws in \(\Z^h\). Suppose every law has zero in its support, the total mean is zero, and each law in some generating sublist occurs at least \(\gamma n\) times, where \(\gamma>0\) is fixed. Here generating means that the subgroup generated by the supports of this sublist equals \(\Z^h\). If \(A=\sum_i\Cov(Y_i)\), then
+\[
+ \Prob\left\{\sum_iY_i=0\right\}
+    =(2\pi)^{-h/2}(\det A)^{-1/2}\bigl(1+O(n^{-1})\bigr).
+\]
+The error is uniform over the allowed multiplicities.
+\end{lemma}
+\begin{proof}
+The eigenvalues of \(A\) are bounded above and below by positive constants times \(n\): the upper bound follows from bounded supports, and the lower bound follows from the generating sublist, since a linear functional constant on the support of every member of that sublist must vanish identically.
+
+Write \(\phi_i(\theta)=\E e^{\mathrm{i}\langle\theta,Y_i\rangle}\). The product of the moduli of the characteristic functions of the generating sublist equals one only at zero on the torus. Thus, outside a fixed neighborhood of zero, the modulus of \(\prod_i\phi_i\) is \(O(e^{-c n})\), and inside that neighborhood it is bounded by \(\exp(-c n\|\theta\|^2)\), with a uniform \(c>0\). In particular the integral outside \(\|\theta\|\leq n^{-2/5}\) contributes \(O(e^{-c' n^{1/5}})\).
+
+Inside this ball, expand the logarithm of each characteristic function at zero. The first-order terms cancel by the zero total mean, the quadratic term is \(-\theta^\mathsf{T}A\theta/2\), the cubic term is imaginary and odd, and the fourth-order remainder is \(O(n\|\theta\|^4)\). These statements are uniform because the list is fixed. Exponentiating and integrating over the symmetric ball, the cubic term integrates to zero against the centered Gaussian. The error is bounded by a constant times the integral of
+\[
+ \exp(-c n\|\theta\|^2)
+       \bigl(n\|\theta\|^4+n^2\|\theta\|^6\bigr),
+\]
+which is \(O(n^{-h/2-1})\) by scaling \(\theta=n^{-1/2}u\). The Gaussian tail outside the ball is exponentially small. Fourier inversion and the Gaussian integral now give the stated formula. The leading quantity is \(\Theta(n^{-h/2})\), so the error is relative \(O(n^{-1})\). The full lattice assumption avoids any additional periodicity factor.
+\end{proof}
+
+These lemmas will also be applied to integer vectors of dimension \(2h\), and to subgroups of a fixed integer value space. In the latter case one first takes a lattice basis for the subgroup; the estimates of the maximum atom are unchanged.
+
+\section{The upper threshold}
+
+Fix \(\eta>0\) and \(m=\lceil(2B+\eta)n/\log n\rceil\). Suppose two different words have identical answer vectors. By~\eqref{eq:D}, their coordinatewise row differences give a nonzero sequence \(d_1,\ldots,d_n\in D\) and an integer offset \(z\in\Z^b\) such that
+\begin{equation}\label{eq:offset}
+                  \sum_{j=1}^n d_j(s_j^\ell)=z,
+                     \qquad 1\leq\ell\leq m .
+\end{equation}
+Every coordinate row difference differs from its centered label by a bounded integer vector, so there are only \(O(n^b)\) possible offsets \(z\).
+
+Call a nonzero label sparse in a sequence if it occurs fewer than \(n/(\log n)^2\) times. If all the nonzero labels are sparse, there are \(O(n/(\log n)^2)\) nonzero positions. The number of such sequences, including offsets, is \(\exp(o(n/\log n))\), since the alphabet \(D\) is fixed. Conditioning on all but one nonzero position, the probability of the equality in one question is at most \(1-c_0\) for a fixed \(c_0>0\): every nonzero label is nonconstant and the question law has full support. Independence of questions bounds the probability of any sparse-only collision by
+\[
+                \exp(o(n/\log n))(1-c_0)^m=o(1).
+\]
+
+For any other sequence, form \(S\) from its nonzero labels occurring at least \(n/(\log n)^2\) times, their negatives, and zero. Temporarily replace all sparse nonzero positions by zero, and let \(P\) be the type (empirical law) of this modified sequence. There are only polynomially many types and constantly many choices of \(S\). Choose \(L:V_S\to\Q^h\) attaining the minimum in \(B(S,P)\), from the finite family described in Section~2. Extend \(L\) rationally to the ambient value space and multiply by a common denominator, so its outputs on integer vectors are integral. The original collision implies the projected form of~\eqref{eq:offset}.
+
+To count possible projected equations, record the positions and labels of the sparse entries, taking \(\exp(o(n))\) possibilities, and the offset, taking polynomially many possibilities. For the other slots record only the projected dense profile \(L\circ d_1,\ldots,L\circ d_n\), with sparse positions set to zero. Its type is the function-valued pushforward of \(P\), hence the number of such profiles is at most \(\exp(nH_P(L\circ d))\). These data determine the projected equation in every question.
+
+The projected values of the dense labels span dimension \(h\): adding their negatives does not change this span. All corresponding laws have zero in their supports, and every dense label occurs at least \(n/(\log n)^2\) times. Lemma~\ref{lem:atoms}, with other summands treated by convolution, bounds the probability of each fixed projected equation in one question by \(O((n/(\log n)^2)^{-h/2})\). Independence and the bound \(H_P(L\circ d)\leq hB\) therefore give
+\[
+ \begin{split}
+ \Prob\{\text{one of these equations holds in all questions}\}
+ &\leq
+ \exp\bigl(nH_P(L\circ d)+o(n)\bigr)
+       \bigl(O((n/(\log n)^2)^{-h/2})\bigr)^m\\
+ &\leq \exp(-h\eta n/2+o(n)).
+ \end{split}
+\]
+All constants are uniform because the families of labels and quotient maps are finite. Summing over the types and \(S\) proves the upper threshold. The proof also shows that the probability of any collision involving a dense label is exponentially small in \(n\), a fact we will use later. Larger values of \(m\) follow by monotonicity.
+
+\section{The lower threshold}
+
+Let \(0<c<2B\) and \(m=\lfloor cn/\log n\rfloor\). Choose \(S\) and a symmetric full-support law \(P\) on \(S\) such that
+\[
+                          B(S,P)>c/2.
+\]
+Put \(r=r_S\) and choose a lattice basis for the subgroup generated by the values \(d(s)\), \(d\in S,\ s\in[q]\). This subgroup becomes \(\Z^r\). For each \(d\in S\setminus\{0\}\) choose \(n_d=\lfloor nP(d)\rfloor\) occurrences of that label; fill the remaining positions with zero. Thus the empirical laws \(P_n\) tend to \(P\), satisfy \(n_d=n_{-d}\), and every label count is \(\Theta(n)\).
+
+For each pair \(d,-d\), choose two actual opposite row differences representing them. The offset vectors of these choices are opposite. For zero use equal row indices. Every ordering of the chosen labels is therefore realizable by a pair of different words whose actual offset sum is zero. Its mean sum in a random question is also zero, exactly, by the symmetry of the label counts.
+
+Let \(\mathcal T_n\) be the set of these orderings, and let \(Z\) count the orderings whose sum is zero in all \(m\) questions. It suffices to show \(\Prob(Z>0)\to1\). For \(x,y\in\mathcal T_n\) write \(p_n\) for the common one-question probability of zero sum, and \(p_{xy}\) for the joint probability of zero sums. For independent uniform \(x,y\) from this type,
+\begin{equation}\label{eq:second}
+             \frac{\E Z^2}{(\E Z)^2}
+                 =\E_{x,y}\left[\left(\frac{p_{xy}}{p_n^2}\right)^m\right].
+\end{equation}
+The covariance of a single sum is
+\[
+ A=\sum_{d\in S}n_d\,\Cov(d(s)),\qquad s\sim\nu.
+\]
+Its eigenvalues are \(\Theta(n)\). Lemma~\ref{lem:local} applies, because every label appears linearly often and the value subgroup was chosen as the lattice, giving
+\begin{equation}\label{eq:p}
+              p_n=(2\pi)^{-r/2}(\det A)^{-1/2}
+                          (1+O(n^{-1})).
+\end{equation}
+
+\subsection{Pairs with small correlations}
+
+Call a pair of orderings good if each joint label \((d,0)\), \((0,d)\) for \(d\neq0\) occurs at least \(\gamma n\) times, for a sufficiently small fixed \(\gamma>0\). Conditional on one ordering, the occurrence count of each joint label is hypergeometric with mean \(n_dn_e/n=\Theta(n)\). The usual hypergeometric tail bound, summed over the finite label set, gives probability \(\exp(-\Omega(n))\) that the pair is not good.
+
+In the good case the joint sum has covariance
+\[
+                   \begin{pmatrix}A&C\\ C^\mathsf{T}&A\end{pmatrix},
+ \qquad C=\sum_{j=1}^n\Cov(d_{x,j}(s),d_{y,j}(s)).
+\]
+The axis joint labels generate \(\Z^r\oplus\Z^r\) and occur linearly often. Hence Lemma~\ref{lem:local} applies uniformly in dimension \(2r\). The eigenvalues of the joint covariance are uniformly of order \(n\). With \(R=A^{-1/2}CA^{-1/2}\), the singular values of \(R\) stay bounded away from one, because the joint normalized covariance has a uniform positive lower eigenvalue. The Schur complement and~\eqref{eq:p} give
+\[
+ \frac{p_{xy}}{p_n^2}
+ =\det(I-R^\mathsf{T}R)^{-1/2}(1+O(n^{-1}))
+ \leq \exp\left(O(n^{-1})+
+                 O(\|C\|_F^2/n^2)\right).
+\]
+Here \(\|\cdot\|_F\) denotes the Frobenius norm; the last bound follows from
+\(-\log(1-u^2)=O(u^2)\) on a fixed compact subinterval of \([0,1)\).
+
+Conditional on \(x\), every entry of \(C\) has expectation zero by the symmetric counts of \(y\). Transposing any two labels of \(y\) changes that entry by a bounded amount. For completeness, reveal a uniform random ordering of a fixed multiset by first permuting labeled copies. In the resulting Doob martingale, conditional laws with two different next labels are coupled by a single transposition of the remaining entries. The bounded transposition sensitivity therefore bounds each martingale increment by a constant. Azuma's inequality, and a union bound over the fixed number of entries, give positive constants \(a_0,a_1\) such that
+\[
+          \Prob\{\|C\|_F>u\mid x\}
+                       \leq a_0 e^{-a_1u^2/n}.
+\]
+In particular, for \(\lambda=O(m/n^2)\),
+\[
+ \E\exp(\lambda\|C\|_F^2)
+ \leq 1+a_0\int_0^\infty
+       \lambda e^{\lambda v-a_1v/n}\,dv
+ =1+O(m/n).
+\]
+Thus the contribution of good pairs to~\eqref{eq:second} is at most \(1+O(1/\log n)\).
+
+\subsection{Pairs of reduced joint rank}
+
+We handle all non-good pairs, including those for which the covariance is nearly singular. Fix a sufficiently small constant \(\delta>0\). For a pair \(x,y\), let \(T\subseteq S\times S\) be the joint labels occurring at least \(\delta n\) times. Define the rational subspace
+\[
+ W=\operatorname{span}_{\Q}
+       \{(d(s),e(s)):(d,e)\in T,\ s\in[q]\}
+       \subseteq V_S\oplus V_S .
+\]
+Each projection of \(W\) onto \(V_S\) is surjective: every marginal label has frequency at least \(\frac12\min P\) for large \(n\), and can occur with fewer than \(|S|\) other labels, so some associated joint label is frequent as long as \(|S|\delta<\frac12\min P\). Write \(\dim W=2r-h\); surjectivity gives \(0\leq h\leq r\).
+
+Condition on all coordinates with infrequent joint labels. The remaining laws are supported in the integer subgroup of \(W\), contain zero, and their values span \(W\); each occurs at least \(\delta n\) times. Lemma~\ref{lem:atoms} gives the joint probability bound \(O_\delta(n^{-(2r-h)/2})\). Consequently~\eqref{eq:p} yields
+\begin{equation}\label{eq:ratio}
+                       \frac{p_{xy}}{p_n^2}
+                              \leq C_\delta n^{h/2}.
+\end{equation}
+There are only finitely many possible \(T,W\), making this bound uniform for fixed \(\delta\). If \(h=0\), this bound and the exponentially small probability of a non-good pair show that their contribution to~\eqref{eq:second} is \(o(1)\).
+
+For \(h\geq1\), choose a basis for the annihilator of \(W\). Write the corresponding linear functionals in block form as \([L,-L']\), where \(L,L':V_S\to\Q^h\). Each map has rank \(h\). Indeed, a linear dependence among either block's rows would give a nonzero functional in the annihilator vanishing identically on one of the two factors, contradicting surjectivity of the other projection. It follows that
+\begin{equation}\label{eq:shared}
+                    L\circ d=L'\circ e
+                         \qquad ((d,e)\in T)
+\end{equation}
+as functions on \([q]\).
+
+For fixed \(x\), the projected sequence \(L'\circ y\) is uniformly distributed among all orderings of the projected type of \(P_n\): each projected ordering has the same number of lifts because the counts inside each projected class are fixed. Its type class has cardinality
+\[
+                    \exp(nH_{P_n}(L'\circ d)+O(\log n))
+\]
+by Stirling's formula. On the other hand,~\eqref{eq:shared} requires it to agree with the specified projected sequence \(L\circ x\) except on at most \(\rho n\) positions, where \(\rho=|S|^2\delta\). There are at most
+\(\exp(n(H_{\mathrm{bin}}(\rho)+\rho\log|S|)+O(\log n))\)
+such sequences, for \(0<\rho<1/2\), where
+\(H_{\mathrm{bin}}(u)=-u\log u-(1-u)\log(1-u)\).
+This estimate follows by choosing the exceptional positions and one of at most \(|S|\) projected labels in each.
+
+Fix one annihilator basis for each possible \(T\). By definition of \(B(S,P)\) and the convergence \(P_n\to P\),
+\[
+                   H_{P_n}(L'\circ d)\geq hB(S,P)-o(1)
+\]
+uniformly over this finite collection. Choose \(\delta\) so small that
+\(
+ H_{\mathrm{bin}}(\rho)+\rho\log |S|
+   <(B(S,P)-c/2)/3.
+\)
+Multiplying the resulting estimate of the probability of each such pair type by the \(m\)-th power of~\eqref{eq:ratio}, we get an upper bound
+\[
+ \exp\left(-nhB(S,P)
+       +n(H_{\mathrm{bin}}(\rho)+\rho\log|S|)
+       +nhc/2+o(n)\right)=\exp(-\Omega(n)).
+\]
+Summing over the finite collection of \(T\) handles all \(h\geq1\).
+
+Combining the two subsections, the right side of~\eqref{eq:second} is at most \(1+o(1)\), and is always at least one. The second moment inequality yields \(\Prob(Z>0)\to1\), proving failure of resolution. Since \(c<2B\) was arbitrary, monotonicity completes the proof of Theorem~\ref{thm:threshold}.
+
+\section{Examples of the variational formula}
+
+\subsection{Finite-rank signature alphabets}
+For binary inputs and a finite real signature alphabet \(\Sigma\) with full-support sampling law, take the two rows to be \(0\) and the entries of \(\Sigma\). There is one nonzero centered label \(d\), up to sign, and \(D=\{0,d,-d\}\). Its value span has rational rank
+\[
+                  r=\dim_\Q \operatorname{span}_\Q(\Sigma-\Sigma).
+\]
+We assume \(r\geq1\). Every nonzero quotient distinguishes these three functions. Thus \(B=\log3/r\), and the sharp threshold is \(2\log3\,n/(r\log n)\). The same proof applies to finite complex alphabets by encoding in a basis of their finite-dimensional rational span in \(\mathbb C\). If the alphabet is symmetric, its difference span agrees with its rational span. This recovers the leading upper coefficient in the sufficient assertion of Sedaghat et al.~\cite[Theorem 4]{SMM} in its finite symmetric alphabet setting, and provides the converse for the independent ensemble with fixed full-support law. Equality is exact; no result for small analog perturbations or Gaussian signatures is asserted.
+
+\subsection{Trees with independent edge lengths}
+
+Let \(T\) be a finite tree on at least two vertices with positive edge lengths linearly independent over \(\Q\), with its vertex set as the metric space and its path-length metric. Each distance can be represented as the vector of indicators of edges on the path. For any edge \(e\), its removal partitions the vertices into two sets. The \(e\)-coordinate of the distance metric is the corresponding cut metric. Thus the row-difference function projected to that coordinate is one of \(0,f_e,-f_e\) after centering, where \(f_e\) is the nonzero difference of the two cut rows.
+
+In every nontrivial \(S\), some edge coordinate is nonzero on \(V_S\), giving a rank-one quotient whose projected label entropy is at most \(\log3\). Therefore \(B\leq\log3\). Conversely, two adjacent vertices across an edge give a row difference supported only on that edge coordinate. The three-label subset formed from this difference, its negative and zero has rank one, and the uniform law gives \(B\geq\log3\). Hence for every such tree the coefficient in the random threshold is exactly \(2\log3\), independently of the size and branching of the tree.
+
+For comparison, an unweighted path on \(q\) vertices has \(q(q-1)+1\) distinct row differences. Indeed, the successive differences of the function associated with two vertices are zero outside the interval between them and have a fixed nonzero sign and magnitude inside it, uniquely specifying the ordered pair. Its coefficient is therefore \(2\log(1+q(q-1))\).
+
+\subsection{Products of different length scales}
+
+Let \(X_1,\ldots,X_s\) be finite metric spaces on at least two points each, with each distance set contained in a finite-dimensional rational vector space \(V_i\subseteq\R\); assume the sum of these spaces is direct. Equip \(X=\prod_i X_i\) with the sum metric. Every exact real distance answer on \(X^n\) uniquely determines all its component sums, by the direct sum assumption. Consequently a list of landmarks resolves all words precisely when its projection to each factor resolves the words of \(X_i^n\). This equivalence follows also in the reverse direction by fixing the other factor words. For landmarks with any full-support law on \(X\) sampled independently in each coordinate, the marginal law in each factor has full support. Since there are finitely many factors, Theorem~\ref{thm:threshold} gives
+\[
+                            B_X=\max_i B_{X_i}.
+\]
+The same conclusion follows from the projection formula by composing a projection to an active factor with that factor's optimizing quotient map, and by taking a subset of differences supported in one factor for the opposite inequality.
+
+For example, consider the weighted Hamming metric on the product of \(s\) alphabets of sizes \(q_i\geq2\) with positive, rationally independent weights. Its threshold coefficient is
+\[
+                 2\max_{1\leq i\leq s}\log(1+q_i(q_i-1)).
+\]
+If all weights agree and every alphabet has the same size \(q\), the base space is already the \(s\)-fold Hamming graph. Its distinct difference functions are the independent sums of the component differences: evaluating one coordinate at a time with the other coordinates fixed at the reference point proves that the centered functions distinguish the component labels. The coefficient is then \(2s\log(1+q(q-1))\). The disparity between the coefficients is compatible with arbitrarily small perturbations of the weights, because the questions are assumed to return exact real distances.
+
+\section{Minimum relative separation}\label{sec:errors}
+
+The same threshold determines the relative distance of the random answer vectors. Write \(\Delta_m\) for the minimum of the relative Hamming distances of the answer vectors of two different input words, with the convention that a collision has distance zero. Let \(Z_{ij}=M_{i,s}-M_{j,s}\) for \(s\sim\nu\), using actual real row differences. Define
+\begin{equation}\label{eq:delta}
+ \delta_*=1-\max\left\{
+       \max_{i\neq j}\Prob(Z_{ij}=0),\
+       \max_{i\neq j}\sum_z\Prob(Z_{ij}=z)^2\right\}.
+\end{equation}
+Both maxima are over a fixed finite set of row pairs and values. The assumptions imply \(0<\delta_*<1\), since all row differences are nonconstant.
+
+\begin{theorem}\label{thm:distance}
+In the model of Theorem~\ref{thm:threshold}, if \(m\sim cn/\log n\) for a fixed \(c>0\), then
+\[
+         \Delta_m \ \xrightarrow{\Prob}\
+                    \min\{\delta_*,\max(0,1-2B/c)\}.
+\]
+\end{theorem}
+\begin{proof}
+For words differing at a single slot, their probability of equal answers is at most \(1-\delta_*\). For words differing at two or more slots, condition on all but any two of their different slots. The maximum atom of the convolution of their independent actual row differences is at most the product of the \(\ell_2\) norms of the two laws, by Cauchy--Schwarz. This is again at most \(1-\delta_*\). Moreover this bound is attained by a pair differing at one slot or by a pair differing at two slots with opposite maximizing row differences, as appropriate for the maximum in~\eqref{eq:delta}.
+
+For either such pair, the number of different answers in the \(m\) questions is binomial with parameter \(\delta_*\); hence \(\Delta_m\leq\delta_*+o_{\Prob}(1)\). Also, for each fixed \(\beta<\min(1,2B/c)\), \(0<\beta<1\), the first \(\lfloor\beta m\rfloor\) questions fail to resolve with high probability by Theorem~\ref{thm:threshold}. A pair agreeing on them has relative distance at most \(1-\beta+1/m\). Letting \(\beta\) tend to \(\min(1,2B/c)\) yields the other upper bound and covers \(c\leq2B\).
+
+For the lower bound, assume \(c>2B\) and choose a fixed \(0\leq\alpha<\min(\delta_*,1-2B/c)\). We show that with high probability no pair of different words has at most \(\lfloor\alpha m\rfloor\) differing answers. First consider the sequences of row differences for which all nonzero centered labels are sparse, in the sense of Section~4. Here we retain the actual row difference at each nonzero slot rather than just the centered label and total offset. The number of such sequences is \(\exp(o(m))\). For each, the difference-count is binomial with parameter at least \(\delta_*\) by the preceding argument. A fixed-gap binomial lower-tail bound and the union bound show that no sparse sequence has difference-count at most \(\lfloor\alpha m\rfloor\), with high probability.
+
+For all other sequences, the proof of the upper threshold exponentially bounds the probability of any dense collision on a given list of \(m-\lfloor\alpha m\rfloor\) questions, because \((1-\alpha)c>2B\). There are at most \(2^m=\exp(o(n))\) subsets of questions. A union bound shows that no such pair agrees on as many as \(m-\lfloor\alpha m\rfloor\) questions. This proves the claimed convergence.
+\end{proof}
+
+Deletion of any \(\lfloor\alpha m\rfloor\) answers leaves a resolving list if and only if the minimum Hamming distance exceeds that integer. Likewise, correction of any \(\lfloor\alpha m/2\rfloor\) arbitrary substitutions is possible if and only if the minimum distance exceeds \(2\lfloor\alpha m/2\rfloor\), by disjointness of Hamming balls. For \(0\leq\alpha<\delta_*\), the sharp coefficient for both properties is therefore \(2B/(1-\alpha)\), with a fixed positive gap on either side. At \(\alpha\geq\delta_*\), both properties fail with high probability for every fixed positive coefficient \(c\): use the maximizing one-slot or two-slot witness above in disjoint groups of slots. There are linearly many such independent witnesses, each binomial with parameter \(\delta_*\). By the central limit theorem the probability that an individual count is at most \(\delta_*m-O(1)\) stays bounded below by a positive constant. Thus some witness meets the failure condition with high probability, allowing the bounded rounding differences in either property.
+
+For a uniform binary alphabet with binary Hamming distances, \(\delta_*=1/2\) and \(B=\log 3\). In the binary-input detecting matrix model with uniformly sampled integer signature entries in \(\{0,\ldots,q-1\}\), \(\delta_*=1-1/q\) and \(B=\log3\). For this latter model the sufficient leading coefficient \(2\log3/(1-2\tau)\) for correction of \(\tau m\) errors is already in~\cite[Theorem 4]{EMP}. The new conclusion is the reverse iid threshold and the limiting separation profile, together with the general additive matrix and metric cases. The deterministic fault-tolerant and \(k\)-metric dimensions use related separation criteria; see~\cite{Fault}. We do not determine the optimal deterministic landmark cardinality for those parameters; Section~\ref{sec:optimal-separation} gives an upper bound on the achievable relative separation, independently of cardinality.
+
+\section{Optimal separation over arbitrary landmark laws}\label{sec:optimal-separation}
+
+The parameter in~\eqref{eq:delta} depends on the one-coordinate
+sampling law. We now optimize it and show that its optimum is an
+asymptotic upper bound even when the coordinates of the landmarks
+are arbitrarily dependent. In this section \(X\) is a fixed finite
+metric space with at least two points, equipped on \(X^n\) with the
+sum metric \(d_n\).
+
+For a probability distribution \(\nu\) on \(X\) and distinct
+\(a,b\in X\), write \(p_{ab,\nu}\) for the distribution of
+\(d(a,S)-d(b,S)\), where \(S\) has law \(\nu\). Define
+\begin{equation}\label{eq:opt-collision}
+ C(\nu)=\max_{a\ne b}
+ \left\{p_{ab,\nu}(0),\ \sum_z p_{ab,\nu}(z)^2\right\},
+ \qquad
+ C_*=\min_{\nu} C(\nu),\qquad s_*=1-C_*.
+\end{equation}
+The sums run over the finitely many possible real differences.
+The minimum is taken over all probability distributions, including
+those without full support. Each atom is a linear function of
+\(\nu\), so the minimum in~\eqref{eq:opt-collision} is a convex
+optimization problem of fixed dimension, independent of \(n\).
+It is attained by compactness of the probability simplex.
+Moreover, \(0<C_*<1\): the squared sum of the probabilities is
+at least \(1/|X|\), while for the uniform distribution the
+difference for every distinct pair takes both values
+\(-d(a,b)\) and \(d(a,b)\) with positive probability.
+
+\begin{definition}
+For a probability distribution \(\mu\) on \(X^n\), let
+\[
+ s_n(\mu)=\min_{x\ne y}\Prob_{W\sim\mu}
+                \bigl(d_n(x,W)\ne d_n(y,W)\bigr),
+ \qquad
+ s_n=\max_\mu s_n(\mu).
+\]
+Thus \(s_n\) is the largest possible minimum distinguishing
+probability of a landmark in the \(n\)-fold power.
+\end{definition}
+
+The maximum is attained since the minimum of finitely many
+linear functions is continuous on the compact probability
+simplex. A finite list of landmarks, with or without repetitions,
+induces an empirical distribution on \(X^n\). Its minimum relative
+Hamming separation is precisely \(s_n(\mu)\) for that distribution.
+
+\begin{theorem}\label{thm:optimal-separation}
+For every \(n\geq2\),
+\begin{equation}\label{eq:optimal-bracket}
+ s_*\leq s_n\leq \frac{n}{n-1}s_*.
+\end{equation}
+In particular \(s_n\to s_*\). A product law formed from any optimizer
+in~\eqref{eq:opt-collision} has minimum distinguishing probability
+exactly \(s_*\) for every \(n\geq2\).
+\end{theorem}
+\begin{proof}
+For the product law \(\nu^{\otimes n}\), a comparison differing
+in one coordinate has collision probability at most \(C(\nu)\).
+If at least two coordinates differ, condition on all but two
+of these coordinates. For the independent differences with
+laws \(p,q\) in the two remaining coordinates, the probability of
+any given value \(t\) of their sum is
+\[
+ \sum_z p(z)q(t-z)\leq
+ \left(\sum_z p(z)^2\right)^{1/2}
+ \left(\sum_z q(z)^2\right)^{1/2}\leq C(\nu).
+\]
+This is the same argument as in the proof of
+Theorem~\ref{thm:distance}, and needs no full-support assumption.
+A one-coordinate comparison or a comparison with the same
+base pair reversed in two coordinates realizes the maximum
+in~\eqref{eq:opt-collision}. Consequently
+\(s_n(\nu^{\otimes n})=1-C(\nu)\) for \(n\geq2\), proving the
+lower bound.
+
+For the upper bound, let \(W=(W_1,\ldots,W_n)\) have an arbitrary
+law \(\mu\). Denote its empirical coordinate distribution by
+\[
+ \nu_W(u)=\frac{1}{n}\bigl|\{i:W_i=u\}\bigr|,
+ \qquad \bar\nu=\E\nu_W.
+\]
+Write \(b\) for the largest collision probability over all
+distinct pairs of words under \(\mu\).
+Fix a pair \(a,a'\in X\), \(a\ne a'\).
+Choose a coordinate uniformly and compare two words with
+entries \(a,a'\) in that coordinate and identical entries
+elsewhere. The average collision probability over the choice
+of coordinate is \(p_{aa',\bar\nu}(0)\). Hence
+\(b\geq p_{aa',\bar\nu}(0)\).
+
+Next choose two distinct coordinates uniformly without replacement,
+and compare the words with respective entries \((a,a')\) and
+\((a',a)\) there and identical entries elsewhere. Conditional on
+\(W\), the collision event is the equality of the two differences
+\(d(a,W_i)-d(a',W_i)\) and \(d(a,W_j)-d(a',W_j)\).
+For each difference value \(z\), let
+\(N_z=np_{aa',\nu_W}(z)\) denote its multiplicity among the
+coordinates. The conditional probability of collision is
+\[
+ \frac{\sum_z N_z(N_z-1)}{n(n-1)}
+ =
+ \frac{n\sum_z p_{aa',\nu_W}(z)^2-1}{n-1}.
+\]
+Taking expectations and using convexity of the squared norm gives
+\[
+ b\geq
+ \frac{n\sum_z p_{aa',\bar\nu}(z)^2-1}{n-1}.
+\]
+Both comparisons are averages over actual fixed pairs of words;
+thus the bounds do not require any symmetry of the landmark law.
+Also \(u\geq(nu-1)/(n-1)\) for \(0\leq u\leq1\). Maximizing the
+two lower bounds over the distinct base pairs therefore yields
+\[
+ b\geq\frac{nC(\bar\nu)-1}{n-1}
+       \geq\frac{nC_*-1}{n-1}.
+\]
+Since \(s_n(\mu)=1-b\), taking the maximum over \(\mu\) proves
+the upper bound.
+\end{proof}
+
+The sequence \(s_n\) is nonincreasing: project any law on
+\(X^{n+1}\) to its first \(n\) coordinates and restrict attention
+to comparisons with identical last coordinate. Thus
+\eqref{eq:optimal-bracket} gives monotone convergence with
+error \(O(1/n)\).
+In particular, for any fixed \(0<\delta<s_*\), one can achieve
+minimum relative distance greater than \(\delta\) using
+\(m\sim cn/\log n\) random landmarks for
+\begin{equation}\label{eq:opt-random}
+             c>\frac{2B}{1-\delta}.
+\end{equation}
+Indeed, by continuity in~\eqref{eq:opt-collision} an optimizing
+law can be approximated by a fixed full-support distribution
+\(\nu\) with \(1-C(\nu)>\delta\). Theorem~\ref{thm:distance}
+then gives the assertion with high probability. The probability
+of any repeated landmark is at most
+\(\binom m2(\sum_{u\in X}\nu(u)^2)^n=o(1)\), so a list of
+distinct landmarks can also be found. Conversely, for any
+fixed \(\delta>s_*\), no list of landmarks of any cardinality
+can achieve relative distance \(\delta\) in sufficiently high
+powers. This is an upper bound on the relative separation,
+not a lower bound on the number of landmarks required to
+achieve a prescribed separation below it. At the endpoint
+\(\delta=s_*\) no random construction of the length
+in~\eqref{eq:opt-random} is asserted.
+
+\subsection{Fractional metric dimension}
+
+The fractional metric dimension of a finite connected graph
+was studied systematically by Arumugam and Mathew~\cite{AM}.
+A fractional resolving function is a map \(f:V(G)\to[0,1]\)
+such that
+\(\sum_{w\in R(x,y)} f(w)\geq1\) for all distinct vertices,
+where \(R(x,y)=\{w:d(x,w)\ne d(y,w)\}\).
+The fractional metric dimension \(\dim_f(G)\) is the least
+possible sum of the weights \(f(w)\). Subsequent work of
+Arumugam, Mathew and Shen~\cite{AMS} and Feng, Lv and Wang~\cite{FLW}
+gives bounds and exact values for Cartesian products of graphs.
+
+\begin{corollary}\label{cor:fractional-limit}
+Let \(G\) be a fixed finite connected graph on at least two vertices.
+Define \(s_*\) by~\eqref{eq:opt-collision} for its distance metric.
+Then, for every \(n\geq2\),
+\[
+ \frac{n-1}{n s_*}\leq\dim_f(G^{\square n})\leq\frac{1}{s_*},
+ \qquad
+ \lim_{n\to\infty}\dim_f(G^{\square n})=\frac{1}{s_*}.
+\]
+\end{corollary}
+\begin{proof}
+The normalization of a fractional resolving function gives a
+landmark distribution. If the total weight is \(F\), its
+normalized law has minimum distinguishing probability at least
+\(1/F\). Conversely, a law of minimum distinguishing probability
+\(s>0\) gives a fractional resolving function
+\(f(w)=\min\{1,\mu(w)/s\}\). The truncation at one preserves every
+resolving constraint: either a term in the sum already reaches
+one, or no term was truncated. Its total weight is at most
+\(1/s\). Thus \(\dim_f(G^{\square n})=1/s_n\), since the
+Cartesian graph distance is the sum metric, and the conclusion
+follows from Theorem~\ref{thm:optimal-separation}.
+\end{proof}
+
+For a vertex-transitive graph, the uniform distribution minimizes
+\(C\), by convexity and invariance under automorphisms. The product
+of vertex-transitive graphs is vertex-transitive, and averaging a
+maximizing landmark law on the whole power preserves or increases
+its minimum distinguishing probability. Consequently the uniform
+product law is optimal and \(s_n=s_*\) for every \(n\geq2\).
+The uniform-law characterization of fractional metric dimension
+for vertex-transitive graphs is due to Feng, Lv and Wang~\cite[Theorem 2.2]{FLW}.
+In particular the values \(\dim_f(K_q^{\square n})=q/2\) for
+\(q\geq3\), and \(\dim_f(K_2^{\square n})=2\) for \(n\geq2\),
+are known~\cite{AM,FLW}. Tripodo~\cite{Tripodo} gives linear-size
+distinct landmark sets attaining the optimal relative separation
+\(2/3\) in ternary Hamming graphs. The preceding theorem treats
+the best separation for general metrics without symmetry, but
+does not give a new bound on sparse landmark sets at the exact
+endpoint in the ternary case. Fractional \(k\)-metric
+dimension~\cite{KYY} imposes an absolute lower bound on the
+resolving weight, while weak \(k\)-metric dimension~\cite{FKKMY,Kumar}
+uses the sum of absolute distance differences rather than the
+number of unequal distance answers.
+
+\subsection{Exact separation for stars}
+
+The upper bound in Theorem~\ref{thm:optimal-separation} can also
+be improved to equality for some nontransitive graphs.
+
+\begin{theorem}\label{thm:star-fractional}
+For the star \(K_{1,r}\) with \(r\geq2\) leaves and every
+\(n\geq2\), the optimal distinguishing probability and fractional
+metric dimension are
+\[
+ s_n=\frac{2(r-1)}{r^2},
+ \qquad
+ \dim_f(K_{1,r}^{\square n})=\frac{r^2}{2(r-1)}.
+\]
+The optimum is attained by independent coordinates uniformly
+distributed over the leaves.
+\end{theorem}
+\begin{proof}
+Write \(o\) for the center of the star. By averaging over the
+permutations of the leaves we may assume that the law minimizing
+\(C\) has mass \(a\) at each leaf and \(1-ra\) at the center,
+where \(0\leq a\leq1/r\).
+For a center--leaf pair the difference law has masses \(a\) and
+\(1-a\) at \(1\) and \(-1\), in one of the two orders. For a
+leaf--leaf pair the masses at \(-2,0,2\) are
+\(a,1-2a,a\), respectively.
+The largest term in~\eqref{eq:opt-collision} is
+\[
+ (1-a)^2+a^2.
+\]
+It exceeds or equals the zero-atom term \(1-2a\) by \(2a^2\),
+and the leaf--leaf squared sum \((1-2a)^2+2a^2\) by
+\(2a(1-2a)\). Its minimum on the allowed interval occurs at
+\(a=1/r\). This gives \(s_*=2(r-1)/r^2\), attained by the
+uniform leaf law in the product construction.
+
+It remains to show that correlations between coordinates do
+not improve the answer at any finite \(n\geq2\).
+Choose two coordinates and independent uniformly distributed
+leaves \(A,B\). Compare the words with entries \((o,B)\) and
+\((A,o)\) in those coordinates and identical entries elsewhere.
+For a fixed landmark \(w\), the two words have equal distances
+to it if and only if
+\[
+ \mathbf{1}_{\{w_1=A\}}=\mathbf{1}_{\{w_2=B\}},
+\]
+where the two chosen coordinates have been labeled \(1,2\).
+If \(w_1,w_2\) are leaves, the probability of this event,
+over the random comparison, is \((1-1/r)^2+1/r^2\).
+If both entries are the center, it is one, and if exactly
+one is a leaf, it is \(1-1/r\).
+All three probabilities are at least
+\(C_*=(1-1/r)^2+1/r^2\) for \(r\geq2\).
+
+For an arbitrary landmark law, averaging over these comparisons
+therefore gives collision probability at least \(C_*\).
+At least one comparison must have that collision probability
+or greater under the landmark law. This proves \(s_n\leq s_*\)
+and completes the proof using the normalization identity in the proof of
+Corollary~\ref{cor:fractional-limit}.
+\end{proof}
+
+By contrast, the fractional metric dimension of the base star is
+\(r/2\), already known from~\cite{AM}, and hence strictly less
+than that of the higher powers. In the case \(r=2,\ n=2\), the
+value two is also the known fractional metric dimension of the
+two-dimensional path grid~\cite{AM}. The ordinary (nonfractional)
+metric dimension of the Cartesian product of two stars was
+recently determined by Davoodi and Jannesari~\cite{DJstar};
+Theorem~\ref{thm:star-fractional} instead concerns the fractional
+parameter in all powers.
+
+The comparison used in the proof of
+Theorem~\ref{thm:star-fractional} extends as a sufficient
+condition for equality in the general bound.
+
+\begin{corollary}\label{cor:exact-criterion}
+Let \(\rho\) be a probability distribution on ordered pairs of
+distinct elements of \(X\). For \(u\in X\), write \(q_u\) for the
+distribution of \(d(A,u)-d(B,u)\) when \((A,B)\sim\rho\).
+If
+\[
+             \sum_z q_u(z)q_v(z)\geq C_*
+             \qquad\text{for all }u,v\in X,
+\]
+then \(s_n=s_*\) for every \(n\geq2\).
+\end{corollary}
+\begin{proof}
+Choose independently two pairs \((A,B),(A',B')\) from \(\rho\).
+Compare words with entries \((A,B')\) and \((B,A')\) in two
+fixed coordinates and identical entries elsewhere. They are
+distinct because each chosen ordered pair has distinct entries.
+For a fixed landmark with entries \(u,v\) in those coordinates,
+the probability of collision over the random comparison is
+\(\sum_z q_u(z)q_v(z)\). By hypothesis it is at least \(C_*\).
+Average over any landmark law; some actual comparison has
+collision probability at least \(C_*\). Thus \(s_n\leq s_*\),
+and the product law gives equality by
+Theorem~\ref{thm:optimal-separation}.
+\end{proof}
+
+\section{Three probabilistic metric dimensions}
+
+Let \(G\) be a fixed connected graph on at least two vertices. For a graph \(H\), an edge \(uv\) has distance \(d(s,uv)=\min(d(s,u),d(s,v))\) from a vertex \(s\). A list of vertex landmarks resolves the edges if their distance vectors distinguish all edges; it resolves vertices and edges together if it distinguishes all elements of \(V(H)\cup E(H)\). Following Worley~\cite{Worley} and Geneson et al.~\cite{GLW}, the corresponding probabilistic metric dimensions are the expected stopping times of independent uniform landmark draws until vertices, edges, or both are resolved.
+
+\begin{theorem}\label{thm:stopping}
+For \(G^{\square n}\), all three notions have the sharp random threshold \(2\log K\,n/\log n\), for any fixed full-support product law on landmarks. In particular the three probabilistic metric dimensions for uniform draws are each asymptotic to \(2\log K\,n/\log n\).
+\end{theorem}
+\begin{proof}
+The vertex threshold is Corollary~\ref{cor:graph}. For the lower edge threshold, fix one edge in the first factor of the Cartesian product and consider all edges parallel to it, obtained by varying the other \(n-1\) vertex coordinates. A question's first coordinate makes the same additive contribution to all their distances. Thus resolving these edges requires resolving the vertex words of \(G^{\square(n-1)}\), with the projected landmarks. The lower mixed threshold already follows from the vertex threshold.
+
+For the upper mixed threshold, a Cartesian edge has one exceptional slot represented by an edge of \(G\), contributing the row function \(s\mapsto\min(d(u,s),d(v,s))\), while all other slots are ordinary vertices. Comparing two elements of the mixed universe introduces at most two exceptional slots. At each slot whose labels differ, the two distance contribution functions cannot differ by a constant: both have minimum zero and their zero sets are distinct (singletons for vertices and endpoint pairs for edges). The proof of the integer upper threshold in Section~4 therefore applies. More explicitly, the sparse union count gains only polynomially many exceptional slot positions and label choices, and conditioning on one changed slot still gives a fixed upper bound below one on the one-question collision probability. In the dense case, record the exceptional slots and full offset, adding only polynomial factors. The ordinary dense label count gives one-question maximal atom \(O(\log n/\sqrt n)\), unaffected by convolution with the exceptional slot laws. There are at most \(K^n\) ordinary profiles times polynomially many additional choices; hence above \(2\log K\,n/\log n\) the dense collision union bound tends to zero. This proves the upper mixed and edge thresholds.
+
+Finally let \(T_n\) denote any of the three stopping times. Fix \(\eta>0\) smaller than \(2\log K\) and put \(m_\pm=\lfloor(2\log K\pm\eta)n/\log n\rfloor\). The lower threshold gives \(\E T_n\geq m_-\Prob(T_n>m_-)=(1-o(1))m_-\). Divide the independent landmark stream into consecutive blocks of \(m_+\) draws. With probability \(p_n\to1\), a block itself resolves the corresponding universe. The first successful block has a geometric distribution, and the accumulated landmarks resolve by its end. Thus \(\E T_n\leq m_+/p_n\). Letting \(\eta\downarrow0\) gives the expectation asymptotics. This argument also applies to the biased stopping times.
+\end{proof}
+
+The threshold is unchanged for uniform sampling of distinct landmarks without replacement: a list of \(O(n/\log n)\) independent uniform draws has probability \(O((n/\log n)^2/|V(G)|^n)=o(1)\) of a repeated draw, so its prefix couples to uniform sampling without replacement. The deterministic identities for hypercubes in~\cite{Kelenc} are distinct from these iid statements.
+
+\section{Concluding remarks}
+
+Counting row-difference functions gives the threshold for integer-valued metrics. For real metrics, the projected entropy formula takes account of exact rational dependencies among the distances. The difference between independent and identical length scales demonstrates why a formula depending only on the number of distance rows cannot cover even finite metrics.
+
+The optimal relative separation has a different character: a convex optimization on the base metric determines its limit even for arbitrary dependence among landmark coordinates. The limiting fractional metric dimension is the reciprocal of this limiting separation, and the star example shows that the fractional metric dimension of the powers can exceed that of the base graph. This result bounds the separation, not the least number of deterministic landmarks needed to realize it.
+
+The coefficient of a random threshold need not equal the deterministic metric dimension coefficient. In particular, the results for graph powers do not settle the deterministic conjecture of Jiang and Polyanskii. Nor do the error-correction statements address noise that perturbs real answers by a bounded additive amount: the metric on answer vectors in Section~\ref{sec:errors} counts exact substitutions. The proofs use fixed alphabets and fixed probabilities; extending the formula to growing alphabets or to distributions depending on the power requires other estimates.
+
+\paragraph{Reproducibility.}
+All the threshold arguments are analytical. The accompanying source includes a finite exact diagnostic of the difference alphabet for simple paths and Hamming graphs, the independent weighted-tree representation and the rank and projection counts in small integer encodings. These checks illustrate the formulas and are not used in the probabilistic proofs.
+
+\paragraph{AI usage.}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN}
+D.~J. Altschuler and J.~Niles-Weed,
+The discrepancy of random rectangular matrices,
+Random Structures Algorithms \textbf{60} (2022), no.~4.
+\href{https://doi.org/10.1002/rsa.21054}{doi:10.1002/rsa.21054}.
+
+\bibitem{Bshouty}
+N.~H. Bshouty,
+On the coin weighing problem with the presence of noise,
+APPROX/RANDOM 2012, Lecture Notes in Comput. Sci. \textbf{7408}, 471--482.
+\href{https://doi.org/10.1007/978-3-642-32512-0_40}{doi:10.1007/978-3-642-32512-0\_40}.
+
+\bibitem{ER}
+P.~Erd\H{o}s and A.~R\'enyi,
+On two problems of information theory,
+Publ. Math. Inst. Hungar. Acad. Sci. \textbf{8} (1963), 229--243.
+\href{https://www.renyi.hu/~p_erdos/1963-12.pdf}{Article}.
+
+\bibitem{EMP}
+G.~Erdo\u{g}an, G.~Maringer and N.~Polyanskii,
+Signature codes for a noisy adder multiple access channel,
+preprint (2022, version 3, 2026).
+\href{https://arxiv.org/abs/2206.10735v3}{arXiv:2206.10735v3}.
+
+\bibitem{GLW}
+J.~Geneson, H.~Lu and K.~Worley,
+Probabilistic metric dimension of graphs,
+preprint (2026).
+\href{https://arxiv.org/abs/2612.35538v1}{arXiv:2612.35538v1}.
+
+\bibitem{GMRSSW}
+V.~Guruswami, J.~Mosheiff, N.~Resch, S.~Silas and M.~Wootters,
+Threshold rates for properties of random codes,
+preprint (2020, version 2, 2024).
+\href{https://arxiv.org/abs/2009.04553v2}{arXiv:2009.04553v2}.
+
+\bibitem{JP}
+Z.~Jiang and N.~Polyanskii,
+On the metric dimension of Cartesian powers of a graph,
+J. Combin. Theory Ser. A \textbf{165} (2019), 1--14.
+\href{https://doi.org/10.1016/j.jcta.2019.01.002}{doi:10.1016/j.jcta.2019.01.002}.
+
+\bibitem{Kelenc}
+A.~Kelenc, A.~T.~Masa Toshi, R.~\v{S}krekovski and I.~G.~Yero,
+On metric dimensions of hypercubes,
+Ars Math. Contemp. \textbf{23} (2023), P2.08.
+\href{https://doi.org/10.26493/1855-3974.2568.55c}{doi:10.26493/1855-3974.2568.55c}.
+
+\bibitem{MRRZSW}
+J.~Mosheiff, N.~Resch, N.~Ron-Zewi, S.~Silas and M.~Wootters,
+Low-density parity-check codes achieve list-decoding capacity,
+SIAM J. Comput. \textbf{53} (2024), FOCS20-38--FOCS20-73.
+\href{https://doi.org/10.1137/20M1365934}{doi:10.1137/20M1365934};
+\href{https://arxiv.org/abs/1909.06430v4}{arXiv:1909.06430v4}.
+
+\bibitem{SMM}
+M.~A. Sedaghat, R.~R. M\"uller and F.~Marvasti,
+On optimum asymptotic multiuser efficiency of randomly spread CDMA,
+IEEE Trans. Inform. Theory \textbf{61} (2015), 6635--6642.
+\href{https://doi.org/10.1109/TIT.2015.2482483}{doi:10.1109/TIT.2015.2482483};
+\href{https://arxiv.org/abs/1410.8366v2}{arXiv:1410.8366v2}.
+
+\bibitem{TFL}
+R.~C. Tillquist, R.~M. Frongillo and M.~E. Lladser,
+Getting the lay of the land in discrete space: a survey of metric dimension and its applications,
+SIAM Rev. \textbf{65} (2023), 919--962.
+\href{https://doi.org/10.1137/21M1409512}{doi:10.1137/21M1409512}.
+
+\bibitem{Worley}
+K.~Worley,
+Probabilistic metric dimension,
+Master's thesis, San Jos\'e State University (2026).
+\href{https://doi.org/10.31979/etd.r9xt-vmyn}{doi:10.31979/etd.r9xt-vmyn}.
+
+\bibitem{Fault}
+J.~Geneson and S.-F.~Tsai,
+Fault tolerance for metric dimension and its variants,
+Discrete Appl. Math. \textbf{383} (2026), 339--354.
+\href{https://doi.org/10.1016/j.dam.2026.01.009}{doi:10.1016/j.dam.2026.01.009}.
+
+\bibitem{AM}
+S.~Arumugam and V.~Mathew,
+The fractional metric dimension of graphs,
+Discrete Math. \textbf{312} (2012), 1584--1590.
+\href{https://doi.org/10.1016/j.disc.2011.05.039}{doi:10.1016/j.disc.2011.05.039}.
+
+\bibitem{AMS}
+S.~Arumugam, V.~Mathew and J.~Shen,
+On fractional metric dimension of graphs,
+Discrete Math. Algorithms Appl. \textbf{5} (2013), 1350037.
+\href{https://doi.org/10.1142/S1793830913500377}{doi:10.1142/S1793830913500377}.
+
+\bibitem{FLW}
+M.~Feng, B.~Lv and K.~Wang,
+On the fractional metric dimension of graphs,
+Discrete Appl. Math. \textbf{170} (2014), 55--63.
+\href{https://doi.org/10.1016/j.dam.2014.01.006}{doi:10.1016/j.dam.2014.01.006};
+\href{https://arxiv.org/abs/1112.2106v2}{arXiv:1112.2106v2}.
+
+\bibitem{Tripodo}
+J.~Tripodo,
+Linear-size two-thirds resolving sets in ternary Hamming graphs,
+\href{https://hexagonmath.org/2612.04080v1}{Hexagon 2612.04080v1} (2026).
+
+\bibitem{KYY}
+C.~X. Kang, I.~G. Yero and E.~Yi,
+The fractional \(k\)-metric dimension of graphs,
+Appl. Anal. Discrete Math. \textbf{13} (2019), 203--223.
+\href{https://arxiv.org/abs/1706.05550v2}{arXiv:1706.05550v2}.
+
+\bibitem{FKKMY}
+E.~Fern\'andez, S.~Klav\v{z}ar, D.~Kuziak, M.~Mu\~noz-M\'arquez and I.~G.~Yero,
+On the weak \(k\)-metric dimension of Hamming graphs,
+Discrete Optim. \textbf{60} (2026), 100945.
+\href{https://doi.org/10.1016/j.disopt.2026.100945}{doi:10.1016/j.disopt.2026.100945};
+\href{https://arxiv.org/abs/2505.19642}{arXiv:2505.19642}.
+
+\bibitem{Kumar}
+A.~Kumar,
+Weak \(k\)-metric dimension of Hamming graphs: rectangular products and near-maximum parameters,
+preprint (2026).
+\href{https://arxiv.org/abs/2609.32161v1}{arXiv:2609.32161v1}.
+
+\bibitem{DJstar}
+A.~Davoodi and M.~Jannesari,
+Metric dimension of Cartesian product of stars,
+preprint (2025).
+\href{https://arxiv.org/abs/2512.04620v1}{arXiv:2512.04620v1}.
+
+\end{thebibliography}
+\end{document}

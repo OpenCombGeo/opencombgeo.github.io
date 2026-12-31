@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Hitting maximum independent sets in geometric graphs via tree-independence},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\title{Hitting maximum independent sets in geometric graphs via tree-independence}
+\author{Alexander Tolmachev}
+\date{December 31, 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(G\) be an \(n\)-vertex graph with nonnegative vertex weights and positive maximum independent weight \(A\). Suppose \(G\) has a tree decomposition in which every independent subset of a bag has weight at most \(b\). We prove that a set of at most \(\lfloor 6bn/A\rfloor+1\) vertices meets every independent set of maximum weight. This gives a quantitative transfer from tree-independence number to hitting sets for graphs with linear independence number. In particular, we improve the known \(O(n/\log n)\) bounds for disk graphs and even-hole-free graphs to \(O(\sqrt n)\) and \(O(\log n)\), respectively. The same method applies to intersection graphs of convex fat objects in fixed dimension, pseudo-disks, map graphs, geodesic disks, and fractionally tree-independence-number-fragile classes. The proof uses the independent-set capacity of separators instead of their cardinality, which is especially useful for dense geometric intersection graphs with small clique-based separators.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite graph \(G\), let \(h(G)\) denote the minimum cardinality of a vertex set meeting every maximum independent set of \(G\). A classical question of Bollob\'as, Erd\H{o}s and Tuza asks whether \(h(G)=o(n)\) whenever \(G\) has \(n\) vertices and its independence number is linear in \(n\); see \cite{Alon,CHRX} for the history. Alon \cite{Alon} constructed graphs with independence number at least \(n/4\) and hitting number of order at least \(\sqrt n\). A recent online research record \cite{Davis} reports substantially larger unrestricted lower bounds for maximum independent sets; this is distinct from the question about maximal independent sets. In December 2026 a formalization deposit by Buci\'c \cite{Bucic} reported counterexamples to the unrestricted conjecture with linear independence and linear hitting numbers, in the equivalent complementary formulation for maximum cliques. We have not independently replayed that formalization. We do not use the subsequent withdrawn manuscript on dense and highly connected graphs (\href{https://arxiv.org/abs/2608.18963v2}{arXiv:2608.18963v2}). Positive results for structured graph classes are therefore particularly natural. The present note deals with maximum, not merely inclusion-maximal, independent sets.
+
+Cheng, Huang, Rong and Xu \cite{CHRX} showed that for \(n\)-vertex disk graphs and even-hole-free graphs with linear independence number, \(h(G)=O(n/\log n)\). They also obtained smaller bounds in several special classes and pointed out a useful connection between ordinary balanced separators and hitting sets. Cheng and Xu \cite{CX} proved a sublinear bound under the exclusion of any fixed induced complete bipartite graph. In particular, qualitative sublinear bounds already follow for several geometric and structural classes considered here; our purpose is to obtain explicit, substantially smaller bounds.
+
+Dense geometric intersection graphs often have useful separators of large cardinality but small independent capacity. A separator covered by a small number of cliques is a typical example: any independent set uses at most one vertex in each clique. The clique-based separator framework of de Berg et al.\ \cite{DB} exploits precisely this fact to give subexponential algorithms for independent set and related problems. Such separators do not necessarily yield a small hitting set by their mere removal, because the number of vertices removed can be linear.
+
+We establish a different transfer, using a tree decomposition whose bags have small independent-set capacity. The proof combines a partition of the decomposition tree with an exchange argument for maximum independent sets. Only the capacity of boundary bags is charged; their cardinalities can be arbitrarily large. This yields a weighted theorem and quantitative improvements across several known geometric classes. For disk graphs and even-hole-free graphs, respectively, the new bounds are \(O(\sqrt n)\) and \(O(\log n)\) when the independence ratio is bounded below. We also obtain an explicit quantitative consequence for fractional tree-independence-number fragility.
+
+\section{Statements}
+
+All graphs are finite, simple and nonempty. For \(G=(V,E)\), let \(n=|V|\). For nonnegative vertex weights \(w:V\to[0,\infty)\), write \(w(U)=\sum_{v\in U}w(v)\) for \(U\subset V\), and define
+\[
+ A=A_w(G)=\max\{w(I): I\subset V\text{ is independent}\},
+ \qquad M=\max_{v\in V}w(v).
+\]
+We assume \(A>0\). Denote by \(h_w(G)\) the minimum cardinality of a vertex set meeting every independent set of weight \(A\). For unit weights these quantities are \(A=\alpha(G)\), \(M=1\), and \(h_w(G)=h(G)\). In particular, \(h_w\) measures cardinality, not the weight of the hitting set.
+
+\begin{definition}\label{def:decomposition}
+A tree decomposition of \(G\) is a finite tree \(T\) with bags \(B_t\subset V\), \(t\in V(T)\), such that:
+\begin{enumerate}
+\item each vertex occurs in at least one bag;
+\item the ends of each edge occur together in some bag;
+\item the nodes whose bags contain any given vertex induce a connected subtree of \(T\).
+\end{enumerate}
+The independent weight capacity of a decomposition is
+\[
+ b=\max_{t\in V(T)} A_w(G[B_t]),
+\]
+where the maximum independent weight of an empty bag is zero. Its independence number is \(\max_t\alpha(G[B_t])\). The tree-independence number of \(G\), denoted by \(\operatorname{tree\mbox{-}\alpha}(G)\), is the minimum of this latter quantity over all tree decompositions.
+\end{definition}
+
+The notion of tree-independence number was studied by Yolov \cite{Yolov} and independently by Dallard, Milani\v c and \v Storgel \cite{DMS}. Our main theorem gives the following bound.
+
+\begin{theorem}\label{thm:main}
+For every tree decomposition of capacity \(b\) as in Definition~\ref{def:decomposition},
+\[
+ h_w(G)\le \min\left\{n,\left\lfloor\frac{6bn}{A}\right\rfloor+1\right\}.
+\]
+In particular,
+\[
+ h_w(G)\le \min\left\{n,
+ \left\lfloor\frac{6Mn\operatorname{tree\mbox{-}\alpha}(G)}{A}\right\rfloor+1\right\}.
+\]
+\end{theorem}
+
+For ordinary independence number, this gives
+\[
+ h(G)\le \left\lfloor
+ \frac{6n\operatorname{tree\mbox{-}\alpha}(G)}{\alpha(G)}
+ \right\rfloor+1.
+\]
+We will use the theorem with \(A\ge cMn\) for a fixed \(c>0\).
+
+\begin{definition}\label{def:sep}
+A separator \(S\subset V\) of a graph \(G\) is \(\rho\)-balanced if every connected component of \(G-S\) has at most \(\rho n\) vertices, where \(0<\rho<1\). Its independent capacity is \(\alpha(G[S])\). A clique-based separator is a separator covered by a family of cliques. Its size, in this terminology, is the number of cliques of the cover, rather than the number of vertices in \(S\).
+\end{definition}
+
+An independent set meets each clique in at most one vertex, so the independent capacity of a clique-based separator is at most the number of cliques in the cover.
+
+\begin{theorem}\label{thm:sep}
+Let \(\mathcal G\) be a hereditary graph class. Suppose there are fixed constants \(C>0\), \(0<\theta<1\) and \(0<\rho<1\) such that each \(N\)-vertex graph in \(\mathcal G\) has a \(\rho\)-balanced separator of independent capacity at most \(CN^\theta\). Then each \(n\)-vertex graph in \(\mathcal G\) satisfies
+\[
+ \operatorname{tree\mbox{-}\alpha}(G)
+ \le 1+\frac{Cn^\theta}{1-\rho^\theta}.
+\]
+Consequently \(h_w(G)=O_{C,\theta,\rho,c}(n^\theta)\) if \(A\ge cMn\).
+\end{theorem}
+
+\begin{corollary}\label{cor:geometry}
+Let \(c>0\) be fixed and assume \(A\ge cMn\). Then the following hitting bounds hold for the respective graph classes:
+\begin{enumerate}
+\item disk graphs: \(h_w(G)=O_c(\sqrt n)\);
+\item intersection graphs of uniformly fat convex objects in \(\mathbb R^d\), for each fixed \(d\ge2\) and fixed fatness parameter: \(h_w(G)=O(n^{1-1/d})\);
+\item map graphs: \(h_w(G)=O_c(\sqrt n)\);
+\item pseudo-disk intersection graphs: \(h_w(G)=O_c(n^{2/3})\). For polygonal pseudo-disks with a fixed bound on the complexity of each object, \(O_c(\sqrt n)\) holds, with the complexity bound understood in the constant;
+\item intersection graphs of geodesic disks inside a simple polygon: \(h_w(G)=O_c(n^{2/3})\);
+\item intersection graphs of geodesic disks in a well-behaved planar shortest-path metric in the sense of \cite{ADT}: \(h_w(G)=O_{c,\varepsilon}(n^{3/4+\varepsilon})\) for each fixed \(0<\varepsilon<1/4\);
+\item three-path-configuration-free graphs, in particular even-hole-free graphs: \(h_w(G)=O_c(\log(2n))\).
+\end{enumerate}
+In the second assertion the constant also depends on \(c,d\) and the fatness parameter. The same assertion holds for the similarly sized fat objects covered by the hypotheses of \cite[Theorem 1.1]{DB}.
+\end{corollary}
+
+The geometric classes and the three-path-configuration exclusion in this corollary are recalled more precisely in Section~\ref{sec:applications}.
+
+\section{Hitting sets from a tree decomposition}
+
+For a vertex set \(Q\), write \(N(Q)\) for its external neighborhood, that is, all vertices outside \(Q\) adjacent to some vertex of \(Q\).
+
+\begin{lemma}\label{lem:exchange}
+Fix a maximum-weight independent set \(I\) of \(G\) and an integer \(L\ge1\). Suppose \(h_w(G)>L\). If \(|Q|\le L\) and \(N(Q)\) is contained in the union of \(s\) bags of a tree decomposition of capacity \(b\), then
+\[
+ w(I\cap Q)\le sb.
+\]
+\end{lemma}
+\begin{proof}
+By the hypothesis on \(h_w(G)\), some maximum-weight independent set \(J\) is disjoint from \(Q\). Removing \(J\cap N(Q)\) and adding \(I\cap Q\) leaves an independent set. Since the removed vertices lie in \(s\) bags, their total weight is at most \(sb\). If \(w(I\cap Q)>sb\), the new independent set has weight larger than \(A\), a contradiction.
+\end{proof}
+
+We will partition the decomposition tree using the following elementary fact.
+
+\begin{lemma}\label{lem:treecut}
+Let a finite tree \(T\) have nonnegative integer masses on its nodes, with total mass \(n\). For each integer \(L\ge1\), there exists a set \(Z\) of at most \(n/(L+1)\) nodes such that each component of \(T-Z\) has mass at most \(L\).
+\end{lemma}
+\begin{proof}
+Root \(T\) and process the nodes from the leaves upwards. At each node add its own mass and the residual masses passed upwards by its children. If the total exceeds \(L\), put that node in \(Z\) and pass zero upwards. Otherwise pass the total upwards. At least \(L+1\) units of previously uncharged mass are accounted for at each marked node, so \(|Z|\le n/(L+1)\).
+
+In every component of \(T-Z\), its node closest to the root received precisely the accumulated masses of the unmarked descendants in that component. It was not marked, hence passed a total of at most \(L\). This is the entire mass of the component. The component containing the root, if present, obeys the same bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(I\) be a fixed maximum-weight independent set of \(G\) and \((T,\{B_t\})\) the given decomposition. Suppose \(h_w(G)>L\), where \(L\ge1\) is an integer; necessarily \(L<n\). Assign each graph vertex to one node whose bag contains it. The numbers of assigned vertices define nonnegative integer masses of total \(n\) on \(T\). By Lemma~\ref{lem:treecut}, choose cut nodes \(Z\) with
+\[
+ r:=|Z|\le\frac{n}{L+1}.
+\]
+Since \(n>L\), \(r\ge1\). Put \(U=\bigcup_{z\in Z} B_z\). We have \(w(I\cap U)\le br\).
+
+Each graph vertex outside \(U\) occurs entirely in the bags of one component \(D\) of \(T-Z\). Write \(V_D\) for the corresponding set of vertices. These sets partition \(V\setminus U\), are pairwise anticomplete, and satisfy \(|V_D|\le L\): a vertex in \(V_D\) was assigned to a node in \(D\). Pairwise anticompleteness follows because an edge has both ends together in one bag.
+
+Let \(\partial D\subset Z\) be the cut nodes adjacent in the tree to \(D\). We claim
+\begin{equation}\label{eq:boundary}
+ N(V_D)\subseteq\bigcup_{z\in\partial D}B_z.
+\end{equation}
+Indeed, if \(v\in V_D\) and \(u\notin V_D\) is adjacent to \(v\), then \(u\in U\). There is a bag in \(D\) containing both \(u\) and \(v\). The vertex \(u\) also occurs in the bag of a cut node. The tree path between these two bags passes through a cut node in \(\partial D\), whose bag contains \(u\) by connectedness of its occurrence subtree. This proves \eqref{eq:boundary}.
+
+We first consider components \(D\) for which \(|\partial D|\ge2\). Contract each component of \(T-Z\) to a single node, retaining the cut nodes. This gives a tree. In the contracted tree the component nodes have no edges to each other, and each has degree \(|\partial D|\). If there are \(q\) component nodes, the tree has \(q+r-1\) edges, so
+\[
+ \sum_D (|\partial D|-1)\le r-1.
+\]
+Every component node has at least one neighbor because \(r\ge1\). Hence there are at most \(r-1\) components with at least two boundary nodes, and the sum of their boundary sizes is at most \(2(r-1)\). Applying Lemma~\ref{lem:exchange} together with \eqref{eq:boundary}, we obtain
+\begin{equation}\label{eq:multi}
+ \sum_{D:\,|\partial D|\ge2} w(I\cap V_D)\le 2b(r-1).
+\end{equation}
+
+It remains to consider the components with exactly one boundary node. For each cut node \(z\), group all nonempty sets \(V_D\) with \(\partial D=\{z\}\) into bins of total cardinality at most \(L\), using a sequential procedure: add the next set to the current bin if it fits, and otherwise start a new bin. When a new bin opens, the total cardinality of the preceding bin plus the cardinality of the first set in the new bin exceeds \(L\). Thus the total cardinalities of two consecutive bins sum to more than \(L\). Pairing consecutive bins disjointly, if \(n_z\) denotes the total cardinality of the sets under consideration at \(z\), there are at most \(2n_z/L+1\) bins.
+
+For each bin union \(Q\), \(|Q|\le L\); since the sets \(V_D\) are pairwise anticomplete, \eqref{eq:boundary} gives \(N(Q)\subset B_z\). Lemma~\ref{lem:exchange} shows that \(w(I\cap Q)\le b\). Summing over the bins and cut nodes, and using \(\sum_z n_z\le n\), we have
+\begin{equation}\label{eq:single}
+ \sum_{D:\,|\partial D|=1} w(I\cap V_D)
+ \le b(2n/L+r).
+\end{equation}
+Components with no vertices of \(G\) contribute zero and need not be included in the bins.
+
+Combining \(w(I\cap U)\le br\) and \eqref{eq:multi}--\eqref{eq:single}, we get
+\begin{align*}
+ A&\le br+2b(r-1)+b(2n/L+r)\\
+  &\le4br+2bn/L\le6bn/L.
+\end{align*}
+Take \(L=\lfloor6bn/A\rfloor+1\). If \(L\ge n\), the trivial hitting set \(V\) suffices. Otherwise the assumption \(h_w(G)>L\) gives the displayed inequality, contradicting \(L>6bn/A\). This proves the first assertion. In a decomposition with independence number \(k\), every independent subset of a bag has weight at most \(Mk\). Taking a decomposition of minimum independence number proves the second assertion.
+\end{proof}
+
+\section{Separator capacity and local coding}
+
+The preceding proof depends only on independent weight capacity. It is also useful to describe this parameter using the information needed to specify an independent subset of a separator. For a finite vertex set \(S\), write \(\mathcal I(S)\) for all independent subsets of \(G[S]\), including the empty set, and \(H(S)=\log_2|\mathcal I(S)|\). This is the Shannon entropy of the uniform distribution on \(\mathcal I(S)\).
+
+Since every subset of an independent set is independent,
+\[
+ \alpha(G[S])\le H(S).
+\]
+If \(S\) is covered by cliques \(C_1,\ldots,C_q\), assign each vertex to one clique containing it, making a partition of \(S\) into possibly empty cliques. An independent subset has at most one vertex in each such group; specifying that vertex or specifying the empty choice gives an injective code with at most \(\prod_i(|C_i|+1)\) possible words. Thus
+\begin{equation}\label{eq:entropy}
+ H(S)\le \sum_{i=1}^q \log_2(|C_i|+1).
+\end{equation}
+This elementary coding bound, which is central to the existing clique-based separator algorithms \cite{DB,DKMT}, controls the weights of independent subsets by \(M H(S)\). For our hitting theorem we can use the stronger direct bound \(\alpha(G[S])\le q\), even when the code requires more than \(q\) bits.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+Recursively split the induced subgraphs using the specified separators. At a node corresponding to an induced subgraph on \(N>1\) vertices, remove its separator and continue on each nonempty component. Stop at singleton components. If a separator removes the entire current subgraph, there are no children. Every child has at most \(\rho N\) vertices.
+
+The resulting recursion tree is a tree decomposition when the bag of a node contains its own removed separator, or its single vertex if a singleton leaf, together with all separators at ancestor nodes. To check connectedness of vertex occurrences, each vertex first appears at the node where it is removed or at its singleton leaf, and appears at every descendant of that node. Each edge has its ends in a common bag: two vertices in different child components cannot be adjacent, so the nodes where its ends first appear are on a single ancestor--descendant chain.
+
+An independent set in a bag meets the successive path separators in independent subsets. Thus for a bag at depth \(j\), using the fact that the induced subgraph at depth \(i\) has at most \(\rho^i n\) vertices, its independence number is bounded by
+\[
+ 1+C\sum_{i=0}^j(\rho^i n)^\theta
+ \le 1+\frac{Cn^\theta}{1-\rho^\theta}.
+\]
+The term \(1\) accounts for a possible singleton leaf. This proves the bound for tree-independence number. The second assertion now follows from Theorem~\ref{thm:main} and \(A\ge cMn\).
+\end{proof}
+
+The theorem also applies when the separator capacity is \(O(N^\theta\log^\gamma(2N))\) for \(0<\theta<1\) and fixed \(\gamma\ge0\), giving the same order bound for the tree-independence number and hence the hitting number when \(A\ge cMn\). This follows by bounding each logarithmic factor in the path sum by \(\log^\gamma(2n)\). If the capacity is bounded by a constant, the elementary recursion instead gives \(O(\log(2n))\).
+
+The distinction from an ordinary cardinality-separator argument is important: the new hitting bound applies even if some separator contains a positive fraction of all vertices. Only the independent capacity contributes to the estimate.
+
+\section{Applications}\label{sec:applications}
+
+\subsection{Fat objects and pseudo-disks}
+
+An \(\eta\)-fat object in the sense used in \cite{DB} contains a ball of radius at least \(\eta\) times the radius of a ball enclosing the object, where \(\eta>0\) is fixed. Intersection graphs of a family of such compact convex objects in \(\mathbb R^d\) can be very dense. Nevertheless de Berg, Bodlaender, Kisfaludi-Bak, Marx and van der Zanden \cite[Theorem 1.1]{DB} proved a balanced clique-based separator theorem for these objects, including the case of arbitrary sizes with convexity, as well as similarly sized fat objects under their hypotheses. In fixed dimension \(d\ge2\), the separator has coding weight \(O(n^{1-1/d})\), where the weight of a clique of size \(t\) is \(\log_2(t+1)\). This weight also bounds the number of cliques. Subfamilies preserve the required hypotheses. Thus Theorem~\ref{thm:sep} gives
+\[
+ \operatorname{tree\mbox{-}\alpha}(G)=O(n^{1-1/d})
+\]
+and the first two bounds of Corollary~\ref{cor:geometry}. Disk graphs allow arbitrary positive radii and use adjacency precisely when closed disks intersect, including tangencies. Unit disk graphs already have constant-sized hitting sets under the unweighted linear-independence hypothesis \cite{CHRX}; our improvement concerns arbitrary radii.
+
+In the plane, a family of pseudo-disks consists of regions homeomorphic to disks such that the boundaries of any two meet at most twice, with the usual conventions of \cite{DKMT}. For map graphs, adjacency represents intersection of closed regions with disjoint interiors, as in the same source. De Berg et al.\ \cite[Theorems 4, 7 and 8]{DKMT} proved the following balanced clique-based separator bounds:
+\begin{itemize}
+\item map graphs: weight \(O(\sqrt n)\), hence at most \(O(\sqrt n)\) cliques;
+\item polygonal pseudo-disks with total complexity \(O(n)\): \(O(\sqrt n)\) cliques;
+\item arbitrary pseudo-disks: \(O(n^{2/3})\) cliques.
+\end{itemize}
+The results for map graphs and general pseudo-disks apply to all induced subgraphs. For the polygonal bound we impose a fixed bound on the number of vertices per object so that every subfamily meets the linear total-complexity hypothesis. Applying Theorem~\ref{thm:sep} to the clique counts gives the asserted hitting bounds without an extra logarithmic factor.
+
+\subsection{Geodesic disks}
+
+A geodesic disk of radius \(r\) centered at \(x\) in a shortest-path metric consists of points at metric distance at most \(r\) from \(x\). For disks in a simple polygon, de Berg et al.\ \cite[Corollary 12]{DKMT} obtained balanced clique-based separators consisting of \(O(n^{2/3})\) cliques. Aronov, de Berg and Theocharous \cite[Theorem 2.5]{ADT} extended this type of result to geodesic disks for well-behaved shortest-path metrics on closed path-connected planar subsets, proving that there is a balanced separator consisting of \(O(n^{3/4+\varepsilon})\) cliques for each fixed \(\varepsilon>0\). The term well-behaved refers to the specific shortest-path regularity hypotheses of \cite[Section 2.3]{ADT}, not arbitrary metrics. In both cases the separator theorem applies to each subfamily in the same metric. Theorem~\ref{thm:sep} proves the corresponding hitting bounds, with no restriction on the cardinality of the separators themselves.
+
+\subsection{Three-path configurations}
+
+A three-path configuration in the sense of \cite{CCELM} consists of three paths with common endpoints, internally vertex-disjoint, such that the union of each two is an induced cycle of length at least four. A graph is three-path-configuration-free if it contains no such induced subgraph. Chudnovsky, Codsi, E S, Lokshtanov and Maier \cite[Theorem 1.3]{CCELM} recently proved that these graphs satisfy
+\[
+ \operatorname{tree\mbox{-}\alpha}(G)=O(\log(2n)).
+\]
+An even-hole-free graph contains no three-path configuration: among the three path lengths, two have the same parity, and their union would be an even induced cycle of length at least four. Theorem~\ref{thm:main} proves the last assertion of Corollary~\ref{cor:geometry}. In particular, the two \(O(n/\log n)\) results of Cheng et al.\ \cite{CHRX} for disk graphs and even-hole-free graphs are improved quantitatively to \(O(\sqrt n)\) and \(O(\log(2n))\).
+
+\subsection{Other structural classes}
+
+Munaro \cite[Theorem 1.1]{Munaro} has recently established equivalences between several strongly sublinear structural parameters of hereditary graph classes. In particular, strongly sublinear tree-independence number is equivalent to strongly sublinear clique-based separators and to certain clique-dependent separator and expansion properties. Theorem~\ref{thm:main} therefore yields polynomial-rate hitting bounds for every hereditary class having any of those equivalent properties, provided the maximum independent weight is linear in \(Mn\). This is a quantitative application of the existing structural theory; the equivalences themselves are not new here.
+
+We emphasize a qualitative antecedent. If a hereditary graph class has strongly sublinear tree-independence number, it excludes sufficiently large induced balanced complete bipartite graphs, since the tree-independence number of \(K_{t,t}\) equals \(t\) (see \cite[Lemma 37]{GMY}). Hence its unweighted sublinear hitting bound, without a specified power rate, already follows from the theorem of Cheng and Xu \cite{CX}. Similarly, three-path-configuration-free graphs exclude induced \(K_{2,3}\). Our contribution is the quantitative tree-independence bound and its weighted form.
+
+\section{Fractional tree-independence-number fragility}
+
+We recall a further notion of Galby, Munaro and Yang \cite{GMY}.
+
+\begin{definition}\label{def:fragility}
+A class \(\mathcal G\) is fractionally tree-independence-number-fragile if there is a function \(f:\mathbb N\to\mathbb N\) such that, for every integer \(r\ge2\) and every \(G\in\mathcal G\), there is a nonempty finite multiset of subsets \(\mathcal C\) of \(V(G)\) with the following properties:
+\begin{enumerate}
+\item each vertex belongs to at least a \(1-1/r\) fraction of the members of \(\mathcal C\);
+\item for each \(C\in\mathcal C\), \(\operatorname{tree\mbox{-}\alpha}(G[C])\le f(r)\).
+\end{enumerate}
+\end{definition}
+
+\begin{corollary}\label{cor:fragility}
+Let \(\mathcal G\) be such a class and assume \(A\ge cMn\) for fixed \(c>0\). Then for every integer \(r\ge2\),
+\[
+ h_w(G)\le \frac nr+\frac{6f(r)}c+1.
+\]
+In particular \(h_w(G)=o(n)\), uniformly over the class under this weight hypothesis. If \(f(r)=O(r^s)\) for fixed \(s>0\), then \(h_w(G)=O(n^{s/(s+1)})\), with the constant depending on \(c,s\) and the constant in the bound for \(f\).
+\end{corollary}
+
+\begin{proof}
+By averaging over the multiset in Definition~\ref{def:fragility}, there is a member \(C\) such that \(|V(G)\setminus C|\le n/r\). Put \(X=V(G)\setminus C\).
+
+If \(X\) already meets every maximum-weight independent set of \(G\), the first inequality is immediate. Otherwise some maximum-weight independent set of \(G\) is contained in \(C\). Hence the maximum independent weight of \(G[C]\) is \(A\), and each maximum-weight independent set of \(G\) avoiding \(X\) is maximum-weight also in \(G[C]\). Applying Theorem~\ref{thm:main} to \(G[C]\) gives a hitting set of cardinality at most \(6f(r)Mn/A+1\le 6f(r)/c+1\). Its union with \(X\) meets every maximum-weight independent set of the original graph.
+
+For every fixed \(r\) the additive term is uniform over the class. Letting \(n\to\infty\) followed by \(r\to\infty\) yields the sublinear conclusion. For \(f(r)=O(r^s)\), take \(r=\max(2,\lceil n^{1/(s+1)}\rceil)\).
+\end{proof}
+
+Fractional tree-independence-number fragility was proved in \cite{GMY} for several classes of geometric intersection graphs. It is worth distinguishing the current result from another qualitative consequence of the old theory: Galby, Munaro and Yang \cite[Lemma 37]{GMY} proved that every fractionally tree-independence-number-fragile class excludes a sufficiently large induced balanced complete bipartite graph. Consequently the theorem of Cheng and Xu already gives the qualitative unweighted sublinear hitting conclusion. Corollary~\ref{cor:fragility} provides the explicit dependence on the fragility function and applies to weighted optimum sets.
+
+\section{Final remarks}
+
+The independent capacity of a bag, rather than its total size or the maximum degree of the graph, controls the hitting bound. The proof applies to maximum-weight independent sets, including the case of unit weights; it does not extend automatically to inclusion-maximal sets or to the family of all independent sets of a prescribed minimum size.
+
+We do not claim that the resulting powers of \(n\) are optimal in the geometric classes of Corollary~\ref{cor:geometry}. In particular, the general-graph lower examples of Alon do not give matching lower bounds for disk graphs. His arc construction contains arbitrarily large induced complete bipartite graphs, whereas a disk graph cannot contain an induced \(K_{6,6}\) \cite[Claim 3.4]{CHRX}. Determining more precise hitting bounds in the geometric setting remains a natural question.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alon}
+N. Alon,
+Hitting all maximum independent sets,
+\href{https://arxiv.org/abs/2103.05998}{arXiv:2103.05998}, 2021.
+
+\bibitem{ADT}
+B. Aronov, M. de Berg and L. Theocharous,
+A clique-based separator for intersection graphs of geodesic disks in \(\mathbb R^2\),
+\emph{Algorithmica} \textbf{87} (2025), 1997--2017.
+\href{https://doi.org/10.1007/s00453-025-01337-5}{DOI}.
+
+\bibitem{Bucic}
+M. Buci\'c,
+Bollob\'as--Erd\H{o}s--Tuza conjecture,
+Lax archive, formalization deposit dated December 29, 2026.
+\href{https://laxarchive.org/lax-490680/index.html}{Registry entry}.
+
+\bibitem{CHRX}
+X. Cheng, X. Huang, M. Rong and Z. Xu,
+Sublinear hitting sets for some geometric graphs,
+\emph{Front. Comb. Number Theory} \textbf{2} (2026), 23--42.
+\href{https://doi.org/10.3934/fcnt.2026010}{DOI};
+\href{https://arxiv.org/abs/2404.10379}{arXiv:2404.10379}.
+
+\bibitem{CX}
+X. Cheng and Z. Xu,
+Bollob\'as--Erd\H{o}s--Tuza conjecture for graphs with no induced \(K_{s,t}\),
+\emph{J. Graph Theory} \textbf{109} (2025), 514--517.
+\href{https://doi.org/10.1002/jgt.23246}{DOI};
+\href{https://arxiv.org/abs/2405.18264}{arXiv:2405.18264}.
+
+\bibitem{CCELM}
+M. Chudnovsky, J. Codsi, A. E S, D. Lokshtanov and I. Maier,
+Tree-independence number VIII. 3PC-free graphs have logarithmic tree-independence number,
+\href{https://arxiv.org/abs/2610.28865v1}{arXiv:2610.28865v1}, 2026.
+
+\bibitem{DMS}
+C. Dallard, M. Milani\v c and K. \v Storgel,
+Treewidth versus clique number. II. Tree-independence number,
+\emph{J. Combin. Theory Ser. B} \textbf{164} (2024), 404--442.
+\href{https://doi.org/10.1016/j.jctb.2023.10.006}{DOI}.
+
+\bibitem{DB}
+M. de Berg, H. L. Bodlaender, S. Kisfaludi-Bak, D. Marx and T. C. van der Zanden,
+A framework for exponential-time-hypothesis-tight algorithms and lower bounds in geometric intersection graphs,
+\emph{SIAM J. Comput.} \textbf{49} (2020), 1291--1331.
+\href{https://doi.org/10.1137/20M1320870}{DOI}.
+
+\bibitem{DKMT}
+M. de Berg, S. Kisfaludi-Bak, M. Monemizadeh and L. Theocharous,
+Clique-based separators for geometric intersection graphs,
+\emph{Algorithmica} \textbf{85} (2023), 1652--1678.
+\href{https://doi.org/10.1007/s00453-022-01041-8}{DOI}.
+
+\bibitem{Davis}
+Davis,
+Bollob\'as--Erd\H{o}s--Tuza question on maximum independent sets,
+\href{https://itsdavis.com/solved-conjectures/results/bollobas-erdos-tuza-maximum-sets/}{Online research record}, 2026.
+
+\bibitem{GMY}
+E. Galby, A. Munaro and S. Yang,
+Polynomial-time approximation schemes for induced subgraph problems on fractionally tree-independence-number-fragile graphs,
+\href{https://arxiv.org/abs/2402.18352v1}{arXiv:2402.18352v1}, 2024.
+
+\bibitem{Munaro}
+A. Munaro,
+Clique-dependent strongly sublinear treewidth and strongly sublinear tree-independence number,
+\href{https://arxiv.org/abs/2609.24684v1}{arXiv:2609.24684v1}, 2026.
+
+\bibitem{Yolov}
+N. Yolov,
+Minor-matching hypertree width,
+\emph{Proc. ACM-SIAM Symp. Discrete Algorithms (SODA)}, 2018, 219--233.
+\href{https://doi.org/10.1137/1.9781611975031.16}{DOI}.
+
+\end{thebibliography}
+\end{document}

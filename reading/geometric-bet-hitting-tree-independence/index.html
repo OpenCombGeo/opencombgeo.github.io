@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2026-12-31"><title>Hitting maximum independent sets in geometric graphs via tree-independence</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/geometric-bet-hitting-tree-independence/">Result overview</a><a href="../../preprints/geometric-bet-hitting-tree-independence.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Hitting maximum independent sets in geometric graphs via tree-independence</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">31 December 2026</p><div class="abstract"><p class="abstract-title">Abstract</p><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+be an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-vertex
+graph with nonnegative vertex weights and positive maximum independent
+weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a tree decomposition in which every independent subset of a bag has
+weight at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+We prove that a set of at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>6</mn><mi>b</mi><mi>n</mi><mi>/</mi><mi>A</mi><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lfloor 6bn/A\rfloor+1</annotation></semantics></math>
+vertices meets every independent set of maximum weight. This gives a
+quantitative transfer from tree-independence number to hitting sets for
+graphs with linear independence number. In particular, we improve the
+known
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n/\log n)</annotation></semantics></math>
+bounds for disk graphs and even-hole-free graphs to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt n)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math>,
+respectively. The same method applies to intersection graphs of convex
+fat objects in fixed dimension, pseudo-disks, map graphs, geodesic
+disks, and fractionally tree-independence-number-fragile classes. The
+proof uses the independent-set capacity of separators instead of their
+cardinality, which is especially useful for dense geometric intersection
+graphs with small clique-based separators.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="introduction">1. Introduction</h2>
+<p>For a finite graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(G)</annotation></semantics></math>
+denote the minimum cardinality of a vertex set meeting every maximum
+independent set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+A classical question of Bollobás, Erdős and Tuza asks whether
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(G)=o(n)</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+vertices and its independence number is linear in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>;
+see [<a href="#ref-Alon">1</a>; <a href="#ref-CHRX">4</a>] for the
+history. Alon [<a href="#ref-Alon">1</a>] constructed graphs with
+independence number at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">n/4</annotation></semantics></math>
+and hitting number of order at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>n</mi></msqrt><annotation encoding="application/x-tex">\sqrt n</annotation></semantics></math>.
+A recent online research record [<a href="#ref-Davis">10</a>] reports
+substantially larger unrestricted lower bounds for maximum independent
+sets; this is distinct from the question about maximal independent sets.
+In December 2026 a formalization deposit by Bucić [<a href="#ref-Bucic">3</a>] reported counterexamples to the unrestricted
+conjecture with linear independence and linear hitting numbers, in the
+equivalent complementary formulation for maximum cliques. We have not
+independently replayed that formalization. We do not use the subsequent
+withdrawn manuscript on dense and highly connected graphs (<a href="https://arxiv.org/abs/2608.18963v2">arXiv:2608.18963v2</a>).
+Positive results for structured graph classes are therefore particularly
+natural. The present note deals with maximum, not merely
+inclusion-maximal, independent sets.</p>
+<p>Cheng, Huang, Rong and Xu [<a href="#ref-CHRX">4</a>] showed that for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-vertex
+disk graphs and even-hole-free graphs with linear independence number,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(G)=O(n/\log n)</annotation></semantics></math>.
+They also obtained smaller bounds in several special classes and pointed
+out a useful connection between ordinary balanced separators and hitting
+sets. Cheng and Xu [<a href="#ref-CX">5</a>] proved a sublinear bound
+under the exclusion of any fixed induced complete bipartite graph. In
+particular, qualitative sublinear bounds already follow for several
+geometric and structural classes considered here; our purpose is to
+obtain explicit, substantially smaller bounds.</p>
+<p>Dense geometric intersection graphs often have useful separators of
+large cardinality but small independent capacity. A separator covered by
+a small number of cliques is a typical example: any independent set uses
+at most one vertex in each clique. The clique-based separator framework
+of de Berg et al. [<a href="#ref-DB">8</a>] exploits precisely this fact
+to give subexponential algorithms for independent set and related
+problems. Such separators do not necessarily yield a small hitting set
+by their mere removal, because the number of vertices removed can be
+linear.</p>
+<p>We establish a different transfer, using a tree decomposition whose
+bags have small independent-set capacity. The proof combines a partition
+of the decomposition tree with an exchange argument for maximum
+independent sets. Only the capacity of boundary bags is charged; their
+cardinalities can be arbitrarily large. This yields a weighted theorem
+and quantitative improvements across several known geometric classes.
+For disk graphs and even-hole-free graphs, respectively, the new bounds
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt n)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math>
+when the independence ratio is bounded below. We also obtain an explicit
+quantitative consequence for fractional tree-independence-number
+fragility.</p>
+<h2 id="statements">2. Statements</h2>
+<p>All graphs are finite, simple and nonempty. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G=(V,E)</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">n=|V|</annotation></semantics></math>.
+For nonnegative vertex weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>:</mo><mi>V</mi><mo>→</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w:V\to[0,\infty)</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>U</mi></mrow></msub><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w(U)=\sum_{v\in U}w(v)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊂</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U\subset V</annotation></semantics></math>,
+and define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>A</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mi>I</mi><mo>⊂</mo><mi>V</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is independent</mtext></mrow><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo>=</mo><munder><mo>max</mo><mrow><mi>v</mi><mo>∈</mo><mi>V</mi></mrow></munder><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A=A_w(G)=\max\{w(I): I\subset V\text{ is independent}\},
+ \qquad M=\max_{v\in V}w(v).</annotation></semantics></math> We assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A&gt;0</annotation></semantics></math>.
+Denote by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)</annotation></semantics></math>
+the minimum cardinality of a vertex set meeting every independent set of
+weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+For unit weights these quantities are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\alpha(G)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M=1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=h(G)</annotation></semantics></math>.
+In particular,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>w</mi></msub><annotation encoding="application/x-tex">h_w</annotation></semantics></math>
+measures cardinality, not the weight of the hitting set.</p>
+<div id="def:decomposition" class="definition">
+<p><strong>Definition 1</strong>. A tree decomposition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is a finite tree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+with bags
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>t</mi></msub><mo>⊂</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">B_t\subset V</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t\in V(T)</annotation></semantics></math>,
+such that:</p>
+<ol>
+<li><p>each vertex occurs in at least one bag;</p></li>
+<li><p>the ends of each edge occur together in some bag;</p></li>
+<li><p>the nodes whose bags contain any given vertex induce a connected
+subtree of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</p></li>
+</ol>
+<p>The independent weight capacity of a decomposition is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><munder><mo>max</mo><mrow><mi>t</mi><mo>∈</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>A</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">b=\max_{t\in V(T)} A_w(G[B_t]),</annotation></semantics></math>
+where the maximum independent weight of an empty bag is zero. Its
+independence number is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>max</mo><mi>t</mi></msub><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max_t\alpha(G[B_t])</annotation></semantics></math>.
+The tree-independence number of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+denoted by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tree-α</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{tree\mbox{-}\alpha}(G)</annotation></semantics></math>,
+is the minimum of this latter quantity over all tree decompositions.</p>
+</div>
+<p>The notion of tree-independence number was studied by Yolov [<a href="#ref-Yolov">13</a>] and independently by Dallard, Milanič and
+Štorgel [<a href="#ref-DMS">7</a>]. Our main theorem gives the following
+bound.</p>
+<span id="main-theorem-anchor"></span><div id="thm:main" class="theorem">
+<p><strong>Theorem 2</strong>. <em>For every tree decomposition of
+capacity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+as in Definition <a href="#def:decomposition" data-reference-type="ref" data-reference="def:decomposition">1</a>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">{</mo><mi>n</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mn>6</mn><mi>b</mi><mi>n</mi></mrow><mi>A</mi></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h_w(G)\le \min\left\{n,\left\lfloor\frac{6bn}{A}\right\rfloor+1\right\}.</annotation></semantics></math>
+In particular,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">{</mo><mi>n</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mn>6</mn><mi>M</mi><mi>n</mi><mo>tree-α</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>A</mi></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h_w(G)\le \min\left\{n,
+ \left\lfloor\frac{6Mn\operatorname{tree\mbox{-}\alpha}(G)}{A}\right\rfloor+1\right\}.</annotation></semantics></math></em></p>
+</div>
+<p>For ordinary independence number, this gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mn>6</mn><mi>n</mi><mo>tree-α</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">h(G)\le \left\lfloor
+ \frac{6n\operatorname{tree\mbox{-}\alpha}(G)}{\alpha(G)}
+ \right\rfloor+1.</annotation></semantics></math> We will use the
+theorem with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mi>c</mi><mi>M</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">A\ge cMn</annotation></semantics></math>
+for a fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>.</p>
+<div id="def:sep" class="definition">
+<p><strong>Definition 3</strong>. A separator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>⊂</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">S\subset V</annotation></semantics></math>
+of a graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>-balanced
+if every connected component of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>−</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">G-S</annotation></semantics></math>
+has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\rho n</annotation></semantics></math>
+vertices, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\rho&lt;1</annotation></semantics></math>.
+Its independent capacity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha(G[S])</annotation></semantics></math>.
+A clique-based separator is a separator covered by a family of cliques.
+Its size, in this terminology, is the number of cliques of the cover,
+rather than the number of vertices in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+</div>
+<p>An independent set meets each clique in at most one vertex, so the
+independent capacity of a clique-based separator is at most the number
+of cliques in the cover.</p>
+<div id="thm:sep" class="theorem">
+<p><strong>Theorem 4</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒢</mi><annotation encoding="application/x-tex">\mathcal G</annotation></semantics></math>
+be a hereditary graph class. Suppose there are fixed constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>θ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\theta&lt;1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\rho&lt;1</annotation></semantics></math>
+such that each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-vertex
+graph in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒢</mi><annotation encoding="application/x-tex">\mathcal G</annotation></semantics></math>
+has a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>-balanced
+separator of independent capacity at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>N</mi><mi>θ</mi></msup></mrow><annotation encoding="application/x-tex">CN^\theta</annotation></semantics></math>.
+Then each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-vertex
+graph in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒢</mi><annotation encoding="application/x-tex">\mathcal G</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tree-α</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>C</mi><msup><mi>n</mi><mi>θ</mi></msup></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>ρ</mi><mi>θ</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{tree\mbox{-}\alpha}(G)
+ \le 1+\frac{Cn^\theta}{1-\rho^\theta}.</annotation></semantics></math>
+Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>O</mi><mrow><mi>C</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>ρ</mi><mo>,</mo><mi>c</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>θ</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O_{C,\theta,\rho,c}(n^\theta)</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mi>c</mi><mi>M</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">A\ge cMn</annotation></semantics></math>.</em></p>
+</div>
+<div id="cor:geometry" class="corollary">
+<p><strong>Corollary 5</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>
+be fixed and assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mi>c</mi><mi>M</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">A\ge cMn</annotation></semantics></math>.
+Then the following hitting bounds hold for the respective graph
+classes:</em></p>
+<ol>
+<li><p><em>disk graphs:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>O</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O_c(\sqrt n)</annotation></semantics></math>;</em></p></li>
+<li><p><em>intersection graphs of uniformly fat convex objects in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>,
+for each fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\ge2</annotation></semantics></math>
+and fixed fatness parameter:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>d</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O(n^{1-1/d})</annotation></semantics></math>;</em></p></li>
+<li><p><em>map graphs:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>O</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O_c(\sqrt n)</annotation></semantics></math>;</em></p></li>
+<li><p><em>pseudo-disk intersection graphs:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>O</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O_c(n^{2/3})</annotation></semantics></math>.
+For polygonal pseudo-disks with a fixed bound on the complexity of each
+object,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_c(\sqrt n)</annotation></semantics></math>
+holds, with the complexity bound understood in the
+constant;</em></p></li>
+<li><p><em>intersection graphs of geodesic disks inside a simple
+polygon:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>O</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O_c(n^{2/3})</annotation></semantics></math>;</em></p></li>
+<li><p><em>intersection graphs of geodesic disks in a well-behaved
+planar shortest-path metric in the sense of [<a href="#ref-ADT">2</a>]:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>O</mi><mrow><mi>c</mi><mo>,</mo><mi>ε</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>3</mn><mi>/</mi><mn>4</mn><mo>+</mo><mi>ε</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O_{c,\varepsilon}(n^{3/4+\varepsilon})</annotation></semantics></math>
+for each fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon&lt;1/4</annotation></semantics></math>;</em></p></li>
+<li><p><em>three-path-configuration-free graphs, in particular
+even-hole-free graphs:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>O</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O_c(\log(2n))</annotation></semantics></math>.</em></p></li>
+</ol>
+<p><em>In the second assertion the constant also depends on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">c,d</annotation></semantics></math>
+and the fatness parameter. The same assertion holds for the similarly
+sized fat objects covered by the hypotheses of [<a href="#ref-DB">8,
+Theorem 1.1</a>].</em></p>
+</div>
+<p>The geometric classes and the three-path-configuration exclusion in
+this corollary are recalled more precisely in Section <a href="#sec:applications" data-reference-type="ref" data-reference="sec:applications">5</a>.</p>
+<h2 id="hitting-sets-from-a-tree-decomposition">3. Hitting sets from a tree
+decomposition</h2>
+<p>For a vertex set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(Q)</annotation></semantics></math>
+for its external neighborhood, that is, all vertices outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+adjacent to some vertex of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.</p>
+<div id="lem:exchange" class="lemma">
+<p><strong>Lemma 6</strong>. <em>Fix a maximum-weight independent set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+and an integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L\ge1</annotation></semantics></math>.
+Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">h_w(G)&gt;L</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>Q</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">|Q|\le L</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(Q)</annotation></semantics></math>
+is contained in the union of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+bags of a tree decomposition of capacity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>∩</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>s</mi><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">w(I\cap Q)\le sb.</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By the hypothesis on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)</annotation></semantics></math>,
+some maximum-weight independent set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+is disjoint from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.
+Removing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>∩</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J\cap N(Q)</annotation></semantics></math>
+and adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>∩</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">I\cap Q</annotation></semantics></math>
+leaves an independent set. Since the removed vertices lie in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+bags, their total weight is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">sb</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>∩</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>s</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">w(I\cap Q)&gt;sb</annotation></semantics></math>,
+the new independent set has weight larger than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+a contradiction. ◻</p>
+</div>
+<p>We will partition the decomposition tree using the following
+elementary fact.</p>
+<div id="lem:treecut" class="lemma">
+<p><strong>Lemma 7</strong>. <em>Let a finite tree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+have nonnegative integer masses on its nodes, with total mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+For each integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L\ge1</annotation></semantics></math>,
+there exists a set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+of at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n/(L+1)</annotation></semantics></math>
+nodes such that each component of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">T-Z</annotation></semantics></math>
+has mass at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Root
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+and process the nodes from the leaves upwards. At each node add its own
+mass and the residual masses passed upwards by its children. If the
+total exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+put that node in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+and pass zero upwards. Otherwise pass the total upwards. At least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L+1</annotation></semantics></math>
+units of previously uncharged mass are accounted for at each marked
+node, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|Z|\le n/(L+1)</annotation></semantics></math>.</p>
+<p>In every component of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">T-Z</annotation></semantics></math>,
+its node closest to the root received precisely the accumulated masses
+of the unmarked descendants in that component. It was not marked, hence
+passed a total of at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.
+This is the entire mass of the component. The component containing the
+root, if present, obeys the same bound. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">2</a>.</em> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+be a fixed maximum-weight independent set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>B</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(T,\{B_t\})</annotation></semantics></math>
+the given decomposition. Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">h_w(G)&gt;L</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L\ge1</annotation></semantics></math>
+is an integer; necessarily
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">L&lt;n</annotation></semantics></math>.
+Assign each graph vertex to one node whose bag contains it. The numbers
+of assigned vertices define nonnegative integer masses of total
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+By Lemma <a href="#lem:treecut" data-reference-type="ref" data-reference="lem:treecut">7</a>, choose cut nodes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>:=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mfrac><mi>n</mi><mrow><mi>L</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">r:=|Z|\le\frac{n}{L+1}.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">n&gt;L</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r\ge1</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msub><mo>⋃</mo><mrow><mi>z</mi><mo>∈</mo><mi>Z</mi></mrow></msub><msub><mi>B</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">U=\bigcup_{z\in Z} B_z</annotation></semantics></math>.
+We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>∩</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>b</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">w(I\cap U)\le br</annotation></semantics></math>.</p>
+<p>Each graph vertex outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+occurs entirely in the bags of one component
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">T-Z</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>D</mi></msub><annotation encoding="application/x-tex">V_D</annotation></semantics></math>
+for the corresponding set of vertices. These sets partition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>\</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">V\setminus U</annotation></semantics></math>,
+are pairwise anticomplete, and satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>V</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">|V_D|\le L</annotation></semantics></math>:
+a vertex in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>D</mi></msub><annotation encoding="application/x-tex">V_D</annotation></semantics></math>
+was assigned to a node in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Pairwise anticompleteness follows because an edge has both ends together
+in one bag.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>D</mi><mo>⊂</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">\partial D\subset Z</annotation></semantics></math>
+be the cut nodes adjacent in the tree to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+We claim
+<span id="eq:boundary" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>V</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊆</mo><munder><mo>⋃</mo><mrow><mi>z</mi><mo>∈</mo><mi>∂</mi><mi>D</mi></mrow></munder><msub><mi>B</mi><mi>z</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:boundary}
+ N(V_D)\subseteq\bigcup_{z\in\partial D}B_z.</annotation></semantics></math><span class="equation-tag">(3.1)</span></span>
+Indeed, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">v\in V_D</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∉</mo><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">u\notin V_D</annotation></semantics></math>
+is adjacent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">u\in U</annotation></semantics></math>.
+There is a bag in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+containing both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
+The vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+also occurs in the bag of a cut node. The tree path between these two
+bags passes through a cut node in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">\partial D</annotation></semantics></math>,
+whose bag contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+by connectedness of its occurrence subtree. This proves <a href="#eq:boundary" data-reference-type="eqref" data-reference="eq:boundary">(3.1)</a>.</p>
+<p>We first consider components
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>∂</mi><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|\partial D|\ge2</annotation></semantics></math>.
+Contract each component of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">T-Z</annotation></semantics></math>
+to a single node, retaining the cut nodes. This gives a tree. In the
+contracted tree the component nodes have no edges to each other, and
+each has degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>∂</mi><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|\partial D|</annotation></semantics></math>.
+If there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+component nodes, the tree has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>+</mo><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q+r-1</annotation></semantics></math>
+edges, so
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>D</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>∂</mi><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>r</mi><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_D (|\partial D|-1)\le r-1.</annotation></semantics></math>
+Every component node has at least one neighbor because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r\ge1</annotation></semantics></math>.
+Hence there are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r-1</annotation></semantics></math>
+components with at least two boundary nodes, and the sum of their
+boundary sizes is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(r-1)</annotation></semantics></math>.
+Applying Lemma <a href="#lem:exchange" data-reference-type="ref" data-reference="lem:exchange">6</a> together with <a href="#eq:boundary" data-reference-type="eqref" data-reference="eq:boundary">(3.1)</a>, we obtain
+<span id="eq:multi" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>D</mi><mo>:</mo><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>∂</mi><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>2</mn></mrow></munder><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>∩</mo><msub><mi>V</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:multi}
+ \sum_{D:\,|\partial D|\ge2} w(I\cap V_D)\le 2b(r-1).</annotation></semantics></math><span class="equation-tag">(3.2)</span></span></p>
+<p>It remains to consider the components with exactly one boundary node.
+For each cut node
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+group all nonempty sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>D</mi></msub><annotation encoding="application/x-tex">V_D</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>z</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\partial D=\{z\}</annotation></semantics></math>
+into bins of total cardinality at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+using a sequential procedure: add the next set to the current bin if it
+fits, and otherwise start a new bin. When a new bin opens, the total
+cardinality of the preceding bin plus the cardinality of the first set
+in the new bin exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.
+Thus the total cardinalities of two consecutive bins sum to more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.
+Pairing consecutive bins disjointly, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>z</mi></msub><annotation encoding="application/x-tex">n_z</annotation></semantics></math>
+denotes the total cardinality of the sets under consideration at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+there are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>n</mi><mi>z</mi></msub><mi>/</mi><mi>L</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2n_z/L+1</annotation></semantics></math>
+bins.</p>
+<p>For each bin union
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>Q</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">|Q|\le L</annotation></semantics></math>;
+since the sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>D</mi></msub><annotation encoding="application/x-tex">V_D</annotation></semantics></math>
+are pairwise anticomplete, <a href="#eq:boundary" data-reference-type="eqref" data-reference="eq:boundary">(3.1)</a> gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊂</mo><msub><mi>B</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">N(Q)\subset B_z</annotation></semantics></math>.
+Lemma <a href="#lem:exchange" data-reference-type="ref" data-reference="lem:exchange">6</a> shows that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>∩</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">w(I\cap Q)\le b</annotation></semantics></math>.
+Summing over the bins and cut nodes, and using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>z</mi></msub><msub><mi>n</mi><mi>z</mi></msub><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\sum_z n_z\le n</annotation></semantics></math>,
+we have
+<span id="eq:single" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>D</mi><mo>:</mo><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>∂</mi><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow></munder><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>∩</mo><msub><mi>V</mi><mi>D</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mi>/</mi><mi>L</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:single}
+ \sum_{D:\,|\partial D|=1} w(I\cap V_D)
+ \le b(2n/L+r).</annotation></semantics></math><span class="equation-tag">(3.3)</span></span> Components with no
+vertices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+contribute zero and need not be included in the bins.</p>
+<p>Combining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>∩</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>b</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">w(I\cap U)\le br</annotation></semantics></math>
+and <a href="#eq:multi" data-reference-type="eqref" data-reference="eq:multi">(3.2)</a>–<a href="#eq:single" data-reference-type="eqref" data-reference="eq:single">(3.3)</a>,
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mi>A</mi></mtd><mtd columnalign="left"><mo>≤</mo><mi>b</mi><mi>r</mi><mo>+</mo><mn>2</mn><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mi>/</mi><mi>L</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mo>≤</mo><mn>4</mn><mi>b</mi><mi>r</mi><mo>+</mo><mn>2</mn><mi>b</mi><mi>n</mi><mi>/</mi><mi>L</mi><mo>≤</mo><mn>6</mn><mi>b</mi><mi>n</mi><mi>/</mi><mi>L</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+ A&amp;\le br+2b(r-1)+b(2n/L+r)\\
+  &amp;\le4br+2bn/L\le6bn/L.
+\end{aligned}</annotation></semantics></math> Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mn>6</mn><mi>b</mi><mi>n</mi><mi>/</mi><mi>A</mi><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L=\lfloor6bn/A\rfloor+1</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">L\ge n</annotation></semantics></math>,
+the trivial hitting set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+suffices. Otherwise the assumption
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">h_w(G)&gt;L</annotation></semantics></math>
+gives the displayed inequality, contradicting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&gt;</mo><mn>6</mn><mi>b</mi><mi>n</mi><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">L&gt;6bn/A</annotation></semantics></math>.
+This proves the first assertion. In a decomposition with independence
+number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+every independent subset of a bag has weight at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">Mk</annotation></semantics></math>.
+Taking a decomposition of minimum independence number proves the second
+assertion. ◻</p>
+</div>
+<h2 id="separator-capacity-and-local-coding">4. Separator capacity and
+local coding</h2>
+<p>The preceding proof depends only on independent weight capacity. It
+is also useful to describe this parameter using the information needed
+to specify an independent subset of a separator. For a finite vertex set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℐ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal I(S)</annotation></semantics></math>
+for all independent subsets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G[S]</annotation></semantics></math>,
+including the empty set, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>ℐ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">H(S)=\log_2|\mathcal I(S)|</annotation></semantics></math>.
+This is the Shannon entropy of the uniform distribution on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℐ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal I(S)</annotation></semantics></math>.</p>
+<p>Since every subset of an independent set is independent,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha(G[S])\le H(S).</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is covered by cliques
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">C_1,\ldots,C_q</annotation></semantics></math>,
+assign each vertex to one clique containing it, making a partition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+into possibly empty cliques. An independent subset has at most one
+vertex in each such group; specifying that vertex or specifying the
+empty choice gives an injective code with at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\prod_i(|C_i|+1)</annotation></semantics></math>
+possible words. Thus
+<span id="eq:entropy" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>q</mi></munderover><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:entropy}
+ H(S)\le \sum_{i=1}^q \log_2(|C_i|+1).</annotation></semantics></math><span class="equation-tag">(4.1)</span></span>
+This elementary coding bound, which is central to the existing
+clique-based separator algorithms [<a href="#ref-DB">8</a>; <a href="#ref-DKMT">9</a>], controls the weights of independent subsets by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M H(S)</annotation></semantics></math>.
+For our hitting theorem we can use the stronger direct bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">\alpha(G[S])\le q</annotation></semantics></math>,
+even when the code requires more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+bits.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#thm:sep" data-reference-type="ref" data-reference="thm:sep">4</a>.</em> Recursively split the induced
+subgraphs using the specified separators. At a node corresponding to an
+induced subgraph on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N&gt;1</annotation></semantics></math>
+vertices, remove its separator and continue on each nonempty component.
+Stop at singleton components. If a separator removes the entire current
+subgraph, there are no children. Every child has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">\rho N</annotation></semantics></math>
+vertices.</p>
+<p>The resulting recursion tree is a tree decomposition when the bag of
+a node contains its own removed separator, or its single vertex if a
+singleton leaf, together with all separators at ancestor nodes. To check
+connectedness of vertex occurrences, each vertex first appears at the
+node where it is removed or at its singleton leaf, and appears at every
+descendant of that node. Each edge has its ends in a common bag: two
+vertices in different child components cannot be adjacent, so the nodes
+where its ends first appear are on a single ancestor–descendant
+chain.</p>
+<p>An independent set in a bag meets the successive path separators in
+independent subsets. Thus for a bag at depth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
+using the fact that the induced subgraph at depth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ρ</mi><mi>i</mi></msup><mi>n</mi></mrow><annotation encoding="application/x-tex">\rho^i n</annotation></semantics></math>
+vertices, its independence number is bounded by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>C</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>j</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mi>i</mi></msup><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>θ</mi></msup><mo>≤</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>C</mi><msup><mi>n</mi><mi>θ</mi></msup></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>ρ</mi><mi>θ</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">1+C\sum_{i=0}^j(\rho^i n)^\theta
+ \le 1+\frac{Cn^\theta}{1-\rho^\theta}.</annotation></semantics></math>
+The term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+accounts for a possible singleton leaf. This proves the bound for
+tree-independence number. The second assertion now follows from
+Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">2</a> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mi>c</mi><mi>M</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">A\ge cMn</annotation></semantics></math>. ◻</p>
+</div>
+<p>The theorem also applies when the separator capacity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>N</mi><mi>θ</mi></msup><msup><mo>log</mo><mi>γ</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(N^\theta\log^\gamma(2N))</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>θ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\theta&lt;1</annotation></semantics></math>
+and fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma\ge0</annotation></semantics></math>,
+giving the same order bound for the tree-independence number and hence
+the hitting number when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mi>c</mi><mi>M</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">A\ge cMn</annotation></semantics></math>.
+This follows by bounding each logarithmic factor in the path sum by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mo>log</mo><mi>γ</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log^\gamma(2n)</annotation></semantics></math>.
+If the capacity is bounded by a constant, the elementary recursion
+instead gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log(2n))</annotation></semantics></math>.</p>
+<p>The distinction from an ordinary cardinality-separator argument is
+important: the new hitting bound applies even if some separator contains
+a positive fraction of all vertices. Only the independent capacity
+contributes to the estimate.</p>
+<h2 id="sec:applications">5. Applications</h2>
+<h3 id="fat-objects-and-pseudo-disks">5.1. Fat objects and pseudo-disks</h3>
+<p>An
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>-fat
+object in the sense used in [<a href="#ref-DB">8</a>] contains a ball of
+radius at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+times the radius of a ball enclosing the object, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta&gt;0</annotation></semantics></math>
+is fixed. Intersection graphs of a family of such compact convex objects
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>
+can be very dense. Nevertheless de Berg, Bodlaender, Kisfaludi-Bak, Marx
+and van der Zanden [<a href="#ref-DB">8, Theorem 1.1</a>] proved a
+balanced clique-based separator theorem for these objects, including the
+case of arbitrary sizes with convexity, as well as similarly sized fat
+objects under their hypotheses. In fixed dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\ge2</annotation></semantics></math>,
+the separator has coding weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>d</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{1-1/d})</annotation></semantics></math>,
+where the weight of a clique of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_2(t+1)</annotation></semantics></math>.
+This weight also bounds the number of cliques. Subfamilies preserve the
+required hypotheses. Thus Theorem <a href="#thm:sep" data-reference-type="ref" data-reference="thm:sep">4</a> gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tree-α</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>d</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{tree\mbox{-}\alpha}(G)=O(n^{1-1/d})</annotation></semantics></math>
+and the first two bounds of Corollary <a href="#cor:geometry" data-reference-type="ref" data-reference="cor:geometry">5</a>. Disk
+graphs allow arbitrary positive radii and use adjacency precisely when
+closed disks intersect, including tangencies. Unit disk graphs already
+have constant-sized hitting sets under the unweighted
+linear-independence hypothesis [<a href="#ref-CHRX">4</a>]; our
+improvement concerns arbitrary radii.</p>
+<p>In the plane, a family of pseudo-disks consists of regions
+homeomorphic to disks such that the boundaries of any two meet at most
+twice, with the usual conventions of [<a href="#ref-DKMT">9</a>]. For
+map graphs, adjacency represents intersection of closed regions with
+disjoint interiors, as in the same source. De Berg et al. [<a href="#ref-DKMT">9, Theorems 4, 7 and 8</a>] proved the following
+balanced clique-based separator bounds:</p>
+<ul>
+<li><p>map graphs: weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt n)</annotation></semantics></math>,
+hence at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt n)</annotation></semantics></math>
+cliques;</p></li>
+<li><p>polygonal pseudo-disks with total complexity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt n)</annotation></semantics></math>
+cliques;</p></li>
+<li><p>arbitrary pseudo-disks:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{2/3})</annotation></semantics></math>
+cliques.</p></li>
+</ul>
+<p>The results for map graphs and general pseudo-disks apply to all
+induced subgraphs. For the polygonal bound we impose a fixed bound on
+the number of vertices per object so that every subfamily meets the
+linear total-complexity hypothesis. Applying Theorem <a href="#thm:sep" data-reference-type="ref" data-reference="thm:sep">4</a> to the clique
+counts gives the asserted hitting bounds without an extra logarithmic
+factor.</p>
+<h3 id="geodesic-disks">5.2. Geodesic disks</h3>
+<p>A geodesic disk of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+centered at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+in a shortest-path metric consists of points at metric distance at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+For disks in a simple polygon, de Berg et al. [<a href="#ref-DKMT">9,
+Corollary 12</a>] obtained balanced clique-based separators consisting
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{2/3})</annotation></semantics></math>
+cliques. Aronov, de Berg and Theocharous [<a href="#ref-ADT">2, Theorem
+2.5</a>] extended this type of result to geodesic disks for well-behaved
+shortest-path metrics on closed path-connected planar subsets, proving
+that there is a balanced separator consisting of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>3</mn><mi>/</mi><mn>4</mn><mo>+</mo><mi>ε</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{3/4+\varepsilon})</annotation></semantics></math>
+cliques for each fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math>.
+The term well-behaved refers to the specific shortest-path regularity
+hypotheses of [<a href="#ref-ADT">2, Section 2.3</a>], not arbitrary
+metrics. In both cases the separator theorem applies to each subfamily
+in the same metric. Theorem <a href="#thm:sep" data-reference-type="ref" data-reference="thm:sep">4</a> proves the corresponding hitting bounds,
+with no restriction on the cardinality of the separators themselves.</p>
+<h3 id="three-path-configurations">5.3. Three-path configurations</h3>
+<p>A three-path configuration in the sense of [<a href="#ref-CCELM">6</a>] consists of three paths with common endpoints,
+internally vertex-disjoint, such that the union of each two is an
+induced cycle of length at least four. A graph is
+three-path-configuration-free if it contains no such induced subgraph.
+Chudnovsky, Codsi, E S, Lokshtanov and Maier [<a href="#ref-CCELM">6,
+Theorem 1.3</a>] recently proved that these graphs satisfy
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tree-α</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{tree\mbox{-}\alpha}(G)=O(\log(2n)).</annotation></semantics></math>
+An even-hole-free graph contains no three-path configuration: among the
+three path lengths, two have the same parity, and their union would be
+an even induced cycle of length at least four. Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">2</a> proves the last assertion of
+Corollary <a href="#cor:geometry" data-reference-type="ref" data-reference="cor:geometry">5</a>. In particular, the two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n/\log n)</annotation></semantics></math>
+results of Cheng et al. [<a href="#ref-CHRX">4</a>] for disk graphs and
+even-hole-free graphs are improved quantitatively to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt n)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log(2n))</annotation></semantics></math>.</p>
+<h3 id="other-structural-classes">5.4. Other structural classes</h3>
+<p>Munaro [<a href="#ref-Munaro">12, Theorem 1.1</a>] has recently
+established equivalences between several strongly sublinear structural
+parameters of hereditary graph classes. In particular, strongly
+sublinear tree-independence number is equivalent to strongly sublinear
+clique-based separators and to certain clique-dependent separator and
+expansion properties. Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">2</a> therefore
+yields polynomial-rate hitting bounds for every hereditary class having
+any of those equivalent properties, provided the maximum independent
+weight is linear in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">Mn</annotation></semantics></math>.
+This is a quantitative application of the existing structural theory;
+the equivalences themselves are not new here.</p>
+<p>We emphasize a qualitative antecedent. If a hereditary graph class
+has strongly sublinear tree-independence number, it excludes
+sufficiently large induced balanced complete bipartite graphs, since the
+tree-independence number of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mi>t</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">K_{t,t}</annotation></semantics></math>
+equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+(see [<a href="#ref-GMY">11, Lemma 37</a>]). Hence its unweighted
+sublinear hitting bound, without a specified power rate, already follows
+from the theorem of Cheng and Xu [<a href="#ref-CX">5</a>]. Similarly,
+three-path-configuration-free graphs exclude induced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mn>2</mn><mo>,</mo><mn>3</mn></mrow></msub><annotation encoding="application/x-tex">K_{2,3}</annotation></semantics></math>.
+Our contribution is the quantitative tree-independence bound and its
+weighted form.</p>
+<h2 id="fractional-tree-independence-number-fragility">6. Fractional
+tree-independence-number fragility</h2>
+<p>We recall a further notion of Galby, Munaro and Yang [<a href="#ref-GMY">11</a>].</p>
+<div id="def:fragility" class="definition">
+<p><strong>Definition 8</strong>. A class
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒢</mi><annotation encoding="application/x-tex">\mathcal G</annotation></semantics></math>
+is fractionally tree-independence-number-fragile if there is a function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>ℕ</mi><mo>→</mo><mi>ℕ</mi></mrow><annotation encoding="application/x-tex">f:\mathbb N\to\mathbb N</annotation></semantics></math>
+such that, for every integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>
+and every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>∈</mo><mi>𝒢</mi></mrow><annotation encoding="application/x-tex">G\in\mathcal G</annotation></semantics></math>,
+there is a nonempty finite multiset of subsets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(G)</annotation></semantics></math>
+with the following properties:</p>
+<ol>
+<li><p>each vertex belongs to at least a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">1-1/r</annotation></semantics></math>
+fraction of the members of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math>;</p></li>
+<li><p>for each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∈</mo><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">C\in\mathcal C</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tree-α</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{tree\mbox{-}\alpha}(G[C])\le f(r)</annotation></semantics></math>.</p></li>
+</ol>
+</div>
+<div id="cor:fragility" class="corollary">
+<p><strong>Corollary 9</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒢</mi><annotation encoding="application/x-tex">\mathcal G</annotation></semantics></math>
+be such a class and assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mi>c</mi><mi>M</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">A\ge cMn</annotation></semantics></math>
+for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>.
+Then for every integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mfrac><mi>n</mi><mi>r</mi></mfrac><mo>+</mo><mfrac><mrow><mn>6</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>c</mi></mfrac><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">h_w(G)\le \frac nr+\frac{6f(r)}c+1.</annotation></semantics></math>
+In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=o(n)</annotation></semantics></math>,
+uniformly over the class under this weight hypothesis. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>r</mi><mi>s</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(r)=O(r^s)</annotation></semantics></math>
+for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>s</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_w(G)=O(n^{s/(s+1)})</annotation></semantics></math>,
+with the constant depending on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">c,s</annotation></semantics></math>
+and the constant in the bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By averaging over the multiset in Definition <a href="#def:fragility" data-reference-type="ref" data-reference="def:fragility">8</a>, there is a member
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>\</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>n</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">|V(G)\setminus C|\le n/r</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>\</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">X=V(G)\setminus C</annotation></semantics></math>.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+already meets every maximum-weight independent set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+the first inequality is immediate. Otherwise some maximum-weight
+independent set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is contained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+Hence the maximum independent weight of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G[C]</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+and each maximum-weight independent set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+avoiding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is maximum-weight also in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G[C]</annotation></semantics></math>.
+Applying Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">2</a> to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G[C]</annotation></semantics></math>
+gives a hitting set of cardinality at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>M</mi><mi>n</mi><mi>/</mi><mi>A</mi><mo>+</mo><mn>1</mn><mo>≤</mo><mn>6</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>c</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">6f(r)Mn/A+1\le 6f(r)/c+1</annotation></semantics></math>.
+Its union with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+meets every maximum-weight independent set of the original graph.</p>
+<p>For every fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+the additive term is uniform over the class. Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">n\to\infty</annotation></semantics></math>
+followed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">r\to\infty</annotation></semantics></math>
+yields the sublinear conclusion. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>r</mi><mi>s</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(r)=O(r^s)</annotation></semantics></math>,
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mo stretchy="false" form="prefix">⌈</mo><msup><mi>n</mi><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo stretchy="false" form="postfix">⌉</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=\max(2,\lceil n^{1/(s+1)}\rceil)</annotation></semantics></math>. ◻</p>
+</div>
+<p>Fractional tree-independence-number fragility was proved in [<a href="#ref-GMY">11</a>] for several classes of geometric intersection
+graphs. It is worth distinguishing the current result from another
+qualitative consequence of the old theory: Galby, Munaro and Yang [<a href="#ref-GMY">11, Lemma 37</a>] proved that every fractionally
+tree-independence-number-fragile class excludes a sufficiently large
+induced balanced complete bipartite graph. Consequently the theorem of
+Cheng and Xu already gives the qualitative unweighted sublinear hitting
+conclusion. Corollary <a href="#cor:fragility" data-reference-type="ref" data-reference="cor:fragility">9</a> provides the explicit dependence on
+the fragility function and applies to weighted optimum sets.</p>
+<h2 id="final-remarks">7. Final remarks</h2>
+<p>The independent capacity of a bag, rather than its total size or the
+maximum degree of the graph, controls the hitting bound. The proof
+applies to maximum-weight independent sets, including the case of unit
+weights; it does not extend automatically to inclusion-maximal sets or
+to the family of all independent sets of a prescribed minimum size.</p>
+<p>We do not claim that the resulting powers of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+are optimal in the geometric classes of Corollary <a href="#cor:geometry" data-reference-type="ref" data-reference="cor:geometry">5</a>. In particular, the general-graph
+lower examples of Alon do not give matching lower bounds for disk
+graphs. His arc construction contains arbitrarily large induced complete
+bipartite graphs, whereas a disk graph cannot contain an induced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mn>6</mn><mo>,</mo><mn>6</mn></mrow></msub><annotation encoding="application/x-tex">K_{6,6}</annotation></semantics></math>
+[<a href="#ref-CHRX">4, Claim 3.4</a>]. Determining more precise hitting
+bounds in the geometric setting remains a natural question.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-Alon"><p>N. Alon, Hitting all maximum independent sets, <a
+href="https://arxiv.org/abs/2103.05998">arXiv:2103.05998</a>, 2021.</p>
+</li><li id="ref-ADT"><p>B. Aronov, M. de Berg and L. Theocharous, A clique-based separator
+for intersection graphs of geodesic disks in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\mathbb R^2</annotation></semantics></math>,
+<em>Algorithmica</em> <strong>87</strong> (2025), 1997–2017. <a
+href="https://doi.org/10.1007/s00453-025-01337-5">DOI</a>.</p>
+</li><li id="ref-Bucic"><p>M. Bucić, Bollobás–Erdős–Tuza conjecture, Lax archive, formalization
+deposit dated December 29, 2026. <a
+href="https://laxarchive.org/lax-490680/index.html">Registry
+entry</a>.</p>
+</li><li id="ref-CHRX"><p>X. Cheng, X. Huang, M. Rong and Z. Xu, Sublinear hitting sets for
+some geometric graphs, <em>Front. Comb. Number Theory</em>
+<strong>2</strong> (2026), 23–42. <a
+href="https://doi.org/10.3934/fcnt.2026010">DOI</a>; <a
+href="https://arxiv.org/abs/2404.10379">arXiv:2404.10379</a>.</p>
+</li><li id="ref-CX"><p>X. Cheng and Z. Xu, Bollobás–Erdős–Tuza conjecture for graphs with no
+induced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">K_{s,t}</annotation></semantics></math>,
+<em>J. Graph Theory</em> <strong>109</strong> (2025), 514–517. <a
+href="https://doi.org/10.1002/jgt.23246">DOI</a>; <a
+href="https://arxiv.org/abs/2405.18264">arXiv:2405.18264</a>.</p>
+</li><li id="ref-CCELM"><p>M. Chudnovsky, J. Codsi, A. E S, D. Lokshtanov and I. Maier,
+Tree-independence number VIII. 3PC-free graphs have logarithmic
+tree-independence number, <a
+href="https://arxiv.org/abs/2610.28865v1">arXiv:2610.28865v1</a>,
+2026.</p>
+</li><li id="ref-DMS"><p>C. Dallard, M. Milanič and K. Štorgel, Treewidth versus clique
+number. II. Tree-independence number, <em>J. Combin. Theory Ser. B</em>
+<strong>164</strong> (2024), 404–442. <a
+href="https://doi.org/10.1016/j.jctb.2023.10.006">DOI</a>.</p>
+</li><li id="ref-DB"><p>M. de Berg, H. L. Bodlaender, S. Kisfaludi-Bak, D. Marx and T. C. van
+der Zanden, A framework for exponential-time-hypothesis-tight algorithms
+and lower bounds in geometric intersection graphs, <em>SIAM J.
+Comput.</em> <strong>49</strong> (2020), 1291–1331. <a
+href="https://doi.org/10.1137/20M1320870">DOI</a>.</p>
+</li><li id="ref-DKMT"><p>M. de Berg, S. Kisfaludi-Bak, M. Monemizadeh and L. Theocharous,
+Clique-based separators for geometric intersection graphs,
+<em>Algorithmica</em> <strong>85</strong> (2023), 1652–1678. <a
+href="https://doi.org/10.1007/s00453-022-01041-8">DOI</a>.</p>
+</li><li id="ref-Davis"><p>Davis, Bollobás–Erdős–Tuza question on maximum independent sets, <a
+href="https://itsdavis.com/solved-conjectures/results/bollobas-erdos-tuza-maximum-sets/">Online
+research record</a>, 2026.</p>
+</li><li id="ref-GMY"><p>E. Galby, A. Munaro and S. Yang, Polynomial-time approximation
+schemes for induced subgraph problems on fractionally
+tree-independence-number-fragile graphs, <a
+href="https://arxiv.org/abs/2402.18352v1">arXiv:2402.18352v1</a>,
+2024.</p>
+</li><li id="ref-Munaro"><p>A. Munaro, Clique-dependent strongly sublinear treewidth and strongly
+sublinear tree-independence number, <a
+href="https://arxiv.org/abs/2609.24684v1">arXiv:2609.24684v1</a>,
+2026.</p>
+</li><li id="ref-Yolov"><p>N. Yolov, Minor-matching hypertree width, <em>Proc. ACM-SIAM Symp.
+Discrete Algorithms (SODA)</em>, 2018, 219–233. <a
+href="https://doi.org/10.1137/1.9781611975031.16">DOI</a>.</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Hitting maximum independent sets in geometric graphs via tree-independence, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, December 31, 2026. <a href="https://opencombgeo.github.io/preprints/geometric-bet-hitting-tree-independence.pdf">https://opencombgeo.github.io/preprints/geometric-bet-hitting-tree-independence.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2026treeindependence,
+  author = {Tolmachev, Alexander},
+  title = {{Hitting maximum independent sets in geometric graphs via tree-independence}},
+  year = {2026},
+  note = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+  url = {https://opencombgeo.github.io/preprints/geometric-bet-hitting-tree-independence.pdf}
+}
+</pre></details></div></main></body></html>

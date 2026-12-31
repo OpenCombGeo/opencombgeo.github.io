@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={The zero-rate threshold for multiple packings in lp balls},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{The zero-rate threshold for multiple packings in \(\ell_p\) balls}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(1\le p<\infty\) and \(L\ge2\) be fixed. We consider sets of points in the ball of radius \(n^{1/p}\) in \(\ell_p^n\) such that each closed ball of radius \(rn^{1/p}\) contains fewer than \(L\) points. We determine the boundary between positive exponential growth of the maximum cardinality and zero exponential growth. The \(p\)-th power of the threshold radius is the supremum, over finitely supported scalar probability laws, of the expected minimum mean \(p\)-th power distance of \(L\) independent samples to a common scalar center, divided by the \(p\)-th moment of the law. This is also the threshold for the stronger average-radius condition. The proof reduces arbitrary real alphabets to finite alphabets by encoding the exceptional coordinates at an arbitrarily small exponential-rate cost, then uses a joint-type symmetrization. A separate tail estimate gives certified finite approximations to the variational value with arbitrarily small error. In particular, the characterization is effective for every fixed computable real \(p\). We do not determine the full rate function or assert a closed-form scalar optimizer in general.
+\end{abstract}
+\noindent\textbf{Keywords:} multiple packing, list decoding, zero-rate threshold, normed spaces, variational characterization, entropy.
+
+\section{Introduction}
+
+A multiple packing is a generalization of a sphere packing in which a bounded multiplicity of intersections is allowed. In high dimensions this question is related to list decoding: a received point must lie in the prescribed neighborhoods of fewer than a fixed number of codewords. Zhang and Vatedka \cite{ZV} developed several bounds for Euclidean multiple packings with a fixed list size, both for bounded centers and for infinite constellations. In \cite[Section XV, Question 1]{ZV}, they explicitly proposed the study of analogous packings in \(\ell_p\) spaces, noting the lack of a general formula for the average radius when \(p\ne2\).
+
+We address the zero-rate boundary in the bounded-center version of that question. In the Euclidean case this boundary has the classical value \(1-1/L\) in squared-radius units \cite[Section XIV]{ZV}. For ordinary pair packing, the corresponding separation constants in \(\ell_p\) spaces have a much older history: see Burlak, Rankin and Robertson \cite{BRR} and Spence \cite{Spence}. In particular Spence's finite-cardinality results imply the same limiting constants for pair packing that appear here. They are not new numerical bounds of the present work.
+
+There is also a closely related general theory for finite alphabets. Zhang, Budkuley and Jaggi \cite{ZBJ} characterize positivity of the rate for general finite-alphabet adversarial channels by means of completely positive tensors, i.e., mixtures of joint laws of independent identically distributed symbols. Their proof includes random coding and extraction of approximately equicoupled subcodes by Ramsey's theorem. The binary zero-rate problem was studied by Blinovsky \cite{Blinovsky} and, in binary and spherical settings, by Alon, Bukh and Polyanskiy \cite{ABP}. For finite Hamming alphabets, Resch, Yuan and Zhang \cite{RYZ23,RYZ25} have determined zero-rate thresholds for list decoding and list recovery and established sharp bounds above those thresholds. These works supply the finite-alphabet antecedents of our argument. The novelty here is not a new finite-alphabet criterion: it is the reduction of the entire real, moment-constrained problem to a homogeneous scalar variational problem, together with a certified approximation of its value.
+
+This reduction is not immediate from discretization. A point satisfying an \(\ell_p\) constraint can have a few coordinates of magnitude comparable to \(n^{1/p}\). Simply truncating all large coordinates can change a distance by a non-negligible fraction of its natural scale. Instead, we first record the locations, signs and rounded values of these coordinates. For every fixed accuracy their description costs an arbitrarily small exponential rate if the cutoff is sufficiently large. We then apply a finite-alphabet joint-type argument to the remaining coordinates. A different tail estimate, at the scalar-law level, makes the resulting variational expression effectively approximable even if a sequence of laws has moment escaping to infinity.
+
+\section{The threshold}
+
+Throughout, \(p\) is a fixed real number with \(1\le p<\infty\), and \(L\ge2\) is a fixed integer. We use natural logarithms and write
+\[
+ \|x\|_p=\left(\sum_{j=1}^n |x_j|^p\right)^{1/p}
+ \qquad (x\in\mathbb R^n).
+\]
+Our normalization is chosen so that the mean \(p\)-th power per coordinate of any word is at most one.
+
+\begin{definition}\label{def:packing}
+For \(r>0\), an \((r,L-1)\)-multiple packing in dimension \(n\) is a finite set \(C\subset\mathbb R^n\) satisfying \(\|x\|_p^p\le n\) for all \(x\in C\), and such that every closed \(\ell_p\) ball of radius \(rn^{1/p}\) contains at most \(L-1\) members of \(C\). We denote its largest possible cardinality by \(M_n(r)\).
+\end{definition}
+
+The maximum is finite since the bounded ambient ball has a finite cover by balls of positive radius \(rn^{1/p}\), and each member of this cover contains at most \(L-1\) codewords. It is an attained integer maximum. In particular we may define the powered zero-rate threshold by
+\begin{equation}\label{eq:threshold}
+ \theta_{p,L}=\sup\left\{r^p:r>0,\ 
+   \limsup_{n\to\infty}\frac{\log M_n(r)}{n}>0\right\}.
+\end{equation}
+We also consider a stronger notion of packing.
+
+\begin{definition}\label{def:average}
+An average-radius multiple packing is a set \(C\) satisfying the same moment constraint as in Definition~\ref{def:packing}, such that for every \(L\) distinct members \(x_1,\dots,x_L\) of \(C\),
+\[
+ \min_{z\in\mathbb R^n}\frac{1}{L}\sum_{i=1}^{L}\|x_i-z\|_p^p>nr^p.
+\]
+Let \(M_n^{\rm av}(r)\) denote the largest cardinality under this condition.
+\end{definition}
+Clearly \(M_n^{\rm av}(r)\le M_n(r)\). In both definitions, centers of the testing balls or of the average-radius expression range over all of \(\mathbb R^n\).
+
+For a scalar vector \(a=(a_1,\dots,a_L)\) define
+\begin{equation}\label{eq:v}
+ v(a)=\min_{y\in\mathbb R}\frac{1}{L}\sum_{i=1}^L |a_i-y|^p.
+\end{equation}
+For a probability law \(\mu\) on \(\mathbb R\), write \(m_p(\mu)=\mathbb E|X|^p\), and, if \(X_1,\dots,X_L\) are independent with law \(\mu\), write
+\[
+ V(\mu)=\mathbb E\,v(X_1,\dots,X_L).
+\]
+The following scalar supremum is the main quantity of the paper:
+\begin{equation}\label{eq:Theta}
+ \Theta_{p,L}=\sup_{\substack{\mu\ {\rm finitely\ supported}\\m_p(\mu)>0}}
+              \frac{V(\mu)}{m_p(\mu)}.
+\end{equation}
+The ratio is invariant under nonzero scaling, so the supremum may equivalently be taken over laws with \(m_p(\mu)=1\). All ratios are at most one by taking \(y=0\). A nonconstant two-point law gives a positive ratio, so \(0<\Theta_{p,L}\le1\).
+
+\begin{theorem}\label{thm:main}
+For every fixed \(1\le p<\infty\) and \(L\ge2\), the powered zero-rate threshold is
+\[
+ \theta_{p,L}=\Theta_{p,L}.
+\]
+More precisely, if \(0<r^p<\Theta_{p,L}\), then there is \(c>0\) such that, for all sufficiently large \(n\),
+\[
+ M_n(r)\ge M_n^{\rm av}(r)\ge \exp(cn).
+\]
+If \(r^p>\Theta_{p,L}\), then \(M_n(r)=\exp(o(n))\). The supremum in \eqref{eq:Theta} is unchanged if arbitrary probability laws with finite, nonzero \(p\)-th moment are admitted.
+\end{theorem}
+
+Thus either a limsup or a liminf in \eqref{eq:threshold} gives the same threshold, and the same is true with \(M_n^{\rm av}(r)\). We do not assert the rate at equality in general. With the convention that the ambient powered radius is \(nP\) and the testing powered radius is \(nN\), scaling gives the threshold \(N/P=\Theta_{p,L}\).
+
+We shall also show how to approximate \(\Theta_{p,L}\) by finite optimization with an explicit error estimate (Theorem~\ref{thm:effective}). In the classical special cases the variational values are explicit:
+\begin{equation}\label{eq:special}
+ \Theta_{1,L}=1,\qquad
+ \Theta_{2,L}=\frac{L-1}{L},\qquad
+ \Theta_{p,2}=
+ \begin{cases}
+  2^{1-p},&1\le p\le2,\\
+  1/2,&p\ge2.
+ \end{cases}
+\end{equation}
+
+\section{Positive rate below the threshold}
+
+The quantity \(v(a)^{1/p}\) is the distance from \(a\in\mathbb R^L\) to the subspace of constant vectors, in the \(\ell_p\) norm divided by \(L^{1/p}\). Consequently it is a seminorm. In particular, for \(L\) words \(x_1,\dots,x_L\) of length \(n\), separability of the minimum gives
+\begin{equation}\label{eq:separation}
+ \min_z\frac{1}{L}\sum_{i=1}^L\|x_i-z\|_p^p
+ =\sum_{j=1}^n v(x_{1j},\dots,x_{Lj}).
+\end{equation}
+
+Suppose \(r^p<\Theta_{p,L}\) and choose a finitely supported law \(\mu\) with \(m_p(\mu)=1\) and \(V(\mu)>r^p\). Fix \(\eta>0\) so small that
+\[
+ V(\mu)>(1+\eta)r^p+\eta.
+\]
+For \(M=\lceil \exp(cn)\rceil\), sample \(M\) length-\(n\) words independently, each with independent coordinates of law \(\mu\). For any one sampled word, the probability of \(\|x\|_p^p>n(1+\eta)\) is at most \(\exp(-c_1n)\) by Hoeffding's inequality, where \(c_1>0\). For any \(L\) distinct sample indices, the coordinate costs on the right of \eqref{eq:separation} are bounded independent random variables with mean \(V(\mu)\). The probability that their sum is at most \(n(1+\eta)r^p\) is at most \(\exp(-c_2n)\), for some \(c_2>0\).
+
+We must also avoid identical sampled words. Since \(V(\mu)>0\), the law \(\mu\) is not concentrated at a single point. The probability that a given pair of distinct sample indices produces equal words is \((\sum_a\mu(a)^2)^n=\exp(-c_3n)\), with \(c_3>0\). Take
+\[
+ 0<c<\tfrac12\min(c_1,c_2/L,c_3/2).
+\]
+The union bound over the at most \(M\) single-word events, \(M^L\) list events and \(M^2\) pair events tends to zero as \(n\to\infty\). We may therefore choose the words distinct, with all moments at most \(n(1+\eta)\) and all the list sums strictly greater than \(n(1+\eta)r^p\). Multiplying each word by \((1+\eta)^{-1/p}\) proves the positive-rate assertion of Theorem~\ref{thm:main}, including its stronger average-radius conclusion, in every sufficiently large dimension.
+
+\section{A finite-alphabet extraction lemma}
+
+For the converse we need a common center for which each of the \(L\) distances is small, not merely their average. The next lemma is a finite-alphabet instance of the completely positive tensor and equicoupled-code mechanism in \cite{ZBJ}; we provide a direct proof adapted to the present scalar cost.
+
+\begin{lemma}\label{lem:finite}
+Let \(A\subset\mathbb R\) be finite, and let \(\tau>0\). There is an integer \(m=m(A,p,L,\tau)\) such that every set of at least \(m\) distinct words in \(A^n\), each satisfying \(\|x\|_p^p\le n\), contains \(L\) distinct words \(x_1,\dots,x_L\) with a common center \(z\) satisfying
+\[
+ \|x_i-z\|_p^p\le n(\Theta_{p,L}+\tau),\qquad 1\le i\le L.
+\]
+Moreover \(z_j\) can be taken to be zero whenever \(x_{1j}=\cdots=x_{Lj}=0\).
+\end{lemma}
+
+\begin{proof}
+For each scalar list \(a\in A^L\), choose the minimizer \(y(a)\) in \eqref{eq:v} invariantly under permutations: when \(p>1\) the minimizer is unique, and when \(p=1\) we use the midpoint of the median interval. In either case it lies between the smallest and largest entries. Set \(f_i(a)=|a_i-y(a)|^p\); all these functions take values in \([0,D]\) with \(D=(\operatorname{diam} A)^p\), and their mean is \(v(a)\). We may assume \(|A|\ge2\).
+
+For words \(x_1,\dots,x_\ell\) define their joint type as the empirical probability law of \((x_{1j},\dots,x_{\ell j})\) when the coordinate \(j\) is uniform on \(\{1,\dots,n\}\). Fix a positive integer \(h\) and a positive number \(\varepsilon\) to be chosen. Order the codewords arbitrarily. Color each increasing pair of words by the bins of side \(\varepsilon\) containing its joint-type probabilities on \(A^2\). Similarly color increasing \(L\)-tuples using \(A^L\). The number of colors is finite and does not depend on \(n\). By finite hypergraph Ramsey theory, once the number of words is large enough we can find \(Lh\) distinct ordered words whose pair types all agree to within \(\varepsilon\) in every entry and whose increasing \(L\)-tuple types all agree to within \(\varepsilon\) in every entry. If \(L=2\), a single coloring suffices.
+
+Partition these \(Lh\) words into \(L\) consecutive blocks of \(h\) words. For a symbol \(a\in A\), let \(U_j^k(a)\) be its frequency at coordinate \(j\) in block \(k\). Use \(\mathbb E_j\) to denote the uniform average over coordinates. Let \(h_a\) be the \((a,a)\) entry of one reference pair type. The pair-color property implies
+\[
+ \left|\mathbb E_j(U_j^k(a))^2-h_a\right|
+ \le \varepsilon+1/h.
+\]
+Indeed, expanding the square counts ordered pairs in the block, and only the \(h\) equal-index terms, out of \(h^2\), are not controlled. Reversing the order of an unequal pair does not affect its \((a,a)\) entry. For two distinct blocks \(k\) and \(\ell\) we likewise have
+\[
+ \left|\mathbb E_j U_j^k(a)U_j^\ell(a)-h_a\right|
+ \le\varepsilon.
+\]
+Combining the two estimates gives
+\[
+ \mathbb E_j |U_j^k(a)-U_j^1(a)|^2
+ \le 4\varepsilon+2/h.
+\]
+Summing the Cauchy--Schwarz bound over \(a\in A\) yields
+\begin{equation}\label{eq:marginal}
+ \mathbb E_j\|U_j^k-U_j^1\|_1
+ \le |A|\sqrt{4\varepsilon+2/h}.
+\end{equation}
+
+Choose one word independently and uniformly from each block. This always gives an increasing \(L\)-tuple of distinct words. Its expected joint type \(S\) and the mixture \(Q\) of identical product laws are
+\[
+ S=\mathbb E_j (U_j^1\otimes\cdots\otimes U_j^L),
+ \qquad
+ Q=\mathbb E_j (U_j^1)^{\otimes L}.
+\]
+Telescoping the product factors, using \eqref{eq:marginal} and the fact that tensoring by a probability vector preserves the \(\ell_1\) norm, gives
+\[
+ \|S-Q\|_1\le (L-1)|A|\sqrt{4\varepsilon+2/h}.
+\]
+The common \(L\)-tuple color ensures that every increasing joint type \(T\) selected in this way differs from its mean \(S\) by at most \(\varepsilon\) in each of the \(|A|^L\) entries. Hence
+\begin{equation}\label{eq:delta}
+ \|T-Q\|_1\le
+ \Delta:=|A|^L\varepsilon+(L-1)|A|\sqrt{4\varepsilon+2/h}.
+\end{equation}
+For every coordinate, the identical product law \((U_j^1)^{\otimes L}\) is exchangeable. By the symmetry of \(y(a)\), the expectations of \(f_i\) under this law are all equal to \(V(U_j^1)\). It follows from \eqref{eq:Theta}, including the trivial case of a zero moment, that
+\[
+ \mathbb E_Q f_i
+   =\mathbb E_j V(U_j^1)
+   \le \Theta_{p,L}\mathbb E_j m_p(U_j^1)
+   \le \Theta_{p,L}.
+\]
+The last inequality holds because the average over the coordinates and the words in block 1 of their powered entries is at most one. Since \(0\le f_i\le D\), \eqref{eq:delta} gives
+\[
+ \mathbb E_T f_i\le \Theta_{p,L}+D\Delta
+ \qquad (1\le i\le L).
+\]
+Take \(h\) large and then \(\varepsilon\) small so that \(D\Delta\le\tau\), and use a Ramsey number for these fixed parameters to define \(m\). For any of the increasing \(L\)-tuples under consideration, set \(z_j=y(x_{1j},\dots,x_{Lj})\). Its distances satisfy the asserted inequalities. The definition of \(y\) ensures the final zero-coordinate property.
+\end{proof}
+
+\section{The continuous-alphabet converse}
+
+Let \(\Theta=\Theta_{p,L}\), and suppose \(r^p>\Theta\). Assume, towards a contradiction, that for some \(R>0\) and arbitrarily large \(n\) there is an \((r,L-1)\)-multiple packing \(C\) with at least \(\exp(Rn)\) words. Fix \(0<\delta\le1\) such that
+\begin{equation}\label{eq:gap}
+ \Theta^{1/p}+2\delta<r.
+\end{equation}
+Let \(T\ge2\) be a constant, eventually chosen large. For a word \(x\), call an index \(j\) exceptional if \(|x_j|>T\). There are at most \(\lfloor n/T^p\rfloor\) such indices. We assign to \(x\) a label consisting of all these indices, the signs of its exceptional coordinates and the positive integers \(\lfloor |x_j|/\delta\rfloor\) at these indices.
+
+For clarity, we bound the number of possible labels. The moment constraint and Hölder's inequality give
+\[
+ \sum_{j=1}^n |x_j|\le n,\qquad
+ \sum_{j\ {\rm exceptional}}\lfloor |x_j|/\delta\rfloor
+ \le \lfloor n/\delta\rfloor .
+\]
+The number of possible labels with exactly \(k\) exceptional indices is therefore at most
+\[
+ \binom nk\,2^k\binom{\lfloor n/\delta\rfloor}{k}.
+\]
+The final binomial coefficient counts positive integer tuples with sum at most \(\lfloor n/\delta\rfloor\), by their increasing cumulative sums. For \(k=0\) the label count is one. For \(k>0\), putting \(s=k/n\) and using \(\binom ab\le(ea/b)^b\), the logarithm of this expression divided by \(n\) is at most
+\[
+ s\log\frac{2e^2}{\delta s^2}.
+\]
+The maximum of this last expression for \(0<s\le T^{-p}\) tends to zero as \(T\) tends to infinity, with \(\delta\) fixed. Summing over the at most \(n+1\) choices of \(k\) adds \(o(1)\) to the normalized logarithm. We can thus fix \(T\) so that, for sufficiently large \(n\), the number of labels is less than \(\exp(Rn/2)\).
+
+By the pigeonhole principle there is a subcode with at least \(\exp(Rn/2)\) words having the same label. The exceptional set is now common to these words and their rounded exceptional coordinates agree, including signs. For each of these words, round the remaining coordinates towards zero to the mesh of width \(\delta\), and replace the exceptional coordinates by zero. The resulting compressed word lies in the fixed finite alphabet
+\[
+ A=\{j\delta:j\in\mathbb Z,\ |j\delta|\le T\}.
+\]
+Its moment still satisfies the original upper bound because all absolute values have decreased.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.93\linewidth]{figure-1.pdf}
+ \caption{Schematic of the compression in the converse. Exceptional coordinates carry a common signed, rounded label. They are set to zero for the finite-alphabet extraction and restored in the final center. Light coordinates are rounded towards zero.}
+ \label{fig:compression}
+\end{figure}
+
+Each compressed word has at most \(L-1\) preimages in the common-label subcode: otherwise \(L\) originals are all within distance \(\delta n^{1/p}\) of the vector obtained by restoring the common rounded exceptional values in that compressed word. This would contradict the multiple-packing condition and \eqref{eq:gap}. Keeping one original representative for each different compressed word leaves a set of exponentially many distinct compressed words.
+
+Choose \(\tau>0\) so small that \((\Theta+\tau)^{1/p}<\Theta^{1/p}+\delta\). For sufficiently large \(n\), Lemma~\ref{lem:finite} applies to the compressed words. It gives \(L\) of them with a center \(z\) having maximum distance at most \((\Theta+\tau)^{1/p}n^{1/p}\), whose exceptional coordinates are zero. Restore the common rounded exceptional values in \(z\), denoting the resulting center by \(\widetilde z\). At every coordinate the difference between an original word and its corresponding rounded value, including the exceptional positions, has absolute value less than \(\delta\). The triangle inequality therefore gives, for each of the \(L\) original representatives,
+\[
+ \|x_i-\widetilde z\|_p
+ \le \big((\Theta+\tau)^{1/p}+\delta\big)n^{1/p}
+ <rn^{1/p}.
+\]
+This violates the packing condition. The contradiction holds for every \(R>0\), proving \(M_n(r)=\exp(o(n))\). The proof does not give a dimension-independent bound on \(M_n(r)\) above the threshold; the arbitrarily small exponential-rate cost of the labels is needed for arbitrary real alphabets.
+
+Finally let \(\mu,\nu\) be any scalar laws coupled by random variables \(X,Y\) with finite \(p\)-th moment. By the reverse triangle inequality for \(v^{1/p}\), and then Minkowski's inequality on \(L\) independent copies of this coupling,
+\begin{equation}\label{eq:stability}
+ |V(\mu)^{1/p}-V(\nu)^{1/p}|
+ \le \big(\mathbb E|X-Y|^p\big)^{1/p}.
+\end{equation}
+Any law of finite \(p\)-th moment can be approximated in this sense by bounded finite grids, by truncation and rounding in \(L_p\). Its moment converges as well. If the original moment is positive, the ratio in \eqref{eq:Theta} is the limit of ratios for finite laws. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Explicit trial laws and classical cases}
+
+We record two scalar families giving lower bounds in the general problem. In particular they recover the classical cases of \eqref{eq:special}.
+
+For \(p>1\) define
+\begin{equation}\label{eq:sparse}
+ c_{p,L}=\left(1+(L-1)^{-1/(p-1)}\right)^{-(p-1)},
+\end{equation}
+and set \(c_{1,L}=1\). Let \(X\) take the value one with probability \(s\) and zero otherwise. Precisely one of the \(L\) independent samples is nonzero with probability \(Ls(1-s)^{L-1}\). In this case the minimum unnormalized cost in \eqref{eq:v} is the minimum of
+\[
+ (1-y)^p+(L-1)y^p,\qquad 0\le y\le1,
+\]
+which is \(c_{p,L}\): for \(p>1\) the derivative gives \( (1-y)^{p-1}=(L-1)y^{p-1}\), and for \(p=1\) the minimum is one. Other lists with at least two ones have probability \(O(s^2)\) and cost at most one. Since the moment is \(s\), taking \(s\to0\) proves
+\begin{equation}\label{eq:sparselower}
+ \Theta_{p,L}\ge c_{p,L}.
+\end{equation}
+By \(\Theta_{p,L}\le1\), this gives \(\Theta_{1,L}=1\). At this endpoint the rate at equality is zero, trivially: the ball centered at zero of radius \(n\) contains the entire code.
+
+For a second bound, let \(X\) be uniform on \(\{-1,1\}\). If there are \(k\) positive entries in a scalar list, with \(0<k<L\) and \(p>1\), minimizing \eqref{eq:v} yields
+\[
+ v=\frac{2^p}{L}
+   \left(k^{-1/(p-1)}+(L-k)^{-1/(p-1)}\right)^{-(p-1)}.
+\]
+This follows from the same one-variable derivative calculation with the two multiplicities \(k\) and \(L-k\), and a change of scale from \([0,1]\) to \([-1,1]\). Lists with \(k=0,L\) have cost zero. Since the moment equals one, this proves
+\begin{equation}\label{eq:balancedlower}
+ \Theta_{p,L}\ge
+ \frac{2^{p-L}}{L}
+ \sum_{k=1}^{L-1}\binom Lk
+ \left(k^{-1/(p-1)}+(L-k)^{-1/(p-1)}\right)^{-(p-1)}.
+\end{equation}
+Neither family is asserted to be extremal in general.
+
+When \(p=2\), the minimizing \(y\) is the arithmetic mean. Taking expectations gives
+\[
+ V(\mu)=\frac{L-1}{L}\operatorname{Var}(X)
+ \le\frac{L-1}{L}m_2(\mu),
+\]
+with equality for any nonzero mean-zero law. Thus \(\Theta_{2,L}=(L-1)/L\), the known Euclidean threshold \cite{ZV}.
+
+For \(L=2\), \(v(X,Y)=2^{-p}|X-Y|^p\). On a probability space with law \(\mu\), consider the linear operator \(Tf(s,t)=f(s)-f(t)\) from functions on the space to functions on its independent product. Its \(L_1\) and \(L_\infty\) operator norms are at most two, and its \(L_2\) operator norm is at most \(\sqrt 2\), since
+\[
+ \mathbb E|f(X)-f(Y)|^2
+ =2\mathbb E|f(X)|^2-2|\mathbb E f(X)|^2.
+\]
+The Riesz--Thorin interpolation theorem gives
+\[
+ \|T\|_{p\to p}\le
+ \begin{cases}2^{1/p},&1\le p\le2,\\
+               2^{1-1/p},&2\le p<\infty.
+ \end{cases}
+\]
+Applying this to the scalar identity function and dividing by \(2^p\) yields upper bounds \(2^{1-p}\) and \(1/2\), respectively, for the variational ratio. The rare Bernoulli laws and the balanced two-point law achieve their respective suprema, proving the pair values in \eqref{eq:special}.
+
+These pair values agree with the classical finite separation bounds of Spence \cite[Theorems 3.1 and 3.3]{Spence}; after rescaling his packing radius \(a\) to a unit-center ball, the testing radius is \(a/(1-a)\). In fact his finite-cardinality inequalities are stronger than the zero-rate upper statement for pairs. We do not identify their limit with the separation supremum for infinite sequences, which is a distinct problem in some ranges of \(p\).
+
+The sup norm, not included in the powered formulation, has a simple separate ordinary-radius statement: in the unit cube in \(\ell_\infty^n\), the \(2^n\) cube vertices are a multiple packing for any fixed \(r<1\), as two distinct vertices have distance two. For \(r\ge1\) all centers lie in the testing ball about zero. The ordinary radius threshold there is therefore one for every \(L\).
+
+\section{Effective approximation of the scalar supremum}
+
+The supremum in \eqref{eq:Theta} ranges over laws of unrestricted finite support and need not be attained within any prescribed bounded interval. Nevertheless it can be approximated from both sides with an explicit error bound.
+
+\begin{theorem}\label{thm:effective}
+Let \(1\le p<\infty\), \(L\ge2\), \(0<\beta<1\), \(\eta>0\), \(T>1\), and
+\[
+ 0<\delta\le (1-2^{-1/p})\beta^{1/p}.
+\]
+Define \(A_{T,\delta}=\{j\delta:j\in\mathbb Z,\ |j\delta|\le T\}\), and
+\[
+ G=\max_{\nu\ {\rm supported\ on}\ A_{T,\delta}}
+     \frac{V(\nu)}{\max(m_p(\nu),\beta/2)}.
+\]
+Put \(C_\eta=1\) if \(p=1\), and otherwise set
+\[
+ C_\eta=\left(1-(1+\eta)^{-1/(p-1)}\right)^{1-p}.
+\]
+Then, writing \(e=(1+\delta/\beta^{1/p})^p-1\), one has
+\begin{equation}\label{eq:error}
+ \max(c_{p,L},G)\le\Theta_{p,L}
+ \le \max(c_{p,L},G)+\beta+\eta+e+(C_\eta+1)(L-1)T^{-p}.
+\end{equation}
+Consequently \(\Theta_{p,L}\) is a computable real for every fixed computable real \(p\ge1\) and integer \(L\ge2\).
+\end{theorem}
+
+\begin{proof}
+The lower bound follows from \eqref{eq:sparselower} and \(G\le\Theta_{p,L}\), the latter immediate from \eqref{eq:Theta} and the enlarged denominator. The maximum exists by continuity on the finite probability simplex with denominator bounded away from zero.
+
+For the upper bound, let \(\mu\) be a finite law normalized by \(m_p(\mu)=1\). Write
+\[
+ q=\mathbb P(|X|>T)\le T^{-p},\qquad
+ a=\mathbb E\big[|X|^p{\bf 1}_{|X|>T}\big],\qquad
+ b=1-a.
+\]
+Let \(\mu_s\) be the conditional law of \(X\) given \(|X|\le T\), with moment \(B=b/(1-q)\). This conditional law is well defined since \(q\le T^{-p}<1\). When none of the \(L\) samples lies in the tail, their contribution to \(V(\mu)\) is
+\[
+ (1-q)^L V(\mu_s)\le b\,V(\mu_s)/B,
+\]
+interpreted as zero if \(B=0\).
+
+On the event that exactly one sample lies in the tail, decompose the scalar list into the vector with only that one nonzero entry and the vector of the other entries. The \(p\)-th power of the quotient seminorm for the first vector is \(c_{p,L}|X_{\rm tail}|^p/L\), by the computation of \eqref{eq:sparse}, whereas for the second it is at most the ordinary normalized \(p\)-th power sum, using center zero. The triangle inequality for the quotient seminorm and the convexity estimate
+\begin{equation}\label{eq:convex}
+ (u+w)^p\le (1+\eta)u^p+C_\eta w^p
+ \qquad (u,w\ge0)
+\end{equation}
+give an upper bound on this contribution. For \(p>1\), \eqref{eq:convex} follows by splitting \(u+w\) into the convex combination with weights \(h=(1+\eta)^{-1/(p-1)}\) and \(1-h\); for \(p=1\) it is immediate. Taking the expectation over the exactly-one-tail event gives a contribution at most
+\[
+ (1+\eta)c_{p,L}a+C_\eta(L-1)qb.
+\]
+Indeed the total expected powered tail entry is at most \(La\), before division by \(L\), and each small entry contributes only when some other entry lies in the tail, an event of conditional probability at most \((L-1)q\).
+
+On the event that at least two samples lie in the tail, use \(v\le L^{-1}\sum_i|X_i|^p\). For any fixed \(X_i\), whether or not it lies in the tail, the conditional probability of this event is at most \((L-1)q\), since at least one other coordinate must lie in the tail. Its expected contribution is thus at most \((L-1)q\). Summing the three cases yields
+\begin{equation}\label{eq:tail}
+ V(\mu)\le b\,\frac{V(\mu_s)}{B}+
+       (1+\eta)c_{p,L}a+(C_\eta+1)(L-1)T^{-p}.
+\end{equation}
+
+If \(b<\beta\), the first term in \eqref{eq:tail} is at most \(\beta\), because \(V(\mu_s)\le B\). Otherwise \(B\ge\beta\). Round \(X\) with law \(\mu_s\) towards zero to \(A_{T,\delta}\), obtaining a law \(\nu\) with moment \(B_\delta\le B\). By the reverse triangle inequality in \(L_p\),
+\[
+ B_\delta^{1/p}\ge B^{1/p}-\delta
+ \ge (\beta/2)^{1/p},
+\]
+so the denominator in the definition of \(G\) for this \(\nu\) equals \(B_\delta\). Also \eqref{eq:stability} gives \(V(\mu_s)^{1/p}\le V(\nu)^{1/p}+\delta\), whence
+\[
+ \frac{V(\mu_s)^{1/p}}{B^{1/p}}
+ \le G^{1/p}+\frac{\delta}{\beta^{1/p}}.
+\]
+Raising to the \(p\)-th power gives \(V(\mu_s)/B\le G+e\): for a nonnegative fixed increment, the increase in \(x^p\) is nondecreasing in \(x\ge0\), and \(G\le1\). Substituting either case in \eqref{eq:tail}, using \(a+b=1\) and \(c_{p,L}\le1\), proves the upper inequality in \eqref{eq:error}.
+
+To compute the value with a prescribed positive error, choose \(\beta,\eta\) small, then \(T\) large and \(\delta\) small so that the explicit remaining errors in \eqref{eq:error} are sufficiently small; rational choices with strict slack suffice. For fixed computable \(p>1\), the scalar \(C_\eta\) and all these constraints are computable. For \(p=1\) the value already follows from \eqref{eq:special}.
+
+For completeness, \(G\) is effectively approximable on its finite simplex. Each coefficient \(v(a_1,\dots,a_L)\) is the minimum of a continuous convex scalar function on the interval between its smallest and largest entries, contained in \([-T,T]\). On that interval the objective has Lipschitz constant at most \(p(2T)^{p-1}\). Thus finite rational grids and certified power evaluations give its minimum to arbitrary precision. The expectation \(V(\nu)\) is a degree-\(L\) polynomial in the probabilities with these computable coefficients and upper bound \((2T)^p\), while \(m_p(\nu)\) is linear. Telescoping products shows that the numerator's Lipschitz constant on the simplex in \(\ell_1\) is at most \(L(2T)^p\), and the denominator has Lipschitz constant at most \(T^p\) and lower bound \(\beta/2\). The ratio therefore has Lipschitz constant at most
+\[
+ \frac{2L(2T)^p}{\beta}
+ +\frac{4(2T)^pT^p}{\beta^2}.
+\]
+A sufficiently fine rational simplex grid, together with certified coefficient approximations, gives both upper and lower bounds on \(G\) to any desired error. In conjunction with \eqref{eq:error} this proves the computability assertion. No efficient runtime is asserted.
+\end{proof}
+
+\section{Concluding remarks}
+
+Theorems~\ref{thm:main} and \ref{thm:effective} identify the bounded multiple-packing zero-rate boundary without any peak constraint on the individual coordinates. The two reductions have different roles. The common-label reduction preserves the geometry of the rare exceptional coordinates when extracting a finite-alphabet list, while the scalar-tail reduction bounds the contribution of laws with large tail moments to the variational optimum. In both arguments a \(p\)-th moment bound alone would not justify simply neglecting the tails.
+
+The natural remaining questions include an explicit evaluation of \(\Theta_{p,L}\) for \(L\ge3\) and \(p\notin\{1,2\}\), bounds on the positive-rate function below the threshold, and possible sharpenings of the cardinality upper bound above it. The Euclidean setting admits much stronger estimates than a zero-rate conclusion, including the recent Euclidean working-paper result \cite{Eriksson}. Those results concern \(p=2\) and do not determine the general scalar problem. We make no claim here about unbounded constellation density or a list size that grows with the dimension.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{ABP}
+N. Alon, B. Bukh and Y. Polyanskiy,
+List-decodable zero-rate codes,
+\emph{IEEE Transactions on Information Theory} 65 (2019), 1657--1667.
+\href{https://doi.org/10.1109/TIT.2018.2868957}{DOI: 10.1109/TIT.2018.2868957}.
+
+\bibitem{Blinovsky}
+V.~M. Blinovsky,
+Bounds for codes in the case of finite-volume list decoding,
+\emph{Problems of Information Transmission} 22 (1986), 7--19.
+\href{https://www.mathnet.ru/eng/ppi839}{MathNet record}.
+
+\bibitem{BRR}
+J.~A.~C. Burlak, R.~A. Rankin and A.~P. Robertson,
+The packing of spheres in the space \(\ell_p\), \emph{Glasgow Mathematical Journal} 4 (1958), 22--25.
+\href{https://doi.org/10.1017/S2040618500033797}{DOI: 10.1017/S2040618500033797}.
+
+\bibitem{Eriksson}
+L. Eriksson,
+The sharp Plotkin bound for Euclidean multiple packing,
+AIRR working paper ARR-2026-4GHVQX7VB88HXS4G (2026).
+\href{https://airr.science/papers/ARR-2026-4GHVQX7VB88HXS4G/}{Working-paper record}.
+
+\bibitem{RYZ23}
+N. Resch, C. Yuan and Y. Zhang,
+Zero-rate thresholds and new capacity bounds for list-decoding and list-recovery,
+\emph{ICALP 2023}, LIPIcs 261, 99:1--99:18.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2023.99}{DOI: 10.4230/LIPIcs.ICALP.2023.99}.
+
+\bibitem{RYZ25}
+N. Resch, C. Yuan and Y. Zhang,
+Tight bounds on list-decodable and list-recoverable zero-rate codes,
+\emph{ITCS 2025}, LIPIcs 325, 82:1--82:21.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2025.82}{DOI: 10.4230/LIPIcs.ITCS.2025.82}.
+
+\bibitem{Spence}
+E. Spence,
+Packing of spheres in \(\ell_p\), \emph{Glasgow Mathematical Journal} 11 (1970), 72--80.
+\href{https://doi.org/10.1017/S0017089500000847}{DOI: 10.1017/S0017089500000847}.
+
+\bibitem{ZBJ}
+Y. Zhang, A.~J. Budkuley and S. Jaggi,
+Generalized list decoding,
+\emph{ITCS 2020}, LIPIcs 151, 51:1--51:83.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2020.51}{DOI: 10.4230/LIPIcs.ITCS.2020.51}.
+Full version: \href{https://arxiv.org/abs/1909.04264}{arXiv:1909.04264}.
+
+\bibitem{ZV}
+Y. Zhang and S. Vatedka,
+Multiple packing: lower and upper bounds,
+\href{https://arxiv.org/abs/2211.04406v2}{arXiv:2211.04406v2}.
+
+\end{thebibliography}
+\end{document}

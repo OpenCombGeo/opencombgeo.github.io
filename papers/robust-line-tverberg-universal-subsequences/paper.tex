@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Sharp asymptotic bounds for robust Tverberg partitions on the line},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cF}{\mathcal F}
+\numberwithin{equation}{section}
+\title{Sharp asymptotic bounds for robust Tverberg partitions on the line}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(f_r(1;s_1,\ldots,s_r)\) be the number of ordered points on the real line sufficient for an \(r\)-partition whose union-of-interval containers, with at most \(s_i\) intervals for part \(i\), always have a common point. We characterize this number exactly as the shortest length of a word containing a specified family of subsequences. For equal budgets \(s\geq2\), the characterization yields \(f_r(1;s,\ldots,s)\sim (s-1)r^2\) as \(r\to\infty\), uniformly in \(s\). In the complementary regime of fixed \(r\) and \(s\to\infty\), we prove \(f_r(1;s,\ldots,s)=r(r-1)(s-1)+O_r(1)\). The latter proof uses a two-sided weighted gap inequality, integral interval covers, and classical arbitrary-ratio mass splitting. For arbitrary positive heterogeneous budget rays, a finite-state cycle-mean scheme determines the exact leading coefficient to any prescribed precision. We also obtain an exact extremal formula for the extended VC-dimension of set systems of ordinary VC-dimension one.
+\end{abstract}
+\noindent\textbf{Keywords.} Tverberg partitions; unions of convex sets; universal subsequences; interval covering; extended VC-dimension.
+
+\section{Introduction}
+
+Tverberg's theorem guarantees an intersecting family of convex hulls for a suitable partition of a sufficiently large finite point set. In a robust variant proposed by Kalai and later recorded in the two-part form by B\'ar\'any and Kalai~\cite[Problem 6.6]{BK}, each part may instead be covered by a union of several convex sets, and a partition must work for every permissible choice of such covers. The general problem was developed by Alon and Smorodinsky~\cite{AS}, who introduced an extended VC-dimension and asked for quantitative estimates of the associated Tverberg numbers. The use of unions of convex sets is substantially different from the usual tolerant Tverberg problem, in which some points may be removed from a partition.
+
+We focus on the one-dimensional instance of~\cite[Problem 1.4]{AS}. In this setting the order of the points, rather than their distances, governs the partition problem. Alon and Smorodinsky~\cite[Theorem 5.4]{AS} give a periodic-coloring upper bound \(r(r-1)(s+1)+1\) for the equal-budget case. Their argument already notes that accounting for the two extreme gaps can improve the bound. Their Remark 5.5 and Proposition 5.6 give lower bounds of order \(sr\) and, in certain parameter ranges, of order \(sr^2\). The latter result applies to even \(r\) and \(s\geq3\); the same estimate does not give the quadratic order in \(r\) for \(s=2\). The leading constant remains a distinct question.
+
+Recent work of Chen, Ge, Shu, Wang, and Xu~\cite{CGSWX} establishes exponential lower bounds in higher dimensions and studies the variant with disjoint convex pieces. Ge, Shu, and Xu~\cite{GSX} establish sharp orders in several higher-dimensional regimes and develop a local Helly-type method. Keller and Smorodinsky~\cite{KS} introduce a colorful refinement of the extended VC-dimension, obtaining quantitative results for abstract convexity spaces and colorful Tverberg partitions. The present paper concerns the uncolored line problem; it does not extend these higher-dimensional or colorful results.
+
+Our first contribution is an exact reduction of the line problem to a shortest common supersequence problem. Here the consecutive letters of the prescribed subsequences must differ, and their interior occurrences of each color satisfy separate bounds. The endpoint letters are not charged to those bounds. This differs from Dondi's constrained shortest common supersequence problem~\cite{Don}, where the multiplicity constraints are imposed on the output supersequence for prescribed input words. We use this distinction, together with the classical theorem of Kleitman and Kwiatkowski~\cite{KK} on words containing all permutations, to determine the sharp large-\(r\) asymptotic uniformly in the number of intervals.
+
+The second contribution is the complementary large-budget result for every fixed \(r\). A weighted gap-cover inequality gives a simultaneous fractional bound on the number of selected gaps of each color. We round these bounds to a genuine cover with a bounded additive error, using the classical exact-share theorem of Stromquist and Woodall~\cite{SW}. An elementary block argument gives the same leading coefficient without the exact-share theorem, with a larger error term. In addition, for fixed positive ratios of distinct interval budgets, the weighted cover method leads to a finite-state cycle-mean scheme and a computable leading coefficient on every such ray.
+
+Finally, we return to the extended VC-dimension of~\cite{AS}. In ordinary VC-dimension one, the maximum extended dimension is exactly \(r(r-1)/2\). A laminar-support criterion identifies precisely the shattered sets in this case. The underlying representation of VC-dimension-one classes by laminar structures is classical; the simultaneous avoiding-color criterion is the part used here.
+
+\section{The geometric problem and its word characterization}
+
+\begin{definition}
+For \(r\geq2\) and positive integers \(s_1,\ldots,s_r\), let
+\(f_r(1;s_1,\ldots,s_r)\) be the least integer \(n\) such that every set
+\(P\subset\R\) of \(n\) distinct points has a partition
+\(P=P_1\sqcup\cdots\sqcup P_r\) with the following property: whenever
+\(P_i\subseteq C_i\subseteq\R\) for every \(i\), and each \(C_i\) is a union of at most \(s_i\) convex subsets of the line, then
+\(\bigcap_{i=1}^r C_i\ne\varnothing\).
+We call such a partition robust for the indicated budgets.
+\end{definition}
+
+The convex subsets may be arbitrary intervals, including singletons; empty unions are allowed. A robust partition has no empty part. The property is monotone in \(n\): a robust partition of a subset can be extended by assigning the remaining points to any of its parts.
+
+For an ordered set \(x_1<\cdots<x_n\) and a partition, encode the assignment by a word \(w=w_1\cdots w_n\) over \([r]=\{1,\ldots,r\}\), where \(w_j=i\) if \(x_j\in P_i\). Put \(c_i=s_i-1\).
+
+\begin{definition}\label{def:language}
+Let \(\mathcal L(c_1,\ldots,c_r)\) consist of all words
+\(q=q_0q_1\cdots q_t\), with \(t\geq1\), satisfying
+\[
+ q_{j-1}\ne q_j\ (1\leq j\leq t),\qquad
+ \big|\{j:1\leq j\leq t-1,\ q_j=i\}\big|\leq c_i\quad(i\in[r]).
+\]
+A word is universal for this family if every word of the family is a subsequence of it. A subsequence need not be contiguous.
+\end{definition}
+
+In this definition the first and last letters are free; they do not consume the interior occurrence bounds. The family is finite because its words have length at most \(2+\sum_i c_i\).
+
+\begin{theorem}\label{thm:equiv}
+A partition of an ordered finite point set is robust for the budgets \(s_i=c_i+1\) if and only if its word is universal for \(\mathcal L(c_1,\ldots,c_r)\). In particular, \(f_r(1;s_1,\ldots,s_r)\) is exactly the shortest length of a word universal for this family.
+\end{theorem}
+
+We first translate the condition into covering the line.
+
+\begin{definition}
+An \(i\)-gap is a connected component of \(\R\setminus P_i\). If \(P_i\ne\varnothing\), two of its gaps are unbounded, called extreme gaps, and all other gaps are bounded, called interior gaps. If \(P_i=\varnothing\), there is a single gap \(\R\).
+\end{definition}
+
+\begin{lemma}\label{lem:gaps}
+A partition with all parts nonempty fails to be robust if and only if the real line can be covered by a selection of its gaps using at most \(c_i\) interior \(i\)-gaps for each \(i\) and any extreme gaps. Equivalently, it suffices to cover all sample points using these gaps and to include all extreme gaps.
+\end{lemma}
+
+\begin{proof}
+Suppose permissible containers have empty intersection. For each container, assign the finitely many points of its part to component intervals which contain them; replace each nonempty assigned subset by its closed convex hull. Discard empty hulls and merge overlapping ones. This produces a smaller container, a union of at most \(s_i\) compact intervals, still containing \(P_i\). The complement has at most \(s_i-1=c_i\) bounded components and two extreme components. Each component lies in an \(i\)-gap. Expand it to that maximal gap, keeping both extreme gaps and counting duplicates only once. The expanded selections cover the line because the original intersection was empty.
+
+Conversely, from such a selection of gaps (including the extreme gaps, if desired), take the complement of the selected \(i\)-gaps as \(C_i\). It contains \(P_i\) and is a union of at most \(c_i+1\) closed interval components. The total intersection is empty.
+
+It remains to justify the finite covering test. If the selection covers every sample point, a gap containing \(x_j\) cannot end strictly between \(x_j\) and \(x_{j+1}\), since each finite endpoint of a gap is a sample point. Hence it contains the open interval \((x_j,x_{j+1})\). The extreme gaps cover points outside the two outermost sample points. This proves the equivalence.
+\end{proof}
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.86\linewidth]{figure-1.pdf}
+ \caption{Two views of gaps. Top: in a failed subsequence search, successive gaps contain the preceding matched point, and the final right tail ends the search. Bottom: at a cut, the first \(h\) points on either side can involve at most \(h\) colors, so the \(h\)-th point belongs to at least \(r-h\) of the gaps containing that cut.}
+ \label{fig:geometry}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equiv}]
+An absent color makes robustness impossible and also makes some length-two allowed word absent. Assume henceforth that every color is present.
+
+Suppose the gap cover in Lemma~\ref{lem:gaps} exists. Start at \(x_1\), and choose a selected gap containing the current point. If it is unbounded on the right, stop. Otherwise advance to its right endpoint, a sample point of the gap's own color. Indices strictly increase, so the search stops in a right tail. The first chosen gap was a left tail, because \(x_1\) was the smallest sample point. If any later chosen gap was also a left tail, discard all steps before the last such left tail, and begin there instead. That tail could have been used at \(x_1\). After this shortening every intermediate chosen gap is bounded, and the first and last chosen gaps are respectively left and right tails. They are distinct steps because all colors occur.
+
+The colors \(q_0,\ldots,q_t\) of the chosen gaps form an allowed word: adjacent colors differ since the right endpoint of a gap cannot belong to another gap of the same color. Intermediate gaps are distinct, since their successive right endpoints strictly increase. Each color therefore occurs in intermediate positions at most \(c_i\) times. Greedily search for this word in \(w\), matching each letter at its earliest occurrence after the previous match. The first match is the first point of color \(q_0\); each subsequent match, if finite, is exactly the right endpoint of the corresponding chosen gap. The final right tail has no next point of its color. Thus the greedy search fails. Earliest-occurrence matching succeeds if and only if a subsequence occurs, by the elementary induction comparing its match positions with those of any other embedding. Therefore an allowed word is absent.
+
+Conversely, suppose an allowed word \(q=q_0\cdots q_t\) is absent. Start with the left \(q_0\)-gap. Its right endpoint is the first greedy match of \(q_0\). After any successful match of \(q_{j-1}\) at \(x_a\), select the unique \(q_j\)-gap containing \(x_a\); it exists because the two colors differ. Its right endpoint, if finite, is the next greedy match of \(q_j\). As the word is absent, the procedure eventually chooses a right tail and stops. The consecutive gaps overlap: the later gap contains the right endpoint of the preceding one, and that endpoint has a left neighborhood in the preceding gap. Their union covers the line. The first and last gaps are uncharged; at most \(c_i\) intermediate choices have color \(i\). A middle choice which is an extreme gap only helps the count. Lemma~\ref{lem:gaps} proves nonrobustness. This proves both directions.
+\end{proof}
+
+\section{The large number of parts}
+
+For \(s\geq1\) write
+\[
+ F_r(s)=f_r(1;\underbrace{s,\ldots,s}_{r\text{ entries}}).
+\]
+Let \(U(m)\) be the shortest length of a word over \([m]\) containing every permutation of \([m]\) as a subsequence, with \(U(1)=1\). This is the classical universal-permutation-word problem, studied by Koutas and Hu~\cite{KH}, Kleitman and Kwiatkowski~\cite{KK}, Radomirovi\'c~\cite{Rad}, and others; see also Vatter~\cite{Vat}. We use its known lower bound, rather than claim a new estimate for \(U(m)\).
+
+\begin{theorem}\label{thm:main}
+For every \(r\geq2\) and \(s\geq1\),
+\begin{equation}\label{eq:finite}
+ 2r-1+(s-1)\big(U(r-1)+1\big)
+ \ \leq\ F_r(s)\
+ \leq\ 2r-1+(s-1)r(r-1).
+\end{equation}
+Consequently for every \(0<\varepsilon<1/4\),
+\begin{equation}\label{eq:larger}
+ F_r(s)=(s-1)r^2
+ \big(1+O_\varepsilon(r^{-1/4+\varepsilon})\big)
+ \qquad(r\to\infty),
+\end{equation}
+uniformly over all integers \(s\geq2\), even when \(s\) depends on \(r\).
+\end{theorem}
+
+\begin{proof}
+Set \(c=s-1\). For the lower bound choose a universal word and let \(a\) be the color whose first occurrence is last among the first occurrences of all colors. That occurrence is at position at least \(r\). For arbitrary permutations \(\pi_1,\ldots,\pi_c\) of \([r]\setminus\{a\}\), and arbitrary \(b\ne a\), the word
+\[
+ a\pi_1a\pi_2a\cdots\pi_ca b
+\]
+is allowed: each color occurs exactly \(c\) times in its interior, and adjacent letters differ. For \(c=0\) read this as \(ab\).
+
+Greedily match the initial \(a\). The remaining suffix must contain every allowed concatenation \(\pi_1a\cdots\pi_ca b\). Take the shortest prefix of that suffix which contains every permutation of the other \(r-1\) colors. Its length is at least \(U(r-1)\), since deleting occurrences of \(a\) preserves the required embeddings. One permutation has its earliest completion exactly at the end of this prefix: otherwise all permutations would have appeared in a shorter prefix. Choose that permutation and then match \(a\), using at least \(U(r-1)+1\) positions. The suffix after that greedy completion still contains every permitted remaining concatenation, since greedy matches are earliest. Repeat this argument \(c\) times. The final suffix must contain all \(r-1\) possible terminal letters \(b\). Counting gives the lower bound in~\eqref{eq:finite}.
+
+For the upper bound, take the word \(1,2,\ldots,r,1,2,\ldots,r,\ldots\), truncated at length \(N=2r-1+r(r-1)c\). Every single maximal gap contains at most \(r-1\) sample points. If a legal gap cover existed, the shortened greedy selection in the proof of Theorem~\ref{thm:equiv} would consist of one initial left tail, one final right tail, and at most \(rc\) interior gaps, and cover the line. These gaps together could contain at most \((rc+2)(r-1)=N-1\) sample points, a contradiction. This is the periodic coloring of~\cite[Theorem 5.4]{AS} with the indicated sharper extreme-gap accounting.
+
+Kleitman and Kwiatkowski~\cite{KK} proved that for every \(7/4<\alpha<2\) there is a constant \(C_\alpha\) such that \(U(m)\geq m^2-C_\alpha m^\alpha\) for \(m\geq2\). Apply this with \(\alpha=7/4+\varepsilon\) and \(m=r-1\); finitely many small values can be absorbed in the constant. Substitution into~\eqref{eq:finite} and division by \((s-1)r^2\), which is at least \(r^2\) whenever \(s\geq2\), proves~\eqref{eq:larger}. In particular the error bound does not depend on \(s\).
+\end{proof}
+
+The leading result in~\eqref{eq:larger} includes \(s=2\), for which the earlier general lower bounds do not give the quadratic growth in \(r\). It also remains valid when \(s\) grows arbitrarily rapidly with \(r\).
+
+\begin{corollary}
+For every collection of positive budgets,
+\[
+ f_r(1;s_1,\ldots,s_r)\leq
+ 2r-1+(r-1)\sum_i(s_i-1).
+\]
+Moreover \(F_r(1)=2r-1\), and \(F_r(2)\leq U(r)+2r\).
+\end{corollary}
+
+\begin{proof}
+The same periodic-coloring argument uses at most \(\sum_i c_i+2\) selected gaps. The case \(s=1\) also follows from both sides of~\eqref{eq:finite}. For \(s=2\), each allowed word has distinct interior letters. Extend those letters to a permutation of all \(r\) colors, preserving their order. Concatenate one full permutation of the alphabet, a shortest universal-permutation word of length \(U(r)\), and a final full permutation. The first and last blocks accommodate the free endpoint letters, and the middle block accommodates the interior. This works also for an empty interior.
+\end{proof}
+
+\begin{corollary}\label{cor:special}
+For positive integers \(s,t\),
+\[
+ f_2(1;s,t)=2\min(s,t)+1.
+\]
+If all but at most one of \(s_1,\ldots,s_r\) equal one, then
+\(f_r(1;s_1,\ldots,s_r)=2r-1\).
+\end{corollary}
+
+\begin{proof}
+With two colors every allowed word alternates. If \(s=t\), the two alternating words of length \(2s\) with opposite starting colors are allowed, and a word of that same length cannot contain both. The alternating word of length \(2s+1\) contains both and all shorter alternating words. If \(s<t\), there is a unique longest allowed alternating word: it starts and ends with color one and has length \(2s+1\). Every other allowed word has length at most \(2s\) and is its subsequence. Indeed an alternating word of length \(2s+2\) has at least \(s\) interior occurrences of color one, and the other alternating word of length \(2s+1\) also has \(s\) such occurrences. The longest allowed word has \(s-1\) interior occurrences of color one and \(s\) of color two, within the budgets. This proves the first formula.
+
+If only color \(i\) has a positive interior allowance, the allowed words have length at most three, and every length-three word is \(aib\) with \(a,b\ne i\). A permutation of the other \(r-1\) colors, followed by \(i\), followed by another permutation of those other colors, contains all such triples and all allowed pairs. Any universal word contains every color and cannot have two colors occurring exactly once, since both orders of those two colors are required. Its length is thus at least \(2r-1\). The same lower bound applies if all interior allowances vanish.
+\end{proof}
+
+\section{The large-budget coefficient for fixed \(r\)}
+
+The lower bound in~\eqref{eq:finite} is asymptotically sharp as \(r\) grows, but its coefficient of \(s-1\) is smaller than the periodic upper bound for fixed \(r\). The following result closes this leading-constant problem.
+
+\begin{theorem}\label{thm:fixed}
+For every fixed integer \(r\geq2\),
+\[
+ F_r(s)=r(r-1)(s-1)+O_r(1)\qquad(s\to\infty).
+\]
+More explicitly, if \(c=s-1\geq16r^2\), then
+\begin{equation}\label{eq:window}
+ r(r-1)(c-16r^2)+2
+ \ \leq\ F_r(s)\
+ \leq\ r(r-1)c+2r-1 .
+\end{equation}
+\end{theorem}
+
+The upper bound is already proved in Theorem~\ref{thm:main}. To obtain the lower bound we construct a legal gap cover for every coloring below the indicated threshold. The proof uses weighted covers and retains all extreme gaps at zero cost.
+
+\subsection{A two-sided cut inequality}
+
+Fix a word of length \(n\) using all \(r\) colors. Write \(f_i\) and \(\ell_i\) for the first and last index of color \(i\), respectively. A gap cover means a selection of maximal gaps covering all sample points; it will always include all extreme gaps for free.
+
+\begin{lemma}\label{lem:fractional}
+There is a convex combination of gap covers such that the expected number of interior gaps of color \(i\) is at most
+\[
+ t_i=\frac{\ell_i-f_i}{r(r-1)}\qquad (i\in[r]).
+\]
+At most \(r+1\) covers are needed in the combination.
+\end{lemma}
+
+\begin{proof}
+Give each interior gap of color \(i\) cost \(\lambda_i\geq0\), and each extreme gap cost zero. Consider the minimum-cost cover linear program, with a nonnegative variable \(z_g\) for every gap which contains at least one sample point:
+\[
+ \min\sum_g \operatorname{cost}(g)z_g,\qquad
+ \sum_{g\ni x_j}z_g\geq1\quad(1\leq j\leq n).
+\]
+It is feasible because each point lies in an avoiding gap of every other color. The incidence matrix has consecutive ones in each column. Such matrices are totally unimodular, a classical fact about interval matrices~\cite{FG}. For completeness, any square submatrix still has consecutive ones in every column. Subtract each preceding row from the next, in reverse order. Each transformed column has at most one \(+1\) and one \(-1\). The determinant is unchanged, and is \(0,\pm1\): a column with at most one nonzero permits induction by expansion, whereas if every column has two nonzeros of opposite signs, the rows sum to zero. This proves total unimodularity. Adding signed unit rows for bounds preserves this property. Truncating variables to at most one preserves feasibility and cannot increase cost. The bounded feasible polytope thus has an integer optimum (each vertex solves independent active integer equations with determinant \(\pm1\)). Its optimum is the minimum cost of an actual gap cover.
+
+The dual linear program maximizes \(\sum_{j=1}^n y_j\) subject to \(y_j\geq0\) and
+\begin{equation}\label{eq:dual}
+ \sum_{j:x_j\in g}y_j\leq\operatorname{cost}(g)\quad\text{for each gap }g.
+\end{equation}
+Let \(y\) be any feasible dual vector and extend it by \(y_j=0\) outside \([n]\).
+
+For an integer \(p\), place a cut between the \(p\)-th and \((p+1)\)-st sample points, interpreting \(p\leq0\) as a cut before all points and \(p\geq n\) as one after all points. For each color \(i\), let \(g_i(p)\) be its unique gap containing the cut. For \(p\leq0\) or \(p\geq n\) this is the corresponding extreme gap. Write
+\[
+ A(p)=\sum_{i=1}^r\ \sum_{j:x_j\in g_i(p)}y_j.
+\]
+We claim that
+\begin{equation}\label{eq:cut}
+ A(p)\geq \sum_{h=1}^{r-1}(r-h)
+                \big(y_{p+h}+y_{p+1-h}\big).
+\end{equation}
+To see this, consider the \(h\)-th point to the right of the cut. Among the first \(h\) points after the cut, at most \(h\) distinct colors appear. For every other color, this point belongs to the gap of that color containing the cut. Hence its weight is counted at least \(r-h\) times in \(A(p)\). The same argument applies to the \(h\)-th point on the left. The two sides consist of disjoint indices, so the contributions do not double count a point at a cut. Nonexistent indices contribute zero. This also proves the statement for the exterior cuts, using the padded zero weights.
+
+By~\eqref{eq:dual}, the mass of each extreme gap is zero, while a bounded \(i\)-gap has mass at most \(\lambda_i\). Hence
+\[
+ A(p)\leq \sum_i\lambda_i\mathbf 1_{\{f_i\leq p<\ell_i\}}.
+\]
+This handles all end effects exactly. Sum~\eqref{eq:cut} over integral \(p\), only finitely many of which have nonzero contributions. For each fixed \(j\in[n]\) and \(h\in[r-1]\), the two terms containing \(y_j\) occur at \(p=j-h\) and \(p=j+h-1\), respectively. Therefore
+\begin{equation}\label{eq:weighted}
+ r(r-1)\sum_{j=1}^n y_j
+ \leq \sum_p A(p)\leq\sum_i\lambda_i(\ell_i-f_i).
+\end{equation}
+
+By linear-programming duality, the minimum weighted cost of a genuine cover is at most \(\sum_i\lambda_i t_i\). This holds for every nonnegative \(\lambda\). Let \(\mathcal D\) be the finite set of interior-gap count vectors of all genuine covers. The convex set \(\operatorname{conv}(\mathcal D)+\R^r_{\geq0}\) is closed, being the sum of a compact set and a closed cone. If \(t\) were outside it, strict separation would give a vector \(\lambda\) with
+\[
+ \lambda\cdot t<\inf_{d\in \operatorname{conv}(\mathcal D)+\R^r_{\geq0}}\lambda\cdot d .
+\]
+Finiteness of this infimum forces \(\lambda_i\geq0\) for every \(i\), contradicting the preceding weighted bound. Hence \(t\) dominates a point in \(\operatorname{conv}(\mathcal D)\). Carath\'eodory's theorem gives the claimed combination of at most \(r+1\) vectors.
+\end{proof}
+
+The cut inequality~\eqref{eq:weighted} is useful because it controls a simultaneous set of color budgets, rather than merely the total number of gaps. The sum of the costs of full gaps alone would generally depend on the relative color frequencies and would not yield the sharp coefficient.
+
+\subsection{Bounded-error integer rounding}
+
+We use the classical exact-share theorem of Stromquist and Woodall~\cite{SW}. Given \(d\geq2\) nonatomic probability measures on an interval and \(0\leq\alpha\leq1\), it supplies a set with measure \(\alpha\) for all \(d\) measures whose membership is decided by at most \(2d-2\) interior cut points. The original form uses at most \(d-1\) intervals on a circle; cutting the circle at one point gives this interval formulation. A single measure needs no more than one cut, and a finite nonatomic measure of positive mass can be normalized to a probability measure. Zero measures impose no restriction. We use the generous bound \(2d\) on the number of cuts. The interval formulation is stated explicitly in Kawase and Sanpui~\cite[Theorem 1]{KSan}, who use exact-share splitting for a different problem of fair division.
+
+\begin{lemma}\label{lem:merge}
+Let two gap covers have interior count vectors \(a,b\). For any \(\alpha\in[0,1]\) there exists a gap cover with count vector \(d\) satisfying
+\[
+ d_i\leq \alpha a_i+(1-\alpha)b_i+16r
+ \qquad(i\in[r]).
+\]
+\end{lemma}
+
+\begin{proof}
+Call the two covers \(A,B\). Include all extreme gaps in both covers and discard any interior gap with no sample point. Represent each sample point by its index \(j\) in the interval \([0,n+1]\). Every selected interior gap has a nonempty consecutive index block; choose one index of that block as its representative. For any fixed cover and color, the index blocks are disjoint, hence their representatives, and the small intervals of radius \(1/4\) about those representatives, are all distinct and disjoint.
+
+Replace each representative by a uniform unit-mass nonatomic measure on its small interval. For each cover and color, sum those measures to obtain measures \(\mu_{A,i},\mu_{B,i}\) of total mass \(a_i,b_i\), respectively. Apply the exact-share theorem to the at most \(2r\) nonzero measures to obtain regions \(X,Y\) partitioning \([0,n+1]\), where \(\mu(X)=\alpha\mu([0,n+1])\) for all the measures, and \(\mu(Y)=(1-\alpha)\mu([0,n+1])\). There are at most \(C=4r\) cuts separating the region labels. Assign every sample index its region label, assigning a label arbitrarily if the index is itself a cut.
+
+Select every gap of \(A\) containing an \(X\)-labeled sample index and every gap of \(B\) containing a \(Y\)-labeled sample index, together with all extreme gaps. Every sample index is covered by its designated cover. The selected gaps are original global maximal gaps, and they cover the line by Lemma~\ref{lem:gaps}.
+
+For a fixed color \(i\), the number of selected \(A\)-gaps whose representative is labeled \(X\) is at most \(\alpha a_i+C\). In fact a representative interval not meeting a cut contributes exactly its representative's indicator of \(X\) to \(\mu_{A,i}(X)\); at most \(C\) disjoint representative intervals can meet cuts. Any additional selected \(A\)-gap has a representative labeled \(Y\) but contains a point labeled \(X\). The segment between these two indices must meet a cut, even if one of the indices is itself a cut. For a fixed color, the closed hulls of the index blocks of separate gaps are disjoint. Thus each cut can account for at most one additional such gap. The contribution from \(A\) is at most \(\alpha a_i+2C\). The same argument for \(B\) gives at most \((1-\alpha)b_i+2C\). Repeated selected gaps only reduce the total count. This proves the lemma since \(4C\leq16r\).
+\end{proof}
+
+\begin{corollary}\label{cor:round}
+For any convex combination of count vectors of genuine gap covers whose mean is \(t\), there exists a genuine gap cover using at most \(t_i+16r^2\) interior gaps of each color \(i\).
+\end{corollary}
+
+\begin{proof}
+Reduce to a combination of at most \(r+1\) covers by Carath\'eodory's theorem. Suppose the positive combination coefficients are \(p_1,\ldots,p_m\), and write \(S_j=\sum_{k\leq j}p_k\). Merge the first two covers with normalized weight \(S_1/S_2\), then merge the resulting cover with the third using \(S_2/S_3\), and so forth. Inductively the total additive error after \(j-1\) merges is at most \(16r(j-1)\) per color, because a previous error is multiplied by a number at most one and the next merge adds at most \(16r\). At most \(r\) merges are required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Let \(c=s-1\geq16r^2\) and
+\[
+ n\leq r(r-1)(c-16r^2)+1 .
+\]
+Any coloring missing a color is not robust. For any coloring using all colors, Lemma~\ref{lem:fractional} and Corollary~\ref{cor:round} supply a genuine cover with at most
+\[
+ \frac{\ell_i-f_i}{r(r-1)}+16r^2
+ \leq\frac{n-1}{r(r-1)}+16r^2\leq c
+\]
+interior gaps of every color \(i\). Lemma~\ref{lem:gaps} shows this coloring is not robust. Thus no coloring of such a set works. Combining the resulting lower bound and the periodic upper bound proves~\eqref{eq:window}, hence the claimed asymptotic.
+\end{proof}
+
+\subsection{An elementary alternative for the leading coefficient}
+
+For clarity we record a different rounding argument that does not invoke mass splitting. It proves the same fixed-\(r\) coefficient with a weaker error. It also illustrates that the sharp linear coefficient itself is due to the weighted cut inequality.
+
+Split the word into \(B=\lceil n/L\rceil\) consecutive blocks of at most \(L\) sample points, for some positive integer \(L\). Apply Lemma~\ref{lem:fractional} to each block, using its local maximal gaps. If a block omits a color, use its uncharged whole-line gap. Expand every selected local gap containing sample points to the global gap of the same color which contains those points. This global gap exists because the block is consecutive in the full order, so no additional sample of that color can intervene between sample points in a local gap. Each local interior gap contributes at most one global interior gap, and the local extreme gaps contribute at most two additional interior gaps per color (a missing color uses at most one). Thus the local distributions provide, across all blocks, an expected total count at most
+\[
+ n/[r(r-1)]+2B
+\]
+per color.
+
+The following elementary convexity argument selects one option per block. Introduce a nonnegative variable for each block-cover choice, requiring the sum of its block's variables to be one and the total expected count in each color not to exceed the preceding bound. These constraints form a nonempty compact polytope. At an extreme point at most \(B+r\) variables are positive: otherwise the active equality and inequality rows, restricted to those coordinates, would have a nontrivial kernel, allowing perturbation in both directions. Each block needs at least one positive variable. Therefore at most \(r\) blocks have more than one positive option. Keep the unique choice in each remaining block, and choose one of the positive options in each exceptional block arbitrarily. In a single block every selected global interior gap of a fixed color contains a distinct local sample-index block, so there are at most \(L\) such gaps. Consequently rounding costs at most \(rL\) extra gaps per color. Their union and the free global tails form a genuine cover.
+
+Taking \(L=\lceil\sqrt n\rceil\), every coloring admits a gap cover with per-color interior counts at most \(n/[r(r-1)]+O_r(\sqrt n)\). This yields \(F_r(s)\geq r(r-1)(s-1)-O_r(\sqrt{s})\) as \(s\to\infty\), which already proves the exact leading coefficient for fixed \(r\). The bounded additive deficit in~\eqref{eq:window} is stronger and uses Lemma~\ref{lem:merge}.
+
+\section{Heterogeneous large-budget rays}
+
+The exact language in Theorem~\ref{thm:equiv} allows unequal budgets. It also leads to an asymptotic result for every fixed positive vector of budget ratios. Unlike the equal-budget case, we give the general coefficient by a finite approximation scheme, rather than a closed elementary expression.
+
+The finite-state description below is closely related to classical pinwheel scheduling. Holte et al.~\cite{HMR,HRTV} study recurring tasks with prescribed maximum gaps, and G\k{a}sieniec, Smith, and Wild~\cite{GSW} explicitly describe the corresponding state graph in terms of ages since the last occurrence of each task. Feinberg and Curry~\cite{FC} allow specified nonunit job durations in a generalized pinwheel problem, and Kawamura~\cite{Kaw} settles the density threshold conjecture for the classical scheduling problem. We do not claim a new state graph or a solution to a pinwheel scheduling problem. In our application the mass of each step is also a variable, and maximum mean weights quantify the weighted gap cover of a geometric configuration.
+
+\begin{definition}\label{def:cycle}
+Fix \(r\geq2\) and a vector \(a=(a_1,\ldots,a_r)\) of positive real numbers. For an integer \(M\geq1\), consider all integer vectors \(L=(L_1,\ldots,L_r)\) satisfying
+\[
+ 0\leq L_i\leq M,\qquad M\leq\sum_i L_i\leq M+r.
+\]
+For each such \(L\) define a directed graph \(\Gamma_L\) with states \(u=(u_1,\ldots,u_r)\) satisfying \(0\leq u_i\leq L_i\), all integral. An edge of weight \(t\), labeled by \(c\in[r]\), is permitted whenever \(t\) is a nonnegative integer with \(u_i+t\leq L_i\) for all \(i\ne c\). Its destination \(u'\) is given by
+\[
+ u'_c=0,\qquad u'_i=u_i+t\quad(i\ne c).
+\]
+Let \(\mu(L)\) be the maximum mean edge weight of a directed cycle in this graph, and put
+\[
+ V_M(a)=\max_L\frac{\mu(L)}{\sum_i L_i a_i}.
+\]
+\end{definition}
+
+Every edge has weight at most \(M\), since \(r\geq2\). The graph has a zero-weight loop at the origin and hence has cycles. A maximum mean cycle can be chosen simple, by decomposition of a closed walk into simple cycles. The mean is rational and can be found by a finite algorithm, for example by negating weights and applying Karp's classical minimum-mean-cycle algorithm~\cite{Karp}.
+
+\begin{theorem}\label{thm:ray}
+Let \(r\geq2\) be fixed and \(a_i>0\). The limit \(V(a)=\lim_{M\to\infty}V_M(a)\) exists and is positive. Write \(a_*=\min_i a_i\), \(a^*=\max_i a_i\), and \(K_a=r a^*/a_*^2+1/a_*\). Then
+\begin{equation}\label{eq:grid}
+ V_M(a)\leq V(a)\leq V_M(a)+K_a/M\qquad(M\geq1).
+\end{equation}
+As \(T\to\infty\),
+\begin{equation}\label{eq:ray}
+ f_r(1;1+\lfloor Ta_1\rfloor,\ldots,1+\lfloor Ta_r\rfloor)
+ =\frac{T}{V(a)}+O_{r,a}(T^{(r-1)/r}).
+\end{equation}
+In particular the leading coefficient on every positive budget ray is computable to any prescribed precision when the ratios \(a_i\) are rational. No assertion is made for a ray with a zero coordinate.
+\end{theorem}
+
+\begin{proof}
+For a word \(w\) of length \(n\), let \(C(w,\lambda)\) denote the minimum weighted cost of a genuine gap cover using weight \(\lambda_i\geq0\) for interior gaps of color \(i\) and charge zero for extreme gaps. As before, it equals the maximum total dual mass by integral interval covering. If a color is absent, give its whole-line gap charge zero; then \(C(w,\lambda)=0\) and the dual has only total mass zero. Normalize \(\sum_i\lambda_i=1\), and define
+\[
+ Q_n(a)=\max_{w,\lambda}\frac{C(w,\lambda)}{\lambda\cdot a}.
+\]
+The maximum exists: there are finitely many words, and the feasible joint set of \((\lambda,y)\) in the weighted dual is compact. In fact every point weight \(y_j\) is at most one, since a gap of another color contains it, with charge at most \(\max_i\lambda_i\leq1\). Also \(\lambda\cdot a\geq a_*>0\).
+
+Put \(E=16r^2\), the rounding constant in Corollary~\ref{cor:round}, and \(c_i=\lfloor Ta_i\rfloor\). If \(Q_n(a)>T\), some \(w,\lambda\) satisfy
+\(C(w,\lambda)>T\lambda\cdot a\geq\lambda\cdot c\).
+There can be no actual gap cover with all its interior counts at most \(c_i\); hence this word is robust. Conversely, when \(T\) is large enough that \(c_i\geq E\) for all \(i\), suppose
+\(Q_n(a)\leq T-(E+1)/a_*\).
+Then for all words and all normalized nonnegative \(\lambda\),
+\[
+ C(w,\lambda)\leq (T-(E+1)/a_*)\lambda\cdot a
+ \leq\sum_i\lambda_i(Ta_i-E-1)\leq\sum_i\lambda_i(c_i-E).
+\]
+The separation argument in Lemma~\ref{lem:fractional} therefore gives a convex combination of actual covers with mean interior counts at most \(c_i-E\). Corollary~\ref{cor:round} yields a genuine cover meeting all budgets \(c_i\), so every coloring fails. This shows
+\begin{equation}\label{eq:threshold}
+ Q_n(a)>T\ \Longrightarrow\ f_r\leq n,\qquad
+ Q_n(a)\leq T-(E+1)/a_*\ \Longrightarrow\ f_r>n,
+\end{equation}
+where \(f_r\) abbreviates the expression on the left of~\eqref{eq:ray}. This step distinguishes the fractional and integer covers.
+
+We estimate \(Q_n(a)/n\) using the graph. Every edge destination has a zero coordinate, and every directed cycle and path starting from zero is therefore contained in the union of the \(r\) coordinate slices \(\{u_i=0\}\). Restricting to these states loses no cycle or such path. The number of states is at most
+\[
+ S=r(M+1)^{r-1}.
+\]
+
+For the upper bound, given any \(w,\lambda\) and feasible dual \(y\), put \(L_i=\lceil M\lambda_i\rceil\) and \(t_j=\lfloor M y_j\rfloor\). These satisfy the constraints of Definition~\ref{def:cycle}. The sum of the \(t_j\) in any color-\(i\) gap is at most \(L_i\), and their sum in every extreme gap is zero. Start the graph at zero and read the word, selecting the edge with color \(w_j\) and weight \(t_j\) at step \(j\). Inductively its \(i\)-th state coordinate is the accumulated integer mass after the last occurrence of color \(i\), or since the start if that color has not yet occurred. The partial mass of any gap is at most its permitted total, so the transitions are valid. The state resets for the current color because a point of that color is omitted from its own avoiding gaps.
+
+Erase closed subwalks from this \(n\)-step path until the residual path has no repeated vertex, and thus has length less than \(S\). The erased subwalks have mean weight at most \(\mu(L)\); every residual edge weighs at most \(M\). Consequently
+\[
+ \sum_j t_j\leq n\mu(L)+SM,\qquad
+ \sum_j y_j\leq n\mu(L)/M+S+n/M.
+\]
+Since \(L\cdot a/M\leq\lambda\cdot a+ra^*/M\), and \(V_M(a)\leq1/a_*\) by the edge-weight bound, we obtain
+\begin{equation}\label{eq:grid-upper}
+ \frac{Q_n(a)}n
+ \leq V_M(a)+\frac{K_a}{M}+\frac{S}{n a_*}.
+\end{equation}
+Here the rounding estimate is uniform over all words and all real \(\lambda\); no assumption of a common optimizing real cap vector is needed.
+
+For the lower bound choose \(L\) realizing \(V_M(a)\), and a simple directed cycle of length \(P\leq S\) and mean weight \(\mu(L)\). If the mean is zero, the lower bound below is trivial. Otherwise each color is used by at least one edge in the cycle. Indeed a color not used would have its coordinate increase by the positive total cycle weight and could not return to the initial value.
+
+Follow the cycle's edge labels, but start at zero rather than its prescribed initial state. The edge maps preserve coordinatewise order on their feasible domains; feasibility for a larger state implies feasibility for a smaller one. Thus every edge can be followed from the initially smaller state. Once a coordinate has been reset, its value matches the corresponding coordinate in the original cyclic evolution. Every coordinate is reset in this cycle, so after one cycle the state is exactly the required starting state. Repetition is therefore valid.
+
+Use a prefix containing every color once with weights zero, followed by \(\lfloor(n-2r)/P\rfloor\) repetitions of the selected cycle, followed by a suffix containing every color once with weights zero. Pad to length \(n\) by arbitrary zero-weight letters at the end. Take \(n\geq2r\). Set \(\lambda_i=L_i/\sum_j L_j\) and normalize the point weights by the same denominator. Every bounded gap satisfies its weight constraint by construction; the prefix and suffix ensure the extreme gap masses vanish. This supplies a feasible dual with
+\[
+ \frac{\sum_j y_j}{\lambda\cdot a}
+ \geq (n-2r-P)\frac{\mu(L)}{L\cdot a}.
+\]
+Consequently
+\begin{equation}\label{eq:grid-lower}
+ \frac{Q_n(a)}n
+ \geq V_M(a)-\frac{2r+S}{n a_*}.
+\end{equation}
+
+For each fixed \(M\), inequalities~\eqref{eq:grid-upper} and~\eqref{eq:grid-lower} imply
+\[
+ V_M(a)\leq\liminf_n Q_n(a)/n
+ \leq\limsup_n Q_n(a)/n\leq V_M(a)+K_a/M.
+\]
+Letting \(M\) grow proves existence of the common limit \(V(a)\) and~\eqref{eq:grid}. It is positive: use the cyclic word on \(r\) colors with zero-weight prefix and suffix each containing all colors, uniform \(\lambda_i=1/r\), and all other weights \(1/[r(r-1)]\). Each gap has at most \(r-1\) nonzero-weight points, and the extreme gaps have zero mass. This shows
+\[
+ V(a)\geq\frac1{(r-1)\sum_i a_i}>0.
+\]
+Choosing \(M=\lfloor n^{1/r}\rfloor\geq1\) in the two finite estimates gives
+\[
+ Q_n(a)=nV(a)+O_{r,a}(n^{(r-1)/r}).
+\]
+Finally, put \(\beta=(r-1)/r\). For sufficiently large fixed \(C\) and large \(T\), the integers \(\lceil T/V(a)+CT^\beta\rceil\) and \(\lfloor T/V(a)-CT^\beta\rfloor\) satisfy the upper and lower threshold inequalities in~\eqref{eq:threshold}, respectively. This follows by substituting the preceding estimate, using \(V(a)>0\) and the fact that both lengths are proportional to \(T\); increasing \(C\) dominates the constant error \((E+1)/a_*\). The resulting bounds on \(f_r\) prove~\eqref{eq:ray}.
+\end{proof}
+
+For equal \(a_i=a\), inequality~\eqref{eq:weighted} gives \(V(a)\leq1/[r(r-1)a]\), so the constructive lower bound in the proof gives equality, consistently with the stronger additive result of Theorem~\ref{thm:fixed}. For \(r=2\), Corollary~\ref{cor:special} gives \(V(a)=1/(2\min_i a_i)\).
+
+In general the optimum is not simply \(1/[r\text{ times the sum of the }r-1\text{ smallest }a_i]\). For example take \(a=(1,100,100)\). Repeat fourteen alternating letters \(2,3\) of weight one and then one letter \(1\) of weight zero. With caps \(L=(14,1,1)\), every intervening color-\(1\) gap has total mass fourteen while gaps of the other colors have total mass one. Hence there exists a positive cycle of mean \(14/15\), giving
+\[
+ V(1,100,100)\geq\frac{14}{15\cdot214}>\frac1{303}.
+\]
+The grid constraints allow these caps, for instance with \(M=14\) or \(M=16\). This is only a feasible construction; it does not determine the optimum of this particular ray. The exact finite-grid error in~\eqref{eq:grid} is what makes Definition~\ref{def:cycle} a certified numerical description of the general leading coefficient.
+
+\section{Ordinary VC-dimension one}
+
+We now address a related question about the extended VC-dimension of Alon and Smorodinsky~\cite[Definition 2.5]{AS}. In their framework one considers all colorings, including those with unused colors. Recall that ordinary VC-dimension is the maximum size of a finite set on which all subsets occur as traces.
+
+\begin{definition}
+For a set system \(\mathcal E\) on ground set \(X\), a finite set \(S\subseteq X\) is \(r\)-shattered if for every coloring \(\chi:S\to[r]\) there exist \(E_1,\ldots,E_r\in\mathcal E\) with
+\[
+ \chi^{-1}(i)\subseteq E_i\quad(i\in[r]),
+ \qquad S\cap\bigcap_{i=1}^r E_i=\varnothing .
+\]
+The \(r\)-VC-dimension is the supremum of the sizes of \(r\)-shattered sets.
+\end{definition}
+
+For a fixed \(S\), consider the complement trace family
+\(\mathcal F=\{S\setminus E:E\in\mathcal E\}\). Then \(r\)-shattering means that every coloring permits \(r\) avoiding-color traces \(F_i\in\mathcal F\) with \(\chi^{-1}(i)\cap F_i=\varnothing\) and \(\bigcup_iF_i=S\). Complementation preserves ordinary VC-dimension.
+
+\begin{theorem}\label{thm:vc}
+Among all set systems of ordinary VC-dimension one, the greatest possible \(r\)-VC-dimension is
+\[
+ \frac{r(r-1)}2.
+\]
+The bound is attained by a finite set system which can be realized by complements of a prescribed finite family of intervals on the real line.
+\end{theorem}
+
+We give a structural criterion for \(r\)-shattering which also proves the sharp estimate. Laminar representations of VC-dimension-one classes are classical; see Ben-David~\cite{BD}. The related use of laminar dual systems in polychromatic coloring and cover-decomposition appears in Bollob\'as, Pritchard, Rothvo\ss, and Scott~\cite{BPRS}. Here we need a condition for simultaneous avoiding-color covers.
+
+For each \(x\in S\) define the support \(D_x=\{F\in\mathcal F:x\in F\}\) of that coordinate. Assume \(S\ne\varnothing\), \(\varnothing\in\mathcal F\), and all \(D_x\ne\varnothing\). These last two properties are necessary for \(r\)-shattering: a monochromatic coloring needs a complement trace avoiding all of \(S\), and a cover needs every coordinate to belong to some trace. If the ordinary VC-dimension is at most one, the support family is laminar: any two supports are disjoint or one contains the other. Indeed intersecting incomparable supports would realize the traces \(11,10,01\) on their two corresponding points, while \(\varnothing\) realizes \(00\), contradicting VC-dimension at most one.
+
+Let \(L_1,\ldots,L_m\) be the inclusion-minimal distinct supports (the leaves under inclusion); they are nonempty and pairwise disjoint. Every support contains at least one leaf. Put
+\[
+ W_j=\{x\in S:L_j\subseteq D_x\},\qquad w_j=|W_j|,
+\]
+and relabel leaves so that \(w_1\geq\cdots\geq w_m\).
+
+\begin{lemma}\label{lem:laminar}
+Under the preceding assumptions, \(S\) is \(r\)-shattered if and only if
+\begin{equation}\label{eq:hall}
+ w_j\leq r-j\qquad (1\leq j\leq m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each \(F\in L_j\) its trace is exactly \(W_j\), since a support containing \(F\) intersects \(L_j\), so by laminarity and minimality must contain \(L_j\). A cover of \(S\) must hit every leaf \(L_j\), because the leaf itself is the support of some point. As the leaves are disjoint, different leaves must be hit by different colors' chosen traces. The colors eligible to hit leaf \(j\) are precisely \([r]\setminus \chi(W_j)\). Conversely, choosing distinct eligible colors for all leaves and a corresponding trace in each leaf, using \(\varnothing\) for unused colors, covers all points because every support contains a leaf. Thus \(r\)-shattering is equivalent to the eligible-color lists having a system of distinct representatives for every coloring.
+
+If~\eqref{eq:hall} holds, consider any subset of \(k\) leaves. At least one of them has sorted index at least \(k\), and hence at most \(r-k\) points in its \(W_j\). Its eligible-color list has size at least \(k\). The union of the eligible lists of any \(k\) leaves therefore has size at least \(k\), so Hall's theorem gives the required representatives.
+
+For necessity, order the distinct supports in their inclusion forest from large to small, and let \(a_D\) be the number of coordinates with support exactly \(D\). Put \(b_D=\sum_{D'\supsetneq D}a_{D'}\). Color the coordinates with support \(D\) by the residues modulo \(r\) of \(b_D+1,\ldots,b_D+a_D\) (using representatives \(1,\ldots,r\)). Along the chain of supports containing a leaf, these ranks range consecutively from one through \(w_j\). Thus \(\chi(W_j)=\{1,\ldots,\min(r,w_j)\}\). If \(w_j>r-j\) for any sorted index \(j\), the eligible lists of the first \(j\) leaves all lie among at most \(\max(0,r-w_j)<j\) final colors. Hall's condition fails, proving necessity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vc}]
+Every coordinate belongs to at least one \(W_j\) and each \(w_j>0\). Lemma~\ref{lem:laminar} gives \(m\leq r-1\) and
+\[
+ |S|\leq\sum_{j=1}^m w_j\leq
+ \sum_{j=1}^m(r-j)\leq\frac{r(r-1)}2.
+\]
+For equality, partition \(S\) into blocks of sizes \(1,2,\ldots,r-1\) and take \(\mathcal F\) consisting of these full blocks and \(\varnothing\). This complement trace family has ordinary VC-dimension one: a singleton is shattered, two points in one block cannot be separated, and two points in distinct blocks cannot both be selected. Its leaves correspond to the blocks; the sorted \(w_j\) are \(r-1,\ldots,1\), so the lemma gives \(r\)-shattering. Place each block in a small cluster of points on the line and separate the clusters. Choose one interval containing exactly each cluster, and one interval missing all points. Complements of this prescribed family realize the stated traces and thus attain the bound. This is a finite prescribed family, not the full collection of complements of arbitrary intervals.
+\end{proof}
+
+There is also a simple description of the equality case at the trace level. Equality in the summation forces \(m=r-1\), \(w_j=r-j\), and every coordinate support to contain exactly one leaf. Supports associated with different leaves are then disjoint, and the distinct supports containing any one leaf are a chain. Consequently the nonempty traces of the complement family separate into chains on disjoint ground groups of sizes \(1,\ldots,r-1\), each containing its full group. Conversely any such trace class with the empty trace has the required dimension and attains equality by Lemma~\ref{lem:laminar}.
+
+\begin{corollary}
+For ordinary VC-dimension \(d\geq1\), there is a set system with \(r\)-VC-dimension at least \(d r(r-1)/2\).
+\end{corollary}
+\begin{proof}
+Take \(d\) disjoint copies of the block construction, allowing a complement trace to choose independently one block or the empty set in each copy. The ordinary VC-dimension is exactly \(d\): one point from each copy can be shattered, while any \(d+1\) points have two in one copy which cannot both be shattered. For a coloring, assign distinct eligible colors to the blocks within each copy using Lemma~\ref{lem:laminar}. For each color, combine its selected blocks (or empty choice) independently over all copies. These complement traces avoid their designated colors and cover the ground set. This gives the claimed \(r\)-shattered size. Geometrically, arrange the copies in separated groups on the line and choose prescribed intervals containing each cluster or missing the entire group and all other clusters. A complement trace is the union of one such interval in each copy, so the original ranges are unions of at most \(d+1\) intervals. These are prescribed range systems, not claims about the VC-dimension of all unions of intervals.
+\end{proof}
+
+\section{Concluding remarks}
+
+The word characterization applies without restrictions on the distribution of interval budgets. For equal budgets, the two complementary asymptotic regimes are now explicit: the leading term is \((s-1)r^2\) uniformly as \(r\) grows, and the leading coefficient of \(s-1\) is exactly \(r(r-1)\) for every fixed \(r\), with a bounded additive deficit from the periodic upper bound. For fixed positive heterogeneous ratios, the leading term is given by the certified finite-state approximation scheme; a closed general formula for its coefficient is not established. These statements do not determine exact finite values for every \(r,s\), nor do they resolve the higher-dimensional problem.
+
+The proofs of the asymptotic results are analytic. The accompanying finite diagnostic independently enumerates gap covers and allowed subsequences, and checks agreement on 79,445 words with equal and unequal budgets. A second small diagnostic checks exact rational cycle means in the finite graph scheme; the accompanying program can compute the interval in~\eqref{eq:grid} for prescribed rational ratios and resolution. Neither diagnostic is needed for the general theorems. In the VC-dimension result, only the extremal value at ordinary VC-dimension one is determined; the higher-dimensional construction gives a lower bound, not a sharp formula for all ordinary VC-dimensions.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AS}
+N.~Alon and S.~Smorodinsky,
+\emph{Extended VC-dimension, and Radon and Tverberg type theorems for unions of convex sets},
+Proc. 2026 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), 6223--6232.
+\href{https://doi.org/10.1137/1.9781611978971.223}{doi:10.1137/1.9781611978971.223};
+\href{https://arxiv.org/abs/2506.17777v3}{arXiv:2506.17777v3}.
+
+\bibitem{BD}
+S.~Ben-David,
+\emph{2 notes on classes with Vapnik--Chervonenkis dimension 1},
+preprint (2015).
+\href{https://arxiv.org/abs/1507.05307}{arXiv:1507.05307}.
+
+\bibitem{BK}
+I.~B\'ar\'any and G.~Kalai,
+\emph{Helly-type problems},
+Bull. Amer. Math. Soc. \textbf{59} (2022), 471--502.
+\href{https://doi.org/10.1090/bull/1753}{doi:10.1090/bull/1753}.
+
+\bibitem{BPRS}
+B.~Bollob\'as, D.~Pritchard, T.~Rothvo\ss, and A.~Scott,
+\emph{Cover-decomposition and polychromatic numbers},
+SIAM J. Discrete Math. \textbf{27} (2013), 240--256.
+\href{https://doi.org/10.1137/110856332}{doi:10.1137/110856332}.
+
+\bibitem{CGSWX}
+W.~Chen, G.~Ge, Y.~Shu, Z.~Wang, and Z.~Xu,
+\emph{A Tverberg-type problem of Kalai: Two negative answers to questions of Alon and Smorodinsky, and the power of disjointness},
+preprint (2025).
+\href{https://arxiv.org/abs/2510.20770v2}{arXiv:2510.20770v2}.
+
+\bibitem{Don}
+R.~Dondi,
+\emph{The constrained shortest common supersequence problem},
+J. Discrete Algorithms \textbf{21} (2013), 11--17.
+\href{https://doi.org/10.1016/j.jda.2013.03.004}{doi:10.1016/j.jda.2013.03.004}.
+
+\bibitem{FC}
+E.~A. Feinberg and M.~T. Curry,
+\emph{Generalized pinwheel problem},
+Math. Methods Oper. Res. \textbf{62} (2005), 99--122.
+\href{https://doi.org/10.1007/s00186-005-0443-4}{doi:10.1007/s00186-005-0443-4}.
+
+\bibitem{FG}
+D.~R. Fulkerson and O.~A. Gross,
+\emph{Incidence matrices and interval graphs},
+Pacific J. Math. \textbf{15} (1965), 835--855.
+\href{https://doi.org/10.2140/pjm.1965.15.835}{doi:10.2140/pjm.1965.15.835}.
+
+\bibitem{GSW}
+L.~G\k{a}sieniec, B.~Smith, and S.~Wild,
+\emph{Towards the 5/6-density conjecture of pinwheel scheduling},
+Proc. ALENEX 2022, 91--103.
+\href{https://doi.org/10.1137/1.9781611977042.8}{doi:10.1137/1.9781611977042.8}.
+
+\bibitem{GSX}
+G.~Ge, Y.~Shu, and Z.~Xu,
+\emph{Tverberg's theorem for unions of convex sets: Sharp bounds and colored extensions},
+preprint (2026).
+\href{https://arxiv.org/abs/2607.12449v2}{arXiv:2607.12449v2}.
+
+\bibitem{HMR}
+R.~Holte, A.~Mok, L.~Rosier, I.~Tulchinsky, and D.~Varvel,
+\emph{The pinwheel: A real-time scheduling problem},
+Proc. 22nd Hawaii International Conference on System Sciences (1989), 693--702.
+\href{https://doi.org/10.1109/HICSS.1989.48075}{doi:10.1109/HICSS.1989.48075}.
+
+\bibitem{HRTV}
+R.~Holte, L.~Rosier, I.~Tulchinsky, and D.~Varvel,
+\emph{Pinwheel scheduling with two distinct numbers},
+Theoret. Comput. Sci. \textbf{100} (1992), 105--135.
+\href{https://doi.org/10.1016/0304-3975(92)90365-M}{doi:10.1016/0304-3975(92)90365-M}.
+
+\bibitem{Karp}
+R.~M. Karp,
+\emph{A characterization of the minimum cycle mean in a digraph},
+Discrete Math. \textbf{23} (1978), 309--311.
+\href{https://doi.org/10.1016/0012-365X(78)90011-0}{doi:10.1016/0012-365X(78)90011-0}.
+
+\bibitem{Kaw}
+A.~Kawamura,
+\emph{Proof of the density threshold conjecture for pinwheel scheduling},
+Proc. Natl. Acad. Sci. USA \textbf{123} (2026), e2530214123.
+\href{https://doi.org/10.1073/pnas.2530214123}{doi:10.1073/pnas.2530214123}.
+
+\bibitem{KSan}
+Y.~Kawase and M.~A. Sanpui,
+\emph{Exact cut complexity of equal-length proportional cake cutting},
+MFCS 2026, LIPIcs \textbf{386}, Art.~34.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2026.34}{doi:10.4230/LIPIcs.MFCS.2026.34}.
+
+\bibitem{KS}
+C.~Keller and S.~Smorodinsky,
+\emph{A colorful extension of VC-dimension and geometric applications},
+preprint (2026).
+\href{https://arxiv.org/abs/2607.10496v1}{arXiv:2607.10496v1}.
+
+\bibitem{KK}
+D.~J. Kleitman and D.~J. Kwiatkowski,
+\emph{A lower bound on the length of a sequence containing all permutations as subsequences},
+J. Combin. Theory Ser. A \textbf{21} (1976), 129--136.
+\href{https://doi.org/10.1016/0097-3165(76)90057-1}{doi:10.1016/0097-3165(76)90057-1}.
+
+\bibitem{KH}
+P.~J. Koutas and T.~C. Hu,
+\emph{Shortest string containing all permutations},
+Discrete Math. \textbf{11} (1975), 125--132.
+\href{https://doi.org/10.1016/0012-365X(75)90047-3}{doi:10.1016/0012-365X(75)90047-3}.
+
+\bibitem{Rad}
+S.~Radomirovi\'c,
+\emph{A construction of short sequences containing all permutations of a set as subsequences},
+Electron. J. Combin. \textbf{19}(4) (2012), P31.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v19i4p31}{Journal article}.
+
+\bibitem{SW}
+W.~Stromquist and D.~R. Woodall,
+\emph{Sets on which several measures agree},
+J. Math. Anal. Appl. \textbf{108} (1985), 241--248.
+\href{https://doi.org/10.1016/0022-247X(85)90021-6}{doi:10.1016/0022-247X(85)90021-6}.
+
+\bibitem{Vat}
+V.~Vatter,
+\emph{Containing all permutations},
+Amer. Math. Monthly (2021).
+\href{https://doi.org/10.1080/00029890.2021.1835384}{doi:10.1080/00029890.2021.1835384}.
+
+\end{thebibliography}
+\end{document}

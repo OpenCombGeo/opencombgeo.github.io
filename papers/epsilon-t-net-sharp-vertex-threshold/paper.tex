@@ -1,0 +1,550 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Sharp vertex thresholds for epsilon-t-nets with bounded dual shatter growth},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\title{Sharp vertex thresholds for $\varepsilon$-$t$-nets with bounded dual shatter growth}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+
+\begin{abstract}
+Alon, Jartoux, Keller, Smorodinsky and Yuditsky introduced the $\varepsilon$-$t$-net problem and asked about the vertex threshold for small nets. Their sufficient threshold for hypergraphs of bounded dual shatter exponent $d>1$ has order $(t/\varepsilon)^d$. We prove that the power of $1/\varepsilon$ is necessary for every fixed integer $t\geq2$ and $d\geq2$. For growing $t$, we obtain a sharper threshold: writing $Q=(2\varepsilon)^{-1}$, the order is $(tQ/\log\log Q)^d$ throughout every fixed range $Q^a\leq t\leq\exp((\log Q)^K)$, where $a>0$ and $K\geq1$. Above a constant multiple of this threshold, every hypergraph satisfying a prescribed uniform dual shatter bound admits a vertex-disjoint net of size $O(Q\log Q\log t)$. Below a constant multiple, examples satisfying a fixed uniform bound of the same exponent require $\Omega(Q(\log Q)^2\log t)$ members. The upper bound uses a weighted hierarchical matching of vertex-incidence events; the lower bound is based on finite affine pencils and correlated range deletions.
+\end{abstract}
+\noindent\textbf{Keywords:} $\varepsilon$-nets, VC dimension, dual shatter function, finite affine geometry, packing lemma, hypergraphs.
+
+
+\section{Introduction}
+
+The theory of $\eps$-nets studies small subsets of a finite range space that intersect every sufficiently large range. Haussler and Welzl~\cite{HW} established the fundamental connection between the existence of small $\eps$-nets and bounded Vapnik--Chervonenkis dimension. Mustafa and Ray~\cite{MR} introduced a related subset-hitting notion, the $\eps$-Mnet, in which a selected subset must contain a positive fraction of the vertices of a range. Alon, Jartoux, Keller, Smorodinsky and Yuditsky~\cite{AJKSY} investigated the intermediate problem of hitting large ranges by subsets of a prescribed cardinality. A subsequent application to extremal incidence graphs is given by Keller and Smorodinsky~\cite{KS}, who also restate the earlier sufficient threshold.
+
+\begin{definition}
+Let $\mathcal H=(V,\mathcal E)$ be a finite hypergraph with $n=|V|$, let $0<\eps<1$, and let $t$ be a positive integer. An edge $E\in\mathcal E$ is \emph{heavy} if $|E|\geq\eps n$. An \emph{$\eps$-$t$-net} is a family $\mathcal N\subseteq\binom Vt$ such that every heavy edge contains some member of $\mathcal N$. We call such a family vertex-disjoint if its members are pairwise disjoint as subsets of $V$.
+\end{definition}
+
+We restrict the nontrivial problem to $\eps n\geq t$. When $t=1$, this is the usual $\eps$-net problem. Tuple colorings and decompositions into $\eps$-$t$-nets have also been studied; notably, Biniaz et al.~\cite{BDS} obtained decomposition results for hypergraph classes admitting linear polychromatic coloring bounds. A partition of all $t$-subsets into nets is a different objective from bounding the cardinality of one net whose members are themselves vertex-disjoint.
+
+\begin{definition}
+The \emph{dual shatter function} $\pi_{\mathcal H}^*(k)$ is the maximum, over choices of at most $k$ edges, of the number of distinct membership patterns exhibited by vertices of $V$ on those edges. The \emph{VC dimension} of $\mathcal H$ is the largest cardinality of a subset of $V$ on which the induced edges realize every subset.
+\end{definition}
+
+Throughout, by a bounded dual shatter exponent $d$ we mean a bound
+\[
+             \pi_{\mathcal H}^*(k)\leq Ck^d\qquad (k\geq1),
+\]
+where $C$ is independent of the size and other varying parameters of the hypergraph. The VC dimension is then bounded in terms of $C,d$. Indeed, if $2^j$ vertices are shattered, $j$ edges can assign them all distinct binary words of length $j$. This would imply $2^j\leq Cj^d$, which fails for large $j$. In particular, for a fixed class as above there is a constant $D$ such that the VC dimension is at most $D$. By the Sauer--Shelah lemma, the number of distinct traces on an $m$-vertex subset is at most $\sum_{i=0}^D\binom mi$.
+
+For $d>1$, Alon et al.~\cite[Theorem~3]{AJKSY} proved that a hypergraph of VC dimension $D$ and dual shatter function at most $Ck^d$ admits a vertex-disjoint $\eps$-$t$-net of size
+\begin{equation}\label{old-size}
+   O\bigl(D(1+\log t)\eps^{-1}\log(1/\eps)\bigr)
+\end{equation}
+provided that $n\geq C_1((t-1)/\eps)^d$. Here $C_1$ depends on $C,d$; the argument uses a low-crossing spanning cycle (see Welzl~\cite{Welzl}) and consecutive blocks of $t$ vertices. Their discussion in Section~8 explicitly raises the question of the sharp dependence of this vertex threshold. Examples requiring quadratically many members in $1/\eps$ at small vertex sizes were already known, but these did not determine whether the power $d$ in the sufficient vertex threshold was necessary.
+
+We establish that power for each fixed $t$. More importantly, in a growing-$t$ regime we determine the threshold up to multiplicative constants, including an iterated-logarithm correction that is absent from the earlier sufficient bound. The threshold is understood in a worst-case sense: the upper bound holds for every hypergraph satisfying a prescribed uniform shatter bound, with constants allowed to depend on that bound. The matching lower examples belong to a class with some fixed uniform bound of exponent $d$; the assertion is not that every value of the shatter constant, or every individual hypergraph class, attains the same threshold.
+
+\begin{theorem}[Fixed tuple size, all admissible vertex counts]\label{fixed}
+Let $d\geq2$ and $t\geq2$ be integers and let $0<\eps\leq1/4$. For each integer $n$ satisfying
+\[
+       \left\lceil t/\eps\right\rceil
+       \leq n\leq(t-1)(4\eps)^{-d},
+\]
+there is an $n$-vertex hypergraph $\mathcal H$ with VC dimension at most $d$ and
+\[
+ \pi_{\mathcal H}^*(k)\leq\sum_{j=0}^d\binom kj
+\]
+such that every $\eps$-$t$-net has at least $1/(80\eps^2)$ members.
+\end{theorem}
+
+For fixed $d,t$, Theorem~\ref{fixed} and the result of Alon et al. show that the power $\eps^{-d}$ in the vertex threshold is sharp, even allowing a logarithmic factor in net size. The example is a finite-field incidence construction, not a claim about a class of ranges on real Euclidean points.
+
+\begin{theorem}[Growing tuple size]\label{main}
+Fix an integer $d\geq2$, a constant $a>0$ and $K\geq1$. Write $Q=(2\eps)^{-1}$ and suppose that
+\[
+           Q^a\leq t\leq\exp((\log Q)^K).
+\]
+The following statements hold for all sufficiently large $Q$, where the lower cutoff in the first assertion may also depend on the prescribed constant $C$.
+\begin{enumerate}
+\item For every $C\geq1$ there are constants $A,b>0$ depending only on $C,d,a$ such that every $n$-vertex hypergraph with $\pi_{\mathcal H}^*(k)\leq Ck^d$ and
+\[
+                   n\geq A(tQ/\log\log Q)^d
+\]
+admits a vertex-disjoint $\eps$-$t$-net of size at most $bQ\log Q\log t$.
+\item There exist constants $C',c_1,c_2>0$ depending only on $d,a,K$ such that for every integer
+\[
+              \lceil t/\eps\rceil\leq n\leq
+                           c_1(tQ/\log\log Q)^d
+\]
+there is an $n$-vertex hypergraph with $\pi_{\mathcal H}^*(k)\leq C'k^d$ for which every $\eps$-$t$-net has at least $c_2Q(\log Q)^2\log t$ members.
+\end{enumerate}
+\end{theorem}
+
+The upper part is proved in Theorem~\ref{upper}, in fact without the upper restriction on $t$. The lower part is proved in Theorem~\ref{lower}. In this joint growth range, the near-linear size in \eqref{old-size} is $O(Q\log Q\log t)$ for each fixed class. The lower bound exceeds that target by a divergent logarithmic factor and holds for every admissible vertex count below a suitable constant multiple of the sufficient scale. This is the sense in which we determine the threshold up to multiplicative constants; it does not assert a sharp constant or identify the optimal cardinality at the threshold.
+
+The upper-bound mechanism is a weighted common-$t$-subset lemma. It is useful to state this separately because it describes a local step without requiring an upper bound on the number of edges. For a probability measure on the heavy edges, it finds $t$ vertices whose common incidence has substantial mass.
+
+\begin{theorem}[Weighted common subset]\label{weighted}
+Let $d>1$ and $C\geq1$ be fixed. There are constants $c,K>0$, depending only on $C,d$, with the following property. Let $\mathcal H$ be an $n$-vertex hypergraph with $\pi_{\mathcal H}^*(k)\leq C k^d$, let $t\geq2$, and suppose that
+\[
+                 \ell:=\frac{t}{\eps n^{1/d}}
+                       \leq c\log(2t).
+\]
+For every probability measure $\mu$ on the heavy edges, there is a $t$-element subset $A$ of vertices such that
+\[
+             \mu\{E:A\subseteq E\}
+                     \geq c\eps\exp(-K\ell).
+\]
+\end{theorem}
+
+The proof uses the classical packing lemma on the original vertex-incidence events. Rather than ordering all vertices once and grouping consecutive ones, it groups nearby anchors repeatedly, merging disjoint blocks and monitoring the loss in their common incidence mass. This permits small multiplicative losses to accumulate on the logarithmic scale. The lower construction uses finite affine geometry and correlated deletions from repeated ranges. Its shatter analysis distinguishes the number of underlying affine hyperplanes from their multiplicities.
+
+\section{A finite affine lower bound}
+
+For the full affine space without repetitions, projective duality relates the problem of covering all affine hyperplanes by contained subsets to the punctured-space covering problem of Blokhuis, Brouwer and Sz\H{o}nyi~\cite{BBS}. Here we use random restrictions and bounded repetitions to obtain a lower bound at every admissible vertex count.
+
+For a prime power $q$, let $[j]_q=(q^j-1)/(q-1)$ denote the number of one-dimensional subspaces of $\F_q^j$, with $[0]_q=0$. In the affine space $\F_q^d$, there are $q[d]_q$ affine hyperplanes, each containing $q^{d-1}$ points. If a nonempty point set has affine span of dimension $j\leq d-1$, exactly $[d-j]_q$ affine hyperplanes contain it. To see the last statement, the normal direction has to lie in the annihilator of the direction space of the affine span, and each normal direction determines a unique offset.
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+Choose a power of two $q$ such that
+\[
+                 (4\eps)^{-1}\leq q\leq(2\eps)^{-1}.
+\]
+It exists because $\eps\leq1/4$. Set $h=t-1$ and take $h$ marked copies of every point in $\F_q^d$. Thus the ambient vertex set is $\F_q^d\times[h]$. Each affine hyperplane $H$ provides an edge $H\times[h]$. Choose uniformly an $n$-vertex subset $V$ of the ambient set; this is possible by the assumed upper bound on $n$. The edges are the induced traces on $V$.
+
+For any $k$ distinct traces, choose one ambient hyperplane representative of each trace. At a given ambient point $x$, let $I$ be the set of selected hyperplanes containing it. Their intersection is determined by at most $d$ of their equations, since the system is consistent. If $I$ is empty, the intersection is understood to be the whole affine space. The pattern $I$ consists exactly of the selected hyperplanes containing that intersection. It is consequently determined by a subset of at most $d$ of the selected equations. This gives
+\[
+              \pi_{\mathcal H}^*(k)\leq\sum_{j=0}^d\binom kj.
+\]
+Copies and restriction do not increase the count. The VC dimension is at most $d$: a shattered set cannot contain two copies of a point. Among $d+1$ distinct points, either no hyperplane contains all of them, or they are affinely dependent, so some point lies in the affine span of the others. In the latter case the trace containing precisely the other points cannot occur.
+
+For an ambient hyperplane $H$, let $X_H=|V\cap(H\times[h])|$. This is hypergeometric with mean $\mu=n/q$ and variance at most $\mu$. Since $\mu\geq2\eps n\geq2t\geq4$, the second-moment inequality gives
+\[
+ \Prb(X_H\geq\mu/2)\geq
+ \frac{\mu^2}{4\E X_H^2}
+ \geq\frac{\mu}{4(\mu+1)}\geq\frac15.
+\]
+In particular, $H$ has a heavy trace with probability at least $1/5$. By averaging, there is a restriction $V$ with at least $q[d]_q/5$ heavy ambient hyperplanes.
+
+A $t$-element subset of $V$ uses at least two distinct original points, because $h=t-1$. It can therefore lie in at most $[d-1]_q$ ambient hyperplanes. Even when multiple ambient hyperplanes give identical traces, every heavy ambient hyperplane must be witnessed by some member of an $\eps$-$t$-net. Counting the witnesses in the ambient family yields
+\[
+      |\mathcal N|\geq \frac{q[d]_q}{5[d-1]_q}
+                    >\frac{q^2}{5}\geq\frac1{80\eps^2}.
+\]
+This completes the proof.
+\end{proof}
+
+The same proof gives a higher-dimensional incidence obstruction. If $h\geq1$ is an integer, $n\leq hq^d$, $t\leq\eps n$, $\eps\leq(2q)^{-1}$ and
+\[
+               hq^{j-1}<t\leq hq^j,\qquad 1\leq j\leq d-1,
+\]
+then some restriction to $n$ vertices of the $h$-fold affine construction requires at least
+\[
+               \frac{q[d]_q}{5[d-j]_q}>\frac{q^{j+1}}5
+\]
+members. Indeed, the original points of a $t$-element subset must have affine span of dimension at least $j$. For clarity, this auxiliary estimate uses the same fixed dual shatter bound.
+
+\section{Weighted hierarchical matching}
+
+We first recall the packing lemma in the form needed here.
+
+\begin{lemma}[Packing lemma]\label{pack}
+Let a finite collection of events $\mathcal F$ on a probability space have shatter function at most $Ck^d$. For $0<\delta\leq1$, a subcollection whose pairwise symmetric differences have measure greater than $\delta$ has cardinality at most $C_0\delta^{-d}$, where $C_0$ depends only on $C,d$.
+\end{lemma}
+
+This is the polynomial-shatter version of the classical packing lemma of Haussler~\cite{Haussler}; see Matou\v{s}ek~\cite[Lemma~5.14]{Matousek} and the explicit shatter-function formulation in Bonnet et al.~\cite[Lemma~23]{Bonnet}. The latter yields the bound $2\pi(\lceil4DN/\Delta\rceil)$ for a $\Delta$-separated family on an $N$-element ground set with VC dimension $D$. To apply it to a probability measure on a finite ground set, approximate the weights by rational weights, replicate coordinates according to the integer numerators, and use the counting-measure result. The shatter bound is unchanged under replication, and a finite strictly $\delta$-separated family remains $(\delta/2)$-separated for sufficiently close approximations. The version above follows after enlarging $C_0$. We always use it on the membership events of original vertices, not on events obtained by intersecting many such memberships.
+
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+For each vertex $v$, let $E_v$ denote the event that the random heavy edge contains $v$, and set $r_v=\mu(E_v)$. Since every sampled edge is heavy,
+\[
+                 \sum_{v\in V}r_v\geq\eps n.
+\]
+Group the positive values into dyadic classes, each consisting of values in $[r,2r]$ for some dyadic $r>0$, using half-open intervals to avoid overlap. There is a class containing $m$ vertices such that
+\begin{equation}\label{class}
+                rm^{1/d}\geq c_d\eps n^{1/d}.
+\end{equation}
+In fact, let $M$ be the maximum of $rm_r^{1/d}$ over classes with cardinality $m_r$; then $m_r\leq\min(n,(M/r)^d)$. Summing $2r\min(n,(M/r)^d)$ over dyadic $r$ and splitting at $Mn^{-1/d}$ gives a bound $O_d(Mn^{1-1/d})$ on the sum of all degrees: below the split sum a geometric series in $r$, and above it use $d>1$ to sum a geometric series in $r^{1-d}$. This proves \eqref{class}.
+
+Use this class only, and put $L=(rm^{1/d})^{-1}$. It follows that $tL\leq c_d^{-1}\ell$. By choosing $c$ small enough in the theorem, we may assume
+\begin{equation}\label{small-budget}
+               tL\leq c_0\log(2t),
+\end{equation}
+where $c_0>0$ is a constant made sufficiently small below. As $r\leq1$, this also implies
+\begin{equation}\label{m-large}
+               m\geq \left(\frac{t}{c_0\log(2t)}\right)^d.
+\end{equation}
+
+We work at dyadic sizes $s=1,2,4,\ldots$, until the first size at least $t$. At each size construct $N_s$ pairwise disjoint blocks of $s$ vertices drawn from the class, each with a designated anchor vertex $v_A\in A$. Write
+\[
+ F_A=\bigcap_{v\in A} E_v,\qquad
+ X_A=\frac{\mu(F_A)}{r_{v_A}}\in[0,1],\qquad
+ x_s=\frac1{N_s}\sum_A X_A.
+\]
+Initially the blocks are the $m$ singletons and $x_1=1$. The objective is to preserve a large average normalized common mass.
+
+Choose constants $\gamma>0$ with $1+2\gamma<d$, and
+\[
+         \beta=1-\frac{1+2\gamma}{d}>0,\qquad
+         0<\xi<\frac12\min(\gamma,\beta).
+\]
+Fix a sufficiently large $H_0$ such that the integers $M_s=\lceil H_0s^\gamma\rceil$ satisfy $M_s\geq4$ and
+\[
+                 \sum_{s=1,2,4,\ldots}\frac{2}{M_s}\leq\frac14.
+\]
+Suppose $N_s\geq m/(2s)$ at a stage $s<t$. This will follow by induction. Put
+\[
+              \delta_s=\left(\frac{C_0M_s^2}{N_s}\right)^{1/d}.
+\]
+By \eqref{m-large}, taking $c_0$ small enough guarantees $M_s^2\leq N_s$ at each such stage: the ratio $t^{d-1-2\gamma}/\log(2t)^d$ has positive infimum over $t\geq2$. By Lemma~\ref{pack}, a maximal $\delta_s$-separated collection of anchor events partitions the anchors into at most $N_s/M_s^2$ groups, each of diameter at most $2\delta_s$ in symmetric-difference measure. If $\delta_s\geq1$, use one group instead, which satisfies the same bounds.
+
+Discard all groups with fewer than $M_s$ elements, then discard one block from each remaining odd-sized group. The number discarded is at most $2N_s/M_s$. The remaining groups have even size at least $M_s-1$. Pair blocks within each group, and take their unions as the new disjoint blocks. Thus
+\[
+    N_{2s}\geq \frac12(1-2/M_s)N_s
+    \quad\text{and hence}\quad
+    N_s\geq \frac{m}{s}\prod_{j<s}(1-2/M_j)\geq\frac{m}{2s},
+\]
+where the product uses dyadic $j$ and the last bound follows from the sum of the discarded fractions. In particular at least one block survives to the last stage.
+
+Let $x$ be the average of $X_A$ over retained blocks before merging. Since discarded values do not exceed one,
+\[
+                     x\geq x_s-\frac{4(1-x_s)}{M_s},
+                  \qquad 1-x\leq2(1-x_s).
+\]
+We estimate the achievable average after pairing. In one retained group of size $g$, choose a reference anchor event $E_0$ of mass $r_0\in[r,2r]$, and write $r_i$ for the mass of anchor $i$, $F_i$ for its block event and $X_i=\mu(F_i)/r_i$. Set $y_i=\mu(F_i\cap E_0)/r_0$. Because anchor events in the group have symmetric difference at most $2\delta_s$ and $F_i\subseteq E_{v_i}$,
+\[
+                 |y_i-X_i|\leq 4\delta_s/r.
+\]
+Indeed, $\mu(F_i\setminus E_0)\leq2\delta_s$ and $|r_i-r_0|\leq2\delta_s$, and both denominators are at least $r$.
+
+Write $y$ for the mean of $y_i$ and $x_g$ for the mean of $X_i$. Under the probability measure conditioned on $E_0$, the number of events $F_i$ containing a point has mean $gy$. Thus the mean pair intersection mass conditional on $E_0$ is at least
+\[
+             \frac{g y^2-y}{g-1}
+                      =y^2-\frac{y(1-y)}{g-1},
+\]
+by the second-moment inequality. In a uniformly random perfect matching of the $g$ blocks, each pair has the uniform unordered-pair distribution for purposes of the average. For a merged block choose either previous anchor. Replacing the denominator $r_0$ by that anchor's mass decreases the normalized mass estimated inside $E_0$ by at most $2\delta_s/r$. Since $g-1\geq M_s/2$, $|y-x_g|\leq4\delta_s/r$, and $0\leq y,x_g\leq1$, we obtain an expected group average for the new normalized masses at least
+\[
+                  x_g^2-O\bigl((1-x_g)/M_s+\delta_s/r\bigr).
+\]
+Average this inequality across retained groups, weighted by their sizes, and use Jensen's inequality for the squares. Together with the preceding discard bound, this gives a deterministic choice of matchings such that, for an absolute constant $C_1$,
+\begin{equation}\label{rec}
+        x_{2s}\geq x_s^2-C_1\left(\frac{1-x_s}{M_s}
+                                        +\frac{\delta_s}{r}\right).
+\end{equation}
+The error due to pairing and discarding is proportional to the deficit $1-x_s$. In particular, this error vanishes when all current blocks have full normalized mass.
+
+It remains to bound the repeated losses in \eqref{rec}. The definition of $\delta_s$ and the bound on $N_s$ give
+\begin{equation}\label{delta}
+            \frac{\delta_s}{r}\leq C_2 Ls^{1-\beta},
+\end{equation}
+where $C_2$ depends only on the already fixed constants. When $x_s>0$, write $D_s=-\log x_s$ and $Y_s=D_s/(sL)$. If at a stage
+\begin{equation}\label{boot}
+ e^{2D_s}\leq(2s)^\xi,\qquad
+ e^{2D_s} C_1\left(\frac{D_s}{M_s}
+                    +C_2Ls^{1-\beta}\right)\leq\frac12,
+\end{equation}
+then \eqref{rec}, \eqref{delta}, and $1-x_s\leq D_s$ imply a positive lower bound for $x_{2s}$. Taking logarithms and using $-\log(1-u)\leq2u$ for $0\leq u\leq1/2$ gives
+\begin{equation}\label{Yrec}
+       Y_{2s}\leq(1+C_3s^{\xi-\gamma})Y_s+C_3s^{\xi-\beta}.
+\end{equation}
+Here $C_3$ is fixed independently of $c_0$. Starting from $Y_1=0$, the recurrence is bounded by the finite constant
+\[
+ K_0=1+C_3
+ \left(\sum_{s=1,2,4,\ldots}s^{\xi-\beta}\right)
+ \exp\left(C_3\sum_{s=1,2,4,\ldots}s^{\xi-\gamma}\right).
+\]
+Both series converge. We now choose $c_0$ sufficiently small after fixing $K_0$, so that \eqref{boot} holds throughout the induction. In detail, if $Y_s\leq K_0$ and $s<t$, then \eqref{small-budget} gives
+\[
+        D_s\leq K_0sL
+          \leq 2K_0 c_0\log(2s),
+\]
+using $(s/t)\log(2t)\leq2\log(2s)$. The first inequality of \eqref{boot} follows for small $c_0$. Then its second left hand side is at most
+\[
+     C_4c_0\log(2s)(s^{\xi-\gamma}+s^{\xi-\beta}).
+\]
+This is at most $1/2$ simultaneously for dyadic $s\geq1$ after reducing $c_0$, since both exponents are negative. Induction therefore verifies \eqref{boot} and \eqref{Yrec} at all input stages and ensures positive $x_s$.
+
+At the first dyadic size $s\in[t,2t)$ we have $D_s\leq K_0sL\leq2K_0tL$. Some block attains normalized mass at least the mean. As its anchor mass is at least $r$, the common incidence mass of that block is at least $r\exp(-2K_0tL)$. Trimming it to $t$ vertices can only increase the common mass. Finally \eqref{class} and $m\leq n$ imply $r\geq c_d\eps$ and $tL\leq c_d^{-1}\ell$. Enlarging $K$ and decreasing $c$ proves the assertion.
+\end{proof}
+
+
+\section{Small vertex-disjoint nets above the threshold}
+
+The weighted theorem gives an upper bound in a range where $t$ grows at least polynomially in $1/\eps$. No upper growth restriction is necessary for this part.
+
+\begin{theorem}\label{upper}
+Fix $d\geq2$, $C\geq1$ and $a>0$, and put $Q=(2\eps)^{-1}$. There exist constants $A,K_1>0$, depending only on $d,C,a$, with the following property for all sufficiently large $Q$. If $t\geq Q^a$ and $\mathcal H$ is an $n$-vertex hypergraph satisfying $\pi_{\mathcal H}^*(k)\leq Ck^d$ and
+\[
+             n\geq A\left(\frac{tQ}{\log\log Q}\right)^d,
+\]
+then $\mathcal H$ admits a vertex-disjoint $\eps$-$t$-net of size at most $K_1 Q\log Q\log t$.
+\end{theorem}
+
+\begin{proof}
+Set $n_0=\lceil A(t Q/\log\log Q)^d\rceil$. It is enough to work on a subset of size $m_0\in[n_0,2n_0]$ on which each original heavy edge retains density at least $3\eps/4$. We first establish the existence of this subset. If $n<2n_0$, take the whole vertex set. Otherwise, draw disjoint uniform $n_0$-subsets $S,T$ of $V$. If an original heavy edge $E$ has
+$|E\cap S|<(3/4)\eps n_0$, choose one such $E$ by a predetermined rule depending only on $S$. Its density in $V\setminus S$ is at least $\eps$. Hypergeometric concentration implies, conditionally on such $S$, that $|E\cap T|\geq(7/8)\eps n_0$ with probability at least $1/2$ for all sufficiently large $Q$, since $\eps n_0\to\infty$.
+
+On the other hand, condition on $S\cup T$, a uniform $2n_0$-subset. By the VC dimension bound, the number of edge traces on this set is $O_D(n_0^D)$ for a fixed $D$. For any trace of cardinality $j$ permitting the two inequalities above, we have $j\geq(7/8)\eps n_0$ and $|E\cap S|<(6/13)j$. Since the random split of $S\cup T$ into equal parts is uniform, the probability of this deviation below half is at most $\exp(-c_1j)$, for an absolute $c_1>0$, by the hypergeometric tail bound. A union bound shows that the probability of any such trace is $o(1)$: indeed $\eps n_0/\log n_0\to\infty$ uniformly for $t\geq Q^a$. Consequently with positive probability $S$ does not underhit any original heavy edge. This proves the claimed reduction.
+
+Consider the distinct traces of original heavy edges on the retained base set. There are at most $O_D(m_0^D)$, and each has size at least $(3/4)\eps m_0$. We greedily pick $t$-element subsets. Each time, mark all traces containing the chosen subset as covered and delete the selected vertices from the available vertex set. At any stage after at most $J=\lceil K_1 Q\log Q\log t\rceil$ selections, at most $Jt$ vertices have been deleted. Uniformly for $t\geq Q^a$ and $d\geq2$,
+\[
+ \frac{Jt}{\eps n_0}
+ =O_{A,d,K_1}\bigl(Q^{2-d}t^{1-d}
+                          (\log\log Q)^d\log Q\log t\bigr)=o(1).
+\]
+In particular, at every such stage the remaining vertex set has size at least $m_0/2$, and each uncovered trace restricted to it has at least $(\eps/2)m_0$ vertices, so it remains heavy relative to the new vertex set at density parameter $\eps/2$. Dual shatter does not increase under restriction.
+
+If uncovered traces remain, take the uniform probability measure on their labels (coincident restricted traces are allowed to carry combined mass). By Theorem~\ref{weighted}, using $\eps/2$ for the current density parameter, there exists a $t$-element subset of available vertices that hits a fraction at least $c_2/(Q\log Q)$ of the uncovered traces. Indeed
+\[
+        \frac{t}{(\eps/2)(m_0/2)^{1/d}}
+             \leq C_d A^{-1/d}\log\log Q.
+\]
+Choose $A$ sufficiently large, so that the hypothesis of Theorem~\ref{weighted} holds and the exponential factor in that theorem is at least $1/\log Q$. This follows also from $\log\log Q=o(\log t)$ in our regime. The logarithm of the initial number of traces is $O_{a,D,d,A}(\log t)$. Therefore, after at most $J$ such steps, with $K_1$ sufficiently large, the number remaining is strictly smaller than one, because at each step it decreases by a factor at most $1-c_2/(Q\log Q)$. The selected subsets lie in the original vertex set, cover all original heavy edges, and are pairwise disjoint by construction.
+\end{proof}
+
+\section{Correlated repetitions below the threshold}
+
+We now construct hypergraphs requiring more members than the near-linear size in Theorem~\ref{upper}. In contrast to the fixed-$t$ construction, the number of copies of an individual affine point can be much larger than $t$. To prevent a small collection of $t$-subsets from witnessing many heavy edges, we repeat each affine hyperplane and introduce rare, negatively correlated deletions among its repetitions. At the same time, a uniform bound on the number of dual traces must be preserved.
+
+\begin{theorem}\label{lower}
+Fix an integer $d\geq2$, a constant $a>0$ and $K\geq1$. For sufficiently large $Q=(2\eps)^{-1}$ and every integer $t$ satisfying
+\[
+           Q^a\leq t\leq \exp((\log Q)^K),
+\]
+there is a constant $c_3>0$ such that, for every integer $n$ in the range
+\[
+ \lceil t/\eps\rceil\leq n\leq
+                 c_3\left(\frac{tQ}{\log\log Q}\right)^d,
+\]
+there exists an $n$-vertex hypergraph $\mathcal H$ with $\pi_{\mathcal H}^*(k)\leq C'k^d$, for some constant $C'$ independent of $Q,t,n$, in which every $\eps$-$t$-net has at least $c_4 Q\log t(\log Q)^2$ members. The constants may depend on $a,K,d$.
+\end{theorem}
+
+We first prove the construction for $\eps=1/(2q)$, where $q$ is a prime power, and then address restriction and rounding. Suppose $q^a\leq t\leq\exp((\log q)^K)$; enlarging the fixed exponents slightly when rounding will cause no difficulty.
+
+\subsection{The construction and common-incidence bound}
+
+Set
+\[
+ h=(\log t)(\log q)^2,\enspace
+ \lambda=2\log h,\enspace
+ \rho=\lambda/t,\enspace R=\rho^{-1},\enspace
+ N=\lfloor R^d\rfloor,\enspace
+ B=\left\lceil\frac{t(\log t)h}{q}\right\rceil,\enspace
+ u=\left\lceil\frac{qB}{h}\right\rceil.
+\]
+Here and below all logarithms are natural. Uniformly in the prescribed growth range, $\lambda\asymp_{a,K}\log\log q$, $R\to\infty$,
+\begin{equation}\label{par}
+  B\rho\leq\frac{\lambda(\log t)h}{q}+\frac{\lambda}{t}=o(1),
+  \qquad h=q^{o(1)},\qquad \log(qB)=O_a(\log t).
+\end{equation}
+The first inequality follows since $(\log t)h\leq(\log q)^{2K+2}$, and the last because $t\geq q^a$ and $B\leq 1+t(\log t)^2(\log q)^2/q$. We also have $u\geq t\log t$ and $qB\geq h t\log t$.
+
+For $s,c\in\F_q$, let
+\[
+       H_{s,c}=\{x\in\F_q^d:x\cdot(1,s,\ldots,s^{d-1})=c\}.
+\]
+There are $q^2$ such hyperplanes for $q\geq d$. Every affine point lies on $q$ of them. Two distinct points lie together in at most $d-1$ of them, because their difference defines a nonzero polynomial in $s$ of degree at most $d-1$. Any $d$ distinct hyperplanes from this family have at most one common point: if two have the same normal index $s$ but different offsets the intersection is empty; otherwise the normals are linearly independent by the Vandermonde determinant.
+
+Take $N$ marked copies of every point. The ambient number of vertices is
+\begin{equation}\label{numvertices}
+                 n_* =q^d N\asymp_{a,K,d}
+                     \left(\frac{qt}{\log\log q}\right)^d.
+\end{equation}
+For each of the $q^2$ hyperplanes, begin with $B$ labeled ranges, each containing all copies of its points. For each vertex $v$ and each hyperplane $H$ containing its original point, choose independently a number $J\in\{0,1,\ldots,B\}$, with probability $\rho$ for each positive value and probability $1-B\rho$ for 0. If $J>0$, delete $v$ from the range labeled $(H,J)$; otherwise delete nothing. In particular, a vertex can lose at most one of the $B$ labels associated with any particular hyperplane. This restriction is important for the shatter bound.
+
+For each one of the $q^2 B$ labels, its range size is binomial with parameters $Nq^{d-1}$ and $1-\rho$, because deletions for different vertices are independent. Chernoff's inequality and \eqref{par} imply that with probability $1-o(1)$ every labeled range has size at least $(2/3)Nq^{d-1}$. Indeed the failure probability per range is at most $\exp(-c_5Nq^{d-1})$, and $\log(q^2B)=O_a(\log t)=o(Nq^{d-1})$. All labeled ranges are then heavy, with a fixed amount of slack.
+
+We next show that with probability $1-o(1)$ every $t$-element subset belongs to fewer than $u$ labels. If it contains copies of two different original points, those points have at most $d-1$ macro-hyperplanes in common, so the common-label count is at most $(d-1)B<u$, by $q/h\to\infty$. Otherwise the subset is supported at a single point. For any prescribed $t$ copies and any prescribed $u$ labels among the $qB$ labels incident to that point, let $k_H$ be the number of prescribed labels with underlying hyperplane $H$. The probability that all chosen vertices retain all prescribed labels is
+\[
+                 \prod_H(1-\rho k_H)^t
+                         \leq\exp(-\rho tu)=\exp(-\lambda u).
+\]
+Here independence is used across vertices and across different underlying hyperplanes, but not across labels of the same hyperplane. If $N<t$, no such same-point subset exists. Otherwise the union bound gives failure probability at most
+\[
+ q^d\binom Nt\binom{qB}u\exp(-\lambda u)
+ \leq
+ \exp\left(d\log q+t\log(eN/t)
+              +u\bigl(\log(e qB/u)-\lambda\bigr)\right).
+\]
+For large $q$, $u\leq qB$, and $\log(eN/t)\leq1+(d-1)\log t$, while $\log(e qB/u)\leq1+\log h$. Since $\lambda=2\log h$ and $u\geq t\log t$, this probability tends to zero uniformly in the parameters.
+
+Once all labeled edges are heavy and all $t$-subsets have the stated witness bound, any $\eps$-$t$-net has cardinality at least
+\begin{equation}\label{lowercount}
+            \frac{q^2 B}{u}=(1-o(1))q h
+                =(1-o(1))q\log t(\log q)^2.
+\end{equation}
+We will preserve both events while proving the shatter bound. Labels that happen to yield identical ranges can be merged at the end: a net still has to witness every heavy labeled range, and each individual net member has fewer than $u$ such witnesses.
+
+\subsection{Uniform control of the dual shatter function}
+
+We first bound the patterns on a selected set of incident labels at a single affine point. Suppose that $r$ incident labels are selected, from $m$ distinct underlying hyperplanes, with multiplicities $w_1,\ldots,w_m\geq1$. Thus $\sum_i w_i=r$. Define
+\[
+ e_j=\sum_{\substack{I\subseteq[m]\\ |I|=j}}\prod_{i\in I}w_i,
+ \qquad e_0=1
+\]
+to be the elementary symmetric sums of the multiplicities. Every copy is characterized by those selected labels deleted from it, with at most one deletion per underlying hyperplane.
+
+Assume $m\geq d$. The number of possible patterns with at most $d$ deletions is at most $\sum_{j=0}^d e_j\leq2^d e_d$. To obtain the inequality, extend each $j$-element group subset to a $d$-element subset. The weight does not decrease, since all multiplicities are at least one, and any $d$-element subset can receive at most $\binom dj$ such extensions. In particular $e_d\geq r/d$.
+
+Let $Z$ be the number of copies with more than $d$ deletions among these selected labels. This is a binomial variable because the copies make independent choices. Each such event requires some $d+1$ selected labels from different underlying hyperplanes to be deleted, which has probability at most $\rho^{d+1}e_{d+1}$ by the union bound. Therefore
+\begin{equation}\label{EZ}
+                          \E Z\leq N\rho^{d+1}e_{d+1}
+                                     \leq e_{d+1}/R .
+\end{equation}
+The number of extra distinct patterns is at most $Z$.
+
+We use the following ratio estimate, which also handles large multiplicities. Write $w_{\max}=\max_i w_i$ and fix an index attaining it. Each monomial in $e_{d+1}$ has a factor other than the fixed index, so after removing one such factor it is counted in the product $(r-w_{\max})e_d$. This proves $e_{d+1}\leq(r-w_{\max})e_d$. Moreover,
+\[
+       e_2=\tfrac12\left(r^2-\sum_i w_i^2\right)
+                   \geq\tfrac12r(r-w_{\max}).
+\]
+By extension of pairs to $d$-element subsets, $e_2\leq\binom d2 e_d$. Together these imply
+\begin{equation}\label{ratio}
+                 \frac{e_{d+1}}{e_d}\leq r-w_{\max}
+                          \leq d(d-1)\frac{e_d}{r}.
+\end{equation}
+We also have $e_{d+1}\leq r e_d$ directly.
+
+For $r<R$, put $z=e_d/r\geq1/d$. If $z\leq\sqrt R$, then \eqref{EZ} and \eqref{ratio} give $\E Z\leq d(d-1)e_d/\sqrt R$. For fixed sufficiently large integer $C_6$, the binomial tail inequality $\Prb(Z\geq k)\leq(e\E Z/k)^k$ (with the zero-mean case understood separately) yields, for large $q$,
+\[
+ \Prb(Z\geq C_6e_d)
+ \leq \left(\frac{e d(d-1)}{C_6\sqrt R}\right)^{C_6e_d}
+ \leq \exp\left(-\frac{C_6 r}{4d}\log R\right).
+\]
+If $z>\sqrt R$ and $r<R$, use $\E Z\leq r e_d/R\leq e_d$ to get, when $C_6\geq e^2$,
+\[
+       \Prb(Z\geq C_6e_d)\leq e^{-C_6e_d}
+                            \leq \exp(-C_6r\sqrt R).
+\]
+For each $r$ there are at most $q^d(qB)^r$ choices of a site and $r$ of its incident labels. Since $\log(qB)=O_a(\log t)$, $\log q\leq a^{-1}\log t$, and $\log R\geq\tfrac12\log t$ for sufficiently large $q$, the first tail bound is summable over all these choices after taking $C_6$ sufficiently large. More precisely, it can be bounded above by $(q^d(qB)^r)^{-1}t^{-3r}$. The second tail bound satisfies the same estimate for all sufficiently large $q$, as $\sqrt R/\log t\to\infty$. Summing over positive integer $r$ shows that with probability $1-o(1)$ the high-deletion contribution is at most $C_6 e_d$ simultaneously for all choices with $m\geq d$, $r<R$.
+
+For $r\geq R$ the estimate is deterministic. By \eqref{par}, $B=o(R)$ and each $w_i\leq B$. The number of ordered $d$-tuples of selected labels from distinct underlying groups is at least
+\[
+               r(r-B)\cdots(r-(d-1)B)\geq r^d/2
+\]
+for sufficiently large $q$: at each selection at most $B$ labels are excluded for each previously chosen group. Therefore $e_d\geq r^d/(2d!)$, and the total number of local patterns is at most $N\leq R^d\leq2d!e_d$. This proves the claimed uniform local bound, of the form $C_7 e_d$, whenever at least $d$ underlying groups are selected.
+
+It remains to pass from local to global patterns. Consider any $k$ distinct labels globally. Group them by their underlying hyperplanes and let $w_H$ be the positive multiplicity of group $H$. For a point $x$, let $S_x$ be the collection of selected underlying hyperplanes that contain $x$. Labels outside those groups are absent from every copy of $x$. Points for which $|S_x|<d$ contribute at most
+\[
+       \sum_{|S|<d}\prod_{H\in S}(1+w_H)
+                \leq 2^{d-1}\sum_{j=0}^{d-1}
+                              e_j\bigl((w_H)_H\bigr)
+                  =O_d(k^{d-1}+1)
+\]
+distinct patterns, regardless of how many points share the same underlying support. Here $1+w_H$ counts the possibilities of retaining all selected labels or deleting one of them in group $H$, and the sum includes the empty support. Points with $|S_x|\geq d$ contribute at most $C_7\sum_x e_d((w_H)_{H\in S_x})$ by the local bound. But
+\[
+            \sum_x e_d((w_H)_{H\in S_x})\leq\binom kd.
+\]
+Indeed, each summand counts a choice of $d$ selected labels with distinct underlying hyperplanes and a point common to those hyperplanes. Such a choice determines at most one point. Thus the global number of patterns is $O_{a,d}(k^d)$ uniformly over all selected labels and all $k$. This bound is preserved when duplicate ranges are merged or when vertices are restricted.
+
+All good events above hold simultaneously with probability $1-o(1)$. Choose one realization. It has the required uniform shatter bound, all ranges have the stated heavy slack, and the lower bound \eqref{lowercount} holds.
+
+\subsection{Restriction and arbitrary density parameter}
+
+For $\eps\leq1/(2q)$, the frozen construction above has each labeled range of size at least $(2/3)Nq^{d-1}\geq(4/3)\eps n_*$. For any $n'$ with $\lceil t/\eps\rceil\leq n'\leq n_*$, draw a uniform subset of $n'$ vertices. The expected size of every range trace is at least $(4/3)\eps n'$. The probability that it is smaller than $\eps n'$ is at most $\exp(-c_8\eps n')$ by hypergeometric concentration, for an absolute $c_8>0$. Since $\eps n'\geq t$ and $\log(q^2B)=O_a(\log t)$, a union bound ensures that all labeled traces are heavy with positive probability. The shatter estimate and the common-label cap are inherited. Thus \eqref{lowercount} remains valid throughout the stated interval of vertex counts.
+
+Now let $Q=(2\eps)^{-1}$ be arbitrary and take $q$ to be the largest power of two not exceeding $Q$. Then $Q/2<q\leq Q$, and $\eps\leq1/(2q)$. For any fixed $a>0,K\geq1$, the original assumptions $Q^a\leq t\leq\exp((\log Q)^K)$ imply, for large $Q$, the relaxed bounds $q^{a/2}\leq t\leq\exp((\log q)^{K+1})$. Apply the same construction with these fixed relaxed exponents. Equations \eqref{numvertices} and \eqref{lowercount} give the required lower scales up to constants, and the previous restriction argument supplies all eligible vertex counts. This proves Theorem~\ref{lower}.
+
+\subsection{A larger obstruction at a smaller vertex scale}
+
+For $t$ below $q$ by a fixed power, a variant gives polynomially larger net sizes. This estimate records a different point on the lower-bound curve and is not needed for the sharp threshold in Theorem~\ref{main}.
+
+\begin{proposition}\label{smaller}
+Fix an integer $d\geq2$ and $0<a\leq b<1$. For sufficiently large prime powers $q$ and $q^a\leq t\leq q^b$, with $\eps=1/(2q)$, there is a hypergraph on
+\[
+      n=q^d\left\lfloor
+                 \left(\frac{t}{(d+6)\log q}\right)^d
+                 \right\rfloor
+          \asymp_d (qt/\log q)^d
+\]
+vertices satisfying a uniform dual shatter bound $O_{a,b,d}(k^d)$, every $\eps$-$t$-net of which has at least $q^2/t$ members.
+\end{proposition}
+
+\begin{proof}
+Use the preceding construction with $B=1$, $\lambda=(d+6)\log q$, $\rho=\lambda/t$, $R=1/\rho$, and the witness cutoff $u=t$. All one-label ranges again remain heavy with probability tending to one. A $t$-subset spanning at least two original points belongs to at most $d-1<t$ labels. For same-point subsets the witness union bound has logarithm at most
+\[
+ d\log q+t\log(eN/t)+t\log(e q/t)-\lambda t.
+\]
+If $N\geq t$, then $\log(eN/t)\leq1+(d-1)\log t\leq1+(d-1)\log q$; also $\log(e q/t)\leq1+\log q$. The displayed bound tends uniformly to $-\infty$. If $N<t$, there are no same-point subsets. Consequently every $t$-subset has fewer than $t$ witnesses. The local and global shatter arguments above use only $B/R=o(1)$, $\log(qB)=O_a(\log t)$ and $\log R\sim\log t$, all valid here. Thus the same simultaneous shatter estimate holds, and labeled counting gives the conclusion.
+\end{proof}
+
+\section{Discussion}
+
+The fixed-$t$ result addresses the power of the threshold in the question of Alon et al. The joint result strengthens it to an iterated-logarithm correction in a range that includes every polynomial growth interval separated from constant $t$, as well as fixed quasipolynomial growth intervals. Both finite affine constructions concern general finite hypergraphs with a uniform dual shatter bound; they do not depend on geometric realization over the real numbers. The upper argument applies to such hypergraphs without a geometric realization assumption.
+
+There remain several natural questions. The lower threshold for growing $t$ below all fixed powers of $Q$, or above the fixed quasipolynomial range, is not determined here. In the latter range the upper argument still works, but the deletion parameters used for the lower bound need not preserve the same threshold scale. Even in the matched range, the exact constants and the optimal number of net members near the threshold are not determined. Finally, the other geometric questions about small tuple nets posed in~\cite{AJKSY}, including the relation between hereditary linear $\eps$-nets and linear $\eps$-$2$-nets, are separate from our worst-case threshold results.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJKSY}
+N.~Alon, B.~Jartoux, C.~Keller, S.~Smorodinsky, and Y.~Yuditsky.
+The $\varepsilon$-$t$-net problem.
+\emph{Discrete Comput. Geom.}, 68 (2022), 618--644.
+\href{https://doi.org/10.1007/s00454-022-00376-x}{doi:10.1007/s00454-022-00376-x}.
+
+\bibitem{BDS}
+A.~Biniaz, J.-L.~De Carufel, A.~Maheshwari, M.~Smid, S.~Smorodinsky, and M.~Stojakovi\'c.
+Polychromatic coloring of tuples in hypergraphs.
+\emph{41st International Symposium on Computational Geometry (SoCG 2025)}, LIPIcs, 332 (2025), Article 19.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2025.19}{doi:10.4230/LIPIcs.SoCG.2025.19}.
+
+\bibitem{BBS}
+A.~Blokhuis, A.~E.~Brouwer, and T.~Sz\H{o}nyi.
+Covering all points except one.
+\emph{J. Algebraic Combin.}, 32 (2010), 59--66.
+\href{https://doi.org/10.1007/s10801-009-0204-1}{doi:10.1007/s10801-009-0204-1}.
+
+\bibitem{Bonnet}
+\'E.~Bonnet, J.~Duron, J.~Sylvester, and V.~Zamaraev.
+Adjacency labeling schemes for small classes.
+\emph{16th Innovations in Theoretical Computer Science Conference (ITCS 2025)}, LIPIcs, 325 (2025), Article 21.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2025.21}{doi:10.4230/LIPIcs.ITCS.2025.21}.
+
+\bibitem{Haussler}
+D.~Haussler.
+Sphere packing numbers for subsets of the Boolean $n$-cube with bounded Vapnik--Chervonenkis dimension.
+\emph{J. Combin. Theory Ser.~A}, 69 (1995), 217--232.
+\href{https://doi.org/10.1016/0097-3165(95)90052-7}{doi:10.1016/0097-3165(95)90052-7}.
+
+\bibitem{HW}
+D.~Haussler and E.~Welzl.
+$\varepsilon$-nets and simplex range queries.
+\emph{Discrete Comput. Geom.}, 2 (1987), 127--151.
+\href{https://doi.org/10.1007/BF02187876}{doi:10.1007/BF02187876}.
+
+\bibitem{KS}
+C.~Keller and S.~Smorodinsky.
+Zarankiewicz's problem via $\varepsilon$-$t$-nets.
+\emph{40th International Symposium on Computational Geometry (SoCG 2024)}, LIPIcs, 293 (2024), 66:1--66:15.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2024.66}{doi:10.4230/LIPIcs.SoCG.2024.66}.
+
+\bibitem{Matousek}
+J.~Matou\v{s}ek.
+\emph{Geometric Discrepancy: An Illustrated Guide}.
+Algorithms and Combinatorics, vol.~18. Springer, 1999.
+
+\bibitem{MR}
+N.~H.~Mustafa and S.~Ray.
+$\varepsilon$-Mnets: Hitting geometric set systems with subsets.
+\emph{Discrete Comput. Geom.}, 57 (2017), 625--640.
+\href{https://doi.org/10.1007/s00454-016-9845-8}{doi:10.1007/s00454-016-9845-8}.
+
+\bibitem{Welzl}
+E.~Welzl.
+Partition trees for triangle counting and other range searching problems.
+\emph{Proceedings of the Fourth Annual Symposium on Computational Geometry}, ACM, 1988, 23--33.
+\href{https://doi.org/10.1145/73393.73397}{doi:10.1145/73393.73397}.
+
+\end{thebibliography}
+\end{document}
