@@ -1,0 +1,20 @@
+# A canonical Ramsey theorem for affine circuits
+
+Alexander Tolmachev · 31 December 2026 · v2 (first published 27 December 2026).
+
+**Statement.** An affine circuit whose unique dependence is algebraic up to a common factor is canonically Ramsey: in a finite dimension depending on the circuit, every coloring has a congruent monochromatic or rainbow copy. The Euclidean realization may have arbitrary real distances. Separately, a translation-invariant scalar equation with nonzero coefficients over a characteristic-zero field forces such a color pattern for any prescribed right-hand side. Repeated scalar variables are allowed; geometric copies of distinct sites retain all their distances. The theorem does not treat arbitrary transcendental affine types or sets with several independent affine relations.
+
+**Proof and data.** The proof is in `paper.tex`. It marks equality classes, identifies the exact compact-group average on one linear equation, uses Kneser’s connected inverse theorem, and transfers the scalar conclusion by a synchronized product of spherical witnesses. No external data set, solver, script, or finite experiment is required for the theorem. Section 6 classifies a single independent vertex over a nonspherical circuit and gives both sides of the oblique-parallelogram example. Sections 7–8 give a uniform weighted-sum growth and inverse theorem, the exact palette threshold in a varying-list range, the asymptotic threshold for rare large weights, and the leading saturation density for repeated sums plus one dilate over prime cyclic groups. The latter is not an exact fixed-number-of-summands result or a solution of the two-summand problem. All these proofs are analytic.
+
+**Run the exact illustrations.** Use `python3 verify_example.py` from this directory. The script uses Python’s standard library. It checks full affine rank and minimal dependence of the configuration consisting of the origin, the coordinate unit vectors, and the all-twos vector in dimensions one through seven. It verifies the squared-norm defect of the five-site pyramid in the paper, its unique relation with a zero coefficient, and invariance under three translations. Finally it enumerates all positive arc partitions of a 12-unit circle grid into four or six intervals and checks, by signed centers and integer arithmetic, that the omitted endpoints cannot all agree. There are exactly 165 and 462 such ordered partitions with a cut at zero. These are illustrations, not finite surrogates for the general proofs.
+
+**PDF and HTML.** The ready PDF and native MathML reader are included in the edition payload; the reader is at https://opencombgeo.github.io/reading/canonical-affine-circuits-v2/. The first edition remains at https://opencombgeo.github.io/reading/canonical-affine-circuits/. `opencombgeo-journal.sty` is the article style. `figure-1.pdf` and `figure-1.png` depict the same orthogonal-double construction in a parallelogram; regenerate them with `python3 make_figure.py` (Matplotlib). For a cache-only installation, run sh compile.sh with XDG_CACHE_HOME pointing to a writable populated Tectonic cache and TECTONIC_BUNDLE pointing to its populated bundle. In a standard TeX Live installation with Latin Modern, AMS, graphicx, geometry, hyperref and microtype, run `pdflatex -no-shell-escape paper.tex` twice. With Pandoc and Python lxml installed, run `python3 build_reader.py` to generate the reader and citation from that source and auxiliary file. The reader uses the site's shared fonts and navigation.
+
+For HTML regeneration in a disposable copy of the version-specific source folder (with the original project folder beside it), copy the active card before running the reader generator:
+
+    cp ../canonical-affine-circuits/card.json .
+    python3 -B build_reader.py
+
+## Online edition
+
+[PDF (v2)](../../preprints/canonical-affine-circuits-v2.pdf) · [HTML (v2)](../../reading/canonical-affine-circuits-v2/index.html) · [Notes (v2)](../../notes/canonical-affine-circuits/index.html)
