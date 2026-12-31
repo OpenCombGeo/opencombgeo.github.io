@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\st}{\operatorname{st}}
+\title{Deciding the Erd\H{o}s--Szekeres property for semialgebraic predicates in arbitrary dimension}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Given a finite family of semialgebraic predicates on ordered tuples of points, we decide whether every sufficiently long sequence has a subsequence of prescribed length on which one predicate holds everywhere, for every prescribed length. This answers Question 2 of Bukh and Matou\v{s}ek. The dimension and arities are part of the input. We decide the equivalent obstruction problem by lifting the points to monomial vectors and separating coordinate ratios as in P\'{o}r's subsequence theorem. The signs of the resulting multilinear forms are governed by strict comparisons of individual terms. To recover points in the monomial image with one common change of coordinates, we use two applications of real quantifier elimination with multiplicative error bounds and a decision procedure for systems of linear constraints repeated over ordered tuples. For a polynomial family with fixed external parameters, the parameter set admitting arbitrarily long finite witnesses to the obstruction is effectively semialgebraic.
+\end{abstract}
+
+\section{Introduction}
+
+The monotone subsequence theorem can be phrased as a choice between two predicates on pairs of real numbers: on a long subsequence, either every earlier term is smaller than every later one, or every earlier term is at least as large as every later one. In the plane the signs of oriented areas of triples give a geometric example: on points in general position, a constant sign on increasing triples yields points in convex position. Bukh and Matou\v{s}ek \cite{BM} asked whether there is an algorithm recognizing when an arbitrary finite family of geometric predicates guarantees a subsequence of this kind.
+
+\begin{definition}\label{defES}
+A $k$-ary predicate on $\R^d$ holds \emph{everywhere} on $x_1,\ldots,x_n$ if it holds on $(x_{i_1},\ldots,x_{i_k})$ for all $1\le i_1<\cdots<i_k\le n$. A family $\Phi$ is \emph{Erd\H{o}s--Szekeres} if for every positive integer $n$ there exists $N$ such that every sequence of $N$ points in $\R^d$ has a subsequence of length $n$ on which some member of $\Phi$ holds everywhere.
+\end{definition}
+
+This is Definition 1.3 of \cite{BM}. The order is that of the indices, not a geometric order; no permutation invariance is required. Repetitions are allowed. The predicates are Boolean combinations of sign tests on polynomials in the coordinates of the arguments. We allow rational coefficients, or real algebraic coefficients specified by defining polynomials and isolating intervals. Dimension and arities are positive integers and the arities need not agree.
+
+\begin{theorem}\label{main}
+There is an algorithm deciding whether a given finite family of semialgebraic predicates on $\R^d$ is Erd\H{o}s--Szekeres. There is no restriction on the input dimension, arities or degrees.
+\end{theorem}
+
+This answers Question 2 on p.~4 of \cite{BM}, where Theorem 1.7 provides an algorithm for $d=1$. Theorem 1.8 there gives effective compactness for sequences satisfying conjunctions of polynomial equations. Theorem 1.9 treats semialgebraic predicates on Cartesian products of large point sets, with a separate set for each argument. Neither of these higher-dimensional statements treats inequalities on all increasing tuples from a single sequence.
+
+We prove the following version first. Saying that a list of predicates holds everywhere means that each member does so, not just that each has a constant truth value.
+
+\begin{theorem}\label{unbounded}
+Given a finite list $\Psi$ of semialgebraic predicates on $\R^d$, it is decidable whether for every positive integer $n$ there exist $x_1,\ldots,x_n\in\R^d$ on which $\Psi$ holds everywhere.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{main} from Theorem~\ref{unbounded}]
+The empty family is not Erd\H{o}s--Szekeres. Otherwise let $K$ be the largest arity and take the list $\Psi$ of negations of the members of $\Phi$. Arbitrarily long sequences satisfying $\Psi$ everywhere refute the property at $n=K$: every member of $\Phi$ has at least one tuple to test and fails on all of them.
+
+Conversely, suppose no sequence of length $m$ satisfies $\Psi$ everywhere. Given $n$, use finite Ramsey \cite{Ramsey} successively, coloring the subsets of indices of each predicate's own arity by its truth value in increasing order. From any sufficiently long sequence we obtain a subsequence of length $\max\{m,n,K\}$ on which each predicate is constant. They cannot all be false, so any $n$ terms of this subsequence suffice.
+\end{proof}
+
+Nullary tests, if allowed, can be evaluated first: a true one suffices in Definition~\ref{defES}, a false one prevents simultaneous satisfaction in Theorem~\ref{unbounded}, and the other cases can be deleted. An empty list in Theorem~\ref{unbounded} always succeeds. For the variant restricted to distinct points, impose the additional pair predicate $x_i\ne x_j$ on the witnesses of Theorem~\ref{unbounded}, including the obstruction sequences in the deduction.
+
+By heredity under taking subsequences, arbitrarily long finite witnesses suffice in Theorem~\ref{unbounded}. A single infinite real witness is a different matter. In the example of Bukh and Matou\v{s}ek \cite[p.~6]{BM}, each earlier and later pair $x,y$ must satisfy
+\[
+ x>0,\qquad x+1\le y\le 2x .
+\]
+The integers from $n$ to $2n$ work. An infinite sequence would grow without bound but would be bounded above by twice its first term. In particular, testing each given length by real quantifier elimination \cite{Tarski} leaves a termination problem when no finite obstruction exists.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figure-1.pdf}
+\caption{The sequence $6,7,\ldots,12$ in the example of Bukh and Matou\v{s}ek \cite[p.~6]{BM}. Left: all $21$ ordered pairs lie in the shaded region. Right: each row gives the interval of later terms allowed by its earlier term. The first row imposes the dashed upper bound $12$, while the last requires at least $13$.}
+\label{fig:pairs}
+\end{figure}
+
+\subsection{Method and antecedents}
+
+Rosenthal's thesis \cite{Ros} studies order indiscernibles: increasing tuples of the same length agree on every formula in the language under consideration. The definition and Proposition 1.1 on pp.~2--3 concern individual elements, with polynomial sign tests in the real closed field case. Theorem 2.1 on p.~7 distinguishes rapid growth and two asymmetric gap patterns for positive increasing indiscernibles in divisible ordered abelian groups. Chapter 3, beginning on p.~28, treats real closed fields. The scalar extraction used below is in this tradition. Bukh and Matou\v{s}ek \cite[Sections 2--6]{BM} use fast growth, dominant monomials and feasibility of finitely described types in their one-dimensional argument.
+
+The geometric input is P\'{o}r's theorem \cite[Definition 1.2 and Theorem 1.3]{Por} on separating the ratios of coordinates of vectors by an invertible linear transformation. P\'{o}r also uses dominant monomials in particular determinants arising in Tverberg partitions \cite[Sections 6--7]{Por}. We apply coordinate separation not in the original space but to a vector of monomials in each point. Every polynomial test then becomes multilinear, with exactly one factor in every argument. On suitably thinned sequences, varying just one index rules out comparable magnitudes for distinct surviving terms.
+
+Two issues remain even after identifying the dominant terms. First, their comparisons give linear constraints on orders of magnitude, with shared unknowns and individual unknowns at each index. They must be feasible for every length. We solve this linear problem by centering finitely many scalar projections and then reconciling their centers and directions in the original vector space. Second, arbitrary vectors satisfying the comparisons need not be transformed monomial vectors. We require exact membership in that image inside coordinate boxes, and then exact joint realizability of the coefficients inside a second box. Only the box boundaries are perturbed, never the required polynomial incidences. This gives a finite test even in the presence of equalities.
+
+\section{Comparing magnitudes along finite witnesses}\label{scales}
+
+We use an ordered field extension for the necessity of our tests only. Fix a nonprincipal ultrafilter on the positive integers and let $E$ be the corresponding ultrapower of $\R$. Thus two sequences represent the same element if they agree on a set belonging to the ultrafilter; order is defined in the same way, and arithmetic is componentwise. Such an ultrafilter extends the cofinite filter, for instance by the maximal filter principle. A finite partition has exactly one part in the ultrafilter. First-order assertions about representatives hold in $E$ exactly when they hold on a set in the ultrafilter: the Boolean steps follow from the filter properties and the existential step by choosing witnesses componentwise wherever available. In particular we may use real quantifier elimination identities in $E$.
+
+A bounded element has absolute value at most a real constant. An infinitesimal has absolute value smaller than every positive real constant. Every bounded element has a unique real standard part, denoted by $\st$, differing from it by an infinitesimal: take the supremum of its real lower bounds. Standard part respects sums and products of bounded elements.
+
+\begin{definition}\label{defscale}
+For $a,b>0$ in $E$, write $[a]=[b]$ if both $a/b$ and $b/a$ are bounded, and $[a]<[b]$ if $a/b$ is infinitesimal. We call $[a]$ the \emph{scale} of $a$. For a signed quantity we compare its absolute magnitude, treating zero separately.
+\end{definition}
+
+The scales form a totally ordered additive $\Q$-vector space with $[ab]=[a]+[b]$. Indeed the factors bounded above and away from zero form a convex subgroup of the positive multiplicative group, and positive rational powers give scalar multiplication. Every positive real has scale zero. A finite sum with just one nonzero term of largest magnitude scale has the sign of that term, as is seen by dividing by its magnitude.
+
+\begin{lemma}\label{transfer}
+If a finite system of homogeneous rational linear equalities and strict inequalities has a solution in the space of scales, it has an integer solution.
+\end{lemma}
+\begin{proof}
+Eliminate equalities by rational Gaussian elimination. To eliminate a variable from strict inequalities, require each lower bound to be strictly below each upper bound and retain the constraints not involving the variable. These necessary conditions hold in the given ordered space. Iterating leaves only comparisons of zeros, hence conditions true also over $\Q$. Back substitution over $\Q$ works by choosing a rational strictly between the finite sets of bounds, or beyond all bounds on one side if the other is empty. Clear a common positive denominator.
+\end{proof}
+
+\subsection{Uniform comparisons by thinning}
+
+Here and below, thinning a list means passing to a subsequence without changing any parameters already fixed for the list. We detail how to obtain the uniformity needed for standard parts. For each integer $T>2$ we may start with arbitrarily long finite witnesses. We use finitely many successive Ramsey extractions with finite palettes for this $T$, leaving at least $T$ indices at the end. The palette sizes are bounded in terms of $T$ and the fixed input, not the starting length or the numerical parameters. Thus starting lengths can be chosen by working backwards through the extractions.
+
+For a fixed finite collection of quantities attached to increasing tuples of a given arity, record their signs, including zeros. For each needed ratio $r$ of positive magnitudes on that tuple, also record the interval of a partition of $[0,1]$ of mesh at most $1/T$ containing
+\[
+ \frac{r}{1+r}.
+\]
+Use any fixed boundary convention. Make this color constant on tuples by Ramsey, doing so for each required arity. Take the ultrapower over $T$ of the resulting lists, reading the positions indexed by the ordinary positive integers: for each fixed position fill in arbitrary entries when the list is too short. Every fixed finite tuple of positions is present eventually. Choices among finitely many discrete possibilities, such as a common support, are made on a set in the ultrafilter.
+
+For any two tuples of the same pattern, the compactified ratios differ by at most $1/T$ in the finite lists once both tuples are present. Their standard parts in $E$ therefore agree. Values $0$ and $1$ of this standard part mean respectively that $r$ or its inverse is infinitesimal. Interior values give equal scales and determine the positive real standard part of $r$. Consequently both scale comparisons and the standard parts of ratios at equal scales are uniform. No intersection of countably many sets in the ultrafilter is needed: the argument is for each fixed pair of tuples. The resulting infinite sequence is in $E$, not necessarily in $\R$.
+
+\section{Linear constraints repeated on ordered tuples}\label{linear}
+
+\begin{definition}\label{linform}
+A \emph{linear scheme} has a shared vector $p$ and a vector $u_i$ at each index, of fixed finite dimensions. Its $J$ constraints have the form
+\[
+ A_j(p)+\sum_{\ell=1}^{k_j} L_{j\ell}(u_{i_\ell})\ \bowtie_j\ 0,
+ \qquad i_1<\cdots<i_{k_j},\qquad \bowtie_j\ \in\{=,>\},
+\]
+where all forms are homogeneous rational linear forms. At length $n$ each constraint is imposed for every such tuple from $\{1,\ldots,n\}$. An empty tuple imposes a constraint just on $p$. The scheme is \emph{feasible at all lengths} if for each $n$ it has a real solution; the shared vector too may depend on $n$.
+\end{definition}
+
+All contributions from a given slot of one constraint are combined into its single form $L_{j\ell}$. Write $L_s$ for the list of these slot forms, indexed by occurrences $s=(j,\ell)$, and $S$ for its size.
+
+\begin{lemma}\label{linlemma}
+Feasibility at all lengths of a linear scheme is decidable by finitely many rational linear feasibility tests.
+\end{lemma}
+
+\begin{proof}
+\emph{The test.}
+Choose at most $J$ constant labels $h$ and at most $S$ moving labels $r$; either list can be empty. At length $n$ the symbols to be ordered are the constant labels and the pairs $(i,r)$ for $1\le i\le n$. Choose a strict total order by a table giving the comparisons of constants, those involving a single index, and those involving two indices in increasing order. The table depends only on the labels and the relative order of indices. Require that it give a strict total order on up to three indices, consistently under restrictions. This is sufficient at all lengths since any comparison uses at most two indices and a transitivity check uses at most three. In particular each moving label increases or decreases strictly with the index.
+
+Assign real vectors $(p_h,w_h)$ to the constants and $d_r$ to the moving labels, of the dimensions of $(p,u_i)$ and $u_i$, respectively. With $e$ the increasing integer rank in the chosen order, consider
+\[
+ p=\sum_h p_h t^{e(h)},\qquad
+ u_i=\sum_h w_h t^{e(h)}+\sum_r d_r t^{e(i,r)} .
+\]
+For each constraint substitute these expressions on one tuple of its full arity, using the table. Combine contributions to the same power. For an equality require every coefficient to vanish; for a strict inequality choose the highest nonzero coefficient, require it to be positive and all higher coefficients to vanish. These are rational linear feasibility tests after finitely many choices. They use just the order, not the actual ranks. For example, the coefficient at $h$ is $A_j(p_h)+\sum_\ell L_{j\ell}(w_h)$ and that at $(i_\ell,r)$ is $L_{j\ell}(d_r)$; symbols for positions outside the tuple contribute zero. Thus every tuple at any length has the prescribed coefficient pattern. For fixed length sufficiently large $t>0$ works simultaneously on all tuples, proving sufficiency.
+
+\emph{Scalar extraction.}
+For necessity assume feasibility at all lengths. We first recall the centered scalar extraction of Rosenthal in its finite form (see also \cite[Section 3]{Por}). For any fixed $T>2$, on a sufficiently long real list one can retain any prescribed number of entries which, after subtracting a common center, are either all zero or of one strict sign with successive absolute magnitudes increasing by factors greater than $T$ or decreasing by such factors.
+
+Indeed, thin by pair comparisons to constancy or strict monotonicity, negating if necessary to consider an increasing list. For triples $x<y<z$ color the ratio $(z-y)/(y-x)$ according as it is above $T$, below $1/T$ or in between, endpoints included in the middle range. On a homogeneous list in the middle range, if the first gap is $g$, the span after the second point is at most $Tg$ by the triple using the first two points and the last. Each gap from the second point onwards is at least $g/T$ by using the first point and the two ends of the gap. This bounds the length. In the first range center at the first entry and drop it; in the second center at the last and drop it. Triples containing the chosen endpoint give the stated ratios.
+
+Apply this extraction successively to $L_s(u_i)$, keeping the centers already chosen. Write
+\[
+ L_s(u_i)=a_s+\delta_{is},\qquad
+ B_j=A_j(p)+\sum_{\ell=1}^{k_j}a_{j\ell}.
+\]
+Use the thinning of Section~\ref{scales} on singletons and pairs for all signs and magnitude ratios among the displayed deviations at the indicated indices and the $B_j$. Pass to $E$ as there. Each row $s$ either has zero deviations or has deviations of one strict sign whose magnitude scales strictly increase or strictly decrease with the index.
+
+\emph{Separation of summands.}
+Group the nonzero deviations at one index by equal scale. The groups and their order are the same at all indices. Rows in one group have the same direction of growth, since opposite directions would make their magnitude ratio change by an unbounded factor between two indices. A deviation cannot have the scale of a nonzero $B_j$: by uniformity it would have that scale at every index. Nor can nonzero deviations at different indices have equal scale. Such a tie would hold for every increasing pair with the same two row labels; compare the pairs $(1,3)$ and $(2,3)$. Therefore in
+\[
+ B_j+\sum_{\ell=1}^{k_j}\delta_{i_\ell,j\ell}
+\]
+all nonzero summands have distinct scales. Each equality forces every summand to be zero, and each strict inequality has a positive largest-scale summand.
+
+\emph{One center for the vector.}
+The centers $a_s$ were taken independently. To replace them, select a basis of the span of the row forms greedily, considering first the rows with zero deviations and then the groups in increasing order of scale. Solve $L_b(w)=a_b$ over $E$ on the selected rows $b$, possible by independence. Every unselected $L_s$ is a real linear combination $\sum_b\lambda_b L_b$ of selected rows considered before it. For every position $j'$,
+\[
+ L_s(w)-a_s=\delta_{j's}-\sum_b\lambda_b\delta_{j'b}.
+\]
+For rows with zero deviations every term on the right is zero, so these rows are centered exactly. For a nonzero deviation at $i\ge2$, take $j'=i-1$ if its magnitude grows and $j'=i+1$ otherwise. All terms on the right are bounded by real multiples of $|\delta_{j's}|$, infinitesimal relative to $|\delta_{is}|$. Thus the error is negligible relative to the deviation at every retained position, simultaneously with the same $w$. Discard the first position.
+
+Replace $B_j$ by
+\[
+ B'_j=A_j(p)+\sum_{\ell=1}^{k_j}L_{j\ell}(w)
+\]
+and $\delta_{is}$ by $L_s(u_i-w)$. The latter keep their signs and scales or remain exactly zero. On any tuple with nonzero deviations the change in the constant is infinitesimal relative to the largest deviation magnitude there. Hence a previously dominant constant remains dominant with its sign, and a previously dominant deviation still dominates. If there are no nonzero deviations the constant is unchanged.
+
+Each nonzero $B'_j$ can tie a particular moving group at most once. Delete the finitely many such positions and pass to an infinite subsequence on which the comparisons with these constants are uniform, by the finite number of comparison patterns. All comparisons between moving groups already have the required uniformity. Take one constant label per distinct magnitude scale among the nonzero $B'_j$, and one moving label per group. These labels give the strict order table in the test.
+
+\emph{Real directions.}
+For each moving group $r$, fix a retained index $i$ and divide the vector of row values $L_s(u_i-w)$ by the absolute value of one row in that group. Restrict to rows in $r$, all lower groups and the zero-deviation rows. The restricted vector is bounded; its standard part has the desired strict signs on $r$ and zeros elsewhere on the restriction. It belongs to the image of the corresponding restricted real linear map: every real linear relation annihilating the image holds before taking standard parts, hence afterwards. Thus it lifts to a real vector $d_r$. We need no boundedness on omitted rows.
+
+Apply the same argument to the map
+\[
+ (p,w)\longmapsto
+ \left(A_j(p)+\sum_{\ell=1}^{k_j}L_{j\ell}(w)\right)_{j=1}^J
+\]
+at the given $(p,w)$, now using each constant group and all lower and zero rows. This gives $(p_h,w_h)$ for each constant label. In the proposed expansion every nonzero summand, constant or moving, has the prescribed sign at its own label and vanishes at all higher labels of its kind. Zero summands vanish at every label. Consequently the highest nonzero contribution in a strict inequality is precisely the one identified above, with no tie, and all coefficients of equalities vanish. This supplies one of the finite choices in the test and proves necessity.
+\end{proof}
+
+The ranks in this proof only construct solutions to linear constraints. When the variables of a scheme themselves represent exponents below, we use ordinary integer solutions at each finite length, obtained by rational feasibility and clearing denominators. No additive relations between the ranks in the proof are required.
+
+\section{Separating terms in polynomial tests}\label{geometry}
+
+\subsection{Coordinate ratios}
+
+We give a proof of the form of P\'{o}r's subsequence theorem needed here. In dimension $r>1$ and general position, meaning that every $r$ vectors are independent, the assertion about positive coordinates and their ratios is exactly the pseudo-geometric conclusion of \cite[Definition 1.2 and Theorem 1.3]{Por}, after ordering the coordinates. P\'{o}r obtains even a lower triangular transformation before reordering. We include the reduction to the actual span, since dependencies in that span will account for exact zeros.
+
+\begin{lemma}\label{por}
+Fix $D\ge1$, $T>2$ and $n\ge1$. From any sufficiently long sequence of nonzero vectors in $\R^D$ one can select $n$ vectors and an invertible linear map $M$ such that their images $z_i$ have the following form for some $1\le r\le D$. The first $r$ coordinates are positive, the remaining coordinates are zero, and
+\[
+ \frac{z_{j,b}}{z_{j,a}}>T\,\frac{z_{i,b}}{z_{i,a}}
+ \qquad (i<j,\ 1\le a<b\le r).
+\]
+\end{lemma}
+
+\begin{proof}
+Thin by signs of all coordinate minors on increasing tuples of sizes up to $D$. On the resulting long list let $r$ be the dimension of its span. Some fixed projection to $r$ coordinates has a nonzero determinant of constant sign on every increasing $r$-tuple: choose a nonzero minor witnessing the rank and use homogeneity. This projection identifies the span with $\R^r$. Write $\det$ for its determinant on $r$ columns. If $r=1$, choose the sign of the projected coordinate to be positive. In every case, extend the $r$ independent forms on the span linearly to the ambient space and adjoin a basis of the annihilator of the span. The resulting map is invertible.
+
+Suppose $r\ge2$. For each $j=0,\ldots,r-2$ take an increasing $(r+2)$-tuple consisting of $j$ initial vectors, then $a,b,c,e$, then $r-2-j$ final vectors. Let $D_j(u,v)$ be the determinant on the initial vectors, $u,v$, and the final vectors in that order. On fixing the outer vectors this is a nonzero multiple of a two-dimensional determinant in the quotient by their span. Color by whether
+\[
+ R_j=\frac{D_j(a,b)D_j(c,e)}{D_j(a,c)D_j(b,e)}
+\]
+is below $1/T$ or not. All the displayed determinants have one strict sign. The identity
+\[
+ D_j(a,c)D_j(b,e)=D_j(a,b)D_j(c,e)+D_j(a,e)D_j(b,c)
+\]
+also gives $0<R_j<1$. Thin simultaneously for these colors before choosing any permanent outer vectors.
+
+The color $R_j\ge1/T$ is impossible on a sufficiently long homogeneous sequence. Indeed, fix the required outer vectors at the two ends and consider the remaining middle vectors in the two-dimensional quotient. Use the first and last of these as a basis. Every interior vector has two strictly positive coefficients in this basis, by the pair determinant signs. Rescaling each by a positive factor does not affect $R_j$. Thus the endpoints have projective coordinates $0,\infty$ and the interior vectors have representatives $(1,x)$ with $x>0$ strictly increasing. For three interior coordinates $x<y<z$, the quadruples $(x,y,z,\infty)$ and $(0,x,y,z)$ would give
+\[
+ \frac{y-x}{z-x}\ge\frac1T,\qquad
+ \frac{x(z-y)}{y(z-x)}\ge\frac1T .
+\]
+In particular both gaps are at least $(z-x)/T$. Extend any consecutive interior pair to a triple by the extreme interior coordinate giving the larger span. For at least three interior points this span is at least half the total interior span. Summing over consecutive gaps now bounds their number by $2T$. This excludes that color for each $j$.
+
+Reserve $r-1$ left and $r-1$ right vectors as anchors, leaving at least $n$ positions between them. For $0\le j\le r-1$ put
+\[
+ f_j(u)=\pm\det(\text{first }j\text{ left anchors},u,
+                    \text{last }r-1-j\text{ right anchors}),
+\]
+with sign giving positivity in the middle. For middle vectors $b,c$ in order, the ratio of $(f_{j+1}/f_j)(b)$ to $(f_{j+1}/f_j)(c)$ is $R_j$, where $a$ and $e$ are the extra left and right anchors, respectively. It is below $1/T$. Products give the assertion for all pairs of coordinates. Finally, evaluate the forms on the ordered left anchors followed by one middle vector. Row $j$ vanishes on the first $j$ columns and not on the next, so the resulting matrix is triangular with nonzero diagonal. This proves independence and completes the construction.
+\end{proof}
+
+\subsection{Lifting each argument}
+
+Let $m\ge0$ be an integer bounding the total degrees of all test polynomials, and let $U(x)\in\R^D$ list all monomials in the coordinates of $x$ of degree at most $m$, including $1$. Write each test $P$ of arity $k$ as a multilinear form in the $k$ vectors $U(x_1),\ldots,U(x_k)$. An argument absent from a monomial uses the constant coordinate $1$ in that term. Substitute $U(x)=M^{-1}z$ in every slot and collect equal products. On setting coordinates beyond $r$ to zero this gives
+\[
+ P(x_1,\ldots,x_k)=
+ \sum_{A\in\{1,\ldots,r\}^k} C_{P,A}(M)
+       \prod_{\ell=1}^k z_{\ell,a_\ell},
+ \qquad A=(a_1,\ldots,a_k),\qquad z_\ell=MU(x_\ell).
+\]
+The coefficients are rational functions regular on invertible matrices in the sense that their denominators are powers of the nonzero determinant. Their signs and graphs are semialgebraic; denominators in sign tests can be cleared by multiplying by positive even powers. The first $r$ coordinates will be called \emph{active}.
+
+\begin{lemma}\label{strict}
+Suppose $\Psi$ has witnesses of arbitrarily large finite length. In $E$ there are a single invertible $M$, an $r$ and a sequence of witnesses with $z_i=MU(x_i)$ positive on the active coordinates and zero elsewhere, with the following property. For each test $P$ with at least one nonzero active coefficient, the magnitudes of its nonzero terms have pairwise distinct scales in the same order on every increasing tuple. In making this extraction we may impose the uniform comparisons of Section~\ref{scales} also on any fixed finite list of positive singleton quantities computed from $M,z_i$ after the transformation.
+\end{lemma}
+
+\begin{proof}
+For each $T$ apply Lemma~\ref{por} to the lifted sequence, retaining sufficiently many terms for the subsequent thinnings. Fix the transformation for this list. Apply Section~\ref{scales} on increasing tuples of each test's full arity to all ratios of magnitudes of its nonzero terms, and on singletons as specified. The possible ranks and coefficient sign patterns are finite, so the extraction lengths can allow for every case. In the ultrapower, for each pair of distinct active coordinates their ratio at different positions has different scales by Lemma~\ref{por} and $T$ tending to infinity.
+
+If two nonzero terms indexed by distinct $A,A'$ were of equal scale, they would be so on every increasing $k$-tuple. Choose a slot $\ell$ at which they differ. From $k+1$ ordered positions form two tuples by omitting position $\ell$ in one and position $\ell+1$ in the other. The two tuples differ just at slot $\ell$. Dividing the two term ratios cancels the coefficients and every other slot. Equal scales would force the ratio of coordinates $a_\ell,a'_\ell$ to have the same scale at the two positions, a contradiction. This works also for $k=1$.
+\end{proof}
+
+Thus a nonempty active support has a unique largest-scale term and the sign of the test polynomial is the sign of its coefficient. An empty active support gives exact vanishing on the product of active coordinate subspaces in transformed coordinates. This is not global vanishing of the original polynomial. In particular this argument has not perturbed any point out of a singular set or presumed that any prescribed incidence is strict.
+
+\section{Encoding a common change of coordinates}\label{boxes}
+
+The next constructions are effective over the reals. We describe them before giving the finite test. Choose $1\le r\le D$. For an invertible $M$ and a positive vector $v\in\R^r$ form the condition
+\[
+ F(M,v):\quad \exists x\in\R^d\quad
+ \begin{cases}
+ v_a<(MU(x))_a<2v_a & (1\le a\le r),\\
+ (MU(x))_a=0 & (r<a\le D).
+ \end{cases}
+\]
+This notation requires all indicated conditions simultaneously. Eliminate $x$ by real quantifier elimination. In each resulting polynomial test collect identical monomials in $v$, writing the polynomial as $\sum_\alpha f_\alpha(M)v^\alpha$, where $v^\alpha=\prod_a v_a^{\alpha_a}$. The coefficients here are polynomials in the entries of $M$.
+
+Split into finitely many cases according to the signs, zeros included, of all these coefficients and all $C_{P,A}(M)$. Within one case use a positive variable $c_h$ for the magnitude of each nonzero coefficient occurrence of either kind, retaining its specified sign. Let $H$ be the number of these variables. Let $Y\subseteq\R_{>0}^H$ consist of their possible vectors for a \emph{single} invertible matrix in this case. This set is effectively semialgebraic by projection. Even repeated copies of one coefficient are constrained jointly in $Y$. If $H=0$ the empty vector is allowed only if a matrix exists.
+
+In this case denote the quantifier-free description of $F$ after the replacements by $F_*(c,v)$. Its tests have polynomials of the form
+\[
+ Q(c,v)=\sum_{\alpha\in I_Q}\sigma_{Q,\alpha}\,c_{h(Q,\alpha)}v^\alpha,
+ \qquad \sigma_{Q,\alpha}\in\{-1,1\}.
+\]
+Thus $F$ is determined by $c,v$ for any matrix realizing $c$. The transformed tuple polynomials still depend on $c$ and the \emph{actual} coordinates $z_i$, not merely on $v_i$. We will impose strict comparisons that make their signs independent of the choices within the boxes.
+
+To encode $Y$ introduce a real variable $\varepsilon>0$ and positive $w\in\R^H$. Form
+\[
+ G(\varepsilon,w):\quad
+ \exists c\in Y\quad w_h<c_h<(1+\varepsilon)w_h
+                         \quad(1\le h\le H).
+\]
+Eliminate $c$, keeping $\varepsilon,w$ free. Collect equal monomials in $w$ in each resulting test and split further according to the signs and zeros of its coefficient polynomials in $\varepsilon$. The sign conditions defining this further case must be satisfied by the eventual $\varepsilon$. The tests remaining after deletion of zero coefficients have the form
+\[
+ R(\varepsilon,w)=\sum_{\beta\in I_R}g_{R,\beta}(\varepsilon)w^\beta .
+\]
+These two eliminations introduce no constraints on the number of positions. The first checks one point for given shared data; the second checks those data just once for an entire list.
+
+\section{The finite test}\label{certificate}
+
+For fixed cases as above, make the following finite choices. In a polynomial with empty support use sign zero throughout.
+\begin{itemize}
+\item For every tuple test $P$ with nonempty active support choose one index $A$ in that support. Use its coefficient sign as the sign of $P$. Require the resulting signs to make each predicate in $\Psi$ true.
+\item In every nonempty $Q$ and $R$ choose a nonempty subset of its support, denoted by $I_Q^*$ and $I_R^*$ respectively, and a strict sign for the polynomial. Require these signs, together with the zero signs, to make the Boolean formulas $F_*$ and $G$ true.
+\end{itemize}
+Call the selected subsets \emph{leading groups}. Write $Q^*,R^*$ for the partial sums over them. There are two checks.
+
+\subsection{A linear check}
+
+Use a shared exponent vector $W\in\R^H$ and individual exponent vectors $V_i\in\R^r$. Assign the following weights:
+\[
+\begin{array}{ll}
+ R,\ \beta: & \beta\cdot W,\\
+ Q,\ \alpha\text{ at }i: & W_{h(Q,\alpha)}+\alpha\cdot V_i,\\
+ P,\ A\text{ at }i_1<\cdots<i_k:
+ & W_{h(P,A)}+\displaystyle\sum_{\ell=1}^k V_{i_\ell,a_\ell}.
+\end{array}
+\]
+Here $h(P,A)$ indexes the magnitude of the nonzero active coefficient. In $R$ and $Q$ require equal weights within the leading group, strictly above every other weight of that polynomial. In $P$ require the chosen weight to be strictly above every other weight of that test on the tuple. Empty supports impose no comparisons. This is a linear scheme with constant, singleton and ordered tuple constraints. Require feasibility at all lengths by Lemma~\ref{linlemma}.
+
+\subsection{A real algebraic check}
+
+Require the existence of $\varepsilon>0$ satisfying the selected coefficient conditions for $G$ and of positive real vectors $\widehat w\in\R^H$, $\widehat v\in\R^r$ such that:
+\begin{itemize}
+\item each nonempty $R^*(\varepsilon,\widehat w)$ has its prescribed strict sign;
+\item for every $\rho\in[1,1+\varepsilon]^H$, each nonempty $Q^*(\rho\widehat w,\widehat v)$ has its prescribed strict sign.
+\end{itemize}
+Vector multiplication here and below is coordinatewise. This is one real quantifier elimination test. Notably there is just one $\widehat v$, and the coefficient box in this check is closed. We accept if some case and choices pass both checks.
+
+\section{Proof of Theorem~\ref{unbounded}}\label{proof}
+
+\subsection{Sufficiency of the test}
+
+Suppose both checks succeed. Fix any finite length $n$. Choose integer exponents $W,V_1,\ldots,V_n$ for the linear check at this length by the elimination argument of Lemma~\ref{transfer}. Using the real algebraic witnesses, put
+\[
+ w_h=\widehat w_h t^{W_h},\qquad
+ v_{i,a}=\widehat v_a t^{V_{i,a}},\qquad t>0 .
+\]
+Negative exponents are allowed. As $t$ increases, every nonempty $R$ has the required sign for sufficiently large $t$: its highest power has coefficient $R^*(\varepsilon,\widehat w)$.
+
+For $c=\rho w$ with $\rho$ in the closed box of the second check, divide each nonempty $Q(c,v_i)$ by its highest power of $t$. The leading sum is $Q^*(\rho\widehat w,\widehat v)$, independent of $i$. Its magnitude has positive minimum on the compact box. The remaining terms tend uniformly to zero there because their powers after division are negative and their coefficients are bounded on the box. There are only finitely many tests and positions at this length. Thus $F_*(c,v_i)$ holds for every $i$ and every such $c$ once $t$ is sufficiently large.
+
+The tuple comparisons also hold uniformly in the choices to be made. For any active coordinates $v_{i,a}<z_{i,a}<2v_{i,a}$ and coefficient magnitudes $c=\rho w$, every nonzero tuple term has magnitude between positive constant multiples of $t$ raised to its assigned weight. The constants can be chosen independently of $t$, $\rho$ and the coordinates within these boxes, since $\widehat w,\widehat v$ are fixed and strictly positive. For large enough $t$ the chosen term exceeds the sum of all other magnitudes in its test, simultaneously for all tuples. Empty supports still give exact zeros.
+
+Now fix such a $t$. The signs in $G$ supply one $c\in Y$ in the open coefficient box, and hence one invertible $M$ with all specified coefficients and signs. For this same $M$, each $F(M,v_i)$ holds, so choose the points $x_i$ independently as witnesses. Their actual transformed coordinates meet the bounds just used, and are exactly zero on the inactive coordinates. The tuple signs therefore prove $\Psi$ everywhere at length $n$.
+
+\subsection{Necessity: the first box}
+
+Suppose instead that witnesses exist for every finite length. Apply Lemma~\ref{strict} with the following extra singleton comparisons. Once $M$ has been fixed on each finite list, the coefficients from the elimination for $F$ are known. With $z_i$ now denoting just the active part of $MU(x_i)$, compare at each position all pairs of magnitudes
+\[
+ c_{h(Q,\alpha)}z_i^\alpha,\qquad \alpha\in I_Q,
+\]
+within each nonempty $Q$ by the mesh procedure of Section~\ref{scales}. This is done before any choice of box boundaries. There are finitely many possible coefficient cases and tests, independently of length. Hence in $E$ we have fixed $r,M,c$ with $c\in Y$ in the extension, the strict tuple conclusions, and uniform standard parts for the comparable singleton ratios.
+
+The largest-scale term in each nonempty tuple test gives its choice in the finite test. For each nonempty $Q$, let $I_Q^*$ consist of the exponents giving largest scale at $z_i$, the same set for every $i$. Fix one magnitude $b_{Qi}$ in this group at each $i$, using the same exponent. Then
+\[
+ a_{Q,\alpha}=\st\left(\frac{c_{h(Q,\alpha)}z_i^\alpha}{b_{Qi}}\right)
+ \quad(\alpha\in I_Q^*)
+\]
+is strictly positive and independent of $i$. The different exponents in the group are distinct because equal monomials were collected before selecting the case. Thus
+\[
+ H_Q(s)=\sum_{\alpha\in I_Q^*}
+        \sigma_{Q,\alpha}a_{Q,\alpha}s^\alpha
+\]
+is a nonzero real polynomial. Choose one real $s\in(1/2,1)^r$ with every such $H_Q(s)\ne0$: a finite product of nonzero polynomials cannot vanish throughout an open box.
+
+Set $v_i=s z_i$. The original point $x_i$ witnesses $F(M,v_i)$, since the box contains its transformed coordinates strictly. The standard part of $Q(c,v_i)/b_{Qi}$ is $H_Q(s)$, as the lower terms give infinitesimals. In particular these signs satisfy $F_*$ and no nonempty test needs a zero sign. This choice moves the boundaries, not the points.
+
+By continuity and finiteness choose one ordinary real $\varepsilon>0$ so small that all sums
+\[
+ \sum_{\alpha\in I_Q^*}\sigma_{Q,\alpha}
+        a_{Q,\alpha}\theta_{h(Q,\alpha)}s^\alpha,
+ \qquad (1+\varepsilon)^{-1}\le\theta_h\le1+\varepsilon ,
+\]
+retain those strict signs, say with magnitude at least $|H_Q(s)|/2$. If there are no such tests any positive $\varepsilon$ works. The uniformity of the $a_{Q,\alpha}$ across positions is essential here: strict signs separately at each position would not by themselves yield one margin.
+
+\subsection{Necessity: the second box}
+
+Specialize the coefficient cases for $G$ at this real $\varepsilon$. All nonzero $g_{R,\beta}(\varepsilon)$ are ordinary real numbers, of magnitude scale zero. For each nonempty $R$ take the group $I_R^*$ of highest-scale terms at $w=c$. Divide the terms by one positive magnitude $b_R$ in that group. As before the polynomial
+\[
+ \sum_{\beta\in I_R^*}
+ \st\left(\frac{g_{R,\beta}(\varepsilon)c^\beta}{b_R}\right)y^\beta
+\]
+is nonzero, since the exponents of $w$ were collected. Choose one real vector $y\in((1+\varepsilon)^{-1},1)^H$ avoiding the zeros of all these polynomials and put $w=yc$. The same argument applies in dimension zero, where a nonzero constant has no zeros. Then $G(\varepsilon,w)$ holds with the original $c$ as witness. Each nonempty $R$ has its strict leading sign, because the displayed polynomial evaluated at $y$ is the standard part of $R(\varepsilon,w)/b_R$. The chosen $w$ need not lie in $Y$; the argument works also when $Y$ has empty interior.
+
+For every real $\rho\in[1,1+\varepsilon]^H$ the factors $\theta_h=\rho_h y_h$ are in the interval used for the first box. Consequently
+\[
+ \st\left(\frac{Q^*(\rho w,v_i)}{b_{Qi}}\right)
+\]
+has the prescribed strict sign throughout that box. These statements concern the leading groups, without any requirement that independently perturbed coefficient vectors belong to $Y$.
+
+\subsection{Necessity: obtaining ordinary witnesses}
+
+Take the scales of $w_h$ and $v_{i,a}$ as the entries of $W,V_i$. Their values agree with the corresponding scales of $c_h,z_{i,a}$, respectively. By additivity of scales the linear weights are exactly the term magnitude scales. The groups chosen above and the strict tuple comparisons therefore solve the linear constraints in the scale space at every finite length. Lemma~\ref{transfer} gives ordinary solutions at each length, so the linear check succeeds.
+
+To produce the real factors in the second check we use just $w$ and $v_1$. Let $B$ be the finite-dimensional rational span of the scales of their entries. Choose a basis $\gamma_1,\ldots,\gamma_b$ of $B$ and positive representatives $q_j\in E$ of these scales. The map
+\[
+ \eta\left(\sum_{j=1}^b \lambda_j\gamma_j\right)
+   =\prod_{j=1}^b q_j^{\lambda_j},\qquad \lambda_j\in\Q,
+\]
+assigns each scale in $B$ a positive representative and turns addition into multiplication. For each entry $u$ of $w$ or $v_1$, take $\st(u/\eta([u]))$ as the corresponding entry of $\widehat w$ or $\widehat v$. These are strictly positive reals.
+
+For a leading group of scale $\gamma$ this normalization divides every monomial including its coefficient magnitude by the same $\eta(\gamma)$, before taking standard parts. Ordinary real factors such as $\rho_h$ or $g_{R,\beta}(\varepsilon)$ are unaffected. Replacing the earlier normalizer $b_{Q1}$ or $b_R$ by $\eta(\gamma)$ multiplies the normalized standard part by a strictly positive real, since the two normalizers have equal scale. Hence the signs of $R^*(\varepsilon,\widehat w)$ and of $Q^*(\rho\widehat w,\widehat v)$ for every allowed real $\rho$ are precisely the required signs. One position suffices because the singleton leading groups and signs are common, and the tuple requirements involve only strict comparisons between distinct terms.
+
+We have obtained both checks from arbitrarily long finite witnesses. All choices of supports, signs and leading groups are finite, $\varepsilon$ is a variable of an ordinary real formula, and Lemma~\ref{linlemma} terminates. No operation on the ordered extension is part of the algorithm. This completes the proof of Theorem~\ref{unbounded}.
+
+\section{Fixed external parameters}\label{parameters}
+
+\begin{corollary}\label{param}
+Suppose the input polynomials may also depend polynomially on an external vector $\lambda\in\R^a$, with effectively given real algebraic coefficients. The set of $\lambda$ for which the list holds everywhere on arbitrarily long finite sequences is effectively semialgebraic. So is the set of $\lambda$ for which a given family is Erd\H{o}s--Szekeres.
+\end{corollary}
+
+\begin{proof}
+Keep $\lambda$ free throughout both eliminations and in the definition of $Y$. The first coefficient functions now depend on $(\lambda,M)$; their joint image is taken at fixed $\lambda$. In the second elimination collect equal powers of $w$ with coefficient polynomials in $(\lambda,\varepsilon)$, branching on their signs. For a fixed case the linear check depends only on the indicated supports and choices, not on the values of the external parameters. Discard cases failing this check. In each remaining case eliminate $\varepsilon,\widehat w,\widehat v$ and the universally quantified $\rho$ from the real algebraic check, keeping all case conditions and leaving $\lambda$ free. Take the finite union.
+
+For each fixed ordinary real $\lambda$ the proof above applies verbatim: nonzero coefficients depending only on $\lambda,\varepsilon$ have magnitude scale zero, and the same $\lambda$ is used at every length. This proves the first assertion. Apply the negation reduction and complement the resulting set for the second, handling the empty family separately.
+\end{proof}
+
+This conclusion does not give a uniform cutoff for the finite lengths on the complement. For instance, require $x_i\in[0,1]$ and $x_j-x_i>\lambda$ for every $i<j$. At each $\lambda>0$ lengths are bounded, by summing consecutive gaps. Yet any $n\ge2$ is possible for $0<\lambda<1/(n-1)$ by equal spacing. The algorithm concerns unbounded finite lengths at fixed parameters. It gives neither a growth estimate for the Ramsey function nor a decision procedure for the existence of an infinite sequence in the real field.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{BM} B. Bukh and J. Matou\v{s}ek, Erd\H{o}s--Szekeres-type statements: Ramsey function and decidability in dimension 1, Duke Math. J. \textbf{163} (2014), 2243--2270, \href{https://arxiv.org/abs/1207.0705v2}{preprint}. Page and section references are to the preprint.
+\bibitem{Ramsey} F. P. Ramsey, On a problem of formal logic, Proc. London Math. Soc. (2) \textbf{30} (1930), 264--286, \href{https://doi.org/10.1112/plms/s2-30.1.264}{DOI}.
+\bibitem{Tarski} A. Tarski, \href{https://www.ucpress.edu/books/a-decision-method-for-elementary-algebra-and-geometry/epub-pdf}{\emph{A Decision Method for Elementary Algebra and Geometry}}, revised edition, University of California Press, 1951.
+\bibitem{Ros} D. A. Rosenthal, \href{https://www.borisbukh.org/rosenthal_thesis.pdf}{\emph{The Classification of the Order Indiscernibles of Real Closed Fields and Other Theories}}, Ph.D. thesis, University of Wisconsin--Madison, 1981.
+\bibitem{Por} A. P\'{o}r, \href{https://arxiv.org/abs/1805.07197v1}{Universality of vector sequences and universality of Tverberg partitions}, arXiv:1805.07197v1 (2018).
+\end{thebibliography}
+\end{document}

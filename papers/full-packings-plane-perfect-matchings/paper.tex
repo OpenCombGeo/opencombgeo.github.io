@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Full Packings of Plane Perfect Matchings}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For every even $n\ge2$ there is a planar point set in general position whose complete straight-line graph decomposes into $n-1$ plane perfect matchings. Thus the upper bound in a question of Biniaz, Bose, Maheshwari and Smid cannot be lowered. If deleting one point leaves the set in convex position and $n\ge4$, such a decomposition exists exactly when the original convex hull is triangular, and it is then unique up to order. We also bound the loss in the number of matchings when this criterion fails. For arbitrary sets admitting a decomposition, every triangle of hull vertices contains an odd number of points in its interior, and the set cannot split into two mutually avoiding sets of size at least two.
+\end{abstract}
+
+\section{Introduction}
+
+Let $P$ consist of an even number $n\ge2$ of points in the plane, no three collinear. We draw every edge as a straight segment. A perfect matching pairs all the points, and it is \emph{plane} if its edges do not cross.
+
+\begin{definition}
+A \emph{packing} on $P$ is a family of edge-disjoint plane perfect matchings, called its \emph{rounds}. Edges in different rounds may cross. Write $p(P)$ for the maximum size of a packing. A packing of size $n-1$ is \emph{full}.
+\end{definition}
+
+Every round uses one edge at each vertex. Hence $p(P)\le n-1$, with equality precisely when the edges of the complete graph can be partitioned into plane perfect matchings.
+
+Biniaz, Bose, Maheshwari and Smid \cite[Section~5, p.~139]{BBMS} asked whether the upper bound $n-1$ could be improved for $n>6$; see also \cite[Section~8.5]{Biniaz}. They distinguished the bounds valid for every set from those attained by some set \cite[Table~1]{BBMS}. In particular, they proved $p(P)=n/2$ for points in convex position. We address the maximum of $p(P)$, not their question of how many rounds can be guaranteed for every $P$.
+
+\begin{theorem}\label{main}
+For every even $n\ge2$,
+\[
+ \max_{|P|=n}p(P)=n-1.
+\]
+Suppose $n\ge4$ and $P\setminus\{x\}$ is in convex position for some $x\in P$. Then $P$ admits a full packing if and only if $\conv P$ is a triangle. In this case the full packing is unique up to the order of its rounds.
+\end{theorem}
+
+The deletion hypothesis in Theorem~\ref{main} is essential. For every even $n\ge8$, Kravatskiy \cite[Theorem~1]{Kravatskiy} constructs a set of $n$ points with triangular hull and a set of $n-2$ edges meeting every plane perfect matching. A packing of size $n-1$ would require at least $n-1$ such edges, so these configurations do not admit full packings.
+
+There is an equivalent coloring formulation. Let $I(P)$ be the intersection graph of the closed segments determined by pairs of points of $P$. Intersections include shared endpoints. In a proper coloring with $n-1$ colors, the edges at each point use every color once. Thus the color classes form a full packing, and conversely. The first assertion of Theorem~\ref{main} gives $\min_{|P|=n}\chi(I(P))=n-1$ for even $n$. In contrast, the parameter $i(n)$ of Araujo, Dumitrescu, Hurtado, Noy and Urrutia \cite[Theorem~2]{Araujo} is the \emph{maximum} of $\chi(I(P))$ over drawings. Matias Salvador \cite{Salvador} also studied this coloring problem for specific configurations, including double chains and double circles.
+
+\section{A geometric realization of the cyclic schedule}
+
+The case $n=2$ is immediate. Write $m=n-1\ge3$ and let $C=\{v_0,\ldots,v_{m-1}\}$ be in convex position, indexed cyclically modulo $m$. Let $P=C\cup\{x\}$ and $K=\conv C$. We call the edges $xv_i$ \emph{spokes}. Say that $v_i$ is \emph{visible} from $x$ if the open segment from $x$ to $v_i$ misses $K$.
+
+Use the classical round-robin schedule described in \cite[Section~2.1]{BBMS} with reference to Soifer \cite{Soifer}. Round $i$ consists of
+\begin{equation}\label{schedule}
+ xv_i,\qquad v_{i-j}v_{i+j}\quad (1\le j\le(m-1)/2).
+\end{equation}
+The signed offsets exhaust the nonzero residues, and $v_av_b$ occurs in the unique round with $2i\equiv a+b\pmod m$ because $m$ is odd. The pairs on $C$ are nested in the order $v_{i+1},\ldots,v_{i+m-1}$, so they do not cross. If every vertex is visible, the spoke avoids all these pairs as well.
+
+Rather than putting $x$ at the center of a regular polygon, place it outside:
+\[
+ v_i=(i,i^2)\quad(0\le i<m),\qquad x=(0,-m^2).
+\]
+The tangent $y=2it-i^2$ at $v_i$, with horizontal coordinate $t$, has every other parabola point strictly above it and $x$ strictly below it. Hence the $v_i$ are in convex position in the indicated order, and all are visible. No three parabola points are collinear, and the secant through $v_i,v_j$ has intercept $-ij>-m^2$. This proves the maximum assertion.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{figure-1.pdf}
+\caption{Three of the seven rounds for $n=8$, after an affine change of coordinates. The labels $0,\ldots,6$ denote the vertices of the shaded polygon $K$. In each round the spoke from $x$ stays outside $K$ except at its endpoint.}
+\label{fig:rounds}
+\end{figure}
+
+\section{Forced rounds and the loss of matchings}
+
+The following counting argument is related to the two-side requirement and the ear-chord obstruction used by Kravatskiy \cite[Lemma~1]{Kravatskiy} to block plane perfect matchings. Here we count sides of an odd polygon across the rounds of a packing.
+
+\begin{lemma}\label{sides}
+Every plane perfect matching on $P$ containing $xv_i$ uses at least one side of $K$. If it uses just one, it is the round in \eqref{schedule}.
+\end{lemma}
+\begin{proof}
+Delete the spoke and consider the list $v_{i+1},\ldots,v_{i+m-1}$. In any nonempty contiguous block matched internally, a pair with the fewest intervening vertices must be consecutive: all intervening vertices would have to match among themselves to avoid a crossing. Such a consecutive pair is a side of $K$.
+
+If the first vertex is not paired with the last, the prefix through its partner and the remaining suffix are nonempty and internally matched. This gives two sides. With only one side available, the endpoints must therefore be paired. Removing them leaves a contiguous block, so the argument repeats and forces all the nested pairs.
+\end{proof}
+
+A full packing has $m$ rounds and only $m$ sides available. Thus each round uses exactly one side, and the spoke determines the entire round. This proves uniqueness whenever a full packing exists. For $n=4$ the three possible perfect matchings are all plane exactly when the four points are not in convex position, proving the criterion in that case.
+
+Assume now that $m\ge5$. Put $h=|\operatorname{vert}(\conv P)|$, the number of hull vertices. For each $i$, the chord $e_i=v_{i-1}v_{i+1}$ occurs in the prescribed round at $v_i$. Let $t$ count the indices for which $xv_i$ crosses $e_i$.
+
+\begin{proposition}\label{loss}
+We have
+\[
+ p(P)\le m-\left\lceil t/2\right\rceil.
+\]
+If $x$ is exterior to $K$, then $t=h-3$. If $x$ is interior to $K$, then $t\ge m-2$ and $p(P)\le n/2$.
+\end{proposition}
+\begin{proof}
+A packing of size $k$ omits $m-k$ spokes. At least $t-(m-k)$ of its rounds therefore contain a spoke that crosses its prescribed chord. Each such round must use at least two sides by Lemma~\ref{sides}. Counting sides gives $m\ge k+t-(m-k)$, as required.
+
+The line of $e_i$ meets $K$ exactly in $e_i$ and cuts off the triangle with tip $v_i$ and base $e_i$. For interior $x$, the spoke avoids the chord precisely when $x$ lies inside this triangle. Triangles at nonadjacent tips have disjoint interiors: all three vertices of one lie in the closed half-plane opposite the other tip across its base. Since at most two vertices of the cycle are pairwise adjacent, at most two spokes avoid their chords.
+
+For exterior $x$, a spoke that meets $K$ before its tip enters through the relative interior of a side not incident to the tip, by general position. The relative interior of every such side lies strictly across the line of $e_i$ from $v_i$. Hence the spoke crosses $e_i$. Conversely a crossing implies nonvisibility.
+
+To count the invisible vertices, let $a,b$ be the points of contact of the two supporting rays from $x$ to $K$. They are vertices by general position. Strict separation puts the directions from $x$ to $K$ in an angular interval of length less than $\pi$. Each intermediate ray meets the interior of $K$ and has exactly two boundary points. Each of the two boundary chains from $a$ to $b$ supplies one of these points by continuity of direction. Their order cannot switch, so one chain gives the first intersections and the other the last. The hull of $P$ is the union of the segments from $x$ to points of $K$; its boundary thus consists of $xa$, $xb$ and the last-intersection chain. The invisible vertices are exactly the internal vertices of this chain, numbering $h-3$.
+\end{proof}
+
+For $m\ge5$, an interior $x$ rules out both a full packing and a triangular hull. For exterior $x$, Proposition~\ref{loss} excludes a full packing unless $h=3$, and when $h=3$ all vertices are visible, so \eqref{schedule} works. This completes the proof of Theorem~\ref{main}. At the other extreme $h=n$, the bound of Proposition~\ref{loss} reduces to the exact convex bound $n/2$ of \cite{BBMS}.
+
+\section{Two obstructions for arbitrary point sets}
+
+We now drop the assumption on deleting one point.
+
+\begin{proposition}
+If $P$ admits a full packing and $n\ge4$, every triangle of hull vertices contains an odd number of points of $P$ in its interior. In particular $h\le n/2+1$.
+\end{proposition}
+\begin{proof}
+For any two hull vertices the line through them cuts the hull exactly along their segment. In the round containing this edge the other points must be paired separately on each side. Both open half-planes therefore contain even numbers of points.
+
+The three sides of a triangle of hull vertices divide the hull into the triangle and up to three outer regions, one per side. These regions have disjoint interiors, since they are bounded by the respective sides and the three complementary boundary arcs of the convex polygon. Each contains an even number of points off its defining side. Subtracting these counts from $n-3$ gives odd parity inside the triangle. A triangulation of the hull with its own vertices has $h-2$ triangles, each containing at least one distinct interior point. Thus $n-h\ge h-2$.
+\end{proof}
+
+\begin{definition}
+Two disjoint sets $A,B$ are \emph{mutually avoiding} if no line through two points of either meets the convex hull of the other \cite{Crossing}.
+\end{definition}
+
+For example, the two chains of a double chain satisfy this condition: every line through two points of the upper chain lies above the lower chain, and conversely with above and below exchanged. The institutional abstract of \cite{Salvador} reports exact chromatic indices for double convex chains and double circles. We give a direct obstruction using only mutual avoidance, without requiring equal sizes or convexity of the two sets.
+
+\begin{proposition}
+If $P=A\cup B$ with $A,B$ mutually avoiding and $a=|A|\ge2$, $b=|B|\ge2$, then $P$ has no full packing.
+\end{proposition}
+\begin{proof}
+The two convex hulls are disjoint: neither can contain a point of the other set, and their edges cannot cross. Order $A$ counterclockwise as seen from a point of $B$, within the angular interval of length less than $\pi$ subtended by $\conv A$. This order is independent of the viewpoint in $B$, since the orientation of any pair of $A$ with that viewpoint is constant by mutual avoidance. Order $B$ in the same way from $A$.
+
+For $i<k$ and $j<l$, the four points $A_i,A_k,B_j,B_l$ occur in this counterclockwise convex order: each directed pair $A_iA_k$ and $B_jB_l$ has both remaining points on its left. Consequently the edges $A_iB_j$ and $A_kB_l$ cross, whereas $A_iB_l$ and $A_kB_j$ do not. Including shared endpoints, two distinct edges between the sets intersect precisely when their index pairs are comparable in the coordinatewise order.
+
+Suppose a full packing colors the edges by round. Every path from $(1,1)$ to $(a,b)$ increasing one coordinate by one at each step consists of $a+b-1$ pairwise comparable cells, hence uses every color once. Interchanging the order of a horizontal and a vertical step changes just one cell, so the two alternative cells must have the same color. Every unit square occurs in such a comparison. It follows that all cells of a fixed sum $i+j$ have one color, and different sums have different colors since each path meets them all.
+
+The sums $2$ and $3$ have one and two cells, respectively. Their rounds therefore use different parities of edges between $A$ and $B$. In every perfect matching this number is congruent to $a$ modulo two, a contradiction.
+\end{proof}
+
+The hull bound leaves a gap between the triangular examples and $n/2+1$. Can a full packing have more than three hull vertices?
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{Araujo} G. Araujo, A. Dumitrescu, F. Hurtado, M. Noy and J. Urrutia, \href{https://dccg.upc.edu/people/ferran/k.pdf}{On the chromatic number of some geometric type Kneser graphs}, Comput. Geom. \textbf{32} (2005), 59--69.
+\bibitem{Crossing} B. Aronov, P. Erd\H{o}s, W. Goddard, D. J. Kleitman, M. Klugerman, J. Pach and L. J. Schulman, \href{https://users.cms.caltech.edu/~schulman/Papers/crossing_families94.pdf}{Crossing families}, Combinatorica \textbf{14} (1994), 127--134.
+\bibitem{Biniaz} A. Biniaz, \href{https://cglab.ca/~biniaz/papers/phd-thesis.pdf}{Matchings in geometric graphs}, Ph.D. dissertation, Carleton University (2016).
+\bibitem{BBMS} A. Biniaz, P. Bose, A. Maheshwari and M. Smid, \href{https://dmtcs.episciences.org/articles/2132/download}{Packing plane perfect matchings into a point set}, Discrete Math. Theor. Comput. Sci. \textbf{17}(2) (2015), 119--142.
+\bibitem{Kravatskiy} A. Kravatskiy, \href{https://mathnotslop.github.io/notes/aichholzer-plane-perfect-matching-blocker/}{Blocking Plane Perfect Matchings with Many Interior Points (2008)}, SLOP: Solving Small and Large Open Problems, Note 388 (22 December 2026).
+\bibitem{Salvador} C. Matias Salvador, \href{https://webserver.cs.cinvestav.mx/tesisgraduados/2015/ResumenConstantinoMatias.html}{\'Indice crom\'atico para gr\'aficas geom\'etricas completas}, master's thesis, Cinvestav (2015), institutional abstract.
+\bibitem{Soifer} A. Soifer, \href{https://doi.org/10.1007/978-0-387-74642-5}{The Mathematical Coloring Book: Mathematics of Coloring and the Colorful Life of Its Creators}, Springer, New York (2009).
+\end{thebibliography}
+\end{document}

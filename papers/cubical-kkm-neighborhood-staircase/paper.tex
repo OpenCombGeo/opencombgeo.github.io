@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Ko}{K^\circ}
+\title{The Staircase and Exponential Rate of the Neighborhood KKM Problem on the Cube}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Color the unit cube so that no color meets opposite faces. How many colors must some ball of radius $\eps$ in the maximum norm meet? We identify the optimum with a finite grid problem having $m$ steps per coordinate, where $m=\lfloor 1/(2\eps)\rfloor+1$ for open balls and $m=\lceil 1/(2\eps)\rceil$ for closed balls. This proves the interval constancy asked about by Vander Woude, Dixon, Pavan, Radcliffe and Vinodchandran. A tournament construction gives the minimum $d+1$ already for $m\ge\lceil(d+1)/2\rceil$, a threshold sharp under a monotonicity and weight condition. For $m\ge2$ the optimum lies between $(1+1/m)^d$ and $C m\log m$ times this quantity, by incidence counting and a branching process on output prefixes. Uniformly in the radius, its logarithm is $d\log(1+1/m)+O(\log(d+1))$. The best constant $c$ in the lower bound $(1+c\eps)^d$ for $0<\eps\le1/2$ is $1$ for either convention. The two ranges over positive radii coincide; their common size lies between $(2.63047-o(1))\sqrt{d/\log d}$ and $\lceil(d+1)/2\rceil$.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite coloring of the cube in which no color occurs on two opposite faces, the cubical KKM problem asks how many colors must occur arbitrarily close to one point. The answer is $d+1$ in dimension $d$. Fixing the neighborhood size in advance changes the question: even a small fixed radius forces exponentially many colors as the dimension grows. We determine the exponential base and show that its dependence on the radius reflects an exact finite-dimensional staircase.
+
+\begin{definition}
+Let $d\ge1$ and $Q_d=[0,1]^d$. A coloring $f$ of $Q_d$ is \emph{admissible} if for every $i$ the faces $x_i=0$ and $x_i=1$ have disjoint sets of colors. For $z\in Q_d$ and $\eps>0$, set
+\[
+ B^\circ(z,\eps)=\{x\in Q_d:\|x-z\|_\infty<\eps\},\qquad
+ B(z,\eps)=\{x\in Q_d:\|x-z\|_\infty\le\eps\}.
+\]
+Define
+\[
+ \Ko(d,\eps)=\min_f\sup_{z\in Q_d}|f(B^\circ(z,\eps))|,\qquad
+ K(d,\eps)=\min_f\sup_{z\in Q_d}|f(B(z,\eps))|,
+\]
+where $f$ ranges over admissible colorings and an infinite list counts as $+\infty$.
+\end{definition}
+
+There is no regularity or palette restriction. Splitting each coordinate at $1/2$ gives a finite example, so these integer minima exist. Equivalently, one can use arbitrary covers whose members miss at least one of each pair of opposite faces, counting the members met by a ball. Indeed, choose one covering member as a label at each point; conversely use the color classes as a cover. This equivalence does not impose closedness on the members.
+
+Vander Woude, Dixon, Pavan, Radcliffe and Vinodchandran \cite[Section~4]{KKM} studied these two functions. Their Question~4.1 asks for the ranges and in particular their cardinalities. Immediately afterwards they ask whether both functions are constant on each of the $d$ open intervals whose endpoints, in increasing order, are the elements of
+\[
+ \{0\}\cup\{1/(2j):1\le j\le d,\ j\text{ an integer}\}.
+\]
+The small-radius equality follows from their earlier rounding construction \cite[Theorem~7.20]{Round}. Their block construction gives the upper bound $(n+1)^{\lceil d/n\rceil}$ when $n$ is a positive integer and $\eps\le 1/(2n)$; see \cite[Theorems~1.8 and~1.9]{Near} for the neighborhood bound and the construction, respectively, and \cite[Table~1]{KKM} for the comparison on the cube. For $0<\eps\le1/2$, \cite[Theorem~1.3]{KKM} gives
+\[
+ K(d,\eps)\ge\Ko(d,\eps)\ge
+ \left(1+\frac{\eps}{1+\eps}\right)^d\ge(1+2\eps/3)^d.
+\]
+The authors also show that a coefficient replacing $2/3$ uniformly cannot exceed $1.42$ \cite[p.~17]{KKM}.
+
+These estimates arise in the study of rounding and replicability; see Vander Woude's dissertation \cite{Thesis} and the neighborhood inequality in \cite[Theorem~3.4]{Learning}. Chen, Bastan, Pavan and Vinodchandran \cite[Theorem~5.2]{Chen} use the corresponding inequality for a cube of side $s$, with $\eps$ replaced by the ratio of radius to $s$. Our estimates scale in exactly this way.
+
+Ghentiyala, Kamath, Kumar and Manurangsi \cite[Lemma~3.1]{MSSP} use a random covering on a torus for a related problem: one partition of the whole space must control neighborhood lists at several scales. Their volume calculation is closely related to our rectangle estimate. In particular, before replacing powers by exponentials, the ratio of the volumes of balls of radii $1+1/m$ and $1$ is precisely $(1+1/m)^d$. We study only one cube and may choose the coloring separately at each scale. We do not construct whole-space partitions of prescribed cell volume or establish learning guarantees.
+
+\begin{definition}
+For a positive integer $m$ let $G_d(m)=\{0,\ldots,m\}^d$. An \emph{elementary box} is the set of vertices $D_e=e+\bits^d$ for $e\in\{0,\ldots,m-1\}^d$. A label $a\in\bits^d$ is \emph{allowed} at $v$ if
+\[
+ v_i=0\ \Longrightarrow\ a_i=0,\qquad
+ v_i=m\ \Longrightarrow\ a_i=1 .
+\]
+Let $F_d(m)$ be the minimum of $\max_e |g(D_e)|$ over all assignments $g$ of allowed labels to the vertices of $G_d(m)$.
+\end{definition}
+
+\begin{theorem}\label{stair}
+For every $d\ge1$ and $\eps>0$,
+\[
+ \Ko(d,\eps)=F_d\bigl(\lfloor 1/(2\eps)\rfloor+1\bigr),\qquad
+ K(d,\eps)=F_d\bigl(\lceil 1/(2\eps)\rceil\bigr).
+\]
+The sequence $F_d(m)$ is nonincreasing in $m$ and equals $d+1$ for $m\ge h_d:=\lceil(d+1)/2\rceil$. Both ranges over $\eps>0$ are $\{F_d(m):1\le m\le h_d\}$.
+\end{theorem}
+
+Thus the interval question has an affirmative answer. At $\eps=1/(2m)$ the open value is $F_d(m+1)$ and the closed value is $F_d(m)$. They coincide for all $m\ge h_d$. Theorem~\ref{orient} below explains the threshold via orientations of a complete graph. It gives a converse for a class of labelings, not for arbitrary colorings.
+
+\begin{theorem}\label{rate}
+Put $R_m=(1+1/m)^d$ and $L_m=1+d\log(m+1)$, with natural logarithms. Then
+\[
+ \max\{d+1,R_m\}\le F_d(m)\le\min\{2^d,8L_mR_m\}.
+\]
+Moreover $F_d(m)\le C m\log(m) R_m$ for $m\ge2$ with an absolute constant $C$. Uniformly for all positive integers $m$,
+\[
+ \log F_d(m)=d\log(1+1/m)+O(\log(d+1)).
+\]
+For each of $\Ko$ and $K$ the largest $c\ge0$ giving a lower bound $(1+c\eps)^d$ simultaneously for all $d\ge1$ and $0<\eps\le1/2$ is $1$.
+\end{theorem}
+
+\begin{theorem}\label{levels}
+Let $r_d$ be the common range size over positive radii. Then $r_d\le h_d$ and
+\[
+ \liminf_{d\to\infty}\frac{r_d}{\sqrt{d/\log d}}
+ \ \ge\ \sqrt{2}\sum_{k=1}^\infty\frac{1}{\sqrt{k}(k+1)}
+ \ \approx\ 2.63047 .
+\]
+\end{theorem}
+
+We give a finite counting formula for $r_d$ in Section~\ref{ranges}, but do not determine the full pattern of repetitions asked about in Question~4.1. The proof of Theorem~\ref{levels} bounds the lengths of constant runs, including those beyond the range where we prove strict decrease.
+
+Two different meshes enter Theorem~\ref{stair}. Restriction to a grid of spacing $1/m$ supplies a lower bound. To reverse it we need only keep nonconsecutive indices apart, which allows spacing $1/(m-1)$ between cuts when $m>1$. For Theorem~\ref{rate}, each allowed label points to an incident box. Counting these incidences gives the lower bound $R_m$; a distribution on rectangles realizes the same ratio of box hits to vertex hits. Section~\ref{finite} explains this agreement by a fractional covering argument for finite products. A second construction, using random thresholds on a binary tree, removes the dimension dependence from the factor multiplying $R_m$ for fixed $m$.
+
+\section{Two meshes and the exact reduction}
+
+First reduce to bit labels, as in the color reduction of \cite[footnote~13 and Lemma~A.4]{KKM}. For each color and each coordinate write the bit of the face it meets, or $0$ if it meets neither face. Admissibility makes this unambiguous. Replacing colors by these vectors cannot increase any list. Conversely, respecting the prescribed bits on the faces makes any such labeling admissible.
+
+\begin{proof}[Proof of the reduction in Theorem~\ref{stair}]
+Write $u=1/(2\eps)$. Choose the integer $m$ by
+\[
+ m-1\le u<m\quad\text{for open balls},\qquad
+ m-1<u\le m\quad\text{for closed balls}.
+\]
+Restrict a bit coloring to the points $v/m$ with $v\in G_d(m)$. For every $e$, the scaled vertices of $D_e$ have maximum-norm distance $1/(2m)$ from their common midpoint. This is less than $\eps$ in the open case and at most $\eps$ in the closed case. Hence some ball sees at least $F_d(m)$ colors.
+
+For the converse suppose $m\ge2$. Partition the unit interval into the singleton pieces $I_0=\{0\}$, $I_m=\{1\}$ and the pieces
+\[
+ I_j=\left(\frac{j-1}{m-1},\frac{j}{m-1}\right]\cap(0,1),
+ \qquad 1\le j\le m-1.
+\]
+Let $\pi$ send a point to its piece index. If two indices differ by at least two, their points are separated by at least $1/(m-1)$. For an open ball this quantity is at least $2\eps$, whereas any two points in the ball differ in each coordinate by strictly less than $2\eps$. For a closed ball the separation is strictly greater than $2\eps$. Thus in either case the image of the ball under the coordinatewise map $\pi^d$ lies in one $D_e$: in a coordinate with a single index we may extend it to any incident pair. The map respects both endpoints. Pulling back an optimal grid assignment therefore suffices. For $m=1$ use the two pieces $[0,1/2]$ and $(1/2,1]$; the sole box contains the entire image. All these pullbacks are Borel.
+\end{proof}
+
+\section{The minimum level and tournaments}
+
+Allow different positive step counts $\mathbf m=(m_1,\ldots,m_d)$, replacing $m$ by $m_i$ in coordinate $i$ in the definitions of the grid, elementary boxes and allowed labels. Denote the optimum by $F(\mathbf m)$. The two meshes also work coordinate by coordinate for rectangular neighborhoods with positive radii $\eps_i$: choose each $m_i$ by the open or closed rule for that coordinate.
+
+\begin{lemma}\label{small}
+For every rectangular grid, $F(\mathbf m)\ge d+1$.
+\end{lemma}
+\begin{proof}
+We recall the topological argument. Rescale coordinate $i$ by $1/m_i$ and triangulate each small box by ordering the local coordinates normalized to $[0,1]$. The triangulations agree on shared faces. Interpolate the bit labels affinely on the simplices to get a continuous map $h:Q_d\to Q_d$ carrying every face into itself.
+
+For $y$ in the interior, apply Brouwer's theorem to $x\mapsto P(x+y-h(x))$, where $P$ clips each coordinate to $[0,1]$. At a boundary coordinate $x_i$ the output coordinate is $y_i$, since $h_i(x)=x_i$. Hence a fixed point is interior, clipping is inactive there, and $h(x)=y$. If each box used at most $d$ labels, its image would lie in an affine space of dimension at most $d-1$. Finitely many such spaces cannot cover the interior.
+\end{proof}
+
+\begin{definition}
+A labeling $g$ is \emph{monotone} if $v\le w$ implies $g(v)\le g(w)$ in the coordinatewise orders. It \emph{separates weights} if in any one elementary box distinct labels have different Hamming weights, that is, different numbers of ones.
+\end{definition}
+
+\begin{theorem}\label{orient}
+A monotone allowed labeling separating weights exists if and only if
+\begin{equation}\label{slots}
+ \sum_{i\in U}(m_i-1)\ \ge\ \binom{|U|}{2}
+ \qquad(U\subseteq [d]:=\{1,\ldots,d\}).
+\end{equation}
+In this case $F(\mathbf m)=d+1$. For equal step counts the condition is $m\ge h_d$.
+\end{theorem}
+
+\begin{proof}
+\emph{Construction.}
+Orient the complete graph on $[d]$ so that the indegree of $i$ is at most $m_i-1$. This is possible under \eqref{slots}: give $i$ that many slots and match each pair to a slot of one of its endpoints, directing the edge to that endpoint. A collection of pairs with endpoint union $U$ has at most $\binom{|U|}{2}$ members and at least that many neighboring slots. Hall's theorem applies.
+
+Let $h_i(S)$ count the edges directed from $S$ into $i$. Given a vertex $v$, start from the empty set and iterate
+\[
+ S\longmapsto \{i:v_i\le h_i(S)\}.
+\]
+The map preserves inclusion, so the iterates increase to a fixed point $S(v)$. Put zero bits precisely on $S(v)$. The inequalities $0\le h_i(S)\le m_i-1$ enforce the endpoint conditions. Increasing $v$ can only shrink each iterate, hence the labeling is monotone. Starting from $[d]$ instead gives decreasing iterates and another monotone rule.
+
+For vertices $v,w$ in the same box let $S,T$ be their respective fixed points, and put $A=S\setminus T$, $B=T\setminus S$. For $i\in A$,
+\[
+ h_i(T)+1\le w_i\le v_i+1\le h_i(S)+1 .
+\]
+Thus $h_i(A)-h_i(B)\ge0$ there, and the inequality reverses on $B$. Sum these differences over $A$ and their negatives over $B$. Edges within either set contribute $1$ each and crossing edges contribute $-1$ each. Consequently
+\[
+ 0\le \binom{|A|}{2}+\binom{|B|}{2}-|A||B|
+ =\frac{(|S|-|T|)^2-|S\mathbin{\triangle}T|}{2}.
+\]
+Equal sizes force $S=T$, proving weight separation even for arbitrary fixed-point choices. Sizes differing by one force nesting, so in any box attaining $d+1$ labels the zero sets form a maximal chain. Lemma~\ref{small} gives equality for the optimum.
+
+\emph{Necessity.}
+Now start with any monotone allowed labeling separating weights. On an edge parallel to axis $i$, freeze the other inputs at the lower endpoints on $S\subseteq[d]\setminus\{i\}$ and at the upper endpoints elsewhere. Write $b_i(S)$ for the last index on this edge at which bit $i$ is zero. It lies between $0$ and $m_i-1$. For distinct $i,j$ outside $S$ we claim
+\[
+ b_i(S\cup\{j\})-b_i(S)+b_j(S\cup\{i\})-b_j(S)\ge1.
+\]
+Both differences are nonnegative by monotonicity. If both vanish, free coordinates $i,j$ and retain the other endpoints. Squeezing between the opposite edges of this face forces each of the two bits to depend only on its own input. The unit square crossing both thresholds then realizes all four pairs of bits, with the remaining bits fixed. It lies in an elementary box of the full grid, contradicting separation of weights.
+
+For $0\le s\le d-1$ let $H_s$ be the mean of $b_i(S)$ over all pairs $(S,i)$ with $|S|=s$ and $i\notin S$. For $s\le d-2$ average the preceding inequality over ordered triples $(S,i,j)$ with $|S|=s$ and distinct $i,j$ outside $S$. By symmetry each difference has mean $H_{s+1}-H_s$. Summation yields
+\[
+ \frac{d-1}{2}\le H_{d-1}-H_0\le \frac1d\sum_i(m_i-1).
+\]
+Freezing the coordinates outside any nonempty $U$ at endpoints preserves both properties after deleting the fixed bits. Applying this bound in dimension $|U|$ gives \eqref{slots}; the empty case is automatic.
+
+For $m_i=m$ the strongest condition is $m-1\ge(d-1)/2$. An explicit orientation when $d$ is odd places the vertices in cyclic order and directs edges to the next $(d-1)/2$ vertices. For even $d$ delete one vertex from this construction on $d+1$ vertices.
+\end{proof}
+
+The transitive orientation, with all edges directed from earlier to later coordinates, recovers a simple rule for $m\ge d$. With $s$ zero bits already written, write $1$ if $v_i\ge s+1$ and $0$ otherwise. Balancing the indegrees improves on this threshold by allowing dependencies in both directions. Section~\ref{prefix} shows that the transitive rule is optimal as regards the onset of the minimum level among rules reading coordinates in order.
+
+\begin{proof}[Completion of Theorem~\ref{stair}]
+The closed value is nondecreasing in the radius and 
+\[
+ F_d(m)=K(d,1/(2m)).
+\]
+This gives monotonicity in $m$. Every positive integer $m$ occurs for both conventions: for $m\ge2$ take $1/(2m)<\eps<1/(2(m-1))$, and for $m=1$ take $\eps>1/2$. Apply Theorem~\ref{orient}.
+\end{proof}
+
+\section{The range and a repeated level}\label{ranges}
+
+The domain matters. Above $1/2$ the two values are $F_d(1)=2^d$, since all corner labels are forced. On $(0,1/2]$ the closed range is unchanged, while for $d\ge2$ the open range loses exactly $2^d$. Indeed $F_2(2)=3$ by Theorem~\ref{orient}; using the remaining bits separately gives $F_d(2)\le3\cdot2^{d-2}<2^d$. The Hamming coloring in \cite[Section~4]{KKM} gives the bound $2^{d-1}+1$ at open radius $1/2$. In dimension one both ranges are always $\{2\}$.
+
+For an explicit finite procedure let $A_v$ be the set of allowed labels at $v$, and $\mathcal D$ the collection of elementary boxes. For $0\le k\le2^d$ set
+\[
+ N_m(k)=\sum_{\substack{(S_D)_{D\in\mathcal D}\\
+ S_D\subseteq\bits^d,\ |S_D|=k}}
+ \ \prod_{v\in G_d(m)}
+ \left|A_v\cap\bigcap_{D\ni v} S_D\right|.
+\]
+Once a palette $S_D$ has been chosen for each box, the choices of vertex labels are independent. Thus the product counts assignments for these palettes, and the sum may count one assignment many times. A positive summand exists exactly when $F_d(m)\le k$, since smaller palettes can be padded. With brackets denoting indicators, the optimum and the common range size $r_d$ over positive radii satisfy
+\[
+ F_d(m)=\sum_{k=0}^{2^d-1}[N_m(k)=0],\qquad
+ r_d=1+\sum_{m=1}^{d-1}[F_d(m)>F_d(m+1)] .
+\]
+The second formula uses monotonicity. The sums are expensive even for relatively small grids.
+
+For $d=3$ and $m=2$, Theorem~\ref{orient} gives $F_3(2)=F_3(3)=4$, so the full range is $\{4,8\}$. An optimal labeling need not separate weights: in Figure~\ref{fig:grid} the box contains both $011$ and $101$. For this alternative labeling the following three arrays are the slices $v_1=0,1,2$ in that order. Rows are indexed by $v_2$ and columns by $v_3$, both increasing from $0$ to $2$.
+\[
+ \begin{array}{ccc|ccc|ccc}
+ 000&000&001&000&000&101&100&101&101\\
+ 000&000&011&000&000&011&100&111&111\\
+ 010&011&011&110&110&011&110&110&111
+ \end{array}
+\]
+The first bit is $0$ throughout the first slice and $1$ throughout the last. In every slice the second bit is $0$ in the top row and $1$ in the bottom row; the third bit is $0$ in the left column and $1$ in the right column. In particular $(1,0,2)$ receives $101$. Taking the union of each two-by-two subarray with the corresponding subarray in the next slice gives
+\[
+ \begin{array}{c|l|c}
+ e & \text{distinct labels on }D_e & \text{number}\\ \hline
+ 000&000&1\\
+ 001&000,\ 001,\ 011,\ 101&4\\
+ 010&000,\ 010,\ 011,\ 110&4\\
+ 011&000,\ 011,\ 110&3\\
+ 100&000,\ 100,\ 101,\ 111&4\\
+ 101&000,\ 011,\ 101,\ 111&4\\
+ 110&000,\ 100,\ 110,\ 111&4\\
+ 111&000,\ 011,\ 110,\ 111&4
+ \end{array}
+\]
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figure-1.pdf}
+\caption{The highlighted entries form the box $D_{001}$ in the three-dimensional grid. Its eight vertices use four labels: $000$, $001$, $011$ and $101$. Rows and columns increase downwards and to the right, respectively.}
+\label{fig:grid}
+\end{figure}
+
+\section{Counting incidences and covering by rectangles}
+
+For the rectangular grid write
+\[
+ R=\prod_{i=1}^d(1+1/m_i),\qquad L=1+\sum_{i=1}^d\log(m_i+1).
+\]
+
+\begin{proposition}\label{rect}
+The mean number of labels over uniformly chosen boxes is at least $R$ for every allowed assignment. Moreover,
+\[
+ \max\{d+1,R\}\le F(\mathbf m)\le\min\{2^d,8LR\}.
+\]
+\end{proposition}
+\begin{proof}
+For each vertex $v$ with label $a=g(v)$, set $e=v-a$. The boundary rules give $0\le e_i<m_i$ and $v\in D_e$. The pair $(e,a)$ recovers $v$, so
+\[
+ \sum_e |g(D_e)|\ \ge\ \prod_i(m_i+1).
+\]
+Dividing by the number $\prod_i m_i$ of boxes proves the mean bound. The face-preserving argument of Lemma~\ref{small} works after rescaling each coordinate by $1/m_i$.
+
+One can also express the count as an entropy bound. Let $V$ be a uniform vertex, $C=g(V)$ and $E=V-C$. With $H$ denoting Shannon entropy in nats, invertibility and the chain rule give
+\[
+ \sum_i\log(m_i+1)=H(E,C)=H(E)+H(C\mid E)
+ \le\sum_i\log m_i+\log\max_e|g(D_e)|.
+\]
+Here $E$ need not be uniform. The preceding incidence count, rather than uniformity of $E$, gives the assertion about the mean.
+
+For the upper bound, choose a random rectangle independently by coordinate. In coordinate $i$ choose a uniform cut $t\in\{1,\ldots,m_i\}$, then choose either $\{0,\ldots,t-1\}$ with bit $0$ or $\{t,\ldots,m_i\}$ with bit $1$, with equal probabilities. The resulting label is allowed everywhere in the rectangle. For each cut exactly one side contains a specified coordinate value. For two adjacent values exactly one cut separates them, so both sides of that cut and one side of each other cut meet the pair. Therefore
+\[
+ \Pr(v\text{ is covered})=2^{-d},\qquad
+ \Pr(D_e\text{ is met})=2^{-d}R .
+\]
+
+Take $N=\lceil2^dL\rceil$ independent rectangles. The probability that some vertex is uncovered is at most
+\[
+ \prod_i(m_i+1)\exp(-N2^{-d})\le\exp(-1).
+\]
+For a given box let $Z$ count the sampled rectangles meeting it. Its mean $\mu=N2^{-d}R$ is at most $2LR$. Independence gives
+\[
+ \mathbb E\exp(Z)=(1+(\mathrm e-1)2^{-d}R)^N
+ \le\exp((\mathrm e-1)\mu).
+\]
+Thus $\Pr(Z\ge8LR)\le\exp(-4LR)$ since $8-2(\mathrm e-1)>4$. Multiplying by $\prod_i m_i$ gives less than $\exp(-1)$, as $R\ge1$. With positive probability all vertices are covered and every box meets fewer than $8LR$ sampled rectangles. Assign each vertex the label of its first covering rectangle. Each distinct label in a box requires a rectangle meeting that box, and the palette has only $2^d$ elements.
+\end{proof}
+
+\section{Random thresholds and the cost of reading in order}\label{prefix}
+
+The rectangle construction pays a factor proportional to the logarithm of the number of grid vertices. For equal step counts we can avoid this dependence on the dimension. The idea is to share one threshold among all inputs that have produced the same output so far. For each fixed box the number of possible prefixes then evolves as a branching process.
+
+\begin{definition}
+An allowed labeling is \emph{triangular} if for every $i$ the first $i$ output bits depend only on the first $i$ inputs.
+\end{definition}
+
+\begin{proposition}\label{branch}
+For $m\ge2$ there is a triangular labeling of $G_d(m)$ with at most $C m\log(m)(1+1/m)^d$ labels in every elementary box, for an absolute constant $C$.
+\end{proposition}
+
+\begin{proof}
+Put $a=1+1/m$. At each binary prefix $p$ of length less than $d$, including the empty prefix, choose an independent uniform integer $T_p$ in $\{1,\ldots,m\}$. At step $i$ append the bit $[v_i\ge T_p]$ to the current output prefix $p$. This respects both endpoints.
+
+For a fixed sequence of box coordinates $e_1,\ldots,e_d$, call a prefix active if it occurs on the corresponding initial product of pairs $\{e_i,e_i+1\}$. Each active prefix can be followed by either input value in the next pair. It has two children exactly when its threshold separates that pair, otherwise one. Distinct parents have disjoint children. Given the past, the offspring counts are independent with law $1+\mathrm{Bernoulli}(1/m)$.
+
+\emph{One block.}
+Let $Z_b$ be the population after $1\le b\le m$ steps from one parent. Then $\mathbb E Z_b=a^b\le\mathrm e$. To bound its tail, dominate each offspring count by an independent geometric variable on $\{1,2,\ldots\}$ with success probability $1-1/m$: their probabilities of reaching two agree, and only the geometric variable can exceed two. Coupling each generation in order gives domination by the process with geometric offspring. The generating functions $G_p(z)=pz/(1-(1-p)z)$ satisfy $G_p(G_q(z))=G_{pq}(z)$. Thus the dominating generation is geometric with parameter $(1-1/m)^b\ge1/4$, since $(1-1/m)^m$ increases for $m\ge2$.
+
+In particular, with $X=Z_b-a^b$ there are absolute constants $\lambda_0,C_0>0$ such that
+\[
+ \log\mathbb E\exp(\lambda X)\le C_0\lambda^2
+ \qquad(0\le\lambda\le\lambda_0).
+\]
+Indeed, choose $\lambda_0<\log(4/3)$ positive. The geometric bound makes $\mathbb E[X^2\exp(\lambda_0|X|)]$ uniformly bounded, and one can use $\exp(u)\le1+u+u^2\exp(|u|)/2$ and $\mathbb E X=0$.
+
+\emph{All boxes.}
+Take block endpoints $n_j=\min\{jm,d\}$ for $0\le j\le\lceil d/m\rceil$. For a fixed box prefix of length $n_j$, condition on all thresholds at depths less than $n_{j-1}$. If there are $s$ active parents at depth $n_{j-1}$, the new population $Y$ is a sum of $s$ independent copies of $Z_b$ with $b=n_j-n_{j-1}$. Exponential Markov with $\lambda=\min\{\lambda_0,\sqrt{t/(C_0s)}\}$ gives, for $t>0$,
+\[
+ \Pr\!\left(Y>sa^b+2\sqrt{C_0st}+2t/\lambda_0\mid\text{past}\right)
+ \le \exp(-t).
+\]
+Set $t=3jm\log m$. There are at most $m^{jm}$ box prefixes at this depth, so the sum of all failure probabilities is at most $\sum_{j\ge1}m^{-2jm}<1$. Fix a threshold tree with no failure.
+
+Let $S_j$ be the maximum population at depth $n_j$ over box prefixes. Comparing the upper bound for $Y$ with a square and using $a^b\ge1$ gives, for an absolute $C_1$,
+\[
+ \sqrt{S_j}\le a^{b/2}\sqrt{S_{j-1}}+C_1\sqrt{jm\log m}.
+\]
+Divide by $a^{n_j/2}$ and sum. Since $S_0=1$, $n_j\ge(j-1)m$ and $a^m\ge2$,
+\[
+ \frac{\sqrt{S_{\lceil d/m\rceil}}}{a^{d/2}}
+ \le 1+C_1\sqrt{m\log m}\sum_{j\ge1}\sqrt j\,2^{-(j-1)/2}.
+\]
+The series converges. Squaring proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{barrier}
+For $d\ge m$ every triangular labeling has a box with at least
+\[
+ (m+1)(1+1/m)^{d-m}
+\]
+labels. A triangular labeling with maximum list size $d+1$ exists exactly when $m\ge d$.
+\end{proposition}
+\begin{proof}
+Suppose an initial box of $i$ coordinates realizes $s$ distinct output prefixes. Choose one witnessing input vertex for each. On the next coordinate each witness has different next bits at inputs $0$ and $m$, so some consecutive pair splits it. By averaging, a common pair splits at least $\lceil s/m\rceil$ witnesses. The earlier bits cannot change, so the extended box has at least $s+\lceil s/m\rceil$ prefixes. Starting at one, the count increases by at least one per step and by at least two at step $m+1$ if present. From step $m$ onward the count grows by at least the factor $1+1/m$ per step. This proves both lower bounds; for $m\ge d$ use the transitive rule.
+\end{proof}
+
+Since $(1+1/m)^m\le\mathrm e$, the upper and lower factors multiplying $R_m$ for triangular rules differ by at most a constant times $\log m$ when $2\le m\le d$. The lower bound fails without the order restriction: for $d=3,m=2$ it would force at least five labels, whereas four suffice.
+
+There is also a partial dependence version. Suppose a box in the first $k$ coordinates contains $s$ vertices for which the sets of possible first $k$ output bits, as the remaining inputs vary, are pairwise disjoint. For each such vertex apply Proposition~\ref{rect} to the last $d-k$ bits on its fiber. Averaging over a common tail box gives at least $s(1+1/m)^{d-k}$ labels in some full box, since the $s$ lists are disjoint. For $k=d$ the assertion is immediate. In particular, if the first $k$ outputs depend only on the first $k$ inputs, Lemma~\ref{small} on this initial grid allows $s=k+1$. The argument applies to any block of corresponding inputs and outputs after reordering.
+
+\section{Rates, endpoints and the number of levels}
+
+\begin{proof}[Proof of Theorem~\ref{rate}]
+Apply Proposition~\ref{rect} with $m_i=m$ and Proposition~\ref{branch} for $m\ge2$. For $m\le d$ we have $\log(8L_m)=O(\log(d+1))$. For $m>d$ the main term $d\log(1+1/m)$ is less than one, and $F_d(m)=d+1$. This proves the uniform estimate.
+
+For either integer specified by Theorem~\ref{stair}, $m\le 1/(2\eps)+1$. Hence for $0<\eps\le1/2$,
+\[
+ \frac1m\ge\frac{2\eps}{1+2\eps}\ge\eps,
+\]
+which proves the lower bound with $c=1$. At open radius $1/2$ we have $m=2$, so the $d$-th root tends to $3/2$. This forces $1+c/2\le3/2$. For closed balls first fix any $\eps\in(1/4,1/2)$. Again $m=2$, and taking the dimension limit forces $1+c\eps\le3/2$. Now let $\eps$ increase to $1/2$. Using the closed endpoint itself would instead give $m=1$ and would not prove optimality.
+\end{proof}
+
+For a fixed positive radius the $d$-th root tends to $1+1/m$ with the appropriate convention. In particular, for each fixed positive integer $m$,
+\[
+ \lim_{d\to\infty}
+ \left(\frac{K(d,1/(2m))}{\Ko(d,1/(2m))}\right)^{1/d}
+ =\frac{(m+1)^2}{m(m+2)}>1.
+\]
+Thus even though the full ranges coincide, changing the endpoint convention can change the optimum by an exponential factor.
+
+If $\eps=\eps_d\to0$, then for either convention $\log(1+1/m)=2\eps+O(\eps^2)$. When $d\eps/\log d\to\infty$ both logarithms are $(2+o(1))d\eps$. When $\eps=O(\log d/d)$ both multiplicities are polynomially bounded in $d$. The uniform error does not determine the sharp polynomial order in the transition region.
+
+\begin{proof}[Proof of Theorem~\ref{levels}]
+The upper bound follows from Theorem~\ref{stair}. Write $H=\sqrt{2d/\log d}$ and fix $0<\eta<1$. For each fixed positive integer $k$ and all sufficiently large $d$ we have
+\begin{equation}\label{drops}
+ F_d(m)>F_d(m+k)\qquad(1\le m\le(1-\eta)\sqrt{k}\,H).
+\end{equation}
+Indeed,
+\[
+ \log(R_m/R_{m+1})=d\log\left(1+\frac1{m(m+2)}\right)
+ \ge \frac{d}{(m+1)^2}.
+\]
+Summing $k$ such inequalities gives $\log(R_m/R_{m+k})\ge kd/(m+k)^2$, at least $((1-\eta)^{-2}/2+o(1))\log d$ throughout the indicated range. On the other hand,
+\[
+ \log\big(C(m+k)\log(m+k)\big)\le(1/2+o(1))\log d.
+\]
+Use the lower bound of Theorem~\ref{rate} at $m$ and the threshold construction at $m+k$ to obtain \eqref{drops}.
+
+For $k=1$ this gives consecutive strict decreases. To count further levels, fix $K$ and split the integers up to $(1-\eta)\sqrt K\,H$ into intervals
+\[
+ I_k=\big((1-\eta)\sqrt{k-1}\,H,\ (1-\eta)\sqrt k\,H\big]\cap\mathbb N,
+ \qquad 1\le k\le K .
+\]
+By monotonicity and \eqref{drops}, each value occurs at most $k$ times within $I_k$. Thus $I_k$ contributes at least $|I_k|/k$ values, and at most one value can be shared with the preceding intervals. It follows that
+\[
+ r_d\ge\sum_{k=1}^K\frac{|I_k|}{k}-(K-1)
+ \ge(1-\eta)H\sum_{k=1}^K\frac{\sqrt k-\sqrt{k-1}}{k}-O_K(1).
+\]
+Divide by $\sqrt{d/\log d}$ and let $d\to\infty$, then $\eta\downarrow0$ and $K\to\infty$. Summation by parts gives
+\[
+ \sum_{k\ge1}\frac{\sqrt k-\sqrt{k-1}}{k}
+ =\sum_{k\ge1}\frac{1}{\sqrt k(k+1)}.
+\]
+For the decimal in the statement, the tail of the latter series after $N=100000$ terms lies between $2\arctan(1/\sqrt{N+1})$ and $2\arctan(1/\sqrt N)$ by integral comparison.
+\end{proof}
+
+\section{A finite covering interpretation}\label{finite}
+
+Why should the number obtained by counting box-label pairs also govern random coverings? Both calculations certify the value of the same fractional problem. We give a general formulation to distinguish two issues: bounding the number of labels seen by each test and requiring that a point receive the same label in every test containing it.
+
+\begin{definition}
+A finite instance consists of nonempty finite sets $X,Y,A$, nonempty tests $B_y\subseteq X$ for $y\in Y$ covering $X$, and nonempty lists $A_x\subseteq A$ for $x\in X$. Write
+\[
+ k=\min_{f:\, f(x)\in A_x}\max_{y\in Y}|f(B_y)|.
+\]
+A kernel $W$ assigns to each $x$ a probability distribution $W(\cdot\mid x)$ supported on $A_x$. Set
+\[
+ M_y(W)=\sum_{a\in A}\max_{x\in B_y}W(a\mid x),\qquad
+ \lambda=\min_W\max_{y\in Y} M_y(W).
+\]
+In a product of instances the points, tests and labels are tuples; the test indexed by $(y_i)_i$ is $\prod_i B_{y_i}$ and the list at $(x_i)_i$ is $\prod_i A_{x_i}$, with each factor taken in its own instance. Neither an assignment nor a kernel on the product is required to act separately on coordinates.
+\end{definition}
+
+The minimum exists by compactness, and $1\le\lambda\le k$: a single row in a test has mass one, and for deterministic kernels $M_y$ counts the labels. For a fixed kernel, the information interpretation of the \emph{entire} objective is due to Issa, Wagner and Kamath \cite[Theorem~6, equation~(23)]{IWK}. Give a random test $T$ positive probability at every $y$, let the conditional law of a random input $U$ given $T=y$ have support exactly $B_y$, and sample the output $C$ from $W(\cdot\mid U)$ without using $T$. Then
+\[
+ \mathcal L(U\to C\mid T)=\log\max_{y\in Y} M_y(W)
+\]
+is conditional maximal leakage. For one test the corresponding $\log M_y(W)$ is maximal leakage, equivalently Sibson information of order infinity on that support \cite[Theorem~1]{IWK}. Their Corollary~2 gives additivity for independent triples. To minimize over joint kernels one needs a lower bound that also applies without independence.
+
+\begin{proposition}\label{product}
+For finite instances as above, $\lambda$ is multiplicative under products, and
+\[
+ \lambda\le k\le 8(1+\log(|X|+|Y|))\lambda.
+\]
+If $k_n$ denotes the deterministic optimum for the $n$-th power of a fixed instance, then 
+\[
+ \lim_{n\to\infty} n^{-1}\log k_n=\log\lambda.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Fractional cover.}
+Call a nonempty $S\subseteq X$ compatible if $\bigcap_{x\in S}A_x\ne\varnothing$. Write $\mathcal S$ for these sets and $N(S)=\{y:B_y\cap S\ne\varnothing\}$. We first show that $\lambda$ equals the minimum real $t$ for which weights $w_S\ge0$ satisfy
+\begin{equation}\label{cover}
+ \sum_{S\ni x}w_S\ge1\quad(x\in X),\qquad
+ \sum_{S:\,y\in N(S)}w_S\le t\quad(y\in Y).
+\end{equation}
+All sums over $S$ are over $\mathcal S$. For each label $a$ and $0<u\le1$ take the set $\{x:W(a\mid x)\ge u\}$. Discard empty sets and assign each remaining set the length of the interval of levels producing it, adding contributions of different labels. Integration of the indicator of membership gives total weight $\sum_a W(a\mid x)=1$ at $x$. Integration of the indicator of meeting $B_y$ gives exactly $M_y(W)$.
+
+Conversely, fix one common label $a(S)$ for each compatible set. At $x$ give label $a$ mass $\sum_{S\ni x:\,a(S)=a} w_S$, then divide every mass in that row by the row sum, which is at least one. For each $y,a$ the largest resulting mass on $B_y$ is at most the sum of weights of all sets with label $a$ meeting $B_y$. Summing over $a$ bounds $M_y(W)$ by the second load in \eqref{cover}.
+
+\emph{Dual and transport.}
+Finite linear programming duality gives
+\begin{equation}\label{dual}
+ \lambda=\max\left\{\sum_x p_x:
+ p_x\ge0,\ q_y\ge0,\ \sum_y q_y=1,\
+ \sum_{x\in S}p_x\le\sum_{y\in N(S)}q_y\quad(S\in\mathcal S)\right\}.
+\end{equation}
+Indeed, use multipliers $p_x$ for the covering constraints and $q_y$ for the load constraints. The coefficient of the free variable $t$ is $1-\sum_y q_y$ and must vanish; the coefficient of each $w_S$ must be nonnegative, giving the displayed inequalities. The primal is feasible by singletons and is bounded below.
+
+For a fixed compatible $U_0$ and a feasible dual pair, distribute $p_x$ from each $x\in U_0$ among tests containing it, with total receipts at each $y$ at most $q_y$. To see that this is possible, join a source to the points of $U_0$ with capacities $p_x$, points to incident tests with capacity greater than $\sum_x p_x$, and tests to a sink with capacities $q_y$. A cut with source-side point set $S\subseteq U_0$ either crosses a large arc or has capacity at least
+\[
+ \sum_{x\in U_0\setminus S}p_x+\sum_{y\in N(S)}q_y
+ \ \ge\ \sum_{x\in U_0}p_x .
+\]
+Every nonempty subset of $U_0$ is compatible; the empty case is automatic. Max-flow min-cut now gives the desired array of transported masses.
+
+\emph{Products.}
+Take optimal dual pairs $(p_i,q_i)$ in the factors. To check the product weights in \eqref{dual}, fix an arbitrary compatible joint set $S$. Its projections $U_i$ are compatible, because a common tuple of labels supplies a common label in each projection. For $x_i\in U_i$ let $h_i(x_i,y_i)$ be the preceding transport. Use on $S$ the array
+\[
+ h(x,y)=\prod_i h_i(x_i,y_i),\qquad x\in S .
+\]
+It is supported on incidence and its row sums are $\prod_i p_i(x_i)$. A column sum is at most that over the entire rectangle $\prod_i U_i$, hence at most $\prod_i q_i(y_i)$. Summing the rows therefore proves the dual inequality for $S$, whether or not $S$ is a rectangle. This gives the lower bound by the product of the factor optima. In the opposite direction take the product of optimal kernels: for each test tuple, the maximum of a product of nonnegative entries over a rectangular test factors, and the sum over labels then factors as well.
+
+\emph{Rounding.}
+Let $L=1+\log(|X|+|Y|)$. For optimal weights in \eqref{cover}, independently select a Poisson number of copies of each $S$ with mean $Lw_S$. Each point is missed with probability at most $\exp(-L)$. For each test the number $Z$ of selected copies meeting it is Poisson of mean $\mu\le L\lambda$. Thus
+\[
+ \Pr(Z\ge8L\lambda)\le\exp((\mathrm e-1)\mu-8L\lambda)
+ \le\exp(-4L\lambda).
+\]
+Since $\lambda\ge1$, the sum of the failure probabilities over all points and tests is less than one. Choose a successful outcome and give each point the common label of one selected set containing it. This proves the deterministic bound. For powers, $\lambda$ becomes $\lambda^n$ while $1+\log(|X|^n+|Y|^n)=O(n)$, proving the limit.
+\end{proof}
+
+For the grid, scale the rectangle probabilities of Proposition~\ref{rect} by $2^d$ to obtain fractional weights covering each point with weight one and loading each box by $R$. Give each box and each vertex the same dual weight $1/\prod_i m_i$. For a compatible set $S$ choose one common label $a$. The translation $v\mapsto v-a$ injects $S$ into the lower corners of boxes meeting $S$, proving \eqref{dual} for these weights. Thus $\lambda=R$. In particular the fractional value already captures the exponential rate even though the deterministic optimum can be larger.
+
+The covering formulation also indicates the limits of the analogy. With a single test $X$ the program is an ordinary fractional cover; taking labels to be independent sets of a graph and allowing those containing the input vertex gives fractional coloring. Compare the integral and fractional cover comparison of Lov\'asz \cite{Lovasz}, minimum membership set cover \cite{Kuhn}, and local graph coloring in index coding \cite{Local}. For related information problems see the hard distortion constraints of Liao et al.~\cite{Hard} and the global leakage and fractional coloring results of Liu et al.~\cite{Liu}. Here the labels are constrained pointwise and the loads are measured separately on tests. We do not require decoding the input from the label and the test, nor do we identify the optimum with Shannon graph entropy. Proposition~\ref{product} is included to explain the geometric calculation, not as a priority claim for general covering or leakage methods.
+
+\section{Further questions}
+
+How often can consecutive grid optima agree? The bounds for $r_d$ still leave a gap between order $\sqrt{d/\log d}$ and order $d$. In particular, how early can the final constant run begin? The incidence lower bound requires $m\ge 1/((d+1)^{1/d}-1)$ for $F_d(m)=d+1$, whereas the tournament construction suffices at $h_d$. Is weight separation or monotonicity dispensable in the converse of Theorem~\ref{orient}?
+
+For each fixed $m\ge2$ the quotient $F_d(m)/R_m$ is bounded independently of $d$. Can one bound $F_d(m)$ by an absolute constant times $\max\{d+1,R_m\}$ simultaneously in both parameters? Proposition~\ref{barrier} rules this out for triangular labelings alone.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{KKM} J. Vander Woude, P. Dixon, A. Pavan, J. Radcliffe and N. V. Vinodchandran, \href{https://arxiv.org/abs/2306.12593}{Neighborhood variants of the KKM lemma, Lebesgue covering theorem, and Sperner's lemma on the cube}, arXiv:2306.12593 (2023).
+\bibitem{Round} J. Vander Woude, P. Dixon, A. Pavan, J. Radcliffe and N. V. Vinodchandran, \href{https://arxiv.org/abs/2211.02694}{The geometry of rounding}, arXiv:2211.02694 (2022).
+\bibitem{Near} J. Vander Woude, P. Dixon, A. Pavan, J. Radcliffe and N. V. Vinodchandran, \href{https://arxiv.org/abs/2304.04837}{Geometry of rounding: Near optimal bounds and a new neighborhood Sperner's lemma}, arXiv:2304.04837 (2023).
+\bibitem{Thesis} J. Vander Woude, \href{https://digitalcommons.unl.edu/mathstudent/117/}{Partitions of $\mathbb R^n$ with maximal seclusion and their applications to reproducible computation}, Ph.D. dissertation, University of Nebraska--Lincoln (2023).
+\bibitem{Learning} J. Vander Woude, P. Dixon, A. Pavan, J. Radcliffe and N. V. Vinodchandran, \href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ff87c96935244b63503f542472462b3-Abstract-Conference.html}{Replicability in learning: Geometric partitions and Sperner-KKM lemma}, Adv. Neural Inf. Process. Syst. \textbf{37} (2024).
+\bibitem{Chen} M. Chen, A. Bastan, A. Pavan and N. V. Vinodchandran, \href{https://arxiv.org/abs/2611.04532}{The price of list replicability: Tight bounds for bias estimation}, arXiv:2611.04532 (2026).
+\bibitem{MSSP} S. Ghentiyala, P. Kamath, R. Kumar and P. Manurangsi, \href{https://arxiv.org/abs/2609.02880}{Overcoming the randomness-utility trade-off in answering differentially private linear queries}, arXiv:2609.02880 (2026).
+\bibitem{IWK} I. Issa, A. B. Wagner and S. Kamath, \href{https://arxiv.org/abs/1807.07878}{An operational approach to information leakage}, arXiv:1807.07878 (2018).
+\bibitem{Lovasz} L. Lov\'asz, \href{https://doi.org/10.1016/0012-365X(75)90058-8}{On the ratio of optimal integral and fractional covers}, Discrete Math. \textbf{13} (1975), 383--390.
+\bibitem{Kuhn} F. Kuhn, P. von Rickenbach, R. Wattenhofer, E. Welzl and A. Zollinger, \href{https://people.csail.mit.edu/fkuhn/publications/cocoon05.pdf}{Interference in cellular networks: The minimum membership set cover problem}, COCOON (2005).
+\bibitem{Local} K. Shanmugam, A. G. Dimakis and M. Langberg, \href{https://arxiv.org/abs/1301.5359}{Local graph coloring and index coding}, arXiv:1301.5359 (2013).
+\bibitem{Hard} J. Liao, O. Kosut, L. Sankar and F. P. Calmon, \href{https://arxiv.org/abs/1806.00063}{Privacy under hard distortion constraints}, arXiv:1806.00063 (2018).
+\bibitem{Liu} Y. Liu, L. Ong, S. Johnson, J. Kliewer, P. Sadeghi and P. L. Yeoh, \href{https://arxiv.org/abs/2102.01908}{Information leakage in zero-error source coding: A graph-theoretic perspective}, arXiv:2102.01908 (2021).
+\end{thebibliography}
+\end{document}

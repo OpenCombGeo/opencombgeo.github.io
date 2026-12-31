@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\eps}{\varepsilon}
+\title{A Dimension-Uniform Packing Bound for Error-Resilient Space Partitions}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $K$ be the unit ball of a norm on $\mathbb R^d$, normalized to volume one, and let $\Delta(K)$ denote its translative packing density. For $d\ge2$ and $k\ge d+1$ we prove that the supremal separation between distinct equally colored tiles in a partition into connected tiles of volume at most one with $k$ colors differs from $2(\Delta(K)k)^{1/d}$ by at most an absolute additive constant. Moreover, every prescribed lattice of covolume one admits a periodic $k$-coloring with the same bound up to twice its covering radius. The coefficient two is optimal uniformly over lattices and dimensions. In Euclidean coordinates this gives an error $O(\sqrt d)$ on the ordinary unit-cube grid, uniformly in the dimension and number of colors. The proof does not require the densest packing to be a lattice packing: we perturb many shifted copies of a near-optimal periodic packing by random fields with summably small Lipschitz constants and control the resulting local mass fluxes by the Lov\'asz local lemma.
+\end{abstract}
+
+\section{Introduction}
+
+In an error-resilient space partition a point is represented by the color of its tile together with an approximate position. Recovery of the tile is possible whenever the position error is less than half the distance between distinct tiles of the same color. Dunkelman, Geyzel, Keller, Keller, Ronen, Shamir and Tessler introduced this setting in \cite{Early,ICALP,Dunkelman}. In particular, they proved that $d+1$ colors are necessary and sufficient for positive separation under their bounded-tile conditions. For many colors a packing argument bounds the separation from above; their Theorem 1.2 determines its leading term in dimensions $2,3,8,24$ using the known optimal packings.
+
+\begin{definition}
+Let $K\subset\mathbb R^d$ be a centrally symmetric convex body of volume one, centered at the origin, and write $\|\cdot\|$ for its norm. For a partition of $\mathbb R^d$ into connected measurable sets of volume at most one, assign each tile one of at most $k$ colors. Its separation is the infimum of $\|x-y\|$ over all points $x,y$ belonging to distinct tiles of the same color. Let $f_K(k)$ be the supremum of this separation. For a lattice $\Lambda$ of covolume one, let $g_{K,\Lambda}(k)$ be the supremum of the infimum of distances between distinct equally colored lattice points in a coloring invariant under a finite-index sublattice of $\Lambda$. The covering radius of $\Lambda$ in this norm is $\sup_x\inf_{z\in\Lambda}\|x-z\|$.
+\end{definition}
+
+Write $\Delta(K)$ for the supremal upper density of packings by translates of $K$. The upper bound for both quantities is
+\[
+ T=2(\Delta(K)k)^{1/d}.
+\]
+In dimensions where an optimal lattice packing is known, passing from its lattice to a coloring by cosets gives a bounded additive error. The difficulty with arbitrary packings is to distribute their translated copies evenly enough to obtain a coloring of a fixed lattice.
+
+There is a closely related qualitative result implicit in the work of McDiarmid and M\"uller \cite[Section~5]{MM} on geometric graphs. Their Lemma~5.2 is deterministic: for each $\eps>0$, there are finitely many functions $\varphi_i$ and a constant $c$ such that the chromatic number of the graph on any finite set $V$ with edges at norm distances at most one is at most
+\[
+ (1+\eps)\max_i\sup_{z\in\mathbb R^d}\sum_{v\in V}\varphi_i(v-z)+c.
+\]
+The functions in their proof are nonnegative step functions on finite cube grids and are $(1+\eps)$-feasible: their sum over any set separated by distances strictly greater than $1+\eps$ is at most one. By rescaling their Lemma~5.3, the integrals of these functions are at most $(1+\eps)^d/(2^d\Delta(K))$ in our normalization. Counting lattice points in the fixed step-function boxes on a lattice of mesh tending to zero, uniformly in translations, gives the fixed-dimensional leading term by taking $\eps\to0$ after the mesh tends to zero. In coordinates given by a lattice basis, with the norm transformed accordingly, the commensurate mesh construction in their proof also permits periodic colorings. It is the quantitative additive error, not the qualitative leading term, which concerns us here.
+
+One way to obtain a quantitative bound is to superpose independently shifted packings and to match the resulting points to a grid by multiscale transport. Requiring simultaneous concentration at every position introduces a logarithmic loss. We instead decompose the transport into random deformations at successive scales. Each deformation moves nearby points of a single color almost coherently, and hence changes their separation only slightly. The random variables are localized, so the count fluctuations can be controlled by local rather than global concentration estimates. We use discrete flows to accumulate these estimates without imposing uniform pointwise accuracy at every scale.
+
+\section{Main result}
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that for every $d\ge2$, every volume-one norm ball $K$, and every integer $k\ge d+1$,
+\[
+ 0\le T-f_K(k)\le C.
+\]
+For every lattice $\Lambda$ of covolume one and covering radius $R$ in the norm of $K$, we also have
+\[
+ 0\le T-g_{K,\Lambda}(k)\le C+2R.
+\]
+\end{theorem}
+
+\begin{corollary}\label{uniform}
+In the ordinary Euclidean norm, write $\kappa_d$ for the volume of the Euclidean unit ball and $\Delta_d$ for its packing density. Both the separation $f(d,k)$ for volume-at-most-one tiles and the separation $g(d,k)$ for periodic colorings of $\mathbb Z^d$ satisfy
+\[
+ 0\le 2(\Delta_d k/\kappa_d)^{1/d}-f(d,k)\le C'\sqrt d,
+ \qquad
+ 0\le 2(\Delta_d k/\kappa_d)^{1/d}-g(d,k)\le C'\sqrt d
+\]
+with an absolute constant $C'$. The lower bound for $f(d,k)$ is realized by colorings of the unit-cube grid. In particular the ratio to the packing upper bound tends to one uniformly whenever $k^{1/d}\to\infty$.
+\end{corollary}
+
+We first prove a bounded-error estimate for lattices of bounded covering radius in dimensions $d\ge3$. The theorem for general lattices will then follow from a separate matching argument.
+
+The packing upper bounds follow by selecting one representative from each tile meeting a large cube, in that cube. For positive separation $t$ there are finitely many such representatives, and there are at least as many as the cube's volume. Each color is a $t$-separated set. Replicating the representatives periodically with a boundary gap of fixed width (depending on $K$ and $t$) gives a packing by translates of $(t/2)K$. Dividing by the large cube's volume and passing to the limit gives $1\le k\Delta(K)/(t/2)^d$. For a lattice coloring count lattice points instead. The case $t=0$ is immediate.
+
+We use nearest-lattice cells with ties broken by lexicographic order on the lattice points. The resulting measurable sets are translates of one another, have volume one, and lie in the radius-$R$ balls about their sites. They are star-shaped about their sites: moving toward a nearest site preserves its distance inequalities by the triangle inequality, including strict inequalities against all sites with higher priority. Consequently
+\begin{equation}\label{tiles}
+ f_K(k)\ge g_{K,\Lambda}(k)-2R.
+\end{equation}
+
+\section{Periodic approximation and a random deformation}
+
+Fix $R\ge1$ and assume that $d\ge3$ and $\Lambda$ has covering radius at most $R$. Constants in this section and the next may depend on $R$, but not on $d,K,\Lambda,k$. Let $B$ be a sufficiently large constant power of two, to be fixed by the estimates below. Let $s$ be the largest integral power of two at most $T/100$. If $s<B$ there is nothing to prove, since $T<200B$. Otherwise set
+\[
+ D=T(1-4/s).
+\]
+
+Choose $d$ independent vectors $b_i\in\Lambda$ with $\|b_i\|\le3R$. Such vectors exist because the vectors of length at most $3R$ generate the lattice: follow the segment between two lattice points by steps of length at most $R$ and replace intermediate points by nearest lattice sites. Successive sites differ by at most $3R$. In the basis $b_1,\ldots,b_d$ each coordinate of a vector $x$ is bounded in absolute value by $A\|x\|$, where $A=d!(3R)^d$. Indeed the basis determinant has modulus at least one, being a nonzero integer multiple of the lattice covolume, and the determinant of $d$ vectors in $K$ is at most $d!$, by the volume of their simplex with the origin. Cramer's rule gives the assertion.
+
+Put $P=\lceil100AdTs\rceil$, and let $\Gamma$ be spanned by the $Pb_i$. Every nonzero vector of $\Gamma$ has norm at least $P/A$. The index $J=[\Lambda:\Gamma]$ satisfies
+\begin{equation}\label{index}
+ J\le P^d A,\qquad \log J\le C_R d^2\log(ds).
+\end{equation}
+In the parallelotope whose basis coordinates are in $[AD,P-AD)$ take a $D$-separated set of maximum cardinality and repeat it modulo $\Gamma$. Distinct period translates have separation at least $D$ because one basis coordinate differs by at least $2AD$. If $\rho$ is the resulting number density, then
+\begin{equation}\label{lambda}
+ \lambda:=k\rho\ge
+ \left(\frac{1-1/(ds)}{1-4/s}\right)^d\ge1+2/s.
+\end{equation}
+Indeed, every packing by translates of $(D/2)K$ has center density at most the maximum cardinality in the inner parallelotope divided by its volume, by covering a large window with translates of that parallelotope and passing to the limit. The ratio of its volume to the period volume is $(1-2AD/P)^d\ge(1-1/(ds))^d$, proving the first inequality. The second follows since $(1-1/(ds))/(1-4/s)\ge1+2/s$.
+
+Write $X=\mathbb R^d/\Gamma$ with its quotient metric and volume measure. All balls of radius at most $10T$ used below inject into $X$; larger balls in $X$ have volume at most the volume of their Euclidean-space lifts before quotienting.
+
+\begin{lemma}\label{jitter}
+There is an absolute $c$ and, for each positive $L$, a probability law $\nu_L$ supported in $LK$ with density at most $(c/L)^d$. There is a random periodic field $v:X\to LK$ with this marginal law at every point, whose every realization is $1/(LT)$-Lipschitz. It is a function of finitely many independent scalar random variables; each affects only points within distance $2H$ of an anchor, where $H=C_d L^2 T$ and $\log C_d=O(d\log d)$. At each point the field depends on at most $(d+1)5^d$ of these variables.
+\end{lemma}
+
+\begin{proof}
+First construct a Lipschitz map from $[0,1]^{d+1}$ into $K$ whose image of the uniform law has density at most $c^d$. Choose a basis maximizing the absolute determinant of $d$ vectors in $K$. In these coordinates $K$ is contained in $[-1,1]^d$ by maximality, and contains $[-1/d,1/d]^d$ by convexity. Take the closed coordinate cubes of side $1/d$ intersecting $K$. Their number $N$ is at most $(2d+3)^d$ and their common physical volume $V$ satisfies $NV\ge1$. Their touching graph is connected, since $K$ is connected, and has degree at most $3^d$. Traverse a spanning tree twice by a closed walk of length $2(N-1)$; here $N\ge2$. Use the first coordinate of the input to interpolate the successive cube centers linearly in equal time intervals, and the other $d$ coordinates to add independent uniform noise in a centered coordinate cube of side $1/d$. Divide the sum by two.
+
+Every cube center is in $(3/2)K$, the noise is in $K/2$, and successive centers differ by a vector in $K$. Before the final division, a point can be reached with positive density only from steps whose initial centers lie within coordinate distance $3/(2d)$ of it. There are at most $4^d$ such centers, each starting at most $3^d$ steps. Thus the density before division is at most $12^d/(2(N-1)V)\le12^d$ and after division at most $24^d$. The speed of the walk is at most $2(N-1)$ in the norm, and the linear noise map is $1$-Lipschitz from the maximum norm of its input coordinates. The map has Lipschitz constant $\exp(O(d\log d))$. Denote the map by $F$.
+
+To construct each of the $d+1$ input fields independently, choose a maximal $H$-separated net in $X$, and put an independent uniform scalar in $[0,1]$ at every net point. At $x$ take their weighted mean $Y(x)$ with weights proportional to $(2H-\operatorname{dist}(x,z))_+$ at net points $z$. There are at most $M=5^d$ nonzero weights: lift the anchors near $x$ and pack their disjoint radius-$H/2$ balls inside a radius-$5H/2$ ball. The denominator of the weights is at least $H$ by maximality. Comparing two weighted means using the union of their contributing anchors and the $1$-Lipschitz unnormalized weights shows that each sample of $Y$ is $4M/H$-Lipschitz.
+
+Let $F_x^*$ be the distribution function of $Y(x)$. Conditioning on all scalars except the one with largest weight shows that the density of $Y(x)$ is bounded by $M$. Coupling $Y(x)$ and $Y(y)$ by the same scalars yields
+\[
+ |F_x^*(u)-F_y^*(u)|\le 4M^2\operatorname{dist}(x,y)/H.
+\]
+Consequently $F_x^*(Y(x))$ is uniform on $[0,1]$ at each $x$ and is $8M^2/H$-Lipschitz for every realization. Compose the $d+1$ independent fields so obtained with $LF$. Taking $C_d$ large enough to dominate $8M^2$ times the Lipschitz constant of $F$ gives the required Lipschitz bound and its asserted growth. The marginal law is the law of $LF$ on the uniform input. Variables can influence only their own anchor neighborhoods. The same proof applies when $H$ exceeds the torus diameter.
+\end{proof}
+
+\section{Control of local mass transfers}
+
+We work on the quotient $X$ and retain labels of all packing centers, even if different colors coincide. Begin with $k$ independently and uniformly shifted copies of the packing in Section~3, one per color. The scales of deformation are $s,s/2,\ldots,B$. Include a further, artificial scale $B/2$ at which no points will be moved. For each of these scales $L$, let $K_L$ denote the convolution of the laws $\nu_L,\nu_{L/2},\ldots,\nu_{B/2}$ (the symbol $K_L$ here denotes a probability law, not a dilate of the norm ball). It is supported in $2LK$ and has density at most $(c/L)^d$ since convolution with a probability measure cannot increase the density bound. If $\mu$ is the counting measure of all centers, our load on a nearest-lattice cell before stage $L$ is its mass under $\mu*K_L$.
+
+\begin{lemma}\label{initial}
+The initial shifts can be chosen so that every cell has load between $\lambda(1-1/s)$ and $\lambda(1+1/s)$.
+\end{lemma}
+\begin{proof}
+A single color contributes at most $(c/s)^d$ to a cell: every candidate contributing to its load is within distance $2s+R$ of its site, and that neighborhood has diameter less than $D$ for large $B$. Each cell has volume one and the expected total load is $\lambda$ by translation invariance. Contributions are independent across the colors. The multiplicative Chernoff inequality for independent variables in $[0,1]$, after rescaling, gives failure probability at most
+\[
+ 2\exp(-\lambda s^{d-2}/(3c^d)).
+\]
+This is less than $1/J$ for sufficiently large $B$, uniformly for $d\ge3$ and $s\ge B$, by \eqref{index}. Indeed $s^{d-2}/c^d$ dominates any fixed multiple of $d^2\log(ds)$ in this range as $B\to\infty$. The union bound proves the lemma.
+\end{proof}
+
+Define a graph on the lattice sites modulo $\Gamma$ by joining distinct sites of quotient distance at most $2R+1$. The degree is at most $Q=(3R+1)^d$: their disjoint volume-one cells are contained in the radius-$(3R+1)$ ball around a site. Choose one orientation for every edge. A signed flow on this graph contributes to the load at a site by its total incoming flow minus its total outgoing flow. This convention is independent of the arbitrary choice of orientations.
+
+At scale $L$, freeze the current centers, choose mutually independent fields from Lemma~\ref{jitter} for the colors, and move each center $x$ to $x+v(x)$ with its own color's field. The minimum same-color separation in the periodic lift stays above $T/2$ throughout: each deformation multiplies a guaranteed lower bound by at least $1-1/(LT)$, so the loss relative to $D\le T$ is at most $\sum_{L\ge B}1/L\le2/B$.
+
+We express the effect of this movement on the loads by an explicit flow. For each fixed center $x$, take an auxiliary vector $w$ with distribution $K_{L/2}$, independent of the field. Consider the sequence of cells visited by
+\[
+ x+w+jv(x)/L,\qquad j=0,1,\ldots,L.
+\]
+Successive points have distance at most one, so their cells are either equal or adjacent. For an oriented edge $e$ let $J_{x,e}(v)$ be the expectation, over $w$ alone, of the number of forward crossings minus the number of reverse crossings. At each step a forward crossing of $e$ requires its tail cell at the start, and a reverse crossing requires the tail cell at the end. Since that cell has volume one and the density of $w$ is at most $(2c/L)^d$, the expected totals of either kind are at most $L(2c/L)^d$. Thus
+\[
+ |J_{x,e}(v)|\le L(2c/L)^d.
+\]
+By telescoping the intermediate cell occupancies, the net incoming flow of $J_{x,e}(v)$ at each cell equals its mass under the law of $x+v(x)+w$ minus its mass under the law of $x+w$. Since $v(x)$ has marginal law $\nu_L$, the centered flow
+\[
+ J_e=\sum_x\big(J_{x,e}(v)-\mathbb E_v J_{x,e}(v)\big)
+\]
+has net incoming flow equal to the exact change in load from $\mu*K_L$ before the stage to the new counting measure convolved with $K_{L/2}$ after the stage.
+
+\begin{lemma}\label{local}
+At every stage the fields can be chosen so that simultaneously on all edges
+\[
+ |J_e|\le \lambda L^{-1/4}/Q.
+\]
+\end{lemma}
+\begin{proof}
+Write $a=\sum_{j\ge0}(2^j B)^{-1/4}$, and choose $B$ such that $a\le1/10$. Suppose the assertion holds at all preceding scales. Then, by Lemma~\ref{initial} and summing the incident flows, the current loads are at most $\lambda(1+1/s+a)\le2\lambda$.
+
+For a fixed edge with tail site $z$, all potentially contributing centers satisfy $\operatorname{dist}(x,z)\le2L+R$: at a crossing the auxiliary path has a point in the tail cell. No two such centers have the same color since the diameter of this neighborhood is less than $T/2$. Furthermore the entire current smoothed mass of each such center lies in cells with sites within $4L+2R$ of $z$. There are at most $(4L+3R)^d$ such cells, by the volume bound for their disjoint unit-volume cells. Hence there are at most $2\lambda(4L+3R)^d$ contributing centers. In particular these contributions to $J_e$ are independent, since they use fields of distinct colors. Hoeffding's inequality, with each uncentered summand in the interval $[-L(2c/L)^d,L(2c/L)^d]$, bounds the failure probability for the edge by
+\begin{equation}\label{prob}
+ p\le2\exp(-\lambda L^{d-5/2}/c_R^d)
+\end{equation}
+for a constant $c_R\ge1$. Indeed the square of the threshold is $\lambda^2 L^{-1/2}/Q^2$, and the sum of squared interval lengths is bounded by $\lambda c_R^d L^{2-d}$, after increasing $c_R$.
+
+Let two failure events be neighbors when they use a common independent anchor scalar. Each edge event uses at most $2\lambda(4L+3R)^d(d+1)5^d$ scalars. Each scalar is associated with one color, and can affect only its centers within $2H$ of its anchor. Lifting them near the anchor and packing their disjoint balls of radius $T/4$ shows that their number is at most $(1+8H/T)^d$. This argument works even if the radius exceeds the injectivity radius, since the lifted centers remain separated. Each such center can contribute to at most $(2L+2R)^d Q$ edge events, counting possible tail sites by their disjoint cells. Thus the dependency degree $m$ satisfies
+\begin{equation}\label{dependency}
+ \log(m+1)\le\log\lambda+C_R d^2\log(dL),
+\end{equation}
+using $\log(H/T)=O(d\log d+\log L)$. Failure events are independent of the entire family of events outside their neighborhoods.
+
+The symmetric Lov\'asz local lemma applies because $ep(m+1)\le1$. To check the uniform choice of $B$, observe that for any fixed $c_R,C_R$ the ratio of
+\[
+ L^{d-5/2}/c_R^d=c_R^{-3}L^{1/2}(L/c_R)^{d-3}
+\]
+to $1+C_R d^2\log(dL)$ tends to infinity uniformly over $d\ge3$ as the lower bound on $L$ tends to infinity. This follows, for example, by separating $\log(dL)=\log d+\log L$ and using exponential growth in $d-3$ to dominate the polynomial factors in $d$. Also $\log\lambda\le\lambda$ for $\lambda\ge1$. Equations \eqref{prob} and \eqref{dependency} thus give the claimed local-lemma inequality with a constant $B$ depending only on $R$. After choosing a successful realization at this scale, freeze it and repeat. No independence between different scales is required.
+\end{proof}
+
+\section{Matching and the bounded-radius estimate}
+
+At the end of the last stage write $\mu_*$ for the resulting counting measure; the final loads are the masses of $\mu_* *\nu_{B/2}$. Let $U$ be any set of lattice sites modulo $\Gamma$, and let $V$ consist of $U$ and all its graph neighbors. Every edge leaving $V$ has its endpoint in $V\setminus U$. Hence there are at most $Q|V\setminus U|$ such edges. By cancellation of internal flows, Lemmas~\ref{initial} and \ref{local} show that the final total load on the cells of $V$ is at least
+\[
+ \lambda\big((1-1/s)|V|-a|V\setminus U|\big)\ge |U|,
+\]
+where $a\le1/10$ and \eqref{lambda} ensure the last inequality. A center contributing to this final load lies within distance $B/2+R$ of a site in $V$. Such a site lies within distance $2R+1$ of $U$.
+
+Construct a bipartite graph joining each lattice site to all final labeled centers within quotient distance $3R+1+B/2$. Every center contributes at most one to the final load, so the preceding inequality proves Hall's condition. There is therefore an injection matching every site modulo $\Gamma$ to a distinct labeled center. Lift the matched centers within the indicated distance of the matched sites, and extend the matching periodically. Distinct lattice points then match distinct lifted centers, including across period boundaries. Color each lattice point by its matched center's color. Distinct points of the same color have distance at least
+\[
+ D-2/B-2(3R+1+B/2)\ge T-C_R',
+\]
+where $C_R'$ depends only on $R$, since $T/s<200$. Together with the trivial range this proves the required bounded-radius estimate. The matching principle is illustrated in Fig.~\ref{fig:matching}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{figure-1.pdf}
+\caption{Schematic matching of lattice sites to nearby labeled packing centers. An injection transfers the colors to the sites while losing at most twice the matching distance in same-color separation.}
+\label{fig:matching}
+\end{figure}
+
+\section{General norms and arbitrary lattices}
+
+By the lattice covering theorem of Ordentlich, Regev and Weiss \cite[Theorem~1.1]{ORW}, every volume-one convex body in $\mathbb R^d$ admits a lattice covering of density at most $cd^2$ for an absolute $c$ (enlarging the constant in the infimum bound). Scaling the covering lattice to covolume one therefore provides a lattice $M$ with covering radius at most $(cd^2)^{1/d}$ in the norm of $K$. This is bounded by an absolute constant $R_0\ge1$. For $d\ge3$, the preceding argument gives a periodic coloring of $M$ of separation at least $T-C_0$ with an absolute constant $C_0$.
+
+For $d=2$, the classical packing theorem of Fejes T\'oth \cite[Theorem~1 and p.~63]{FT} gives an optimal lattice packing of translates of a centrally symmetric convex disk. Normalize its lattice $M$ to covolume one. Its shortest nonzero norm length is $b=2\sqrt{\Delta(K)}$. Its covering radius is at most $b$: otherwise a translate of $M$ by a point at distance greater than $b$ from it could be added, doubling the center density without reducing separation, contrary to optimality. Since $b\le2$, this lattice has bounded covering radius. Color its sites by the cosets modulo $\lfloor\sqrt k\rfloor M$. The number of colors is at most $k$ and the separation is $b\lfloor\sqrt k\rfloor\ge T-2$. Thus in every dimension $d\ge2$ we have a lattice $M$ of covolume one and absolutely bounded covering radius, with a periodic coloring of separation at least $T-C_0$. Equation \eqref{tiles} proves the assertion for unrestricted partitions.
+
+To transfer the coloring to any prescribed lattice $\Lambda$ of covolume one, we give an elementary periodic matching argument. By reversing a basis vector if necessary choose oriented basis matrices $A_M,A_\Lambda$ of determinant one. Matrices in $\operatorname{SL}_d(\mathbb Q)$ are dense in $\operatorname{SL}_d(\mathbb R)$: elementary row additions generate the latter group by Gaussian elimination, and approximating their parameters by rationals proves density. Consequently there are lattices $M'=A_\Lambda Q\mathbb Z^d$, $Q\in\operatorname{SL}_d(\mathbb Q)$, obtained from $M$ by linear determinant-one maps $S=A_\Lambda Q A_M^{-1}$ arbitrarily close to the identity in the given norm. The lattice $M'$ is commensurable with $\Lambda$, because a positive integer clears all denominators of both $Q$ and $Q^{-1}$.
+
+Transport the periodic coloring of $M$ to $M'$ by $S$. For $\eps>0$ arbitrarily small the map can be chosen with $\|S-I\|_{\mathrm{op}}\le\eps$; then the covering radius of $M'$ is at most $(1+\eps)R_0$ and its coloring has separation at least $(1-\eps)(T-C_0)$ (when this quantity is positive). Take a common finite-index period sublattice of $M'$ and $\Lambda$ contained in the period sublattice of the coloring. Such a sublattice exists by commensurability and can be enlarged in period size by integer multiplication. On the common torus the two families of nearest-site cells have volume one per site, and the same number of sites. Join sites whose cells have overlap of positive volume. For any collection of $\Lambda$-cells their total volume is their number, and the overlapping $M'$-cells cover this union up to null sets. Hence Hall's condition holds. The resulting bijection extends periodically to a matching between the lattices, with each displacement at most $R+(1+\eps)R_0$ by the overlap condition. For completeness, on the torus a matched pair has a lift satisfying this distance bound; assigning one such lift per pair and extending by the common period gives a bijection of the full lattices. Coloring by the transferred labels therefore gives separation at least
+\[
+ (1-\eps)(T-C_0)-2R-2(1+\eps)R_0.
+\]
+Letting $\eps\downarrow0$ in the supremum defining $g_{K,\Lambda}(k)$ yields
+\[
+ g_{K,\Lambda}(k)\ge T-C_0-2R_0-2R.
+\]
+This finishes the proof of Theorem~\ref{main}. The matching used here is an elementary periodic quantitative variant of the bounded-displacement construction for two equal-density lattices (see Haynes, Kelly and Weiss \cite[Proposition~2.1]{HKW}); much more general relations between discrepancy and bounded displacement are known, see Laczkovich \cite{Lacz}.
+
+\section{Euclidean normalization and sharpness}
+
+For Corollary~\ref{uniform} take $K=\kappa_d^{-1/d} B_2^d$ with $B_2^d$ the ordinary Euclidean unit ball. The unit-cube grid has covering radius $\kappa_d^{1/d}\sqrt d/2=O(1)$ in this norm by Stirling's formula. For $d\ge3$ we can therefore apply the bounded-radius construction directly to $\mathbb Z^d$; in dimension two we use the transfer above with an arbitrarily small extra loss. Conversion to Euclidean distances multiplies the error by $\kappa_d^{-1/d}=O(\sqrt d)$. Coloring unit cubes by their lattice sites costs a further $\sqrt d$. A saturated packing gives $\Delta(K)\ge2^{-d}$: on a sufficiently large torus take a maximal $1$-separated set, so that its unit balls cover and its half-unit balls pack. Hence $T\ge k^{1/d}$ in volume normalization, which proves the relative asymptotic.
+
+The absolute additive order for unrestricted tiles cannot be improved to $o(1)$ uniformly in $d,k$. Indeed, if the separation is $t>0$, intersect every tile with a large cube and enlarge the intersections by open norm balls of radius $r<t/2$. Within each color these enlargements are disjoint. By the Brunn--Minkowski inequality every intersection of volume $u\le1$ has enlarged volume at least
+\[
+ (u^{1/d}+r)^d\ge u(1+r)^d.
+\]
+Only finitely many tiles meet the cube because the separation is positive. Summing and taking the large-cube limit gives $(1+r)^d\le k$, and letting $r\uparrow t/2$ gives $f_K(k)\le2(k^{1/d}-1)$. For $k=d+1$ this tends to zero as $d\to\infty$ whereas $T\ge k^{1/d}\ge1$. Rescaling to Euclidean distance shows the sharp order $\sqrt d$ for the uniform error in Corollary~\ref{uniform}. For the Euclidean grid quantity itself, among the weight-two Boolean vectors in dimension $d\ge4$ two must share a color when $k=d+1$, giving $g(d,d+1)\le2$, again far below the packing upper bound of order $\sqrt d$.
+
+Even at fixed dimension the additive error need not tend to zero as the palette grows: for the volume-one cube $K=[-1/2,1/2]^d$ and $k=m^d$, the familiar residue coloring of the unit-cube tiling gives separation $2(m-1)$, attaining the Brunn--Minkowski bound, while $T=2m$.
+
+The coefficient two of the covering radius in the general lattice transfer is also sharp if the absolute additive constant is retained. Take $K=[-1/2,1/2]^d$ and $\Lambda=d^{-(d-1)}\mathbb Z\times(d\mathbb Z)^{d-1}$. Its covolume is one, its covering radius is $R=d$, and $\Delta(K)=1$. Set $k=d^{d-1}$. Among $k+1$ consecutive lattice sites in the first-coordinate direction two share a color, so $g_{K,\Lambda}(k)\le2$. On the other hand $T=2d^{1-1/d}$, giving $(T-g_{K,\Lambda}(k))/R\to2$ by the upper error bound just proved. These examples establish uniform sharpness; they do not determine the sharp second term in the many-color limit at fixed dimension. In the plane the unrestricted Euclidean second-term problem is considered in \cite{Planar}.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{Early} O. Dunkelman, Z. Geyzel, C. Keller, N. Keller, E. Ronen, A. Shamir and R. J. Tessler, \href{https://arxiv.org/abs/2008.03675v1}{Consistent High Dimensional Rounding with Side Information}, arXiv:2008.03675v1 (2020).
+\bibitem{ICALP} O. Dunkelman, Z. Geyzel, C. Keller, N. Keller, E. Ronen, A. Shamir and R. J. Tessler, \href{https://doi.org/10.4230/LIPIcs.ICALP.2021.4}{Error Resilient Space Partitioning (Invited Talk)}, ICALP 2021, LIPIcs \textbf{198} (2021), article 4.
+\bibitem{Dunkelman} O. Dunkelman, Z. Geyzel, C. Keller, N. Keller, E. Ronen, A. Shamir and R. J. Tessler, \href{https://doi.org/10.1007/s00454-025-00804-8}{Error resilient space partitioning}, Discrete Comput. Geom. \textbf{75} (2026), 839--870.
+\bibitem{FT} L. Fejes T\'oth, \href{https://acta.bibl.u-szeged.hu/13588/}{Some packing and covering theorems}, Acta Sci. Math. (Szeged) \textbf{12/A} (1950), 62--67.
+\bibitem{HKW} A. Haynes, M. Kelly and B. Weiss, \href{https://www.math.tau.ac.il/~barakw/papers/nets.pdf}{Equivalence relations on separated nets arising from linear toral flows}, Proc. Lond. Math. Soc. \textbf{109} (2014), 1203--1228.
+\bibitem{Lacz} M. Laczkovich, \href{https://doi.org/10.1112/jlms/s2-46.1.39}{Uniformly spread discrete sets in $\mathbb R^d$}, J. London Math. Soc. \textbf{46} (1992), 39--57.
+\bibitem{MM} C. McDiarmid and T. M\"uller, \href{https://arxiv.org/abs/1101.6065}{On the chromatic number of random geometric graphs}, Combinatorica \textbf{31} (2011), 423--488.
+\bibitem{ORW} O. Ordentlich, O. Regev and B. Weiss, \href{https://arxiv.org/abs/2006.00340}{New bounds on the density of lattice coverings}, J. Amer. Math. Soc. \textbf{35} (2022), 295--308.
+\bibitem{Planar} A. Tolmachev, \href{https://opencombgeo.github.io/reading/error-resilient-second-term/}{The second term in planar error-resilient partitions}, OpenCombGeo, 25 December 2026.
+\end{thebibliography}
+\end{document}
