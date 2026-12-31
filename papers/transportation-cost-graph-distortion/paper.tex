@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\title{Exact $L_1$ distortion of transportation cost spaces on cycles and complete bipartite graphs}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\hypersetup{pdftitle={Exact L1 distortion of transportation cost spaces on cycles and complete bipartite graphs},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We give an exact finite linear program for the least distortion of a transportation cost space over a weighted finite graph into $L_1$. Its variables are coefficients of the cuts whose two sides are connected. Specializing the program to weighted cycles gives an exact optimization on pairs of edges. For the unweighted $n$-cycle the distortion is $(n-1)/\lceil n/2\rceil$, and for the geodesic circle it is two. The same principle gives the maximum of the cycle distortions for weighted cactus graphs. For the unweighted complete bipartite graph $K_{2,n}$ the exact distortion is $2-2^{1-n}\binom{n-1}{\lfloor(n-1)/2\rfloor}$. More generally, we construct a polynomial-size rational linear program for every unweighted complete bipartite graph. All these results concern embedding the space of measures, as opposed to embedding the underlying graph itself.
+\end{abstract}
+\noindent\textbf{Keywords:} transportation cost, Wasserstein distance, Lipschitz-free space, metric embedding, graph cut, linear programming.
+
+\section{Introduction}
+
+The transportation cost distance between two probability measures on a metric space is the minimum cost of moving one measure to the other, when the cost of moving a unit of mass equals the distance traveled. Embeddings of this metric into $L_1$ are of interest in metric geometry and algorithmic optimal transport. In particular, an embedding gives a single $L_1$ representation of all probability measures on the underlying space, not merely a representation of its points.
+
+For a finite metric space $(V,d)$, the corresponding transportation cost space $\TC(V)$ is the space of real vectors on $V$ of total mass zero, with norm
+\[
+ q(\mu)=\min\left\{\sum_{u,v\in V}d(u,v)\pi_{uv}:
+       \pi\text{ transports }\mu^+\text{ to }\mu^-\right\}.
+\]
+Thus $W_1(\sigma,\tau)=q(\sigma-\tau)$ for probability measures $\sigma,\tau$. We write $\Prob(V)$ for the space of these measures equipped with $W_1$.
+
+\begin{definition}
+For a metric space $X$ with at least two points, its $L_1$ distortion $c_1(X)$ is the infimum of $D\ge1$ for which a map $f:X\to L_1$ satisfies
+\[
+ \frac1D d_X(x,y)\le \|f(x)-f(y)\|_1\le d_X(x,y)
+ \qquad(x,y\in X).
+\]
+The target dimension is unrestricted.
+\end{definition}
+
+Schlumprecht~\cite[Section 3.1]{schlumprecht} discusses the problem of estimating these distortions for finite metric spaces. For a finite metric space $V$, the linearization results of Gartland and Ostrovskii~\cite[Section 5]{go} and Gartland, Ostrovskii, Rabani and Young~\cite[Theorem 5.1]{gory}, extending the reduction of Naor and Schechtman~\cite{ns}, give the exact equality of $c_1(\Prob(V))$, $c_1(\TC(V))$ and the infimum of the distortions of linear embeddings of $\TC(V)$ into finite-dimensional $\ell_1$. We use this equality throughout.
+
+When $V$ is the vertex set of a connected weighted graph, the transportation cost norm can be represented as a quotient of a weighted edge $\ell_1$ space by its cycle space, as in Ostrovska and Ostrovskii~\cite{oo}. Another relevant structural result is the characterization of the extreme points of the graph total-variation unit ball by Ostrovskii~\cite[Theorem 7]{ost}, with its weighted form in \cite[Theorems 2.2--2.3]{go}. It reduces inequalities between appropriate seminorms on graph potentials to two-valued functions whose level sets induce connected graphs. These classical structural reductions are the starting point of our optimization.
+
+Our first result makes the exact optimal distortion an explicit linear program with such cuts as variables. In general the number of constraints need not be polynomial. On a weighted cycle, however, the problem simplifies to an optimization on pairs of edges, with an explicit solution in the unweighted case. The bound $2-2/n$ for unweighted cycles was already obtained by the stochastic path construction in \cite[Example 4.1]{schlumprecht}. The exact lower bound and the improvement in odd order give
+\begin{equation}
+ c_1(\TC(C_n))=\frac{n-1}{\lceil n/2\rceil},\qquad n\ge3.
+ \label{eq:cycleintro}
+\end{equation}
+Here and throughout the paper, unweighted graphs have unit edge lengths. Equation~\eqref{eq:cycleintro} also yields the exact value two for probability measures on a geodesic circle. We extend the result to cactus graphs, using the classical separation of independent cycle spaces and wedge decompositions \cite{dko,afgz,isometric}.
+
+Our second family of examples is the complete bipartite graph. The isometric structure of the transportation cost space on the spiderweb graph $K_{2,n}$ is already described in Alexander, Fradelizi, Garc\'ia-Lirola and Zvavitch~\cite[Theorem 3.6(a)]{afgz}; see also \cite[Section 1.1]{isometric}. We use this structure to calculate its exact distortion,
+\begin{equation}
+ c_1(\TC(K_{2,n}))=
+ 2-\frac{1}{2^{n-1}}\binom{n-1}{\lfloor(n-1)/2\rfloor},
+ \qquad n\ge1.
+ \label{eq:bipintro}
+\end{equation}
+We further give an exact polynomial-size rational linear program for all $K_{m,n}$, by symmetrizing cuts and reducing the lower-bound constraints to planar arrangements of lines. This is a polynomial-time algorithm in the number $m+n$ of vertices; it does not assert a polynomial-dimensional optimal embedding.
+
+We emphasize two distinctions. Mori~\cite{mori} gives an exact formula for the worst-case distortion of the \emph{underlying} weighted graph metric on $K_{2,n}$, whereas \eqref{eq:bipintro} concerns the entire transportation cost space of its unit-edge metric. Also, we do not restrict the target to an $\ell_1$ space of the same dimension as $\TC(V)$. The corresponding Banach--Mazur distance problem, discussed for example in \cite{dko,mt}, is therefore different.
+
+\section{An exact cut linear program}
+
+Let $G=(V,E)$ be connected, with at least two vertices and positive lengths $w_e$ on its edges. Equip $V$ with the shortest-path metric. We use $\TC(G)$ and $q$ for its transportation cost space and norm. Orient its edges arbitrarily and let $D:\R^E\to\R^V$ be the signed divergence, positive at the source of a positively directed flow.
+
+Routing a transport plan along shortest paths, and conversely decomposing a signed flow into paths after deleting directed circulations, proves
+\begin{equation}
+ q(\mu)=\min_{Df=\mu}\sum_{e\in E}w_e|f_e|.
+ \label{eq:flow}
+\end{equation}
+In the first direction, cancellation does not increase cost. In the reverse direction, deleting circulations does not change divergence and cannot increase cost; the remaining flow decomposes into paths from positive to negative charges, each having length at least the shortest distance between its endpoints. This establishes both inequalities in \eqref{eq:flow}.
+
+\begin{definition}
+A bond of $G$ is a nontrivial cut $S\subset V$ such that both induced graphs $G[S]$ and $G[V\setminus S]$ are connected. We identify $S$ and $V\setminus S$ and write $\mathcal B$ for the resulting collection. An edge crosses $S$ if it has exactly one endpoint in $S$. For a charge $\mu$ put $\mu(S)=\sum_{v\in S}\mu(v)$.
+\end{definition}
+
+For $a=(a_S)_{S\in\mathcal B}$ with nonnegative coordinates set
+\[
+ N_a(\mu)=\sum_{S\in\mathcal B}a_S|\mu(S)|.
+\]
+Define the \emph{edge capacity constraints} to be
+\begin{equation}
+ \sum_{S\in\mathcal B:\,e\text{ crosses } S}a_S\le w_e
+ \quad(e\in E).
+ \label{eq:capacity}
+\end{equation}
+These constraints are equivalent to $N_a\le q$. Necessity follows by testing the charge $\delta_u-\delta_v$ for each edge $e=uv$, since $q(\delta_u-\delta_v)=d(u,v)\le w_e$. For sufficiency, any flow with $Df=\mu$ expresses $\mu$ as a sum of edge charges with coefficients $f_e$; apply the triangle inequality and then \eqref{eq:flow}.
+
+\begin{lemma}
+For every linear contraction $L:\TC(G)\to\ell_1^M$ there is a vector $a\ge0$ satisfying \eqref{eq:capacity} and
+\[
+ \|L\mu\|_1\le N_a(\mu)\le q(\mu)
+ \qquad(\mu\in\TC(G)).
+\]
+\label{lem:bond}
+\end{lemma}
+
+\begin{proof}
+Each coordinate functional of $L$ is the pairing with a potential $F:V\to\R$, determined up to an additive constant. Sorting the distinct values of $F$, we can write
+\[
+ F=\mathrm{const}+\sum_j b_j1_{S_j},
+ \qquad b_j\ge0,
+\]
+where the $S_j$ are the successive upper level sets and $b_j$ are the differences of successive levels. On a charge of mass zero,
+\[
+ \left|\sum_v F(v)\mu(v)\right|\le \sum_j b_j|\mu(S_j)|.
+\]
+Equality holds on every single edge charge $\delta_u-\delta_v$, because the nonzero differences $1_{S_j}(u)-1_{S_j}(v)$ all have the same sign. The resulting sum of absolute cut masses is therefore a contraction by \eqref{eq:flow}, and it dominates $\|L\mu\|_1$.
+
+If the induced graph on a cut side $S$ is disconnected, let $S_1,\ldots,S_r$ be its components. Replace $a_S|\mu(S)|$ by $\sum_i a_S|\mu(S_i)|$. This only increases the seminorm and preserves the contribution to each edge load: every edge crossing $S$ crosses exactly one of the $S_i$, and no edge between two distinct components exists. If it is the complementary side that is disconnected, first pass to the complement, which has the same absolute charge. In either case every child cut has a nonempty proper subset of the parent cut's crossing edges, since the ambient graph is connected and there are at least two components. Consequently the splitting terminates at bonds. Combining coefficients of identical bonds proves the lemma.
+\end{proof}
+
+This lemma is also a consequence of the known extreme-point description of the graph variation ball \cite{ost,go}. In fact, a potential is a convex combination of normalized bond potentials after rescaling its total variation. Equality in the resulting total-variation triangle inequality forces equality edge by edge, since all edge lengths in that variation norm are positive. The elementary proof above keeps track of the individual capacities needed for the linear program.
+
+Let
+\[
+ R(\mu)=\sum_{S\in\mathcal B}|\mu(S)|.
+\]
+This is a norm on the mass-zero space: the splitting argument applied to a singleton cut expresses its indicator modulo constants as a signed sum of bond indicators, so a charge vanishing on all bonds must vanish at every vertex.
+
+For each choice $\epsilon_S\in\{-1,1\}$, take the cone of charges $\mu$ satisfying $\epsilon_S\mu(S)\ge0$ for all bonds. Intersect it with $R(\mu)=1$. On this cone $R$ is linear, so its section, if nonempty, is a compact rational polytope. Let $\mathcal M$ be the union of the vertex sets of these sections. This is a finite rational set determined by $G$, independently of the edge lengths.
+
+\begin{theorem}
+The reciprocal of $c_1(\TC(G))=c_1(\Prob(V))$ is the optimum of the following finite linear program:
+\begin{equation}
+ \begin{aligned}
+ \text{maximize}\quad &\lambda\\
+ \text{subject to}\quad
+ & a_S\ge0,\quad\lambda\ge0,\\
+ &\sum_{S:\,e\text{ crosses } S}a_S\le w_e &&(e\in E),\\
+ &\sum_{S\in\mathcal B}a_S|\nu(S)|\ge\lambda q(\nu)
+       &&(\nu\in\mathcal M).
+ \end{aligned}
+ \label{eq:bondlp}
+\end{equation}
+The optimum is attained and is positive. If all lengths are rational, the optimal distortion and the coefficients of some optimal map are rational.
+\label{thm:bond}
+\end{theorem}
+
+\begin{proof}
+On each cone used to construct $\mathcal M$, $N_a$ is linear and $q$ is convex. If the inequalities $N_a(\nu)\ge\lambda q(\nu)$ hold at the vertices of the section, they hold at all convex combinations of those vertices. By homogeneity, they then hold throughout the cone. The cones cover the charge space, so these finitely many inequalities are necessary and sufficient for $N_a\ge\lambda q$.
+
+Every feasible point with $\lambda>0$ therefore yields an embedding $\mu\mapsto(a_S\mu(S))_{S\in\mathcal B}$. Conversely, Lemma~\ref{lem:bond} replaces any linear contraction by one of this form without worsening its inverse Lipschitz constant. The exact finite-metric linearization theorem \cite{go,gory} establishes the equality with the infimum over arbitrary embeddings.
+
+The feasible set is compact: each cut crosses some edge and its coefficient is bounded by the length of that edge, while $\lambda\le1$. Taking all $a_S$ equal to a sufficiently small positive constant gives a contraction whose induced norm is a positive multiple of $R$, hence dominates a positive multiple of $q$. The optimum is therefore attained and positive. If the lengths are rational, each value $q(\nu)$ is rational by the finite rational flow program \eqref{eq:flow}. Rational linear programming proves the final assertion.
+\end{proof}
+
+For completeness, the dual program has nonnegative variables $(y_e)_{e\in E}$ and $(z_\nu)_{\nu\in\mathcal M}$, with objective $\min\sum_e w_ey_e$ and constraints
+\[
+ \sum_\nu q(\nu)z_\nu\ge1,\qquad
+ \sum_{e:\,e\text{ crosses }S}y_e
+   \ge\sum_\nu |\nu(S)|z_\nu
+ \quad(S\in\mathcal B).
+\]
+Thus the method supplies both upper and lower distortion certificates. Every finite metric space is represented by its complete graph with edge lengths equal to its distances, so the program applies to every finite metric. The number of bonds and polytope vertices, however, may be large.
+
+\section{Cycles}
+
+Consider a cycle $C_n$ with successive edge lengths $w_1,\ldots,w_n>0$, $n\ge3$. With the edges consistently oriented around the cycle, $\ker D$ consists of its constant flows. By \eqref{eq:flow}, a representative $x\in\R^n$ of a charge has quotient norm
+\begin{equation}
+ q_w(x)=\min_{t\in\R}\sum_{i=1}^n w_i|x_i-t|.
+ \label{eq:median}
+\end{equation}
+Every bond is an interval of vertices with two boundary edges, and each unordered pair of distinct edges determines such a bond up to complement. Summing the divergence over the interval telescopes to the difference of the corresponding flow coordinates. Hence the optimal map in Theorem~\ref{thm:bond} can be written as
+\[
+ x\longmapsto (a_{ij}(x_i-x_j))_{i<j},
+ \qquad a_{ij}\ge0,
+\]
+on the quotient by constant flows.
+
+Write $W=\sum_i w_i$, $w(S)=\sum_{i\in S}w_i$ and $b_i=\min(w_i,W-w_i)$. A complete specialization of \eqref{eq:bondlp} follows.
+
+\begin{theorem}
+For a weighted cycle the reciprocal distortion is the optimum of
+\begin{equation}
+ \begin{aligned}
+ \text{maximize}\quad&\lambda\\
+ \text{subject to}\quad&
+ a_{ij}\ge0,\quad\lambda\ge0,\\
+ &\sum_{j\ne i}a_{ij}\le b_i &&(1\le i\le n),\\
+ &\sum_{i\in S,\,j\notin S}a_{ij}
+     \ge \lambda\min(w(S),W-w(S))
+     &&(\varnothing\ne S\subsetneq[n]),
+ \end{aligned}
+ \label{eq:cyclelp}
+\end{equation}
+where $a_{ij}=a_{ji}$ for $i\ne j$.
+\label{thm:weighted}
+\end{theorem}
+
+\begin{proof}
+The upper constraints with right-hand side $w_i$ are exactly the edge capacities. Replacing $w_i$ by $b_i$ is equivalent: an embedding satisfying the original capacities is a contraction, so its norm on the $i$th coordinate vector is at most $q_w(e_i)=b_i$; conversely $b_i\le w_i$.
+
+Sort the coordinates of $x$ in increasing order and let $g_k=x_{(k+1)}-x_{(k)}\ge0$ and $S_k$ be the indices of the $n-k$ largest coordinates. The weighted median formula \eqref{eq:median} gives
+\[
+ q_w(x)=\sum_{k=1}^{n-1}g_k\min(w(S_k),W-w(S_k)).
+\]
+Indeed a weighted median has total weight at most $W/2$ strictly on either side. Each gap contributes its length times the weight on the side of the gap not containing the median, which is the smaller of the two weights. In case the median lies inside a gap, both weights equal $W/2$. The pair-difference norm satisfies
+\[
+ \sum_{i<j}a_{ij}|x_i-x_j|=
+ \sum_{k=1}^{n-1}g_k\sum_{i\in S_k,\,j\notin S_k}a_{ij}.
+\]
+Thus the lower inequalities in \eqref{eq:cyclelp} imply the desired lower norm bound for all $x$. Testing $x=1_S$ shows they are also necessary.
+\end{proof}
+
+The same program computes the distortion of a codimension-one quotient of finite-dimensional $\ell_1$ by a line with no zero coordinates. Indeed, coordinate sign changes and rescaling by the magnitudes of a spanning vector identify the quotient isometrically with \eqref{eq:median}. If that vector has zero coordinates, the corresponding coordinate spaces split off as ordinary $\ell_1$ factors, so the distortion is the maximum of one and the distortion of the remaining quotient (with no contribution from a zero-dimensional quotient).
+
+\begin{corollary}
+For every unweighted cycle $C_n$, $n\ge3$,
+\begin{equation}
+ c_1(\TC(C_n))=
+ \begin{cases}
+  2-2/n,&n\text{ even},\\
+  2-4/(n+1),&n\text{ odd}.
+ \end{cases}
+ \label{eq:cycle}
+\end{equation}
+An optimal linear embedding is given on flow coordinates by $(x_i-x_j)/(n-1)$ for $i<j$.
+\label{cor:cycle}
+\end{corollary}
+
+\begin{proof}
+For equal lengths normalized to one, average the coefficients of any feasible solution of \eqref{eq:cyclelp} over all permutations of the edge indices. The program itself is invariant under these permutations, whether or not they are graph automorphisms. The resulting solution has a common coefficient $a$ with $(n-1)a\le1$. For a subset of size $k\le n/2$, the ratio of its cut load to $q_w(1_S)$ equals $ak(n-k)/k=a(n-k)$. Its minimum is $a\lceil n/2\rceil$. Taking $a=1/(n-1)$ realizes the optimum and gives \eqref{eq:cycle}.
+\end{proof}
+
+The value for $n=3$ is one (the metric is a tree metric with a Steiner center), whereas $n=4$ and $n=5$ give $3/2$ and $4/3$. The stochastic upper bound in \cite{schlumprecht} coincides with \eqref{eq:cycle} at even order.
+
+For arbitrary positive lengths, one also has the classical upper bound $2-2/n$ for this quotient. Here is a direct argument. Normalize $\sum_iw_i=1$ and express the quotient in ordinary $\ell_1$ coordinates, modulo the vector $w=(w_i)$. If some $w_i\ge1/2$, selecting that coordinate as weighted median in \eqref{eq:median} gives an isometric linear embedding. Otherwise put
+\[
+ b=\left(\sum_i\frac{w_i}{1-2w_i}\right)^{-1},
+ \qquad \phi_i=\frac{b}{1-2w_i}.
+\]
+Then $\phi(w)=1$. The projection $I-w\phi$ onto $\ker\phi$ has $\ell_1$ operator norm $1+b$: the $i$th column has norm $1+(1-2w_i)\phi_i=1+b$, using $0\le w_i\phi_i\le1$. Its induced quotient embedding has distortion at most this norm. Convexity of $t/(1-2t)$ for $0<t<1/2$ and Jensen's inequality give $b\le1-2/n$. This is sharp among weighted cycles of even order by Corollary~\ref{cor:cycle}; we do not determine the worst choice of weights in odd order.
+
+\section{The circle and cactus graphs}
+
+Let $\mathbb S_W$ be a circle of circumference $W>0$ with its geodesic metric. Choose an origin, identify its points with $[0,W)$, and for a finite signed measure $\mu$ of total mass zero let $F_\mu(t)=\mu([0,t])$. The endpoint convention has no effect on Lebesgue integrals. The circle transportation formula is
+\begin{equation}
+ q(\mu)=\inf_{c\in\R}\int_0^W|F_\mu(t)-c|\,dt.
+ \label{eq:circlemedian}
+\end{equation}
+This is the known circular transport formula of Rabin, Delon and Gousseau~\cite{rdg}. It also follows from \eqref{eq:median} for finite support by subdividing the circle into successive arcs, on which a representative of the flow is the cumulative mass, up to an additive constant.
+
+For arbitrary probability measures $\sigma,\tau$, approximate each by rounding its coordinates down to a grid of mesh at most $h$. This moves mass a distance at most $h$ and hence gives convergence in $W_1$. The cumulative functions of each measure converge in $L_1([0,W])$: the integral of the absolute difference of two single-atom cumulative functions is the coordinate distance of the atoms, so integrating against the rounding coupling bounds the $L_1$ error by $h$. Finally, the infimum over constants in \eqref{eq:circlemedian} is $1$-Lipschitz as a function of the cumulative function in $L_1$. Thus \eqref{eq:circlemedian} holds for $\mu=\sigma-\tau$ without a finite-support assumption.
+
+\begin{theorem}
+The $L_1$ distortion of $\Prob(\mathbb S_W)$ is two. The distortion of the Lipschitz-free space over $\mathbb S_W$ is also two.
+\label{thm:circle}
+\end{theorem}
+
+\begin{proof}
+Map $\sigma$ to the function $(s,t)\mapsto F_\sigma(s)-F_\sigma(t)$ in $L_1([0,W]^2,ds\,dt/W)$. For $\mu=\sigma-\tau$, its induced difference norm is
+\[
+ N(\mu)=\frac1W\int_0^W\int_0^W
+             |F_\mu(s)-F_\mu(t)|\,ds\,dt.
+\]
+For each $t$, the inner integral is at least $q(\mu)$ by \eqref{eq:circlemedian}, while the triangle inequality relative to a minimizing constant $c$ gives $N(\mu)\le2q(\mu)$. The resulting distortion is at most two.
+
+For the converse, the equally spaced $n$-point subset of $\mathbb S_W$ is isometric to the cycle metric with lengths $W/n$. Its probability measures form an isometric subspace of the full probability space. Along even $n$, Corollary~\ref{cor:cycle} gives $c_1(\Prob(\mathbb S_W))\ge2-2/n$, and the limit gives the lower bound two. The Lipschitz-free space is the completion of the finitely supported zero-mass measures in their transportation cost norm. The same linear pair-cumulative map extends to it by continuity; the lower bound again follows from the equally spaced subsets.
+\end{proof}
+
+The conclusion concerns distortion into an unrestricted $L_1$ space, and not the Banach--Mazur distance of the free space onto a prescribed $L_1$ space. Its isomorphism to $L_1$ was known; see for example \cite[Section 4]{kroll}.
+
+\begin{definition}
+A cactus graph is a connected graph in which no edge belongs to two distinct simple cycles. Its metric realization replaces each edge by a closed segment of the given positive length, with the induced shortest-path metric.
+\end{definition}
+
+\begin{theorem}
+For a finite weighted cactus graph, the distortion of its transportation cost space equals the maximum of one and the distortions of its weighted cycle blocks. For the metric realization of a finite cactus graph, the distortion of its probability measure space equals one if it is a tree, and two if it contains a cycle.
+\label{thm:cactus}
+\end{theorem}
+
+\begin{proof}
+The kernel of the divergence is spanned by the oriented cycles, whose edge supports in a cactus are disjoint. To see the spanning assertion, remove one edge from each cycle to obtain a spanning tree, and subtract suitable multiples of the corresponding oriented cycles from a circulation to make it vanish on every removed edge. A circulation on a tree is zero, by successively considering its leaves. Hence the weighted edge $\ell_1$ space splits as an $\ell_1$ direct sum of the cycle edge spaces and the individual bridge coordinates, and its quotient by the circulation space splits correspondingly. The distortion of a finite $\ell_1$ direct sum equals the maximum of the distortions of its summands: restriction gives the lower bound, and the direct sum of their contractive embeddings gives the upper bound. This proves the discrete assertion, using Theorem~\ref{thm:weighted}.
+
+For the metric realization, each cycle or bridge segment $B$ has a gate projection $\pi_B$ onto it. This map is the identity on $B$ and maps each component attached to $B$ to its unique attachment point. Indeed a path outside the block joining two distinct points of the block would create a cycle containing bridge edges or a second cycle sharing edges with a cycle block. Such paths are therefore impossible. The projection is $1$-Lipschitz, since a path between different gates must cross $B$ between those gates. In particular, the distances on $B$ agree with its own shortest-path distances.
+
+For a finitely supported zero-mass measure $\mu$, subdivide the original graph at all its support points. The resulting graph is still a cactus. In the discrete decomposition just proved, the divergence of a flow restricted to any block is the pushforward $(\pi_B)_\#\mu$: this follows by summing the divergences over all portions attached at a gate, whose internal edge contributions cancel. Thus the exact norm identity is
+\begin{equation}
+ q(\mu)=\sum_B q_B((\pi_B)_\#\mu).
+ \label{eq:blocks}
+\end{equation}
+Here $q_B$ is the transportation cost norm on the metric block. Approximate each probability measure by measures of finite support converging in $W_1$. The projections are $1$-Lipschitz and the number of blocks is finite, so \eqref{eq:blocks} extends to differences of arbitrary probability measures.
+
+The probability measures on an interval embed isometrically into $L_1$ by their cumulative functions; this follows from the unique path flow formula for finite support and the same approximation as for \eqref{eq:circlemedian}. Each cycle has distortion two by Theorem~\ref{thm:circle}. Combining these maps using \eqref{eq:blocks} gives distortion at most two, and at most one if there is no cycle. Any cycle is an isometric subspace of the realization, so its probability measures give the lower bound two when a cycle exists. This proves the assertion.
+\end{proof}
+
+The underlying block and cycle-space decompositions are classical \cite{dko,afgz,isometric}; the exact cycle values give their stated distortion consequences.
+
+\section{Complete bipartite graphs}
+
+We now assume every edge has length one.
+
+\begin{lemma}
+Let $(x,y)$ be a charge on $K_{m,n}$, with $x\in\R^m$, $y\in\R^n$ and $\sum x_i+\sum y_j=0$. Then
+\begin{equation}
+ q(x,y)=\max(\|x\|_1,\|y\|_1).
+ \label{eq:bipnorm}
+\end{equation}
+\label{lem:bipnorm}
+\end{lemma}
+
+\begin{proof}
+Put $A=\|x\|_1$, $B=\|y\|_1$. The total transported mass between positive and negative charges is $(A+B)/2$. The distance between vertices in opposite parts is one, and that between distinct vertices in the same part is two. If $C$ denotes the mass paired across the parts in a transport plan (counting endpoints, not edge traversals), its cost is $A+B-C$. Necessarily $C\le\min(A,B)$.
+
+Suppose $A\le B$, and let $P_A,N_A$ be the positive and absolute negative masses in the first part, likewise $P_B,N_B$. Charge balance gives
+\[
+ P_A-N_B=N_A-P_B=(A-B)/2\le0.
+\]
+Consequently all positive mass in the first part can be sent to negative masses in the second part and all negative mass in the first part can be supplied from positive masses in the second part. The residual masses in the second part balance. Thus $C=A$ is achievable, and this maximizes the cross-part paired mass and minimizes cost. Interchanging the parts handles $B\le A$. This proves \eqref{eq:bipnorm}, including the case of singleton parts.
+\end{proof}
+
+For $K_{2,n}$ let $x\in\R^n$ be the leaf charges and $u,v$ the hub charges, and put $z=u-v$. The balance equation is $u+v=-\sum_i x_i$, so $(x,z)$ are free linear coordinates on the charge space. Since
+\[
+ |u|+|v|=\max(|u+v|,|u-v|),
+\]
+Lemma~\ref{lem:bipnorm} identifies the norm isometrically as
+\begin{equation}
+ q(x,z)=\max(\|x\|_1,|z|).
+ \label{eq:spider}
+\end{equation}
+This identification is the known spiderweb case of \cite{afgz,isometric}; we next calculate the distortion of that norm.
+
+\begin{theorem}
+For $n\ge1$, let
+\[
+ \kappa_n=\frac1{2^{n-1}}\binom{n-1}{\lfloor(n-1)/2\rfloor}.
+\]
+Then the transportation cost space of $K_{2,n}$ has $L_1$ distortion
+\begin{equation}
+ c_1(\TC(K_{2,n}))=2-\kappa_n.
+ \label{eq:spiderdist}
+\end{equation}
+In particular the value is $1$ for $n=1$, $3/2$ for $n=2,3$, and $13/8$ for $n=4,5$. Moreover
+\[
+ \kappa_n\sim\sqrt{\frac{2}{\pi n}}.
+\]
+\label{thm:spider}
+\end{theorem}
+
+\begin{proof}
+Let $\epsilon_1,\ldots,\epsilon_n$ be independent uniformly distributed signs and write $S_n=\sum_i\epsilon_i$. First note that $\kappa_n=\E|S_n|/n$. Indeed,
+\[
+ \E|S_n|=n\,\E\big[\epsilon_1\operatorname{sgn}(\epsilon_1+S_{n-1}')\big],
+\]
+where $S_{n-1}'=\sum_{i=2}^n\epsilon_i$ and $\operatorname{sgn}(0)=0$. Conditional on $S_{n-1}'$, the expectation on the right, before multiplication by $n$, is one at zero, $1/2$ at either of $\pm1$, and zero otherwise. Counting the corresponding binomial coefficients proves the formula for $\kappa_n$ in both parities; Stirling's formula gives the asymptotic.
+
+Set $\alpha=1/(2-\kappa_n)$. Consider the norm induced by a finite-dimensional linear $\ell_1$ map,
+\begin{equation}
+ N(x,z)=(1-\alpha)\|x\|_1+
+     \alpha\,\E\left|z+\sum_i\epsilon_i x_i\right|.
+ \label{eq:upperhub}
+\end{equation}
+Namely its coordinates are $(1-\alpha)x_i$ and
+$\alpha 2^{-n}(z+\sum_i\epsilon_i x_i)$ for all sign vectors. If $S=\sum_i\epsilon_i x_i$, symmetry gives
+\[
+ \E|z+S|=\E\max(|z|,|S|)\le q(x,z).
+\]
+Together with \eqref{eq:spider}, this proves $N\le q$ and $N\ge\alpha|z|$. The convex function $\E|\sum_i\epsilon_i x_i|$ is invariant under permutations and changes of coordinate signs. Averaging the permutations of $(|x_i|)$ shows that
+\[
+ \E\left|\sum_i\epsilon_i x_i\right|\ge\kappa_n\|x\|_1.
+\]
+Thus $N\ge(1-\alpha+\alpha\kappa_n)\|x\|_1=\alpha\|x\|_1$. We have established $\alpha q\le N\le q$, giving the upper bound.
+
+For the lower bound, let $L$ be an arbitrary linear contraction into finite-dimensional $\ell_1$ satisfying $\|L(x,z)\|_1\ge\lambda q(x,z)$. Write each coordinate of $L$ in the form $az+\sum_i b_i x_i$, where $a,b_1,\ldots,b_n$ depend on the coordinate. Let $\alpha_0=\|L(0,1)\|_1=\sum_{\mathrm{coords}}|a|$, so $\lambda\le\alpha_0$.
+
+Test $L$ on the unit vectors $(\delta e_i,\eta)$, with $i$ uniform and $\delta,\eta$ independent uniform signs. Since $(|a+b|+|a-b|)/2=\max(|a|,|b|)$, averaging gives
+\begin{equation}
+ \sum_{\mathrm{coords}}\frac1n\sum_i\max(|a|,|b_i|)\le1.
+ \label{eq:hubtest1}
+\end{equation}
+For a second test take $(\epsilon/n,0)$, again of norm one. In each coordinate, truncate $|b_i|$ at $|a|$. A sign average of an absolute sum is nondecreasing in the magnitude of each coefficient, as is seen by fixing all the other signs and applying the same identity. The truncated coefficients therefore contribute at most $\E|S_n||a|$. The remaining coefficients contribute at most their sum by the triangle inequality. Hence
+\[
+ \frac1n\E\left|\sum_i\epsilon_i b_i\right|
+ \le\kappa_n|a|+\frac1n\sum_i(|b_i|-|a|)_+.
+\]
+Summing over the coordinates of $L$, and using \eqref{eq:hubtest1}, yields
+\[
+ \lambda\le\kappa_n\alpha_0+1-\alpha_0
+       \le1-(1-\kappa_n)\lambda.
+\]
+Thus $\lambda\le1/(2-\kappa_n)$. By the finite-metric linearization theorem \cite{go,gory}, the lower bound applies to the unrestricted metric distortion as well. This completes the proof.
+\end{proof}
+
+The use of the absolute Rademacher sum in this proof is related to classical computations in the approximation of convex bodies by zonoids, for example Schneider~\cite[Lemma 5.2]{schneider}; see also the related vector-measure formulation in \cite{ocg}. The coefficient $\kappa_n$ itself is classical. Our argument uses two different tests adapted to the maximum norm \eqref{eq:spider}. The common value $3/2$ at $K_{2,2}=C_4$ also agrees with the known isometric identification of its free space with $\ell_\infty^3$ \cite{isometric}.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.86\linewidth]{figure-1.png}
+ \caption{Exact distortions for unweighted cycles and two-hub complete bipartite graphs. The horizontal line is the common limiting value two. Both curves exhibit a parity effect, but the corrections to the limit have different orders.}
+ \label{fig:distortions}
+\end{figure}
+
+\section{A polynomial-size program for general complete bipartite graphs}
+
+The general cut program can be made polynomial in the number of vertices for $K_{m,n}$. We first explain how the symmetry reduces its variables. It is harmless to allow all nontrivial cuts in Theorem~\ref{thm:bond}: the bond maps are included, and any contraction obtained from all cuts is a genuine $\ell_1$ embedding if its lower norm bound is positive. Averaging cut coefficients over the independent permutations of the two vertex parts preserves the upper and lower norm bounds.
+
+Index the cut orbits by their two cardinalities $(i,j)$, where $0\le i\le m$, $0\le j\le n$, excluding $(0,0)$ and $(m,n)$. Denote the total weight of each orbit by $c_{ij}$. Complementary cuts may be retained as separate orbits without changing the attainable norms. If $I,J$ are independent uniform subsets of the respective cardinalities $i,j$, the symmetrized norm is
+\begin{equation}
+ N_c(x,y)=
+ \sum_{i,j}c_{ij}\,
+   \E_{I,J}\left|\sum_{u\in I}x_u+\sum_{v\in J}y_v\right|.
+ \label{eq:orbitnorm}
+\end{equation}
+All edges are equivalent under these permutations, and the probability that a cut of this orbit crosses a given edge is
+\[
+ p_{ij}=\frac{i}{m}\left(1-\frac{j}{n}\right)
+       +\left(1-\frac{i}{m}\right)\frac{j}{n}.
+\]
+Consequently contraction is equivalent to
+\begin{equation}
+ c_{ij}\ge0,\qquad \sum_{i,j} p_{ij}c_{ij}\le1.
+ \label{eq:orbitcap}
+\end{equation}
+
+\begin{theorem}
+For all $m,n\ge1$, the exact value of $c_1(\TC(K_{m,n}))$ is rational and can be found by a rational linear program with $O(mn)$ variables and at most
+\[
+ O\left((m+1)(n+1)P^2\right)
+ \quad\text{lower-bound constraints},\qquad
+ P=(m+1)^2(n+1)^2.
+\]
+The constraint coefficients have bit lengths polynomial in $m+n$ and can be constructed in polynomial time.
+\label{thm:poly}
+\end{theorem}
+
+\begin{proof}
+We construct a polynomial-size list of test charges on the unit sphere of \eqref{eq:bipnorm}. Fix a charge $(x,y)$ on that sphere and partition the slots in each part according to their signs, assigning zero entries arbitrarily. Let $r$ be the number of nonnegative slots in the first part and $s$ the corresponding number in the second part. Average the charge over independent permutations within each of the four sign groups. Their four absolute masses are preserved, so the new charge has the same total mass zero and the same norm by \eqref{eq:bipnorm}. Convexity and invariance of $N_c$ show that the averaging cannot increase its value. Hence it is necessary and sufficient to verify the lower norm bound on charges constant within each of the four fixed sign groups. By symmetry we only need their sizes, not their positions.
+
+Write $A=\|x\|_1$, $B=\|y\|_1$. On the unit sphere, either $A=1$ or $B=1$. Consider the first case, put $B=b$, and let $t=\sum_i x_i=-\sum_j y_j$. The masses of the four sign groups, with the negative masses taken in absolute value, are
+\begin{equation}
+ P_A=\frac{1+t}{2},\quad N_A=\frac{1-t}{2},\qquad
+ P_B=\frac{b-t}{2},\quad N_B=\frac{b+t}{2}.
+ \label{eq:masses}
+\end{equation}
+The parameters $(t,b)$ vary over the compact triangle $|t|\le b\le1$. A group of size zero imposes the additional condition that the corresponding mass in \eqref{eq:masses} vanish. These conditions restrict the triangle to a compact rational polygon, segment, point, or empty set. Each nonempty group has constant charge equal to its mass divided by its size, with the sign of that group. The face $B=1$ is treated by exchanging the two parts.
+
+For fixed group sizes $r,s$ and orbit $(i,j)$, let $i_+,i_-$ be the numbers of selected slots in the first part's two groups, and $j_+,j_-$ in the second part's groups, with $i=i_++i_-,$ $j=j_++j_-$. The affine expression inside the absolute value in \eqref{eq:orbitnorm} is
+\begin{equation}
+ \frac{i_+}{r}P_A-\frac{i_-}{m-r}N_A
+ +\frac{j_+}{s}P_B-\frac{j_-}{n-s}N_B.
+ \label{eq:affine}
+\end{equation}
+An empty group contributes zero, without any division by zero. The probability of these counts is
+\begin{equation}
+ \frac{\binom r{i_+}\binom{m-r}{i_-}}{\binom mi}
+ \frac{\binom s{j_+}\binom{n-s}{j_-}}{\binom nj}.
+ \label{eq:hypergeo}
+\end{equation}
+It is enough to sum over feasible counts.
+
+Across all cut orbits there are at most $P$ distinct quadruples of counts, each giving an affine function \eqref{eq:affine} of $(t,b)$. The zero sets of the nonconstant functions subdivide the parameter triangle into polygonal cells. Constant nonzero or identically zero functions need not be used. The induced subdivision has $O(P^2)$ vertices: in two dimensions they arise from the intersections of pairs of lines or intersections with the boundary. In a one-dimensional feasible section the interval endpoints and the breakpoints suffice, and in dimension zero only the point need be checked. On every closed cell the signs in \eqref{eq:affine} are fixed wherever the function is nonzero. Therefore $N_c$ is affine on the cell, for all choices of the weights $c_{ij}$.
+
+It follows that the inequality $N_c\ge\lambda$ on the unit sphere is equivalent to that inequality evaluated at all the subdivision vertices for all choices of $r,s$ and the two faces. At each such point it is a linear inequality in $(c_{ij},\lambda)$, whose coefficients follow by summing the absolute values in \eqref{eq:affine} with probabilities \eqref{eq:hypergeo}. The required program is to maximize $\lambda\ge0$ subject to these inequalities and \eqref{eq:orbitcap}. The averaging and cell arguments show that the optimum is the reciprocal of the exact distortion.
+
+There are $O(mn)$ orbit variables, and two faces for each of the $(m+1)(n+1)$ sign-group size choices. This proves the stated constraint count. To bound bit lengths, all coefficients of \eqref{eq:affine} are rational with denominators formed from group sizes at most $m+n$ and a factor two. The intersection parameters arise by solving linear systems of size at most two, so their bit lengths are polynomial in $m+n$. The binomial coefficients in \eqref{eq:hypergeo} have $O(m+n)$ bits, and each expectation has polynomially many summands. Even forming common denominators by multiplication therefore gives polynomial bit lengths. The arrangement vertices and constraint coefficients can be generated by enumerating the pairs of lines and feasible quadruples of counts. This requires polynomial time in $m+n$.
+
+Finally each nontrivial orbit has $p_{ij}>0$, so the weights are bounded by \eqref{eq:orbitcap}; the reciprocal distortion is at most one. A positive feasible lower bound follows from the sum of singleton cut norms with weight $1/2$ at each singleton, which is $(A+B)/2\ge q/2$. The rational program thus has an attained positive rational maximum, and rational linear programming yields its exact value in polynomial time in the number of vertices.
+\end{proof}
+
+For comparison, Theorem~\ref{thm:poly} supplies a polynomial description of the optimum but need not yield an optimal map of polynomial target dimension, since an orbit can have many cuts. It also does not give a closed formula for $m,n\ge3$. These questions remain open in the present treatment.
+
+\section*{AI usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{afgz}
+M. Alexander, M. Fradelizi, L. C. Garc\'ia-Lirola and A. Zvavitch,
+Geometry and volume product of finite dimensional Lipschitz-free spaces,
+\emph{J. Funct. Anal.} \textbf{280} (2021), 108849.
+\href{https://doi.org/10.1016/j.jfa.2020.108849}{DOI}.
+
+\bibitem{dko}
+S. J. Dilworth, D. Kutzarova and M. I. Ostrovskii,
+Lipschitz-free spaces on finite metric spaces,
+\emph{Canad. J. Math.} \textbf{72} (2020), 774--804.
+\href{https://doi.org/10.4153/S0008414X19000087}{DOI}.
+
+\bibitem{go}
+C. Gartland and M. Ostrovskii,
+Lower estimates for $L_1$-distortion of transportation cost spaces,
+\href{https://arxiv.org/abs/2602.14852v1}{arXiv:2602.14852v1} (2026).
+
+\bibitem{gory}
+C. Gartland, M. Ostrovskii, Y. Rabani and R. Young,
+$L_1$-distortion of earth mover distances and transportation cost spaces on high dimensional grids,
+\href{https://arxiv.org/abs/2602.19434v2}{arXiv:2602.19434v2} (2026).
+
+\bibitem{kroll}
+L. Kr\"oll,
+Bachelor thesis, University of Innsbruck, Section 4.
+\href{https://www.uibk.ac.at/media/filer_public/2c/e8/2ce85906-447d-4fa6-931e-5d99922f0d6c/kroell-larissa.pdf}{Thesis}.
+
+\bibitem{mt}
+R. Medina and G. Tresch,
+Transportation cost spaces and stochastic trees,
+\href{https://arxiv.org/abs/2501.08656v1}{arXiv:2501.08656v1} (2025).
+
+\bibitem{mori}
+H. Mori,
+The exact value of $c_1(K_{2,n})$,
+\href{https://arxiv.org/abs/2602.23745v1}{arXiv:2602.23745v1} (2026).
+
+\bibitem{ns}
+A. Naor and G. Schechtman,
+Planar earthmover is not in $L_1$,
+\emph{SIAM J. Comput.} \textbf{37} (2007), 804--826.
+\href{https://doi.org/10.1137/05064206X}{DOI}.
+
+\bibitem{oo}
+S. Ostrovska and M. I. Ostrovskii,
+On relations between transportation cost spaces and $\ell_1$,
+\emph{J. Math. Anal. Appl.} \textbf{491} (2020), 124338.
+\href{https://doi.org/10.1016/j.jmaa.2020.124338}{DOI}.
+
+\bibitem{isometric}
+S. Ostrovska and M. I. Ostrovskii,
+Isometric structure of transportation cost spaces on finite metric spaces,
+\href{https://arxiv.org/abs/2112.02689}{arXiv:2112.02689} (2021).
+
+\bibitem{ost}
+M. I. Ostrovskii,
+Sobolev spaces on graphs,
+\emph{Quaest. Math.} \textbf{28} (2005), 501--523.
+\href{https://doi.org/10.2989/16073600509486144}{DOI}.
+
+\bibitem{rdg}
+J. Rabin, J. Delon and Y. Gousseau,
+Transportation distances on the circle,
+\emph{J. Math. Imaging Vision} \textbf{41} (2011), 147--167.
+\href{https://doi.org/10.1007/s10851-011-0284-0}{DOI}.
+
+\bibitem{schlumprecht}
+T. Schlumprecht,
+Transportation cost spaces and their embeddings into $L_1$, a survey.
+\href{https://people.tamu.edu/~t-schlumprecht/mini_course_extended.pdf}{Author's text}.
+
+\bibitem{schneider}
+R. Schneider,
+Crofton measures in projective Finsler spaces,
+2005, Lemma 5.2.
+\href{https://home.mathematik.uni-freiburg.de/rschnei/Wuhan.pdf}{Author's text}.
+
+\bibitem{ocg}
+OpenCombGeo, \emph{OpenCombGeo research collection}, note on vector-measure mass and zonoid distortion, 27 December 2026.
+\href{https://opencombgeo.github.io/}{Full collection}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Large simultaneous multiplicity gaps for prescribed planar distances},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\title{Large simultaneous multiplicity gaps for prescribed planar distances}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(d_1,\ldots,d_k\) be distinct prescribed positive distances. We construct \(n\)-point planar sets whose \(k\) most frequent distances are precisely these distances in the indicated order, with large gaps between consecutive multiplicities. For every fixed \(B>0\) and \(\varepsilon>0\), the construction is uniform for \(2\leq k\leq\exp(B\sqrt{\ln n})\): all \(k\) gaps, including the gap after the last prescribed distance, are at least
+\[
+ \frac{n}{k^2}\exp\left((\ln 2-\varepsilon)
+     \frac{\ln n}{\ln k+\ln\ln n}\right).
+\]
+The gap after the last prescribed distance admits the stronger bound with \(n/k\) in place of \(n/k^2\). The construction develops the prime-subset lattice-disk method previously used to separate the two largest multiplicities. Sampling the prime subsets controls the total cardinality, and solving a linear system controls the contribution of the different scales to one another's multiplicities. For fixed \(k\) the coefficient \(\ln 2\) is optimal on this logarithmic scale within the class of generically positioned full square-lattice disks used in the construction. No matching upper bound for unrestricted planar sets is asserted.
+\end{abstract}
+\noindent\textbf{Keywords.} Distance multiplicities; prescribed distances; lattice disks; probabilistic method; prime divisors; matrix inversion.
+
+\section{Introduction}
+
+For a finite set \(X\subset\mathbb R^2\) and a positive real number \(r\), let
+\[
+ \mu_X(r)=\bigl|\{\{x,y\}\subset X:\ |x-y|=r\}\bigr|.
+\]
+Only unordered pairs of distinct points are counted. Arrange the positive values of \(\mu_X(r)\), retaining one entry for each represented distance, in nonincreasing order:
+\[
+ a_1(X)\geq a_2(X)\geq\cdots\geq a_m(X)>0.
+\]
+The number \(m\) is the number of distinct distances in \(X\).
+
+Erd\H{o}s's questions on interpoint distances concern both the number of distinct distances and their multiplicities. The largest possible \(a_1(X)\), over all sets of a given cardinality, is the classical unit-distance problem. A different question, recorded as Problem 959 in the online collection of Erd\H{o}s problems, asks for the maximum gap \(a_1(X)-a_2(X)\)~\cite{E959}. Large multiplicity alone does not ensure a large gap, since several distances in the same point set may have comparable multiplicities.
+
+Clemen, Dumitrescu, and Liu~\cite[Theorem 1.9]{CDL} proved that, for sufficiently large \(n\) and \(1\leq k\leq\ln n\), one can prescribe the \(k\) most frequent distances of an \(n\)-point planar set and obtain
+\[
+ a_k(X)-a_{k+1}(X)=\Omega\left(\frac{n\ln n}{k}\right).
+\]
+Their Corollary 1.10 gives the case of the first gap, and Problem 1.11 asks whether that gap admits a bound of the form \(n^{1+c/\ln\ln n}\) for some \(c>0\).
+
+There is an earlier solution of the latter question in Star Fleet Math~\cite{SF,SFlean}, reported on 14 July 2026, with a formal lower bound \(n^{1+1/(50000\ln\ln n)}\) for the first gap for all sufficiently large \(n\). Its construction uses normalized lattice disks indexed by subsets of primes congruent to \(1\) modulo \(4\); the reduced denominator of a nonunit squared distance restricts the disks in which it can occur. We use this mechanism and do not claim it as new. A December 2026 review of Problem 959 also records a claimed lower bound of the form \(n^{1+c}\) for the first gap~\cite{LTSreview}. We have not verified that claim from its original argument. The same review explains why an accepted formal submission giving a finite algebraic encoding of the extremum does not determine its asymptotic order~\cite{LTS,LTSreview}. The single-gap problem is not the novelty claimed here.
+
+This distinction is especially important in view of the 2026 advances on the unit-distance problem: the polynomial improvement arising from the number-field construction of OpenAI, with its subsequent expositions and refinements~\cite{OpenAI,Alon,Sawin,Naslund,CW}, concerns the largest multiplicity without imposing the order or the separation of the other multiplicities. In particular, our use of square-lattice disks is not intended to approximate the largest known unrestricted unit-distance lower bound.
+
+Our contribution concerns several prescribed distances simultaneously. We prove bounds uniform for \(k\) as large as \(\exp(B\sqrt{\ln n})\), for each fixed \(B>0\). 
+
+There are two ingredients in the refinement of the lattice-disk construction. First, instead of using every prime subset of a given cardinality, we select a much smaller family satisfying all the relevant denominator-containment estimates. We equalize the weights of its disks, since a uniformly sampled subset does not in general yield a disk of uniform cardinality. Second, we combine families at the prescribed distances by solving a linear system. The multiplicities of these distances form a strictly diagonally dominant perturbation of a scalar matrix; the solution of the system compensates for the contributions of the other scales before the numbers of copies are rounded to integers. This makes it possible to prescribe the strict order and obtain a large gap at each position.
+
+\section{Main result}
+
+All logarithms are natural. The following theorem is uniform in the actual distance values, not only in their number.
+
+\begin{theorem}\label{thm:main}
+For every \(B>0\) and \(\varepsilon>0\), there exists \(n_0=n_0(B,\varepsilon)\) with the following property. Let \(n\geq n_0\) be an integer, let
+\[
+ 2\leq k\leq\exp(B\sqrt{\ln n}),
+\]
+and let \(d_1,\ldots,d_k\) be any ordered list of distinct positive real numbers. There exists an \(n\)-point set \(X\subset\mathbb R^2\) determining at least \(k+1\) distances such that its \(k\) most frequent distances, in strict order of decreasing multiplicity, are \(d_1,\ldots,d_k\). Moreover,
+\begin{equation}
+ a_i(X)-a_{i+1}(X)
+ \geq \frac{n}{k^2}
+ \exp\left((\ln 2-\varepsilon)
+       \frac{\ln n}{\ln k+\ln\ln n}\right),
+ \qquad 1\leq i\leq k, \label{eq:all}
+\end{equation}
+\begin{equation}
+ a_k(X)-a_{k+1}(X)
+ \geq \frac{n}{k}
+ \exp\left((\ln 2-\varepsilon)
+       \frac{\ln n}{\ln k+\ln\ln n}\right).
+ \label{eq:last}
+\end{equation}
+\end{theorem}
+
+For a fixed \(k\geq2\), the coefficient \(\ln 2\) in the exponent can be approached arbitrarily closely. The theorem also gives a multiplicative gain over \(n\) when the number of prescribed distances grows substantially faster than a power of \(\ln n\).
+
+\begin{corollary}\label{cor:growth}
+The following estimates hold uniformly in the prescribed distances.
+\begin{enumerate}
+\item For every fixed \(A>0\) and every \(0<\gamma<\ln 2/(A+1)\), all \(k\) gaps can be made at least
+\[
+ n\exp\left(\gamma\frac{\ln n}{\ln\ln n}\right)
+ \qquad(2\leq k\leq(\ln n)^A)
+\]
+for all sufficiently large \(n\).
+\item If \(0<b<\sqrt{\ln 2/2}\), then all \(k\) gaps can be made at least \(n\exp(c_b\sqrt{\ln n})\), uniformly for \(2\leq k\leq\exp(b\sqrt{\ln n})\), with any fixed
+\[
+ 0<c_b<\frac{\ln 2}{b}-2b.
+\]
+\item If \(0<b<\sqrt{\ln 2}\), then the last gap, while preserving the strict order of the \(k\) prescribed distances, can be made at least \(n\exp(c_b\sqrt{\ln n})\) in the same range of \(k\), with any fixed
+\[
+ 0<c_b<\frac{\ln 2}{b}-b.
+\]
+\end{enumerate}
+\end{corollary}
+
+The bounds on \(b\) are sufficient conditions for these constructions. We do not assert that they are necessary. The estimates in Theorem~\ref{thm:main} remain valid when the right-hand sides of \eqref{eq:all} or \eqref{eq:last} are smaller than \(n\).
+
+\section{Lattice disks and their squared distances}
+
+We first describe the individual components of the construction. For positive integers \(s<t\) and an integer \(M\geq2\), let \(\mathcal P\) be the set of primes \(p\in[M,2M]\) satisfying \(p\equiv1\pmod4\), where \(t=|\mathcal P|\). For each \(s\)-element subset \(S\subset\mathcal P\), put \(R_S=\prod_{p\in S}p\). Define the normalized full lattice disk
+\[
+ D_S=\frac{1}{\sqrt{R_S}}\left\{z\in\mathbb Z^2:
+                         |z|\leq\frac{3}{5}\sqrt{R_S}\right\}.
+\]
+It has diameter at most \(6/5\). In particular, if a distance in \(D_S\) is not \(1\), its squared value cannot be a positive integer.
+
+Let \(\tau(a)\) denote the number of positive divisors of an integer \(a\geq1\). Let \(r_2(a)\) denote the number of ordered pairs of integers \((u,v)\) with \(u^2+v^2=a\). The classical formula for sums of two squares gives
+\[
+ r_2(a)\leq4\tau(a),\qquad r_2(R_S)=4\cdot2^s.
+\]
+We also use \(\tau(uv)\leq\tau(u)\tau(v)\), which follows by comparing the exponents of each prime in the two integers.
+
+\begin{lemma}\label{lem:disk}
+There is an absolute \(R_0>0\) such that, if \(R_S\geq R_0\), then
+\[
+ |D_S|\leq5R_S,\qquad
+ \mu_{D_S}(1)\geq \frac{R_S2^s}{100}.
+\]
+For a nonunit distance \(r>0\) represented in \(D_S\), write \(r^2=a/b\) in lowest terms with \(a,b\) positive integers. Then \(b\geq2\), \(b\mid R_S\), and \(b\) is a product of \(j\geq1\) distinct primes of \(S\). Its multiplicity satisfies
+\[
+ \mu_{D_S}(r)\leq10R_S\,2^{s-j}\tau(a).
+\]
+\end{lemma}
+
+\begin{proof}
+The unscaled disk is contained in an axis-aligned square of side \(6\sqrt{R_S}/5\), and so its lattice-point count is at most \((6\sqrt{R_S}/5+1)^2\leq5R_S\).
+
+For every lattice displacement \(v\in\mathbb Z^2\) with \(|v|=\sqrt{R_S}\), the two disks of radius \(3\sqrt{R_S}/5\) centered at \(0\) and at \(-v\) contain a common disk of radius \(\sqrt{R_S}/10\) centered at \(-v/2\). The latter contains an axis-aligned square of side \(\sqrt{R_S}/(5\sqrt{2})\). Any interval of length \(u\) contains at least \(u-1\) integer points. Thus, for all sufficiently large \(R_S\), there are at least \(R_S/200\) choices of an integer point \(z\) such that both \(z\) and \(z+v\) belong to the unscaled disk. Summing over the \(4\cdot2^s\) displacements and dividing by two for the opposite orientations gives the unit-distance lower bound.
+
+For an arbitrary represented distance, its squared value is an integer divided by \(R_S\). Thus \(b\mid R_S\). Since \(0<a/b\leq36/25<2\), the only possible positive integer value is \(1\), and so \(b\geq2\) for a nonunit distance. The numerator of the unscaled squared displacement is \(aR_S/b\). There are at most
+\[
+ r_2(aR_S/b)\leq 4\tau(aR_S/b)
+ \leq4\tau(a)\tau(R_S/b)=4\tau(a)2^{s-j}
+\]
+oriented displacements of this value. Each has at most \(|D_S|\) origins. Again dividing by two and using the size estimate proves the last assertion.
+\end{proof}
+
+We will combine many copies of these disks and subsequently assign a position to each component. The following elementary observation makes it possible to count their contributions before doing so.
+
+\begin{lemma}\label{lem:generic}
+Given any finite family of nonempty finite planar sets, there exist disjoint congruent copies of the sets such that every distance between points in different copies occurs exactly once among such pairs and differs from every positive distance within the copies. The copies may be placed arbitrarily far apart.
+\end{lemma}
+
+\begin{proof}
+First rotate the sets independently. For each pair of sets, exclude equality of a nonzero difference vector from one rotated set with a nonzero difference vector from the other. Each equality excludes at most one relative angle, so one can avoid all of them. Then for fixed distinct sets \(P_i,P_j\), the vectors \(x-y\), \(x\in P_i\), \(y\in P_j\), are distinct for distinct pairs \((x,y)\). Indeed equality of two such vectors would give \(x-x'=y-y'\), which by the choice of rotations forces both difference vectors to vanish.
+
+Translate the sets by vectors \(t_i\). A squared distance between distinct sets has the form
+\[
+ |t_i-t_j+x-y|^2,\qquad x\in P_i,\quad y\in P_j.
+\]
+For different pairs within the same pair of sets, equality of these expressions defines a nonzero polynomial in the translation variables: the quadratic terms cancel but the distinct displacement vectors give a nonzero linear term. For different unordered pairs of sets, the quadratic terms themselves differ. Finally, equality of a squared intercomponent distance with any fixed internal squared distance, including zero, is also a nonzero polynomial condition on the translations.
+
+There are only finitely many conditions to avoid. Their zero sets have empty interior, as does their finite union. Hence suitable translations can be chosen in any open set of sufficiently separated translation vectors. This proves the assertion, including disjointness.
+\end{proof}
+
+In what follows, a family of components has an \emph{internal multiplicity} at distance \(r\) defined as the sum of the numbers of pairs at that distance within its individual components. We do not count pairs between the components until we use Lemma~\ref{lem:generic}. Thus the same family can be repeated or dilated without introducing uncontrolled contributions between its members.
+
+\section{Sampling the prime subsets}
+
+Fix \(B>0\) and \(0<\varepsilon<\ln2\). Taking a smaller \(\varepsilon\) proves the theorem also for larger \(\varepsilon\). Throughout the proof let
+\[
+ L=\ln n,\qquad D=\ln k+\ln L,\qquad
+ 2\leq k\leq \exp(B\sqrt L).
+\]
+Choose constants \(C>1\) and \(0<c<1\) sufficiently close to \(1\) that
+\begin{equation}\label{eq:constants}
+ \frac{c}{C}\ln 2>\ln 2-\frac{\varepsilon}{2}.
+\end{equation}
+Set
+\[
+ M=\left\lceil(kL)^C\right\rceil,\qquad
+ s=\left\lfloor\frac{cL}{\ln M}\right\rfloor.
+\]
+The set of primes \(\mathcal P\) is as in the preceding section. By the prime number theorem for arithmetic progressions~\cite{Davenport},
+\[
+ t\sim\frac{M}{2\ln M}.
+\]
+All asymptotic estimates below hold uniformly in the stated range of \(k\). Indeed \(\ln M=CD+o(1)\), where \(\ln L\leq D\leq B\sqrt L+\ln L\). Consequently \(s\) tends to infinity uniformly, \(s/t=O(L/M)=o(1)\), and \(1\leq s<t\) eventually. We also have
+\begin{equation}\label{eq:largests}
+ R_*=(2M)^s,\qquad \ln R_*\leq cL+s\ln2=cL+o(L).
+\end{equation}
+
+The main reason for sampling is that we need to use far fewer than all the \(s\)-subsets of \(\mathcal P\), while controlling the fraction that contain any prescribed group of primes. Define
+\[
+ h=\exp\left(-\frac{10L}{\ln L}\right),\qquad
+ H=\left\lceil\exp\left(\frac{30L}{\ln L}\right)\right\rceil.
+\]
+
+\begin{lemma}\label{lem:sampling}
+For all sufficiently large \(n\), there exist \(s\)-element subsets \(S_1,\ldots,S_H\) of \(\mathcal P\), with repetitions allowed, such that for every subset \(J\subset\mathcal P\) of cardinality \(1\leq j\leq s\),
+\begin{equation}\label{eq:sample}
+ \frac{1}{H}\bigl|\{\ell:J\subset S_\ell\}\bigr|
+ \leq \left(\frac{s}{t}\right)^j+h.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose the \(S_\ell\) independently and uniformly from all \(s\)-subsets. For fixed \(J\) of size \(j\), the probability of containment is
+\[
+ \Pr(J\subset S_\ell)=
+ \prod_{i=0}^{j-1}\frac{s-i}{t-i}\leq(s/t)^j.
+\]
+Hoeffding's inequality~\cite{Hoeffding} for the \(H\) independent indicator variables shows that the probability of violating \eqref{eq:sample} is at most \(\exp(-2Hh^2)\). The number of relevant subsets \(J\) is at most \((t+1)^{s+1}\), whose logarithm is \(O(L)\), using \(t\leq2M\), \(s\ln M\leq cL\), and \(\ln M=O(\sqrt L+\ln L)\). On the other hand,
+\[
+ Hh^2\geq \exp(10L/\ln L).
+\]
+The union bound over all relevant \(J\) tends to zero. This proves that one choice satisfies all the inequalities.
+\end{proof}
+
+Fix a family from Lemma~\ref{lem:sampling}. For each \(\ell\) take
+\[
+ m_\ell=\left\lceil\frac{R_*}{R_{S_\ell}}\right\rceil
+\]
+copies of the disk \(D_{S_\ell}\). Denote the resulting family of disks by \(\mathcal D\), the sum of their cardinalities by \(N\), and their internal multiplicity at distance \(r\) by \(\mu_{\mathcal D}(r)\). In particular, \(U=\mu_{\mathcal D}(1)\). Taking the indicated numbers of copies prevents the larger disks from dominating the bounds solely because their prime products are larger. To see this quantitatively, define the weights
+\[
+ w_\ell=m_\ell R_{S_\ell},\qquad W=\sum_{\ell=1}^H w_\ell.
+\]
+Then
+\[
+ R_*\leq w_\ell\leq2R_*,\qquad
+ HR_*\leq W\leq2HR_*.
+\]
+It follows from Lemma~\ref{lem:disk} and \eqref{eq:largests} that
+\begin{equation}\label{eq:Nunit}
+ N\leq5W\leq10HR_*\leq n^{c+o(1)},\qquad
+ U\geq\frac{2^sW}{100}\geq\frac{2^sN}{500}.
+\end{equation}
+Here \(R_{S_\ell}\geq M^s\) tends to infinity, so the disk lemma applies to every component.
+
+We next show that the internal multiplicities other than \(U\) are uniformly small relative to \(U\), at a rate depending on the parameters \(n,k\).
+
+\begin{lemma}\label{lem:suppress}
+There is a nonnegative number \(\delta=\delta(n,k)\), independent of the actual distance values \(d_i\), such that
+\[
+ \mu_{\mathcal D}(r)\leq\delta U\qquad(r>0,\ r\ne1),
+ \qquad k\delta=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to consider a distance represented within at least one disk of \(\mathcal D\). Write \(r^2=a/b\) in lowest terms. By Lemma~\ref{lem:disk}, \(b\geq2\) and \(b\) is a product of a set \(J\) of \(j\) distinct primes of \(\mathcal P\), for some \(1\leq j\leq s\). Only disks indexed by subsets containing \(J\) can contribute. Moreover \(r^2\leq36/25\), so
+\[
+ a\leq2(2M)^j\leq2R_*\leq n
+\]
+for all sufficiently large \(n\), by \eqref{eq:largests} and \(c<1\).
+
+By the multiplicity estimate in Lemma~\ref{lem:disk} and the lower bound for \(U\) in \eqref{eq:Nunit}, we have
+\[
+ \frac{\mu_{\mathcal D}(r)}{U}
+ \leq1000\,\tau(a)2^{-j}
+       \frac{\sum_{\ell:\,J\subset S_\ell}w_\ell}{W}.
+\]
+Since the weights vary by at most a factor of two, Lemma~\ref{lem:sampling} implies
+\begin{equation}\label{eq:delta0}
+ \frac{\mu_{\mathcal D}(r)}{U}
+ \leq2000\,\tau(a)2^{-j}
+      \left[\left(\frac{s}{t}\right)^j+h\right].
+\end{equation}
+
+We use Wigert's maximal-order estimate~\cite{Wigert}
+\begin{equation}\label{eq:wigert}
+ \ln\max_{1\leq a\leq x}\tau(a)
+       =(\ln2+o(1))\frac{\ln x}{\ln\ln x}\qquad(x\to\infty)
+\end{equation}
+twice. First apply it with \(x=2(2M)^j\). For all sufficiently large \(M\), uniformly in \(j\geq1\), we have \(\ln x\leq 2j\ln M\) and \(\ln\ln x\geq\ln\ln M\). In particular
+\[
+ \tau(a)\leq M^{v(M)j},\qquad v(M)=\frac{4}{\ln\ln M}=o(1).
+\]
+The first term arising from the bracket in \eqref{eq:delta0} is therefore at most \(2000 z^j\), where
+\[
+ z=\frac{s}{t}M^{v(M)}
+      =O\left(LM^{-1+v(M)}\right)=o(1).
+\]
+It is at most \(2000z\) since \(j\geq1\). Second, because \(a\leq n\), \eqref{eq:wigert} gives \(\tau(a)\leq\exp(2L/\ln L)\) for all sufficiently large \(n\). The second term from the bracket in \eqref{eq:delta0} is at most \(2000\exp(-8L/\ln L)\).
+
+These estimates provide a single bound
+\[
+ \delta=2000z+2000\exp(-8L/\ln L),
+\]
+independent of \(r\). Now \(M=\lceil(kL)^C\rceil\) gives
+\[
+ kz=O\left(kL M^{-1+v(M)}\right)
+       =O\left((kL)^{1-C+o(1)}\right)=o(1)
+\]
+because \(C>1\) is fixed. Also \(\ln k\leq B\sqrt L=o(L/\ln L)\), and hence \(k\exp(-8L/\ln L)=o(1)\). This proves \(k\delta=o(1)\).
+\end{proof}
+
+The use of \eqref{eq:wigert} at two different scales is important. For the term coming from exact denominator containment, a bound in terms of \(j\ln M\) suffices even for a denominator with one prime factor. For the uniform sampling error, a bound over all integers \(a\leq n\) suffices instead.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.95\textwidth]{figure-1.png}
+ \caption{Schematic of the two stages of the construction. Sampling and balancing the prime-product disks gives a family with large unit multiplicity and uniformly small other multiplicities. Copies at the prescribed scales then interact through a matrix whose diagonal entries are \(1\); the other entries are at most \(\delta\). Choosing the numbers of scaled families by matrix inversion yields the desired descending target multiplicities before integer rounding. The schematic does not depict a particular extremal configuration.}
+ \label{fig:scheme}
+\end{figure}
+
+\section{Prescribing the order of the multiplicities}
+
+Let \(q=\lfloor n/N\rfloor\). By \eqref{eq:Nunit}, \(q\geq n^{1-c-o(1)}\), with a harmless constant absorbed in the error. Hence \(q/k^2\to\infty\) uniformly over the stated range of \(k\). Moreover \(qN\geq n/2\) for all sufficiently large \(n\).
+
+We want to combine copies of \(\mathcal D\) dilated by each of \(d_1,\ldots,d_k\). A family dilated by \(d_j\) contributes \(U\) pairs at distance \(d_j\), but it may also contribute pairs at other prescribed distances. This can occur for special ratios of the prescribed distances, even when the remaining multiplicities of the original family are small. Simply assigning successively decreasing numbers of families would require their unwanted contributions to be very small compared with the differences between the desired multiplicities.
+
+To avoid this difficulty, define the \(k\)-by-\(k\) real matrix
+\[
+ A_{ij}=\frac{\mu_{\mathcal D}(d_i/d_j)}{U}
+       \qquad(1\leq i,j\leq k).
+\]
+Its entries are nonnegative, its diagonal entries are \(1\), and its off-diagonal entries are at most \(\delta\), by Lemma~\ref{lem:suppress}. Write \(A=I+E\) and use the maximum absolute row-sum norm for matrices. Then
+\[
+ \|E\|_\infty\leq k\delta=o(1).
+\]
+In particular, \(A\) is invertible for all sufficiently large \(n\), and the Neumann series gives
+\begin{equation}\label{eq:inv}
+ \|A^{-1}-I\|_\infty\leq\frac{k\delta}{1-k\delta}=o(1).
+\end{equation}
+
+Let \(w_i=2k-i+1\), so that the positive values \(w_1,\ldots,w_k\) decrease by exactly \(1\) and lie between \(k+1\) and \(2k\). Define \(x=A^{-1}w\). By \eqref{eq:inv},
+\[
+ \|x-w\|_\infty\leq
+       2k\frac{k\delta}{1-k\delta}=o(k).
+\]
+Thus all coordinates of \(x\) are positive. More precisely, for all sufficiently large \(n\),
+\[
+ \frac{k}{2}\leq x_i\leq3k,\qquad
+ \frac{k^2}{2}\leq S_x:=\sum_{i=1}^k x_i\leq3k^2.
+\]
+
+We use the following numbers of dilated families:
+\[
+ q_i=\left\lfloor\frac{q x_i}{S_x}\right\rfloor,
+       \qquad Q=\sum_{i=1}^k q_i\leq q.
+\]
+Each \(q_i\geq1\) eventually, since \(q/k\to\infty\). Let \(e_i=qx_i/S_x-q_i\in[0,1)\). For the vectors \(\mathbf q=(q_1,\ldots,q_k)\) and \(e=(e_1,\ldots,e_k)\), we obtain
+\begin{equation}\label{eq:rounded}
+ A\mathbf q=\frac{q}{S_x}w-Ae.
+\end{equation}
+Every entry of \(Ae\) belongs to \([0,2]\) for all sufficiently large \(n\), because the row sums of \(A\) are at most \(1+k\delta\). In particular, for \(i<k\),
+\begin{equation}\label{eq:adjacent}
+ (A\mathbf q)_i-(A\mathbf q)_{i+1}
+ \geq\frac{q}{S_x}-2\geq\frac{q}{6k^2}.
+\end{equation}
+Also
+\begin{equation}\label{eq:bottom}
+ (A\mathbf q)_k\geq\frac{q(k+1)}{3k^2}-2
+       \geq\frac{q}{4k}.
+\end{equation}
+The last inequalities in \eqref{eq:adjacent} and \eqref{eq:bottom} follow from the uniform divergence of \(q/k^2\).
+
+Now take \(q_i\) families of disks, each obtained from \(\mathcal D\) by dilation by \(d_i\), for every \(i\). Add \(n-QN\) singleton components. Apply Lemma~\ref{lem:generic} to the resulting finite family of components, and let \(X\) be their union after the prescribed placements. It has exactly \(n\) points. The dilations may be arbitrary positive real numbers; the rotations and translations preserve each internal distance exactly.
+
+For a prescribed distance \(d_i\), the internal multiplicity is
+\[
+ \sum_{j=1}^k q_j\mu_{\mathcal D}(d_i/d_j)
+     =U(A\mathbf q)_i.
+\]
+Since \(q_i\geq1\), the target distance is represented internally, so Lemma~\ref{lem:generic} excludes any additional intercomponent pair at that distance. Thus
+\(\mu_X(d_i)=U(A\mathbf q)_i\) exactly. For a represented distance \(r\) different from all prescribed distances, every ratio \(r/d_j\) is nonunit. Its internal multiplicity is at most \(\delta QU\leq\delta qU\). Its intercomponent multiplicity is at most one; these two contributions cannot both be positive. In particular,
+\[
+ \mu_X(r)\leq\max(1,\delta qU)
+       \qquad(r\notin\{d_1,\ldots,d_k\}).
+\]
+
+By \eqref{eq:adjacent}, the prescribed multiplicities occur in the required strict order. By \eqref{eq:bottom} and \(k\delta=o(1)\), the last prescribed multiplicity exceeds every other one, with a gap at least
+\[
+ \frac{qU}{4k}-\max(1,\delta qU)\geq\frac{qU}{8k}.
+\]
+This holds for all sufficiently large \(n\), since \(qU/k\to\infty\). There are several distinct components in the construction, so there is an intercomponent distance, and it differs from all the prescribed distances. Consequently at least \(k+1\) distances are represented.
+
+Together with \eqref{eq:adjacent}, this establishes
+\begin{equation}
+ a_i(X)-a_{i+1}(X)\geq\frac{qU}{8k^2}
+                      \geq\frac{n2^s}{8000k^2},
+                              \qquad 1\leq i\leq k,\label{eq:allfinal}
+\end{equation}
+\begin{equation}
+ a_k(X)-a_{k+1}(X)\geq\frac{qU}{8k}
+                      \geq\frac{n2^s}{8000k}.
+ \label{eq:lastfinal}
+\end{equation}
+The final inequalities use \(qN\geq n/2\) and \(U\geq N2^s/500\) from \eqref{eq:Nunit}. The bounds do not require any restriction on the ratios \(d_i/d_j\) beyond their being different from \(1\) for \(i\ne j\).
+
+\section{Asymptotic consequences}
+
+We complete the proof of Theorem~\ref{thm:main}. By the definition of \(s\) and the uniform estimate \(\ln M=CD+o(1)\),
+\[
+ s\ln 2=
+ \left(\frac{c}{C}\ln 2+o(1)\right)\frac{L}{D}.
+\]
+The ratio \(L/D\) tends to infinity uniformly in \(k\). By \eqref{eq:constants}, for all sufficiently large \(n\) we therefore have
+\[
+ s\ln2-\ln8000
+       \geq(\ln2-\varepsilon)\frac{L}{D}.
+\]
+Substitution into \eqref{eq:allfinal} and \eqref{eq:lastfinal} proves \eqref{eq:all} and \eqref{eq:last}. All the estimates in the construction depend only on \(n,k,B,\varepsilon\), not on the prescribed distances. The theorem follows.
+
+For completeness, we also verify Corollary~\ref{cor:growth}. If \(k\leq L^A\), then \(D\leq(A+1)\ln L\) and \(2\ln k\leq2A\ln L=o(L/\ln L)\). Hence \eqref{eq:all} has the first stated form after choosing \(\varepsilon\) sufficiently small.
+
+For the other two assertions, let \(p=2\) for \eqref{eq:all} and \(p=1\) for \eqref{eq:last}. The function
+\[
+ u\longmapsto(\ln2-\varepsilon)\frac{L}{u+\ln L}-pu
+\]
+is strictly decreasing for \(u\geq0\) when \(0<\varepsilon<\ln2\). If \(k\leq\exp(b\sqrt L)\), its value at \(u=\ln k\) is at least its value at \(b\sqrt L\), which is
+\[
+ \left(\frac{\ln2-\varepsilon}{b}-pb+o(1)\right)\sqrt L
+       \qquad(b>0).
+\]
+Choose \(\varepsilon\) small enough to obtain any fixed positive coefficient strictly less than \((\ln2)/b-pb\). This establishes the two remaining assertions.
+
+\section{Optimal logarithmic coefficient for the construction class}
+
+The sharpness statement concerns the class of full disks from a single square-lattice shape. We state the class explicitly to distinguish this result from an upper bound on the unit-distance problem.
+
+\begin{definition}
+Let \(\mathcal C\) consist of all finite planar sets which can be expressed as a disjoint union of similar images of full integer-lattice disks
+\[
+ \{z\in\mathbb Z^2:\ |z|\leq R\},\qquad R>0.
+\]
+We require that all distances between points in different constituent disks be mutually distinct and that none be a positive distance within a constituent disk. A singleton is permitted as a disk of radius less than \(1\).
+\end{definition}
+
+Every set constructed in the proof of Theorem~\ref{thm:main} belongs to \(\mathcal C\). The same class has an upper bound on its largest distance multiplicity, irrespective of how its constituent disks are scaled.
+
+\begin{lemma}\label{lem:upper}
+For every \(X\in\mathcal C\) with \(|X|=n\),
+\[
+ a_1(X)\leq
+ n\exp\left((\ln2+o(1))\frac{\ln n}{\ln\ln n}\right)
+ \qquad(n\to\infty),
+\]
+uniformly over this class.
+\end{lemma}
+
+\begin{proof}
+Let \(N_i\) be the cardinality of a constituent disk of radius \(R_i\) before its similarity transformation. By using an inscribed axis-aligned square and the origin, one gets \(N_i\geq c_0\max(1,R_i^2)\) for some absolute \(c_0>0\). For every fixed represented distance in the transformed disk, its squared preimage is an integer \(a\) satisfying \(1\leq a\leq4R_i^2\leq C_0N_i\leq C_0n\), with an absolute constant \(C_0\). If the squared preimage is not such an integer, the constituent disk contributes zero.
+
+Each oriented lattice displacement at squared distance \(a\) has at most \(N_i\) origins. Consequently the multiplicity from the constituent disk is at most \(N_i r_2(a)/2\leq2N_i\tau(a)\). By \eqref{eq:wigert},
+\[
+ \max_{1\leq a\leq C_0 n}\tau(a)
+ =\exp\left((\ln2+o(1))\frac{\ln n}{\ln\ln n}\right).
+\]
+Thus summing over all the disks, whose cardinalities add to \(n\), bounds the internal multiplicity of the distance. There is at most one intercomponent pair with the same distance. The factors \(2\) and the additive \(1\) can be absorbed in the error in the exponent, proving the result.
+\end{proof}
+
+For a fixed \(k\geq2\) and any ordered distinct positive distance list \(\mathbf d=(d_1,\ldots,d_k)\), define \(G_{\mathcal C}(n,\mathbf d)\) to be the maximum of
+\[
+ \min_{1\leq i\leq k}\bigl(a_i(X)-a_{i+1}(X)\bigr)
+\]
+over \(n\)-point sets \(X\in\mathcal C\) determining at least \(k+1\) distances, with the first \(k\) distances in strict order of decreasing multiplicity equal to \(\mathbf d\). For all sufficiently large \(n\), these sets exist by Theorem~\ref{thm:main}. The maximum is well-defined because the multiplicities and their gaps are integers bounded above by \(\binom n2\).
+
+\begin{corollary}\label{cor:restricted}
+For each fixed \(k\geq2\), uniformly over all ordered lists \(\mathbf d\) as above,
+\[
+ \lim_{n\to\infty}\frac{\ln\bigl(G_{\mathcal C}(n,\mathbf d)/n\bigr)
+                               \,\ln\ln n}{\ln n}=\ln2.
+\]
+\end{corollary}
+
+\begin{proof}
+For fixed \(k\), Theorem~\ref{thm:main} and \(\ln k+\ln\ln n=\ln\ln n+O(1)\) give the lower coefficient \(\ln2-\varepsilon\) for every \(\varepsilon>0\), uniformly in \(\mathbf d\). Lemma~\ref{lem:upper} bounds every gap from above by \(a_1(X)\), yielding the upper coefficient \(\ln2\). Letting \(\varepsilon\) tend to zero proves the equality.
+\end{proof}
+
+This exact coefficient pertains to the explicitly defined full-disk class and the maximum of the minimum of the prescribed gaps. It does not give an upper bound for arbitrary subsets of square lattices, arbitrary lattices, or unrestricted planar point sets. In particular, the lower bounds of Theorem~\ref{thm:main} do not settle the order of the unrestricted maximum of a gap in Erd\H{o}s Problem 959.
+
+\section*{AI usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alon}
+N.~Alon, T.~F. Bloom, W.~T. Gowers, D.~Litt, W.~Sawin, A.~Shankar, J.~Tsimerman, V.~Wang, and M.~M. Wood,
+\emph{Remarks on the disproof of the unit distance conjecture}, preprint (2026).
+\href{https://arxiv.org/abs/2605.20695v1}{arXiv:2605.20695v1}.
+
+\bibitem{CDL}
+F.~C. Clemen, A.~Dumitrescu, and D.~Liu,
+\emph{On multiplicities of interpoint distances},
+Acta Math. Hungar. \textbf{177} (2025), 231--245.
+\href{https://doi.org/10.1007/s10474-025-01562-y}{doi:10.1007/s10474-025-01562-y};
+\href{https://arxiv.org/abs/2505.04283}{arXiv:2505.04283}.
+
+\bibitem{CW}
+Y.~Chen and Y.~Wang,
+\emph{Constructions and explicit power savings for point--unit-circle incidences},
+Hexagon preprint, 15 November 2026.
+\href{https://hexagonmath.org/2611.00452v1}{Hexagon 2611.00452v1}.
+
+\bibitem{Davenport}
+H.~Davenport,
+\emph{Multiplicative Number Theory}, third edition, revised by H.~L. Montgomery,
+Graduate Texts in Mathematics \textbf{74}, Springer, 2000.
+
+\bibitem{E959}
+T.~F. Bloom (maintainer),
+\emph{Erd\H{o}s Problems}, Problem 959.
+\href{https://www.erdosproblems.com/959}{Problem page}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{LTS}
+@asieke,
+\emph{Proof of the formal statement under review for Erd\H{o}s Problem 959},
+Left to Solve, 24 December 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/261782}{Pull request 261782}.
+
+\bibitem{LTSreview}
+@Cameron-Lyons and subsequent commenters,
+\emph{Review of Erdos959.erdos\_959},
+Left to Solve, 24--28 December 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/issues/351774}{Issue 351774}.
+
+\bibitem{Naslund}
+E.~Naslund,
+\emph{An exponent of 1.043 for the unit distance problem},
+Hexagon preprint, version 2 (2026).
+\href{https://hexagonmath.org/2610.00016v2}{Hexagon 2610.00016v2}.
+
+\bibitem{OpenAI}
+OpenAI,
+\emph{An OpenAI model has disproved a central conjecture in discrete geometry},
+20 May 2026.
+\href{https://openai.com/index/model-disproves-discrete-geometry-conjecture/}{Announcement and proof}.
+
+\bibitem{Sawin}
+W.~Sawin,
+\emph{An explicit lower bound for the unit distance problem},
+preprint (2026).
+\href{https://arxiv.org/abs/2605.20579v1}{arXiv:2605.20579v1}.
+
+\bibitem{SF}
+Star Fleet Math,
+\emph{Erd\H{o}s Problem 959: superlinear lower bound},
+public result and report, accepted 14 July 2026.
+\href{https://www.starfleetmath.com/}{Project report}.
+
+\bibitem{SFlean}
+Star Fleet Math,
+\emph{FinalLowerBound.lean}, formal proof for Erd\H{o}s Problem 959,
+repository revision \texttt{4f915a3} (2026).
+\href{https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-959/Research/FinalLowerBound.lean}{Pinned source}.
+
+\bibitem{Wigert}
+S.~Wigert,
+\emph{Sur l'ordre de grandeur du nombre des diviseurs d'un entier},
+Ark. Mat. Astr. Fys. \textbf{3} (1907), 1--9.
+
+\end{thebibliography}
+\end{document}

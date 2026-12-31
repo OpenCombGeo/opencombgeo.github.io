@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Hereditary epsilon-nets and disjoint tuple nets},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Hereditary epsilon-nets and disjoint tuple nets}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Alon, Jartoux, Keller, Smorodinsky and Yuditsky asked whether hereditary small ordinary $\varepsilon$-nets imply pair nets of comparable size. We prove an affirmative result, uniform in the tuple size. If every induced restriction of a hypergraph admits ordinary $\delta$-nets of size at most $f(\delta)$, then it admits a vertex-disjoint $\varepsilon$-$t$-net of size $O(f(\varepsilon/4))$, provided its ground set has size at least $C(t/\varepsilon)^{d^*+\eta}$. Here $d^*>1$ is a fixed dual shatter exponent and $\eta>0$ is arbitrary. In particular, hereditary linear-size ordinary nets imply linear-size tuple nets. For integer $d^*\geq2$, we show that the exponent $d^*$ cannot be decreased in general, in the growing-$t$ regime at fixed $\varepsilon$, even for classes admitting ordinary nets of constant size. Disjoint copies of complements of affine hyperplanes give a mixed lower obstruction of order $\varepsilon^{-1}t^{d^*}$ up to an arbitrarily slowly diverging factor. The proof of the upper bound uses random disjoint samples of representatives of blocks in a low-crossing order. We also obtain a sufficient condition for linear-size pair nets closer to the minimum ground-set size, based on a weighted codegree bound and almost-regularity. For this purpose we strengthen the recent ordinary-net lower bound of Hoshen and Samotij for random restrictions of linear hypergraphs, removing a logarithmic hypothesis, and establish a weighted nonuniform version.
+\end{abstract}
+\noindent\textbf{Keywords:} epsilon-nets, tuple nets, VC dimension, dual shatter function, linear hypergraphs, random restrictions.
+
+\section{Introduction}
+
+The theory of $\eps$-nets studies small subsets of a finite range space that intersect every sufficiently large range. Haussler and Welzl~\cite{HW} established the fundamental upper bound for hypergraphs of bounded Vapnik--Chervonenkis dimension. Its logarithmic factor cannot be omitted in general; determining which classes admit linear-size nets is a central question of the theory. For example, Keller and Smorodinsky~\cite{KS25} recently established sufficient conditions for linear strong nets by means of incidence bounds and investigated the consequences of hereditarily linear Delaunay graphs.
+
+\begin{definition}
+Let $\mathcal H=(V,\mathcal E)$ be a finite hypergraph, $n=|V|$, $0<\eps<1$, and $t$ a positive integer (with $\eps n\geq t$ when $t\geq2$). An edge $E\in\mathcal E$ is \emph{heavy} if $|E|\geq\eps n$. An \emph{$\eps$-$t$-net} is a family $\mathcal N\subseteq\binom Vt$ such that every heavy edge contains a member of $\mathcal N$. An ordinary or \emph{strong $\eps$-net} is simply a set of vertices meeting every heavy edge (the case $t=1$); an $\eps$-$2$-net is also called a \emph{pair net}. A tuple net is \emph{vertex-disjoint} if its selected tuples are pairwise disjoint as subsets of $V$.
+\end{definition}
+
+Alon, Jartoux, Keller, Smorodinsky and Yuditsky~\cite{AJKSY} introduced the $\eps$-$t$-net problem and proved that for hypergraphs with a fixed polynomial dual shatter bound of exponent $d^*>1$, the condition $n\geq C((t-1)/\eps)^{d^*}$ suffices for vertex-disjoint tuple nets of size $O(d(1+\log t)\eps^{-1}\log(1/\eps))$, where $d$ is the VC dimension. In their 2020 full version and conference paper, they explicitly asked whether in reasonable settings, including classes with hereditarily small ordinary nets, $\eps$-$2$-nets have comparable size to ordinary ones.
+
+\begin{definition}
+For a nonempty subset $W\subseteq V$, the induced restriction $\mathcal H|_W$ has ground set $W$ and edges $E\cap W$, $E\in\mathcal E$. A hypergraph has \emph{hereditary ordinary net profile} $f:(0,1)\to[0,\infty)$ if for every nonempty $W\subseteq V$ and every $0<\delta<1$ there is an ordinary $\delta$-net for $\mathcal H|_W$ of size at most $f(\delta)$. The profile is \emph{linear} if $f(\delta)=C_0/\delta$ for some constant $C_0$.
+\end{definition}
+
+The profile, and in particular $C_0$ in the linear case, is uniform across the restrictions and, when considering a class of hypergraphs, across all members of that class. In the linear case we also allow $\delta=1$. The bound $C_0$ at $\delta=1$ follows by taking $\delta<1$ sufficiently close to one and using the integer-valued cardinality of a net.
+
+Both heredity and the ground-set threshold matter. As observed in~\cite{AJKSY}, adding one vertex to every edge of a hard ordinary-net hypergraph can create an ordinary net of size one without making pair nets comparably small; removal of that vertex recovers the hard restriction. A separate obstruction is the complete $2$-uniform hypergraph on $n$ vertices. It has hereditary ordinary nets of size at most $2/\delta$, since a restriction either has no heavy edge or has at most $2/\delta$ vertices. Yet at $\eps=2/n$ every pair must be selected. For $n>2$ no vertex-disjoint pair net exists, and the minimum unrestricted pair-net size is $\binom n2$. This small-ground-set obstruction is a special case of the complete uniform example in~\cite{AJKSY}.
+
+Keller and Smorodinsky~\cite[Theorem~10 and Remark~13]{KS24} derived small tuple nets in the presence of both hereditary linear ordinary nets and hereditary linear Delaunay graphs. Their result has a much smaller ground-set requirement for this narrower class. Here the Delaunay graph of a hypergraph consists of those pairs that occur as edges of size two. Another related problem is the polychromatic coloring of tuples, studied by Biniaz et al.~\cite{Biniaz} and, more recently, by Smorodinsky~\cite{Smorodinsky}. It asks for many colors of tuples with every sufficiently large edge containing a tuple of each color. Disjoint families of tuples of different colors do not imply that the tuples within any one family are vertex-disjoint, nor do such decompositions generally give one net of linear size. Our aim is the latter size bound for the full hereditary setting.
+
+In Section~\ref{sec:transfer} we prove the general hereditary implication, for every tuple size, by extending the low-crossing construction of~\cite{AJKSY}. No extra regularity, geometric or codegree condition is needed at the stated large-ground-set threshold. Section~\ref{sec:affine} shows the sharpness of the exponent in the growing-tuple regime. It combines the affine-basis transversal property with classical finite-field incidence estimates (see Fraser and Rakhmonov~\cite[Lemma~8.4 and Theorem~8.5]{FR} and Vinh~\cite{Vinh}). Sections~\ref{sec:restrictions}--\ref{sec:structural} address a different regime, obtaining structural bounds and pair nets of linear size already when $\eps n$ is larger than a fixed constant for certain almost-regular systems. We strengthen an ordinary-net lower bound of Hoshen and Samotij~\cite{HS}, and then prove its weighted analogue. The two parts of the paper use different methods.
+
+\section{Transfer of hereditary ordinary nets}\label{sec:transfer}
+
+\begin{definition}
+A set of vertices $W$ is \emph{shattered} by $\mathcal H$ if $\{E\cap W:E\in\mathcal E\}=2^W$. The \emph{VC dimension} is the maximum size of a shattered set. The dual shatter function $\pi^*_{\mathcal H}(m)$ is the maximum number of distinct incidence patterns of vertices on any subfamily of at most $m$ distinct edges of $\mathcal H$.
+\end{definition}
+
+\begin{theorem}\label{transfer}
+Fix an integer $d\geq1$ and constants $d^*>1$, $A>0$ and $\eta>0$. There exist constants $C,K>0$, depending only on these parameters, with the following property. Let $\mathcal H$ be a hypergraph on $n$ vertices with VC dimension at most $d$, dual shatter function
+\[
+                   \pi^*_{\mathcal H}(m)\leq A m^{d^*},
+\]
+and hereditary ordinary net profile $f$. For every integer $t\geq2$ and $0<\eps<1$ satisfying
+\[
+                   n\geq C(t/\eps)^{d^*+\eta},
+\]
+there exists a vertex-disjoint $\eps$-$t$-net of size at most $K f(\eps/4)$.
+\end{theorem}
+
+\begin{corollary}\label{maincor}
+Let a class of finite hypergraphs have hereditary linear ordinary nets with a common constant. Then there are constants $C,K,D>0$ such that every hypergraph in the class on $n\geq C(t/\eps)^D$ vertices has a vertex-disjoint $\eps$-$t$-net of size at most $K/\eps$, for all $t\geq2$ and $0<\eps<1$.
+\end{corollary}
+
+The theorem transfers an arbitrary hereditary net profile, with a constant rescaling of its argument; the rescaling preserves the order of the usual linear and power-logarithmic profiles. It answers the hereditary part of the question of~\cite{AJKSY} for sufficiently large ground sets. The conclusion is stronger than the pair case because the constants are independent of $t$ and the tuples are vertex-disjoint. The lower bound in Section~\ref{sec:affine} shows that the exponent in $t$, at fixed $\eps$, is sharp as an infimum for integer dual shatter exponents at least two. We do not establish that the additional $\eta$ can be deleted, or claim an implication in all nonhereditary settings that may be considered reasonable.
+
+\begin{proof}[Proof of Theorem~\ref{transfer}]
+We use the low-crossing cycle theorem of Welzl~\cite{Welzl}, in its log-free form (see Matou\v{s}ek~\cite[Section~5.4]{Matousek} and the formulation in~\cite[Theorem~8 of the 2020 full version]{AJKSY}). Under the assumed dual shatter bound, there is a cyclic ordering of $V$ such that every edge $E\in\mathcal E$ has at most $B n^{1-1/d^*}$ cycle edges with one endpoint in $E$ and one outside it, where $B$ depends only on $A,d^*$. We can assume $B\geq1$.
+
+Partition the ordering into $m=\lfloor n/t\rfloor$ consecutive blocks of size $t$, leaving fewer than $t$ vertices unused, as in the construction of~\cite{AJKSY}. From each block choose one representative, and denote the set of representatives by $R$. For an edge $E$ let $G_E$ be the set of representatives whose entire block is contained in $E$, and let $B_E$ be the set of representatives of blocks that meet both $E$ and its complement. Each mixed block contains an internal cycle edge crossing $E$, and different blocks use different internal edges. Hence, if $n\geq2t$, then
+\begin{equation}\label{bad-density}
+          \frac{|B_E|}{m}\leq 2Bt n^{-1/d^*}=:b .
+\end{equation}
+For a heavy edge, subtracting its vertices in mixed blocks and in the unused part of the cycle gives
+\[
+                    t|G_E|\geq \eps n-Bt n^{1-1/d^*}-(t-1).
+\]
+When the right-hand side is positive, since $tm\leq n$,
+\begin{equation}\label{good-density}
+                 \frac{|E\cap R|}{m}\geq\frac{|G_E|}{m}
+                   \geq\eps-Bt n^{-1/d^*}-t/n.
+\end{equation}
+
+Set $z=t/\eps$ and $a=1/d^*-1/(d^*+\eta)>0$. For $n\geq C z^{d^*+\eta}$ with $C\geq1$, we have $z\leq n^{1/(d^*+\eta)}$. Thus, uniformly in $t,\eps$,
+\[
+ \frac{Bt n^{-1/d^*}}{\eps}\leq B n^{-a},
+ \qquad
+ \frac{t}{n\eps}\leq n^{1/(d^*+\eta)-1}.
+\]
+Both bounds tend to zero. Increasing $C$ if necessary, we have $n\geq2t$, $\eps n\geq t$, and the two losses in \eqref{good-density} are at most $\eps/4$ each. It follows that every heavy edge contains at least $\eps m/2$ representatives.
+
+The essential step is not to apply an ordinary net theorem to the auxiliary hypergraph of completely contained blocks. Instead, we apply the given hereditary profile to subsets of the original vertices. We find a constant number of disjoint such subsets with two simultaneous properties.
+
+Choose a fixed integer $K$ such that $aK/2>d+2$, and define
+\[
+          \ell=\left\lceil\frac{32(d+2)}{\eps}\log n\right\rceil,
+          \qquad L=K\ell .
+\]
+We have
+\[
+ tL\leq K\bigl(32(d+2)z\log n+t\bigr)
+          =O_{d,K}\bigl(n^{1/(d^*+\eta)}(\log n+1)\bigr)=o(n).
+\]
+By a further increase of $C$, we can assume $tL\leq n/2$, so $L\leq m$. Select a uniformly random ordered sample of $L$ distinct representatives, and divide it into $K$ chunks $W_1,\ldots,W_K$ of size $\ell$. Each chunk is marginally a uniform $\ell$-subset of $R$; they need not be independent.
+
+For a fixed heavy edge $E$ and a fixed chunk $W_i$, the number of its representatives in $W_i$ has a hypergeometric distribution with mean $\mu\geq\eps\ell/2$. The usual multiplicative lower-tail bound for sampling without replacement gives
+\[
+        \Pp\bigl(|E\cap W_i|<\eps\ell/4\bigr)
+          \leq e^{-\mu/8}\leq e^{-\eps\ell/16}
+          \leq n^{-2(d+2)} .
+\]
+By the Sauer--Shelah lemma~\cite{Sauer,Shelah}, the number of distinct edges is at most $\sum_{j=0}^d\binom nj\leq(n+1)^d$. Therefore the probability of a violation for some heavy edge and some chunk is at most $K(n+1)^d n^{-2(d+2)}<1/4$ for all sufficiently large $n$.
+
+On the other hand, for a fixed edge $E$, any $K$ specified positions in the ordered sample are a uniform sample of $K$ distinct representatives. By \eqref{bad-density} the probability that all of them belong to $B_E$ is at most $b^K$ (each successive conditional probability is at most $|B_E|/m$). By a union bound over the position choices,
+\[
+        \Pp\bigl(|B_E\cap(W_1\cup\cdots\cup W_K)|\geq K\bigr)
+             \leq \binom LK b^K\leq (Lb)^K .
+\]
+Uniformly in the allowed parameters,
+\[
+        Lb\leq 2BK\bigl(32(d+2)z\log n+t\bigr)n^{-1/d^*}
+            =O_{d,K,B}(n^{-a}(\log n+1))
+            \leq n^{-a/2}
+\]
+for sufficiently large $n$. Thus the union bound over all edges gives probability at most $(n+1)^d n^{-aK/2}<1/4$ for any violation. All the preceding sufficient lower bounds on $n$ are uniform in $t,\eps$ and can be secured by increasing $C$ once, since $z\geq2$.
+
+It follows that there exist $K$ disjoint chunks such that every heavy edge meets each chunk in at least $\eps\ell/4$ vertices, and every edge has at most $K-1$ mixed-block representatives in their union. For each chunk, choose an ordinary $\eps/4$-net $N_i$ of the induced restriction $\mathcal H|_{W_i}$, of size at most $f(\eps/4)$. A heavy edge $E$ meets all of $N_1,\ldots,N_K$. These $K$ witnesses are distinct, and at most $K-1$ can belong to mixed blocks. Since a witness belongs to $E$, at least one of the corresponding blocks is wholly contained in $E$. Return the complete blocks of the representatives in $N_1\cup\cdots\cup N_K$. They form a vertex-disjoint tuple net of size at most $K f(\eps/4)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{maincor}]
+A common hereditary profile $f$ with finite $f(1/2)$ implies a uniform VC bound. Indeed, if a set of size $s$ is shattered, every ordinary $1/2$-net for its restriction must have more than $s/2$ vertices, because otherwise the complement of the net is a heavy edge. Thus $s<2f(1/2)$. The dual VC bound of Assouad~\cite{Assouad} and the Sauer--Shelah lemma then give a polynomial dual shatter bound with some fixed exponent $d^*>1$. Use Theorem~\ref{transfer}, for instance with $\eta=1$, and $f(\eps/4)=4C_0/\eps$.
+\end{proof}
+
+\section{A lower bound with hereditary ordinary nets}\label{sec:affine}
+
+The preceding theorem applies to an arbitrary hereditary net profile. Even for a constant profile, the required power of the ground-set threshold cannot be made arbitrarily small. The example uses complements of affine hyperplanes over finite fields. The incidence estimates are classical; their role here is to show a threshold obstruction despite heredity of the ordinary net bound.
+
+\begin{theorem}\label{affine}
+Let $D\geq2$ be an integer and $q$ a prime power. There is a hypergraph on $q^D$ vertices with hereditary ordinary net profile $f(\delta)=D+1$, whose dual shatter function is at most $2^D m^D$ for $m\geq1$, such that every $\eps$-$t$-net, even without the vertex-disjointness requirement, has size at least $t/q$ whenever
+\[
+             2\leq t,\qquad t/q^D\leq\eps\leq1-1/q.
+\]
+The dual shatter exponent $D$ cannot be replaced by any smaller exponent uniformly over these examples.
+
+More generally, for each positive integer $L$, there is a hypergraph on $Lq^D$ vertices with hereditary ordinary net profile $(D+1)/\delta$ and dual shatter function at most $(1+2^D)m^D$. Every $\eps$-$t$-net has size at least $Lt/q$ whenever
+\[
+             2\leq t,\qquad t/(Lq^D)\leq\eps\leq(1-1/q)/L.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $V=\mathbb F_q^D$, and take as edges all sets $V\setminus H$, where $H$ is an affine hyperplane in $V$. For any nonempty restriction $W\subseteq V$, choose an affine basis $S\subseteq W$ for its affine span. Then $|S|\leq D+1$. Every affine hyperplane containing $S$ contains the entire affine span of $W$, so $S$ meets every nonempty trace $W\setminus H$. This proves the claimed hereditary profile, including restrictions to any subfamily of the edges.
+
+Consider $m$ selected affine hyperplanes. At a point $x$, let $I(x)$ be the subfamily of these hyperplanes containing $x$. Its intersection $U$ is nonempty, with $U=V$ by convention if $I(x)$ is empty. After translating $x$ to the origin, at most $D$ independent equations from $I(x)$ define the same intersection $U$. Moreover, $I(x)$ consists exactly of the selected hyperplanes containing $U$: in one direction this is the definition of $U$, and in the other direction $x\in U$. Thus the number of patterns is at most
+\[
+             \sum_{j=0}^D\binom mj\leq(m+1)^D\leq2^D m^D.
+\]
+Complementation preserves this number. For the reverse exponent bound, take $s$ distinct coordinate levels in each of $D$ coordinate directions, where $1\leq s\leq q-1$. Among the $m=Ds$ corresponding hyperplanes the incidence patterns realize $(s+1)^D$ choices independently across coordinates. As $q,s$ grow, this excludes any smaller exponent with a uniform constant.
+
+Now choose a uniformly random affine hyperplane $H$. There are $(q^D-1)/(q-1)$ projective normal directions and $q$ intercepts for each direction. For distinct points $x,y$,
+\[
+ \Pp(x\in H)=\frac1q,\qquad
+ \Pp(x,y\in H)=\frac{q^{D-1}-1}{q(q^D-1)}<\frac1{q^2}.
+\]
+Indeed, in the second count the normal direction must annihilate $x-y$, and the intercept is forced. Consequently, for any $t$-element subset $T\subseteq V$, the random variable $X=|T\cap H|$ has mean $t/q$ and variance at most $t/q$. More precisely,
+\[
+       \operatorname{Var}X
+          =\frac{t(q-1)}{q^2}\frac{q^D-t}{q^D-1}.
+\]
+These incidence moment formulas are standard, and the same avoidance bound follows from the more general finite-field incidence results in~\cite{FR,Vinh}. By Chebyshev's inequality,
+\[
+       \Pp(T\subseteq V\setminus H)=\Pp(X=0)
+       \leq\frac{(q-1)(q^D-t)}{t(q^D-1)}\leq\frac qt .
+\]
+Every complement edge has size $q^{D-1}(q-1)$ and is heavy in the claimed range of $\eps$. If a tuple net has $K$ members, all hyperplanes must be avoided by at least one of its tuples. The union bound yields $1\leq Kq/t$, giving $K\geq t/q$ without requiring that the tuples be disjoint.
+
+For the second assertion, take $L$ disjoint copies $V_j$ of $V$ and all the complement edges within each copy (not complements in the whole union). In a restriction with nonempty ground set $W$, any copy containing a heavy trace must have $|V_j\cap W|\geq\delta|W|$. There are at most $1/\delta$ such copies, and in each an affine basis meets every nonempty trace, proving the linear profile. If $m_j$ selected edges belong to copy $j$, the patterns in that copy have zero coordinates on every other copy. The total count is at most
+\[
+        1+2^D\sum_{j:m_j>0}m_j^D
+         \leq (1+2^D)m^D,\qquad m=\sum_jm_j\geq1 .
+\]
+In the displayed parameter range all complement edges are heavy. Any tuple that lies in an edge is contained entirely in its copy. Applying the first lower bound in every copy, or equivalently the same avoidance probability with uniform local hyperplanes, shows that at least $Lt/q$ tuples are needed in total.
+\end{proof}
+
+\begin{corollary}\label{affinepower}
+Fix an integer $D\geq2$. There is a hereditary class with hereditary constant ordinary net profile and dual shatter exponent $D$ such that, for every real $s<D$ and any constants $C,K>0$, there exist admissible parameters with $\eps=1/2$ and $n\geq C(t/\eps)^s$ for which every $\eps$-$t$-net has size greater than $K/\eps$.
+\end{corollary}
+
+\begin{proof}
+Take the class of all restrictions and edge subfamilies of the single-copy examples in Theorem~\ref{affine}. Choose $\rho>0$ with $1+\rho<D$ and $s(1+\rho)<D$ (the latter is automatic for $s\leq0$). Let $q\to\infty$ through powers of two and $t=\lfloor q^{1+\rho}\rfloor$. Eventually $2\leq t\leq q^D/2$, and the ratio $q^D/(2t)^s$ tends to infinity. But the required number of tuples is at least $t/q\to\infty$.
+\end{proof}
+
+The same argument works for each fixed $0<\eps<1$, since $t/q^D$ tends to zero, $1-1/q$ tends to one, and replacing $2t$ by $t/\eps$ changes the comparison only by a constant factor. By Theorem~\ref{transfer}, and since a fixed polynomial dual shatter bound also bounds the ordinary VC dimension (see the proof of Corollary~\ref{maincor}), the infimum of sufficient power exponents for hereditary linear ordinary nets with integer dual exponent $D\geq2$ is $D$ at fixed $\eps$ in the growing-$t$ regime. Attainment of this infimum is not established.
+
+The disjoint-copy construction gives additional information when both parameters vary. For $0<\eps\leq1/4$, let $L=\lfloor1/(2\eps)\rfloor$. Then $1/(4\eps)\leq L\leq1/(2\eps)$, so all edges are heavy and the parameters are admissible whenever $2\leq t\leq q^D/4$. The ground-set size is between $q^D/(4\eps)$ and $q^D/(2\eps)$, while every tuple net has size at least $t/(4q\eps)$. Choose $q$ a power of two within a factor two of $t/g(t)$, where $g(t)\to\infty$ and $g(t)=t^{o(1)}$ as $t\to\infty$. The condition $t\leq q^D/4$ holds for sufficiently large $t$. Thus there are counterexamples to a uniform $O(1/\eps)$ bound at ground-set size of order
+\[
+                  \frac{t^D}{\eps\,g(t)^D},
+\]
+with $g$ allowed to diverge arbitrarily slowly. For example, along $t\asymp\eps^{-a}$ with $a>0$, no sufficient threshold $C(t/\eps)^s$ can have $s<(1+aD)/(1+a)$: choosing the preceding $q$ with subpower $g$ makes the ratio to that proposed threshold tend to infinity. This is a mixed growing-tuple lower bound, not a claim that the power $\eps^{-D}$ in Theorem~\ref{transfer} is necessary. It gives no divergent lower bound for fixed $t$ as $\eps\to0$.
+
+\section{Random restrictions and smaller ground sets}\label{sec:restrictions}
+
+Theorem~\ref{transfer} does not give a linear bound at $n=O(1/\eps)$, even for $t=2$. In general, the complete $2$-uniform example precludes such a statement at $\eps n=2$. For certain classes, however, linear-size pair nets can be established once $\eps n$ exceeds a class-dependent constant. We now show this for almost-regular systems with bounded pair codegrees, by deriving constraints imposed by hereditary ordinary nets on weighted edge families.
+
+A further approach to linear ordinary nets via polychromatic coloring thresholds appears in P\'alv\"olgyi~\cite{Palvolgyi}. Our lower-bound argument below instead follows the random-restriction method of Hoshen and Samotij and does not require coloring hypotheses.
+\begin{definition}
+For a finite hypergraph $\mathcal H$, its maximum vertex degree is $\Delta$, and the average degree is denoted by $\overline d$. It is $K$-\emph{almost regular} if $\Delta\leq K\overline d$. It is \emph{linear} if any two distinct edges meet in at most one vertex. The \emph{pair codegree} of $\{v,w\}$ is the number of edges containing both vertices.
+\end{definition}
+
+Hoshen and Samotij~\cite[Theorem~1.2]{HS} recently established a random-restriction lower bound for a nonempty $r$-uniform, $K$-almost-regular linear hypergraph on $N$ vertices. Their theorem assumes that the sampling density $p\leq2/3$ satisfies
+\[
+             (1-p)^r\Delta\geq C\log N,\qquad pN\geq CK.
+\]
+It then supplies a restriction in which every ordinary $\eps$-net for $\eps=r/(4N)$ needs at least $\alpha(K)pN$ vertices. The logarithmic requirement in their argument guarantees, via a union bound, that the maximum surviving degree does not exceed a prescribed multiple of its expected scale. The following theorem removes the need for that union bound.
+
+\begin{theorem}\label{linear}
+For each $K\geq1$ there are constants $A,b,\alpha>0$ depending only on $K$ with the following property. Let $\mathcal H$ be a nonempty $r$-uniform linear hypergraph on $N$ vertices, where $r\geq2$, and suppose that $\Delta\leq K\overline d$. If $0<p\leq2/3$ satisfies
+\[
+              (1-p)^r\Delta\geq A,\qquad pN\geq b,
+\]
+then there is a restriction of $\mathcal H$ to a subset of its vertices such that every $\eps$-net, for $\eps=r/(4N)$, has more than $\alpha pN$ vertices.
+\end{theorem}
+
+The improvement is useful for hereditary net properties, where the degrees need not grow as a function of $N$. The next theorem gives a weighted version that does not require either uniformity or linearity.
+
+\begin{definition}
+Give the edges of a hypergraph nonnegative weights $a_E$, not all zero. Define
+\[
+ d_v=\sum_{E\ni v}a_E,\quad
+ D=\max_v d_v,\quad
+ I=\sum_v d_v=\sum_E a_E|E|,\quad
+ P=\max_{v\ne w}\sum_{E\supseteq\{v,w\}}a_E .
+\]
+Thus $I/N$ is the weighted average degree and $P$ is the maximum weighted pair codegree. We say the edge weights are $K$-almost regular if $D\leq KI/N$.
+\end{definition}
+
+\begin{theorem}\label{weighted}
+Let $K\geq1$. There are constants $b,\alpha>0$ depending only on $K$ with the following property. Let $\mathcal H$ on $N$ vertices carry $K$-almost-regular edge weights, with all positive-weight edges satisfying $2\leq r\leq|E|\leq R\leq N$. For $0<p\leq2/3$, put $B=(1-p)^{-R}-1$. Assume
+\[
+       KBR/N\leq1,\qquad D\geq128KBP,\qquad pN\geq b.
+\]
+Then some induced restriction of $\mathcal H$ requires more than $\alpha pN$ vertices in every ordinary $\eps$-net for $\eps=r/(4N)$.
+\end{theorem}
+
+The two theorems use a common probabilistic argument. The key distinction from a maximum-degree bound is that we estimate the \emph{total} incidence weight lost when large degrees are capped. This suffices for the concentration step used by Hoshen and Samotij. In the weighted setting we also compensate for the different probabilities that the edges survive, and use an exact covariance expression controlled by $P$.
+
+\section{An elementary restriction lemma}
+
+We isolate the part of the argument that is common to both theorems. This follows the entropy union-bound method of Hoshen and Samotij~\cite[Lemma~3.2 and proof of Theorem~1.2]{HS}, adapted to a capped sum.
+
+Let $\mathcal H$ be a hypergraph on a set $V$ of size $N$, with every edge containing at least $r\geq2$ vertices. For a subset $S\subseteq V$, write $\mathcal H-S=\{E\in\mathcal E:E\cap S=\varnothing\}$, considered as a spanning edge family. Let $\mathbf U$ be the random subset of $V$ obtained by including each vertex independently with probability $p$. Fix positive deterministic weights $b_E$ and a deterministic cap $T>0$. For a nonempty subfamily $\mathcal G$, set
+\[
+ I_{\mathcal G}=\sum_{E\in\mathcal G}b_E |E|,
+ \qquad y_v(\mathcal G)=\sum_{\substack{E\in\mathcal G\\v\in E}}b_E,
+ \qquad z_v(\mathcal G)=\min(y_v(\mathcal G),T).
+\]
+Call $S$ good if there exists a nonempty subfamily $\mathcal G\subseteq\mathcal H-S$ such that
+\begin{equation}\label{good}
+       \sum_v z_v(\mathcal G)\geq\tfrac34 I_{\mathcal G},
+       \qquad T\leq K_0 I_{\mathcal G}/N.
+\end{equation}
+This property is decreasing under taking subsets of $S$, because the same subfamily remains available.
+
+\begin{lemma}\label{restriction}
+Fix constants $K_0>0$ and $\beta>0$. If $\Pp(\mathbf U\text{ is good})\geq\beta$, then there are constants $\alpha,b>0$ depending only on $K_0,\beta$ such that for $0<p\leq2/3$ and $pN\geq b$, some induced restriction of $\mathcal H$ requires more than $\alpha pN$ vertices in every ordinary $\eps$-net at $\eps=r/(4N)$.
+\end{lemma}
+
+\begin{proof}
+For each fixed good $S$, choose one witnessing subfamily $\mathcal G$ deterministically. Let $\mathcal M_S$ denote the event that every edge of $\mathcal H-S$ meets $\mathbf U$ in fewer than $pr/2$ vertices. Consider the sum
+\[
+                      Z=\sum_v z_v(\mathcal G)\mathbf1_{\{v\in\mathbf U\}}.
+\]
+Its terms are independent and contained in $[0,T]$. By \eqref{good}, $\E Z\geq3p I_{\mathcal G}/4$. On $\mathcal M_S$ we have
+\[
+ Z\leq\sum_{E\in\mathcal G}b_E|E\cap\mathbf U|
+       <\frac{pr}{2}\sum_{E\in\mathcal G}b_E
+       \leq\frac p2 I_{\mathcal G}
+       \leq\frac23\E Z.
+\]
+The bounded-variable multiplicative Chernoff inequality yields
+\begin{equation}\label{MS}
+  \Pp(\mathcal M_S)\leq\exp(-\E Z/(18T))
+                     \leq\exp(-pN/(24K_0)).
+\end{equation}
+For completeness, this Chernoff bound follows by scaling terms by $T$, applying $e^{-s x}\leq1+(e^{-s}-1)x$ for $0\leq x\leq1$, multiplying independent expectations, and optimizing the exponential Markov bound; a relative deficit $1/3$ gives exponent $-\E Z/(18T)$.
+
+The event $\mathcal M_S$ depends only on selections outside $S$, since every edge of $\mathcal H-S$ is disjoint from $S$. Consequently it is independent of the event $S\subseteq\mathbf U$, which has probability $p^{|S|}$. If $\mathbf U$ is good and $S\subseteq\mathbf U$, then $S$ is good. Moreover, if $|\mathbf U|\leq2pN$ and $S$ is an $\eps$-net of $\mathcal H|_{\mathbf U}$, then $\mathcal M_S$ holds: a trace with at least $pr/2=2\eps pN$ vertices is heavy and must meet $S$.
+
+Using \eqref{MS} and a union bound, the probability of some $\eps$-net of size at most $\alpha pN$, while $\mathbf U$ is good and $|\mathbf U|\leq2pN$, is at most
+\[
+ e^{-pN/(24K_0)}\sum_{s\leq\alpha pN}\binom Ns p^s
+ \leq e^{-pN/(24K_0)}(1+\alpha pN)(e/\alpha)^{\alpha pN}.
+\]
+The last inequality follows from $\binom Ns p^s\leq(epN/s)^s$ for $s\geq1$ and the monotonicity of the right-hand expression up to $s\leq\alpha pN$ with $0<\alpha<1$. Choose $\alpha$ sufficiently small in terms of $K_0$, and $b$ sufficiently large, so that this last expression is at most $e^{-pN/(48K_0)}$. The standard binomial upper-tail bound gives $\Pp(|\mathbf U|>2pN)\leq e^{-pN/3}$ (or the event is empty). Thus the probability that a net with at most $\alpha pN$ vertices exists in the induced hypergraph is at most
+\[
+                1-\beta+e^{-pN/3}+e^{-pN/(48K_0)}<1
+\]
+for sufficiently large $b$. Some induced restriction has no such net.
+\end{proof}
+
+\section{The uniform linear case}
+
+\begin{proof}[Proof of Theorem~\ref{linear}]
+Write $q=(1-p)^{r-1}$, $D_0=q\Delta$, $M=|\mathcal E|$, and
+\[
+            X=|\mathcal H-\mathbf U|,\qquad
+            \mu=\E X=(1-p)^r M=(1-p)qM.
+\]
+We use the old second-moment estimate from~\cite{HS}. For two distinct edges $E,F$, linearity gives $|E\cup F|\geq2r-1$. Consequently
+\[
+     \E X^2\leq\mu+\frac{\mu^2}{1-p}.
+\]
+Since $M\geq\Delta$, the hypothesis $(1-p)^r\Delta\geq A$ gives $\mu\geq A$. In particular, if $A\geq1$, the above second moment is at most $2\mu^2/(1-p)$, and the Paley--Zygmund inequality yields
+\begin{equation}\label{linear-PZ}
+           \Pp(X\geq\mu/2)\geq(1-p)/8\geq1/24.
+\end{equation}
+
+Take the deterministic integer cap $T=\lceil4D_0\rceil$. For each vertex $v$, let $Y_v$ be its degree in $\mathcal H-\mathbf U$. Conditional on $v\notin\mathbf U$, the other vertices of distinct edges through $v$ are disjoint, again by linearity. Therefore
+\[
+    Y_v\,\big|\,v\notin\mathbf U
+                \ \sim\ \operatorname{Bin}(\deg_{\mathcal H}(v),q).
+\]
+If $v\in\mathbf U$, then $Y_v=0$. For a binomial variable $Y\sim\operatorname{Bin}(m,q)$ with $m\leq\Delta$ and $m\geq1$, one has
+\[
+ \E(Y-T)_+
+ \leq \E\bigl(Y\mathbf1_{\{Y>T\}}\bigr)
+ =mq\,\Pp(\operatorname{Bin}(m-1,q)\geq T)
+ \leq D_0\exp(-c D_0)
+\]
+for an absolute $c>0$, by the binomial upper-tail inequality and $T\geq4D_0$. If $m=0$ the same bound is immediate. The total degree loss on capping,
+\[
+                     L=\sum_v(Y_v-T)_+,
+\]
+hence satisfies $\E L\leq ND_0\exp(-cD_0)$.
+
+On the event in \eqref{linear-PZ}, the total incidence of the avoiding subfamily $\mathcal G=\mathcal H-\mathbf U$ is
+\[
+      I_{\mathcal G}=rX\geq\frac{(1-p)qM r}{2}
+                    \geq\frac{ND_0}{6K}.
+\]
+The last step uses $\Delta\leq KMr/N$ and $1-p\geq1/3$. Choose $A=A(K)$ sufficiently large that $24K\exp(-cA)\leq1/48$. Then $D_0\geq A$ and Markov's inequality gives
+\[
+                 \Pp\bigl(L>ND_0/(24K)\bigr)\leq1/48.
+\]
+With probability at least $1/48$, both $X\geq\mu/2$ and $L\leq ND_0/(24K)$ hold. On this event the subfamily $\mathcal G$ is nonempty and loses at most one fourth of its total incidence when capped:
+\[
+         \sum_v\min(Y_v,T)=I_{\mathcal G}-L
+                         \geq\tfrac34 I_{\mathcal G}.
+\]
+Moreover $T\leq5D_0\leq30K I_{\mathcal G}/N$ since $D_0\geq1$. Therefore $\mathbf U$ is good in the sense of Lemma~\ref{restriction}, with weights $b_E=1$, $K_0=30K$ and probability at least $\beta=1/48$. That lemma proves the assertion.
+\end{proof}
+
+The proof does not attempt to remove edges until their degrees are bounded by $T$. Doing so could lose an entire edge even if just one of its vertices has high degree. Instead, the capped degrees are used as independent coefficients at the fixed-witness concentration step. This distinction is what permits replacing a union bound over $N$ vertices by a bound on the total lost incidence.
+
+\section{Weighted codegrees and variance}
+
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+We may restrict to the positive-weight support. In this support $I,D,P>0$ since every edge has at least two vertices. If repeated copies of one edge are present, combine their weights. The ordinary net conclusion for this support also implies the conclusion for the full edge family.
+
+Set $q=1-p$ and give each edge a deterministic adjusted weight
+\begin{equation}\label{adjust}
+                    b_E=a_E q^{-|E|}.
+\end{equation}
+This inverse inclusion probability weighting is the classical Horvitz--Thompson device~\cite[(6), (8)]{HT} applied here to the event that an edge avoids a random vertex subset. It makes the expected adjusted incidence independent of edge size. In fact, if
+\[
+ I'=\sum_{E\cap\mathbf U=\varnothing} b_E |E|,
+ \qquad
+ Y_v=\sum_{\substack{E\cap\mathbf U=\varnothing\\v\in E}}b_E ,
+\]
+then $\E I'=I$ and $I'=\sum_vY_v$ for each sample. We estimate the variance using pair codegrees, including the diagonal terms.
+
+For $0\leq x\leq R$, convexity of $x\mapsto q^{-x}$ gives
+\begin{equation}\label{chord}
+                      q^{-x}-1\leq Bx/R,
+             \qquad B=q^{-R}-1.
+\end{equation}
+For an ordered pair of edges $E,F$, the expectation of the product of their adjusted survival weights equals
+\[
+ \E\bigl(b_Eb_F
+    \mathbf1_{\{E\cap\mathbf U=\varnothing\}}
+    \mathbf1_{\{F\cap\mathbf U=\varnothing\}}\bigr)
+           =a_Ea_F q^{-|E\cap F|}.
+\]
+This holds also for $E=F$. Hence
+\begin{align*}
+ \operatorname{Var}(I')
+ &\leq\frac BR \sum_{E,F}a_E|E|a_F|F|\,|E\cap F|\\
+ &=\frac BR\sum_v\left(\sum_{E\ni v}a_E|E|\right)^2\\
+ &\leq BR\sum_v d_v^2
+  \leq BRDI
+  \leq KBR I^2/N.
+\end{align*}
+The hypothesis $KBR/N\leq1$ and the Paley--Zygmund inequality thus give
+\begin{equation}\label{weighted-PZ}
+                       \Pp(I'\geq I/2)\geq1/8.
+\end{equation}
+
+For distinct vertices $v,w$, denote their weighted pair codegree by
+$P_{vw}=\sum_{E\supseteq\{v,w\}}a_E$, so $P_{vw}\leq P$. Fix a vertex $v$ and condition on $v\notin\mathbf U$. The conditional expected degree is $\mu_v=\E(Y_v\mid v\notin\mathbf U)=d_v/q\leq3D$. For any two edges containing $v$, the covariance of their adjusted survival weights under this conditioning is
+\[
+             a_Ea_Fq^{-2}
+                   \bigl(q^{-(|E\cap F|-1)}-1\bigr).
+\]
+Indeed, conditioning leaves independent choices on all other vertices and removes exactly one factor of $q$ from the avoidance probabilities. In contrast with the linear case, distinct edges through $v$ need not be independently retained. Using \eqref{chord} and $q^{-2}\leq9$, we have
+\begin{align*}
+ \operatorname{Var}(Y_v\mid v\notin\mathbf U)
+   &\leq\frac{9B}{R}\sum_{w\ne v}P_{vw}^2\\
+   &\leq\frac{9BP}{R}\sum_{w\ne v}P_{vw}
+    =\frac{9BP}{R}\sum_{E\ni v}a_E(|E|-1)\\
+   &\leq9BPd_v
+    \leq9BPD.
+\end{align*}
+All equal-edge contributions are included in these identities. There is no separate bound on the maximum individual weight: in particular, each individual $a_E$ is automatically at most $P$.
+
+Take the cap $T=12D$. For a random variable $Y$ with mean $\mu<T$, the pointwise inequality
+\[
+                     (Y-T)_+\leq\frac{(Y-\mu)^2}{T-\mu}
+\]
+holds. For $Y>T$ this follows from $Y-\mu\geq T-\mu$ and $Y-T\leq Y-\mu$; otherwise it is immediate. Applied conditionally to $Y_v$, with $T-\mu_v\geq9D$, the variance bound shows
+\[
+                   \E\bigl((Y_v-T)_+\mid v\notin\mathbf U\bigr)
+                       \leq BP.
+\]
+On $v\in\mathbf U$ we have $Y_v=0$. Thus the total incidence loss
+$L=\sum_v(Y_v-T)_+$ satisfies $\E L\leq NBP$. The hypothesis $D\geq128KBP$ gives
+\[
+                   \Pp\bigl(L>ND/(8K)\bigr)
+                     \leq8KBP/D\leq1/16.
+\]
+Together with \eqref{weighted-PZ}, this implies that with probability at least $1/16$ we have $I'\geq I/2\geq ND/(2K)$ and $L\leq ND/(8K)\leq I'/4$. On this event $\mathcal G=\mathcal H-\mathbf U$ is nonempty and
+\[
+             \sum_v\min(Y_v,T)\geq\tfrac34 I',
+                   \qquad T\leq24K I'/N.
+\]
+In other words, $\mathbf U$ is good for Lemma~\ref{restriction}, with the deterministic weights \eqref{adjust}, $K_0=24K$ and $\beta=1/16$. The lemma finishes the proof for all sufficiently large $pN$, with constants depending only on $K$.
+\end{proof}
+
+Theorem~\ref{weighted} does not subsume Theorem~\ref{linear} in every parameter regime: the condition $KBR/N\leq1$ has no counterpart in the latter theorem. For the hereditary consequence below, however, the complementary regime of larger $R/N$ can be controlled by a direct degree/codegree inequality.
+
+\section{A hereditary consequence for weighted edge families}\label{sec:structural}
+
+\begin{theorem}\label{structural}
+Fix $C_0,K,A_0\geq1$. There are constants $r_0,D_*>0$ depending only on these three parameters with the following property. Let $\mathcal H$ have hereditary linear ordinary nets with constant $C_0$. Let a nonempty spanning edge subfamily carry $K$-almost-regular weights, with positive-weight edges of sizes in $[r,R]$ satisfying $r\geq r_0$ and $R\leq A_0r$. Then
+\[
+                            D\leq D_*P.
+\]
+\end{theorem}
+
+\begin{proof}
+Every spanning edge subfamily of $\mathcal H$ inherits the hereditary ordinary net property with the same constant. This is simply because every net for a restriction of the parent hypergraph hits every heavy trace of the subfamily on that restriction. The weight support is likewise a legitimate edge subfamily.
+
+Let $\alpha,b$ be the constants of Theorem~\ref{weighted} for $K$. Choose a fixed integer
+\[
+                   L_0>\max\{b,\ 4C_0/\alpha+1\},
+          \qquad r_0=2L_0.
+\]
+For $r\geq r_0$, take $p=L_0/r\leq1/2$. Then $pN\geq L_0>b$. Since $-\log(1-p)\leq2p$ and $R\leq A_0r$,
+\[
+                 B=(1-p)^{-R}-1
+                    \leq e^{2A_0L_0}-1=:B_0.
+\]
+First suppose $R/N\leq1/(KB_0)$. If $D\geq128KB_0P$, Theorem~\ref{weighted} applies: some restriction requires more than $\alpha pN=\alpha L_0N/r$ vertices in every ordinary $\eps$-net at $\eps=r/(4N)$. This contradicts hereditary linearity, since $C_0/\eps=4C_0 N/r<\alpha L_0 N/r$.
+
+Otherwise $R/N>1/(KB_0)$. At a vertex of maximum weighted degree, summing the weighted pair codegrees yields the elementary inequality
+\[
+                (r-1)D
+                   \leq\sum_{w\ne v}P_{vw}
+                   \leq(N-1)P .
+\]
+Dividing by $(r-1)P$ and using $r\geq2$, we obtain
+\[
+                     \frac DP\leq\frac{N-1}{r-1}
+                           \leq\frac{2N}{r}
+                           \leq \frac{2A_0N}{R}
+                           <2A_0KB_0 .
+\]
+Thus $D_*=\max(128KB_0,2A_0KB_0)$ works in both cases.
+\end{proof}
+
+All parameters in this theorem are class constants. In particular the sampling probability $p=L_0/r$ may tend to zero; the constants in the conclusion are independent of this variation. The maximum edge fraction condition in Theorem~\ref{weighted} does not impose a restriction on Theorem~\ref{structural}, because the latter proof explicitly handles its complement. Almost-regularity, however, remains an essential hypothesis of the argument.
+
+\begin{corollary}[A sufficient condition for small pair nets]\label{pair}
+Fix $C_0,K,L\geq1$. There exist constants $r_0,C_1$ depending only on these parameters such that the following holds. Suppose a hypergraph on $N$ vertices has hereditary linear ordinary nets with constant $C_0$ and pair codegrees at most $L$. For $0<\eps\leq1$ with $\eps N\geq r_0$, partition its heavy edges into the nonempty size classes
+\[
+          \mathcal E_j=\{E:2^j\eps N\leq |E|<2^{j+1}\eps N\},
+                         \qquad j=0,1,\ldots .
+\]
+Suppose every nonempty class regarded as a spanning hypergraph on $V$ is $K$-almost regular. Then there is an $\eps$-$2$-net of size at most $C_1/\eps$.
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{structural} with $A_0=2$ and with each edge of $\mathcal E_j$ having unit weight. It bounds the maximum degree of the class by $LD_*$. Its edge count is at most
+\[
+             \frac{NLD_*}{2^j\eps N}
+                       =\frac{LD_*}{2^j\eps}.
+\]
+For each heavy edge choose any one of its unordered pairs, which is possible by the size threshold. The family of chosen pairs is a pair net. Summing the estimates for the classes gives the bound $2LD_*/\eps$.
+\end{proof}
+
+For a uniform linear hypergraph the pair-codegree bound is one and there is only one nonempty size class if any edge is heavy. It follows that almost-regular uniform linear hypergraphs with hereditary linear ordinary nets and sufficiently large heavy-edge size admit pair nets of comparable linear order. This particular consequence also follows directly from Theorem~\ref{linear}. Corollary~\ref{pair} additionally applies to nonuniform hypergraphs, with bounded pair codegrees that need not be one. It does not require the pairwise intersections of edges to be bounded, nor does it assert that the selected pairs are vertex-disjoint.
+
+\begin{definition}
+For a family of heavy edges, a \emph{fractional pair net} assigns nonnegative weights $x_{\{v,w\}}$ to unordered pairs of vertices such that $\sum_{\{v,w\}\subseteq E}x_{\{v,w\}}\geq1$ for every heavy edge $E$. Its size is the total of these pair weights. The dual linear program maximizes $\sum_E a_E$ over nonnegative edge weights subject to $\sum_{E\supseteq\{v,w\}}a_E\leq1$ for every pair.
+\end{definition}
+
+The fractional version of the problem allows a different application of Theorem~\ref{structural}, without bounding the unweighted pair codegrees.
+
+\begin{corollary}[Fractional pair nets]\label{fractional}
+Fix $C_0,K\geq1$. Suppose a hypergraph has hereditary linear ordinary nets with constant $C_0$, and let $\eps N$ be sufficiently large in terms of $C_0,K$. For each of its nonempty dyadic heavy-edge classes $\mathcal E_j$ from Corollary~\ref{pair}, suppose that some optimal dual weighting for the fractional pair-net program on that class is $K$-almost regular on the full vertex set. Then there exists a fractional $\eps$-$2$-net of size $O_{C_0,K}(1/\eps)$.
+\end{corollary}
+
+\begin{proof}
+In each nonempty class, restrict an optimal dual weighting to its positive support. The pair constraints give $P\leq1$, and Theorem~\ref{structural} yields $D\leq D_*$. As every edge in that class has size at least $r_j=2^j\eps N$,
+\[
+                \sum_E a_E\leq I/r_j\leq ND/r_j
+                         \leq D_*/(2^j\eps).
+\]
+Finite linear programming duality gives a primal fractional pair net of the same size for the class. Summing these fractional covers over the classes covers all heavy edges at total cost at most $2D_*/\eps$.
+\end{proof}
+
+The condition on an optimal dual weighting is part of the hypothesis of Corollary~\ref{fractional}. Merely bounding the objective of near-regular feasible weightings would not suffice to bound the maximum over all feasible weightings. Nor does a bound on the fractional optimum imply the same integral bound without further control of the integrality gap.
+
+\section{Discussion}
+
+The general transfer theorem uses the classical low-crossing order to obtain blocks that only rarely cross each edge. A constant number of random chunks retain all heavy edges at comparable density and contain few crossing representatives. Hereditary ordinary nets on these chunks then give a tuple net. This is different from finding an ordinary VC net of the auxiliary full-block hypergraph, and permits removal of the extra logarithmic factors when the original ordinary net profile is linear. The affine-complement example shows that, for integer dual shatter exponent $D\geq2$ and uniform constants in $t$, a power less than $D$ is impossible even at fixed $\eps$. The additional exponent $\eta$ in the upper threshold remains a restriction; we do not establish that it may be deleted. The mixed lower obstruction also leaves open the dependence on small $\eps$ at fixed tuple size.
+
+The capped-degree method yields an independent refinement for the regime where $\eps n$ need only be larger than a class constant. In particular, Corollary~\ref{pair} gives integral pair nets under bounded unweighted pair codegrees and almost-regularity of heavy-edge size classes; Corollary~\ref{fractional} instead assumes the existence of almost-regular optimal dual weights and gives a fractional bound. This argument does not assert a near-regularizing procedure for arbitrary weighted families, and the fractional conclusion does not control the integrality gap at small ground-set sizes. These remain possible directions for extending the smaller-threshold result.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJKSY}
+N.~Alon, B.~Jartoux, C.~Keller, S.~Smorodinsky, and Y.~Yuditsky.
+The $\varepsilon$-$t$-net problem.
+\emph{Discrete Comput. Geom.}, 68 (2022), 618--644.
+\href{https://doi.org/10.1007/s00454-022-00376-x}{doi:10.1007/s00454-022-00376-x}.
+The 2020 full version is \href{https://arxiv.org/abs/2003.07061v1}{arXiv:2003.07061v1}; proceedings version, \href{https://doi.org/10.4230/LIPIcs.SoCG.2020.5}{SoCG 2020, Article 5}.
+
+\bibitem{Assouad}
+P.~Assouad.
+Densit\'e et dimension.
+\emph{Ann. Inst. Fourier (Grenoble)}, 33 (1983), 233--282.
+
+\bibitem{Biniaz}
+A.~Biniaz, J.-L.~De Carufel, A.~Maheshwari, M.~Smid, S.~Smorodinsky, and M.~Stojakovi\'c.
+Polychromatic coloring of tuples in hypergraphs.
+\emph{41st International Symposium on Computational Geometry (SoCG 2025)}, LIPIcs, 332 (2025), Article 19.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2025.19}{doi:10.4230/LIPIcs.SoCG.2025.19}.
+
+\bibitem{FR}
+J.~M.~Fraser and F.~Rakhmonov.
+Exceptional projections in finite fields: Fourier analytic bounds and incidence geometry.
+\emph{Math. Z.} (2026).
+\href{https://doi.org/10.1007/s00209-026-04008-5}{doi:10.1007/s00209-026-04008-5}.
+
+\bibitem{HS}
+I.~Hoshen and W.~Samotij.
+Optimal lower bounds for epsilon-nets for lines in the plane.
+\href{https://arxiv.org/abs/2608.11457v1}{arXiv:2608.11457v1}, 2026.
+
+\bibitem{HT}
+D.~G.~Horvitz and D.~J.~Thompson.
+A generalization of sampling without replacement from a finite universe.
+\emph{J. Amer. Statist. Assoc.}, 47 (1952), 663--685.
+\href{https://doi.org/10.1080/01621459.1952.10483446}{doi:10.1080/01621459.1952.10483446}.
+
+\bibitem{HW}
+D.~Haussler and E.~Welzl.
+$\varepsilon$-nets and simplex range queries.
+\emph{Discrete Comput. Geom.}, 2 (1987), 127--151.
+\href{https://doi.org/10.1007/BF02187876}{doi:10.1007/BF02187876}.
+
+\bibitem{KS24}
+C.~Keller and S.~Smorodinsky.
+Zarankiewicz's problem via $\varepsilon$-$t$-nets.
+\emph{40th International Symposium on Computational Geometry (SoCG 2024)}, LIPIcs, 293 (2024), 66:1--66:15.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2024.66}{doi:10.4230/LIPIcs.SoCG.2024.66}.
+
+\bibitem{KS25}
+C.~Keller and S.~Smorodinsky.
+New sufficient conditions for linear-sized epsilon-nets and $(p,2)$-theorems.
+\href{https://arxiv.org/abs/2507.07269v2}{arXiv:2507.07269v2}, 2026.
+
+\bibitem{Matousek}
+J.~Matou\v{s}ek.
+\emph{Geometric Discrepancy: An Illustrated Guide}.
+Springer, Berlin, 1999.
+
+\bibitem{Palvolgyi}
+D.~P\'alv\"olgyi.
+Note on polychromatic coloring of hereditary hypergraph families III.
+\href{https://arxiv.org/abs/2611.28664v1}{arXiv:2611.28664v1}, 2026.
+
+\bibitem{Sauer}
+N.~Sauer.
+On the density of families of sets.
+\emph{J. Combin. Theory Ser. A}, 13 (1972), 145--147.
+
+\bibitem{Shelah}
+S.~Shelah.
+A combinatorial problem; stability and order for models and theories in infinitary languages.
+\emph{Pacific J. Math.}, 41 (1972), 247--261.
+
+\bibitem{Smorodinsky}
+S.~Smorodinsky.
+Improved bounds on polychromatic colorings of $t$-tuples.
+\href{https://arxiv.org/abs/2611.37720v1}{arXiv:2611.37720v1}, 2026.
+
+\bibitem{Vinh}
+L.~A.~Vinh.
+The Szemer\'edi--Trotter type theorem and the sum-product estimate in finite fields.
+\emph{European J. Combin.}, 32 (2011), 1177--1181.
+\href{https://doi.org/10.1016/j.ejc.2011.06.008}{doi:10.1016/j.ejc.2011.06.008}.
+
+\bibitem{Welzl}
+E.~Welzl.
+Partition trees for triangle counting and other range searching problems.
+\emph{Proc. 4th Annual Symposium on Computational Geometry}, ACM, 1988, 23--33.
+
+\end{thebibliography}
+\end{document}

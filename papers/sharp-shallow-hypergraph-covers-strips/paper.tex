@@ -1,0 +1,512 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Sharp asymptotics for shallow covers of regular hypergraphs and axis-parallel strips},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\title{Sharp asymptotics for shallow covers of regular hypergraphs and axis-parallel strips}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(t(r)\) be the least integer such that every finite positive-degree regular \(r\)-uniform hypergraph has an edge set covering each vertex at least once and at most \(t(r)\) times. Planken and Ueckerdt highlighted the determination of this parameter as an open problem. We prove that \(t(r)=e\ln r+O(\ln\ln r)\), and that the same asymptotic formula holds when the hypergraphs are restricted to be simple and \(r\)-partite. The upper bound follows from a rounding theorem for fractional edge covers with bounded incident weights. A two-stage reduction of the support permits the local lemma to be applied with a dependency degree \(O(r\ln^3 r)\). The lower bound uses independent equipartitions and simultaneously estimates the two tails of a binomial occupancy distribution. We also obtain the sharp leading coefficient \(e\) for the corresponding shallow hitting problem for equal-cardinality axis-parallel strips in \(\mathbb R^d\), where the parameter is \(e\ln d+O(\ln\ln d)\).
+For prescribed degrees or strip cardinalities in an interval of bounded ratio we obtain a common formula in terms of binary relative entropy. Its additive error is uniform even when the prescribed sizes grow arbitrarily fast.
+\end{abstract}
+\noindent\textbf{Keywords.} Shallow hitting sets; regular hypergraphs; axis-parallel strips; discrepancy; Lov\'asz local lemma; random partitions.
+
+\section{Introduction}
+
+A perfect matching in a hypergraph covers every vertex exactly once. If perfect matchings do not exist, it is natural to ask for an edge cover in which the number of selected edges through any vertex is as small as possible. Such a cover is commonly called a shallow hitting edge set. The same notion for vertex sets in geometric hypergraphs has applications to polychromatic coloring.
+
+Earlier instances of the edge-cover problem arise in information theory. Ahlswede~\cite{Ahlswede} studied coverings in conjunction with multi-user source coding; Ahlswede, Mauduit, and S\'ark\"ozy~\cite[Definition 10 and Lemma 8]{AMS} use the terminology of balanced coverings and give bounds involving the number of vertices and the largest and smallest degrees. Their covering estimate already uses binary relative entropy to bound the upper tail for a fixed number of samples. In contrast, the problem considered here asks for bounds depending on the maximum edge size, regardless of the number of vertices and the degree.
+
+The same optimization objective is known as minimum membership set cover. Kuhn et al.~\cite{kuhn} give a logarithmic approximation in the size of the ground set, using scaled fractional rounding and controlling both uncovered elements and excessive load. Our question is extremal rather than algorithmic, and the bound must be independent of the ground-set size.
+
+Planken and Ueckerdt~\cite{PU} studied shallow hitting edge sets systematically. In Section~5 they single out the least integer \(t(r)\) that suffices for all regular \(r\)-uniform hypergraphs. Their Theorems~2.4 and 2.16 give, respectively, an upper bound \(er(1+o(1))\) and a lower bound \(\lfloor\log_2(r+1)\rfloor\). For the restricted class of hypergraphs of girth at least four, their Theorem~2.11 gives a logarithmic upper bound with leading coefficient approximately \(4.31\).
+
+The discrepancy tools underlying a more general upper bound are closely related to those used by Bollob\'as, Pritchard, Rothvo{\ss}, and Scott~\cite{BPRS} for cover decomposition. Their Propositions~11 and 12 and the proof of Theorem~1 reduce a hypergraph to smaller degrees using discrepancy estimates, followed by a local-lemma argument. Their purpose is to obtain many disjoint covers rather than control the maximum degree of one cover. Nevertheless, their degree-splitting estimates, applied without deleting individual incidences, also yield the logarithmic order for shallow covers of regular hypergraphs, and can be combined with a final concentration estimate to obtain the leading upper coefficient \(e\). We do not regard this order of growth or the underlying discrepancy method as new. We give a direct rounding argument for a more general fractional hypothesis, retaining the actual edges throughout, and provide both the matching leading lower coefficient and an additive \(O(\ln\ln r)\) error. The random-incidence construction in~\cite[Theorem 2(ii) and Claim 14]{BPRS} is an antecedent of the lower-bound method, but controls the minimum cardinality of a cover rather than the largest number of selected edges through a vertex.
+
+The geometric problem was studied by Planken and Ueckerdt~\cite{PUgeom}. Their Theorem~5 reduces shallow hitting for axis-parallel strips to a regular hypergraph problem, with a factor of three in the bound. Their Lemma~9 gives the converse encoding of regular partite hypergraphs into coordinate orders, in the setting of polychromatic colorings. We use this latter encoding for our lower bound. For the upper bound we replace the block partition by two families of slightly shorter and slightly longer intervals. The fractional rounding theorem then gives the same leading coefficient for strips as for regular hypergraphs, without the factor of three.
+
+The result concerns shallow hitting rather than the minimum cardinality guaranteeing a polychromatic coloring; for the latter, see~\cite[Section 2 and the remark in Section 1.2]{PUgeom}, including the account there of earlier work by Rok, Schwartz, and Smorodinsky.
+
+A second question is how the worst shallowness changes if we prescribe the number of points in a strip. Aloupis et al.~\cite{color} studied strip colorings in terms of coordinate orders. In the plane Bursics, Csonka, and Szepessy~\cite[Theorem 3 and the ensuing discussion]{BCS} showed that for all sufficiently large cardinalities the optimal universal shallowness is three, using the coloring result of~\cite{color} for the upper bound. At the opposite extreme, Planken and Ueckerdt~\cite[Remark 2.14 and Corollary 2.15]{PU}, adapting a construction of Kostochka and R\"odl~\cite{KR}, show that at degree \(m\geq2\) no improvement over selecting all edges is possible in general for rank \(\lceil m2^{m-1}\ln2\rceil\). Their examples are partite; repeating entire vertex parts maintains the obstruction at larger ranks. The coordinate-order encoding transfers it to strips. We do not claim a new two-coloring threshold. Instead, in Section~6 we give a uniform formula for the intervening range and beyond it. The formula applies also when both the lower and upper permitted sizes are prescribed and their ratio is bounded.
+
+\section{Definitions and main results}
+
+All hypergraphs in this paper are finite. A hypergraph \(H=(V,E)\) consists of a vertex set and a finite indexed family of subsets of \(V\), called edges. Parallel edges are allowed, and a simple hypergraph is one with no parallel edges. Its rank is the maximum cardinality of an edge. A hypergraph is \(r\)-uniform if every edge has cardinality \(r\). It is regular of degree \(\Delta\) if every vertex belongs to exactly \(\Delta\) edges, counting indices; it is \(r\)-partite if its vertices can be partitioned into \(r\) classes and each edge meets each class in at most one vertex. A regular hypergraph considered below has positive degree. Empty vertex sets impose no conditions.
+
+\begin{definition}
+A set \(F\) of indexed edges is a \(t\)-shallow hitting edge set if
+\[
+  1\leq \deg_F(v)\leq t\qquad (v\in V).
+\]
+Here \(\deg_F(v)\) is the number of indices in \(F\) incident to \(v\). In particular, choosing an index more than once is not permitted.
+\end{definition}
+
+Write \(t(r)\) for the least universal upper bound on the shallowness of a hitting edge set in regular \(r\)-uniform hypergraphs. Write \(t_{\mathrm p}(r)\) for the corresponding bound in the subclass of simple regular \(r\)-uniform \(r\)-partite hypergraphs.
+
+\begin{theorem}\label{thm:main}
+As \(r\to\infty\),
+\[
+ t(r)=e\ln r+O(\ln\ln r),\qquad
+ t_{\mathrm p}(r)=e\ln r+O(\ln\ln r).
+\]
+\end{theorem}
+
+For the geometric counterpart, a strip in \(\mathbb R^d\) is the region between two parallel coordinate hyperplanes (in particular, a strip is perpendicular to one of the \(d\) coordinate axes). For a finite point set \(P\subset\mathbb R^d\) and a positive integer \(m\), we consider only strips containing exactly \(m\) points of \(P\).
+
+\begin{definition}
+A subset \(S\subset P\) is a \(t\)-shallow hitting set for the \(m\)-point strips if \(1\leq |S\cap R|\leq t\) for each such strip \(R\). Let \(T(d)\) denote the least universal bound on \(t\), over all finite \(P\) and all positive integers \(m\).
+\end{definition}
+
+\begin{theorem}\label{thm:geometry}
+As \(d\to\infty\),
+\[
+ T(d)=e\ln d+O(\ln\ln d).
+\]
+\end{theorem}
+
+In both theorems the leading coefficient is exact. The estimates do not determine the least integers for every \(r\) or \(d\).
+
+The upper bounds are consequences of a more general statement. We use natural logarithms throughout.
+
+\begin{definition}
+For a hypergraph \(H=(V,E)\), a fractional edge cover of balance \(\mu\), where \(\mu\geq 1\), is a family of nonnegative real weights \((x_a)_{a\in E}\) with
+\[
+  1\leq \sum_{a\ni v}x_a\leq \mu \qquad(v\in V).
+\]
+Its support comprises the indices \(a\) with \(x_a>0\).
+\end{definition}
+
+For \(b>0\) and \(a>0\) put \(J(a,b)=a\ln(a/b)-a+b\). Given \(\mu\geq1\), there is a unique \(c_\mu>\mu\) with \(J(c_\mu,\mu)=1\). Indeed, \(J(\mu,\mu)=0\), its derivative in the first variable is \(\ln(a/\mu)>0\) for \(a>\mu\), and it tends to infinity there. In particular \(c_1=e\).
+
+\begin{theorem}\label{thm:fractional}
+Let \(r\geq2\). Every hypergraph of rank at most \(r\) with a fractional edge cover of balance \(\mu\) has a \(t\)-shallow hitting edge set with
+\[
+ t\leq \left\lceil 80e\mu\ln(2\mu r)\right\rceil .
+\]
+Moreover, fix \(\mu\geq1\) and \(C\geq0\). As \(r\to\infty\), a fractional edge cover of balance at most \(\mu+C/\ln r\) implies a \(t\)-shallow hitting edge set with
+\[
+ t\leq c_\mu\ln r+O_{\mu,C}(\ln\ln r).
+\]
+The bounds and the asymptotic error are independent of the number of vertices and of the largest original degree.
+\end{theorem}
+
+Regular hypergraphs satisfy the fractional hypothesis with \(\mu=1\) by using reciprocal-degree weights. A positive-minimum-degree hypergraph whose maximum and minimum degrees have ratio at most \(\mu\) likewise satisfies it with constant weights equal to the reciprocal minimum degree. Section~6 shows that \(c_\mu\) is best possible for every fixed \(\mu\), even within the class of simple partite hypergraphs.
+
+\section{Rounding fractional edge covers}
+
+We record first the elementary discrepancy step used in the proof. It is the classical floating-variable argument of Beck and Fiala~\cite{BF}.
+
+\begin{lemma}\label{lem:round}
+Let \(A\) be a zero-one matrix with at most \(r\) ones in each column. For every vector \(y\in[0,1]^s\), where \(s\) is the number of columns, there exists \(z\in\{0,1\}^s\) such that
+\[
+  \left|(Az)_i-(Ay)_i\right|\leq r
+\]
+for each row \(i\).
+\end{lemma}
+
+\begin{proof}
+Call a coordinate floating if it lies strictly between zero and one. At any step, let \(Q\) be the set of floating coordinates and impose preservation of the sums of all rows meeting \(Q\) in more than \(r\) columns with entry one. There are fewer than \(|Q|\) such rows: their total number of incidences with \(Q\) is at most \(r|Q|\), whereas each has at least \(r+1\) incidences. If \(Q\) is nonempty, a nonzero vector supported on \(Q\) therefore preserves all the imposed row sums. Move along this vector until a floating coordinate becomes zero or one, keeping every coordinate in \([0,1]\). Repeat, never changing an integral coordinate.
+
+A row is preserved until the number of its floating coordinates first becomes at most \(r\), or from the start has at most \(r\) such coordinates. All subsequent changes in its sum together have absolute value at most \(r\), because at most \(r\) coordinates remain movable at that time and each changes by at most one between that time and the end. The procedure stops after finitely many steps, giving the desired vector.
+\end{proof}
+
+We will require two standard probability bounds. If \(X\) is a sum of independent Bernoulli variables and \(M\geq\mathbb E X\), then, for \(h>M>0\),
+\begin{equation}\label{eq:chernoff}
+ \Pr(X\geq h)\leq \exp(-J(h,M))\leq (eM/h)^h.
+\end{equation}
+This follows by applying Markov's inequality to \(\exp(sX)\) and the bound \(\mathbb E\exp(sX)\leq\exp(M(e^s-1))\), with \(s=\ln(h/M)\). For a Bernoulli sum \(Y\) of mean \(m_0\) we also use the two-sided Bernstein bound
+\begin{equation}\label{eq:bernstein}
+ \Pr(|Y-m_0|>b)\leq
+ 2\exp\left(-\frac{b^2}{2(m_0+b/3)}\right),\qquad b>0.
+\end{equation}
+We use the symmetric Lov\'asz local lemma in the form that a family of bad events with probabilities at most \(p\) and dependency degree at most \(D\) can be avoided simultaneously if \(ep(D+1)\leq1\); see, for example,~\cite{AS}. In our applications each event at a vertex depends only on independent variables indexed by edges incident to it. If at most \(Q\) such variables are incident to any vertex, each event has at most \((r-1)Q\) neighbors in the dependency graph.
+
+\subsection{The first reduction and a uniform bound}
+
+Cap the initial fractional weights at one. This preserves the lower bound on each incident sum: a vertex at which any weight is decreased still has an incident weight equal to one, and other vertices are unaffected. The upper bound cannot increase.
+
+For an integer \(B\geq2r\), leave all weights \(x_a\geq1/B\) unchanged. On the remaining edges apply Lemma~\ref{lem:round} to the incidence matrix and the vector with entries \(Bx_a\). Replace each rounded entry by \(1/B\) if it is one, and by zero otherwise. Call the resulting weights \(w_a\). Every vertex satisfies
+\begin{equation}\label{eq:mass1}
+  1-r/B\ \leq\sum_{a\ni v}w_a\ \leq\mu+r/B.
+\end{equation}
+Each positive weight is at least \(1/B\), so the support has maximum degree at most \(B\mu+r\). Notice that the operation deletes whole indexed edges; it does not shrink individual edges.
+
+Choose each supported edge independently with probability \(\min(1,\lambda w_a)\), and let \(X_v\) be the selected degree at \(v\). The mean is at most \(\lambda(\mu+r/B)\). If one of the probabilities at \(v\) is one, then \(X_v\) cannot be zero. Otherwise the product bound for the probability of choosing none gives
+\begin{equation}\label{eq:zero1}
+ \Pr(X_v=0)\leq \exp\big(-\lambda(1-r/B)\big).
+\end{equation}
+Set \(B=4r\), \(L=\ln(2\mu r)\), \(\lambda=16L\), and
+\[
+ h=\lceil 80e\mu L\rceil.
+\]
+The mean is at most \(20\mu L\), and hence \(h\) is at least \(4e\) times that upper bound. Equations~\eqref{eq:chernoff} and~\eqref{eq:zero1} give
+\[
+ \Pr(X_v=0\text{ or }X_v>h)\leq 2(2\mu r)^{-12}.
+\]
+The dependency degree plus one is at most \(6\mu r^2\) for \(r\geq2\). Since \(12e\mu r^2/(2\mu r)^{12}<1\), the local lemma gives a simultaneous good outcome. This proves the first assertion of Theorem~\ref{thm:fractional}. When the rank is one, a hitting edge set of selected degree one can simply be chosen by taking one incident singleton at each vertex.
+
+\subsection{Reduction to polylogarithmic support}
+
+For the asymptotic assertion, suppose the initial incident sums lie between \(1\) and \(\mu+C/L\), where now \(L=\ln r\) and \(\ell=\ln L\). All statements below are for sufficiently large \(r\), depending only on the fixed \(\mu,C\). Use \(B=\lceil rL\rceil\) in the preceding reduction. The incident sums of the resulting weights lie in
+\[
+ [\,1-1/L,\ \mu+(C+1)/L\,],
+\]
+and their support has maximum degree \(O_{\mu,C}(rL)\).
+
+A second reduction takes advantage of this bound on dependencies. Fix \(K=20(\mu+C+2)\) and \(B'=\lceil KL^3\rceil\). Keep every weight at least \(1/B'\) unchanged. Independently, replace every smaller positive weight \(w_a\) by \(1/B'\) with probability \(B'w_a\), and by zero otherwise. At each vertex the number of rounded-up weights is a Bernoulli sum with mean at most \(B'(\mu+C+1)\). The incident sum changes by the deviation of this Bernoulli sum from its mean, divided by \(B'\). By~\eqref{eq:bernstein},
+\[
+\begin{split}
+ &\Pr\left(\left|\text{change in the incident sum at }v\right|>1/L\right)\\
+ &\qquad\leq 2\exp\left(
+  -\frac{B'}{2L^2(\mu+C+1+1/(3L))}
+ \right)
+ \leq r^{-4}.
+\end{split}
+\]
+The bad events have dependency degree \(O_{\mu,C}(r^2L)\), since they depend on variables in the support of the first reduction. The local lemma gives an outcome in which all incident sums change by at most \(1/L\).
+
+Write \(u_a\) for the weights of this outcome. We have
+\begin{equation}\label{eq:mass2}
+ 1-2/L\ \leq \sum_{a\ni v}u_a
+ \ \leq \mu+(C+2)/L\qquad(v\in V).
+\end{equation}
+Every positive \(u_a\) is at least \(1/B'\). The support therefore has maximum degree \(O_{\mu,C}(L^3)\). This reduction is the reason that the final sampling step can be analyzed with a dependency degree of order \(rL^3\), independently of the original degrees.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{figure-1.png}
+\caption{The two reductions of the support preserve the incident fractional masses to within \(2/\ln r\). In the geometric application, each original \(m\)-window is sandwiched between a shorter and a longer grid interval.}
+\label{fig:scheme}
+\end{figure}
+
+\subsection{The final sampling step}
+
+Choose each edge of the reduced support independently with probability \(\min(1,\lambda u_a)\), where
+\[
+ \lambda=L+7\ell.
+\]
+As before, a vertex with a probability-one incident edge is necessarily covered. By~\eqref{eq:mass2}, at any other vertex the probability of being uncovered is at most
+\[
+ \exp\big(-\lambda(1-2/L)\big)\leq \exp(-L-6\ell).
+\]
+The mean of the selected degree at any vertex is at most
+\[
+ M=\lambda(\mu+(C+2)/L)
+   =\mu L+7\mu\ell+O_{\mu,C}(1).
+\]
+Choose a fixed \(A>0\), depending only on \(\mu\), so that
+\[
+ A\ln(c_\mu/\mu)+7(\mu-c_\mu)>7,
+\]
+and put \(h=\lceil c_\mu L+A\ell\rceil\). In the case \(\mu=1\), we may take \(A=24\). For large \(r\) we have \(h>M\), since \(c_\mu>\mu\). The function \(J\) is homogeneous of degree one and has partial derivatives \(\ln(a/b)\) and \(1-a/b\). Applying Taylor's formula at \((c_\mu,\mu)\) after dividing both arguments by \(L\) gives
+\[
+\begin{split}
+ J(h,M)
+  &= L+\big[A\ln(c_\mu/\mu)+7(\mu-c_\mu)\big]\ell\\
+  &\qquad+O_{\mu,C,A}(1+\ell^2/L).
+\end{split}
+\]
+The remainder follows from bounded second derivatives on a fixed neighborhood of \((c_\mu,\mu)\); the ceiling in \(h\) contributes a bounded error. In particular \(J(h,M)\geq L+6\ell\) for large \(r\). By~\eqref{eq:chernoff}, the probability that a vertex is uncovered or has selected degree larger than \(h\) is at most \(2\exp(-L-6\ell)\).
+
+The dependency degree for these events is \(O_{\mu,C}(rL^3)\), using the support bound following~\eqref{eq:mass2}. Since \(r=\exp L\), the local-lemma expression is \(O_{\mu,C}(L^{-3})<1\) for large \(r\). We obtain a \(t\)-shallow hitting edge set with \(t\leq h\). This proves Theorem~\ref{thm:fractional}, and gives the upper bounds in Theorem~\ref{thm:main}.
+
+\section{A matching lower bound}
+
+We show that the coefficient \(e\) cannot be reduced, even for simple regular partite hypergraphs. The construction consists of independent equipartitions.
+
+Let \(r\) be a sufficiently large integer, \(L=\ln r\), \(\ell=\ln L\), and set
+\[
+ m=\lceil L^3\rceil,\qquad N=rm,\qquad
+ h=\lfloor eL-24\ell\rfloor.
+\]
+Take \(N\) distinct labels and choose \(r\) independent uniformly random partitions of the labels into \(r\) labeled cells of size \(m\). The vertices of a hypergraph are the indexed cells, with one vertex part for each partition. Each label specifies an indexed edge comprising the \(r\) cells to which that label belongs. The hypergraph is \(r\)-uniform, \(r\)-partite and regular of degree \(m\).
+
+Two labels determine the same incident edge with probability \(((m-1)/(N-1))^r\). Consequently the probability that the hypergraph has any parallel edges is at most
+\[
+ \binom N2\left(\frac{m-1}{N-1}\right)^r
+ \leq N^2/(2r^r)=o(1).
+\]
+We will show that with probability \(1-o(1)\) no subset of labels gives an \(h\)-shallow hitting edge set.
+
+Fix a subset \(F\) of \(f\) labels, and write \(z=f/N\). In one random partition, the vector of counts of labels of \(F\) in its \(r\) cells has the distribution of \(r\) independent \(\operatorname{Bin}(m,z)\) random variables conditional on their sum being \(f\). Indeed, in a uniformly random order of the \(N\) labels, the positions of \(F\) form a uniformly random \(f\)-subset; independent Bernoulli marks of probability \(z\) conditioned on their total \(f\) have exactly the same distribution. The conditioning event has probability at least \(1/(N+1)\): the mass at \(f\) is maximal for \(\operatorname{Bin}(N,f/N)\), since \(f\) is a mode, with the cases \(f=0,N\) deterministic.
+
+For \(X\sim\operatorname{Bin}(m,z)\), put
+\[
+ b_z=\Pr(X=0\text{ or }X>h).
+\]
+It follows from the preceding conditioning argument that the probability of the fixed subset \(F\) hitting every cell of one partition between one and \(h\) times is at most \((N+1)(1-b_z)^r\). Since the \(r\) partitions are independent, the probability of success for all cells in all partitions is at most
+\begin{equation}\label{eq:success}
+ (N+1)^r\exp(-r^2b_z).
+\end{equation}
+
+The key estimate, uniform in \(z\in[0,1]\), is
+\begin{equation}\label{eq:bad}
+ b_z\geq L^5/r
+\end{equation}
+for sufficiently large \(r\). To prove it, put \(\lambda=mz\) and \(\lambda_0=L-7\ell>0\). If \(\lambda\leq\lambda_0\), the probability of an empty cell is at least
+\[
+ (1-\lambda_0/m)^m
+ =\exp(-L+7\ell+O(1/L)),
+\]
+using \(\lambda_0^2/m=O(1/L)\). This is at least \(L^5/r\) eventually.
+
+Suppose instead that \(\lambda>\lambda_0\). The upper tail of the binomial distribution is nondecreasing in its probability parameter. Writing \(k=h+1=eL-24\ell+O(1)\), we obtain
+\[
+ b_z\geq \Pr(\operatorname{Bin}(m,\lambda_0/m)=k).
+\]
+Here \(k\) is positive and less than \(m\) for large \(r\). Using the product expression for the binomial mass and Stirling's formula gives
+\begin{equation}\label{eq:local}
+\begin{split}
+ &\ln\Pr(\operatorname{Bin}(m,\lambda_0/m)=k)\\
+ &\qquad =-J(k,\lambda_0)-\tfrac12\ln(2\pi k)+O(1/L).
+\end{split}
+\end{equation}
+Indeed, writing \((m)_k=m(m-1)\cdots(m-k+1)\), the probability is
+\[
+ \frac{(m)_k}{m^k}\frac{\lambda_0^k}{k!}
+ (1-\lambda_0/m)^{m-k}.
+\]
+The logarithm of the first factor is \(O(k^2/m)\). The logarithm of the last differs from \(-\lambda_0\) by \(O((k\lambda_0+\lambda_0^2)/m)\), while Stirling's error is \(O(1/k)\). All these errors are \(O(1/L)\), proving~\eqref{eq:local}.
+
+The same Taylor expansion as in the upper bound, now at \((e,1)\), yields
+\[
+ J(k,\lambda_0)=L+\big[-24+7(e-1)\big]\ell+O(1+\ell^2/L).
+\]
+Thus the logarithm in~\eqref{eq:local} is
+\[
+ -L+\big[24-7(e-1)-\tfrac12\big]\ell+O(1+\ell^2/L).
+\]
+Since \(24-7(e-1)-\tfrac12>5\), this proves~\eqref{eq:bad} in the second case as well.
+
+Applying the union bound to~\eqref{eq:success} over all \(2^N\) subsets of labels, the probability that even one subset is a successful shallow hitting edge set is at most
+\[
+ \exp\big(N\ln2+r\ln(N+1)-rL^5\big)=o(1),
+\]
+since \(N=r\lceil L^3\rceil\). With positive probability, the hypergraph is simple and has no \(h\)-shallow hitting edge set. In particular \(t_{\mathrm p}(r)>h\) for all sufficiently large integers \(r\). Together with \(t(r)\geq t_{\mathrm p}(r)\) and the upper bound from Theorem~\ref{thm:fractional}, this proves Theorem~\ref{thm:main}.
+
+The two-sided occupancy calculation is important here. An estimate for empty cells alone controls the minimum size of a hitting set, and does not give the present lower bound on the maximum selected degree. The coefficient \(e\) arises from the simultaneous empty-cell and overflow constraints, through the equation \(J(e,1)=1\).
+
+\section{Equal-cardinality strips}
+
+We now prove Theorem~\ref{thm:geometry}. The key to the upper bound is to keep the size of every auxiliary interval close to \(m\), instead of using a disjoint partition into small blocks.
+
+Let \(P\subset\mathbb R^d\) have \(n\) points. We may assume \(1\leq m\leq n\), since if \(m>n\) the hitting condition is vacuous. For each coordinate, order the points by their coordinate values, breaking ties arbitrarily. Any genuine \(m\)-point strip corresponds to an interval of \(m\) consecutive positions in the corresponding order, as tied coordinate values cannot be separated by a strip. It suffices to find a shallow hitting set for all such intervals.
+
+Put \(D=\ln d\), and assume \(d\) is sufficiently large. Define a grid spacing
+\[
+ s=\max(1,\lfloor m/D\rfloor).
+\]
+If \(s=1\), use all length-\(m\) intervals in all \(d\) orders as auxiliary ranges. In this case \(m<2D\). Each point belongs to at most \(dm<2dD\) auxiliary ranges, and each auxiliary range has size \(m\).
+
+Suppose \(s\geq2\). In each coordinate order use the grid of starting positions \(1,1+s,1+2s,\dots\) not exceeding \(n\). Include every interval of \(m-s\) consecutive positions starting at a grid point when it fits in the order. Include also every interval of \(m+s\) positions starting at a grid point, truncated at the right endpoint \(n\) if necessary, provided its actual length remains at least \(m\). These will be called the short and long intervals, respectively.
+
+Any interval of \(m\) positions beginning at \(a\) contains a short interval: begin it at the first grid point not less than \(a\), which is at most \(a+s-1\). The interval so obtained fits inside the original one. Likewise the long interval beginning at the last grid point not greater than \(a\) contains the original interval, even if it is truncated at \(n\). Its actual length is then at least \(m\), so it is included. This is the sandwich shown schematically in Figure~\ref{fig:scheme}.
+
+Every auxiliary interval has length between \(m-s\) and \(m+s\). Each point belongs in one coordinate order to at most \(2(\lceil(m+s)/s\rceil+1)\) auxiliary intervals. Since \(s\geq m/(2D)\) whenever \(s\geq2\), this bound is at most \(4D+6\). In either case of the construction, each point belongs to at most
+\[
+ r'=\lceil12dD\rceil
+\]
+auxiliary intervals, for large \(d\).
+
+Form a hypergraph with one vertex for each indexed auxiliary interval, and one indexed edge per point of \(P\), incident to all auxiliary intervals containing it. Different coordinates or types of intervals may give the same set of points; these are indexed separately. The rank is at most \(r'\). When \(s=1\), put weight \(1/m\) on each edge. Every incident sum is one. When \(s\geq2\), put weight \(1/(m-s)\) on each edge; every incident sum lies in
+\[
+ \left[\,1,\ \frac{m+s}{m-s}\,\right]
+ \subset \left[\,1,\ 1+\frac{2}{D-1}\,\right].
+\]
+Since \(\ln r'=D+\ln D+O(1)\), in both cases this defines a fractional cover of balance \(1+O(1/\ln r')\), with an absolute constant in the error. Theorem~\ref{thm:fractional} with \(\mu=1\) gives a set of indexed point edges that hits every auxiliary interval between one and
+\[
+ e\ln r'+O(\ln\ln r')=e\ln d+O(\ln\ln d)
+\]
+times. The selected points therefore hit every true interval: when \(s=1\) it is an auxiliary interval itself; when \(s\geq2\) it contains a short interval and is contained in a long interval. This proves the claimed upper bound, uniformly in \(n,m\). Finiteness of \(T(d)\) also for smaller dimensions follows, for example, from the block reduction of~\cite[Theorem 5]{PUgeom} and the uniform bound in Theorem~\ref{thm:fractional}; for \(d=1\), selecting every \(m\)-th point in the order suffices.
+
+For the lower bound, take the simple \(r\)-partite \(m\)-regular example from the previous section with \(r=d\), whose edges are the \(N\) labels of the equipartitions. Order those labels in the \(i\)-th coordinate by their cells in the \(i\)-th partition, placing all labels of a cell consecutively, arbitrarily ordered within that cell. Assign coordinate values \(1,\dots,N\) in each order. This gives \(N\) distinct points in \(\mathbb R^d\), because every coordinate assignment is injective. For each indexed cell there is an axis-parallel strip containing exactly its \(m\) points. Hence an \(h\)-shallow hitting point set for all \(m\)-point strips would determine an \(h\)-shallow hitting edge set of the hypergraph, contrary to its construction. This use of coordinate orders is the same encoding as in~\cite[Lemma 9]{PUgeom}. We conclude
+\[
+ T(d)>\lfloor e\ln d-24\ln\ln d\rfloor
+\]
+for all sufficiently large \(d\). Theorem~\ref{thm:geometry} follows.
+
+The upper argument works for any prescribed collection of \(d\) projection orders, without a requirement of orthogonality. It does not concern the family of strips in all directions. The geometric lower examples use \(d\) coordinate orders and \(m=\lceil(\ln d)^3\rceil\), so this construction alone gives a lower bound for the universal parameter, not for every prescribed \(m\).
+
+\section{Prescribed sizes and the transition between regimes}
+
+The worst case in Theorems~\ref{thm:main} and~\ref{thm:geometry} allows the common degree or the strip cardinality to vary. We next prescribe these parameters, and even allow them to vary within a specified interval. In this section \(r\) also denotes the geometric dimension. Put \(L=\ln r\) and \(\ell=\ln L\).
+
+\begin{definition}
+For positive integers \(m\leq n\), let \(U(r;m,n)\) be the least universal shallowness for hitting edge sets in hypergraphs of rank at most \(r\) with all degrees in \([m,n]\). Let \(U_{\mathrm p}(r;m,n)\) denote the analogous parameter restricted to simple \(r\)-partite \(r\)-uniform hypergraphs. Let \(S(r;m,n)\) be the least universal shallowness for point sets hitting every axis-parallel strip containing between \(m\) and \(n\) points, inclusive, of a finite point set in \(\mathbb R^r\).
+\end{definition}
+
+For \(0<p<1\) and \(0\leq q\leq1\), the binary relative entropy is
+\[
+ D(q\Vert p)=q\ln(q/p)+(1-q)\ln((1-q)/(1-p)),
+\]
+using continuous endpoint values. For \(x>0\) put \(p_x=1-\exp(-x/m)\) and define
+\[
+ F(x;m,n)=n\max\{q\in[p_x,1]: nD(q\Vert p_x)\leq x\}.
+\]
+The two equations defining the interior value have a direct interpretation. With independent selection of probability \(p_x\), an \(m\)-set is missed with probability \(\exp(-x)\). At the other end, the upper-tail exponent for the number selected in an \(n\)-set at the threshold \(F\) equals \(x\).
+
+\begin{theorem}\label{thm:profile}
+Fix \(B\geq1\). Each of \(U_{\mathrm p}(r;m,n)\), \(U(r;m,n)\), and \(S(r;m,n)\) equals
+\[
+ F(L;m,n)+O_B(\ell)
+\]
+uniformly for integers \(1\leq m\leq n\leq Bm\) as \(r\to\infty\). For all sufficiently large \(r\), if \(F(L-40\ell;m,n)=n\), each parameter is exactly \(n\). For \(m\geq L^2\) one has \(F(L;m,n)=c_{n/m}L+O_B(1)\).
+\end{theorem}
+
+For example, when \(m=n\) the sufficient condition for equality to \(m\) reads \(m\ln2\leq L-40\ell\). This special case is a two-coloring obstruction: a hitting set of shallowness \(m-1\) and its complement would each hit every range. The order of this obstruction is classical, and the condition just given is not optimal. The point of the theorem is the common estimate across the transition, including unequal endpoints and arbitrarily large degrees.
+
+\subsection{Dependence on the exponent}
+
+Write \(p=p_x\), \(q=F(x;m,n)/n\) and \(\rho=n/m\). The region \(q=1\) is a ray, since it is characterized by \(n\ln(1/p)\leq x\). Before this ray, \(q>p\) is the unique upper solution of \(nD(q\Vert p)=x\), and implicit differentiation gives
+\[
+ \frac{\partial F}{\partial x}=
+ \frac{1+\rho(q-p)/p}{\ln(q(1-p)/(p(1-q)))}.
+\]
+Using \(\ln u\leq u-1\) in both terms of the divergence gives
+\[
+ \frac{(q-p)^2}{p(1-p)}\geq D(q\Vert p)=x/n\geq p/B.
+\]
+Thus \(q/p\geq1+\sqrt{(1-p)/B}\). In the interior, \(p<\exp(-x/n)=(1-p)^{1/\rho}\leq(1-p)^{1/B}\), so \(1-p\) is bounded away from zero in terms of \(B\). Also \(q/p\) is bounded above: if \(p<1/2\), use \(q\ln(q/p)-q+p\leq D(q\Vert p)\leq-\ln(1-p)\leq2p\); otherwise \(q/p\leq2\). Hence \(F\) is Lipschitz in \(x\) with a constant depending only on \(B\), by continuity at the transition.
+
+If \(m\geq L^2\) and \(x=L\), the root is interior for large \(r\), \(p=L/m+O(L^2/m^2)\), and \(q=O_B(L/m)\). Expanding the second logarithm in \(D\) gives \(J(nq,np)=L+O_B(L^2/m)\). Replacing \(np\) by \(\rho L\) costs \(O_B(1)\), since \(q/p\) is bounded above. Both \(nq/(\rho L)\) and \(c_\rho/\rho\) are bounded away from one on the upper side, by the preceding estimates and compactness. The derivative of \(J\) in the first variable is therefore bounded below by a positive constant between \(nq\) and \(c_\rho L\), proving the last assertion of Theorem~\ref{thm:profile}.
+
+\subsection{Degrees at most a power of the logarithm}
+
+Suppose \(m\leq L^8\). For the upper bound put \(x=L+40\ell\), and select edges independently with probability \(p_x\). A vertex is missed with probability at most \(\exp(-x)\). The probability of load above \(\lfloor F(x;m,n)\rfloor\) is at most \(\exp(-x)\) as well: dominate by \(\operatorname{Bin}(n,p_x)\) and use the binomial Chernoff bound, obtained by minimizing \((1-p_x+p_x e^t)^n e^{-tnq}\) over \(t>0\). If \(q=1\) overflow is impossible. The dependency degree is at most \(rn\).
+
+For strips select points with the same probability. It suffices in each order to hit the intervals of length \(m\) and bound the load of intervals of length \(n\). If there are fewer than \(n\) but at least \(m\) points, use the whole order for the latter constraint; with fewer than \(m\) points there is nothing to prove. Each point belongs to at most \(2rn\) constraints of size at most \(n\). Thus in either problem the dependency degree is at most \(2rn^2=O_B(rL^{16})\), and the local lemma applies. By the Lipschitz estimate this gives the stated upper bound.
+
+For the converse put \(x=L-40\ell\) and \(k=\lfloor F(x;m,n)\rfloor\); assume \(k\geq1\). On \(N=rmn\) labels take \(\lfloor r/2\rfloor\) independent uniform equipartitions with cell size \(m\) and the remaining \(r-\lfloor r/2\rfloor\) with cell size \(n\), all mutually independent. The resulting partite hypergraph is simple with probability \(1-o(1)\), since the probability of a repeated edge is at most \(N^2(n/N)^r\).
+
+Fix a selected fraction \(z\) and use the independent marking experiment of the preceding lower bound. If \(z\leq p_x\), an \(m\)-cell is empty with probability at least \(\exp(-x)\). Otherwise an \(n\)-cell has at least \(k\) marks with probability at least \(\exp(-x)/(n+1)\). Indeed, when \(k/n\geq p_x\), monotonicity of the tail and the mass at \(k\) for parameter \(p_x\) give the bound
+\[
+ \frac{\exp(-nD(k/n\Vert p_x))}{n+1}\geq\frac{\exp(-x)}{n+1}.
+\]
+Here the mass equals the exponential factor times the mass at the mode \(k\) for parameter \(k/n\), also for \(k=n\). When \(k/n<p_x\), use that mode directly and monotonicity.
+
+Conditioning on the total number of marks costs a factor of at most \(N+1\) per partition. The probability that some choice gives a cover of shallowness \(k-1\) is therefore at most
+\[
+ 2^N(N+1)^r\exp\left(-\lfloor r/2\rfloor\frac{N}{n}
+ \frac{\exp(-x)}{n+1}\right)=o(1).
+\]
+Indeed \(n=O_B(L^8)\), \(N\geq r\) and \(\exp(-x)=L^{40}/r\). All cells can again be realized as strips. This proves the matching bound for \(m\leq L^8\), including equality when \(k=n\), since selecting everything always suffices for shallowness \(n\).
+
+\subsection{Arbitrarily large degrees}
+
+Let \(m>L^8\). The upper bound for hypergraphs follows by putting weight \(1/m\) on each edge. In Theorem~\ref{thm:fractional} all error constants are uniform for \(\mu\in[1,B]\) and bounded \(C\): the choices of \(K\) and \(A\) can be made uniformly since \(\ln(c_\mu/\mu)\) has positive minimum on this interval. For strips, use the earlier grid with \(s=\lfloor m/L\rfloor\), short length \(m-s\) and long length \(n+s\), keeping truncated long intervals of actual length at least \(m\). Every interval of length in \([m,n]\) contains a short one and lies in a long one. The rank is at most \(\lceil C_B r L\rceil\) for a constant \(C_B\), by counting grid starts. The balance with weight \(1/(m-s)\) is at most \((n+s)/(m-s)=\rho+O_B(1/L)\). This proves both upper bounds. Saturation is impossible here by the estimate for \(m\geq L^2\).
+
+For the lower bound we avoid a union bound over subsets of a ground set of size proportional to \(m\). Put \(a=\lceil L^3\rceil\), \(a_1=a\), \(a_2=a+1\). Write
+\[
+ m=a_1w_1+a_2w_2
+\]
+with positive integers \(w_i\): choose \(1\leq w_2\leq a\) congruent to \(m\) modulo \(a\); then \(w_1>0\) for large \(r\). Take \(ra_i\) labels of type \(i\), each expanded into \(w_i\) distinct copies, for a total of \(rm\) objects. In each of \(r-2\) parts put all copies of the same label in the same cell.
+
+Use \(\lfloor(r-2)/2\rfloor\) parts with \(r\) cells, each containing \(a_i\) labels of type \(i\). For each remaining part use \(b\) cells, where
+\[
+ b=\begin{cases}
+ r,&\rho\leq1+4/a,\\
+ \lceil r/(\rho-2/a)\rceil,&\rho>1+4/a .
+ \end{cases}
+\]
+Assign predetermined counts \(d_i\) of each type to each cell, rounding \(ra_i/b\) up or down so the totals are \(ra_i\). Then \(r/B\leq b\leq r\), and
+\[
+ a_i\leq d_i\leq\rho a_i,\qquad d_i=\rho a_i+O_B(1).
+\]
+Indeed in the second case \(r/b\) differs from \(\rho-2/a\) by \(O_B(1/r)\) from below, and \(2a_i/a\geq2\) absorbs upward rounding. Each cell therefore contains between \(m\) and \(n\) objects. Randomize the assignment by independent uniform permutations for each type in each part.
+
+Any cover reduces to a subset of labels by keeping just one copy of each selected label, preserving coverage and not increasing load. Fix such a subset, write \(z_i\) for the selected proportions, and put \(\lambda=\sum_i a_i z_i\), \(\lambda_0=L-10\ell\). Mark labels independently with probabilities \(z_i\). If \(\lambda\leq\lambda_0\), a cell of the first kind is empty with probability at least \(\exp(-L+10\ell-O(1/L))\), since \(z_i\leq\lambda_0/a_i\).
+
+Otherwise decrease the probabilities to \(z'_i=z_i\lambda_0/\lambda\). In a cell of the second kind the sum of the independent marks has mean \(M=\rho\lambda_0+O_B(L/a)\), with individual probabilities \(p_j=O(1/L^2)\). For \(k=\lfloor c_\rho L-A_B\ell\rfloor\), the probability of at least \(k\) marks is at least
+\[
+ \exp\big(-J(k,M)-\tfrac12\ln(2\pi k)-O_B(1/L)\big).
+\]
+To see this, the probability of exactly \(k\) marks is at least \(\prod_j(1-p_j)\) times the sum of all products of \(k\) distinct probabilities over unordered index sets. This sum equals \(M^k/k!\) times the probability that \(k\) independent draws with law \(p_j/M\) have distinct indices. The collision probability is at most \(\binom{k}{2}\max_j p_j/M=O_B(1/L)\). Also \(\sum_j p_j^2=O_B(1/L)\), so Stirling's formula proves the estimate. The original upper tail is no smaller. As before,
+\[
+ J(k,M)=L+[-A_B\ln(c_\rho/\rho)+10(c_\rho-\rho)]\ell
+ +O_B(1+\ell^2/L).
+\]
+Choose \(A_B\) so that \(A_B\ln(c_\rho/\rho)-10(c_\rho-\rho)>10\) throughout \([1,B]\). In either case a positive fraction of the parts have independent bad-cell probabilities at least \(L^8/r\) in every cell. Conditioning on both type totals costs at most \((ra_1+1)(ra_2+1)\) per part. The union bound over \(2^{r(a_1+a_2)}\) subsets thus tends to zero: the exponent is at most \(O_B(rL^3+rL)-c rL^8\) for some \(c>0\) depending only on \(B\).
+
+Realize these \(r-2\) partitions by coordinate orders of the expanded objects, and use two arbitrary additional orders. This proves the strip lower bound. To ensure simplicity in the hypergraph problem, take \(m\) disjoint copies of the entire construction with distinct cell vertices. Divide the \(rm\) objects of each copy into \(r\) blocks of size \(m\). For each block index form an \(m\)-by-\(m\) array with rows indexed by copies and columns by positions within the block. Append two parts whose cells are the rows and columns, respectively, indexed separately for each array. These cells have degree \(m\), and each object now specifies a distinct edge. Any shallow cover would restrict on each copy to a shallow cover of the earlier parts. This contradiction completes the proof of Theorem~\ref{thm:profile}.
+
+In particular, for each fixed \(\mu\geq1\), the leading constant in Theorem~\ref{thm:fractional} is best possible. Take \(m=\lceil L^3\rceil\) and \(n=\lfloor\mu m\rfloor\), with weight \(1/m\) on every edge. Since \(c_\rho\) has bounded derivative near \(\mu\) by implicit differentiation, the lower bound is \(c_\mu L-O_\mu(\ell)\).
+
+\section*{AI usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Ahlswede}
+R.~Ahlswede,
+\emph{Coloring hypergraphs: a new approach to multi-user source coding, Part II},
+J. Combin. Inform. System Sci. \textbf{5} (1980), 220--268.
+
+\bibitem{AMS}
+R.~Ahlswede, C.~Mauduit, and A.~S\'ark\"ozy,
+\emph{Large families of pseudorandom sequences of \(k\) symbols and their complexity -- Part II},
+in \emph{Information Transfer and Combinatorics}, Lecture Notes in Comput. Sci. \textbf{4123}, Springer, 2006, 308--325.
+\href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/185.pdf}{Author's copy}.
+
+\bibitem{color}
+G.~Aloupis, J.~Cardinal, S.~Collette, S.~Imahori, M.~Korman, S.~Langerman, O.~Schwartz, S.~Smorodinsky, and P.~Taslakian,
+\emph{Colorful strips},
+Graphs Combin. \textbf{27} (2011), 327--339.
+\href{https://cglab.ca/~greg/papers/colorful-strips.pdf}{Authors' copy}.
+
+\bibitem{AS}
+N.~Alon and J.~H. Spencer,
+\emph{The Probabilistic Method}, 4th ed., Wiley, 2016.
+
+\bibitem{BF}
+J.~Beck and T.~Fiala,
+\emph{Integer-making theorems},
+Discrete Appl. Math. \textbf{3} (1981), 1--8.
+\href{https://doi.org/10.1016/0166-218X(81)90022-6}{doi:10.1016/0166-218X(81)90022-6}.
+
+\bibitem{BPRS}
+B.~Bollob\'as, D.~Pritchard, T.~Rothvo{\ss}, and A.~Scott,
+\emph{Cover-decomposition and polychromatic numbers},
+SIAM J. Discrete Math. \textbf{27} (2013), 240--256.
+\href{https://doi.org/10.1137/110856332}{doi:10.1137/110856332}.
+
+\bibitem{BCS}
+B.~Bursics, B.~Csonka, and L.~Szepessy,
+\emph{Hitting sets and colorings of hypergraphs},
+\href{https://arxiv.org/abs/2307.12154v3}{arXiv:2307.12154v3}, 2026.
+
+\bibitem{KR}
+A.~V. Kostochka and V.~R\"odl,
+\emph{Constructions of sparse uniform hypergraphs with high chromatic number},
+Random Structures Algorithms \textbf{36} (2010), 46--56.
+\href{https://doi.org/10.1002/rsa.20293}{doi:10.1002/rsa.20293}.
+
+\bibitem{kuhn}
+F.~Kuhn, P.~von Rickenbach, R.~Wattenhofer, E.~Welzl, and A.~Zollinger,
+\emph{Interference in cellular networks: the minimum membership set cover problem},
+COCOON 2005, Lecture Notes in Comput. Sci. \textbf{3595}, 188--198.
+\href{https://people.csail.mit.edu/fkuhn/publications/cocoon05.pdf}{Authors' copy}.
+
+\bibitem{PU}
+T.~Planken and T.~Ueckerdt,
+\emph{Shallow hitting edge sets in uniform hypergraphs},
+preprint (2023).
+\href{https://arxiv.org/abs/2307.05757v1}{arXiv:2307.05757v1}.
+
+\bibitem{PUgeom}
+T.~Planken and T.~Ueckerdt,
+\emph{Polychromatic colorings of geometric hypergraphs via shallow hitting sets},
+40th International Symposium on Computational Geometry (SoCG 2024), LIPIcs \textbf{293} (2024), 74:1--74:14.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2024.74}{doi:10.4230/LIPIcs.SoCG.2024.74}.
+
+\end{thebibliography}
+\end{document}
