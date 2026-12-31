@@ -1,0 +1,545 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Graph entropy for exact geometric relations and robust finite approximations},pdfauthor={Alexander Tolmachev}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\vp}{\operatorname{VP}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\T}{\mathbb T}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\title{Graph entropy for exact geometric relations and robust finite approximations}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Distance-avoidance graphs on continuous spaces may have nontrivial independent sets and coloring theory even when their edge relation has product measure zero. We establish an operational graph entropy for literal closed geometric relations on compact metric spaces, recover it from open thickenings and from arbitrary sufficiently fine finite cell-conflict graphs, and identify its maximum over all Radon source probabilities with the logarithm of a fractional open independent cover number. On homogeneous spaces the Haar orbit probability maximizes this entropy. The analytical basis is an unrestricted measurable-set-system entropy theorem: the operational exponent always exists, equals the minimum over the closed vertex-packing set, and admits the antiblocker formula without a reciprocal integrability assumption. This answers several questions of Harangi, Niu and Bai on graphon entropy. For bipartite finite-translation graphs on tori, we obtain an exact local convex formulation and characterize the entropy-maximizing source measures by positive edge-endpoint mixtures. A single irrational translation already yields a nonrepresentable entropy minimizer and an exact threshold for sinusoidal source densities.
+\end{abstract}
+\noindent\textbf{Keywords:} graph entropy, distance-avoiding sets, compact metric spaces, fractional coloring, torus, geometric graphs.
+
+\section{Introduction}
+
+The independence number of a geometric graph measures the largest configuration that avoids specified geometric relations. In a finite vertex-transitive graph, the uniform-source graph entropy is the logarithm of the fractional chromatic number, and hence is the negative logarithm of the maximum independent proportion. It is natural to ask for a corresponding relation in a compact geometric graph, particularly when nonuniform probability measures assign different importance to the points of the space.
+
+There is an immediate difficulty with an almost-everywhere formulation. In a sphere with its uniform probability, the relation that two points have a specified positive distance typically has product measure zero. Replacing the distance graph by the corresponding graphon then gives the zero graphon; its entropy does not retain the distance-avoidance problem. This is not a defect in graphon theory, whose definition is intentionally insensitive to null modifications, but it does require a different formulation for exact geometric relations.
+
+K\"orner introduced graph entropy in \cite{Korner}. The finite theory includes the convex-corner framework of Csisz\'ar, K\"orner, Lov\'asz, Marton and Simonyi \cite{CKLMS}. Harangi, Niu and Bai \cite{HNB} recently extended the operational formulation to graphons and, more generally, arbitrary systems of measurable subsets. They proved matching entropy bounds under hypotheses on chromatic number and reciprocal integrability, and posed the unconditional existence question (Question 2.4), the question about the relations between three vertex-packing sets (Question 2.9), and the antiblocker question (Question 2.17); Conjecture 6.16 asks for equality of the countable and compatible-random-set entropy infima. Their Proposition 6.2 and Example 6.15 already give homogeneous metric and translated-set entropy formulas in specific settings.
+
+Measurable independent sets in compact geometric graphs have been studied independently of entropy. In particular, DeCorte, de Oliveira Filho and Vallentin \cite{DOV} developed a complete-positivity approach for distance-avoiding sets; their Theorem 2.2 uses local independence, which is available for the closed loopless relations considered here. The present results do not replace their optimization approach to the independence problem. We address instead the operational entropy of a prescribed source, its robust finite approximation, and the maximum over sources. Fractional chromatic numbers of Borel graphs and the relationship with measurable independence are also established topics; see, for example, Bernshteyn \cite{Bernshteyn} and Conley--Kechris \cite{CK}.
+
+Our first main result shows that exact closed geometric edges are retained by a robust approximation: entropy of open thickened graphons converges to the literal graph entropy, and so does entropy of any finite cell-conflict graph as its mesh tends to zero. This statement concerns every fixed Radon source probability, not merely uniform measures. We also obtain a pointwise open-cover fractional dual and an attained maximum over all Radon probabilities. The unrestricted set-system entropy theorem needed in the proof is established first, including its fractional-clique consequence for absolutely continuous sources.
+
+Our second geometric result concerns finite forbidden translations of a torus. The unweighted density and parity theory is classical or follows from work on Motzkin's problem and measurable graph combinatorics \cite{CCRS,CCC,CK,KM}. We use approximate characters to prove a variable-width phase rounding theorem, which identifies the full closed vertex-packing set for an arbitrary Radon source and determines all entropy-maximizing sources. This yields a weighted geometric statement not contained in the unweighted density formula. We give an illustrative finite approximation rate in the circle case; the relevant general two-jump circulant estimates and algorithms are already known \cite{CCRS,CNS}.
+
+All logarithms in this paper are natural unless a base is explicitly given.
+
+\section{Unrestricted entropy of a measurable set system}
+
+Let $(\Omega,\mathcal A,P)$ be a probability space and let $\I$ be a nonempty collection of measurable subsets of $\Omega$. No closure or finite-cover hypothesis is imposed. A box in $\Omega^m$ is a product $J_1\times\cdots\times J_m$ with $J_i\in\I$. For $0<\lambda<1$, let $N_\lambda(m)$ be the least number of boxes whose union has $P^m$-measure at least $1-\lambda$, with value $+\infty$ when no finite cover exists. The entropy, when it exists, is the common value
+\[
+H(\I,P)=\lim_{m\to\infty}\frac{\log N_\lambda(m)}m
+\]
+for all $0<\lambda<1$. This is the operational definition of \cite{HNB}.
+
+Write $V$ for the convex hull of $\{\ind_J:J\in\I\}$ in $L^1(P)$, $V_{\mathrm{cnt}}$ for the countable probability mixtures of these indicators, and $V_{\mathrm{full}}$ for the marginals of compatible random sets in the sense of \cite[Definition 2.8]{HNB}. Explicitly, a compatible random set is a family $(J_t)_{t\in T}$ in $\I$ on a probability space $(T,\mathcal B,\nu)$ for which $(t,x)\mapsto \ind_{J_t}(x)$ is jointly measurable; its marginal is $a(x)=\int\ind_{J_t}(x)\,d\nu(t)$. These definitions are understood up to $P$-null sets. Put $K=\overline V^{L^1(P)}$, and define
+\[
+\phi_P(a)=\int_\Omega -\log a\,dP\qquad (0\le a\le1),
+\]
+with $-\log0=+\infty$. Call $g$ dual feasible if it is measurable, $0<g\le1$ almost everywhere, and
+\begin{equation}\label{eq:dual-feasible}
+\int_J \frac1g\,dP\le1\qquad (J\in\I).
+\end{equation}
+
+\begin{theorem}\label{thm:system}
+For every such system, the entropy exists (possibly infinite), and
+\begin{align}
+ H(\I,P)&=\min_{a\in K}\phi_P(a)
+ =\inf_{a\in V_{\mathrm{cnt}}}\phi_P(a)
+ =\inf_{a\in V_{\mathrm{full}}}\phi_P(a) \notag\\
+ &=\sup\{\phi_P(g):g\text{ is dual feasible}\}.
+ \label{eq:entropy-equalities}
+\end{align}
+If the value is finite, the minimizer $a$ in $K$ is unique almost everywhere, positive almost everywhere, and satisfies
+\begin{equation}\label{eq:strong-dual}
+\int_\Omega \frac b a\,dP\le1\qquad(b\in K).
+\end{equation}
+In particular it is dual feasible and attains the dual supremum. The three sets $V,V_{\mathrm{cnt}},V_{\mathrm{full}}$ have the same $L^1(P)$-closure. If some finite subcollection of $\I$ covers almost all of $\Omega$, the infimum over $V$ also equals \eqref{eq:entropy-equalities}; otherwise that infimum is infinite.
+\end{theorem}
+
+\begin{proof}
+All functions under consideration take values in $[0,1]$ almost everywhere. On this bounded set the $L^1$ and $L^2$ topologies agree, since
+\[
+\|a-b\|_1\le\|a-b\|_2,\qquad
+\|a-b\|_2^2\le\|a-b\|_1.
+\]
+Thus $K$ is a nonempty closed convex bounded subset of the Hilbert space $L^2(P)$ and is weakly compact.
+
+\emph{Regularized minimization.}
+For $0<\varepsilon<1$ minimize on $K$ the function
+\[
+\phi_\varepsilon(a)=\int-\log((1-\varepsilon)a+\varepsilon)\,dP.
+\]
+This function is convex and norm continuous on $K$ (the integrand is Lipschitz there), hence weakly lower semicontinuous. A minimizer $a_\varepsilon$ exists. Set $g_\varepsilon=(1-\varepsilon)a_\varepsilon+\varepsilon$. Differentiating along the segment from $a_\varepsilon$ to any $b\in K$, with domination supplied by $g_\varepsilon\ge\varepsilon$, gives
+\[
+\int\frac{(1-\varepsilon)b+\varepsilon}{g_\varepsilon}\,dP\le1.
+\]
+Since $g_\varepsilon\le1$, we have $\int 1/g_\varepsilon\,dP\ge1$ and therefore $\int b/g_\varepsilon\,dP\le1$. In particular $g_\varepsilon$ is dual feasible.
+
+Take any decreasing sequence $\varepsilon_j\to0$. Let $m_j=\min_K\phi_{\varepsilon_j}$. These minima increase to some $L\le\inf_K\phi_P$. If $L<\infty$, the sets $\{a\in K:\phi_{\varepsilon_j}(a)\le L\}$ are nested nonempty weakly closed subsets of a compact set. A point common to them has $\phi_P(a)\le L$ by monotone convergence. If $L=\infty$, the infimum of $\phi_P$ is infinite. In either case
+\[
+\min_K\phi_P=L=\sup_j\phi_P(g_{\varepsilon_j}).
+\]
+In the infinite case every point of the nonempty set $K$ is a minimizer in the extended-value sense. When $L<\infty$, strict convexity of $-\log$ on $(0,1]$ proves uniqueness almost everywhere, and the minimizer is positive almost everywhere.
+
+\emph{The unregularized derivative.}
+For a finite minimizer $a$ and any $b\in K$, put $z=b/a-1\ge-1$ almost everywhere. The segment $(1-t)a+tb$ has finite objective for $0<t<1$, since it is at least $(1-t)a$. Its optimality inequality implies
+\[
+\int\frac{\log(1+tz)}{t}\,dP\le0.
+\]
+On $\{z\ge0\}$ the integrand increases to $z$ as $t\downarrow0$, by concavity of the logarithm. On $\{-1\le z<0\}$ it converges to $z$ and its absolute value is at most $2$ for $0<t\le1/2$. Applying monotone and dominated convergence on the two sets proves $\int z\,dP\le0$, in particular finiteness of the positive part of $z$. This yields \eqref{eq:strong-dual}; no reciprocal square-integrability is used.
+
+\emph{Mixture approximation.}
+Clearly $V\subseteq V_{\mathrm{cnt}}\subseteq V_{\mathrm{full}}$. If $a$ is a compatible random-set marginal, draw $r$ independent sets from its law. The empirical average $a_r$ belongs to $V$ for each realization, and Fubini's theorem and Bernoulli variance give
+\[
+\mathbb E\|a_r-a\|_2^2\le \frac1r.
+\]
+Consequently one can choose realizations approaching $a$ in $L^2$, hence in $L^1$. Thus all three closures are $K$.
+
+Suppose that $\phi_P(a)<\infty$ for the minimizer $a$. Choose $u_j\in V$ with $P(u_j<a/2)\le2^{-j}$. This is possible by approximation in measure and positivity of $a$. Put $u=\sum_{j\ge1}2^{-j}u_j\in V_{\mathrm{cnt}}$. The first index $R$ with $u_R\ge a/2$ satisfies $P(R>j)\le2^{-j}$ for $j\ge1$, so $\mathbb E R\le2$. Almost everywhere,
+\[
+u\ge 2^{-R-1}a,\qquad -\log u\le-\log a+(R+1)\log2.
+\]
+In particular $\phi_P(u)<\infty$. Let $b_j\in V$ converge to $a$ almost everywhere along a subsequence. For fixed $0<t<1$, $(1-t)b_j+tu\in V_{\mathrm{cnt}}$; its logarithmic integrand is dominated by $-\log(tu)$, which is integrable. Then
+\[
+\inf_{V_{\mathrm{cnt}}}\phi_P\le \phi_P((1-t)a+tu).
+\]
+As $t\downarrow0$, the right side converges to $\phi_P(a)$ by domination by $-\log a+\log2$ for $t\le1/2$. The set inclusions prove equality of the two mixture infima and the minimum over $K$. If the minimum is infinite, all mixture infima are infinite without further argument. If a finite collection covers almost everywhere, its equal-weight mixture is bounded away from zero almost everywhere and may replace $u$ in this argument to prove the same result for $V$. If not, every finite mixture vanishes on a set of positive measure and its objective is infinite.
+
+\emph{Operational bounds.}
+For dual feasible $g$, let $Z=-\log g\ge0$. Fix any finite $h<\phi_P(g)$. Truncation at a sufficiently large finite level and the law of large numbers imply that the set $A_m$ of sequences with $\sum_{i=1}^m Z(x_i)\ge mh$ has probability approaching one. On any box $B=\prod_{i=1}^m J_i$,
+\[
+P^m(B\cap A_m)\le e^{-mh}\int_B\prod_{i=1}^m\frac1{g(x_i)}\,dP^m
+\le e^{-mh}.
+\]
+Thus any finite cover of probability at least $1-\lambda$ uses at least $(1-\lambda-o(1))e^{mh}$ boxes. The lower exponent is at least $\phi_P(g)$, including the infinite case by arbitrary finite $h$. Taking $g=g_{\varepsilon_j}$ proves the lower bound $L$.
+
+When $L<\infty$, choose $v\in V_{\mathrm{cnt}}$ with $\phi_P(v)<L+\eta$, where $\eta>0$. Generate independent random boxes by choosing each coordinate independently according to the countable mixture defining $v$. For a fixed sequence $x$ the probability of inclusion in one box is $\prod_i v(x_i)$. A set of probability tending to one satisfies $-\sum_i\log v(x_i)\le m(\phi_P(v)+\eta)$ by the law of large numbers. After $\lceil e^{m(\phi_P(v)+2\eta)}\rceil$ independent draws the expected uncovered probability on this set is at most $\exp(-e^{m\eta})$. Adding the exceptional probability shows the existence, for every sufficiently large $m$, of a deterministic cover of probability at least $1-\lambda$. Letting $\eta\downarrow0$ proves the upper exponent $L$. If $L=\infty$ the lower bound already gives equality. The operational lower bound for every dual feasible $g$ also proves $\sup_g\phi_P(g)\le L$; the regularized functions give the opposite inequality. This establishes all claims.
+\end{proof}
+
+The theorem answers Question 2.4 and Conjecture 6.16 of \cite{HNB}. In the setting of their Remark 2.16, the reciprocal integrability condition is unnecessary. The exact wording of their Question 2.17 needs an extended-value qualification. If the countable mixture has finite minimizing objective, it is also a minimizer over $K$ by Theorem \ref{thm:system}, and \eqref{eq:strong-dual} rules out the proposed violation. With no finite-objective requirement, a degenerate example exists: let three atoms $x,y,z$ have masses $1/2,1/4,1/4$ and let $\I=\{\{x\},\{y\}\}$. Every mixture has infinite objective because of $z$. The mixture $a=\ind_{\{x\}}/10+9\ind_{\{y\}}/10$ is a minimizer only in this extended-value sense and has $\int_{\{x\}}1/a\,dP=5$. This example does not concern the finite entropy hypothesis of their theorem.
+
+\subsection{Maximum over absolutely continuous sources}
+
+There is a second consequence for the fractional dual of a measurable system, before the geometric hypotheses enter. Let $\mu$ be a reference probability on $\Omega$. Define
+\[
+\omega^\ast=\sup\{\nu(\Omega):\nu\ge0\text{ finite},\ \nu\ll\mu,\ \nu(J)\le1\ (J\in\I)\}.
+\]
+Here the measures are not required to be probabilities. This is the standard fractional-clique dual intended in \cite[Section 5]{HNB} (their Proposition 5.4 normalizes arbitrary finite mass), related to the graphon fractional theory in \cite{HR}.
+
+\begin{theorem}\label{thm:ab-cont}
+For every measurable system as above,
+\[
+\sup_{\substack{P\ll\mu\\P\text{ probability}}} H(\I,P)=\log\omega^\ast
+\]
+in the extended-value sense.
+\end{theorem}
+
+\begin{proof}
+Let $K_\mu$ be the closed convex indicator hull for $\mu$. It is compact for the weak-$\ast$ topology of $L^\infty(\mu)$: the norm-closed convex hull in $L^1(\mu)$ is weakly closed by separation, and any $L^\infty$ separating functional belongs to $L^1(\mu)$ as well. Hence $K_\mu$ is weak-$\ast$ closed in the unit ball of $L^\infty(\mu)$, which is weak-$\ast$ compact. Let $\mathcal D$ be the convex set of probability densities in $L^1(\mu)$. The bilinear payoff $\int ap\,d\mu$ is continuous in the weak-$\ast$ topology for fixed $p$ and continuous in the $L^1$ norm for fixed $a$. Sion's minimax theorem gives
+\begin{align*}
+t_\ast&=\max_{a\in K_\mu}\essinf_\mu a
+      =\max_{a\in K_\mu}\inf_{p\in\mathcal D}\int ap\,d\mu\\
+&=\inf_{p\in\mathcal D}\max_{a\in K_\mu}\int ap\,d\mu
+ =\inf_{\substack{P\ll\mu\\P\text{ probability}}}\sup_{J\in\I}P(J).
+\end{align*}
+The first maximum exists by upper semicontinuity of the essential infimum, written as an infimum of continuous linear functionals. The last equality uses the closure description: bounded $\mu$-$L^1$ convergence implies $P$-$L^1$ convergence for $P\ll\mu$, by truncating its density. Normalizing or scaling any feasible measure in the definition of $\omega^\ast$ shows $t_\ast=1/\omega^\ast$ (if a probability assigns zero mass to every $J$, arbitrary multiples are feasible).
+
+If $t_\ast>0$, a maximizing $a\in K_\mu$ satisfies $a\ge t_\ast$ almost everywhere for every such $P$, and belongs to $K_P$ by the convergence observation. Thus Theorem \ref{thm:system} gives $H(\I,P)\le-\log t_\ast$. For any $P$, with $\alpha=\sup_{J\in\I}P(J)>0$, the constant function $g=\alpha$ is dual feasible; hence $H(\I,P)\ge-\log\alpha$. If $\alpha=0$, arbitrarily small positive constant functions are dual feasible and the entropy is infinite. Taking the supremum gives the converse bound, also when $t_\ast=0$. No attainment under the restriction $P\ll\mu$ is asserted.
+\end{proof}
+
+This proves the entropy-supremum formula even in the fractional clique/chromatic gap case raised after Theorem 5.5 of \cite{HNB}. We now apply the set-system theorem to geometric relations, where a different fractional invariant arises from open covers and arbitrary Radon sources.
+
+\section{Closed geometric relations and finite conflict graphs}
+
+Let $(X,d)$ be a nonempty compact metric space and let $E\subset X\times X$ be closed, symmetric and disjoint from the diagonal. The relation may be empty. Write $\rho((x,y),(u,v))=\max\{d(x,u),d(y,v)\}$ for the product metric.
+
+\begin{definition}
+A set $J\subseteq X$ is independent for $E$ if $(J\times J)\cap E=\varnothing$, with no almost-everywhere relaxation. For a Radon probability $P$ on $X$, let $\I_E$ consist of its measurable independent sets (the completed measure may be used), and put
+\[
+H_E(P)=H(\I_E,P),\qquad
+\alpha_E(P)=\sup_{J\in\I_E}P(J).
+\]
+For a finite Borel partition $\mathcal C=(C_1,\ldots,C_k)$ into nonempty cells of diameter at most $h$, the cell-conflict graph $G_{\mathcal C}$ joins distinct $i,j$ when $E\cap(C_i\times C_j)\ne\varnothing$. In statements involving this graph we take $h$ sufficiently small that no cell contains both endpoints of an edge. Assign the vertex probabilities $p_i=P(C_i)$.
+\end{definition}
+
+The definition applies, for instance, to $E=\{(x,y):d(x,y)=r\}$ with $r>0$, or to a finite collection of positive forbidden distances. It does not impose any product-measure condition on $E$.
+
+\begin{theorem}\label{thm:robust}
+For every fixed Radon probability $P$:
+\begin{enumerate}
+\item Let $W_\delta=\ind_{\{z:\dist_\rho(z,E)<\delta\}}$ be the ordinary graphon on $(X,P)$, with $\dist(z,\varnothing)=+\infty$. Then
+\[
+H_E(P)=\lim_{\delta\downarrow0}H(W_\delta,P).
+\]
+\item For every sequence of finite Borel partitions of mesh tending to zero,
+\[
+H_E(P)=\lim_{\mathcal C} H(G_{\mathcal C},(P(C_i))_i),
+\]
+where the right-hand entropy is the classical weighted finite graph entropy. Zero-probability cells are permitted.
+\end{enumerate}
+Both statements are about literal edges; ordinary entropy of $\ind_E$ may be zero even when $H_E(P)>0$.
+\end{theorem}
+
+\begin{proof}
+If $E=\varnothing$ all entropies are zero. Otherwise compactness gives $\kappa=\dist_\rho(E,\{(x,x):x\in X\})>0$. A ball of radius $\kappa/8$ has diameter at most $\kappa/4$ and its square is at distance at least $3\kappa/4$ from $E$: any point of its square is at distance at most $\kappa/4$ from the diagonal. A finite cover by such closed balls therefore gives a fixed finite indicator mixture $a_\ast\ge1/M$ pointwise, independent even under all sufficiently small thickenings. This establishes finite entropy for $E$ and the small thickenings.
+
+Every measurable independent $J$ admits compact independent subsets with mass approaching $P(J)$ by Radon inner regularity. For a compact independent $K$, the compact sets $K^2$ and $E$ are disjoint, hence $\dist_\rho(K^2,E)>0$ if $K$ is nonempty. Such a $K$ has an open independent neighborhood, for example a sufficiently small metric neighborhood. In particular the supremum defining $\alpha_E(P)$ is unchanged if restricted to compact independent sets or to open independent sets.
+
+Fix $\eta>0$ and choose a finite mixture $a=\sum_j\theta_j\ind_{J_j}$ with $\phi_P(a)\le H_E(P)+\eta$, possible by Theorem \ref{thm:system}. Choose compact subsets $K_j\subseteq J_j$ losing arbitrarily little mass, so $b=\sum_j\theta_j\ind_{K_j}$ is arbitrarily close to $a$ in $L^1(P)$. The finitely many nonempty $K_j$ are independent for all sufficiently small open or closed thickenings. For $0<t<1$, the mixture $(1-t)b+ta_\ast$ is bounded below by $t/M$, and hence its entropy differs from that of $(1-t)a+ta_\ast$ by at most $(M/t)\|b-a\|_1$. Also
+\[
+\phi_P((1-t)a+ta_\ast)\le\phi_P(a)-\log(1-t).
+\]
+First take $t$ small, then the approximation sufficiently close, and finally the thickening sufficiently small. By Theorem \ref{thm:system} the literal entropy of either open or closed thickening tends to $H_E(P)$, the reverse inequality following by edge inclusion.
+
+For an open relation $E_\delta=\{z:\dist_\rho(z,E)<\delta\}$ and an almost-everywhere independent set $J$ in the ordinary graphon sense, the compact support of $P|_J$ contains $J$ up to a $P$-null set. Two support points forming an edge would, by openness, have product neighborhoods within $E_\delta$ of positive product $P|_J$-measure, a contradiction. Thus the support is literally independent. Null-mass sets can be replaced by the empty set. All such graphon-independent sets can consequently be replaced, modulo null sets, by literal independent supersets, and the two operational entropies agree. This proves part 1.
+
+For part 2, the step relation $E_{\mathcal C}$ joins every pair of points in conflicting cells. For $h<\kappa$ no cell contains an edge, and
+\[
+E\subseteq E_{\mathcal C}\subseteq\{z:\dist_\rho(z,E)\le h\}.
+\]
+The right inclusion follows by comparing each pair in conflicting cells to a genuine edge witnessing the conflict. Every literal independent set for the step relation occupies an independent collection of cells and may be enlarged to its union; conversely each such union is independent. The finite-mixture formula therefore identifies its entropy with the finite graph entropy at the cell masses. The two inclusions and closed-thickening convergence prove the claim.
+\end{proof}
+
+\begin{remark}
+Equivalently, the operational entropy $H_E(P)$ is the covering exponent for measurable independent subsets in the graph on $X^m$ in which two points are adjacent when some pair of corresponding coordinates belongs to $E$. Each such independent subset is contained in the product of its coordinate projections, and those projections are independent. To avoid any assumption about the measurability of arbitrary projections, approximate the original measurable subsets from inside by compact sets under $P^m$; their projections are compact. For any finite cover and any fixed $\varepsilon>0$ this loses at most $\varepsilon$ probability. The resulting boxes cover probability at least $1-\lambda-\varepsilon$; the entropy is independent of the admissible coverage parameter by Theorem \ref{thm:system}. This proves equivalence. The convergence in Theorem \ref{thm:robust} is for each fixed source. It does not assert uniform convergence over source probabilities, nor approximation by arbitrary induced finite subgraphs, which can miss exact edges entirely.
+\end{remark}
+
+\subsection{The fractional open-cover number}
+
+\begin{definition}
+A fractional open independent cover of $(X,E)$ is a finite collection of open independent sets $U_j$ and nonnegative weights $w_j$ such that $\sum_{j:x\in U_j}w_j\ge1$ for every $x\in X$. Write $\chi_f^{\mathrm{open}}(E)$ for the infimum of $\sum_jw_j$ over these covers.
+\end{definition}
+
+The definition enforces pointwise coverage. It is not, in general, the purely combinatorial fractional chromatic number of an infinite graph, nor the fractional chromatic number of an almost-everywhere graphon.
+
+\begin{theorem}\label{thm:fractional}
+For a closed symmetric loopless relation $E$ on a compact metric space,
+\begin{equation}\label{eq:compact-dual}
+\max_{P\in\Pp(X)}H_E(P)=\log\chi_f^{\mathrm{open}}(E),\qquad
+\min_{P\in\Pp(X)}\alpha_E(P)=\frac1{\chi_f^{\mathrm{open}}(E)},
+\end{equation}
+where $\Pp(X)$ denotes all Radon probabilities. Both extrema are attained. For every sequence of finite Borel partitions of mesh tending to zero,
+\[
+\lim_{\mathcal C}\chi_f(G_{\mathcal C})=\chi_f^{\mathrm{open}}(E).
+\]
+Here the finite fractional chromatic numbers cover every vertex, including cells of probability zero for a particular source.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal A_0$ be the convex hull of indicators of open independent subsets, with the supremum norm, and put $s=\sup_{a\in\mathcal A_0}\inf_X a$. A finite cover by small open balls shows $s>0$. By normalizing cover weights and conversely scaling mixtures, $\chi_f^{\mathrm{open}}(E)=1/s$. The payoff $(P,a)\mapsto\int a\,dP$ is linear and continuous in $a$ for fixed $P$. For fixed $a$, it is linear and lower semicontinuous in the probability $P$ for the weak topology, since $a$ is bounded and lower semicontinuous. The probability space $\Pp(X)$ is compact convex. Sion's minimax theorem \cite{Sion} applies, with minimization over probabilities and maximization over mixtures:
+\[
+s=\sup_{a\in\mathcal A_0}\min_{P}\int a\,dP
+ =\min_{P}\sup_{a\in\mathcal A_0}\int a\,dP
+ =\min_{P}\alpha_E(P).
+\]
+Here the first minimum is the infimum of a lower semicontinuous function on $X$ (Dirac probabilities suffice), and the last equality uses the open-set supremum proved in Theorem \ref{thm:robust}. The minimum is attained, also directly by lower semicontinuity of the supremum of $P(U)$ over open independent $U$.
+
+For any $P$, Jensen's inequality gives $\phi_P(a)\ge-\log\alpha_E(P)$ for $a\in K_P$, since $\int a\,dP\le\alpha_E(P)$. Here $K_P$ denotes the hull closure for $\I_E$ as in Theorem \ref{thm:system}. Conversely the nearly optimal open mixtures with pointwise infimum near $s$ give $H_E(P)\le-\log s$ for every $P$. Taking a minimizing source for $\alpha_E$ proves both equalities and attainment in \eqref{eq:compact-dual}.
+
+For each sufficiently fine partition, $H_E(P)\le H(G_{\mathcal C},(P(C_i))_i)\le\log\chi_f(G_{\mathcal C})$. The second inequality follows by normalizing any fractional cover to a convex mixture, whose values are at least the reciprocal of its total weight. Maximization over $P$ gives $\chi_f^{\mathrm{open}}(E)\le\chi_f(G_{\mathcal C})$.
+
+For the other direction, choose any finite open mixture $a=\sum_j\theta_j\ind_{U_j}$ with $\inf_X a\ge s-\eta>0$. For each $x\in X$ choose an open neighborhood $V_x$ whose closure lies inside the intersection of those $U_j$ containing $x$. Finiteness of the mixture and the positive infimum ensure this intersection is a nonempty open neighborhood of $x$. Select finitely many $V_x$ covering $X$. For each $j$ let $K_j$ be the union of the closures of those selected neighborhoods whose centers belong to $U_j$. Each $K_j\subset U_j$ is compact independent (possibly empty), and the sum $\sum_j\theta_j\ind_{K_j}$ still has pointwise infimum at least $s-\eta$: at every point some selected neighborhood contains it, and all memberships of that neighborhood's center are retained.
+
+Choose a representative $x_i$ of each nonempty cell. Set $I_j=\{i:x_i\in K_j\}$. The positive edge margins of the finitely many nonempty $K_j$ imply that $I_j$ is independent in every sufficiently fine conflict graph: a conflict would supply an edge within the mesh of a pair of representatives in $K_j^2$. The mixture of these vertex sets with weights $\theta_j$ covers every representative with weight at least $s-\eta$. Scaling shows $\chi_f(G_{\mathcal C})\le1/(s-\eta)$ for all sufficiently fine partitions. Let $\eta\downarrow0$. This proof does not assume that closures of arbitrary independent cell unions remain independent.
+\end{proof}
+
+\begin{corollary}\label{cor:homogeneous}
+Suppose a compact metrizable group $G$ acts continuously and transitively on $X$ by isometries preserving $E$, and let $\mu$ be the Haar orbit probability. Then
+\[
+H_E(\mu)=\log\chi_f^{\mathrm{open}}(E)=-\log\alpha_E(\mu).
+\]
+In particular $\mu$ is a maximizing source.
+\end{corollary}
+\begin{proof}
+For any nonempty compact independent $K$, the Haar-random translate $gK$ is a compatible random independent set and has constant inclusion probability $\mu(K)$. Indeed $g^{-1}x$ has the Haar orbit law for every fixed $x$. Its membership indicator is jointly Borel, by the continuity of the action and compactness of $K$. Thus constants arbitrarily close to $\alpha_E(\mu)$ belong to the closed mixture set, and so does their limit. Jensen's inequality gives the reverse entropy bound, proving $H_E(\mu)=-\log\alpha_E(\mu)$.
+
+To compare with the fractional open-cover number, fix such a compact $K$ with positive mass and edge margin. In a sufficiently fine conflict graph, for fixed cell representatives $x_i$, the sets $\{i:x_i\in gK\}$ are independent for every $g$, since the margin is invariant under the isometric action. There are finitely many possible vertex sets, the membership events are Borel, and the inclusion probability of every vertex is $\mu(K)$. This produces a finite fractional cover of total $1/\mu(K)$. Hence Theorem \ref{thm:fractional} yields $\chi_f^{\mathrm{open}}(E)\le1/\mu(K)$; taking compact $K$ approaching the independence supremum proves the upper bound. The lower bound follows from \eqref{eq:compact-dual} or by integrating any open fractional cover against $\mu$. This gives the claimed equality and maximum.
+\end{proof}
+
+These results apply to spheres, real and complex projective spaces, compact tori and other homogeneous compact spaces with a closed forbidden-distance relation separated from the diagonal. They also allow arbitrary nonhomogeneous compact subsets and arbitrary Radon source probabilities in Theorems \ref{thm:robust} and \ref{thm:fractional}. We next obtain a stronger local formula for a special class of geometric relations.
+
+\section{Bipartite translation graphs on tori}
+
+Let $X=\T^d=(\mathbb R/\mathbb Z)^d$, let $S=\{s_1,\ldots,s_m\}$ be a finite nonempty set of nonzero vectors in $X$, and let $T_s(x)=x+s$. Define the relation
+\[
+E_S=\{(x,x+s_i),(x,x-s_i):x\in X,\ 1\le i\le m\}.
+\]
+It is closed, symmetric and loopless. It will be useful to distinguish ordinary bipartiteness from the existence of a measurable two-coloring.
+
+\begin{lemma}\label{lem:parity}
+The graph $(X,E_S)$ is bipartite as an ordinary graph if and only if
+\begin{equation}\label{eq:parity}
+\sum_{i=1}^m n_i s_i=0,\quad n_i\in\mathbb Z
+\quad\Longrightarrow\quad
+\sum_{i=1}^m n_i\text{ is even}.
+\end{equation}
+Equivalently, for every $\delta>0$ there is $q\in\mathbb Z^d$ with
+\begin{equation}\label{eq:approx-character}
+\dist_{\T}(q\cdot s_i,1/2)<\delta
+\qquad(1\le i\le m).
+\end{equation}
+Here $\dist_{\T}$ is the circular distance on $\mathbb R/\mathbb Z$.
+\end{lemma}
+\begin{proof}
+An odd closed walk is a sequence of signed generators with zero sum and odd length. Grouping by generator gives a relation with odd coefficient sum, and conversely such a relation gives an odd closed walk by using each signed generator the requisite number of times. The condition rules out odd cycles; alternatively it defines a parity homomorphism on the subgroup $\Gamma$ generated by $S$, and each coset of $\Gamma$ can be two-colored by choosing an origin in it. Neither argument asserts measurability.
+
+For the second equivalence, let $L$ be the closure in $\T^m$ of $\{(q\cdot s_i)_{i=1}^m:q\in\mathbb Z^d\}$. The annihilator of this compact subgroup consists exactly of the integer relations in \eqref{eq:parity}, because characters of $\T^d$ separate its points. By the character separation theorem for closed subgroups of a torus, equivalently Kronecker's approximation theorem, $(1/2,\ldots,1/2)\in L$ precisely when it annihilates every such relation. This is exactly \eqref{eq:parity}.
+\end{proof}
+
+The parity equivalence, the approximate-character mechanism and the unweighted density $1/2$ in this setting are not new; see notably Candela, Chamizo and C\'ordoba \cite[Lemma 6.1 and Theorems 6.2, 6.4; also Theorem 2.5 and Remark 6.5]{CCC}. Related circle-group results appear in \cite{CCRS}. The following lemma uses variable arc widths rather than only a constant-width independent set.
+
+\begin{definition}
+Let $\mathcal F_S$ consist of Borel functions $a:X\to[0,1]$ satisfying the pointwise inequalities
+\[
+a(x)+a(x+s_i)\le1\quad (x\in X,\ 1\le i\le m).
+\]
+For a source probability $P$, retain the notation $K_P$ for the $L^1(P)$-closed convex hull of independent indicators for $E_S$.
+\end{definition}
+
+\begin{theorem}\label{thm:local}
+Suppose $E_S$ is bipartite. For every Radon source probability $P$,
+\begin{equation}\label{eq:local}
+K_P=\overline{\mathcal F_S}^{L^1(P)},\qquad
+H_{E_S}(P)=\inf_{a\in\mathcal F_S}\phi_P(a).
+\end{equation}
+If $\mu$ is Haar probability, then $K_\mu$ is exactly the set of $L^1(\mu)$ functions satisfying $0\le a\le1$ and the edge inequalities almost everywhere. The same holds for any $P$ equivalent to $\mu$, with almost-everywhere inequalities interpreted for $P$. In these cases the entropy is the minimum over that set.
+\end{theorem}
+\begin{proof}
+Fix $a\in\mathcal F_S$ and $0<\delta<1/4$. Choose an approximate character $q$ by Lemma \ref{lem:parity}. For uniform $u\in\T$, define the Borel set
+\[
+J_u=\left\{x:\dist_{\T}(q\cdot x,u)
+ <\frac{(a(x)-2\delta)_+}{2}\right\},
+\qquad r_+=\max\{r,0\}.
+\]
+An empty arc is selected when the radius is zero. If both $x$ and $x+s_i$ belong to $J_u$, their two positive radii give, by the circular triangle inequality,
+\[
+\dist_{\T}(q\cdot s_i,0)
+ <\frac{a(x)+a(x+s_i)-4\delta}{2}
+ \le\frac12-2\delta.
+\]
+But \eqref{eq:approx-character} implies the left side is greater than $1/2-\delta$, a contradiction. Thus every $J_u$ is literally independent. Because the arc length is $(a(x)-2\delta)_+$, the inclusion probability of $x$ is exactly that value. Joint membership is Borel. Hence the marginal belongs to $V_{\mathrm{full}}\subseteq K_P$ by Theorem \ref{thm:system}. It converges uniformly to $a$ as $\delta\downarrow0$. This proves $\mathcal F_S\subseteq K_P$ for any $P$, including singular or atomic probabilities.
+
+Conversely, every finite mixture of Borel independent indicators belongs pointwise to $\mathcal F_S$. Completed measurable independent sets can be replaced in the closure by compact independent subsets via Radon inner regularity. Thus $K_P=\overline{\mathcal F_S}^{L^1(P)}$. Since the constant $1/2$ belongs to $\mathcal F_S$, the minimizer $a_0\in K_P$ has finite objective. Approximate it by $a_j\in\mathcal F_S$ with almost-everywhere convergence along a subsequence. For fixed $0<t<1$, $(1-t)a_j+t/2$ belongs to $\mathcal F_S$ by convexity and has its integrand bounded by $-\log(t/2)$. Dominated convergence first as $j\to\infty$ and then as $t\downarrow0$ (using $-\log a_0+\log2$ for the second limit) proves the entropy infimum in \eqref{eq:local}.
+
+For Haar measure the almost-everywhere inequalities are closed under $L^1$ convergence: each translation is an $L^1$ isometry, and positive parts are Lipschitz. Conversely, take a Borel representative of an almost-everywhere feasible $a$. Let $N$ be the exceptional null set where any inequality or the interval constraint fails. The union of its $\Gamma$-translates is invariant and still null, since $\Gamma$ is countable. Redefining $a$ to be zero on that union makes every edge inequality valid pointwise: the two endpoints of any edge are either both in the union or both outside it. Thus the representative belongs to $\mathcal F_S$. If $P$ and $\mu$ are equivalent, convergence in measure of uniformly bounded functions transfers in both directions, and hence so do their $L^1$ closures and the almost-everywhere edge constraints. This proves the final statement.
+\end{proof}
+
+For a finite bipartite graph, the stable-set polytope is already described by the edge and interval inequalities, a standard fact about perfect graphs. Theorem \ref{thm:local} gives a geometric infinite-space counterpart for a specific class of compact graphs, valid for every Radon probability after taking the closure, including sources singular to Haar measure. Its proof does not require the existence of a pointwise Borel two-coloring.
+
+\subsection{All entropy-maximizing source measures}
+
+\begin{definition}
+An edge-midpoint mixture for $E_S$ is a Radon probability $P$ representable as
+\begin{equation}\label{eq:edge-mixtures}
+ P=\sum_{i=1}^m(\nu_i+(T_{s_i})_\ast\nu_i),\qquad
+ \nu_i\ge0,\quad \sum_{i=1}^m\nu_i(X)=1/2,
+\end{equation}
+where the $\nu_i$ are finite Radon measures and $(T_{s_i})_\ast$ denotes pushforward.
+\end{definition}
+
+\begin{theorem}\label{thm:edge-mixtures}
+Suppose $E_S$ is bipartite. For every Radon probability $P$ on $X$,
+\[
+H_{E_S}(P)\le\log2.
+\]
+The following conditions are equivalent:
+\begin{enumerate}
+\item $H_{E_S}(P)=\log2$;
+\item $P$ is an edge-midpoint mixture;
+\item $\alpha_{E_S}(P)=1/2$.
+\end{enumerate}
+For every other $P$, the entropy is strictly smaller than $\log2$ and $\alpha_{E_S}(P)>1/2$.
+\end{theorem}
+\begin{proof}
+The constant $1/2$ is in $\mathcal F_S\subset K_P$ by Theorem \ref{thm:local}, proving the upper bound. The set $\mathcal M$ of edge-midpoint mixtures is compact convex in the space of Radon probabilities with the weak topology. To see this, let $Y=X\times\{1,\ldots,m\}$ and map $(x,i)$ to $(\delta_x+\delta_{x+s_i})/2$. Integrating this continuous map against a probability on compact $Y$ gives exactly \eqref{eq:edge-mixtures}, with $\nu_i$ half the measure on the $i$-th slice. This barycenter operation is continuous in the weak topology, so its image is compact, and it is linear on the probabilities, so its image is convex.
+
+When $P\in\mathcal M$, every independent Borel set $A$ obeys $\ind_A(x)+\ind_A(x+s_i)\le1$. Integration in \eqref{eq:edge-mixtures} yields $P(A)\le1/2$. Compact inner approximation extends the bound to completed measurable independent sets. Thus $\alpha_{E_S}(P)\le1/2$; the opposite inequality follows from the constant $1/2\in K_P$ and the equality of the supremum of the integration functional over $K_P$ with the independent-mass supremum. Jensen's inequality gives $H_{E_S}(P)\ge-\log\alpha_{E_S}(P)=\log2$.
+
+Now suppose $P\notin\mathcal M$. Strict separation of a point from a compact convex set in the locally convex weak-$\ast$ space of finite signed Radon measures gives a real continuous function $h$ with
+\[
+\int h\,dP> \max_{R\in\mathcal M}\int h\,dR
+ =\max_{x,i}\frac{h(x)+h(x+s_i)}2=:c.
+\]
+Put $w=h-c$. Then $w(x)+w(x+s_i)\le0$ for every edge and $\int w\,dP>0$. For sufficiently small $\varepsilon>0$, the function $a_\varepsilon=1/2+\varepsilon w$ takes values in $[0,1]$ and satisfies the pointwise edge inequalities. It belongs to $\mathcal F_S$. Its objective has derivative at zero equal to $-2\int w\,dP<0$, justified by boundedness of $w$ and the uniform positive lower bound for sufficiently small $\varepsilon$. Therefore $H_{E_S}(P)<\log2$. Also $\int a_\varepsilon\,dP>1/2$ implies $\alpha_{E_S}(P)>1/2$. All implications follow.
+\end{proof}
+
+Theorem \ref{thm:edge-mixtures} is an infinite geometric source characterization. In finite graph entropy, the relation between maximum entropy and fractional chromatic number, the characterization of symmetry for bipartite graphs by perfect matchings \cite{RG}, and the weighted maximum-independent-set characterization of entropy-maximizing distributions \cite[Theorems 3.3 and 3.5]{RC} are important antecedents. Finite bipartite stable-set and fractional-matching duality is not asserted to be new. Here the local feasible-set theorem permits the positive Radon edge decomposition and includes singular measures.
+
+\subsection{Exact attainment by random independent sets}
+
+\begin{theorem}\label{thm:attainment}
+Let $\mu$ be Haar probability on $\T^d$ and suppose $E_S$ is bipartite. Then $H_{E_S}(\mu)=\log2$ and the unique closed-hull minimizer is the constant $1/2$. This function belongs to $V$ if and only if it belongs to $V_{\mathrm{full}}$, if and only if there is an exact character $q\in\mathbb Z^d$ such that
+\begin{equation}\label{eq:exact-character}
+q\cdot s_i=1/2\pmod1\qquad(1\le i\le m).
+\end{equation}
+If no such character exists, every measurable literal independent set has Haar measure strictly smaller than $1/2$, and the entropy minimizer has no compatible random-set representation.
+\end{theorem}
+\begin{proof}
+Haar measure is an edge-midpoint mixture: choose $\nu_i=\mu/2$ for one index and the other measures zero. Theorem \ref{thm:edge-mixtures} and uniqueness in Theorem \ref{thm:system} give the entropy and its minimizer.
+
+If \eqref{eq:exact-character} holds, the two phase cells $\{x:q\cdot x\bmod1\in[0,1/2)\}$ and its complement are literal independent sets, since each forbidden translation shifts phase by exactly half a turn. Their equal mixture represents $1/2$. Conversely, if an independent measurable $A$ has $\mu(A)=1/2$, then $A$ and $A+s_i$ are disjoint and their measures sum to one. In $L^2(\mu)$ the function $g=2\ind_A-1$ satisfies $g(x+s_i)=-g(x)$ almost everywhere for all $i$. It is nonzero and has some nonzero Fourier coefficient at a character $q\in\mathbb Z^d$. The translation equations force $e^{2\pi i q\cdot s_i}=-1$ at that coefficient for every $i$, proving \eqref{eq:exact-character}. If there is no exact character then each independent measurable set has mass strictly less than $1/2$ (the non-strict bound follows by disjoint translation). If a compatible random independent set had marginal $1/2$, Fubini's theorem would give expected independent mass $1/2$, impossible because its mass is strictly smaller than $1/2$ almost surely. This proves all assertions.
+\end{proof}
+
+In particular let $d=1$, $S=\{\alpha\}$ with irrational $0<\alpha<1/2$. There is no nonzero integer relation among the single generator and hence the graph is ordinarily bipartite, but no exact character exists. The familiar failure of measurable two-coloring for irrational rotation is old \cite{CK,KM,CCRS}; the independence supremum is $1/2$ and is not attained. For a direct approximation, choose a positive integer $q$ with $\dist_{\T}(q\alpha,1/2)<\varepsilon$ by density of irrational multiples. The set of $x$ with $qx\bmod1$ in a closed arc of length strictly less than $1/2-\varepsilon$ is independent and has that arc length as Haar measure. Taking $\varepsilon\downarrow0$ approaches $1/2$ without attaining it. These facts also follow from the preceding local and attainment theorems.
+
+However $E_S$ is a product-null relation for Haar probability, since each fiber contains only two points. Thus ordinary graphon entropy of $\ind_{E_S}$ is zero. Its literal entropy is $\log2$ by Theorem \ref{thm:attainment} and by Theorem \ref{thm:robust} is recovered from the robust graphons and finite conflict graphs. The constant $1/2$ is a point in the closure of the finite mixture set but not in the compatible-random-set marginal set. This provides a concrete geometric strict-closure example for the general set systems of Question 2.9 of \cite{HNB}, not a counterexample to their almost-everywhere graphon formulation.
+
+\subsection{A sharp threshold for a nonuniform source}
+
+\begin{corollary}\label{cor:sinusoidal}
+Let $X=\T$ and let the forbidden shift be irrational $\alpha\in(0,1/2)$. A Radon source $P$ has maximum literal entropy $\log2$ precisely when
+\[
+P=\nu+(T_\alpha)_\ast\nu
+\]
+for a nonnegative finite Radon measure $\nu$ of mass $1/2$. Such $\nu$, if it exists, is unique. In particular let $P$ have Haar density $p(x)=1+\eta\cos(2\pi x)$, $|\eta|\le1$. Then
+\[
+H_{E_S}(P)=\log2
+\quad\Longleftrightarrow\quad |\eta|\le \cos(\pi\alpha).
+\]
+For $|\eta|>\cos(\pi\alpha)$ the entropy is strictly smaller and some literal independent set has $P$-mass greater than $1/2$.
+\end{corollary}
+\begin{proof}
+The characterization is Theorem \ref{thm:edge-mixtures}. If a signed finite measure $\sigma$ is the difference of two possible solutions, its Fourier coefficients obey
+\[
+(1+e^{-2\pi i n\alpha})\widehat\sigma(n)=0\qquad(n\in\mathbb Z).
+\]
+No factor vanishes for irrational $\alpha$. All coefficients are zero, so $\sigma=0$ by density of trigonometric polynomials in the continuous functions. In general the Fourier coefficients of a solution must therefore be $\widehat P(n)/(1+e^{-2\pi i n\alpha})$; we make no assertion that this sequence necessarily represents a positive measure.
+
+For the sinusoidal density the unique signed solution has density
+\[
+f(x)=\frac12+\frac{\eta}{2\cos(\pi\alpha)}\cos(2\pi x+\pi\alpha),
+\]
+since $f(x)+f(x-\alpha)=p(x)$. The cosine denominator is positive. The density is nonnegative exactly when $|\eta|\le\cos(\pi\alpha)$, including equality, and is negative on an open set otherwise. By uniqueness no nonnegative measure solution exists in the latter case. Theorem \ref{thm:edge-mixtures} now proves the threshold and the strict conclusions. We do not claim a formula for the entropy value below the maximal regime.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.61\textwidth]{figure-1.pdf}
+\caption{For an irrational forbidden shift, the entropy-maximizing sinusoidal sources are exactly those with amplitude at most the cosine threshold.}
+\label{fig:phase}
+\end{figure}
+
+\section{An illustrative circle discretization rate}
+
+The qualitative limit in Theorem \ref{thm:robust} holds for any fixed irrational shift. We record an explicit sharp order for an irrational of bounded type. This is an application rather than a new general circulant independence-number theorem: the estimate also follows from the general two-jump circulant bound of Candela, Catal\'a, Ru\'e and Serra \cite[Theorem 4.10]{CCRS} and the odd-girth calculation below. Carotenuto, Nicoloso and Salvatore \cite{CNS} have an exact linear-time algorithm for maximum independent sets in connected four-regular circulants.
+
+\begin{corollary}\label{cor:rate}
+Let $\alpha\in(0,1/2)$ be badly approximable, meaning that $\inf_{m\ge1}m\|m\alpha\|_{\T}>0$. Take the partition of $\T$ into $N$ equal half-open arcs and their conflict graph $G_N$ for shift $\alpha$. Let $u_N$ be the uniform probability on its vertices. Then
+\[
+ H(G_N,u_N)-\log2=\Theta_\alpha(N^{-1/2}).
+\]
+\end{corollary}
+\begin{proof}
+Put $a=\lfloor N\alpha\rfloor$. Irrationality ensures $N\alpha-a\in(0,1)$, so translating any arc forward by $\alpha$ meets exactly the two arcs at increments $a,a+1$ (both intersections have positive length). For large $N$ the graph is the connected four-regular circulant on $\mathbb Z_N$ with generators $\pm a,\pm(a+1)$; consecutive generators give connectivity. Write $\beta_N=\alpha(G_N)/N$ for its independent proportion. Uniform averaging over cyclic translates and Jensen give $H(G_N,u_N)=-\log\beta_N$.
+
+We use the following elementary inhomogeneous approximation fact. If an irrational $\gamma$ has bounded continued-fraction partial quotients, then for every target $y\in\T$, every sufficiently large integer $Q$ admits $0\le j\le Q$ with $\|j\gamma-y\|_{\T}\le C_\gamma/Q$. Indeed let $q$ be the largest convergent denominator not exceeding $Q$, with next denominator $q'$. For partial quotients bounded by $A$, $q'>Q$ and $q'\le(A+1)q$, so $q>Q/(A+1)$. The convergent numerator $p$ is coprime to $q$, hence the first $q$ multiples of $p/q$ form the grid of step $1/q$. Choose the grid point within $1/(2q)$ of the target; the corresponding multiple of $\gamma$ differs by at most $1/q'$, giving the desired bound. Bad approximability is equivalent to bounded partial quotients, and passes from $\alpha$ to $2\alpha$ since $\|2m\alpha\|_{\T}\ge c/(2m)$ for some $c>0$.
+
+For the lower bound on $\beta_N$, choose $1\le q\le Q$ with $\eta=\|q\alpha-1/2\|_{\T}\le C_\alpha/Q$; the chosen multiple is nonzero for large $Q$. Set $\ell=1/2-\eta-2q/N-\zeta>0$ for a small positive $\zeta$, and let $K$ be the set of $x$ with $qx\bmod1\in[0,\ell]$. Its Haar measure is $\ell$. Take arbitrary fixed representatives of the $N$ cells and mark those lying in a translate of $K$. Two representatives of conflicting cells have circular distance after multiplication by $q$ at least $1/2-\eta-2q/N$: compare them to the two endpoints of a witnessing edge in the cells and use the $q$-Lipschitz property of multiplication. But any two representatives in the translate have multiplied distance at most $\ell$. Thus the marked vertices form an independent set. Averaging over uniform translates proves $\beta_N\ge\ell$. Let $\zeta\downarrow0$ and choose $Q=\lfloor\sqrt N\rfloor$. This gives $\beta_N\ge1/2-O_\alpha(N^{-1/2})$.
+
+For the upper bound use the approximation fact with $\gamma=2\alpha$ and $y=-\alpha$. Find $j\le Q$ with $\|(2j+1)\alpha\|_{\T}\le C'_\alpha/Q$, and put $m=2j+1$, an odd positive integer. Choose an integer $t$ with $|m\alpha-t|\le C'_\alpha/Q$. The integer $b=tN-ma$ has absolute value at most $NC'_\alpha/Q+m$. The relation
+\[
+(m-b)a+b(a+1)=tN
+\]
+supplies a closed walk of length $L=|m-b|+|b|$ in the circulant, using signed generator steps. Its length is odd since $L\equiv m\pmod2$, and $L\le m+2|b|=O_\alpha(\sqrt N)$. Every translate of the walk has at most $(L-1)/2$ positions in any independent set, because a cyclic zero-one sequence with no consecutive ones and odd length has that bound. Repeated vertices do not change this argument. Averaging over all $N$ translates gives $L\beta_N\le(L-1)/2$, hence $\beta_N\le1/2-c_\alpha N^{-1/2}$ with $c_\alpha>0$.
+
+For comparison with the earlier general circulant theorem, any odd closed walk of length $L'$ in this graph gives signed step counts $x,y$ with $m'=x+y$ odd and nonzero, $m'a+y=t'N$, and $|x|+|y|\le L'$. Writing $f=N\alpha-a\in(0,1)$ gives
+\[
+|m'\alpha-t'|=\frac{|fx-(1-f)y|}{N}\le L'/N.
+\]
+Bad approximability implies $c/|m'|\le\|m'\alpha\|_{\T}$ and $|m'|\le L'$, so $(L')^2\ge cN$. Thus the odd girth has order $\sqrt N$; this combined with the known upper/lower independence bounds of \cite[Theorem 4.10]{CCRS} also gives the stated order. The direct bounds above show $1/2-\beta_N=\Theta_\alpha(N^{-1/2})$, and $-\log(2\beta_N)$ has the same order. This proves the entropy rate.
+\end{proof}
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Bernshteyn}
+A. Bernshteyn, Borel fractional colorings of Schreier graphs,
+\emph{Annales Henri Lebesgue} (2022).
+\href{https://doi.org/10.5802/ahl.145}{doi:10.5802/ahl.145}.
+
+\bibitem{CCC}
+P. Candela, F. Chamizo, A. C\'ordoba, On sets with missing differences in compact abelian groups,
+\href{https://arxiv.org/abs/2408.09301v4}{arXiv:2408.09301v4}.
+
+\bibitem{CCRS}
+P. Candela, C. Catal\'a, J. Ru\'e, O. Serra, On Motzkin's problem in the circle group,
+\emph{Proceedings of the Steklov Institute of Mathematics} (2021).
+\href{https://doi.org/10.1134/S0081543821040039}{doi:10.1134/S0081543821040039}.
+
+\bibitem{CNS}
+P. Carotenuto, S. Nicoloso, A. Salvatore, The Maximum Independent Set problem on circulant graphs $C_n(a,b)$,
+\emph{Discrete Applied Mathematics} (2026).
+\href{https://doi.org/10.1016/j.dam.2026.02.005}{doi:10.1016/j.dam.2026.02.005}.
+
+\bibitem{CK}
+C. T. Conley, A. S. Kechris, Measurable chromatic and independence numbers for ergodic graphs and group actions,
+\emph{Groups, Geometry, and Dynamics} (2013).
+\href{https://doi.org/10.4171/ggd/179}{doi:10.4171/ggd/179}.
+
+\bibitem{CKLMS}
+I. Csisz\'ar, J. K\"orner, L. Lov\'asz, K. Marton, G. Simonyi, Entropy splitting for antiblocking corners and perfect graphs,
+\emph{Combinatorica} 10 (1990), 27--40.
+\href{https://doi.org/10.1007/BF02122693}{doi:10.1007/BF02122693}.
+
+\bibitem{DOV}
+E. DeCorte, F. M. de Oliveira Filho, F. Vallentin, Complete positivity and distance-avoiding sets,
+\emph{Mathematical Programming} 191 (2022), 487--558.
+\href{https://doi.org/10.1007/s10107-020-01562-6}{doi:10.1007/s10107-020-01562-6}.
+
+\bibitem{HNB}
+V. Harangi, X. Niu, B. Bai, Generalizing K\"orner's graph entropy to graphons,
+\emph{European Journal of Combinatorics} 114 (2023), 103779.
+\href{https://doi.org/10.1016/j.ejc.2023.103779}{doi:10.1016/j.ejc.2023.103779}.
+
+\bibitem{HR}
+J. Hladk\'y, I. Rocha, Independent sets, cliques, and colorings in graphons,
+\emph{European Journal of Combinatorics} 88 (2020), 103108.
+\href{https://doi.org/10.1016/j.ejc.2020.103108}{doi:10.1016/j.ejc.2020.103108}.
+
+\bibitem{KM}
+A. S. Kechris, A. S. Marks, Descriptive graph combinatorics,
+preprint (2020).
+\href{https://pma.caltech.edu/documents/5616/combinatorics20book.pdf}{Author manuscript}.
+
+\bibitem{Korner}
+J. K\"orner, Coding of an information source having ambiguous alphabet and the entropy of graphs,
+\emph{Transactions of the Sixth Prague Conference on Information Theory, Statistical Decision Functions, Random Processes}
+(1973), 411--425.
+
+\bibitem{RC}
+S. S. C. Rezaei, E. Chiniforooshan, Symmetric graphs with respect to graph entropy,
+\emph{Electronic Journal of Combinatorics} 24 (2017), P1.29.
+\href{https://doi.org/10.37236/5642}{doi:10.37236/5642};
+\href{https://arxiv.org/abs/1510.01415}{arXiv:1510.01415}.
+
+\bibitem{RG}
+S. S. C. Rezaei, C. Godsil, Entropy of symmetric graphs,
+\emph{Discrete Mathematics} 339 (2016), 475--483.
+\href{https://doi.org/10.1016/j.disc.2015.09.020}{doi:10.1016/j.disc.2015.09.020}.
+
+\bibitem{Sion}
+M. Sion, On general minimax theorems,
+\emph{Pacific Journal of Mathematics} 8 (1958), 171--176.
+\href{https://doi.org/10.2140/pjm.1958.8.171}{doi:10.2140/pjm.1958.8.171}.
+\end{thebibliography}
+\end{document}

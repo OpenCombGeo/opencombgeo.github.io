@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Local Gram entropy thresholds and critical radii in random spherical configurations},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal G}
+\numberwithin{equation}{section}
+\title{Local Gram entropy thresholds and critical radii in random spherical configurations}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let the number of independent uniform points on a high-dimensional unit sphere grow exponentially in the dimension. For a fixed finite Gram-matrix pattern, we prove an occurrence threshold controlled by the largest log-determinant cost per vertex among its principal submatrices. We extend the result to robust families and independent pools of unequal exponential sizes, and obtain an alteration bound based on the cost per deleted-vertex scale of principal subpatterns. For multiple packing, the ordinary and average-radius conditions have the same known first-order determinant threshold but different critical-scale probabilities. We compute their distinct boundary Hessians and explicit one-configuration probabilities, and give the resulting nested Poisson law as a cap-specific refinement of the recent marked spectral Gram law of Schubr. No optimal deterministic packing rate is claimed.
+\end{abstract}
+\noindent\textbf{Keywords.} Spherical configurations; Gram matrix; relative entropy; local patterns; multiple packing; rare events.
+
+\section{Introduction}
+
+A finite configuration of unit vectors is described, up to orthogonal transformations, by its Gram matrix. When the number of randomly chosen vectors is exponential in the ambient dimension, the determinant of a fixed-size Gram matrix describes an exponential probability cost. Counting all configurations of a given size is not, however, sufficient for deciding whether a prescribed configuration occurs. A rare proper subconfiguration may be the obstacle to its occurrence.
+
+Related determinant methods are used in geometric algorithms for finding short vectors. Herold and Kirshanova~\cite{HK} derive determinant probabilities for configurations of spherical vectors; Herold, Kirshanova, and Laarhoven~\cite{HKL} use unequal list sizes and time-memory trade-offs, and Chailloux and Loyer~\cite{CL} use conditional determinant ratios in tuple sieves. These methods provide determinant-based expected-count and conditional estimates rather than the arbitrary robust-family occurrence criterion developed here. In the discrete setting, Guruswami, Mosheiff, Resch, Silas, and Wootters~\cite{GMRSW} establish sharp thresholds for local properties of random codes using the entropy of types. These results motivate a description of arbitrary fixed-size spherical patterns by the costs of all their principal submatrices.
+
+The first part of this paper gives a simple threshold of this kind. It applies to neighborhoods of individual correlation matrices and to robust families of configurations. It also distinguishes random occurrence from deterministic existence after alteration: the normalizations of the principal costs in these two settings differ.
+
+Our second application concerns multiple packing. Zhang and Vatedka~\cite{ZVrandom,ZVmultiple} study list decoding and random multiple packings in Euclidean space and on spheres. Their expurgated spherical-code bound is the determinant exponent recovered by our alteration theorem for the ordinary and average-radius conditions; Blinovsky~\cite{Blinovsky} had claimed an earlier lower bound for ordinary multiple packing; Zhang and Vatedka explain in~\cite{ZVmultiple} why they could not resolve gaps in that earlier argument. We use their rigorous determinant bound as the antecedent. The centroid formula for the average radius and the Chebyshev-center formulation for the ordinary radius are also classical and appear in their treatment. The determinant exponent for this application is not new.
+
+We also emphasize a particularly close recent antecedent. Schubr~\cite{Schubr}, in a working paper deposited on 30 December 2026, proves marked Poisson laws for spectral extremes of Gram matrices of fixed-size spherical samples. That work already contains the Gram density, balanced equicorrelation optimizer, boundary Laplace method, Schur-complement overlap inequality, and rare-event recursion used below. In fact the first-order cap threshold follows from its spectral localization, by restricting to the positive-sign chart; its marked law also supplies the critical Poisson machinery, including a nested law by thinning its marks, after a cap-specific comparison of local boundaries. We compute that comparison for the ordinary and average-radius conditions, obtaining explicit distinct curvature constants. Thus the contributions are the arbitrary robust-family and unequal-pool principal-subpattern threshold, its associated alteration bound, and the explicit ordinary-versus-average geometric refinement of the spectral rare-event law. We do not claim new first-order cap rates, a new general Poisson method, or an optimal rate for deterministic spherical codes.
+
+\section{The cost of a local pattern}
+
+All logarithms are natural. For a positive integer $k$ let
+\[
+ \cG_k=\{G\in\R^{k\times k}: G=G^{\mathsf T},\ G\succeq0,\ G_{ii}=1\},
+\]
+and write $\cG_k^+$ for its positive definite part. Coordinates in $\cG_k$ are the entries above the diagonal. For $\emptyset\ne S\subseteq[k]$, we denote by $G_S$ the principal submatrix on $S$.
+
+\begin{definition}\label{def:cost}
+For $G\in\cG_k$ put
+\[
+ J(G)=-\tfrac12\log\det G,
+\]
+with $J(G)=+\infty$ when $G$ is singular. Define the occurrence cost
+\[
+ B(G)=\max_{\emptyset\ne S\subseteq[k]}\frac{J(G_S)}{|S|}.
+\]
+For a family $\mathcal F\subseteq\cG_k$ put
+\[
+ R_{\mathcal F}=\inf_{G\in\mathcal F}B(G),
+\]
+with infimum $+\infty$ for the empty family.
+\end{definition}
+
+The quantity $J(G)$ is the relative entropy of the centered Gaussian with covariance $G$ with respect to the centered Gaussian with covariance $I_k$. Indeed, the trace term in the Gaussian relative-entropy formula equals $k$, and the remaining term is $-\tfrac12\log\det G$. The definition extends to a singular covariance by infinite relative entropy. Hadamard's inequality gives $J(G)\geq0$. The cost of a one-point matrix is zero.
+
+\begin{theorem}\label{thm:main}
+Fix $k\geq2$. For each $d$, choose
+$N_d=\exp(Rd+o(d))$ independent uniform points of $S^{d-1}$, where $R>0$.
+Let $\mathcal F\subseteq\cG_k$ be a Borel family.
+\begin{enumerate}
+\item If $\mathcal F$ is closed and $R<R_{\mathcal F}$, then the probability that some ordered $k$-tuple of distinct sample indices has its Gram matrix in $\mathcal F$ is at most $\exp(-\Omega(d))$.
+\item If $\mathcal F$ contains a relatively open neighborhood in $\cG_k$ of a matrix $G\in\cG_k^+$ with $B(G)<R$, then that probability is at least $1-\exp(-\Omega(d))$.
+\end{enumerate}
+In particular the exponential threshold of a closed family is $R_{\mathcal F}$ whenever the infimum of $B$ on its positive definite relative interior equals $R_{\mathcal F}$ and this value is finite.
+\end{theorem}
+
+For a Borel family not necessarily closed, the first assertion applies to its closure. The second applies only when there is a positive definite interior witness. In particular no positive-probability assertion is made for constraints given solely by nongeneric equalities. These statements concern strict inequalities between fixed exponential rates; they do not address equality at the threshold.
+
+The role of principal submatrices cannot be replaced by the determinant of the full configuration. For example, take $k>2$ and
+\[
+ G=\operatorname{diag}\left(
+   \begin{pmatrix}1&a\\a&1\end{pmatrix},I_{k-2}\right),
+ \qquad 0<a<1 .
+\]
+Then $J(G)=J(G_{\{1,2\}})>0$, but $B(G)=J(G_{\{1,2\}})/2>J(G)/k$. This strict inequality persists in a sufficiently small neighborhood. The two correlated vectors must occur before the remaining independent vectors can be used to complete the pattern.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.86\linewidth]{figure-1.pdf}
+ \caption{Two different effects of Gram geometry. Left: a rare two-point subpattern can determine the occurrence threshold of a larger pattern. Right: for $k=3,4,6$, the ratio of the average-radius to ordinary critical probability constants, as a function of the correlation $a$ appearing in Section 4. The exponential determinant cost of the two events is the same.}
+ \label{fig:geometry}
+\end{figure}
+
+The principal-subpattern threshold is also a convex optimization when $\mathcal F$ is convex: each $J(G_S)$ is a convex extended-real function, since the negative log determinant is convex and taking a principal submatrix is affine. Thus one may minimize an epigraph variable $t$ under the inequalities $J(G_S)\leq |S|t$ for all nonempty $S\subseteq[k]$ and $G\in\mathcal F$.
+
+\subsection{Gram densities and overlapping samples}
+
+We recall the exact density and give its short derivation, fixing the normalization needed later. Let $H$ be the Gram matrix of $r$ independent uniform vectors on $S^{d-1}$, with fixed $r\geq2$ and $d\geq r+2$. Its density in the off-diagonal coordinates is
+\begin{equation}\label{eq:density}
+ p_{d,r}(H)=C_{d,r}\det(H)^{(d-r-1)/2},\qquad
+ C_{d,r}=\prod_{j=1}^{r-1}
+ \frac{\Gam(d/2)}{\pi^{j/2}\Gam((d-j)/2)}
+\end{equation}
+on $\cG_r^+$, and zero elsewhere. This is the classical Gram density used in particular in~\cite{HK,Schubr}.
+
+Indeed, conditional on the first $j$ vectors, which span a $j$-dimensional subspace almost surely, the orthonormal coordinates $z$ of the next vector projected to this subspace have density
+\[
+ \frac{\Gam(d/2)}{\pi^{j/2}\Gam((d-j)/2)}
+ (1-\|z\|^2)^{(d-j-2)/2}
+\]
+on the unit $j$-ball. This follows from the rotation-invariant Gaussian representation of a uniform sphere point and the beta integral. The transformation from $z$ to the vector of inner products with the first $j$ vectors has absolute Jacobian $\det(H_j)^{1/2}$, where $H_j$ denotes their Gram matrix. The Schur complement gives
+$1-\|z\|^2=\det(H_{j+1})/\det(H_j)$.
+On multiplying the conditional densities the intermediate determinant powers telescope, proving~\eqref{eq:density}.
+
+The gamma ratio asymptotic yields
+\[
+ C_{d,r}\sim (d/(2\pi))^{r(r-1)/4}.
+\]
+In particular $\log C_{d,r}=o(d)$. For any fixed measurable subset $\mathcal U\subseteq\cG_r$ with finite infimum of $J$, \eqref{eq:density} and the bounded volume of off-diagonal coordinates imply
+\begin{equation}\label{eq:density-upper}
+ \Prb(H\in\mathcal U)
+ \leq\exp\bigl(-d\inf_{G\in\mathcal U}J(G)+o(d)\bigr).
+\end{equation}
+If that infimum is infinite the event has probability zero. For any open neighborhood $\mathcal U$ of $G\in\cG_r^+$ and $\eta>0$, one may integrate over a smaller positive-volume ball throughout which $J\leq J(G)+\eta$. It follows that
+\begin{equation}\label{eq:density-lower}
+ \Prb(H\in\mathcal U)\geq
+ \exp\bigl(-d(J(G)+\eta)+o(d)\bigr).
+\end{equation}
+For $r=1$ the corresponding Gram matrix is deterministically $[1]$.
+
+We also use the following determinant inequality, which is the common-overlap estimate in~\cite[Lemma 5]{Schubr}.
+\begin{lemma}\label{lem:overlap}
+Let $H$ be a positive definite correlation matrix indexed by a finite set and let $U,V$ be two subsets of its indices. With the convention $\det H_\emptyset=1$, one has
+\begin{equation}\label{eq:overlap}
+ J(H_{U\cup V})\geq J(H_U)+J(H_V)-J(H_{U\cap V}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $W=U\cap V$ and take the Schur complement of $H_W$ in $H_{U\cup V}$. The diagonal blocks of the resulting matrix, on $U\setminus W$ and $V\setminus W$, are denoted by $A$ and $C$, and the off-diagonal block by $B$. The determinant of the resulting matrix is
+$\det A\det(C-B^{\mathsf T}A^{-1}B)\leq\det A\det C$,
+by positive definite order. The three determinants in the claimed inequality are obtained by multiplying the relevant Schur determinants by $\det H_W$. Taking the negative half logarithm gives~\eqref{eq:overlap}. Empty blocks are interpreted with determinant one.
+\end{proof}
+
+In Gaussian terms \eqref{eq:overlap} is nonnegativity of conditional mutual information. The rate theorem below uses this inequality on every possible overlap, not only the full $k$-point determinant.
+
+\subsection{Independent pools of unequal sizes}
+
+\begin{theorem}\label{thm:colored}
+Fix $k\geq2$, positive rates $R_1,\ldots,R_k$, and $k$ independent pools of uniform points on $S^{d-1}$, pool $i$ having size $N_{i,d}=\exp(R_i d+o(d))$. A tuple must choose one index from each pool.
+\begin{enumerate}
+\item If $\mathcal F\subseteq\cG_k$ is closed and for every $G\in\mathcal F$ there exists a nonempty $S\subseteq[k]$ with
+\[
+ J(G_S)>\sum_{i\in S}R_i ,
+\]
+then the probability of a tuple with Gram matrix in $\mathcal F$ is at most $\exp(-\Omega(d))$.
+\item If a Borel family $\mathcal F$ contains a relatively open neighborhood of $G\in\cG_k^+$ satisfying
+\[
+ J(G_S)<\sum_{i\in S}R_i\qquad(\emptyset\ne S\subseteq[k]),
+\]
+then that probability is at least $1-\exp(-\Omega(d))$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the first assertion, fix $G\in\mathcal F$ and select $S$ witnessing the strict inequality. Continuity of the determinant gives a neighborhood of $G$ on which the cost of the designated submatrix is at least $\sum_{i\in S}R_i+\eta$ for some $\eta>0$. This also holds if the cost at $G$ is infinite, by using a sufficiently large finite cutoff. The existence of a tuple in this neighborhood implies the existence of its $S$-subtuple. There are at most $\prod_{i\in S}N_{i,d}$ such subtuples. By~\eqref{eq:density-upper}, their expected number satisfying the designated constraint is at most $\exp(-\eta d+o(d))$. Compactness of $\mathcal F$ supplies a finite subcover by these neighborhoods, and the union bound proves the assertion.
+
+For the other assertion choose $\eta>0$ so that
+\[
+ \min_{\emptyset\ne S\subseteq[k]}
+ \left(\sum_{i\in S}R_i-J(G_S)\right)>6\eta.
+\]
+There is a sufficiently small fixed open neighborhood $\mathcal U$ of $G$, contained in $\mathcal F$ and in $\cG_k^+$, on which the principal costs differ from those of $G$ by less than $\eta$. Count by $Z$ the tuples whose Gram matrices lie in $\mathcal U$. Equation~\eqref{eq:density-lower} gives
+\[
+ \E Z\geq
+ \exp\bigl(d(\textstyle\sum_i R_i-J(G)-\eta)+o(d)\bigr).
+\]
+Two such tuples may share indices only in the same pools. Suppose they share exactly those in a nonempty subset $S\subseteq[k]$. If both are counted, their union Gram matrix has cost at least $2J(G)-J(G_S)-3\eta$, by Lemma~\ref{lem:overlap}. For all sufficiently large $d$ this union is positive definite almost surely. By~\eqref{eq:density-upper} their joint probability is at most
+\[
+ \exp\bigl(-d(2J(G)-J(G_S)-3\eta)+o(d)\bigr)
+\]
+(the bound still holds trivially if the indicated cost cutoff is negative). Their number is bounded by
+$\prod_i N_{i,d}^2/\prod_{i\in S}N_{i,d}$.
+After division by $(\E Z)^2$, the contribution from overlap $S$ is at most
+\[
+ \exp\bigl(d(J(G_S)-\textstyle\sum_{i\in S}R_i+5\eta)+o(d)\bigr).
+\]
+It tends exponentially to zero. This also covers identical tuples, or their contribution can be bounded by $1/\E Z$. Disjoint tuples are independent; hence
+$\operatorname{Var}Z/(\E Z)^2\leq\exp(-\Omega(d))$.
+Chebyshev's inequality completes the proof.
+\end{proof}
+
+The absence argument works without pools by counting ordered subtuples by $N_d^{|S|}$. For presence, divide the sample into $k$ disjoint deterministic groups of size $\lfloor N_d/k\rfloor$ and discard the remainder. These independent pools all have rate $R$. Applying Theorem~\ref{thm:colored} proves Theorem~\ref{thm:main}.
+
+\section{Alteration using principal subpatterns}
+
+The following deterministic existence bound results from discarding rare local obstructions in a random sample. It uses a different normalization from the occurrence threshold.
+
+\begin{definition}\label{def:alteration}
+For a closed family $\mathcal F\subseteq\cG_k$, $k\geq2$, put
+\[
+ A_{\mathcal F}=\inf_{G\in\mathcal F}
+ \max_{\substack{S\subseteq[k]\\ |S|\geq2}}
+ \frac{J(G_S)}{|S|-1}.
+\]
+A finite spherical set is $\mathcal F$-free if no ordered tuple of $k$ distinct points has Gram matrix in $\mathcal F$.
+\end{definition}
+
+\begin{theorem}\label{thm:alteration}
+If $0<R<A_{\mathcal F}$, then there are $\mathcal F$-free subsets of $S^{d-1}$ of cardinality $\exp(Rd+o(d))$ as $d\to\infty$.
+\end{theorem}
+\begin{proof}
+Fix $G\in\mathcal F$. There is a subset $S$ with $|S|\geq2$ and $J(G_S)>(|S|-1)R$. Choose a neighborhood of $G$ on which the designated principal cost is at least $(|S|-1)R+\eta$ for some $\eta>0$. Compactness gives a finite subcover of $\mathcal F$ by such neighborhoods.
+
+Choose $N=\lceil e^{Rd}\rceil$ independent uniform sphere points. For each neighborhood in the subcover, mark all ordered subtuples whose Gram matrices satisfy the designated projected cost constraint. The expectation of the total number of marks is at most a finite sum of
+\[
+ N^{|S|}\exp\bigl(-d((|S|-1)R+\eta)+o(d)\bigr)=o(N).
+\]
+There is a realization with $o(N)$ marks and all points distinct. Delete one point from each marked tuple, skipping tuples already hit by a deletion. Every forbidden tuple would contain one of the designated marked subtuples, because the finite subcover covers its Gram matrix. It therefore cannot survive. The remaining cardinality is $N-o(N)=\exp(Rd+o(d))$.
+\end{proof}
+
+The usual full-pattern alteration uses $J(G)/(k-1)$ instead. Theorem~\ref{thm:alteration} can be stronger: for the block-diagonal example in Section 2, the two-point subpattern cost has denominator one instead of $k-1$. Neither theorem is a converse for deterministic optimum cardinalities.
+
+\section{Ordinary and average-radius multiple packing}
+
+Fix $k\geq2$ and $0<\rho<(k-1)/k$. A ball of radius $\sqrt\rho$ is a Euclidean ball with its center free to be any point of $\R^d$.
+
+\begin{definition}\label{def:bad}
+A $k$-tuple of sphere points $x_1,\ldots,x_k$ is \emph{ordinary-bad} if some closed ball of radius $\sqrt\rho$ contains all its points. It is \emph{average-bad} if
+\[
+ \min_{y\in\R^d}\frac1k\sum_{i=1}^{k}\|x_i-y\|^2\leq\rho.
+\]
+A finite spherical set is an ordinary (respectively average-radius) $(k-1)$-fold packing at radius $\sqrt\rho$ if it has no ordinary-bad (respectively average-bad) $k$-subset of distinct points.
+\end{definition}
+
+Let $\Delta_k$ denote the simplex of nonnegative weight vectors of sum one. Put
+\begin{equation}\label{eq:parameters}
+ t^2=1-\rho,\quad a=\frac{kt^2-1}{k-1},\quad
+ b=1-a,\quad c=1+(k-1)a=kt^2 .
+\end{equation}
+Then $0<a<1$ and $b,c>0$. In terms of the Gram matrix $G$, write
+\[
+ f_C(G)=\min_{\lambda\in\Delta_k}\lambda^{\mathsf T}G\lambda,
+ \qquad
+ f_A(G)=k^{-2}\one^{\mathsf T}G\one .
+\]
+The two bad events are respectively $f_C(G)\geq t^2$ and $f_A(G)\geq t^2$. To see the first equivalence, if $\|x_i-y\|^2\leq\rho$ then $y\ne0$ and
+\[
+ \langle x_i,y/\|y\|\rangle
+ \geq\frac{1-\rho+\|y\|^2}{2\|y\|}\geq t .
+\]
+Conversely a unit vector $u$ with $\langle x_i,u\rangle\geq t$ for every $i$ gives the ball centered at $tu$. Such a unit vector exists if and only if the convex hull of the points has distance at least $t$ from the origin. In one direction this follows by taking convex combinations; in the other, if $p$ is its closest point to the origin then $\langle x_i,p\rangle\geq\|p\|^2$ and $u=p/\|p\|$ works. The square of this hull distance is $f_C(G)$. The average-radius formula follows from minimizing at the centroid. Both functions are continuous and $f_C\leq f_A$, by evaluating the minimum at the uniform weight vector. Thus the ordinary-bad event is contained in the average-bad event.
+
+Let
+\[
+ G_*=bI_k+a\one\one^{\mathsf T},\qquad
+ D=\det G_*=b^{k-1}c,\qquad
+ I=-\tfrac12\log D,\quad R_*=\frac{I}{k}.
+\]
+The maximum determinant in either bad family is $D$, attained uniquely at $G_*$. For completeness, on the average-bad family, permutation averaging preserves feasibility. The strict concavity of $\log\det$ on positive definite matrices implies that its maximizer is permutation invariant. A maximizer is positive definite since $G_*$ is feasible with positive determinant. A permutation invariant matrix has off-diagonal entries $a'\geq a>0$ and determinant $(1-a')^{k-1}(1+(k-1)a')$, strictly decreasing for $a'>0$ in its positive definite range. Hence the maximizer is $G_*$. At this matrix the uniform weights minimize the quadratic form, since
+$\lambda^{\mathsf T}G_*\lambda=b\|\lambda\|^2+a$.
+They attain $t^2$, so the same maximum is attained in the ordinary-bad family and is unique there. Nearby equicorrelations with $a'>a$ belong to the positive definite interior of both bad families.
+
+For $1\leq j\leq k$ put
+\[
+ D_j=b^{j-1}(1+(j-1)a),\qquad I_j=-\tfrac12\log D_j .
+\]
+Put also $D_0=1$, $I_0=0$. The ratios $D_{j+1}/D_j=b(1+ja)/(1+(j-1)a)$ strictly decrease for $j\geq1$ and are less than $D_1/D_0=1$. Thus the successive increments of $I_j$ are strictly increasing (the first is zero), and
+\begin{equation}\label{eq:balance}
+ \frac{I_j}{j}<\frac{I}{k}\quad(1\leq j<k),
+ \qquad
+ \frac{I_j}{j-1}<\frac{I}{k-1}\quad(2\leq j<k).
+\end{equation}
+This elementary strict balance also appears for the equicorrelation spectral optimizers in~\cite{Schubr}. Every feasible full matrix has cost at least $I$. At $G_*$, \eqref{eq:balance} identifies the maximum principal-submatrix cost in the definitions of $B$ and $A_{\mathcal F}$.
+
+Consequently, Theorems~\ref{thm:main} and \ref{thm:alteration} recover the occurrence threshold $I/k$ and the alteration exponent $I/(k-1)$ for both bad events. The latter is exactly the spherical multiple-packing exponent in~\cite[Theorem 19, Eq.~(43)]{ZVmultiple}. The former also follows from Schubr's positive-sign spectral localization. We record these consequences only to identify the shared exponential scale of the two radius notions.
+
+\subsection{The critical constants}
+
+The first-order rate conceals a difference at the critical scale. Set $m=\binom{k}{2}$ and define
+\begin{equation}\label{eq:constants}
+ A_C=\frac{(bc)^{-(k-1)/2}}{a\sqrt{2\pi m}},
+ \qquad
+ A_A=A_C\left(\frac{c}{1+a}\right)^{(k-1)/2}.
+\end{equation}
+For $k=2$ these constants agree, as they must; for every $k\geq3$, $A_A>A_C$.
+
+\begin{theorem}\label{thm:critical}
+For independent uniform $x_1,\ldots,x_k$ on $S^{d-1}$ the probabilities of the two bad events satisfy
+\begin{equation}\label{eq:tails}
+ p_C\sim A_C d^{-1/2}D^{d/2},
+ \qquad
+ p_A\sim A_A d^{-1/2}D^{d/2}
+ \qquad(d\to\infty).
+\end{equation}
+If
+\[
+ N_d\sim u\,d^{1/(2k)}\exp(R_*d),\qquad 0<u<\infty,
+\]
+and $W_C,W_A$ denote the numbers of ordinary-bad and average-bad unordered $k$-subsets of an independent spherical sample of size $N_d$, then
+\[
+ (W_C,W_A-W_C)
+ \ \xrightarrow{\mathrm{law}}\
+ \left(\operatorname{Pois}\left(\frac{u^k A_C}{k!}\right),
+       \operatorname{Pois}\left(\frac{u^k(A_A-A_C)}{k!}\right)\right),
+\]
+where the two limiting variables are independent.
+\end{theorem}
+
+This is a cap-specific critical law: the two radius conditions differ in their local curvature, hence in their constants. Their general marked Poisson mechanism is already present in~\cite{Schubr}; we give a direct calculation for the two constraints.
+
+\subsection{Boundary curvature}
+
+Use the off-diagonal coordinates of a perturbation $H$ of $G_*$, where $H$ is symmetric with zero diagonal. Write
+\[
+ F(G)=\tfrac12\log\det G,\qquad
+ e=k^{-1/2}\one,\qquad P=I_k-ee^{\mathsf T}.
+\]
+The eigenvalues of $G_*$ are $c$ on the span of $e$ and $b$ on its orthogonal complement. Its inverse has off-diagonal entries $-a/(bc)$. The gradient of $F$ in edge coordinates is therefore the constant vector of that value.
+
+Near $G_*$ the minimizing simplex vector for $f_C$ remains strictly positive. In that neighborhood,
+\[
+ f_C(G)=(\one^{\mathsf T}G^{-1}\one)^{-1},
+ \qquad
+ \lambda=\frac{G^{-1}\one}{\one^{\mathsf T}G^{-1}\one}.
+\]
+This follows by minimizing the positive definite quadratic form on the hyperplane of weight sum one; positivity of the minimizer is open at $G_*$. Both $f_C$ and $f_A$ have gradient with every component $2/k^2$ at $G_*$. Their common tangent space is
+\[
+ \mathcal T=\{h\in\R^m:\ \textstyle\sum_{i<j} H_{ij}=0\}.
+\]
+Here $h$ denotes the coordinate vector of $H$ on this tangent space. Put $\nu=m^{-1/2}(1,\ldots,1)$, the inward unit normal. Then
+\[
+ F'[\nu]=-\omega,\qquad \omega=\frac{a\sqrt m}{bc}>0.
+\]
+The implicit function theorem supplies a boundary graph $z=\phi(h)$ in the normal coordinate $z$, with $\phi(0)=0$ and $\phi'(0)=0$. Write $s=z-\phi(h)$. In a fixed small neighborhood the feasible side is $s\geq0$, and the coordinate transformation $(h,s)\mapsto h+(\phi(h)+s)\nu$ has Jacobian one. For the average-radius boundary $\phi=0$.
+
+For $h\in\mathcal T$, set $v=He$ and $T=PHP$. In the decomposition $\R e\oplus e^\perp$ the block in position $(e,e)$ of $H$ is zero, so
+\[
+ \|h\|^2=\tfrac12\tr H^2=\|v\|^2+\tfrac12\tr T^2 .
+\]
+The Hessian of $F$ on this direction is
+\[
+ F''[H,H]=-\tfrac12\tr(G_*^{-1}HG_*^{-1}H)
+          =-\frac{\|v\|^2}{bc}-\frac{\tr T^2}{2b^2}.
+\]
+Differentiating $f_C$ twice gives
+\[
+ f_C''[H,H]=-2\lambda^{\mathsf T} H G_*^{-1} H\lambda
+ +2f_C(G_*)^{-1}(\lambda^{\mathsf T}H\lambda)^2.
+\]
+On the tangent space $\lambda=e/\sqrt k$ and this expression is $-2\|v\|^2/(kb)$. The Hessian of $f_A$ is zero.
+
+At $G_*$, $\nabla F+\kappa\nabla f_C=0$ and $\nabla F+\kappa\nabla f_A=0$ with $\kappa=ak^2/(2bc)$. Along a curve in the boundary, differentiating its constraint twice shows that the Hessian of the restricted $F$ is $F''+\kappa f''$. For the ordinary condition it equals
+\[
+ -\left(\frac1{bc}+\frac{ak}{b^2c}\right)\|v\|^2
+ -\frac{\tr T^2}{2b^2}
+ =-\frac{\|h\|^2}{b^2},
+\]
+using $b+ka=c$. Thus its negative boundary Hessian is $Q_C=b^{-2}I_{\mathcal T}$. For the average condition the negative Hessian is
+\[
+ Q_A[h,h]=b^{-2}\|h\|^2+
+ \left(\frac1{bc}-\frac1{b^2}\right)\|He\|^2 .
+\]
+To find its determinant, let the linear map $L$ send the vector of all edge coordinates to $He$. Counting incident edges gives
+\[
+ LL^{\mathsf T}=\frac1k\bigl((k-2)I_k+\one\one^{\mathsf T}\bigr).
+\]
+The normal vector is mapped to the span of $e$, so on the tangent space the nonzero squared singular values of $L$ are $(k-2)/k$ with multiplicity $k-1$, for $k\geq3$. Its remaining singular values vanish. It follows that the eigenvalues of $Q_A$ are
+$b^{-2}(1+a)/c$ with multiplicity $k-1$, and $b^{-2}$ with multiplicity $m-k$. Hence
+\begin{equation}\label{eq:hess}
+ \sqrt{\det Q_C}=b^{-(m-1)},\qquad
+ \sqrt{\det Q_A}=b^{-(m-1)}
+ \left(\frac{1+a}{c}\right)^{(k-1)/2}.
+\end{equation}
+When $k=2$ the tangent space is zero-dimensional and both determinants are one, also consistent with~\eqref{eq:hess}. Both boundary Hessians are negative definite in the tangent directions.
+
+It is useful to compare these calculations with the spectral mark in~\cite[Theorem 2]{Schubr}. Both bad events imply $\lambda_{\max}(G)\geq c$, because $kf_C(G)\leq kf_A(G)=e^{\mathsf T}Ge\leq\lambda_{\max}(G)$. At $G_*$ the largest eigenvalue is simple, with gap $c-b=ka$. Its first derivative on $H$ is $e^{\mathsf T}He$ and its second derivative on the tangent is $2\|He\|^2/(ka)$. The negative boundary Hessian for the positive spectral chart is therefore
+\[
+ Q_{\mathrm{sp}}[h,h]=b^{-2}\bigl(\|h\|^2-\|He\|^2\bigr).
+\]
+It is positive definite. The ordinary and average boundary charts are obtained from the positive spectral chart by increasing the required inward height. To second order the increases, multiplied by $\omega$, are the quadratic forms $(Q_C-Q_{\mathrm{sp}})/2$ and $(Q_A-Q_{\mathrm{sp}})/2$. The old marked spectral process has an exponential inward mark and Gaussian tangent marks; retaining marks above these quadratic boundaries multiplies its positive-chart intensity by
+$\sqrt{\det Q_{\mathrm{sp}}/\det Q_C}$ or
+$\sqrt{\det Q_{\mathrm{sp}}/\det Q_A}$.
+The two cap conditions are nested, so their two exclusive mark classes are independent Poisson classes. This explains how the cap-specific law also follows from the prior spectral marked theorem once the new boundary calculation is supplied. The direct proof below fixes the physical-radius normalization and makes the argument independent of the spectral height convention.
+
+\subsection{Laplace calculation}
+
+For either event let $Q$ denote its negative boundary Hessian. In the local coordinates $(h,s)$ the Taylor expansion is
+\[
+ F(G)=F(G_*)-\omega s-\tfrac12 h^{\mathsf T}Qh
+      +O(s^2+|s|\|h\|+\|h\|^3).
+\]
+For $s\geq0$ in a sufficiently small fixed chart the remainder is bounded in absolute value by $\omega s/2+\lambda_{\min}(Q)\|h\|^2/4$, with the tangent term omitted if its dimension is zero. Outside a small neighborhood of $G_*$ in the compact feasible set the determinant is strictly smaller than $D$, by uniqueness. Its contribution to the density integral is exponentially negligible, using~\eqref{eq:density} directly (also near singular matrices).
+
+In the local integral make the change $h=w/\sqrt d$, $s=z/d$. The amplitude $\det(G)^{-(k+1)/2}$ is continuous and bounded there, and dominated convergence is justified by
+$\exp(-\omega z/2-\lambda_{\min}(Q)\|w\|^2/4)$. The boundary chart can be restricted to a small product neighborhood of the maximizer, since the omitted feasible points again have a strict determinant gap. We obtain the equivalent
+\[
+ D^{d/2}D^{-(k+1)/2}d^{-(m+1)/2}
+ \frac{(2\pi)^{(m-1)/2}}{\omega\sqrt{\det Q}}
+\]
+for the integral of $\det(G)^{(d-k-1)/2}$ on the bad family. Multiplying by $C_{d,k}\sim(d/(2\pi))^{m/2}$ from~\eqref{eq:density} gives
+\[
+ p\sim d^{-1/2}D^{d/2}
+ \frac{D^{-(k+1)/2}}{\sqrt{2\pi}\,\omega\sqrt{\det Q}} .
+\]
+Substitution of~\eqref{eq:hess} and $\omega=a\sqrt m/(bc)$ gives exactly~\eqref{eq:constants}--\eqref{eq:tails}. For $k=2$ the formula reduces to the usual upper-tail equivalent for an individual spherical inner product; this pairwise case is classical~\cite{CFJ}.
+
+\subsection{Joint rare-event limit}
+
+We complete the proof of Theorem~\ref{thm:critical} using the elementary overlap and avoidance recursion from~\cite{Schubr}. At the stated scale for $N=N_d$, \eqref{eq:tails} implies
+\[
+ \E W_C\longrightarrow\frac{u^k A_C}{k!},\qquad
+ \E W_A\longrightarrow\frac{u^k A_A}{k!}.
+\]
+Fix a sufficiently small permutation-invariant neighborhood of $G_*$ so that each proper submatrix of size $j$ has cost at most $I_j+\eta$, where $\eta>0$ is chosen such that $I_j+\eta<jR_*$ for all $1\leq j<k$. This is possible by~\eqref{eq:balance} and continuity. Discard all bad average tuples outside this neighborhood; the expected number discarded tends to zero, since there is a strict determinant gap on the compact part outside it and $N^k=\exp(Id+o(d))$. The same holds for ordinary-bad tuples.
+
+For two distinct retained $k$-subsets sharing $j$ indices, the cost of their union Gram matrix is at least $2I-I_j-\eta$ by Lemma~\ref{lem:overlap}. The number of such pairs is $O(N^{2k-j})$. Their total joint probability over all overlapping pairs therefore tends to zero exponentially:
+\[
+ \sum_{j=1}^{k-1}
+ \exp\bigl(d(I_j+\eta-jR_*)+o(d)\bigr)=o(1).
+\]
+The sum of products of the marginal probabilities over these pairs is likewise at most $O(N^{2k-1}p_A^2)=o(1)$. Distinct subsets with disjoint indices are independent.
+
+To obtain the joint law, retain an ordinary-bad event with additional independent probability $1-e^{-s_C}$, and an average-bad but not ordinary-bad event with additional probability $1-e^{-s_D}$, for arbitrary $s_C,s_D\geq0$. Use one independent auxiliary uniform random variable per unordered subset; the two categories are exclusive. The probability of no selections is the joint Laplace transform of the two retained category counts.
+
+Order the subset-selection events $E_i$ in any fixed order, let $p_i=\Prb(E_i)$, and at step $i$ write $A$ for avoidance of all earlier events and $A_0$ for avoidance of all earlier disjoint-index events. The event $E_i$ is independent of $A_0$ and $A\subseteq A_0$. By the union bound on $A_0\setminus A$,
+\[
+ |\Prb(E_i\cap A)-p_i\Prb(A)|
+ \leq\sum_{\substack{j<i\\\text{overlap}}}
+       \bigl(\Prb(E_i\cap E_j)+p_i p_j\bigr).
+\]
+Recursing on the avoidance probability shows that its difference from $\prod_i(1-p_i)$ is bounded by the sum of these errors, which tends to zero by the preceding estimates. Also $\max_i p_i\to0$, and
+\[
+ \sum_i p_i\longrightarrow
+ (1-e^{-s_C})\frac{u^k A_C}{k!}
+ +(1-e^{-s_D})\frac{u^k(A_A-A_C)}{k!}.
+\]
+The product therefore tends to the exponential of the negative of this limit. This is the joint Laplace transform of two independent Poisson variables of the claimed means. The discarded events have probability tending to zero, so the same joint law holds without the neighborhood restriction. Theorem~\ref{thm:critical} is proved.
+
+\begin{corollary}\label{cor:critical}
+In the notation of Theorem~\ref{thm:critical}, the limiting probabilities that the sample is an ordinary and an average-radius $(k-1)$-fold packing are, respectively,
+\[
+ \exp\left(-\frac{u^k A_C}{k!}\right),\qquad
+ \exp\left(-\frac{u^k A_A}{k!}\right).
+\]
+For $k\geq3$, the limiting probability that it is an ordinary packing but not an average-radius packing is positive.
+\end{corollary}
+Indeed, the two exclusive category counts have the joint independent Poisson limit, so the latter probability is
+\[
+ \exp\left(-\frac{u^k A_C}{k!}\right)
+ \left[1-\exp\left(-\frac{u^k(A_A-A_C)}{k!}\right)\right].
+\]
+Below the stated critical sample scale the expectation of the bad count tends to zero; above it, inclusion of a subsample of any fixed critical size followed by $u\to\infty$ proves that a bad tuple occurs with probability tending to one.
+
+\section{Scope and further directions}
+
+The arbitrary-family threshold is an occurrence theorem for fixed local patterns, not a result about growing pattern sizes or the optimum rate of deterministic spherical codes. The alteration theorem gives only a sufficient deterministic rate. The radius calculation concerns fixed $k$ and fixed squared radius $\rho$ and compares two nested geometric bad events on the critical random-sample scale. The first-order multiple-packing threshold and the critical rare-event architecture are closely related to entirely established antecedents; the explicit cap-specific calculation isolates the difference not visible in the first-order determinant exponent. It would be interesting to find other geometric families where a rare non-equicorrelated principal subpattern, rather than the full determinant optimizer, controls the threshold.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Blinovsky}
+V.~M. Blinovsky,
+\emph{Multiple packing of the Euclidean sphere},
+IEEE Trans. Inform. Theory \textbf{45} (1999), 1334--1337.
+See also the historical comparison in~\cite{ZVmultiple}.
+
+\bibitem{CFJ}
+T.~T. Cai, J. Fan, and T. Jiang,
+\emph{Distributions of angles in random packing on spheres},
+J. Mach. Learn. Res. \textbf{14} (2013), 1837--1864.
+\href{https://arxiv.org/abs/1306.0256}{arXiv:1306.0256}.
+
+\bibitem{CL}
+A.~Chailloux and J.~Loyer,
+\emph{Classical and quantum 3 and 4-sieves to solve SVP with low memory},
+Post-Quantum Cryptography (PQCrypto 2023).
+\href{https://doi.org/10.1007/978-3-031-40003-2_9}{doi:10.1007/978-3-031-40003-2\_9}.
+
+\bibitem{GMRSW}
+V.~Guruswami, J.~Mosheiff, N.~Resch, S.~Silas, and M.~Wootters,
+\emph{Sharp threshold rates for random codes},
+12th Innovations in Theoretical Computer Science Conference (ITCS 2021),
+LIPIcs \textbf{185}, Art.~5.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2021.5}{doi:10.4230/LIPIcs.ITCS.2021.5}.
+
+\bibitem{HK}
+G.~Herold and E.~Kirshanova,
+\emph{Improved algorithms for the approximate \(k\)-list problem in Euclidean norm},
+Public-Key Cryptography (PKC 2017), LNCS \textbf{10174}, 16--40.
+\href{https://doi.org/10.1007/978-3-662-54365-8_2}{doi:10.1007/978-3-662-54365-8\_2}.
+
+\bibitem{HKL}
+G.~Herold, E.~Kirshanova, and T.~Laarhoven,
+\emph{Speed-ups and time-memory trade-offs for tuple lattice sieving},
+Public-Key Cryptography (PKC 2018), LNCS \textbf{10769}, 407--436.
+\href{https://doi.org/10.1007/978-3-319-76578-5_14}{doi:10.1007/978-3-319-76578-5\_14}.
+
+\bibitem{Schubr}
+S.~Schubr,
+\emph{Joint spectral extremes of fixed-size spherical Gram matrices},
+Luminary Research Archive LO-2026-0867/v1, working paper, 30 December 2026.
+\href{https://doi.org/10.5281/zenodo.25808988}{doi:10.5281/zenodo.25808988}.
+
+\bibitem{ZVmultiple}
+Y.~Zhang and S.~Vatedka,
+\emph{Multiple packing: lower and upper bounds},
+preprint (2022).
+\href{https://arxiv.org/abs/2211.04406}{arXiv:2211.04406}.
+
+\bibitem{ZVrandom}
+Y.~Zhang and S.~Vatedka,
+\emph{List decoding random Euclidean codes and infinite constellations},
+IEEE Trans. Inform. Theory \textbf{68} (2022), 7753--7786.
+\href{https://doi.org/10.1109/TIT.2022.3189542}{doi:10.1109/TIT.2022.3189542}.
+
+\end{thebibliography}
+\end{document}

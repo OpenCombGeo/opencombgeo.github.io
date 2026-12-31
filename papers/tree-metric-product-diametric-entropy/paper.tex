@@ -1,0 +1,531 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Diameter bounds for products of finite tree metrics},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\numberwithin{equation}{section}
+\title{Diameter bounds for products of finite tree metrics}
+\author{Alexander Tolmachev}
+\date{December 31, 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let a finite product of marked, edge-weighted trees be equipped with the sum of its coordinate metrics. We give a scalar variational formula for the logarithm of the largest subset of diameter at most $D$, with additive error at most $\log Q+4\sqrt{\sum_i(q_i-1)}+\log 2$, where $q_i$ are the alphabet sizes and $Q=\max_i q_i$. The estimate holds uniformly over all positive real edge lengths and diameter budgets. A ball of radius $D/2$, centered at a product of tree vertices and intersected with the marked product, attains the same logarithmic approximation. The proof uses an exact inequality for maximum-distance couplings; the finite metrics satisfying this local inequality are precisely tree metrics. For weighted Hamming products we obtain an explicit concave entropy profile and a logarithmic formula for the diameter partition number. The results also apply to the corresponding finite Euclidean vertex configurations under the squared-distance embedding.
+\end{abstract}
+\noindent\textbf{Keywords.} Diameter; anticodes; tree metric; weighted Hamming distance; entropy; optimal transport.
+
+\section{Introduction}
+
+How large can a subset of a finite metric space be if its diameter is prescribed? For the binary cube with ordinary Hamming distance, this extremal problem was solved by Kleitman~\cite{Kleitman} in 1966. Ahlswede, Cai, and Zhang~\cite{ACZ} studied diametric problems in sequence spaces, including Manhattan lattices with heterogeneous coordinates and a partial homogeneous Hamming result. They developed earlier results of Kleitman and Fellows~\cite{KF} on radius and diameter. Bollob\'as and Leader~\cite{BL} obtained exact results for ordinary grids (with half-diameter balls whose centers need not be grid vertices) and even tori. The exact homogeneous Hamming theorem of Ahlswede and Khachatrian~\cite{AK} subsequently determined the largest anticodes for every alphabet size and distance bound. The corresponding exact intersection theorem for integer sequences was also obtained by Frankl and Tokushige~\cite{FT}. The extremal families include products of free coordinates and Hamming balls. These homogeneous cases already have stronger, exact finite answers than the logarithmic estimates proved here.
+
+In the weighted binary problem the coordinates need not have the same influence on distance. Ahlswede, Aydinian, and Khachatrian~\cite[Section~6]{AAK} explicitly formulated the fixed-weight diametric problem, relating it to a weighted intersection problem. Their definition prescribes the diameter exactly, whereas we impose an upper bound on it. Their earlier paper~\cite{AAK0} develops the associated program of extremal problems under dimension constraints, including further optimization over weights of a prescribed total. The optimal family for a given weight list is not in general of the weighted Katona-ball form; see~\cite[Remark~1.2]{AAK}. Thus a formula uniform over the actual list of weights, rather than only over weights optimized under a separate constraint, is of interest. We also allow the alphabets to have different sizes.
+
+Here we consider a larger class of coordinate metrics, represented by distances between marked vertices of weighted trees. This class contains weighted equilateral alphabets (marked leaves of a star), arbitrary finite subsets of a line, and arbitrary finite ultrametrics. The coordinate trees may differ, with arbitrary positive real edge lengths and arbitrary Steiner vertices. We prove that a certain one-parameter entropy profile approximates the logarithm of the optimal anticode size, uniformly over all diameter budgets. Remarkably, a ball centered in the product of the trees attains this approximation, although it need not be an exact finite optimizer.
+
+A recent working paper of Eriksson~\cite[Section~4.1, Lemma~6]{Eriksson} studies the spectral radius of homogeneous Hamming anticodes. His two-tree inequality bounds a sum of prefix scores in terms of diameter. Its weighted form, combined with a local Shannon entropy bound, gives the Hamming upper estimate used here. We give a maximum-distance conditional coupling proof for tree metrics, related also to the conditional coupling method of Marton~\cite{Marton}. The relevant tree median identity has a close classical antecedent: Tamir and Mitchell~\cite[Theorem~2.3 and Remark~2.5]{TM} proved a duality between a maximum uncolored weighted $b$-matching and the tree median problem. We use a bipartite form allowing arbitrary prescribed left and right probability laws. The resulting local inequality is equivalent to Buneman's classical four-point criterion~\cite{Buneman}; this identifies the precise scope of this particular coupling principle.
+
+The principal contribution is the combination of this local inequality with an entropy-budget upper bound and a matching uniform logarithmic lower bound. After rounding a single budget constraint, a Gibbs distribution with a carefully chosen parameter bounds its self-information variance independently of the edge lengths. This avoids imposing bounds on the weights or requiring a limit of their empirical distribution. We make the profile explicit for weighted Hamming products, and for transitive factors obtain the corresponding diameter partition estimates.
+
+\section{The entropy profile}
+
+\begin{definition}\label{def:space}
+A finite tree metric on a finite nonempty set $X$ is a metric induced by a finite tree $T$ with positive real edge lengths, in which the members of $X$ are marked vertices. Other vertices of $T$ need not be marked. Points specified in the interior of tree edges can be made vertices by subdivision.
+Let $X_1,\ldots,X_n$ be finite tree metric spaces, with realizations $T_1,\ldots,T_n$, coordinate metrics $d_i$, and cardinalities $q_i=|X_i|$. Equip
+\[
+ \Omega=\prod_{i=1}^{n}X_i
+ \quad\text{with}\quad
+ d(x,y)=\sum_{i=1}^{n} d_i(x_i,y_i).
+\]
+A nonempty subset of $\Omega$ is an \emph{anticode of diameter at most $D$} if every distance between its points is at most $D$. Denote the largest cardinality of such an anticode by $M(D)$ and the smallest number of parts of $\Omega$ that are anticodes of diameter at most $D$ by $K(D)$.
+\end{definition}
+
+Throughout, $n\geq1$, logarithms are natural, and $0\log 0=0$. Coordinate weights can be incorporated by scaling the edges of the respective trees. Write $N=|\Omega|=\prod_i q_i$, $Q=\max_i q_i$, and $\sigma^2=\sum_i(q_i-1)$.
+
+For a probability law $p$ on $X_i$, its entropy and twice its minimum mean distance to a vertex of $T_i$ are
+\[
+ H(p)=-\sum_{x\in X_i}p(x)\log p(x),\qquad
+ c_i(p)=2\min_{z\in V(T_i)}\sum_{x\in X_i}p(x)d_i(z,x).
+\]
+Here and below the notation $d_i$ is also used for the tree distance on all vertices in the chosen realization. Define the compact convex sets
+\[
+ \mathcal R_i=\operatorname{conv}
+ \{(c_i(p),H(p)):p\text{ is a probability law on }X_i\}.
+\]
+\begin{definition}\label{def:profile}
+For $D\geq0$ define the entropy profile
+\begin{equation}\label{eq:profile}
+ V(D)=\max\left\{\sum_{i=1}^{n}h_i:
+ (b_i,h_i)\in\mathcal R_i,\quad\sum_{i=1}^{n}b_i\leq D\right\}.
+\end{equation}
+Define $B(D)$ to be the maximum cardinality of the intersection of $\Omega$ with a ball of radius $D/2$ centered at a vertex of the product of the coordinate trees:
+\begin{equation}\label{eq:balls}
+ B(D)=\max_{z_i\in V(T_i)}
+  \left|\left\{x\in\Omega:\sum_{i=1}^{n}d_i(z_i,x_i)\leq D/2\right\}\right|.
+\end{equation}
+\end{definition}
+
+The convex hulls are compact because each probability simplex is compact and both functions in their definition are continuous. In particular the maximum in~\eqref{eq:profile} exists, since deterministic probabilities give feasible points at all budgets.
+
+\begin{theorem}\label{thm:main}
+For every $D\geq0$,
+\begin{equation}\label{eq:main}
+ V(D)-\log Q-4\sigma-\log2
+ \leq\log B(D)\leq\log M(D)\leq V(D).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:dual}
+ V(D)=\inf_{\lambda\geq0}\left\{\lambda D+
+ \sum_{i=1}^{n}\log\max_{z\in V(T_i)}
+ \sum_{x\in X_i}e^{-2\lambda d_i(z,x)}\right\}.
+\end{equation}
+At $D=0$ and at $D\geq\sum_i\operatorname{diam}(X_i)$, one has $\log M(D)=V(D)$ exactly. If every $q_i=1$, all three quantities $\log B(D)$, $\log M(D)$, and $V(D)$ vanish.
+\end{theorem}
+
+For bounded alphabet size, the additive logarithmic error is $O_Q(\sqrt n)$, uniformly in the coordinate metrics and budgets. No characterization of exact finite optimizers is claimed. In particular, even when the diameter budget equals the diameter of the entire product, its largest ball with a center restricted to existing tree vertices need not contain the whole product. The theorem permits arbitrary unmarked vertices, but does not require the subdivision of any edge to reach a midpoint. The class of permitted centers can be enlarged to the geometric trees without invalidating the inequalities.
+
+\begin{corollary}\label{cor:partition}
+If each $X_i$ has a transitive group of isometries, then for every $D\geq0$,
+\begin{equation}\label{eq:partlow}
+ \log N-V(D)\leq\log K(D),
+\end{equation}
+\begin{equation}\label{eq:partup}
+ \log K(D)\leq\log N-V(D)+\log Q
+  +4\sigma+\log2+\log(\log N+2).
+\end{equation}
+\end{corollary}
+
+For nontransitive factors only the lower bound is asserted here. We first establish the tree property behind the entropy estimate and then prove both sides of Theorem~\ref{thm:main}.
+
+\section{Maximum-distance couplings}
+
+Let $d$ be a finite metric on $X$. If $p,r$ are two probability laws on $X$, put
+\[
+ C(p,r)=\max_{\pi}\sum_{x,y\in X}\pi(x,y)d(x,y),
+\]
+where the maximum is over all joint probability laws $\pi$ with first marginal $p$ and second marginal $r$. This maximum exists by compactness.
+
+\begin{proposition}\label{prop:tree}
+For a finite metric on $X$, the following are equivalent:
+\begin{enumerate}
+\item the metric is a tree metric;
+\item for every two probability laws $p,r$ on $X$,
+\begin{equation}\label{eq:coupling}
+ C(p,r)\geq\frac{C(p,p)+C(r,r)}2;
+\end{equation}
+\item inequality~\eqref{eq:coupling} holds for laws each consisting of two equally weighted atoms, with repetitions allowed.
+\end{enumerate}
+For a tree realization $T$, the exact maximum is
+\begin{equation}\label{eq:median}
+ C(p,r)=\min_{z\in V(T)}
+ \left(\sum_{x\in X}p(x)d(z,x)+\sum_{y\in X}r(y)d(z,y)\right).
+\end{equation}
+In particular $C(p,p)=2\min_z\sum_x p(x)d(z,x)$.
+\end{proposition}
+
+The median maximum-matching relation is closely related to Tamir and Mitchell's classical tree $b$-matching duality~\cite[Theorem~2.3 and Remark~2.5]{TM}. We include a direct proof of the required bipartite probability form and of its relation to the classical four-point criterion~\cite{Buneman}.
+
+\begin{proof}
+Suppose first that the metric is realized by a tree $T$. For any vertex $z$, the triangle inequality gives an upper bound on $C(p,r)$ equal to the expression minimized in~\eqref{eq:median}. Let $z$ minimize this expression, that is, the weighted sum of distances from the vertex to all marked points with total mass function $p+r$. For a component $A$ of the tree after removing $z$, one has
+\[
+ p(A)+r(A)\leq1.
+\]
+Indeed, if its mass exceeds one, moving $z$ across the adjacent edge of length $\ell$ towards $A$ decreases the weighted sum by $\ell(2(p(A)+r(A))-2)>0$.
+
+Consider a bipartite graph with two copies of $X$, permitting all pairs except those with both members in the same component of $T-z$. In particular pairs involving $z$, if it is marked, are all permitted. There is a coupling of $p,r$ supported on this graph. To see this, use the capacity form of Hall's condition. A nonempty set of left vertices contained in a single component $A$ has mass at most $p(A)$, and its right neighbors include all marked vertices outside $A$, of mass $1-r(A)\geq p(A)$. A set meeting at least two components, or containing $z$, has all right vertices as neighbors. The empty set is harmless. Hence the finite max-flow min-cut theorem yields the desired coupling, including for arbitrary real probability weights.
+
+For every allowed pair the unique tree path between its vertices passes through $z$, so its distance equals the sum of the two distances to $z$. This proves~\eqref{eq:median}. The minimum of the sum of two functions of $z$ is at least the sum of their separate minima. Applying this to~\eqref{eq:median} gives~\eqref{eq:coupling}. Thus (1) implies (2), and (2) implies (3).
+
+For the converse, take $p=(\delta_a+\delta_b)/2$ and $r=(\delta_u+\delta_v)/2$. The extreme couplings of the two equally weighted labeled atoms are the two permutations. This remains a valid representation when labels coincide, by splitting coincident atoms. Therefore
+\[
+ C(p,p)=d(a,b),\qquad C(r,r)=d(u,v), 
+\]
+\[
+ C(p,r)=\frac12\max\{d(a,u)+d(b,v),d(a,v)+d(b,u)\}.
+\]
+Condition (3) gives the four-point inequality
+\begin{equation}\label{eq:fourpoint}
+ d(a,b)+d(u,v)\leq
+ \max\{d(a,u)+d(b,v),d(a,v)+d(b,u)\}.
+\end{equation}
+This holds for every quadruple. The classical four-point characterization of tree metrics~\cite{Buneman} gives (1). For completeness, we recall the inductive construction.
+
+A one-point set is immediate. Suppose we have realized a nonempty proper subset $Y$ which is all but one of the marked points, and let $x$ be the remaining point. Put
+\[
+ \ell=\min_{a,b\in Y}\frac{d(x,a)+d(x,b)-d(a,b)}2.
+\]
+Allow $a=b$ and choose a minimizing pair. The triangle inequality gives $\ell\geq0$. Comparison with $(a,a)$ and $(b,b)$ gives $t=d(x,a)-\ell\geq0$ and $s=d(x,b)-\ell\geq0$. Since $t+s=d(a,b)$, the old tree has a unique point $z$ on the path from $a$ to $b$ at distance $t$ from $a$. Subdivide an edge at $z$ if necessary.
+
+For $c\in Y$, let $u$ be the point of the path from $a$ to $b$ at which the path from $c$ first meets it. Set $v=d(a,u)$, $\rho=d(c,u)$. Then
+\[
+ d(a,c)=v+\rho,\quad d(b,c)=t+s-v+\rho,\quad
+ d(z,c)=|t-v|+\rho .
+\]
+Inequality~\eqref{eq:fourpoint}, applied with the pair $(x,c)$, gives
+\[
+ d(x,c)\leq\ell+\rho+|t-v|.
+\]
+On the other hand, the comparisons defining $\ell$ for $(a,c)$ and $(b,c)$ give respectively
+\[
+ d(x,c)\geq\ell+\rho+v-t,\qquad
+ d(x,c)\geq\ell+\rho+t-v.
+\]
+Hence $d(x,c)=\ell+d(z,c)$ for every $c\in Y$. If $\ell>0$, attach a new vertex marked $x$ to $z$ with an edge of length $\ell$. If $\ell=0$, mark $z$ itself; it cannot already be marked, since distances between distinct marked points are positive. All actual edges have positive lengths. This argument also applies when $a=b$, with the path reduced to a point. It gives the required realization by induction.
+\end{proof}
+
+For example, the four-cycle graph metric does not satisfy~\eqref{eq:coupling}: choose the two laws uniform on the alternating diagonals. The cross-distance maximum is one and both self-distance maxima are two. Proposition~\ref{prop:tree} thus characterizes the metrics that support this particular local coupling inequality. It does not preclude other entropy arguments for non-tree metrics.
+
+\section{The entropy upper bound and the scalar dual}
+
+Let $F$ be any anticode of diameter at most $D$. We construct a pair $(X,Y)$ whose two marginals are uniform on $F$. Suppose the first $i-1$ coordinates of $X$ and $Y$ have been chosen. For each of the two words take the conditional distribution of its next coordinate under the uniform law on $F$, given its own prefix. Call these distributions $p_i$ and $r_i$. At this paired history choose a coupling attaining $C_i(p_i,r_i)$, where $C_i$ is the maximum-distance coupling for $d_i$. Only histories of positive probability matter.
+
+Inductively each prefix marginal is the prefix distribution of a uniform word in $F$: its next-coordinate transition conditional on a pair of prefixes has exactly the stipulated conditional law, which depends only on its own prefix. Averaging over the other prefix does not alter this law. Therefore $X$ and $Y$ are uniform on $F$ upon termination of the recursion. In particular $d(X,Y)\leq D$ almost surely.
+
+By Proposition~\ref{prop:tree}, $C_i(p,p)=c_i(p)$ and
+\begin{equation}\label{eq:budget}
+ \sum_{i=1}^{n}\E\frac{c_i(p_i)+c_i(r_i)}2
+ \leq\sum_{i=1}^{n}\E C_i(p_i,r_i)
+ =\E d(X,Y)\leq D.
+\end{equation}
+For each $i$ define
+\[
+ (b_i,h_i)=\left(\E\frac{c_i(p_i)+c_i(r_i)}2,
+               \E\frac{H(p_i)+H(r_i)}2\right).
+\]
+This pair belongs to $\mathcal R_i$, since it is an average over finitely many probability-law pairs. The entropy chain rule on each marginal gives
+\[
+ \log|F|=\frac{H(X)+H(Y)}2=\sum_{i=1}^{n}h_i.
+\]
+By~\eqref{eq:budget}, the pairs constitute a feasible point in~\eqref{eq:profile}, proving $\log|F|\leq V(D)$.
+
+To derive the scalar dual, for each $\lambda\geq0$ the support function of $\mathcal R_i$ satisfies
+\begin{align*}
+ \max_{(b,h)\in\mathcal R_i}(h-\lambda b)
+ &=\max_p\bigl(H(p)-\lambda c_i(p)\bigr)\\
+ &=\max_{z\in V(T_i)}\max_p
+ \left(H(p)-2\lambda\sum_{x\in X_i}p(x)d_i(z,x)\right)\\
+ &=\log\max_{z\in V(T_i)}\sum_{x\in X_i}e^{-2\lambda d_i(z,x)}.
+\end{align*}
+The last equality follows from the Gibbs variational identity, or equivalently the nonnegativity of relative entropy with respect to the law proportional to $e^{-2\lambda d_i(z,x)}$. Summing these support functions and adding $\lambda D$ proves that the right-hand side of~\eqref{eq:dual} is an upper bound on $V(D)$.
+
+The function $V$ is nondecreasing and concave on $[0,\infty)$: combine feasible maximizing pairs for two budgets coordinatewise. It is finite and bounded between zero and $\log N$. For any $D>0$, its concavity gives a finite nonnegative supergradient $\lambda$ at $D$, so that
+\[
+ V(D')\leq V(D)+\lambda(D'-D)\qquad(D'\geq0).
+\]
+For arbitrary $(b_i,h_i)\in\mathcal R_i$, use $D'=\sum_i b_i$ and $\sum_i h_i\leq V(D')$ to obtain
+\[
+ \sum_i(h_i-\lambda b_i)\leq V(D)-\lambda D.
+\]
+Maximization on the left gives the reverse inequality needed in~\eqref{eq:dual}. For $D=0$, all costs are nonnegative, and $c_i(p)=0$ holds only for deterministic $p$. Thus every feasible pair has zero entropy and $V(0)=0$. As $\lambda\to\infty$, the sum of exponentials for each center tends to one if it is marked and zero otherwise. The maximum over the finite vertex set consequently tends to one. This proves~\eqref{eq:dual} also at zero.
+
+\section{The ball lower bound}
+
+\subsection{Rounding one budget}
+
+Fix maximizing pairs in~\eqref{eq:profile}. By Carath\'eodory's theorem in the plane, each pair is a convex combination of at most three pairs associated with actual coordinate probability laws. Freeze these finite option sets in each coordinate and maximize total entropy over their convex combination coefficients, under the same total cost budget. This is a linear program with nonnegative coefficients, one normalization equality per coordinate, and one cost inequality. The original convex combinations attain $V(D)$, and no feasible choice of coefficients can exceed $V(D)$.
+
+Choose an extreme-point maximizing vector of coefficients. At most $n+1$ coefficients are positive: otherwise a nonzero perturbation supported on the positive coefficients can preserve all $n$ normalization equalities and the total cost, giving feasible points in both directions for sufficiently small perturbations, contrary to extremality. Consequently at most one coordinate uses two positive coefficients, and every other coordinate chooses a single option. In the possible exceptional coordinate choose an option of cost no larger than the mixed cost. The total cost cannot increase, and the total entropy decreases by at most $\log Q$.
+
+We have thus obtained actual laws $p_i$ and minimizing vertices $z_i\in V(T_i)$ with
+\begin{equation}\label{eq:round1}
+ U:=\sum_i H(p_i)\geq V(D)-\log Q,\qquad
+ \sum_i\sum_{x\in X_i}p_i(x)d_i(z_i,x)\leq D/2.
+\end{equation}
+In an application where maximizing pairs are actual law pairs, no entropy need be lost at this step.
+
+\subsection{Counting a weighted ball}
+
+For these fixed centers let $m_i=\min_{x\in X_i}d_i(z_i,x)$ and introduce the shifted costs
+\[
+ a_i(x)=d_i(z_i,x)-m_i,\qquad W=D/2-\sum_i m_i.
+\]
+Each cost list is nonnegative and contains at least one zero. From~\eqref{eq:round1}, $W\geq0$ and $\sum_i \E_{p_i}a_i\leq W$. The ball about the chosen product center is
+\[
+ B_z=\left\{x\in\Omega:\sum_i a_i(x_i)\leq W\right\}.
+\]
+Our counting estimate applies to arbitrary such finite cost lists, and in particular does not require bounded diameters of the coordinate trees.
+
+\begin{lemma}\label{lem:gibbs}
+Let $a_i:X_i\to[0,\infty)$ have minimum zero for each $i$. Suppose $p_i$ are probability laws with $\sum_i\E_{p_i}a_i\leq W$, and set $U=\sum_i H(p_i)$. Then
+\begin{equation}\label{eq:ball}
+ \log\left|\left\{x\in\Omega:\sum_i a_i(x_i)\leq W\right\}\right|
+ \geq U-4\sigma-\log2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $W=0$, every $p_i$ is supported on the zero-cost options, so $U$ is at most the logarithm of the product of the numbers of those options. If $\sigma=0$, all lists contain one option and the assertion is immediate. Assume $W>0$ and $\sigma>0$.
+
+For a parameter $\theta\geq0$, take independent coordinates with probabilities
+\[
+ P_{i,\theta}(x)=\frac{e^{-\theta a_i(x)}}{Z_i},
+ \qquad Z_i=\sum_{x\in X_i}e^{-\theta a_i(x)}\geq1 .
+\]
+Write $P_\theta$ for the resulting product law, $L=\sum_i\log Z_i$, $T=\sum_i a_i(\xi_i)$ for the random cost under that law, where $\xi_i$ denotes its random $i$th letter, and $\mu(\theta)=\E_{P_\theta}T$. Nonnegativity of relative entropy of the original product law with respect to $P_\theta$ gives
+\begin{equation}\label{eq:relent}
+ U\leq L+\theta\sum_i\E_{p_i}a_i\leq L+\theta W .
+\end{equation}
+The continuous function $\theta(W-\mu(\theta))$ equals zero at zero and tends to positive infinity as $\theta\to\infty$, since $\mu(\theta)\to0$ for the fixed finite cost lists and $W>0$. Hence we can choose $\theta>0$ with
+\[
+ \theta(W-\mu(\theta))=2\sigma.
+\]
+For the self-information $I=-\log P_\theta(\xi)=L+\theta T$ and its mean $H_\theta=L+\theta\mu(\theta)$, inequality~\eqref{eq:relent} now yields
+\begin{equation}\label{eq:info}
+ H_\theta\geq U-2\sigma .
+\end{equation}
+
+Independence gives
+\begin{align*}
+ \Var(I)&=\sum_i\Var_{P_{i,\theta}}(\theta a_i)\\
+ &\leq\sum_i\sum_{\substack{x\in X_i\\a_i(x)>0}}
+ (\theta a_i(x))^2e^{-\theta a_i(x)}
+ \leq\sum_i(q_i-1)=\sigma^2.
+\end{align*}
+We used $Z_i\geq1$, the existence of a zero-cost option in every list, and $\sup_{u\geq0}u^2e^{-u}=4/e^2<1$. This bound is independent of the magnitudes of the costs and of the chosen value of $\theta$.
+
+By Chebyshev's inequality,
+\[
+ \mathbb P(T>W)=\mathbb P(I>H_\theta+2\sigma)\leq1/4,\qquad
+ \mathbb P(I<H_\theta-2\sigma)\leq1/4 .
+\]
+Consequently the set of feasible words with self-information at least $H_\theta-2\sigma$ has mass at least $1/2$. Each such word has probability at most $e^{-H_\theta+2\sigma}$ under $P_\theta$. Therefore the logarithm of the number of feasible words is at least
+\[
+ H_\theta-2\sigma-\log2\geq U-4\sigma-\log2,
+\]
+as required.
+\end{proof}
+
+Apply Lemma~\ref{lem:gibbs} to~\eqref{eq:round1} to obtain
+\[
+ \log B(D)\geq\log|B_z|\geq V(D)-\log Q-4\sigma-\log2 .
+\]
+Every ball in~\eqref{eq:balls} has diameter at most $D$ by the triangle inequality, so $B(D)\leq M(D)$. This completes the proof of~\eqref{eq:main}. At zero budget, $M(0)=1$ and $V(0)=0$ as established above. For $D\geq\sum_i\operatorname{diam}(X_i)$ the whole product is feasible, and the upper bound $\log M(D)\leq V(D)\leq\log N$ proves equality.
+
+\section{Weighted Hamming products}
+
+An important special case has all coordinate distances equilateral, with arbitrary positive side lengths.
+
+\begin{definition}\label{def:hamming}
+A weighted Hamming product is a product of alphabets $\{0,\ldots,q_i-1\}$ with distance
+\[
+ d_w(x,y)=\sum_{i=1}^{n}w_i\one_{\{x_i\ne y_i\}},
+ \qquad w_i>0.
+\]
+In this section we take $q_i\geq2$, since singleton factors can be omitted.
+\end{definition}
+
+Each coordinate metric is realized by a star with its $q_i$ leaves marked, with edges of length $w_i/2$. Its center is an unmarked vertex. We calculate the entropy profile precisely in this case.
+
+Define the binary entropy function by $h(p)=-p\log p-(1-p)\log(1-p)$ for $0\leq p\leq1$. For any integer $q\geq2$, set
+\[
+ g_q(x)=h(x/2)+\frac{x}{2}\log(q-1),\qquad 0\leq x\leq1,
+\]
+and
+\begin{equation}\label{eq:G}
+ G_q(x)=
+ \begin{cases}
+  g_q(x),&0\leq x\leq 2/q,\\
+  \log q-(1-x)\log(q-1),&2/q\leq x\leq1.
+ \end{cases}
+\end{equation}
+The two formulas agree at the breakpoint; for $q=2$ there is no nontrivial affine piece.
+
+\begin{theorem}\label{thm:hamming}
+For a weighted Hamming product the profile in~\eqref{eq:profile} is
+\begin{equation}\label{eq:hammingprofile}
+ V(D)=\max\left\{\sum_{i=1}^{n}G_{q_i}(x_i):
+        0\leq x_i\leq1,\quad \sum_{i=1}^{n}w_i x_i\leq D\right\}.
+\end{equation}
+Consequently \eqref{eq:main} and \eqref{eq:partlow}--\eqref{eq:partup} hold for every $D\geq0$, with $\sigma^2=\sum_i(q_i-1)\leq(Q-1)n$. If every $q_i=2$, the term $\log Q$ in the lower ball and anticode bounds and the upper partition bound may be omitted. At $D=0$ and at $D\geq\sum_i w_i$, $\log M(D)=V(D)$ exactly.
+\end{theorem}
+
+\begin{proof}
+For a $q$-point alphabet with weight $w$, a minimizing center for $p$ is either the star center, whose mean distance is $w/2$, or a leaf $j$, whose mean distance is $w(1-p_j)$. Hence
+\begin{equation}\label{eq:tau}
+ \frac{c(p)}w=\tau(p):=\min\{1,2(1-\max_jp_j)\}.
+\end{equation}
+If $\tau(p)=x<1$, the largest atom has probability $1-x/2$. Splitting off that atom gives
+\[
+ H(p)\leq h(x/2)+(x/2)\log(q-1)=g_q(x),
+\]
+with equality when the other atoms have equal masses $x/(2(q-1))$. This distribution indeed has largest atom $1-x/2$, since $x<1$. At $x=1$ the maximum entropy is $\log q$, attained by the uniform law.
+
+On $(0,1)$, the derivatives of $g_q$ are
+\[
+ g_q'(x)=\frac12\log\frac{(q-1)(2-x)}{x},\qquad
+ g_q''(x)=-\frac1{x(2-x)}.
+\]
+At $2/q$, the value and slope are $\log q-(1-2/q)\log(q-1)$ and $\log(q-1)$, respectively. Thus for $q>2$ the affine continuation in~\eqref{eq:G} is tangent to the concave function $g_q$. The function $G_q$ is the upper boundary of the convex hull of all normalized cost-entropy pairs $(c(p)/w,H(p))$: it is concave, majorizes their upper bounds, and its graph is attained by the displayed laws below the breakpoint and by convex combinations of the breakpoint law and the uniform law above it. For binary alphabets all graph points are attained by actual laws, including $x=1$ by the uniform binary law.
+
+This proves~\eqref{eq:hammingprofile}. In the all-binary case maximizing pairs in~\eqref{eq:profile} can be chosen among actual laws, so the rounding loss in~\eqref{eq:round1} vanishes. The Hamming product is transitive, by taking independent cyclic permutations of the alphabet symbols; the partition bounds follow from Corollary~\ref{cor:partition}, proved below, including this binary improvement. The assertions at the endpoints follow from Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.82\linewidth]{figure-1.pdf}
+ \caption{The functions $G_q$ for several alphabet sizes. For $q>2$, the affine piece meets $g_q$ tangentially at $2/q$ and ends at $\log q$.}
+ \label{fig:profile}
+\end{figure}
+
+The rounding step has a particularly simple interpretation here. Fix a maximizing vector in~\eqref{eq:hammingprofile}. For coordinates above the breakpoint the two endpoint options are the biased law at $x_i=2/q_i$ and the uniform law at $x_i=1$. Fix all other coordinates and optimize the mixing coefficients of these two options under the remaining budget. Taking a vertex of the resulting one-constraint polytope and rounding a possible fractional coordinate down loses at most $\log Q$. Let $S$ denote the coordinates assigned the uniform option at $x_i=1$, which are centered at their star centers and therefore free. The other coordinates are centered at their designated leaves, taken to be symbol zero. If their nonzero probabilities are $p_i$, the rounded solution satisfies
+\[
+ \sum_{i\in S}\log q_i+\sum_{i\notin S}
+  \bigl(h(p_i)+p_i\log(q_i-1)\bigr)\geq V(D)-\log Q,
+\]
+\[
+ \sum_{i\in S}w_i+2\sum_{i\notin S}w_i p_i\leq D .
+\]
+The product of free coordinates and the weighted ball on the remaining coordinates
+\[
+ \left\{x:\sum_{i\notin S}w_i\one_{\{x_i\ne0\}}
+       \leq (D-\sum_{i\in S}w_i)/2\right\}
+\]
+is exactly a ball intersected with the marked product for these centers. Applying Lemma~\ref{lem:gibbs} to the nonfree coordinates recovers the original counting estimate. For binary coordinates there are no affine intervals to round.
+
+For comparison with Eriksson's two-tree inequality~\cite[Lemma~6]{Eriksson}, a maximum-disagreement coupling of laws $p,r$ on the same alphabet has disagreement probability $\min\{1,\,2-\max_j(p_j+r_j)\}$. This follows also from~\eqref{eq:median}, by taking the minimum over the star center and the leaves. The probability is at least $(\tau(p)+\tau(r))/2$ by Proposition~\ref{prop:tree}. The same sequential coupling used above for two laws $\mu,\nu$ supported on sets whose cross-distances are all at most $D$ yields
+\[
+ \sum_i w_i\E_\mu\tau(p_i)+\sum_i w_i\E_\nu\tau(r_i)\leq2D.
+\]
+Here $p_i,r_i$ are the respective conditional distributions given own prefixes. This is the weighted, mixed-alphabet form of the earlier prefix-score estimate. The local entropy bound is $H(p)\leq G_q(\tau(p))$, as just proved. The main new assertion is the matching uniform logarithmic approximation in the full heterogeneous tree-metric setting, not the Hamming prefix upper-bound principle alone.
+
+\section{Diameter partitions and Euclidean products}
+
+\begin{proof}[Proof of Corollary~\ref{cor:partition}]
+Every part of a diameter partition has size at most $M(D)$, so $K(D)\geq N/M(D)$. For the reverse inequality, fix a maximum anticode $F$. A transitive isometry group of each finite alphabet gives a transitive group of isometries of $\Omega$ by taking their product. A uniformly random group image of $F$ covers each fixed word with probability $M(D)/N$. Choose
+\[
+ m=\left\lceil\frac{N}{M(D)}(\log N+1)\right\rceil
+\]
+independent images. The expected number of uncovered words is at most $N\exp(-mM(D)/N)\leq e^{-1}<1$. Since the number of uncovered words is a nonnegative integer, some choice covers the entire product. Assign each word to the first image containing it, discarding empty parts. This gives a partition into at most $m$ anticodes.
+
+As $N/M(D)\geq1$, the ceiling satisfies $m\leq (N/M(D))(\log N+2)$. We obtain
+\[
+ \log N-\log M(D)\leq\log K(D)
+ \leq\log N-\log M(D)+\log(\log N+2).
+\]
+Inserting Theorem~\ref{thm:main} proves the assertion. This argument gives the binary improvement when the lower estimate of Theorem~\ref{thm:hamming} is used.
+\end{proof}
+
+For $Q$ bounded, $\log N\leq n\log Q$ and $\sigma\leq\sqrt{(Q-1)n}$. For arbitrary sequences of coordinate trees, edge lengths and diameter budgets the estimates therefore give
+\[
+ \log B(D)=V(D)+O_Q(\sqrt n),\qquad
+ \log M(D)=V(D)+O_Q(\sqrt n).
+\]
+For transitive factors, including every weighted Hamming product,
+\[
+ \log K(D)=\log N-V(D)+O_Q(\sqrt n).
+\]
+These estimates are additive, not relative estimates when the main term is small.
+
+We finish with the geometric interpretation. Root each tree at an arbitrary vertex, and map each vertex to its vector of root-to-vertex edge incidences, multiplying the incidence of an edge by the square root of its length. The squared Euclidean distance between two such vectors is the sum of the lengths of the edges in the symmetric difference of their root paths, namely their tree distance. Orthogonal concatenation gives an embedding of the whole product of tree vertices with squared Euclidean distances exactly $d$. Hence, for a Euclidean threshold $a>0$, Theorem~\ref{thm:main} with $D=a^2$ approximates the logarithm of the maximum cardinality of a subset of the marked point configuration of Euclidean diameter at most $a$ by the logarithm of the maximum cardinality of its intersection with a Euclidean ball of radius $a/\sqrt 2$ whose center is restricted to the embedded products of existing tree vertices. This center restriction is important for the upper bound on the ball cardinality. For arbitrary ambient centers, a ball of this radius need not cut out an anticode of diameter at most $a$; the logarithmic upper bound on ball cardinality in~\eqref{eq:main} concerns the restricted tree-product centers.
+
+For equilateral factors, the marked vertices can equivalently be realized as regular simplices of side lengths $\sqrt{w_i}$ in mutually orthogonal Euclidean spaces. The partition formula then gives the smallest number of parts of Euclidean diameter at most $a$ in this finite product of regular simplex vertices. A strict positive diameter threshold can also be treated: among the finitely many attained squared distances choose the largest one strictly less than $a^2$ and use it as $D$. This is equivalent to requiring every distance in a part to be strictly less than $a$.
+
+The connection with mixed alphabets is relevant to the mixed-code setting of Yehezkeally et al.~\cite{Mixed}, where ordinary Hamming distance and minimum-distance bounds are studied. Related results in OpenCombGeo concern continuous boxes in a moderate-deficit regime~\cite{OCGbox} and exact anticodes in long products of bounded integral metric factors for small diameter budgets~\cite{OCGmany}. The present theorem instead concerns finite marked vertices, arbitrary real edge lengths, and all budgets, and does not imply a corresponding statement for general continuous products or unrestricted Euclidean sets.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AAK0}
+R.~Ahlswede, H.~K. Aydinian, and L.~H. Khachatrian,
+\emph{Extremal problems under dimension constraints},
+Discrete Math. \textbf{273} (2003), 9--21.
+\href{https://doi.org/10.1016/S0012-365X(03)00225-5}{DOI: 10.1016/S0012-365X(03)00225-5}.
+
+\bibitem{AAK}
+R.~Ahlswede, H.~K. Aydinian, and L.~H. Khachatrian,
+\emph{Intersection theorems under dimension constraints},
+J. Combin. Theory Ser. A \textbf{113} (2006), 483--519.
+\href{https://doi.org/10.1016/j.jcta.2005.04.009}{DOI: 10.1016/j.jcta.2005.04.009}.
+
+\bibitem{ACZ}
+R.~Ahlswede, N.~Cai, and Z.~Zhang,
+\emph{Diametric theorems in sequence spaces},
+Combinatorica \textbf{12} (1992), 1--17.
+\href{https://doi.org/10.1007/BF01191200}{DOI: 10.1007/BF01191200}.
+
+\bibitem{AK}
+R.~Ahlswede and L.~H. Khachatrian,
+\emph{The diametric theorem in Hamming spaces---optimal anticodes},
+Adv. Appl. Math. \textbf{20} (1998), 429--449.
+\href{https://doi.org/10.1006/aama.1998.0588}{DOI: 10.1006/aama.1998.0588}.
+
+\bibitem{Eriksson}
+L.~Eriksson,
+\emph{The spectral radius of Hamming anticodes and the distance of quantum codes},
+AIRR working paper, December 25, 2026, version~1.
+\href{https://airr.science/papers/ARR-2026-0Y1NHFGXN88ESRFR/versions/v1/}{ARR-2026-0Y1NHFGXN88ESRFR}.
+
+\bibitem{FT}
+P.~Frankl and N.~Tokushige,
+\emph{The Erd\H{o}s--Ko--Rado theorem for integer sequences},
+Combinatorica \textbf{19} (1999), 55--63.
+\href{https://doi.org/10.1007/s004930050045}{DOI: 10.1007/s004930050045}.
+
+\bibitem{Kleitman}
+D.~J. Kleitman,
+\emph{On a combinatorial conjecture of Erd\H{o}s},
+J. Combin. Theory \textbf{1} (1966), 209--214.
+\href{https://doi.org/10.1016/S0021-9800(66)80027-3}{DOI: 10.1016/S0021-9800(66)80027-3}.
+
+\bibitem{Marton}
+K.~Marton,
+\emph{A simple proof of the blowing-up lemma},
+IEEE Trans. Inform. Theory \textbf{32} (1986), 445--446.
+\href{https://doi.org/10.1109/TIT.1986.1057176}{DOI: 10.1109/TIT.1986.1057176}.
+
+\bibitem{OCGbox}
+A.~Tolmachev,
+\emph{Sharp diameter-cover asymptotics for weighted Cartesian boxes},
+OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry, December 28, 2026.
+\href{https://opencombgeo.github.io/}{Collection};
+\href{https://opencombgeo.github.io/preprints/weighted-box-diameter-cover-asymptotics.pdf}{Manuscript}.
+
+\bibitem{OCGmany}
+A.~Tolmachev,
+\emph{Optimal anticodes in long products of finite metric spaces},
+OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry, December 28, 2026.
+\href{https://opencombgeo.github.io/}{Collection};
+\href{https://opencombgeo.github.io/preprints/many-factor-metric-anticodes.pdf}{Manuscript}.
+
+\bibitem{Mixed}
+Y.~Yehezkeally, H.~A. Kim, S.~Puchinger, and A.~Wachter-Zeh,
+\emph{Bounds on mixed codes with finite alphabets},
+IEEE Information Theory Workshop (ITW), 2023.
+\href{https://doi.org/10.1109/ITW55543.2023.10161655}{DOI: 10.1109/ITW55543.2023.10161655}.
+
+\bibitem{KF}
+D.~J. Kleitman and M.~R. Fellows,
+\emph{Radius and diameter in Manhattan lattices},
+Discrete Math. \textbf{73} (1989), 119--125.
+\href{https://doi.org/10.1016/0012-365X(88)90139-2}{DOI: 10.1016/0012-365X(88)90139-2}.
+
+\bibitem{Buneman}
+P.~Buneman,
+\emph{A note on the metric properties of trees},
+J. Combin. Theory Ser. B \textbf{17} (1974), 48--50.
+\href{https://doi.org/10.1016/0095-8956(74)90047-1}{DOI: 10.1016/0095-8956(74)90047-1}.
+
+\bibitem{BL}
+B.~Bollob\'as and I.~Leader,
+\emph{Maximal sets of given diameter in the grid and the torus},
+Discrete Math. \textbf{122} (1993), 15--35.
+\href{https://doi.org/10.1016/0012-365X(93)90284-Z}{DOI: 10.1016/0012-365X(93)90284-Z}.
+
+\bibitem{TM}
+A.~Tamir and J.~S.~B. Mitchell,
+\emph{A maximum $b$-matching problem arising from median location models with applications to the roommates problem},
+Math. Program. \textbf{80} (1998), 171--194.
+\href{https://doi.org/10.1007/BF01581725}{DOI: 10.1007/BF01581725}.
+
+\end{thebibliography}
+\end{document}
