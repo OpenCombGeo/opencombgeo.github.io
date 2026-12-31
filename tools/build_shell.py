@@ -117,21 +117,35 @@ publication=json.loads(publication_path.read_text(encoding='utf-8'))
 ranks=publication.get('batch_by_slug',{})
 if publication.get('schema')!=1 or not isinstance(ranks,dict) or any(not re.fullmatch(r'[a-z0-9-]+',k) or type(v) is not int or v<1 for k,v in ranks.items()):
     raise ValueError('Invalid publication order registry')
+# Original publication ranks stay immutable. Revision releases have their own
+# ranks, indexed by edition citation ID (including retained historical IDs).
+edition_ranks=publication.setdefault('batch_by_edition',{})
+valid_revisions={ed.get('citation_id') for ed in all_editions if ed.get('edition_number',1)>1}
+if (not isinstance(edition_ranks,dict) or not set(edition_ranks)<=valid_revisions
+        or any(not isinstance(k,str) or not re.fullmatch(r'[a-z0-9-]+',k)
+               or type(v) is not int or v<1 for k,v in edition_ranks.items())):
+    raise ValueError('Invalid revision publication order registry')
 missing={c['slug'] for c in cards}-set(ranks)
-if missing:
-    if changed_notes is None or not missing.issubset(changed_notes):
+missing_revisions={c['slug']:c['citation_id'] for c in cards
+                   if c.get('edition_number',1)>1 and c.get('citation_id') not in edition_ranks}
+if missing or missing_revisions:
+    if changed_notes is None or not (missing|set(missing_revisions)).issubset(changed_notes):
         raise ValueError('New publication ranks require an explicit release batch')
-    batch=max(ranks.values(),default=0)+1
+    batch=max([0,*ranks.values(),*edition_ranks.values()])+1
     ranks.update({slug:batch for slug in sorted(missing)})
+    edition_ranks.update({eid:batch for eid in sorted(missing_revisions.values())})
     pending=publication_path.with_suffix('.json.tmp')
     pending.write_text(json.dumps(publication,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf-8')
     pending.replace(publication_path)
-for c in cards:c['publication_batch']=ranks[c['slug']]
-def newest_key(c):return (-c['day'].toordinal(),-c['publication_batch'],c['title'].casefold(),c['slug'])
-cards.sort(key=newest_key)
 for ed in all_editions:
-    if 'historical_of' in ed: ed['publication_batch']=ranks[ed['historical_of']]
-all_editions.sort(key=newest_key)
+    ed['publication_batch']=ranks[ed.get('historical_of',ed['slug'])]
+    ed['catalogue_day']=date.fromisoformat(ed.get('edition_date',ed['date']))
+    ed['catalogue_batch']=edition_ranks.get(ed.get('citation_id'),ed['publication_batch'])
+def original_key(c):return (-c['day'].toordinal(),-c['publication_batch'],c['title'].casefold(),c['slug'])
+def newest_key(c):return (-c['catalogue_day'].toordinal(),-c['catalogue_batch'],c['title'].casefold(),c['slug'])
+cards.sort(key=newest_key)
+# Keep citation and verification list order exactly as it was.
+all_editions.sort(key=original_key)
 citation_ids=[ed.get('citation_id',ed['slug']) for ed in all_editions]
 if any(not isinstance(s,str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',s) for s in citation_ids):raise ValueError('Unsafe edition citation identity')
 ids=[sid+suffix for sid in citation_ids for suffix in ('','-title','-work')]
@@ -209,7 +223,7 @@ def edition_date(c): return c.get('edition_date',c['date'])
 def edition_nice(c): return date.fromisoformat(edition_date(c)).strftime('%d %B %Y').lstrip('0')
 def edition_time(c): return f'<time datetime="{e(edition_date(c))}">{edition_nice(c)}</time>'
 def version_label(c): return ('Version '+str(c['edition_number'])+', ') if c.get('edition_number') else ''
-def revision_badge(c): return (' · Version '+str(c['edition_number'])+' · Revised: '+edition_time(c)) if c.get('edition_number',1)>1 else ''
+def revision_badge(c): return (' · v'+str(c['edition_number'])+(' (first published '+nice(c)+')' if edition_date(c)!=c['date'] else '')) if c.get('edition_number',1)>1 else ''
 def location(prefix,c,k):return prefix+c[k].lstrip('/')
 def note(prefix,c):return prefix+'notes/'+c['slug']+'/'
 def area_url(pre,ar):return pre+'results/?area='+quote(ar,safe='')
@@ -243,7 +257,7 @@ def dat(c):
     if len(c['all_topics'])>1:
         terms+=' '+' '.join(area_label(ar) for ar in c['all_topics'][1:])
         extra=' data-topics="'+e(json.dumps(c['all_topics'],ensure_ascii=False,separators=(',',':')))+'"'
-    return f'data-entry data-title="{e(c["title"])}" data-area="{e(c["area"])}" data-date="{e(c["date"])}" data-publication-batch="{c["publication_batch"]}" data-significance="{c.get("significance","")}" data-package="{int(bool(c["archive_link"]))}" data-search="{e(terms)}"'+extra
+    return f'data-entry data-title="{e(c["title"])}" data-area="{e(c["area"])}" data-date="{e(edition_date(c))}" data-publication-batch="{c["catalogue_batch"]}" data-significance="{c.get("significance","")}" data-package="{int(bool(c["archive_link"]))}" data-search="{e(terms)}"'+extra
 def layout(route,title,content,slug=None):
     prefix='../../' if slug else ('../' if route else './')
     path='notes/'+slug+'/' if slug else route+('/'if route else '')
@@ -266,7 +280,7 @@ def layout(route,title,content,slug=None):
 <main id="content" class="{cls}">{content}</main><footer><div class="wrap foot"><span>OpenCombGeo</span>{a(prefix+'about/','About the project')}</div></footer><script defer src="{script}"></script>'''+(f'<script defer src="{prefix}assets/math-reading.js"></script>' if slug or '<math ' in content else '')+'</body></html>\n'
 def badges(c,prefix):
     buttons=''.join(f'<button type="button" class="topic-badge" data-card-area="{e(ar)}">{e(area_label(ar))}</button>' for ar in c['all_topics'])
-    return f'<div class="card-kicker">{buttons}<span class="card-date">Result date: {time(c)}{revision_badge(c)}</span></div>'
+    return f'<div class="card-kicker">{buttons}<span class="card-date">{"Result date: " if c.get('edition_number',1)==1 else ""}{edition_time(c)}{revision_badge(c)}</span></div>'
 def result_card(c):
     pre='../';slug=c['slug'];n=note(pre,c); hist=history(c,pre)
     qa=''.join(f'<div class="fact{(" card-answer"if label=="Answer" else "")}"><dt>{label}</dt><dd class="prose">{rich(c[key])}</dd></div>'for key,label in [('question','Question'),('answer','Answer')])
@@ -274,7 +288,7 @@ def result_card(c):
     return f'''<article class="card" id="{slug}" data-note data-date-kind="result" data-importance="{c.get('significance','')}" {dat(c)}>{badges(c,pre)}<div class="card-head"><h3>{math_a(n,c['title'])}</h3><div class="meta"><span class="chip proof">Manuscript</span><span class="chip importance">{status(c)}</span></div></div><div class="card-with-figure"><div class="card-text"><dl class="card-qa">{qa}</dl></div><figure class="card-figure"><a href="{n}#figure"><picture><img src="{e(location(pre,c,'figure'))}" alt="Illustration for {e(c['title'])}" loading="lazy" decoding="async"></picture></a></figure></div><div class="card-footer"><div class="card-preprint-row">{a(n+'#main-result','Main result')} {a(location(pre,c,'reader'),'Preprint (HTML)','card-preprint')} {a(location(pre,c,'pdf'),'PDF')} {a(n+'#verification','Verification')} {a(n+'#citation','How to cite','cite-index-link')}</div></div>{('<details class="card-history"><summary>History</summary>'+hist+'</details>'if hist else '')}</article>'''
 def paper(c):
     pre='../';n=note(pre,c)
-    return f'''<article class="library-paper" id="{c['slug']}" {dat(c)}><p class="eyebrow">Research manuscript</p><h3>{math_a(n,c['title'])}</h3><p class="byline">{e(c['author'])} · {time(c)}{revision_badge(c)}</p><p>{rich(c['answer'])}</p><div class="link-buttons">{action(location(pre,c,'pdf'),'PDF',True)} {action(location(pre,c,'reader'),'Read HTML')} {action(n+('#history' if c.get('prior_work') or c.get('historical_editions') else '#main-result'),'Problem history' if c.get('prior_work') or c.get('historical_editions') else 'Main result')} {a(n+'#citation','How to cite','cite-index-link')}</div></article>'''
+    return f'''<article class="library-paper" id="{c['slug']}" {dat(c)}><p class="eyebrow">Research manuscript</p><h3>{math_a(n,c['title'])}</h3><p class="byline">{e(c['author'])} · {edition_time(c)}{revision_badge(c)}</p><p>{rich(c['answer'])}</p><div class="link-buttons">{action(location(pre,c,'pdf'),'PDF',True)} {action(location(pre,c,'reader'),'Read HTML')} {action(n+('#history' if c.get('prior_work') or c.get('historical_editions') else '#main-result'),'Problem history' if c.get('prior_work') or c.get('historical_editions') else 'Main result')} {a(n+'#citation','How to cite','cite-index-link')}</div></article>'''
 def section_heading(id,label,more,url):
     return f'<div class="home-section-head"><h2 id="{id}">{e(label)}</h2>{a(url,more)}</div>'
 def home():
@@ -282,7 +296,7 @@ def home():
     topic_links=''.join(f'<a class="folio-topic" href="{e(area_url(prefix,area))}"><h3>{e(area_label(area))}</h3><p>{e(DESCRIPTIONS.get(area,area))}</p><span>View results</span></a>'for area in PRIMARY_AREAS if area in members)
     rank=sorted((c for c in cards if 'significance'in c),key=lambda c:(-c['significance'],*newest_key(c)))[:5]
     ranked=''.join(f'<li data-result-id="{c["slug"]}" data-significance="{c["significance"]}"><div><span class="home-topic">{e(area_label(c["area"]))}</span><h3>{math_a(note(prefix,c)+"#main-result",c["title"])}</h3></div><span class="home-significance">Significance <strong>{c["significance"]}/5</strong></span></li>'for c in rank)
-    fresh=''.join(f'<li data-article-date="{c["date"]}"><div><p class="home-paper-meta"><span class="home-topic">{e(area_label(c["area"]))}</span>{time(c)}</p><h3>{math_a(location(prefix,c,"reader"),c["title"])}</h3></div><a class="pill" href="{e(location(prefix,c,"pdf"))}" aria-label="PDF: {e(c['title'])}">PDF</a></li>'for c in cards[:5])
+    fresh=''.join(f'<li data-article-date="{edition_date(c)}"><div><p class="home-paper-meta"><span class="home-topic">{e(area_label(c["area"]))}</span>{edition_time(c)}{revision_badge(c)}</p><h3>{math_a(location(prefix,c,"reader"),c["title"])}</h3></div><a class="pill" href="{e(location(prefix,c,"pdf"))}" aria-label="PDF: {e(c['title'])}">PDF</a></li>'for c in cards[:5])
     return f'''<section class="home-thesis" aria-labelledby="home-title"><h1 id="home-title"><span class="home-brand">OpenCombGeo:</span> AI-Assisted Mathematical<br class="home-break"> Research in Combinatorial Geometry</h1><p class="home-byline">Directed and curated by {a('./about/#author-title','Alexander Tolmachev')} · <span data-result-count>{COUNT} research results</span></p><p class="home-lead">{LEAD1}<br class="home-lead-break"> {LEAD2}</p><div class="link-buttons">{action('./results/','Browse results',True)} {action('./preprints/','Read preprints')}</div></section>
 <section class="folio-topics" aria-labelledby="topics"><h2 id="topics">Research areas</h2><div class="folio-topics-grid">{topic_links}</div></section>
 <section class="home-method" aria-labelledby="method">{section_heading('method','How it works','Research methodology','./about/#workflow')}<div class="home-method-grid">{''.join(f'<article><h3>{e(head)}</h3><p>{e(desc)}</p></article>'for head,desc in METHODS)}</div><div class="link-buttons">{action('./verify/','Verification and replay',True)} {action('./about/#citation','Cite OpenCombGeo')}</div></section>
@@ -361,7 +375,7 @@ def result_note(c):
     scope=section('scope','Scope',extra.get('scope',''))
     outline='<ul class="proof-outline">'+''.join('<li>'+raw_a(r+'#'+x['id'],x['html'])+'</li>'for x in extra.get('proof_outline',[]))+'</ul>' if extra.get('proof_outline') else ''
     method=section('method','How the proof works',extra.get('method','')+outline)
-    return f'''<header class="result-hero"><p class="eyebrow">{' · '.join(a(area_url(pre,ar),area_label(ar)) for ar in c['all_topics'])}</p><h1 class="page-title">{rich(c["title"])}</h1><p class="reading-subtitle">{e(c["author"])} · {time(c)}{revision_badge(c)}</p><div class="link-buttons">{action(r,"Read the proof",True)} {action(p,"PDF")} {action("#verification","Verification")} {(action("#history","History") if hi else "")} {action("#citation","How to cite")}</div></header>
+    return f'''<header class="result-hero"><p class="eyebrow">{' · '.join(a(area_url(pre,ar),area_label(ar)) for ar in c['all_topics'])}</p><h1 class="page-title">{rich(c["title"])}</h1><p class="reading-subtitle">{e(c["author"])} · {edition_time(c)}{revision_badge(c)}</p><div class="link-buttons">{action(r,"Read the proof",True)} {action(p,"PDF")} {action("#verification","Verification")} {(action("#history","History") if hi else "")} {action("#citation","How to cite")}</div></header>
 <section class="note-block" id="question"><h2>The question</h2><p>{rich(c["question"])}</p></section>
 <section class="note-block" id="main-result"><h2>Main result</h2><p>{rich(c["answer"])}</p></section>
 {improvement}
