@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Compressed difference profiles for robust Hamming landmarks and adder probes},pdfauthor={Alexander Tolmachev}}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Compressed difference profiles for robust Hamming landmarks and adder probes}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $m_q(n,\alpha)$ be the minimum positive number of distinct Hamming landmarks in $[q]^n$ that distinguish every pair of words on at least an $\alpha$ fraction of the landmarks. We improve the leading upper coefficient of $n/\log n$ by two methods. A truncation of the Jiang--Polyanskii construction has only $q^{L+o(L)}$ distinct difference profiles on a block of length $L$. Combining these blocks with uniform guard probes gives a leading upper coefficient tending to $2\log q$ as $\alpha\downarrow0$, matching the corresponding limit of the entropy lower bound. Independently, fixed-composition slices merge difference profiles without destroying local anti-concentration; they strictly improve the raw-profile coefficient $2\log(1+q(q-1))/(1-\alpha)$ at every fixed subcritical positive fraction, and at the critical fraction $2/q$ when $q\ge4$. A weighted variant improves the leading coefficient in the random upper bound of Erdo\u{g}an--Maringer--Polyanskii for binary-input adder probes throughout its admissible error range. These are existence bounds, not determinations of the optimum at a fixed positive fraction.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Metric dimension; Hamming graphs; resolving sets; difference profiles; detecting matrices; adder probes.
+
+\section{Introduction}
+The metric dimension of Cartesian products, or equivalently the number of distance queries needed to identify an unknown vertex, connects combinatorial geometry with detecting matrices and coin weighing. For the Hamming graph, Jiang and Polyanskii \cite{JP} established the ordinary leading coefficient $2\log q$ for a fixed alphabet of size $q$. Their construction uses the Boolean inversion approach of Lindstr\"om \cite{L}; related detecting problems were studied by Erd\H{o}s and R\'enyi \cite{ER} and Cantor and Mills \cite{CM}. The ordinary random method instead counts $1+q(q-1)$ possible signed differences per coordinate; see the discussion in \cite{JP} of Chv\'atal's method and nonbinary bounds.
+
+Robustness changes the problem: each distinct pair must be separated by a positive fraction of the queries rather than merely by one. An ordinary nearly optimal construction need not satisfy this requirement, and repeating its queries does not repair localized defects. We study the leading coefficient of $n/\log n$ for robust landmark sets. Our first approach uses the old Boolean construction only on short blocks. A new count of its difference functions permits a smaller exponential profile alphabet, while separate guard probes handle comparisons supported on few blocks. Our second approach imposes an exact linear relation on the query distribution. The relation identifies some formerly distinct difference functions but is not itself a valid difference of two input words. It yields a uniform local anti-concentration estimate on a fixed slice.
+
+In a related model, the receiver observes integer sums of coefficients corresponding to an arbitrary subset of active users. Erdo\u{g}an, Maringer and Polyanskii \cite{EMP} considered a fixed fraction of adversarial substitutions among these sums. Their Theorem~4 gives the raw-profile random upper coefficient $2\log3/(1-2\tau)$ for fixed alphabet size $b$ and error fraction $\tau<(b-1)/(2b)$. Noisy coin weighing has earlier antecedents in Bshouty \cite{B}, and Bshouty--Mazzawi \cite{BM}. We compare specifically with the leading coefficient in Theorem~4 of the December 2026 version of \cite{EMP}, not with an asserted optimum or absolute record. In particular ordinary noiseless detecting constructions already give stronger bounds at zero error. Other models such as bounded collusion signatures \cite{FGHM} and additive numerical perturbations \cite{LW} have different constraints.
+
+Throughout $\log$ denotes the natural logarithm, and the alphabets and separation fractions are fixed as $n$ tends to infinity.
+
+\begin{definition}
+For $q\ge2$ write $[q]=\{0,\dots,q-1\}$. The Hamming distance $d(x,z)$ on $[q]^n$ counts unequal coordinates. A nonempty set of $m$ distinct landmarks is $\alpha$-separating if for any $x\ne y$ at least $\alpha m$ of its landmarks $z$ satisfy $d(x,z)\ne d(y,z)$. Denote the minimum $m$ by $m_q(n,\alpha)$, with value infinity if no such set exists.
+
+For integers $b\ge2$, a binary-input adder probe is a row $z\in[b]^n$ with output $\langle x,z\rangle$ on $x\in\{0,1\}^n$. Let $a_b(n,\tau)$ be the least positive number $m$ of rows such that the output vectors uniquely determine the input after arbitrary substitutions in at most $\lfloor\tau m\rfloor$ positions. Equivalently the minimum output Hamming distance is greater than $2\lfloor\tau m\rfloor$.
+\end{definition}
+
+Set
+\[
+ K_q=1+q(q-1),\qquad \gamma_q=\begin{cases}1/2&q=2,\\2/q&q\ge3,\end{cases}
+ \qquad
+ C_q(\alpha)=\limsup_{n\to\infty}\frac{m_q(n,\alpha)\log n}{n}.
+\]
+\begin{theorem}\label{thm:main}
+The following bounds hold.
+\begin{enumerate}
+\item For $0<\alpha<\gamma_q/(1+\gamma_q)$,
+\[
+ C_q(\alpha)\le \frac{2\log q}{1-(1+1/\gamma_q)\alpha}.
+\]
+For every fixed $0<\alpha<\gamma_q$, the entropy lower bound is
+\[
+ \liminf_{n\to\infty}\frac{m_q(n,\alpha)\log n}{n}\ge
+ \frac{2\log q}{1-\alpha}.
+\]
+Consequently both limiting coefficients tend to $2\log q$ as $\alpha\downarrow0$.
+\item For $q\ge2$ and $0<\alpha<\gamma_q$, there exist fixed positive integers $L,J$ with $J<K_q^L$ such that
+\[
+ C_q(\alpha)\le \frac{2\log J}{L(1-\alpha)}
+ <\frac{2\log K_q}{1-\alpha}.
+\]
+The same conclusion holds for $q\ge4$ and $\alpha=2/q$. We may take
+\[
+ J\le\begin{cases}
+ 3^L-2^{L/2},&q=2,\quad 4\mid L,\\
+ 7^L-2^L,&q=3,\quad3\mid L,\\
+ K_q^L-4^L,&q\ge4,\quad q\mid L .
+ \end{cases}
+\]
+For $q=4$, one may specifically use $L=6$ and $J=4\,822\,713$ also at the endpoint.
+\item For every fixed $b\ge2$ and $0\le\tau<(b-1)/(2b)$ there exists a multiple $L$ of four such that
+\[
+ \limsup_{n\to\infty}\frac{a_b(n,\tau)\log n}{n}
+ \le \frac{2\log(3^L-2^{L/2})}{L(1-2\tau)}
+ < \frac{2\log3}{1-2\tau}.
+\]
+In each case $L$ is independent of $n$.
+\end{enumerate}
+\end{theorem}
+
+The first upper bound improves the raw-profile coefficient whenever
+\[
+ \alpha<\frac{\log K_q-\log q}
+ {(1+1/\gamma_q)\log K_q-\log q}.
+\]
+The slice bound gives a strict improvement over that raw coefficient even outside this interval, but need not improve the first upper bound where both apply. In the case $q=2$, the critical fraction $\gamma_q$ is $1/2$, rather than the single-coordinate fraction $2/q$. For $q=3$, the critical fraction is $2/3$ and its endpoint has a different behavior, discussed by Tripodo \cite{T}. Neither critical endpoint is treated here. We make no claim of an exact leading coefficient at any fixed positive fraction.
+
+\section{Difference functions and elementary tools}
+\begin{definition}
+A difference profile for Hamming distance is a tuple of vectors $f_i$ selected from
+\[
+ \mathcal F_q=\{0\}\cup\{e_a-e_b:a,b\in[q],\ a\ne b\}\subset\R^q.
+\]
+We regard each vector as a function on $[q]$. Up to a common sign, a distance comparison is the response $\sum_i f_i(z_i)$. A position with $f_i\ne0$ is called active. For adder probes the analogous profiles are $(a_i)\in\{0,1,-1\}^n$, with response $\sum_i a_i z_i$.
+A profile function on an inner query list is the entire vector of its responses indexed by that list. Its compressed alphabet is the set of all distinct such functions, including zero. Where specified, functions are identified modulo an additive constant.
+\end{definition}
+Every profile in these alphabets is realized by a pair of words. The support size of the profile is its number of active positions.
+
+For a real discrete random variable $U$, let $p_*(U)=\max_u\Prob(U=u)$, and use the same notation for finite-dimensional vectors. Independent convolution cannot increase this quantity. In a uniform Hamming probe the response at an active position has probabilities $1/q,1-2/q,1/q$ at $-1,0,1$, respectively. For any two independent such responses, Cauchy--Schwarz bounds the maximum atom of their sum by
+\[
+ D_q=(1-2/q)^2+2/q^2.
+\]
+For $q\ge3$ this is at most $c_q=1-2/q$ (strictly smaller for $q\ge4$); for $q=2$ it equals $1/2$. Consequently any nonzero profile has $p_*\le1-\gamma_q$ under a uniform independent Hamming row. The adder version has $p_*\le1/b$ simply by conditioning on all but one active position.
+
+\begin{lemma}\label{lem:atoms}
+Suppose an atomic law has distinct values each of probability at least $p>0$. The sum of $t$ independent copies has maximal atom
+\[
+ O((pt)^{-1/2})+\exp(-\Omega(pt)),
+\]
+with absolute implied constants. Moreover, if a fixed finite-support integer-vector law has support of affine dimension $d$, the sum of $t$ independent copies has maximal atom $O(t^{-d/2})$.
+\end{lemma}
+\begin{proof}
+For the first assertion extract a fair coin of total mixture weight $2p$ on two different values. The number of fair draws is binomial and, except with probability $\exp(-\Omega(pt))$, is at least $pt$. Conditional on their locations and all residual draws, the largest atom is bounded by the maximum mass of a fair binomial, which is $O((pt)^{-1/2})$.
+
+For the second assertion translate the support by one of its points and express it in a lattice basis of the group generated by its differences. This group is isomorphic to $\Z^d$. The covariance in these coordinates is positive definite, and the characteristic function has modulus one on the dual torus only at the identity, since the support differences generate the lattice. Near that point its modulus is at most $\exp(-c\|u\|^2)$, by the covariance expansion; on the complement of any sufficiently small neighborhood it is uniformly bounded by a constant strictly less than one. Fourier inversion and integration on the torus yield the stated bound. An atom outside the corresponding translated lattice has probability zero. The case $d=0$ is immediate.
+\end{proof}
+
+The entropy lower bound in Theorem~\ref{thm:main} follows from the usual deletion argument. Any sublist of $\lfloor(1-\alpha)m\rfloor+1$ landmarks resolves all words. For a uniform random word $X$, each answer is an integer of variance at most $n$, hence has entropy at most $\frac12\log n+O(1)$. Indeed adding an independent uniform random variable on $[-1/2,1/2]$ leaves entropy equal to the original discrete entropy and adds variance $1/12$; the differential Gaussian entropy bound applies. Subadditivity gives
+\[
+ n\log q\le ((1-\alpha)m+1)(\tfrac12\log n+O(1)).
+\]
+This argument, and its adder analogue with $\log2$, are classical \cite{JP,EMP}.
+
+\section{The Boolean construction on short blocks}
+\begin{lemma}\label{lem:bool}
+For each fixed $q\ge2$, there are lengths $L\to\infty$ and lists of $O(L)$ inner landmarks on $[q]^L$ such that every nonzero profile gives a nonconstant function on the list, and the number $J_L$ of different profile functions satisfies
+\[
+ \log J_L=(1+o(1))L\log q.
+\]
+\end{lemma}
+\begin{proof}
+We first recall the relevant part of the Jiang--Polyanskii construction \cite[Section 2, equations (2)--(7)]{JP}, based on Lindstr\"om's approach. Fix $h\to\infty$, let $M=2^h$, and index rows by $u\subseteq[h]$. In the free integer module on the $q$ alphabet symbols let $w_a=2a-(q-1)$. Its coordinates sum to zero. The Hamming distance matrix on the alphabet is the all-ones matrix minus the identity, so $Dw=-w$. For a subset $j$ of size $s$, take digit positions $\ell=0,\dots,\lfloor\log_q(2^s/\|w\|_1)\rfloor$ when this interval is nonempty. The symbol in position $(j,\ell)$ depends only on the intersection $u\cap j$. Choose its values so that the alternating sum of its symbol-basis vectors over all intersections with $j$ equals $q^\ell w$. This is feasible because the positive and negative parity classes have $2^{s-1}$ slots each, the total positive and negative masses of $q^\ell w$ are equal and no greater than $2^{s-1}$, and unused slots can be filled with the same arbitrary symbol on either side. An empty subset requires no digit for this $w$.
+
+Now retain only positions for which
+\[
+ h/2-h^{2/3}\le |j|\le h/2+h^{2/3}.
+\]
+The number retained is $L=(\frac12+o(1))Mh\log2/\log q$: the sum of $|j|$ over all subsets is $Mh/2$, floors cost $O_q(M)$, and the omitted binomial tails are $o(M)$ while each subset contributes $O_q(h)$ positions.
+
+The ordinary resolving property is preserved by this truncation. For a nonzero comparison take an inclusion-maximal active group $j$. In the alternating sum over the rows $u\subseteq j$, any group not containing $j$ cancels by switching a coordinate of $j$ outside the group; proper supersets are inactive. The remaining sum represents the difference of the two base-$q$ integers with digits given by the symbols in group $j$, multiplied by a common nonzero factor. It is not zero, by uniqueness of the base-$q$ expansion and the arithmetic progression $Dw=-w$. This proves ordinary injectivity. Append the $q$ constant-word rows, one for each symbol. The sum of distances from any word to those rows is $(q-1)L$, so a constant difference function on the augmented list would have to vanish. This contradicts ordinary injectivity whenever the profile is nonzero.
+
+It remains to count the difference functions, which is the new use of this construction. On the original row cube let $g(u)$ be a profile function. Its unnormalized Walsh coefficient at $f\subseteq[h]$ is
+\[
+ W_f(g)=\sum_{u\subseteq[h]}(-1)^{|u\cap f|}g(u).
+\]
+Each of its $L$ constituent position functions takes values in $\{-1,0,1\}$ and depends only on $u\cap j$. Its coefficient vanishes unless $f\subseteq j$, and is divisible by $2^{h-|j|}$ since each intersection repeats that many times. Put $s_{\max}=\max|j|$ among retained groups. All $W_f(g)$ are integer multiples of $2^{h-s_{\max}}$.
+
+If $|f|\ge h/2-h^{2/3}$, the number of retained groups containing $f$ is at most $\sum_{r\le 2h^{2/3}+2}\binom hr=2^{o(h)}$. Each group has $O_q(h)$ positions, each coefficient has magnitude at most $M$, and therefore
+\[
+ |W_f(g)|/2^{h-s_{\max}}\le2^{h/2+o(h)}.
+\]
+For the $o(M)$ frequencies below this band, use the crude bound $L2^{s_{\max}}=2^{O(h)}$. Frequencies above $s_{\max}$ vanish. The Walsh transform is injective, so multiplying the possibilities for these integers bounds the logarithm of the number of functions by
+\[
+ (\tfrac12+o(1))Mh\log2=(1+o(1))L\log q.
+\]
+The $q$ appended coordinates multiply the number by at most $(2L+1)^q=\exp(o(L))$. Conversely, fixing one input word and varying the other gives $q^L$ distinct functions by ordinary injectivity. This proves the claimed equality in exponential order.
+\end{proof}
+In particular the inner list may have repetitions; the distribution of a query is uniform over its indices. Two different response atoms for every nonzero profile each have mass at least the reciprocal of the list length, and the query itself has at least two distinct possible values.
+
+\subsection{Mixed guard and compressed queries}
+Fix $\beta$ with $\alpha/\gamma_q<\beta<1-\alpha$. Let $m\sim\lambda n/\log n$. Divide the coordinates into $N=\lfloor n/L\rfloor$ complete blocks of the length $L$ from Lemma~\ref{lem:bool}, with a remainder of length $r<L$. Choose this length tending to infinity so slowly that $L\le\log\log n$. For the main $m-\lfloor\beta m\rfloor$ queries, sample a uniform inner index independently in each block and use independent uniform coordinates on the remainder. For the $\lfloor\beta m\rfloor$ guards, use uniform full Hamming rows. All queries are independent.
+
+Call a profile sparse when fewer than $N/(\log n)^2$ of its complete blocks are active, and dense otherwise. A sparse profile has at most $n/(\log n)^2+L$ active coordinates. The number of such raw profiles is bounded by
+\begin{equation}\label{eq:sparse}
+ \sum_{j\le n/(\log n)^2+L}\binom nj(K_q-1)^j
+ =\exp(O_q(n\log\log n/(\log n)^2))=\exp(o(m)).
+\end{equation}
+For each fixed nonzero sparse profile the guards distinguish with probability at least $\gamma_q$ independently. Since $\beta\gamma_q>\alpha$, Hoeffding's inequality gives failure probability $\exp(-\Omega(m))$ even from the guards alone. Equation~\eqref{eq:sparse} permits a union bound.
+
+A dense profile has at least
+\[
+ t\ge N/(J_L(\log n)^2)
+\]
+blocks of one common nonzero inner profile function. Here $J_L=(\log n)^{O_q(1)}$, the list length is $O(L)$, and each of two distinct atoms has probability at least the reciprocal of that length. Lemma~\ref{lem:atoms} and independent convolution thus bound the maximum atom in one main row by $n^{-1/2+o(1)}$, uniformly in the dense profile. The number of compressed profiles is at most $J_L^N K_q^r=\exp(n\log q+o(n))$. If fewer than $\alpha m$ main rows distinguish, there are at least $(1-\beta-\alpha)m-O(1)$ ties among them. For any designated subset of this size the tie probabilities multiply; taking a union bound over the compressed profiles and at most $2^m$ row subsets yields an upper bound
+\[
+ \exp\big(n[\log q-\lambda(1-\beta-\alpha)/2]+o(n)\big).
+\]
+It tends to zero if $\lambda>2\log q/(1-\beta-\alpha)$.
+
+Finally, two main rows agree with probability at most $(1-1/O(L))^N=\exp(-\Omega(n/L^2))$, since in every block the list includes at least two distinct rows. Two independent rows with at least one guard agree with probability $q^{-n}$. A union bound over $O(m^2)$ pairs guarantees distinctness simultaneously. Let $n$ tend to infinity at the fixed strict choices of $\beta$ and $\lambda$, then let $\lambda$ decrease to its bound and $\beta$ decrease to $\alpha/\gamma_q$. This proves the first assertion of Theorem~\ref{thm:main}.
+
+\section{Fixed slices: a second compression mechanism}
+\subsection{Categorical slices for $q\ge3$}
+For $q\ge4$ define $h=(1,1,-1,-1,0,\dots,0)$ and for $q=3$ define $h=(1,1,-2)$. The entries of equal $h$ value form categories. For $L$ divisible by $q$, select an inner query uniformly among words of length $L$ whose category counts are each $L$ times the corresponding category size divided by $q$. Thus each coordinate is uniform on the alphabet and
+\begin{equation}\label{eq:slice}
+ \sum_{i=1}^L h(z_i)=0.
+\end{equation}
+The distribution can be generated by allocating the fixed multiset of categories uniformly to positions, then selecting independently and uniformly a symbol in each allocated category.
+
+\begin{lemma}\label{lem:cat}
+For $q\ge4$, all sufficiently large multiples $L$ of $q$ admit a constant $\eta>0$ such that every profile with at least two active positions on this slice has maximal atom at most $c_q-\eta$, where $c_q=1-2/q$. Profiles with one active position have maximal atom exactly $c_q$. For $q=3$ and fixed $\alpha<2/3$, all sufficiently large multiples $L$ have a uniform maximal atom strictly below $1-\alpha$ for every nonzero profile.
+\end{lemma}
+\begin{proof}
+Every nonzero member of $\mathcal F_q$ varies on at least one category of size at least two. If its two nonzero values are in the same category this is immediate; otherwise at least one is in a category of size at least two, since there is at most one singleton category. For a profile with $k$ active positions, some nonzero type repeats at least $k/(q(q-1))$ times. Denote the repetition count by $t$. The number $Y$ among these positions allocated to one category on which that type varies has hypergeometric law, mean at least $2t/q$ and variance at most $t$. Chebyshev's inequality gives probability $O_q(1/t)$ of $Y$ being less than half its mean. Conditional on the assignments, the sum of the $Y$ contributions has a nonconstant independent finite law with two atoms of mass at least $1/q$; Lemma~\ref{lem:atoms} and convolution then give $O_q(k^{-1/2})$ for the unconditional maximal atom, uniformly in $L$ and the profile.
+
+For bounded $k$, the allocated categories on its active positions differ in total variation from independent categories by at most $k(k-1)/(2L)$: couple sampling with and without replacement from the multiset. The symbol draws then preserve this bound, so the response converges uniformly to the ordinary independent response. For $q\ge4$, this has maximal atom at most $D_q<c_q$ if $k\ge2$. Choose a fixed cutoff for $k$ large enough that the uniform $O_q(k^{-1/2})$ bound is below $(D_q+c_q)/2$, then take $L$ large for all the finitely many smaller values of $k\ge2$. The claimed gap follows, and a single coordinate has exactly uniform marginal. For $q=3$, use $D_q=c_q=1/3<1-\alpha$ in the same argument.
+\end{proof}
+
+We next show that the deliberate relation \eqref{eq:slice} reduces the alphabet even though no nonzero valid profile becomes constant. For $q\ge4$, choose $a$ from the positive category and $b$ from the negative category, and let $a',b'$ denote the other symbols of these two categories. Then
+\[
+ (e_a-e_b)-(e_{b'}-e_{a'})=h .
+\]
+There are four choices for this ordered pair. Making one at every position gives $4^L$ disjoint pairs of full profiles with identical functions on the slice: one member uses only positive-to-negative differences and the other only negative-to-positive differences, with a bijection between the two sets. Thus $J\le K_q^L-4^L$. For $q=3$, let $a,b$ be the two distinct symbols in the double category and $c$ the singleton. The differences $e_a-e_c$ and $e_c-e_b$ differ by $h$. The two choices of $(a,b)$ at each position give $2^L$ disjoint pairs and $J\le7^L-2^L$. Nonconstancy of each nonzero function follows from Lemma~\ref{lem:cat}; the relation merges different profiles, not an actual comparison with the zero profile.
+
+\subsection{Weighted slices for binary landmarks and adder probes}
+\begin{lemma}\label{lem:weighted}
+Let $L$ be a multiple of four. Set $c_i=1$ on the first half of the positions and $c_i=2$ on the second half. Let $V_i$ be independent, either uniform signs $\{-1,1\}$ or uniformly distributed on $\{0,\dots,b-1\}-(b-1)/2$. Condition on
+\[
+ H=\sum_i c_i V_i=0.
+\]
+For every fixed $\alpha<1/2$ in the sign case, or $\alpha<1-1/b$ in the adder case, sufficiently large $L$ yields
+\[
+ \max_u\Prob\left(\sum_i a_i V_i=u\mid H=0\right)<1-\alpha
+\]
+uniformly over all nonzero $(a_i)\in\{-1,0,1\}^L$.
+\end{lemma}
+\begin{proof}
+The conditioning event is attainable by pairing complementary symbols separately within each half. Write $\phi$ for the characteristic function of the centered base variable, whose lattice span is $d=2$ for the signs and $d=1$ for the adder. On the interval $[-\pi/d,\pi/d]$ its modulus is less than one away from zero, and near zero $\phi(t)=1-\sigma^2t^2/2+O(t^4)$ with positive variance $\sigma^2$. The characteristic function of $H$ is $\phi(t)^{L/2}\phi(2t)^{L/2}$. Fourier inversion at the compatible target zero shows
+\[
+ \Prob(H=0)\sim \frac{d}{\sqrt{2\pi(5/2)L\sigma^2}} .
+\]
+Indeed the first factor alone gives exponential decay outside a neighborhood of zero, and the scaled integral near zero converges to the corresponding Gaussian integral, with the quadratic bound providing domination. The same calculation holds uniformly after deleting boundedly many coordinates and changing the target by a bounded compatible shift: the variance changes by $O(1)$ and the phase tends to one at scale $L^{-1/2}$. Compatibility follows since the removed coordinates are assigned values from their own lattice cosets. The ratio of the residual probability to $\Prob(H=0)$ tends to one. Hence, for a bounded number of active positions, the marginal law under the conditioning converges uniformly to independent base variables.
+
+For an arbitrary number $k>0$ of active positions, classify the indices by the six possible directions $(c_i,a_i)$. The largest class has size at least $L/6$. If its second coordinate is zero, all active directions are nonparallel to it and some class has size at least $k/6$. If its second coordinate is nonzero, every direction of the other $c_i$ value is nonparallel: the slopes $0,\pm1$ and $0,\pm1/2$ have only zero in common. Hence there exists a nonparallel class of size at least $L/6\ge k/6$. Conditional on all other coordinates, the two class sums independently determine at most one pair of scalar values for a prescribed value of $(H,\sum_i a_iV_i)$. By Lemma~\ref{lem:atoms} each sum of $s$ base variables has maximal atom $O_b(s^{-1/2})$. The joint maximal atom is therefore $O_b((Lk)^{-1/2})$. Dividing by the lower bound on $\Prob(H=0)$ yields $O_b(k^{-1/2})$ for the conditional maximal atom. For bounded $k$, the independent limiting sum has maximal atom at most $1/2$ or $1/b$, respectively, by conditioning on all but one active symbol. The same cutoff argument as before proves a uniform strict gap.
+\end{proof}
+In the binary Hamming model, signs encode the two landmarks and the difference function is $\sum_i a_iV_i$. In the adder model actual probe coefficients are $z_i=V_i+(b-1)/2$; subtracting the value at any fixed query in the slice gives a representative of the difference function modulo additive constants. The maximal atom and nonconstancy are unaffected by this centering. Across many blocks the discarded offsets sum to an integer of magnitude at most $n(b-1)$, not an independent extra label needed per block.
+
+For compression choose $a,g\in\{-1,0,1\}^L$ with $a_i-g_i=c_i$. On the first half there are two choices, $(1,0)$ and $(0,-1)$; on the second half the only choice is $(1,-1)$. The resulting $2^{L/2}$ pairs of profiles are disjoint, since one member has all positive second-half entries and the other all negative ones. Their functions on the sign slice coincide; on the adder slice they differ only by a constant. Thus $J\le3^L-2^{L/2}$ in both cases. Lemma~\ref{lem:weighted} ensures that the zero profile is the only constant one.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.94\textwidth]{figure-1.png}
+ \caption{Two approaches to compression. In the Boolean construction the block response function is described by divisibility and support of its Walsh coefficients; the sparse comparisons are assigned to guard rows. In the slice construction a prescribed relation $h$ (or the weighted vector $c$) identifies two different profiles but never identifies a nonzero valid profile with zero. The full response is assembled from independently queried blocks.}
+ \label{fig:scheme}
+\end{figure}
+
+\section{Assembly with a fixed slice}
+Fix a slice and $L,J$ furnished by the preceding lemmas for a fixed $\alpha<\gamma_q$, or in the adder case $\alpha<1-1/b$. There is a uniform strict upper bound $p<1-\alpha$ on the maximal atom of every nonzero inner profile. Split the $n$ coordinates into $N=\lfloor n/L\rfloor$ complete blocks and a remainder $r<L$. Sample each query independently by taking independent uniform slice words in each complete block and uniform independent symbols on the remainder. Every complete block with an active position has maximal atom at most $p$, and a comparison supported only on the remainder has the strict independent bound of Section~2. Convolution shows that every nonzero full profile has a fixed gap below $1-\alpha$.
+
+The sparse profiles, defined as in the previous section, are counted by \eqref{eq:sparse} (using $K=3$ for adder probes). Hoeffding's inequality and the strict gap imply simultaneous separation for these profiles with probability tending to one for $m\sim\lambda n/\log n$. A dense profile has at least $t=N/(J(\log n)^2)$ blocks sharing one nonconstant function (modulo constants for adder probes). Since the slice and $L$ are fixed, Lemma~\ref{lem:atoms} yields $p_*\le n^{-1/2+o(1)}$ for the response in a full row, uniformly in the dense profile. There are at most $J^NK^r$ compressed profiles, multiplied at most by $2n(b-1)+1$ in the adder case to account for the summed offsets. The logarithm of the count is $n\log J/L+O(\log n)$.
+
+Failure means at least $(1-\alpha)m$ ties (integer rounding is harmless). A union bound over all relevant row subsets and compressed profiles is at most
+\[
+ \exp\big(n[\log J/L-\lambda(1-\alpha)/2]+o(n)\big),
+\]
+which tends to zero if $\lambda>2\log J/(L(1-\alpha))$. Since the inner row law is not a point mass, the probability of equality of two sampled rows is at most $\theta^N$ for some $\theta<1$. Distinctness follows from a union bound over all pairs. Taking the infimum over admissible $\lambda$ proves the subcritical bounds in Theorem~\ref{thm:main}.
+
+For error correction in the adder model fix $\tau<(b-1)/(2b)$ and choose $\alpha_0$ strictly between $2\tau$ and $1-1/b$. Use one fixed $L$ with the strict local bound for $\alpha_0$. For any $\alpha\in(2\tau,\alpha_0)$ the preceding argument ensures minimum output Hamming distance at least $\alpha m>2\lfloor\tau m\rfloor$. After taking $n\to\infty$ let $\alpha\downarrow2\tau$ at the same $L,J$. This yields precisely the adder coefficient claimed, without an assertion of efficient decoding.
+
+\section{The critical fraction for $q\ge4$}
+The local gap in Lemma~\ref{lem:cat} is strict for multiple active positions but not for a single active position. For $\alpha=2/q$, independent sampling would therefore introduce fluctuations at the single-position threshold. We remove them by batches with exact balance, while bounding their other fluctuations using the vector version of Lemma~\ref{lem:atoms}. Fix the categorical slice, with $L,J$ as before, and denote its uniform query law by $\nu$. Let $B$ be an arbitrary fixed multiple of its support size and of $q$. Use $m=BT$ rows in $T$ independent batches. In each batch, assign independently in each block a uniform random permutation of the multiset containing every slice query equally often. For each remainder coordinate independently use a balanced multiset permutation of the alphabet. Complete blocks, remainder columns and batches are independent.
+
+Each single-coordinate comparison ties on exactly $c_q B$ rows of every batch, where $c_q=1-2/q$. In contrast any comparison with two or more active positions has, in a specified row, maximal atom at most $c_q-\eta'$ for a fixed $\eta'>0$: if a block has at least two active entries use Lemma~\ref{lem:cat}; otherwise use two independent single-slot differences in distinct blocks or remainder columns, with strict gap $D_q<c_q$. The number of ties of such a comparison per batch is bounded by $B$ and has expectation at most $B(c_q-\eta')$. Applying Hoeffding's inequality to the independent batch fractions gives failure probability $\exp(-\Omega_B(m))$. Together with \eqref{eq:sparse} this handles every sparse profile; the single active position profiles are already exactly balanced.
+
+For dense profiles, there are at least $t=N/(J(\log n)^2)$ complete blocks with the same nonconstant profile function. Within a batch, the block contribution is a uniformly random permutation of a fixed nonconstant integer vector of length $B$. The affine hull of its permutations is the sum-constant hyperplane: for any indices $i,j$ one can place different values there and swap them, obtaining a vector proportional to $e_i-e_j$ among the support differences. Projecting on any $s$ specified row coordinates thus gives affine dimension $\min(s,B-1)$. By the vector atom bound, summing $t$ independent such contributions has maximal atom $O(t^{-\min(s,B-1)/2})$ for this projection. The constant may be chosen uniformly because $B,L,J$ are fixed and there are only finitely many projection choices and block laws. Other independent terms only decrease maximal atoms.
+
+Suppose a designated set of tied rows has $s_j$ positions in batch $j$. Independence of batches gives the probability bound
+\[
+ \exp(O_B(m))t^{-\frac12\sum_j\min(s_j,B-1)} .
+\]
+Since $\min(s,B-1)\ge(1-1/B)s$ for $0\le s\le B$, a designated set of at least $c_qm$ ties has rank sum at least $(1-1/B)c_q m$. Using $t=n^{1-o(1)}$, $m\sim\lambda n/\log n$ rounded to a multiple of $B$, the union over profiles and row subsets is at most
+\[
+ \exp\big(n[\log J/L-\lambda c_q(1-1/B)/2]+o(n)\big).
+\]
+It tends to zero for $\lambda>2\log J/(Lc_q(1-1/B))$.
+
+Distinctness also survives balance. For two rows in the same batch their probability of agreement in one block is $(B\sum_v\nu(v)^2-1)/(B-1)<1$, by sampling without replacement from the multiset. Across batches it is $\sum_v\nu(v)^2<1$. Independence of blocks gives the exponential decay necessary to union bound over row pairs. Taking $n\to\infty$ for each fixed allowed $B$, then letting $B$ grow, proves the critical endpoint with coefficient $2\log J/(Lc_q)$. In particular no joint growing-$B$ limit is needed.
+
+\section{An exact four-symbol illustration}
+For $q=4,L=6$ the slice consists of $20\cdot2^6=1280$ words with exactly three symbols in each category. Independent exchanges of the two symbols within a category at each coordinate, and permutations of coordinates, reduce arbitrary profiles to five types: zero, internal positive, internal negative, positive-to-negative and negative-to-positive. Representatives are
+\[
+ (0,0,0,0),\quad (1,-1,0,0),\quad (0,0,1,-1),\quad
+ (1,0,-1,0),\quad (-1,0,1,0).
+\]
+All $\binom{10}{4}=210$ compositions of six into five types can be checked by integer histograms over the slice. Table~\ref{tab:atoms} reports the greatest histogram count for each number $k$ of active coordinates; the short accompanying Python certificate reproduces the counts directly. The largest multiple-active fraction is $588/1280=147/320<1/2$. At $L=4$, the same calculation does not yield the strict gap. We include that check as a contrast.
+\begin{table}[ht]
+ \centering
+ \begin{tabular}{c|rrrrrrr}
+ \hline
+ $L$ & $k=0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\
+ \hline
+ 4 & 96 &48&48&36&54&--&--\\
+ 6 &1280&640&576&448&432&400&588\\
+ \hline
+ \end{tabular}
+ \caption{Exact maximal atom numerators for the two balanced four-symbol slices. Denominators are the entries in column $k=0$.}
+ \label{tab:atoms}
+\end{table}
+
+The compressed count in this case is exactly $J=13^6-4^6=4\,822\,713$. To see that there are no other identifications, suppose two profiles $f,g$ have equal slice functions. Since either category may occur at each position, independent changes of its symbol imply that $f_i-g_i$ is constant within each category. Its uniform mean is zero, so it equals $\lambda_i h$ for an integer $\lambda_i$. Exchanging the categories assigned to any two positions shows $\lambda_i=\lambda_j$. The common value must belong to $\{-1,0,1\}$ because $\|f_i-g_i\|_1\le4=\|h\|_1$. Nonzero values saturate this inequality and give exactly the complementary cross-category pairs previously counted. No class can have three members because the difference $2h$ is impossible. The critical coefficient is therefore at most
+\[
+ \frac{4\log(4\,822\,713)}6 < 4\log13.
+\]
+The numerical gain here is small, approximately $0.000566$; its purpose is to illustrate a strict finite-alphabet compression within the general result.
+
+\section{Limits of direct Boolean robustification}
+The two methods above do not determine the sharp coefficient. We explain why direct extensions of the ordinary construction can fail.
+\begin{proposition}\label{prop:subcube}
+Suppose a Boolean construction contains the full Jiang--Polyanskii position groups associated with all subsets of a Boolean coordinate set of size $d$. For large $d$, under any reweighted list of rows obeying the intersection rule of Section~3, its robust fraction satisfies $\alpha=O_q(\log d/d)$ as $d\to\infty$.
+\end{proposition}
+\begin{proof}
+Restrict input comparisons to these local positions. Their number is
+\[
+ L_d=2^{d-1}d\log2/\log q+O_q(2^d).
+\]
+The restriction of any extended row to these positions depends only on its intersection with the coordinate set. Hence there are at most $2^d$ distinct local rows, with arbitrary positive probability weights summing to one. The largest $\lfloor(1-\alpha)2^d\rfloor+1$ weights have total mass greater than $1-\alpha$, or the entire support if smaller. They must resolve all $q^{L_d}$ local words, since a pair agreeing on them cannot be distinguished on $\alpha$ mass. Entropy of each answer for uniformly random independent local input is at most $\frac12\log L_d+O_q(1)$. Thus
+\[
+ L_d\log q\le ((1-\alpha)2^d+1)(\tfrac12\log L_d+O_q(1)).
+\]
+Using $\log L_d=d\log2+\log d+O_q(1)$ gives the assertion.
+
+The obstruction persists if $o(L_d/\log L_d)$ arbitrary extra probes are added, with arbitrary weights, and total weight is normalized to one. From the old row support retain the largest $\lfloor(1-\alpha)2^d\rfloor+1$ old weights (or all); the excluded old mass is strictly less than $\alpha$ unless no old rows are excluded, when it is zero. Retain all extra probes as well. The combined responses must resolve the local inputs. For the uniform local input, the unconditional entropy of the extra responses is at most $o(L_d)$ since each answer is an integer in $[0,L_d]$ up to an input-independent offset. Subadditivity with the unconditional entropy bounds for the old answers therefore gives the same inequality with an additional $o(L_d)$ term on the right, ruling out fixed positive $\alpha$. This uses no conditional variance assertion for inputs in a fiber of the extra responses.
+\end{proof}
+
+There is also a classical Fourier obstruction to a simple real linear outer code.
+\begin{proposition}
+Let $M=2^d$ and $W\subset\R^{\mathbb F_2^d}$ be a translation-invariant real linear subspace of dimension at least $\rho M$, where $\rho>0$ is fixed. Then $W$ contains a nonzero vector of Hamming support size $O_\rho(M/\log M)$.
+\end{proposition}
+\begin{proof}
+Averaging translations with character signs projects onto individual real Walsh characters, so $W$ is the span of those indexed by a frequency set $A$ of size at least $\rho M$. The standard repeated Cauchy--Schwarz cube-counting inequality gives at least $\rho^{2^s}M^{s+1}$ ordered $s$-dimensional cubes in $A$, including degenerate ones. This inequality follows iteratively by writing the normalized cube count of dimension $s+1$ as an average of squares of the normalized densities of translates of the $s$-fold intersection and applying Jensen at each step. The number with dependent direction lists is at most $(2^s-1)M^s$: for each nonzero binary dependence choose all but one of the directions arbitrarily and recover the last one, then choose the starting point. For $\rho<1$ choose $2^s$ a sufficiently small fixed multiple of $\log M/|\log\rho|$, rounded down to a power of two, to have $\rho^{2^s}M>2^s-1$ for large $M$. A nondegenerate frequency cube $a+V$ is then present. The sum of its characters equals $2^s\chi_a$ on the annihilator of $V$ and vanishes elsewhere. Its support has size $M/2^s$. For $\rho=1$ the whole space is available. The finitely many small values of $M$ can be absorbed in the implied constant.
+\end{proof}
+The last argument is a standard cube-counting/uncertainty observation; its application explains why a positive-rate real linear translation-invariant outer space cannot itself enforce fixed relative distance. It does not show that the actual nonlinear set of valid additive differences contains such a sparse vector. Proposition~\ref{prop:subcube} likewise only addresses the specified saturated groups, not alternate Boolean constructions.
+
+\section{Conclusion}
+The two compression mechanisms address different issues. The Boolean blocks compress the exponent to $\log q$ but need a positive guard fraction for sparse profiles. Fixed slices keep all nonzero local profiles uniformly anti-concentrated while reducing the difference alphabet by deliberate identifications. Their strict endpoint extension uses the exact single-slot balance and affine rank of permutation sums. It remains open whether the entropy lower coefficient can be achieved at a fixed positive robustness fraction. A construction achieving a near-minimal difference alphabet together with a uniform strict local gap would remove the guard cost in the first method. None of the present results provides a polynomial-time constructor or decoder.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{B} N.~H. Bshouty, On the coin weighing problem with the presence of noise, in \emph{Approximation, Randomization, and Combinatorial Optimization}, LNCS 7408, Springer, 2012, pp.~471--482. \href{https://doi.org/10.1007/978-3-642-32512-0_40}{DOI}.
+\bibitem{BM} N.~H. Bshouty and H.~Mazzawi, Algorithms for the coin weighing problems with the presence of noise, ECCC Report TR11-124, 2011. \href{https://eccc.weizmann.ac.il/report/2011/124/download/}{Report}.
+\bibitem{CM} D.~G. Cantor and W.~H. Mills, Determination of a subset from certain combinatorial properties, \emph{Canadian J.~Math.} 18 (1966), 42--48.
+\bibitem{EMP} G.~Erdo\u{g}an, G.~Maringer and N.~Polyanskii, Signature codes for a noisy adder multiple access channel, \href{https://arxiv.org/abs/2206.10735v3}{arXiv:2206.10735v3}, 25 December 2026.
+\bibitem{ER} P.~Erd\H{o}s and A.~R\'enyi, On two problems of information theory, \emph{Publ. Math. Inst. Hungar. Acad. Sci.} 8 (1963), 229--243.
+\bibitem{FGHM} L.~Fan, Y.~Gu, M.~Hachimori and Y.~Miao, Signature codes for weighted binary adder channel and multimedia fingerprinting, \emph{IEEE Trans. Inform. Theory} 67 (2021), 200--216. \href{https://doi.org/10.1109/TIT.2020.3033445}{DOI}.
+\bibitem{JP} Z.~Jiang and N.~Polyanskii, On the metric dimension of Cartesian powers of a graph, \emph{J. Combin. Theory Ser. A} 165 (2019), 1--14. \href{https://doi.org/10.1016/j.jcta.2019.01.002}{DOI}.
+\bibitem{L} B.~Lindstr\"om, On a combinatory detection problem I, \emph{Canadian Math. Bull.} 8 (1965), 477--490. \href{https://doi.org/10.4153/CMB-1965-034-2}{DOI}.
+\bibitem{LW} Y.-H.~Li and I.-H.~Wang, Non-adaptive combinatorial quantitative group testing with adversarially perturbed measurements, \href{https://arxiv.org/abs/2101.12653}{arXiv:2101.12653}.
+\bibitem{T} J.~Tripodo, Linear-size two-thirds resolving sets in ternary Hamming graphs, Hexagon preprint \href{https://hexagonmath.org/pdf/2612.04080v1}{2612.04080v1}, 18 December 2026.
+\end{thebibliography}
+\end{document}

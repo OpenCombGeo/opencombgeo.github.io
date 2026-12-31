@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2026-12-31"><title>First selection for axis-parallel boxes: three-dimensional bounds and exponential rates</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/axis-parallel-box-first-selection-depth/">Result overview</a><a href="../../preprints/axis-parallel-box-first-selection-depth.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">First selection for axis-parallel boxes: three-dimensional bounds and exponential rates</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">31 December 2026</p><div class="abstract"><p class="abstract-title">Abstract</p><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_d(N)</annotation></semantics></math>
+be the smallest possible maximum number of axis-parallel boxes spanned
+by pairs of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+points in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>
+that contain a common point. We show that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>277</mn><mn>8000</mn></mfrac><mo>≤</mo><munder><mo>lim</mo><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><msub><mi>W</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>N</mi><mn>2</mn></msup></mfrac><mo>≤</mo><mfrac><mn>13179</mn><mn>371332</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{277}{8000}\leq\lim_{N\to\infty}\frac{W_3(N)}{N^2}
+ \leq\frac{13179}{371332}.</annotation></semantics></math> The lower
+bound follows from a sign-moment inequality at different coordinate
+thresholds. The upper bound is obtained from a distribution with
+correlated magnitudes and even-parity signs. In every dimension the
+normalized finite limit exists and equals half the corresponding
+population minimax depth. Its exponential rate also exists and lies
+between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>13179</mn><mi>/</mi><mn>185666</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">(13179/185666)^{1/3}</annotation></semantics></math>.
+These results improve the explicit dimension-dependent first-selection
+bounds of Ashok, Govindarajan and Rajgopal. The exact minimax constants
+remain unknown.</p>
+</div></header><div class="article-reader-body reading-body"><p><strong>Keywords:</strong> selection lemma, box depth, orthants,
+geometric medians.</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>For two points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">x,y\in\mathbb R^d</annotation></semantics></math>,
+denote by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>□</mo></msub><annotation encoding="application/x-tex">[x,y]_\Box</annotation></semantics></math>
+the closed axis-parallel box having them as opposite corners. Given a
+finite point set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo><mo>⊂</mo><mi>P</mi><mo>:</mo><mi>x</mi><mo>≠</mo><mi>y</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>q</mi><mo>∈</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>□</mo></msub><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D(P,q)=|\{\{x,y\}\subset P:x\ne y,\ q\in[x,y]_\Box\}|.</annotation></semantics></math>
+We consider the weak first selection problem, in which the query
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+need not belong to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>;
+in the strong version it must. Throughout we take sets in coordinate
+general position, meaning that all coordinates in each coordinate
+direction are distinct, and define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>min</mo><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>P</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>N</mi></mrow></munder><munder><mo>max</mo><mrow><mi>q</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow></munder><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">W_d(N)=\min_{|P|=N}\max_{q\in\mathbb R^d} D(P,q).</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math>
+the count is zero. Additional general-position conditions consisting of
+avoidance of finitely many polynomial degeneracies can be enforced by
+perturbing the points while preserving each coordinate order, and
+therefore do not change this problem.</p>
+<p>The box median and its depth were studied by Gil, Steiger and
+Wigderson [<a href="#ref-GSW">1</a>]; their box median is restricted to
+the input set. Chazelle et al. [<a href="#ref-CEGHSS">2</a>] proved a
+second selection lemma for arbitrary subfamilies of boxes spanned by
+point pairs. In particular their Theorem 2.2(i), with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+selected boxes, gives a lower bound of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>d</mi></msub><mi>′</mi><msup><mi>N</mi><mn>2</mn></msup><msup><mo>log</mo><mrow><mn>2</mn><mi>d</mi><mo>−</mo><mn>2</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>N</mi><mn>2</mn></msup><mi>/</mi><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m^2/(c_d' N^2 \log^{2d-2}(N^2/m))</annotation></semantics></math>,
+with an explicit dimension-dependent constant. Applied to all spanned
+boxes, this gives an earlier dimension-dependent lower estimate for
+first selection. We make no claim of priority for an exponential lower
+bound in the dimension. Smorodinsky and Sharir [<a href="#ref-SS">3</a>]
+further studied second selection for rectangles and other ranges. Our
+results are not second selection lemmas.</p>
+<p>Rajgopal et al. [<a href="#ref-RAGKM">4</a>] and Ashok, Govindarajan
+and Rajgopal [<a href="#ref-AGR">5</a>] established the planar weak
+first selection constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math>
+in the normalization
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">W_2(N)/N^2</annotation></semantics></math>.
+The latter authors gave dimension-dependent bounds for boxes in their
+Theorems 8 and 9:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mi>d</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>≤</mo><munder><mo>liminf</mo><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>W</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>limsup</mo><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>W</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup><mo>≤</mo><msup><mn>2</mn><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">2^{-(2^d-1)}\leq \liminf_{N\to\infty}W_d(N)/N^2,\qquad
+ \limsup_{N\to\infty}W_d(N)/N^2\leq2^{-(d+1)}.</annotation></semantics></math>
+Their conclusion explicitly raises the gap between these bounds. The
+recursive proof of Theorem 8 in [<a href="#ref-AGR">5</a>] squares the
+previous fraction and divides by two, giving the nested exponent above
+and the value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>128</mn></mrow><annotation encoding="application/x-tex">1/128</annotation></semantics></math>
+in dimension three. We improve the bounds with a direct retained-pair
+argument and a correlated probability model. The ordered population
+probability of belonging to a box formed by two independent observations
+has also appeared as rectangular depth in statistics [<a href="#ref-RD">6</a>]; neither this depth functional nor the
+opposite-orthant enumeration is new. Ashur and Har-Peled [<a href="#ref-AHP">7</a>] considered a related planar depth for empty
+induced rectangles.</p>
+<p>For a probability law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>
+with atomless one-coordinate marginals, define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">{</mo><mi>q</mi><mo>∈</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>□</mo></msub><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mi>d</mi></msub><mo>=</mo><munder><mo>inf</mo><mi>μ</mi></munder><munder><mo>sup</mo><mrow><mi>q</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow></munder><msub><mi>H</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">H_\mu(q)=\mathbb P\{q\in[X,Y]_\Box\},\qquad
+ c_d=\inf_{\mu}\sup_{q\in\mathbb R^d}H_\mu(q),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X,Y</annotation></semantics></math>
+are independent with law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>.
+The probability counts an ordered pair, unlike
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Atomlessness makes closed and open inequalities equivalent at each fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+We will not need to assume that a minimizing law is given.</p>
+<span id="main-theorem-anchor"></span><div id="main" class="theorem">
+<p><strong>Theorem 1</strong>. <em>For every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d\geq1</annotation></semantics></math>,
+the limit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>W</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2W_d(N)/N^2</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">N\to\infty</annotation></semantics></math>
+exists and equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>d</mi></msub><annotation encoding="application/x-tex">c_d</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\geq2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mrow><mn>1</mn><mo>−</mo><mi>d</mi></mrow></msup><mo>≤</mo><msub><mi>c</mi><mi>d</mi></msub><mo>≤</mo><msup><mi>Q</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>d</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></msup><msup><mn>2</mn><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>3</mn></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>Q</mi><mo>=</mo><mfrac><mn>13179</mn><mn>185666</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">4^{1-d}\leq c_d\leq Q^{\lfloor d/3\rfloor}2^{-(d\bmod3)},
+ \qquad Q=\frac{13179}{185666}.</annotation></semantics></math> In
+dimension three the stronger lower estimate
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>277</mn><mn>4000</mn></mfrac><mo>≤</mo><msub><mi>c</mi><mn>3</mn></msub><mo>≤</mo><mfrac><mn>13179</mn><mn>185666</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{277}{4000}\leq c_3\leq\frac{13179}{185666}</annotation></semantics></math>
+holds. Moreover the limit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msub><mo>lim</mo><mrow><mi>d</mi><mo>→</mo><mi>∞</mi></mrow></msub><msubsup><mi>c</mi><mi>d</mi><mrow><mn>1</mn><mi>/</mi><mi>d</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\lambda=\lim_{d\to\infty}c_d^{1/d}</annotation></semantics></math>
+exists and satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>≤</mo><mi>λ</mi><mo>≤</mo><msup><mi>Q</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo>&lt;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac14\leq\lambda\leq Q^{1/3}&lt;\frac12.</annotation></semantics></math></em></p>
+</div>
+<p>In dimension three the unordered constants are approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.034625</mn><annotation encoding="application/x-tex">0.034625</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.03549115</mn><annotation encoding="application/x-tex">0.03549115</annotation></semantics></math>,
+respectively. The maximum depth of our particular upper-bound law is
+computed exactly, rather than only estimated, but this does not
+establish that the law minimizes maximum depth. The following sections
+give the finite-population equivalence, the lower bounds, and the
+construction.</p>
+<h2 id="finite-and-population-depths">2. Finite and population depths</h2>
+<div id="bridge" class="lemma">
+<p><strong>Lemma 2</strong>. <em>For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>W</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup><mo>=</mo><msub><mi>c</mi><mi>d</mi></msub><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2W_d(N)/N^2=c_d+o(1)</annotation></semantics></math>.
+The infimum defining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>d</mi></msub><annotation encoding="application/x-tex">c_d</annotation></semantics></math>
+may equivalently be taken over laws with uniform marginals on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For a fixed atomless-marginal law, the empirical
+probabilities of all coordinate orthants converge uniformly to the
+population probabilities almost surely. Indeed, for each integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+use marginal quantile thresholds of masses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">j/M</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">1\leq j&lt;M</annotation></semantics></math>,
+and the two infinite endpoints. Each orthant is bracketed by grid
+orthants differing in probability by at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">d/M</annotation></semantics></math>;
+convergence at the finite grid follows from the strong law of large
+numbers. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">M\to\infty</annotation></semantics></math>
+through the integers. An iid sample has distinct coordinates in each
+direction almost surely. Away from the sample coordinate values, the
+ordered empirical fraction of boxes containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>σ</mi></msub><msub><mi>p</mi><mi>N</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>p</mi><mi>N</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_\sigma p_N(\sigma)p_N(-\sigma)</annotation></semantics></math>,
+where the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>N</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_N(\sigma)</annotation></semantics></math>
+are empirical orthant masses about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+The population probability has the same formula. If a query lies on
+sample coordinates, moving it to a sufficiently close generic query can
+change incidences only for pairs involving at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+sample points, a cost at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">2d/N</annotation></semantics></math>
+in ordered normalization. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>limsup</mo><mn>2</mn><msub><mi>W</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup><mo>≤</mo><mo>sup</mo><msub><mi>H</mi><mi>μ</mi></msub></mrow><annotation encoding="application/x-tex">\limsup 2W_d(N)/N^2\leq\sup H_\mu</annotation></semantics></math>
+for every such law.</p>
+<p>Conversely, for a finite coordinate-general-position set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+choose a point uniformly and jitter it uniformly in a small cube
+centered at it, so that the coordinate intervals of distinct points are
+disjoint in each dimension. For a fixed query
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
+at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+labels have an interval containing a coordinate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+Outside these labels all comparisons with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+agree with comparisons of the original points with a generic query in
+the corresponding coordinate gaps. Two equal labels outside this
+exceptional set cannot contribute a hit. Therefore the maximum
+population depth of the jittered law is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>max</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>d</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">2\max D(P,q)/N^2+2d/N</annotation></semantics></math>.
+This proves the reverse inequality.</p>
+<p>Finally the coordinatewise continuous distribution functions,
+followed by affine rescaling, give uniform marginals. Each interior
+quantile is attained; a flat interval in a distribution function has
+zero marginal mass. Thus all strict threshold comparisons, up to null
+events, transfer in either direction and the supremum is
+preserved. ◻</p>
+</div>
+<h2 id="lower-bounds">3. Lower bounds</h2>
+<p>First consider the elementary median argument, extending the planar
+argument in [<a href="#ref-AGR">5</a>]. For even
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+put the first two cuts strictly between the middle ranks in their
+respective coordinates. The four quadrant sizes in cyclic order are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b,a,b</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>N</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a+b=N/2</annotation></semantics></math>.
+The two opposite quadrants of larger size each contain at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">N/4</annotation></semantics></math>
+points. Every cross pair straddles both cuts. For each of the next
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d-3</annotation></semantics></math>
+coordinates, split the first retained class at a median; retain at least
+half the second class on one side and at least half, up to rounding, of
+the first on the other. The classes still give a complete bipartite
+family of pairs straddling all cuts. In the last coordinate, count both
+crossing directions at the median of the first class, without discarding
+either branch. This gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mfrac><msup><mi>N</mi><mn>2</mn></msup><mrow><mn>2</mn><mo>⋅</mo><msup><mn>4</mn><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></mfrac><mo>−</mo><msub><mi>O</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>≥</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">W_d(N)\geq\frac{N^2}{2\cdot4^{d-1}}-O_d(N)\quad(d\geq3).</annotation></semantics></math>
+For odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+discard one point initially; for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d=2</annotation></semantics></math>
+use the sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>≥</mo><msup><mi>N</mi><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">a^2+b^2\geq N^2/8</annotation></semantics></math>.
+The lower bound in Theorem <a href="#main" data-reference-type="ref" data-reference="main">1</a> follows from Lemma <a href="#bridge" data-reference-type="ref" data-reference="bridge">2</a>.</p>
+<p>We now obtain the stronger three-dimensional estimate. We restrict
+the query to the marginal cube, since outside it the hit probability is
+zero. By Lemma <a href="#bridge" data-reference-type="ref" data-reference="bridge">2</a>, assume uniform marginals on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>=</mo><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z_i=\operatorname{sgn}(X_i-q_i)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>𝔼</mi><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r_{ij}=\mathbb EZ_iZ_j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>𝔼</mi><msub><mi>Z</mi><mn>1</mn></msub><msub><mi>Z</mi><mn>2</mn></msub><msub><mi>Z</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">T=\mathbb EZ_1Z_2Z_3</annotation></semantics></math>.
+For independent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X,Y</annotation></semantics></math>
+the hit event means that their three signs are opposite. Expanding its
+indicator gives
+<span id="moment" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mn>8</mn><msub><mi>H</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>q</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msubsup><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup><mo>−</mo><msup><mi>T</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{moment}
+ F(q):=8H_\mu(q)=1-\sum_iq_i^2+\sum_{i&lt;j}r_{ij}^2-T^2.</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+All these moments are continuous, since changing a threshold affects
+only the probability of a coordinate strip.</p>
+<div id="momlem" class="lemma">
+<p><strong>Lemma 3</strong>. <em>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sup</mo><mi>F</mi><mo>&lt;</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\sup F&lt;C</annotation></semantics></math>.
+After a fixed coordinate reflection, the following inequality holds for
+every nonnegative threshold vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>,</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d=(d_1,d_2,d_3)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>C</mi><mo>−</mo><mo>∑</mo><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K=1-C-\sum d_i^2&gt;0</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>d</mi><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>v</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mn>2</mn><mi>w</mi><mo>&gt;</mo><msqrt><mrow><mi>K</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msubsup><mi>v</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">1-\sum_i d_i+\sum_{i&lt;j}v_{ij}-2w&gt;
+ \sqrt{K+\sum_{i&lt;j}v_{ij}^2}.</annotation></semantics></math> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>i</mi></msub><mo>&lt;</mo><msub><mi>d</mi><mi>i</mi></msub><mo>,</mo><msub><mi>U</mi><mi>j</mi></msub><mo>&lt;</mo><msub><mi>d</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_{ij}=\mathbb P(U_i&lt;d_i,U_j&lt;d_j)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>i</mi></msub><mo>&lt;</mo><msub><mi>d</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=\mathbb P(U_i&lt;d_i,\ i=1,2,3)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+has the permutation-averaged law of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(|X_1|,|X_2|,|X_3|)</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Equation <a href="#moment" data-reference-type="eqref" data-reference="moment">(1)</a> gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mn>2</mn></msup><mo>&gt;</mo><mn>1</mn><mo>−</mo><mi>C</mi><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><mo>∑</mo><msubsup><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">T^2&gt;1-C-\|q\|^2+\sum r_{ij}^2</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+never vanishes on the connected ball
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>&lt;</mo><mn>1</mn><mo>−</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\|q\|^2&lt;1-C</annotation></semantics></math>.
+Reflecting one coordinate if necessary makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T&gt;0</annotation></semantics></math>
+throughout that ball. The same holds for all coordinate permutations of
+the reflected law.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><msub><mi>h</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h=(h_1,h_2,h_3)</annotation></semantics></math>
+be uniform among sign vectors with product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>,
+and use cuts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">q_i=h_i d_i</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>=</mo><msub><mn>1</mn><mrow><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow></msub></mrow><annotation encoding="application/x-tex">B_i=1_{\{|X_i|&lt;d_i\}}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><mo>sgn</mo><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">S_i=\operatorname{sgn}X_i</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>S</mi><mi>i</mi></msub><mo>−</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>B</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Z_i=(1-B_i)S_i-h_iB_i</annotation></semantics></math>
+almost surely. Averaging over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>h</mi><mi>j</mi></msub><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><msub><mi>B</mi><mi>i</mi></msub><msub><mi>B</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb E_h(h_i h_j r_{ij})=\mathbb EB_iB_j</annotation></semantics></math>,
+since all proper nonempty products of distinct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>i</mi></msub><annotation encoding="application/x-tex">h_i</annotation></semantics></math>
+have mean zero. Similarly
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mi>h</mi></msub><mi>T</mi><mo>=</mo><mi>𝔼</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mn>1</mn></msub><msub><mi>S</mi><mn>2</mn></msub><msub><mi>S</mi><mn>3</mn></msub><munder><mo>∏</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>−</mo><mi>𝔼</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mi>B</mi><mn>2</mn></msub><msub><mi>B</mi><mn>3</mn></msub><mo>≤</mo><mn>1</mn><mo>−</mo><mo>∑</mo><msub><mi>d</mi><mi>i</mi></msub><mo>+</mo><mo>∑</mo><mi>𝔼</mi><msub><mi>B</mi><mi>i</mi></msub><msub><mi>B</mi><mi>j</mi></msub><mo>−</mo><mn>2</mn><mi>𝔼</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mi>B</mi><mn>2</mn></msub><msub><mi>B</mi><mn>3</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E_h T=\mathbb E\bigl(S_1S_2S_3\prod_i(1-B_i)\bigr)-\mathbb EB_1B_2B_3
+ \leq1-\sum d_i+\sum\mathbb EB_iB_j-2\mathbb EB_1B_2B_3.</annotation></semantics></math>
+The map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>↦</mo><msqrt><mrow><mi>K</mi><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>r</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">r\mapsto\sqrt{K+\|r\|^2}</annotation></semantics></math>
+is convex, being a Euclidean norm with an additional fixed coordinate.
+Apply Jensen’s inequality to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><msqrt><mrow><mi>K</mi><mo>+</mo><mo>∑</mo><msubsup><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">T&gt;\sqrt{K+\sum r_{ij}^2}</annotation></semantics></math>,
+replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">r_{ij}</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><msub><mi>h</mi><mi>j</mi></msub><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_ih_j r_{ij}</annotation></semantics></math>
+and averaging both the four signs and the six coordinate permutations.
+This yields the stated inequality. This averaging gives only a necessary
+condition under the contradiction hypothesis, not a minimax
+symmetrization principle. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of the three-dimensional lower bound.</em> Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>277</mn><mi>/</mi><mn>500</mn></mrow><annotation encoding="application/x-tex">C=277/500</annotation></semantics></math>
+and suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sup</mo><mi>F</mi><mo>&lt;</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\sup F&lt;C</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d=(s,t,0)</annotation></semantics></math>,
+Lemma <a href="#momlem" data-reference-type="ref" data-reference="momlem">3</a> gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>C</mi></mrow><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">v(s,t)&gt; L(s,t):=
+ \frac{2(s+t)-2(s^2+t^2+st)-C}{2(1-s-t)}</annotation></semantics></math>
+whenever the cuts used below satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s+t&lt;1</annotation></semantics></math>.
+This follows by squaring the positive left side
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">1-s-t+v</annotation></semantics></math>.</p>
+<p>Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>302</mn><mi>/</mi><mn>1000</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>=</mo><mn>410</mn><mi>/</mi><mn>1000</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>c</mi><mo>=</mo><mn>429</mn><mi>/</mi><mn>1000</mn></mrow><annotation encoding="application/x-tex">a=302/1000,\ b=410/1000,\ c=429/1000</annotation></semantics></math>
+and denote the pair overlaps by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>y</mi><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>z</mi><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=v(a,b), y=v(a,c), z=v(b,c)</annotation></semantics></math>.
+Their lower bounds are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1441</mn><mn>8000</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>&gt;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>49197</mn><mn>269000</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>K</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>C</mi><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>531</mn><mn>200000</mn></mfrac><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x&gt;x_0=\frac{1441}{8000},\quad
+ y&gt;y_0=\frac{49197}{269000},\qquad K=1-C-a^2-b^2-c^2=\frac{531}{200000}&gt;0.</annotation></semantics></math>
+At the full cut, inclusion-exclusion inside one coordinate event gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≥</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">w\geq x+y-a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≥</mo><mi>x</mi><mo>+</mo><mi>z</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">w\geq x+z-b</annotation></semantics></math>.
+Thus the minimum of
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo>−</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>1</mn><mo>−</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo>−</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">1+a-b-c-x-y+z,\qquad 1-a+b-c-x+y-z</annotation></semantics></math>
+must exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>K</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{K+x^2+y^2+z^2}</annotation></semantics></math>.
+For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x,y\geq0</annotation></semantics></math>,
+the difference between the first branch and this square root is strictly
+increasing in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z\geq0</annotation></semantics></math>,
+while the difference for the second is strictly decreasing. Consequently
+their minimum is maximized at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>y</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">z=y+b-a</annotation></semantics></math>,
+even if we relax the constraints on the overlaps. Its value is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>c</mi><mo>−</mo><mi>x</mi><mo>−</mo><msqrt><mrow><mi>K</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">1-c-x-\sqrt{K+x^2+y^2+(y+b-a)^2}.</annotation></semantics></math>
+This is decreasing in each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0,y_0</annotation></semantics></math>
+the pivot is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>78249</mn><mi>/</mi><mn>269000</mn></mrow><annotation encoding="application/x-tex">78249/269000</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>c</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>3127</mn><mi>/</mi><mn>8000</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1-c-x_0=3127/8000&gt;0</annotation></semantics></math>.
+The radicand minus the square of this last number equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>110292627</mn><mi>/</mi><mn>289444000000</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">110292627/289444000000&gt;0</annotation></semantics></math>.
+The gap is therefore negative, a contradiction. Equation <a href="#moment" data-reference-type="eqref" data-reference="moment">(1)</a> yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>3</mn></msub><mo>≥</mo><mi>C</mi><mi>/</mi><mn>8</mn><mo>=</mo><mn>277</mn><mi>/</mi><mn>4000</mn></mrow><annotation encoding="application/x-tex">c_3\geq C/8=277/4000</annotation></semantics></math>. ◻</p>
+</div>
+<h2 id="a-correlated-parity-distribution">4. A correlated parity
+distribution</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>25</mn></mrow><annotation encoding="application/x-tex">e=2/25</annotation></semantics></math>.
+Define a nonnegative vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+as follows.</p>
+<ul>
+<li><p>With probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">1-e</annotation></semantics></math>,
+choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+uniformly from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,2,3\}</annotation></semantics></math>.
+Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>J</mi></msub><annotation encoding="application/x-tex">U_J</annotation></semantics></math>
+uniform on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2/3,1]</annotation></semantics></math>;
+take both other coordinates equal to one independent uniform variable on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2/3]</annotation></semantics></math>.</p></li>
+<li><p>With probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>,
+take all coordinates equal to a single uniform variable on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>.</p></li>
+</ul>
+<p>Independently choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+uniformly from the four sign patterns with product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>,
+and set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><msub><mi>σ</mi><mi>i</mi></msub><msub><mi>U</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X_i=\sigma_i U_i</annotation></semantics></math>.
+Each marginal is uniform on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>,
+despite the dependence of the coordinates. Figure <a href="#fig:law" data-reference-type="ref" data-reference="fig:law">1</a> illustrates the
+magnitude law and the sign choices.</p>
+<figure id="fig:law">
+<img src="figure-1.png" alt="Three sheets and a diagonal for the absolute coordinate values, paired with the four even-parity sign vectors.">
+<figcaption>Figure 1. The distribution in magnitude coordinates: three rectangles
+with a common low-coordinate value (weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">1-e</annotation></semantics></math>),
+and the diagonal segment (weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>).
+Independent even-parity signs give the law on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mn>3</mn></msup><annotation encoding="application/x-tex">[-1,1]^3</annotation></semantics></math>.</figcaption>
+</figure>
+<p>For a query in the cube, permutation symmetry permits us to write its
+magnitudes as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mi>b</mi><mo>≤</mo><mi>c</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\leq a\leq b\leq c\leq1</annotation></semantics></math>.
+Denote the query signs by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+(at zero, either choice). Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>i</mi></msub><mo>&lt;</mo><mi>s</mi><mo>,</mo><msub><mi>U</mi><mi>j</mi></msub><mo>&lt;</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(s,t)=\mathbb P(U_i&lt;s,U_j&lt;t)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s\leq t</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mn>1</mn></msub><mo>&lt;</mo><mi>a</mi><mo>,</mo><msub><mi>U</mi><mn>2</mn></msub><mo>&lt;</mo><mi>b</mi><mo>,</mo><msub><mi>U</mi><mn>3</mn></msub><mo>&lt;</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=\mathbb P(U_1&lt;a,U_2&lt;b,U_3&lt;c)</annotation></semantics></math>.
+Conditional averaging of signs, as in Lemma <a href="#momlem" data-reference-type="ref" data-reference="momlem">3</a>, now gives exact
+moments
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>h</mi><mi>j</mi></msub><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>i</mi></msub><mo>,</mo><msub><mi>d</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo>+</mo><mo>∑</mo><mi>v</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>h</mi><mn>1</mn></msub><msub><mi>h</mi><mn>2</mn></msub><msub><mi>h</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>w</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">r_{ij}=h_i h_j v(d_i,d_j),\qquad
+ T=1-a-b-c+\sum v-(1+h_1h_2h_3)w.</annotation></semantics></math> In
+particular the even query signs maximize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+for fixed magnitudes: writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>i</mi></msub><mo>&gt;</mo><msub><mi>d</mi><mi>i</mi></msub><mspace width="0.222em"></mspace><mo>∀</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p=\mathbb P(U_i&gt;d_i\ \forall i)</annotation></semantics></math>,
+the two possible triple moments are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">p-w</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">p+w</annotation></semantics></math>.</p>
+<p>For the first component of the law (weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">1-e</annotation></semantics></math>),
+the pair probabilities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>0</mn></msub><annotation encoding="application/x-tex">v_0</annotation></semantics></math>
+and triple probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mn>0</mn></msub><annotation encoding="application/x-tex">w_0</annotation></semantics></math>
+are obtained by conditioning on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left"><mi>s</mi><mi>/</mi><mn>2</mn></mtd><mtd columnalign="left"><mi>t</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mtd><mtd columnalign="left"><mi>s</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>≤</mo><mi>t</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>s</mi><mo>+</mo><mi>t</mi><mo>−</mo><mn>1</mn></mtd><mtd columnalign="left"><mn>2</mn><mi>/</mi><mn>3</mn><mo>≤</mo><mi>s</mi><mo>,</mo></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">v_0(s,t)=
+ \begin{cases}
+ s/2 &amp;t\leq2/3,\\
+ s(3t-1)/2&amp;s\leq2/3\leq t,\\
+ s+t-1&amp;2/3\leq s,
+ \end{cases}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left"><mn>0</mn></mtd><mtd columnalign="left"><mi>c</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>c</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mtd><mtd columnalign="left"><mi>b</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>≤</mo><mi>c</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mn>3</mn><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>−</mo><mn>4</mn><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mtd><mtd columnalign="left"><mi>a</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>≤</mo><mi>b</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>−</mo><mn>2</mn></mtd><mtd columnalign="left"><mn>2</mn><mi>/</mi><mn>3</mn><mo>≤</mo><mi>a</mi><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">w_0(a,b,c)=
+ \begin{cases}
+ 0&amp;c\leq2/3,\\
+ a(3c-2)/2&amp;b\leq2/3\leq c,\\
+ 3a(b+c-4/3)/2&amp;a\leq2/3\leq b,\\
+ a+b+c-2&amp;2/3\leq a .
+ \end{cases}</annotation></semantics></math> For instance, two low
+thresholds require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+outside their pair, in which case the common low variable is below their
+minimum. With one high threshold the exceptional index must be the high
+coordinate for all three cuts to hold; with two high thresholds either
+high coordinate can be exceptional. With all high thresholds the only
+failure is the exceptional coordinate exceeding its cut. The mixed pair
+formula includes the possibility that neither coordinate is exceptional,
+or that the larger cut is exceptional. The diagonal component
+contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>,</mo><msub><mi>w</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v_0,w_0</annotation></semantics></math>,
+respectively, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>e</mi><mi>s</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>w</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><mi>e</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">v=(1-e)v_0+es,\ w=(1-e)w_0+ea</annotation></semantics></math>.</p>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mn>27</mn><mi>/</mi><mn>50</mn></mrow><annotation encoding="application/x-tex">A=(1+e)/2=27/50</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mn>69</mn><mi>/</mi><mn>50</mn></mrow><annotation encoding="application/x-tex">L=3(1-e)/2=69/50</annotation></semantics></math>.
+We maximize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>8</mn><msub><mi>H</mi><mi>μ</mi></msub></mrow><annotation encoding="application/x-tex">F=8H_\mu</annotation></semantics></math>
+over four regions, considering even signs.</p>
+<h4 id="all-low.">All low.</h4>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">c\leq2/3</annotation></semantics></math>,
+then the pair moments in absolute value are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>a</mi><mo>,</mo><mi>A</mi><mi>a</mi><mo>,</mo><mi>A</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">Aa,Aa,Ab</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>e</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">w=ea</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">x=(a,b,c)^t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">r=(e,(1-e)/2,1)^t</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><mn>1</mn><mo>−</mo><msup><mi>A</mi><mn>2</mn></msup><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D=\operatorname{diag}(1-2A^2,1-A^2,1)</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mi>t</mi></msup><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo>=</mo><mn>2</mn><msup><mi>r</mi><mi>t</mi></msup><mi>x</mi><mo>−</mo><msup><mi>x</mi><mi>t</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>+</mo><mi>r</mi><msup><mi>r</mi><mi>t</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">T=1-r^tx,\qquad F=2r^tx-x^t(D+rr^t)x .</annotation></semantics></math>
+The matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is positive definite. The maximum over all real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s/(1+s)</annotation></semantics></math>,
+attained at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>r</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D^{-1}r/(1+s)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msup><mi>r</mi><mi>t</mi></msup><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">s=r^tD^{-1}r</annotation></semantics></math>.
+Indeed, multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>+</mo><mi>r</mi><msup><mi>r</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">D+rr^t</annotation></semantics></math>
+sends this vector to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+Direct rational arithmetic gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mn>52716</mn><mn>40117</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mo>*</mo></msub><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>7700</mn><mo>,</mo><mn>26050</mn><mo>,</mo><mn>40117</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></msup><mn>92833</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">s=\frac{52716}{40117},\qquad x_*=\frac{(7700,26050,40117)^t}{92833}.</annotation></semantics></math>
+The optimizer lies in the prescribed ordered low region, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mo>max</mo></msub><mo>=</mo><mn>52716</mn><mi>/</mi><mn>92833</mn></mrow><annotation encoding="application/x-tex">F_{\max}=52716/92833</annotation></semantics></math>.</p>
+<h4 id="two-low.">Two low.</h4>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>≤</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b\leq2/3\leq c</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">z=1-c</annotation></semantics></math>.
+The three pair moments are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>a</mi><mo>,</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Aa,a(1-Lz),b(1-Lz)</annotation></semantics></math>.
+Dropping
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-T^2</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>≤</mo><mn>2</mn><mi>z</mi><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mi>A</mi><mn>2</mn></msup><msup><mi>a</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">F\leq 2z-z^2-[1-(1-Lz)^2](a^2+b^2)+A^2a^2.</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">z\leq1/6</annotation></semantics></math>
+this is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn><mo>+</mo><mn>81</mn><mi>/</mi><mn>625</mn><mo>&lt;</mo><mn>5</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">1/3+81/625&lt;5/9</annotation></semantics></math>;
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/6\leq z\leq1/3</annotation></semantics></math>,
+the bracket is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4071</mn><mi>/</mi><mn>10000</mn><mo>&gt;</mo><msup><mi>A</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4071/10000&gt;A^2</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>≤</mo><mn>2</mn><mi>z</mi><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo>≤</mo><mn>5</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">F\leq2z-z^2\leq5/9</annotation></semantics></math>.</p>
+<h4 id="one-low.">One low.</h4>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\leq2/3\leq b</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>C</mi><mi>′</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>D</mi><mi>′</mi><mo>=</mo><mi>B</mi><mo>+</mo><mi>C</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">B=1-b,\ C'=1-c,\ D'=B+C'</annotation></semantics></math>.
+The pair overlaps are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>C</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mn>1</mn><mo>−</mo><mi>B</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>C</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">a(1-LB),a(1-LC'),1-B-(1-e)C'</annotation></semantics></math>;
+the triple overlap is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>D</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=a(1-LD')</annotation></semantics></math>.
+Substituting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>e</mi><mi>C</mi><mi>′</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">T=eC'-w</annotation></semantics></math>
+into <a href="#moment" data-reference-type="eqref" data-reference="moment">(1)</a> and expanding gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>2</mn><mi>B</mi><mi>C</mi><mi>′</mi><mo>+</mo><mn>2</mn><mi>e</mi><mi>C</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>D</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><msup><mi>L</mi><mn>2</mn></msup><mi>B</mi><mi>C</mi><mi>′</mi><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>e</mi><mi>C</mi><mi>′</mi><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>D</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">F=2BC'+2eC'(1-D')-2L^2BC'a^2+2eC'a(1-LD').</annotation></semantics></math>
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>,</mo><mi>C</mi><mi>′</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>a</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>0</mn><mo>≤</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>D</mi><mi>′</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B,C'\leq1/3,\ a\leq2/3,\ 0\leq1-LD'\leq1</annotation></semantics></math>.
+Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>≤</mo><mn>2</mn><mi>/</mi><mn>9</mn><mo>+</mo><mn>10</mn><mi>e</mi><mi>/</mi><mn>9</mn><mo>=</mo><mn>14</mn><mi>/</mi><mn>45</mn></mrow><annotation encoding="application/x-tex">F\leq2/9+10e/9=14/45</annotation></semantics></math>.</p>
+<h4 id="all-high.">All high.</h4>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">a\geq2/3</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>′</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>≥</mo><mi>B</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo>≥</mo><mi>C</mi><mi>′</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">A'=1-a\geq B=1-b\geq C'=1-c</annotation></semantics></math>.
+The pair overlaps are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>A</mi><mi>′</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>A</mi><mi>′</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>C</mi><mi>′</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>B</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>C</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">1-A'-(1-e)B,1-A'-(1-e)C',1-B-(1-e)C'</annotation></semantics></math>;
+the triple overlap is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>A</mi><mi>′</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mi>C</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=1-A'-(1-e)(B+C')</annotation></semantics></math>.
+Again
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>e</mi><mi>C</mi><mi>′</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">T=eC'-w</annotation></semantics></math>,
+and substitution gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>2</mn><mi>e</mi><mi>C</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mo>−</mo><mi>A</mi><mi>′</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>C</mi><mi>′</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mn>4</mn><mi>e</mi><mi>/</mi><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">F=2eC'[2-A'-(2-e)C']\leq4e/3.</annotation></semantics></math>
+All inequalities apply also at the shared boundaries, by continuity.
+Outside the cube the depth is zero. The last three bounds are less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>52716</mn><mi>/</mi><mn>92833</mn></mrow><annotation encoding="application/x-tex">52716/92833</annotation></semantics></math>,
+since even
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">5/9</annotation></semantics></math>
+is smaller. Therefore the maximum ordered depth of this law is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>13179</mn><mi>/</mi><mn>185666</mn></mrow><annotation encoding="application/x-tex">Q=13179/185666</annotation></semantics></math>,
+proving the upper bound in dimension three.</p>
+<h2 id="products-and-the-dimension-limit">5. Products and the dimension
+limit</h2>
+<p>Independent product laws on coordinate blocks satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>μ</mi><mo>⊗</mo><mi>ν</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>q</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>H</mi><mi>μ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>H</mi><mi>ν</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_{\mu\otimes\nu}(q,q')=H_\mu(q)H_\nu(q')</annotation></semantics></math>.
+Taking approximate minimizers and then infima yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>d</mi><mo>+</mo><mi>e</mi></mrow></msub><mo>≤</mo><msub><mi>c</mi><mi>d</mi></msub><msub><mi>c</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">c_{d+e}\leq c_dc_e</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">c_1=1/2</annotation></semantics></math>
+(a marginal median attains the largest depth), the three-coordinate
+construction gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>d</mi></msub><mo>≤</mo><msup><mi>Q</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>d</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></msup><msup><mn>2</mn><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>3</mn></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">c_d\leq Q^{\lfloor d/3\rfloor}2^{-(d\bmod3)}.</annotation></semantics></math>
+The preceding lower bound ensures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msub><mi>c</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">\log c_d</annotation></semantics></math>
+is finite and bounded below linearly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.
+Fekete’s subadditive lemma proves existence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mo>lim</mo><msubsup><mi>c</mi><mi>d</mi><mrow><mn>1</mn><mi>/</mi><mi>d</mi></mrow></msubsup><mo>=</mo><mo>inf</mo><msubsup><mi>c</mi><mi>d</mi><mrow><mn>1</mn><mi>/</mi><mi>d</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\lambda=\lim c_d^{1/d}=\inf c_d^{1/d}</annotation></semantics></math>
+and the displayed bounds in Theorem <a href="#main" data-reference-type="ref" data-reference="main">1</a>. This argument
+does not tensorize the lower bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>3</mn></msub><annotation encoding="application/x-tex">c_3</annotation></semantics></math>.</p>
+<h2 id="concluding-remarks">6. Concluding remarks</h2>
+<p>The estimates narrow the gap for the three-dimensional weak first
+selection constant, and the correlated parity construction makes the
+dimensional upper base strictly smaller than that of the independent
+grid construction. The exponential rate is only bounded, not determined.
+In particular neither the exact three-dimensional constant nor the
+strong first selection problem is resolved here.</p>
+<h2 class="unnumbered" id="reproducibility">Reproducibility</h2>
+<p>The companion script verifies the rational arithmetic and polynomial
+identities used in the three-dimensional estimates. The proofs are
+analytic; the script is not a numerical optimization or a formal
+verification of the full argument.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-GSW"><p>J. Gil, W. Steiger and A. Wigderson, Geometric medians, <em>Discrete
+Math.</em> <strong>108</strong> (1992), 37–51. <a
+href="https://doi.org/10.1016/0012-365X(92)90658-3">DOI</a>.</p>
+</li><li id="ref-CEGHSS"><p>B. Chazelle, H. Edelsbrunner, L. J. Guibas, J. Hershberger, R.
+Seidel, M. Sharir, Selecting heavily covered points, <em>SIAM J.
+Comput.</em> <strong>23</strong> (1994), 1138–1151. <a
+href="https://doi.org/10.1137/S0097539790179919">DOI</a>.</p>
+</li><li id="ref-SS"><p>S. Smorodinsky and M. Sharir, Selecting points that are heavily
+covered by pseudo-circles, spheres or rectangles, <em>Combin. Probab.
+Comput.</em> <strong>13</strong> (2004), 389–411. <a
+href="https://doi.org/10.1017/S0963548303005984">DOI</a>.</p>
+</li><li id="ref-RAGKM"><p>N. Rajgopal, P. Ashok, S. Govindarajan, A. Khopkar and N. Misra,
+Hitting and piercing rectangles induced by a point set, in <em>Computing
+and Combinatorics</em>, COCOON 2013, 221–232. <a
+href="https://www.csa.iisc.ac.in/~gsat/papers/inducedrectangles.pdf">Author
+version</a>.</p>
+</li><li id="ref-AGR"><p>P. Ashok, S. Govindarajan and N. Rajgopal, Selection lemmas for
+various geometric objects, <em>Internat. J. Comput. Geom. Appl.</em>
+<strong>26</strong> (2016). <a
+href="https://doi.org/10.1142/S0218195916500047">DOI</a>.</p>
+</li><li id="ref-RD"><p>Rectangular depth, Definitions 3.2.3–3.2.4 in a 2012 University of
+Manitoba thesis on statistical depth. <a
+href="https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/0cfa4eec-3fdd-4417-aea9-36c4e79b2aa5/content">Institutional
+repository</a>.</p>
+</li><li id="ref-AHP"><p>S. Ashur and S. Har-Peled, On the rectangles induced by points
+(2023). <a
+href="https://sarielhp.org/p/23/rect_delaunay/rect_delaunay.pdf">Author
+version</a>.</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, First selection for axis-parallel boxes: three-dimensional bounds and exponential rates, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, December 31, 2026. <a href="https://opencombgeo.github.io/preprints/axis-parallel-box-first-selection-depth.pdf">https://opencombgeo.github.io/preprints/axis-parallel-box-first-selection-depth.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2026axisbox,
+  author = {Tolmachev, Alexander},
+  title = {{First selection for axis-parallel boxes: three-dimensional bounds and exponential rates}},
+  year = {2026},
+  note = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+  url = {https://opencombgeo.github.io/preprints/axis-parallel-box-first-selection-depth.pdf}
+}
+</pre></details></div></main></body></html>

@@ -1,0 +1,936 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Sparse resolving sets at optimal relative separation in Cartesian powers},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\numberwithin{equation}{section}
+\title{Sparse resolving sets at optimal relative separation in Cartesian powers}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(G\) be a fixed finite connected graph with at least two vertices. For a set of landmarks in \(G^{\square n}\), its minimum relative separation is the smallest fraction of the landmarks that distinguish a pair of different vertices. We study the minimum cardinality of a set attaining the limiting optimal separation, rather than a smaller fixed separation. A convex optimization problem on \(G\) determines the limiting optimum and gives a dichotomy for the required support. In one case the minimum cardinality has order \(n/\log n\). In the other case every attaining distribution, including an arbitrarily weighted distribution, has support of size at least linear in \(n\); distinct landmark sets of linear size suffice if the base optimization admits a rational optimizer. In particular, at the optimal separation the order is linear for binary and ternary Hamming graphs and \(n/\log n\) for every fixed alphabet of size at least four. We also obtain linear size bounds for all fixed star graphs and characterize the two-coordinate marginals of optimal landmark laws for stars with at least three leaves. We determine the exact fractional metric dimension of every Cartesian power of a pineapple graph with at least two pendant and two noncentral clique vertices; the limiting value is always irrational, and we give its first-order correction. We also prove that every fixed finite graph admits a distinct landmark set of polynomial size at the limiting optimal separation. The proofs use balanced sampling, a convex separation argument, and a concentration estimate for randomly relabeled orthogonal arrays. Most of the results hold more generally for finite tables of real additive observations.
+\end{abstract}
+\noindent\textbf{Keywords.} Metric dimension; Cartesian products; fractional metric dimension; Hamming graphs; relative separation; orthogonal arrays.
+
+\section{Introduction}
+
+A landmark \(w\) in a metric space distinguishes two points \(x,y\) if their distances to \(w\) are different. A resolving set is a set of landmarks such that every pair of distinct points is distinguished by at least one of its elements. The metric dimension of a graph is the minimum cardinality of a resolving set. For Cartesian powers of a fixed graph, the graph distance is the sum of the distances in the factors.
+
+There are two natural ways to strengthen the resolving requirement. One may require an absolute number of distinguishing landmarks, as in the \(k\)-metric dimension, or require a fixed fraction of the landmarks to distinguish every pair. In the latter problem the requirement increases with the size of the set. We are interested in the largest possible fraction and, more particularly, in the least cardinality of a set attaining that fraction in high Cartesian powers.
+
+The classical work of Erd\H{o}s and R\'enyi~\cite{ER} on binary coin weighing and distance recording is closely related to ordinary metric dimension. Jiang and Polyanskii~\cite{JP} proved that the minimum cardinality of a resolving set for the \(n\)-fold power of a complete graph on \(q\) vertices is asymptotic to \(2n/\log_q n\). Their result does not impose a prescribed fraction of distinguishing landmarks. The distinction between an absolute number, a fraction, and the sum of magnitudes of distance differences also matters in robust versions of metric dimension: see, for example, Kang, Yero and Yi~\cite{KYY} and Fern\'andez et al.~\cite{FKKMY}. Here only the number of unequal distance answers is counted.
+
+The optimum fraction is related to fractional metric dimension. Arumugam and Mathew~\cite{AM} obtained the value of the fractional metric dimension of hypercubes and several other graph families. Arumugam, Mathew and Shen~\cite{AMS} studied Cartesian products, and Feng, Lv and Wang~\cite{FLW} determined the invariant for vertex-transitive graphs in terms of the smallest number of vertices distinguishing a pair and obtained general bounds for Cartesian products. In particular, the fractional metric dimension of the \(n\)-fold Cartesian power of \(K_q\) is \(q/2\) for \(q\geq3\); for \(q=2\) and \(n\geq2\) it is two. These values determine the optimum fraction, but not the minimum number of nonzero weights needed to attain it.
+
+Tripodo~\cite{Tripodo} formulated the corresponding sparse-support problem in the ternary Hamming graph, in which the largest possible fraction is \(2/3\). He proved that a set attaining this fraction must be an orthogonal array of strength two, established a lower bound of \(2n+1+(3/5)\log_2(2n+1)\) on its cardinality, and showed that a linear number of distinct landmarks suffices. His construction uses a nonlinear hierarchy of generalized Hadamard type and probabilistic estimates on the fraction of tied distance answers. Our results extend the order-of-growth question beyond the ternary case. In particular, the conclusion changes when the alphabet has at least four symbols: a linear number is no longer necessary at the optimal fraction.
+
+We treat the graph problem as a special case of a fixed finite table of real additive observations. The analysis separates three issues: the limiting optimum over all distributions, a lower bound on the support of distributions attaining that limit, and the existence of distinct landmarks with equal weights attaining it. These issues are not equivalent, especially when an optimizing distribution need not be rational. A convex separation argument gives a general criterion for linear support to be necessary, even for arbitrarily weighted landmark distributions. For rational distributions we obtain a linear upper bound through a randomized orthogonal array. In the case where the two-coordinate inequalities have a strict gap, a different construction with exactly balanced blocks gives sets of order \(n/\log n\).
+
+Orthogonal arrays, their construction from difference schemes, and their randomization are classical. We use a character matrix of the type occurring in the construction of Gibbons and Mathon~\cite[Construction 1]{GM}, with earlier related designs in~\cite{BB,Shrikhande,Berman}, and the independent symbol permutations used in randomized orthogonal arrays by Owen~\cite{Owen} and Tang~\cite{Tang}. Concentration for randomized orthogonal-array sampling has been investigated, for example, by Laipaporn and Neammanee~\cite{LN}, in the setting of normal approximation and interval probabilities for integration estimators. We do not regard ordinary orthogonal-array constructions or column randomization as new. Our probabilistic argument estimates an upper tail for the fraction of tied answers, uniformly over comparison profiles with a growing number of active columns. It combines orthogonality of column indicator functions with a random order of revealing the columns. The proof does not require the nonlinear hierarchy in~\cite{Tripodo}. The geometric rank bound used in the support lower bound is the classical bound of Rankin~\cite{Rankin} for vectors with nonpositive mutual inner products.
+
+\section{Definitions and main results}
+
+Let \(X\) be a finite set of at least two input symbols, \(Y\) a finite set of question symbols, and \(M=(M_{a,y})_{a\in X,y\in Y}\) a real table. We assume that the difference between any two distinct rows is a nonconstant function on \(Y\). The observation of an input \(x\in X^n\) at a question \(w\in Y^n\) is
+\[
+             d_M(x,w)=\sum_{i=1}^{n} M_{x_i,w_i}.
+\]
+For a graph \(G\), take \(X=Y=V(G)\) and \(M\) to be its distance matrix. The nonconstant-difference assumption holds in this case, and \(d_M\) is the Cartesian graph distance. Throughout, \(\log\) denotes the natural logarithm.
+
+\begin{definition}
+For a probability distribution \(\mu\) on \(Y^n\), define its minimum relative separation by
+\[
+ s_n(\mu)=\min_{x\ne x'\in X^n}
+        \Prob_{W\sim\mu}\{d_M(x,W)\ne d_M(x',W)\}.
+\]
+Write \(s_n=\max_\mu s_n(\mu)\). If \(S\) is a nonempty set of distinct questions, we define its separation to be that of the uniform distribution on \(S\).
+\end{definition}
+
+The maximum exists because the function being maximized is the minimum of finitely many linear functions on a compact probability simplex. Let \(\mathcal F\) be the finite set of distinct nonzero row-difference functions \(f(y)=M_{a,y}-M_{b,y}\), where \(a\ne b\). Each \(f\) is nonconstant and its negative belongs to \(\mathcal F\). For a probability distribution \(\nu\) on \(Y\), write \(p_f^\nu\) for the distribution of \(f(W)\), \(W\sim\nu\). We regard these as vectors indexed by the common finite set of values of all difference functions, enlarged by zero; absent values have mass zero. Set
+\begin{equation}\label{eq:base}
+ A(\nu)=\max_{f\in\mathcal F}p_f^\nu(0),\qquad
+ D(\nu)=\max_{f\in\mathcal F}\|p_f^\nu\|_2^2,\qquad
+ C(\nu)=\max\{A(\nu),D(\nu)\},
+\end{equation}
+and
+\[
+                 c=\min_\nu C(\nu),\qquad s_*=1-c.
+\]
+We have \(0<c<1\): a squared norm of a probability vector on a fixed finite set is bounded below by a positive constant, and a full-support law on \(Y\) makes every difference nonconstant. All minima are attained. The optimization defining \(c\) is convex because every atom is linear in \(\nu\).
+
+\begin{theorem}\label{thm:cap}
+For every \(n\geq2\),
+\[
+                  s_*\leq s_n\leq \frac{n}{n-1}s_*.
+\]
+In particular, \(s_n\) is nonincreasing with limit \(s_*\), and the product of any optimizing base law has separation exactly \(s_*\) for every \(n\geq2\).
+\end{theorem}
+
+\begin{definition}
+A nonempty set \(S\subseteq Y^n\) is saturated if its separation is at least \(s_*\). Let \(R_M(n)\) be the least cardinality of such a set, with \(R_M(n)=+\infty\) if no such set exists. For graphs we write \(R_G(n)\).
+\end{definition}
+
+The word saturated refers to the limiting optimum \(s_*\); the finite optimal value \(s_n\) can be strictly larger. Our main cardinality result is as follows. In the graph case put \(q=|V(G)|\) and \(K=1+|\mathcal F|\), including zero in the count of row differences.
+
+\begin{theorem}\label{thm:dichotomy}
+Exactly one of the following two cases holds.
+\begin{enumerate}
+\item Some optimizing base law \(\nu\) for \(C\) satisfies \(D(\nu)<c\). Then \(c\) is rational, and there is a rational optimizing law with the same strict inequality. For a graph \(G\),
+\[
+ \frac{2\log q}{c}\leq
+ \liminf_{n\to\infty}\frac{R_G(n)\log n}{n}
+ \leq
+ \limsup_{n\to\infty}\frac{R_G(n)\log n}{n}
+ \leq\frac{2\log K}{c}.
+\]
+\item No optimizing base law satisfies \(D(\nu)<c\). Then every distribution on \(Y^n\) with separation at least \(s_*\), whether or not its weights are equal, has support of size \(\Omega(n)\). If a rational optimizing base law exists, then \(R_M(n)=\Theta(n)\).
+\end{enumerate}
+\end{theorem}
+
+More generally, the linear upper bound in the second case follows from a statement for any rational base law, not necessarily an optimizer.
+
+\begin{theorem}\label{thm:rational}
+Let \(\nu\) be a rational probability distribution on \(Y\) such that \(C(\nu)<1\). There is a constant \(L\) such that for every sufficiently large \(n\) there is a set of at most \(Ln\) distinct questions in \(Y^n\) with minimum relative separation at least \(1-C(\nu)\).
+\end{theorem}
+
+The rationality hypothesis is relevant. In Theorem~\ref{thm:pineapple} we determine the finite-power fractional metric dimensions of the pineapple graphs with at least two pendant and two noncentral clique vertices. The exact limiting optima of all these graphs are irrational; in the five-vertex case \(c=2-\sqrt2\). The theorem also gives a first-order asymptotic expansion. This result is an exact weighted value, not a cardinality result. The following theorems address existence of saturated sets in the cases not covered by the linear construction.
+
+\begin{theorem}\label{thm:irrational}
+If \(c\) is irrational, then
+\[
+             s_n=s_*+\Theta(n^{-1})\quad(n\geq2).
+\]
+There are distinct saturated sets of cardinality \(O(n^2\log n)\) for all sufficiently large \(n\).
+\end{theorem}
+
+\begin{theorem}\label{thm:poly}
+For every fixed finite real additive table satisfying our assumption there is a constant \(B\) for which \(R_M(n)=O(n^B)\) for all sufficiently large \(n\).
+\end{theorem}
+
+As illustrations, we record the two graph families that motivate the cardinality dichotomy.
+\begin{corollary}\label{cor:hamming}
+For \(n\geq2\) the optimum separation of the binary Hamming graph is \(1/2\), and that of the \(q\)-ary Hamming graph is \(2/q\) for \(q\geq3\). The orders of the minimum cardinalities attaining these fractions, for fixed \(q\) and \(n\to\infty\), are
+\[
+ R_{K_q}(n)=
+ \begin{cases}
+     \Theta(n),&q=2,3,\\
+     \Theta(n/\log n),&q\geq4.
+ \end{cases}
+\]
+For \(q\geq4\), the lower and upper limiting coefficients in Theorem~\ref{thm:dichotomy}(1) are \(2\log q/(1-2/q)\) and \(2\log(1+q(q-1))/(1-2/q)\), respectively.
+\end{corollary}
+
+\begin{corollary}\label{cor:star}
+Let \(G=K_{1,r}\), \(r\geq2\). For all \(n\geq2\),
+\[
+             s_n=s_*=\frac{2(r-1)}{r^2},
+             \qquad R_G(n)=\Theta(n)\quad(n\to\infty).
+\]
+For \(r\geq3\), every distribution attaining this separation is supported on words made up of leaves, with each coordinate uniform on the \(r\) leaves and every two coordinates independent. Its support has size at least \(1+n(r-1)\). A distinct saturated set has cardinality divisible by \(r^2\). For \(r=2\), every attaining distribution has support of size at least \(n\).
+\end{corollary}
+
+The ternary part of Corollary~\ref{cor:hamming} is due to Tripodo~\cite{Tripodo}; the proof here includes it as a particular instance of a general theorem. The limiting coefficients for \(q\geq4\) need not coincide, and no exact leading cardinality constants in either order are asserted.
+
+\section{The limiting separation and fractional metric dimension}
+
+For words differing in just one coordinate, the collision probability under \(\nu^{\otimes n}\) is at most \(A(\nu)\). If at least two coordinates differ, condition on all but two of them. For the two remaining independent difference laws \(p,p'\), Cauchy--Schwarz gives for any real \(t\)
+\begin{equation}\label{eq:cs}
+                   \sum_z p(z)p'(t-z)
+                  \leq\|p\|_2\|p'\|_2\leq D(\nu).
+\end{equation}
+Both possible maxima are attained: one-coordinate comparisons realize \(A(\nu)\), while a comparison that uses opposite copies of one base difference in two coordinates realizes \(D(\nu)\). Hence the product law has separation \(1-C(\nu)\).
+
+A further elementary fact will be useful in the constructions.
+\begin{lemma}\label{lem:gap}
+If \(C(\nu)<1\), there is an \(\epsilon>0\) such that the sum of any three or more independent differences with laws in \(\{p_f^\nu:f\in\mathcal F\}\) has every atom at most \(C(\nu)-\epsilon\).
+\end{lemma}
+\begin{proof}
+Put \(C=C(\nu)\). If a two-factor convolution has an atom of size \(C\), equality in~\eqref{eq:cs} requires that the underlying probability vectors have squared norm \(C\) and agree after reflection and translation. There cannot be two different such atoms: equality at two locations would make one of the nonzero, finitely supported probability distributions invariant under a nonzero translation. Thus a two-factor convolution has at most one atom equal to \(C\). Convolving with a third law, which is not concentrated at a point because \(C<1\), strictly decreases its maximum atom below \(C\). There are finitely many triples, and for each triple finitely many atoms. Their largest atom is therefore at most \(C-\epsilon\) for some \(\epsilon>0\). Further convolution cannot increase this bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cap}]
+The product-law calculation proves the lower bound. Let \(W\) have an arbitrary distribution \(\mu\) on \(Y^n\), let \(b=1-s_n(\mu)\) denote its largest collision probability, and write
+\[
+             \nu_W(y)=\frac{1}{n}|\{i:W_i=y\}|,\qquad
+             \bar\nu=\E\nu_W.
+\]
+For each \(f\in\mathcal F\), averaging over a uniformly chosen coordinate in a one-coordinate comparison gives \(b\geq p_f^{\bar\nu}(0)\). For two distinct coordinates chosen uniformly without replacement, use \(f\) and \(-f\) as the difference functions. Conditional on \(W\), their collision probability is
+\[
+ \frac{\sum_z N_z(N_z-1)}{n(n-1)}
+     =\frac{n\|p_f^{\nu_W}\|_2^2-1}{n-1},
+ \qquad N_z=n p_f^{\nu_W}(z).
+\]
+Averaging and applying convexity of the squared norm gives
+\[
+                 b\geq\frac{n\|p_f^{\bar\nu}\|_2^2-1}{n-1}.
+\]
+These comparisons average over actual pairs of different words, without any symmetry assumption on \(\mu\). Since \(u\geq(nu-1)/(n-1)\) for \(0\leq u\leq1\), maximizing the two bounds over \(f\) gives
+\[
+                    b\geq\frac{n C(\bar\nu)-1}{n-1}
+                      \geq\frac{nc-1}{n-1}.
+\]
+This proves the upper bound. Restricting comparisons to those with identical last coordinate shows that any law on \(n+1\) coordinates has separation at most that of its marginal on the first \(n\) coordinates. Thus \(s_n\) is nonincreasing, and the bounds imply the stated convergence.
+\end{proof}
+
+For a graph \(H\), a fractional resolving function is a function \(g:V(H)\to[0,1]\) such that
+\(\sum_{w:d_H(x,w)\ne d_H(y,w)}g(w)\geq1\) for every \(x\ne y\).
+The fractional metric dimension \(\dim_f(H)\) is the minimum sum of these weights. The connection to the optimum separation is exact. Normalizing a resolving function of total weight \(F\) gives a law with separation at least \(1/F\). Conversely, a law of separation \(s>0\) gives a fractional resolving function \(g(w)=\min\{1,\mu(w)/s\}\) of total weight at most \(1/s\): truncation at one preserves every resolving inequality. Hence
+\begin{equation}\label{eq:frac}
+              \dim_f(G^{\square n})=\frac{1}{s_n},
+              \qquad
+              \lim_{n\to\infty}\dim_f(G^{\square n})=\frac{1}{s_*}.
+\end{equation}
+The normalization argument also shows that any optimal fractional resolving function has normalized separation \(s_n\). The size of its support can therefore be compared with the support bounds at \(s_*\).
+
+For vertex-transitive graphs, convexity and averaging the base law over automorphisms show that the uniform law optimizes \(C\). Averaging one-slot comparisons over automorphisms also shows that if the uniform law has \(A>D\), its value \(1-C\) is an upper bound on the separation of \emph{every} distribution on the power: for a pair attaining \(A\), the orbit average of its collision indicator in any fixed coordinate equals \(A\). Thus in this case \(s_n=s_*\). More generally, the uniform law on the whole power of a vertex-transitive graph is optimal because the power is vertex-transitive. This characterization of the fractional metric dimension is classical~\cite[Theorem 2.2]{FLW}.
+
+\section{Sublinear saturated sets when the two-coordinate inequalities are strict}
+\label{sec:strict}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}(1)]
+First let \(\nu\) be an optimizer with \(D(\nu)<c\). The minimum of the piecewise-linear function \(A\) is the optimum of a linear program with rational data. If some law had \(A<c\), a small positive move from \(\nu\) toward this law would strictly decrease \(A\) below \(c\) while keeping \(D<c\) by continuity. This contradicts the definition of \(c\). Thus \(\min A=c\), which is rational. The set of laws with \(A\leq c\) is a rational polytope. Its rational points are dense (it is the convex hull of finitely many rational vertices), so we can take a rational optimizing law with \(D<c\). Denote it again by \(\nu\). For the rest of the proof we consider a graph distance table, so its entries are integers.
+
+Fix a sufficiently large integer \(b\geq2\) divisible by the denominators of the probabilities \(\nu(y)\). Construct a random array of \(m=bL\) rows and \(n\) columns, divided into \(L\) blocks of \(b\) rows. Independently for each block and column, fill the column with a uniformly random permutation of the multiset having \(b\nu(y)\) copies of each \(y\in Y\). Any one-coordinate comparison has collision fraction exactly its base zero atom in every block, and hence at most \(c\).
+
+Consider a comparison involving \(k\geq2\) different coordinates. Each row, separately, has independent coordinates with law \(\nu\). By~\eqref{eq:cs}, its probability of a collision is at most \(D(\nu)<c\). The number of collisions in any block is between zero and \(b\), and different blocks are independent. Hoeffding's inequality gives a failure probability of the form \(\exp(-\gamma m)\), with \(\gamma>0\) depending on the fixed block size and the gap. If \(k<n/(\log n)^2\), the number of possible difference profiles is at most
+\[
+          \sum_{2\leq k<n/(\log n)^2}
+               \binom nk (K-1)^k
+                     =\exp(o(n/\log n)).
+\]
+Here and below we use the fact that the unchanged positions cancel out of the comparison. Thus, for \(m\) of order \(n/\log n\), the union bound handles all such comparisons with probability tending to one.
+
+For the other comparisons, fix the difference profile. Some nonzero row-difference function occurs at least \(k/(K-1)\) times. Within one block each occurrence produces an independent uniform permutation of a fixed integer vector in \(\mathbb Z^b\) whose entries are not all equal, since \(C(\nu)<1\). The span of differences between vectors in this permutation orbit is the hyperplane of vectors with coordinate sum zero. Indeed, interchanging unequal entries in any two specified positions gives a nonzero multiple of the corresponding coordinate difference vector. On projecting to a specified collection of \(t\) rows in the block, this span has dimension
+\[
+                            r_t=\min\{t,b-1\}.
+\]
+
+We use the elementary lattice maximal-atom estimate for a fixed finite probability law whose support differences span dimension \(r\): the maximum atom of the sum of \(N\) independent copies is \(O(N^{-r/2})\). To see this, translate a support atom to zero and take a lattice basis for the subgroup generated by the support differences. In these coordinates the modulus of the characteristic function equals one only at zero on the torus. Its covariance is positive definite, so the modulus is bounded above by \(\exp(-\gamma\|\theta\|^2)\) near zero and by a constant strictly less than one elsewhere. Fourier inversion gives the estimate. Convolution with other independent summands cannot increase a maximum atom. There are finitely many projected laws here, because \(b\) is fixed. It follows that the probability that all \(t\) specified rows of one block are tied is at most \(L_b k^{-r_t/2}\), with a fixed constant \(L_b\).
+
+If the full comparison has more than \(cm\) ties, there is a specified subset of \(\lceil cm\rceil\) rows all tied. Let \(t_\ell\) be the number of these rows in block \(\ell\). Then
+\[
+           \sum_{\ell=1}^{L} r_{t_\ell}
+                       \geq (1-1/b)\lceil cm\rceil.
+\]
+Using independent blocks, at most \(2^m\) choices of the subset, and at most \(K^n\) difference profiles, the probability of any failure in the range \(k\geq n/(\log n)^2\) is bounded by
+\[
+ \exp\left(n\log K-\frac{cm(1-1/b)}2
+                      (\log n-O(\log\log n))+O_b(m)\right).
+\]
+It tends to zero if \(m\sim \lambda n/\log n\) and
+\(\lambda>2\log K/[c(1-1/b)]\). For every \(\eta>0\), take \(b\) large enough first, and then choose a fixed \(\lambda<2\log K/c+\eta\) satisfying this inequality. Rounding \(m\) to a multiple of \(b\) costs \(O(1)\).
+
+The rows are distinct with high probability. For two fixed rows from the same block the probability of equality in a column is
+\[
+                 \frac{b\sum_y\nu(y)^2-1}{b-1}<1.
+\]
+For rows from different blocks it is \(\sum_y\nu(y)^2<1\). Different columns are independent, so the probability of a repeated row is bounded by \(O(m^2)\) times an exponentially small quantity. A realized array therefore gives a distinct saturated set of the asserted size.
+
+For the lower bound, let such a set have \(m\) rows. Retaining any \(\lfloor cm\rfloor+1\) of its rows gives an ordinary resolving set, since a pair can agree on at most \(cm\) rows. Let \(U\) be a uniformly random word in \(V(G)^n\). Its answer at each retained landmark is an integer sum of \(n\) independent bounded variables and has variance \(O_G(n)\). For an integer random variable \(Z\) of variance \(\sigma^2\), adding independent uniform noise on \([-1/2,1/2]\) and applying the maximum-entropy property of the Gaussian gives
+\[
+                    H(Z)\leq \tfrac12\log(2\pi e(\sigma^2+1/12)).
+\]
+The entropy of the vector of retained answers is \(H(U)=n\log q\) by injectivity. Entropy subadditivity now yields
+\[
+ n\log q\leq(\lfloor cm\rfloor+1)
+                  \left(\tfrac12\log n+O_G(1)\right).
+\]
+This is the lower bound on the leading coefficient.
+\end{proof}
+
+\section{A linear lower bound in the critical case}
+
+We next prove the support lower bound in Theorem~\ref{thm:dichotomy}(2). It applies to arbitrary real additive tables and to arbitrarily weighted distributions on their powers.
+
+Suppose that no optimizer of \(C\) has \(D<c\). Consider the compact convex polytope
+\[
+                    P=\{\nu:A(\nu)\leq c\}.
+\]
+For every \(\nu\in P\), at least one of the quantities
+\(D_f(\nu)=\|p_f^\nu\|_2^2\) is at least \(c\). Otherwise \(\nu\) would be an optimizing law with \(D<c\). The closed convex set
+\[
+ \{(u_f)_{f\in\mathcal F}:u_f\geq D_f(\nu)\text{ for every }f
+                              \text{ and some }\nu\in P\}
+\]
+is disjoint from the open set where all coordinates are less than \(c\). Closedness follows from compactness of \(P\), and convexity from convexity of the functions \(D_f\). Separation of these two convex sets gives nonnegative weights \(\lambda_f\) with sum one such that
+\[
+                    \sum_f\lambda_f\|p_f^\nu\|_2^2\geq c
+                    \qquad(\nu\in P).
+\]
+The nonnegativity follows from the unbounded positive directions of the first set, and the normalization is possible because the separating functional is nonzero. At any optimizer \(\nu_*\) of \(C\), equality holds because every squared norm is at most \(c\). Taking the one-sided derivative of this weighted quadratic along the segment from \(\nu_*\) to \(\nu\) gives
+\begin{equation}\label{eq:supporting}
+                  \sum_f\lambda_f
+                  \langle p_f^{\nu_*},p_f^\nu\rangle\geq c
+                  \qquad(\nu\in P).
+\end{equation}
+
+Let \(W\) have a distribution on \(Y^n\) with separation at least \(s_*\), and let \(m\) denote its support cardinality. Write \(\nu_i\) for the marginal law at coordinate \(i\). One-coordinate comparisons imply \(\nu_i\in P\). In the real Hilbert space of functions of \(W\), with the weighted inner product given by expectation, form vectors whose components are indexed by \(f\) and the difference values:
+\[
+                  v_i(W)=
+          \bigl(\sqrt{\lambda_f}\,(e_{f(W_i)}-p_f^{\nu_*})\bigr)_{f\in\mathcal F}.
+\]
+Here \(e_z\) is the unit vector corresponding to the value \(z\). Each \(v_i\) is nonzero, because at least one \(\lambda_f>0\) and each \(p_f^{\nu_*}\) has squared norm at most \(c<1\), so cannot be a point mass. For \(i\ne j\), using opposite copies of a row difference in the two coordinates gives
+\[
+                        \Prob(f(W_i)=f(W_j))\leq c.
+\]
+Together with~\eqref{eq:supporting} this yields
+\[
+ \langle v_i,v_j\rangle
+ \leq c-\sum_f\lambda_f\langle p_f^{\nu_i},p_f^{\nu_*}\rangle
+       -\sum_f\lambda_f\langle p_f^{\nu_j},p_f^{\nu_*}\rangle+c
+ \leq0.
+\]
+The vectors lie in a space of dimension at most \(mD_0\), where \(D_0\) is the fixed total number of entries of their component vectors. The classical bound for nonzero vectors with nonpositive mutual inner products states that their number is at most twice the dimension~\cite{Rankin}. For completeness, after normalization their Gram matrix has the form \(I-H\), with \(H\) symmetric, nonnegative entrywise, and zero on the diagonal. Positive semidefiniteness gives \(\lambda_{\max}(H)\leq1\), and the absolute-value bound on quadratic forms of a nonnegative symmetric matrix implies \(\|H\|_{\mathrm{op}}\leq1\). Thus the Gram matrix has eigenvalues at most two and trace \(n\), giving rank at least \(n/2\). In particular \(mD_0\geq n/2\), which proves the desired linear lower bound. The matching upper bound when a rational optimizer exists follows from Theorem~\ref{thm:rational}, proved next.
+
+\section{A linear construction from orthogonal arrays}
+\label{sec:oa}
+
+Fix a rational law \(\nu\) with \(C=C(\nu)<1\). Choose \(h\geq2\) so that \(\nu\) is the image of the uniform law on \(\mathbb Z/h\mathbb Z\) under a map \(\psi:\mathbb Z/h\mathbb Z\to Y\). The map need not be injective. We first construct an array on the raw alphabet \(\mathbb Z/h\mathbb Z\).
+
+\begin{definition}
+An array on \(h\) symbols has strength two if, when a row is chosen uniformly, every column is uniform and any two different columns are independent and uniform. Repeated rows are allowed in this definition.
+\end{definition}
+
+\subsection{An array with linearly many rows}
+
+For all sufficiently large \(n\), the prime number theorem in arithmetic progressions, with fixed modulus \(h\), gives a prime \(Q\equiv1\pmod h\) with \(n\leq Q\leq 3n/2\). Choose a surjective multiplicative character \(\chi:\F_Q^\times\to\mathbb Z/h\mathbb Z\), written additively. Let \(l\geq2\) be a constant to be fixed later. Index the rows by
+\[
+                 (t,u,z)\in(\F_Q\cup\{\infty\})
+                    \times(\mathbb Z/h\mathbb Z)^l
+                    \times\mathbb Z/h\mathbb Z.
+\]
+For each regular column indexed by \(a\in\F_Q\), its entry is
+\[
+    \begin{cases}
+       z+\chi(t-a), &t\in\F_Q,\ t\ne a,\\
+       z+u_1, &t=a,\\
+       z, &t=\infty.
+    \end{cases}
+\]
+The unfilled character matrix here is the classical matrix of the construction of Gibbons and Mathon~\cite[Construction 1]{GM}, up to transposition and sign conventions. The independent variable \(u_1\) fills the exceptional entries, and \(z\) makes each column uniform.
+
+For different regular columns \(a,b\), on \(t\ne a,b\) the ratio \((t-a)/(t-b)\), with \(\infty\) interpreted as one, runs bijectively through \(\F_Q^\times\). The difference of the columns is therefore uniform over \(\mathbb Z/h\mathbb Z\) on these \(Q-1\) rows in the \(t\) variable. At the two exceptional values of \(t\) the difference is uniform over \(u_1\). It is independent of \(z\), so the joint law of the two regular columns is uniform.
+
+Add \(H=2^{l-1}\) special columns indexed by vectors \(e=(e_2,\ldots,e_l)\in\{0,1\}^{l-1}\), with entries
+\[
+                        u_1+\sum_{j=2}^{l}e_j u_j.
+\]
+These columns are themselves uniform and pairwise independent, because the difference of distinct special columns has a coefficient \(1\) or \(-1\), and their values are shifted independently and uniformly by \(u_1\). A regular column and a special column are independent by the independent uniform shift \(z\). Choose all \(H\) special columns and any \(n-H\) regular columns. The resulting array has strength two and \((Q+1)h^{l+1}=O(n)\) rows.
+
+For a random block, permute the \(n\) columns uniformly, independently relabel the symbols of each column by a uniform permutation of \(\mathbb Z/h\mathbb Z\), and then apply \(\psi\) entrywise. Columnwise relabeling preserves strength two before decoding, and after decoding each column has law \(\nu\) with all two-column laws equal to \(\nu\otimes\nu\). This kind of relabeling is standard in randomized orthogonal-array sampling~\cite{Owen,Tang}.
+
+We also need the decoded rows to be distinct. For unequal raw symbols, the probability of unequal decoding after a uniform permutation is the fixed positive number
+\[
+                   \kappa=\frac{h}{h-1}
+                                  \left(1-\sum_y\nu(y)^2\right).
+\]
+If two raw rows have different \(u\)'s, they differ in at least \(H/2\) special columns. Indeed, a nonzero difference in some \(u_j\), \(j\geq2\), can be detected by pairing the special columns with opposite choices of \(e_j\); if only \(u_1\) differs, all special columns differ. The special entries depend only on \(u\), so the probability that decoded special entries fail to distinguish some pair of \(u\)'s is at most
+\[
+                           h^{2l}(1-\kappa)^{H/2}.
+\]
+Choose the constant \(l\) large enough that this is less than \(1/4\). For rows with the same \(u\) but distinct \((t,z)\), there are at most \((Q-1)/h+2\) regular column agreements, by the same ratio count with \(a\) now varying. If \(t=t'\) and \(z\ne z'\), all regular entries differ; the case of one infinite parameter follows by counting the character values of \(t-a\). Thus at least a constant times \(n\) columns differ, since \(Q\leq3n/2\) and \(h\geq2\). The chance of a decoded collision for any such pair is exponentially small, and there are only \(O(n^2)\) pairs. Consequently a random block has distinct decoded rows with probability at least \(1/2\) for all sufficiently large \(n\).
+
+\subsection{A concentration estimate for random relabeling}
+
+The essential estimate uses only strength two of the raw array. Let \(\epsilon>0\) be the gap in Lemma~\ref{lem:gap}, reduced if necessary. Put \(\theta=C-\epsilon/4\). For a fixed comparison with \(k\geq3\) active coordinates and assigned difference functions \(f_1,\ldots,f_k\), denote by \(Z\) the fraction of ties in a random block.
+
+\begin{lemma}\label{lem:oa}
+There exists \(a>0\), depending only on the fixed table and law, such that for every sufficiently large \(n\), uniformly in \(3\leq k\leq n\) and every comparison profile,
+\[
+                 \Prob(Z>\theta)\leq
+                                  \exp(-ak\log(en/k)).
+\]
+This bound holds for every strength-two array with \(n\) columns on the raw alphabet, under the column permutation and independent symbol relabeling described above.
+\end{lemma}
+
+\begin{proof}
+First choose a constant \(\Lambda>0\) so large that, for independent uniform raw symbols \(V_j\),
+\begin{equation}\label{eq:majorant}
+ \E \phi_k\left(\sum_{j=1}^k f_j(\psi(V_j))\right)\leq C-\epsilon/2,
+ \qquad
+ \phi_k(x)=\exp(-\Lambda x^2/k),
+\end{equation}
+uniformly for \(k\geq3\) and all profiles. We justify this for arbitrary real entries. A fixed type of difference law occurs at least \(k/|\mathcal F|\) times. Such a law, being nonconstant, is a mixture with a positive weight of the fair coin on two distinct values and a residual law. Since there are finitely many types, the positive mixture weights and the nonzero distances between the chosen values can be bounded below uniformly. Except for an event of probability \(\exp(-\Omega(k))\), at least a constant times \(k\) independent fair coins of one type are sampled. Conditional on the remaining variables, their sum lies on an arithmetic progression of fixed nonzero spacing. Its maximal atom is \(O(k^{-1/2})\) by the binomial mass estimate. It follows that any interval of length one has probability \(O(k^{-1/2})\), uniformly over its location and the profile. Summing the Gaussian weights of these intervals bounds the left side of~\eqref{eq:majorant} by \(O(k^{-1/2}+\Lambda^{-1/2})\). Thus a sufficiently large \(\Lambda\) works for sufficiently large \(k\). For the remaining finitely many values of \(k\) and profiles, increase \(\Lambda\), using Lemma~\ref{lem:gap} and the convergence of \(\phi_k\) to the indicator of zero. The earlier estimates remain valid by monotonicity. The function \(\phi_k\) has Lipschitz constant \(O(k^{-1/2})\), with \(\Lambda\) now fixed.
+
+We describe the experiment restricted to the active coordinates as a uniform injection of the \(k\) labeled functions into the \(n\) array columns, followed by independent uniform permutations of the raw symbols in each chosen column. Given a complete assignment, also choose an independent uniformly random order in which to reveal the \(k\) labels. For a subset \(J\) of already revealed labels, let \(F(J)\) be the average over the rows of the expectation of \(\phi_k\) at the sum of the revealed values and independent fresh terms with the laws corresponding to the unrevealed labels. The fresh terms are used only in defining this expectation, not in constructing any row. At the beginning \(F(\varnothing)\leq C-\epsilon/2\); at the end \(F([k])\) is the actual average of \(\phi_k\) and is at least the tie fraction.
+
+Consider a fixed prefix, a candidate next difference of type \(f\), and a permutation \(\pi\) of the raw alphabet. The increment if this label is placed in column \(a\) is of the form
+\[
+                    \Delta_{f,a,\pi}=\E_R b(R,X_a),
+\]
+where \(R\) is a uniformly chosen raw row, \(X_a\) is its entry in column \(a\), and \(b(R,x)\) is the change in the conditional expectation when the next term \(f(\psi(\pi x))\) is used instead of the average over a uniform raw symbol. For each fixed \(R\),
+\[
+                    \sum_x b(R,x)=0,\qquad
+                    |b(R,x)|=O(k^{-1/2}).
+\]
+The bound follows from the Lipschitz estimate and the fixed bound on the difference values.
+
+For each fixed symbol \(x\), the random variables
+\(1_{\{X_a=x\}}-1/h\), indexed by the array columns \(a\), are mutually orthogonal in the real Hilbert space of functions of \(R\), because the array has strength two. The zero-sum identity gives
+\[
+         \Delta_{f,a,\pi}
+             =\sum_x \E_R\bigl[b(R,x)(1_{\{X_a=x\}}-1/h)\bigr].
+\]
+Bessel's inequality, followed by Cauchy--Schwarz in the sum over symbols, implies a uniform bound
+\begin{equation}\label{eq:bessel}
+                     \sum_{a=1}^n \Delta_{f,a,\pi}^{\,2}
+                                       \leq K_0/k.
+\end{equation}
+Indeed, for each fixed \(x\), the sum of squares of the inner products is at most the squared norm of \(b(R,x)\) times the common squared norm of the centered indicators, which is \(O(1/k)\). The alphabet size is fixed, so the sum over \(x\) changes only the constant. This argument does not require \(b(R,x)\) to be independent of any column.
+
+Summing~\eqref{eq:bessel} over the finitely many difference types and permutations gives another constant \(K\) with the following property. For every fixed complete assignment, and any prefix \(J\), the realized increments \(\Delta_j\) corresponding to its unrevealed labels satisfy
+\begin{equation}\label{eq:energy}
+                     \sum_{j\notin J}\Delta_j^2\leq K/k,
+\end{equation}
+because the assigned columns are distinct. Also, for a fixed candidate label and column, averaging its increment over a fresh uniform relabeling gives zero.
+
+We now control the effect of unusually large increments by means of the random reveal order. Write \(r=k-|J|\) for the number of unrevealed labels. Conditional on a fixed complete assignment and the revealed prefix, the next label is uniform among the remaining labels. Thus~\eqref{eq:energy} gives
+\[
+        \E|\Delta|\leq\sqrt{K/(kr)},\qquad
+        \E\Delta^2\leq K/(kr).
+\]
+Put \(\tau=\epsilon/4\). Discard the last \(\lfloor\delta k\rfloor\) increments, where \(0<\delta<1/2\) is a small constant, and clip each retained increment to the interval \([-M/k,M/k]\), where \(M\) is a large constant. The expected sum of the absolute discarded increments is at most \(2\sqrt{K\delta}\), by summing \(r^{-1/2}\). For a retained increment the absolute clipping loss is at most \((k/M)\Delta^2\). Its expected sum is therefore at most
+\[
+                \frac K M(1+\log(1/\delta)).
+\]
+This also holds if \(\lfloor\delta k\rfloor=0\), since then \(k<1/\delta\) and the harmonic sum has the same bound. Choose \(\delta\) small and then \(M\) large so that the sum of the two expected losses is at most \(\tau/8\).
+
+For every fixed complete assignment with \(Z>\theta\), the potential increase \(F([k])-F(\varnothing)\) is greater than \(\tau\). Markov's inequality, applied to the absolute losses over the random reveal order, shows that with conditional probability at least \(1/2\) its sum of retained clipped increments is at least \(\tau/2\). We can therefore bound the probability of a bad assignment by twice the probability of this event in the joint randomness of assignment and reveal order.
+
+First suppose \(k\leq\delta_1 n\), where \(\delta_1<1/2\) is fixed and sufficiently small. Conditional on the exposed prefix and the next label, the unused column is uniform and its relabeling is independent and uniform. Averaging~\eqref{eq:bessel} over unused columns and permutations bounds the conditional second moment of the increment by \(K/[k(n-|J|)]\). Hence the conditional probability of \(\Delta>\tau/(4k)\) is at most \(K' k/n\), with a fixed constant \(K'\). The sum of clipped retained increments can reach \(\tau/2\) only if at least \(\lceil\tau k/(4M)\rceil\) of them exceed the threshold \(\tau/(4k)\) before clipping: the others contribute at most \(\tau/4\) in total. Iterated conditioning and a union bound over step subsets give the bound
+\[
+                  2^k(K'k/n)^{\lceil\tau k/(4M)\rceil}.
+\]
+A sufficiently small fixed \(\delta_1\) makes this at most
+\(\exp(-a_1 k\log(en/k))\), for some \(a_1>0\). The extra factor two from the reveal-order argument is absorbed by reducing \(a_1\), for all sufficiently large \(n\).
+
+For \(k>\delta_1 n\), the untruncated increment has conditional mean zero, since a fresh uniform relabeling has mean zero increment for every unused column. Its conditional second moment is bounded as before. Thus the absolute conditional clipping bias is at most \(K/[M(n-|J|)]\), and the total predictable bias of the retained increments is at most
+\[
+                   (K/M)(1+\log(1/\delta))\leq\tau/8.
+\]
+The retained clipped increments, after subtracting their conditional means, are martingale differences bounded in absolute value by \(2M/k\). Azuma's inequality bounds the probability of the required positive deviation by \(\exp(-\Omega(k))\). In this range \(\log(en/k)\leq\log(e/\delta_1)\), so a decrease of the constant in the exponent proves the required form of bound. Combining the two ranges proves the lemma.
+\end{proof}
+
+\subsection{Completion of the construction}
+
+Take \(T\) independent random blocks as above, with \(T\) a sufficiently large fixed integer. For a fixed comparison with \(k\geq3\) active coordinates, a total tie fraction greater than \(C\) requires a proportion at least
+\[
+                         \eta=\frac{C-\theta}{1-\theta}>0
+\]
+of its blocks to have tie fraction greater than \(\theta\). By Lemma~\ref{lem:oa} and independence, this has probability at most
+\[
+                       2^T\exp(-a\eta T k\log(en/k)).
+\]
+The number of possible profiles of size \(k\) is at most
+\(\binom nk|\mathcal F|^k\leq
+\exp((1+\log|\mathcal F|)k\log(en/k))\).
+Taking \(T\) large enough, the union bound tends to zero when summed over \(3\leq k\leq n\); here \(k\log(en/k)\) is increasing in \(k\leq n\), and its minimum in this range is \(3\log(en/3)\). One- and two-coordinate comparisons satisfy the required bound deterministically because the decoded blocks have exact one- and two-column marginals.
+
+It remains to consider the set rather than a multiset of landmarks. Each block has distinct decoded rows with probability at least \(1/2\). For rows from separate blocks each fixed row has independent coordinates with law \(\nu\), conditional on the column ordering, so the probability of a repeated row from two such blocks is \((\sum_y\nu(y)^2)^n\). Since \(T\) is fixed and each block has \(O(n)\) rows, the probability that all rows are distinct is at least \(2^{-T}-o(1)\). This positive probability is compatible with the probability \(1-o(1)\) of the separation property. Some realized array therefore consists of \(O(n)\) distinct questions with separation at least \(1-C\). This proves Theorem~\ref{thm:rational} and completes the proof of Theorem~\ref{thm:dichotomy}.
+
+\section{Hamming graphs, multipartite graphs, and stars}
+
+\subsection{Hamming graphs}
+
+For uniform landmarks in a complete graph \(K_q\), the law of any nonzero distance difference has masses \(1/q,1-2/q,1/q\) at \(-1,0,1\). The nonzero differences themselves consist of \(q(q-1)\) different functions. Uniformity is optimal by vertex-transitivity. For \(q\geq3\),
+\[
+ A=1-2/q,\qquad D=(1-2/q)^2+2/q^2,\qquad
+ A-D=\frac{2(q-3)}{q^2}.
+\]
+Every distribution on a Cartesian power has some one-coordinate comparison with distinguishing probability at most \(2/q\): averaging over all unordered pairs of distinct symbols in that coordinate gives exactly \(2/q\). The uniform product law attains this bound. For \(q\geq4\) we therefore have a strict gap, and Theorem~\ref{thm:dichotomy}(1) gives the claimed bounds.
+
+For \(q=2\), \(A=0\), \(D=1/2\). Two-coordinate comparisons with the same or opposite orientations give complementary collision events, hence one such comparison ties with probability at least \(1/2\) for any law. If a law attains separation \(1/2\), both events must have probability exactly \(1/2\). Encode each coordinate of its landmark word by a sign \(V_i\in\{-1,1\}\). Then \(\E V_iV_j=0\) for \(i\ne j\), so a law supported on \(m\) words has \(n\) nonzero mutually orthogonal functions in a space of dimension \(m\). Thus \(m\geq n\). Theorem~\ref{thm:rational} provides a linear number of distinct landmarks at the endpoint.
+
+For \(q=3\), the distribution of any one coordinate must be uniform at separation \(2/3\), because each single-coordinate comparison is tied precisely on one of the three symbols and the three tie probabilities sum to one. In two coordinates each of the six permutations of the three symbols specifies a possible tie event. Each permutation diagonal of the joint table consequently has sum at most \(1/3\). Averaging over permutations gives equality in every case. Comparing permutations differing by a swap shows that all \(2\times2\) mixed differences of the table vanish; together with uniform marginals this forces every entry to be \(1/9\). The three-symbol centered contrast spaces give a support lower bound of \(2n+1\), and a distinct equal-weight set must have cardinality divisible by nine. This argument and the linear upper bound for the ternary case were obtained by Tripodo~\cite{Tripodo}, with the stronger logarithmic correction to the lower bound mentioned in the introduction. Theorem~\ref{thm:rational} supplies a common construction for the binary and ternary cases, without relying on the ternary hierarchy. This proves Corollary~\ref{cor:hamming}.
+
+The strict-gap conclusion is not restricted to complete graphs. Consider the complete multipartite graph with \(t\geq2\) equal parts of size \(a\geq2\), with \(q=ta\geq5\) vertices. For vertices in the same part, their distance difference under the uniform law has masses \(1/q,1-2/q,1/q\) at \(-2,0,2\). For vertices in distinct parts, it has masses \(1/t,1-2/t,1/t\) at \(-1,0,1\). The largest zero atom is \(1-2/q\), and the squared norms of both distributions are strictly smaller than it: for the first distribution this follows as in the complete graph, and for the second it follows from \(1-2/t<1-2/q\) when \(t\geq3\), or from its squared norm \(1/2<1-2/q\) when \(t=2\). Thus its optimal separation is \(2/q\) and the corresponding least cardinality is \(\Theta(n/\log n)\).
+
+\subsection{Stars}
+
+Let \(o\) be the center of \(G=K_{1,r}\), and take the uniform distribution on its \(r\) leaves. For a center--leaf pair the difference law has masses \(1/r,1-1/r\) at the two values \(-1,1\), in one of the orders. For a leaf--leaf pair it has masses \(1/r,1-2/r,1/r\) at \(-2,0,2\). Its largest collision parameter is therefore
+\[
+                         C_0=(1-1/r)^2+1/r^2.
+\]
+Indeed \(C_0\) exceeds the leaf--leaf zero atom by \(2/r^2\) and is at least its squared norm, the difference being \(2(1-2/r)/r\). Thus the product of the uniform leaf law attains separation \(1-C_0=2(r-1)/r^2\).
+
+To show optimality and to study the equality case, let \(W\) have any landmark law on the power. Fix two distinct coordinates \(i,j\) and choose independently two uniform leaves \(a,b\). Compare the words with respective entries \((o,b)\) and \((a,o)\) at those coordinates; all other entries are identical. A landmark ties if and only if
+\[
+                        1_{\{W_i=a\}}=1_{\{W_j=b\}}.
+\]
+For a fixed landmark \(w\), the probability over \(a,b\) of a tie equals \(C_0\) if both coordinate entries are leaves, equals one if both are the center, and equals \(1-1/r\) if exactly one is the center. All three are at least \(C_0\) for \(r\geq2\). Averaging over \(W\) proves that no distribution has separation above \(1-C_0\). In particular this is \(s_n\) and \(s_*\).
+
+Suppose now that \(r\geq3\) and the optimum is attained. The last two probabilities are strictly greater than \(C_0\), so the entries at \(i,j\) must both be leaves almost surely. Applying this to every coordinate pair establishes leaf-only support. Write \(p_i(a)\) and \(p_{ij}(a,b)\) for the resulting marginals. Each comparison above must tie with probability exactly \(C_0\), because their uniform average equals \(C_0\) and none can exceed it. Therefore
+\[
+                  p_i(a)+p_j(b)-2p_{ij}(a,b)
+                        =1-C_0=\frac{2(r-1)}{r^2}.
+\]
+Summing over \(b\) gives \((r-2)p_i(a)+1=2(r-1)/r\), so \(p_i(a)=1/r\), and similarly \(p_j(b)=1/r\). Substituting gives \(p_{ij}(a,b)=1/r^2\). We have proved the stated pairwise independence and uniform marginals.
+
+For a law supported on \(m\) words, its real weighted Hilbert space of functions has dimension \(m\). The centered contrasts of each coordinate form a subspace of dimension \(r-1\). These subspaces are mutually orthogonal by the established pairwise independence, and they are orthogonal to the constants. Hence \(m\geq1+n(r-1)\). An equal-weight distinct set must, additionally, have cardinality divisible by \(r^2\), since every ordered pair of leaf values occurs with proportion \(1/r^2\).
+
+If \(r=2\), the same averaging argument shows that every comparison of the indicated form ties with probability exactly \(1/2\), although center entries need not be absent. Define \(V_i\) to be \(1\) and \(-1\) on the two leaves, and zero at the center. Taking the alternating sum of the four equalities for \(a,b\) gives \(\E V_i V_j=0\). A comparison of the two leaves in coordinate \(i\) alone distinguishes exactly the landmarks whose \(i\)-th entry is a leaf, so \(\E V_i^2\geq1/2\). The \(n\) contrast functions are nonzero and mutually orthogonal, giving support size at least \(n\).
+
+For every \(r\geq2\) the optimizing uniform leaf law is rational. Theorem~\ref{thm:rational} therefore supplies the matching linear order of the cardinality. This also applies to stars with a composite number of leaves without any prime-power assumption. The ordinary metric dimension of the product of two stars was studied by Davoodi and Jannesari~\cite{DJstar}; the invariant and the cardinality question considered here are different. Corollary~\ref{cor:star} follows.
+
+\section{Exact fractional metric dimension of pineapple powers}
+\label{sec:pineapple}
+
+The finite-power optimum need not equal its limit. We determine both quantities for a non-vertex-transitive family. The general product bounds of Feng, Lv and Wang~\cite[Section 4]{FLW} do not give these values: the base graph has fractional metric dimension one half less than half its order.
+
+\begin{definition}
+For integers \(\ell,t\geq2\), let \(P_{\ell,t}\) be the pineapple graph obtained by attaching \(\ell\) pendant vertices to one vertex \(Z\) of a complete graph on \(t+1\) vertices. Thus \(Z\) is universal, the leaf class \(L\) has \(\ell\) vertices, and the remaining clique class \(T\) has \(t\) vertices. We use this notation to distinguish the two classes; the graph is conventionally denoted \(K_{t+1}^{\ell}\), as in~\cite{TSH}.
+\end{definition}
+
+\begin{theorem}\label{thm:pineapple}
+Put \(G=P_{\ell,t}\). Then \(\dim_f(G)=(\ell+t)/2\).
+For \(n\geq2\), write \(c_n=1-s_n\) for the optimal collision probability. Define the continuous piecewise linear function
+\[
+ J(y)=j(j-1)+2j(y-j),\qquad j=\lfloor y\rfloor,\quad y\geq0,
+\]
+and, for \(0\leq p\leq1/\ell\), put
+\[
+ A_0(p)=1-\frac{2(1-\ell p)}{t},\qquad
+ F_n(p)=1-2p+\frac{2J(\ell np)}{\ell^2 n(n-1)}.
+\]
+There is a unique \(p_n\) for which \(A_0(p_n)=F_n(p_n)\).
+Except when \((\ell,t,n)=(2,2,2)\), we have
+\[
+             c_n=A_0(p_n),\qquad
+             \dim_f(G^{\square n})=\frac{1}{1-A_0(p_n)}.
+\]
+In the exceptional case \(c_2=6/11\) and \(\dim_f(G^{\square2})=11/5\).
+
+Let \(p_0\) be the smaller root of \((\ell+t)p-tp^2=1\). Then the limiting collision probability is \(c=A_0(p_0)\), and
+\begin{equation}\label{eq:pineapple-rate}
+ c-c_n=\frac{(2\ell/t)\,2p_0(1-\ell p_0)}
+               {\ell(2\ell/t+2-4p_0)n}+O(n^{-2}).
+\end{equation}
+In particular the limiting fractional metric dimension is irrational for every \(\ell,t\geq2\). For the five-vertex graph \(P_{2,2}\),
+\[
+ \dim_f(P_{2,2}^{\square n})
+        =1+\sqrt2-\frac{1}{2n}+O(n^{-2}).
+\]
+\end{theorem}
+
+The theorem concerns the optimum over weighted landmark laws. It does not assert an exact minimum number of distinct landmarks, either at the finite-power optimum or at its limit.
+
+\subsection{Two comparison averages}
+
+For \(n=1\), every pair of distinct vertices in either of \(L,T\) is distinguished only by those two vertices. Summing the fractional resolving inequalities within each class gives total weight at least \(\ell/2+t/2\). Assigning weight \(1/2\) to every vertex other than \(Z\) attains this bound: a pair not involving \(Z\) is distinguished by its own two vertices, and a pair involving \(Z\) is distinguished by every leaf.
+
+Suppose \(n\geq2\). For any landmark law, let \(K\) be its number of leaf coordinates and set \(p=\E K/(\ell n)\). Average the one-coordinate comparison of two distinct clique labels from \(T\), choosing both the coordinate and the ordered labels uniformly. Its distinguishing probability is at most \(2(1-\ell p)/t\), because the average mass of the \(T\) labels is at most \(1-\ell p\). Hence the largest collision probability is at least \(A_0(p)\).
+
+For another average, choose two distinct coordinates uniformly, with independent uniform leaf labels. Compare the center with the chosen leaf in the first coordinate and reverse the order in the second. The difference \(d(Z,w)-d(u,w)\), for a leaf \(u\), equals \(1\) at \(u\) and \(-1\) elsewhere. The two opposite comparisons tie precisely if both matching-leaf tests have the same outcome. The average collision probability is therefore
+\[
+              1-2p+\frac{2\E[K(K-1)]}{\ell^2 n(n-1)}
+              \geq F_n(p).
+\]
+Here \(J\) interpolates the sequence \(j(j-1)\) linearly between successive integers; it is convex and \(J(K)=K(K-1)\).
+
+The function \(A_0\) is strictly increasing. The slopes of \(F_n\) are
+\(-2+4j/(\ell(n-1))\), with \(0\leq j\leq n-1\), so \(F_n\) is nonincreasing. At \(p=0\) we have \(A_0(p)<F_n(p)\), while at \(p=1/\ell\) we have \(A_0(p)>F_n(p)\). This proves existence and uniqueness of the crossing and the lower bound \(c_n\geq A_0(p_n)\).
+
+\subsection{A candidate law}
+
+Use \(p=p_n\). Let \(K\) be supported on the two integers \(\lfloor \ell np\rfloor,\lceil\ell np\rceil\), with mean \(\ell np\). Choose its \(K\) leaf coordinates uniformly from the \(n\) coordinates, then choose the labels independently, uniformly from \(L\) or \(T\) according to the assigned class. In particular, no landmark contains \(Z\). Put
+\[
+ a=\ell p,\qquad b=1-a,\qquad x=b/t.
+\]
+The two comparison averages are equal for this law and their value is \(1-2x\). The crossing identity gives
+\[
+ x=p-\frac{\E[K(K-1)]}{\ell^2 n(n-1)}\leq p,
+ \qquad x\leq\frac1{\ell+t},\qquad
+ \frac ba\leq\frac t\ell .
+\]
+Both \(a,b\) are positive. We will verify that the largest collision probability is at most \(1-2x\), except in the single stated exceptional case.
+
+For either class, the probability that any \(r\leq n\) specified coordinates all belong to that class is at most its marginal probability to the power \(r\). Indeed, if \(M\) is the class count then this probability is \(\E(M)_r/(n)_r\), with \((u)_r=u(u-1)\cdots(u-r+1)\). For integer \(u\geq0\) this sequence is discretely convex: its second forward difference is \(r(r-1)(u)_{r-2}\geq0\) for \(r\geq2\); the cases \(r=0,1\) are immediate. The distribution supported on the two integers surrounding the mean minimizes its expectation at that mean. In our law both \(K\) and \(n-K\) have that property. Comparing each with a binomial count of the same mean proves the assertion. Consequently, if \(P_j\) is the probability that exactly \(j\) of two specified coordinates belong to \(T\), then
+\begin{equation}\label{eq:pineapple-pair}
+                 P_2\leq b^2,\qquad P_1=2(b-P_2)\geq2ab.
+\end{equation}
+
+Consider two distinct input words. Only the coordinates where they differ contribute to the difference of the distances. Table~\ref{tab:pineapple-laws} gives the possible single-coordinate difference laws, conditional on the assigned class, with the first vertex minus the second as the orientation. A pair of symbols from the same class always means two distinct labels. Reversing the orientation negates the difference. We can bound the maximum atom of the sum on a subset of the changed coordinates conditional on all class assignments: adding any of the other independent conditional differences cannot increase this maximum atom.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c|l|l}
+Pair type & Leaf class \(L\) & Clique class \(T\)\\ \hline
+\(ZL\) & \(1:1/\ell,\ -1:1-1/\ell\) & \(-1:1\)\\
+\(LL\) & \(\pm2:1/\ell,\ 0:1-2/\ell\) & \(0:1\)\\
+\(LT\) & \(-2:1/\ell,\ 0:1-1/\ell\) & \(2:1/t,\ 1:1-1/t\)\\
+\(ZT\) & \(-1:1\) & \(1:1/t,\ 0:1-1/t\)\\
+\(TT\) & \(0:1\) & \(\pm1:1/t,\ 0:1-2/t\)
+\end{tabular}
+\caption{Conditional difference laws; the notation \(v:q\) means that value \(v\) has probability \(q\). A signed pair \(\pm v:q\) assigns probability \(q\) to each sign.}
+\label{tab:pineapple-laws}
+\end{table}
+
+\subsection{Reductions using leaf comparisons}
+
+For any comparison of type \(ZL,LL\) or \(LT\), conditional on assignment to \(L\), the maximum atom is at most \(1-1/\ell\), and the squared mass norm is at most \(1-2/\ell+2/\ell^2\). For the \(LL\) type the latter follows from
+\(2/\ell^2+(1-2/\ell)^2\leq1-2/\ell+2/\ell^2\).
+Thus if there are at least two changed coordinates of these three types, choose two of them. When zero, one or two of the chosen coordinates are assigned to \(L\), the conditional maximum atom of their sum is bounded by \(1\), \(1-1/\ell\) or \(1-2/\ell+2/\ell^2\), respectively. The last bound is Cauchy--Schwarz. Averaging over the group assignments bounds the collision probability of the entire comparison by
+\[
+       1-2p+\frac{2\E[K(K-1)]}{\ell^2 n(n-1)}
+       =1-2x.
+\]
+For a comparison containing any coordinate of type \(LT\), the conditional maximum atom of that coordinate alone is at most \(1-1/\ell\) on \(L\), and at most \(1-1/t\) on \(T\). The averaged bound is \(1-p-x\leq1-2x\). A comparison changing only one coordinate, of type \(ZL\) or \(LL\), has collision probability zero or \(1-2p\), respectively. We may therefore assume that the changed coordinates, aside from at most one of type \(ZL\) or \(LL\), are all of type \(ZT\) or \(TT\).
+
+\subsection{At least three vertices in the noncentral clique}
+
+Suppose \(t\geq3\). A coordinate of type \(TT\) has conditional maximum atom at most \(1-2/t\) on \(T\) and at most one on \(L\). The averaged bound is \(1-2x\). We may exclude this type.
+
+Suppose next that there are two coordinates of type \(ZT\) with opposite orientations. Condition on the assignments outside these coordinates and on the number \(j\) of their assignments to \(T\). When \(j=1\), either placement is equally likely and the label laws of all other coordinates are independent of this choice. From Table~\ref{tab:pineapple-laws}, the conditional maximum atoms of the two-coordinate sum for \(j=0,1,2\) are
+\[
+             1,\qquad \frac{t-1}{2t},\qquad
+             1-\frac2t+\frac2{t^2}.
+\]
+The bound obtained on averaging is at most \(1-2x=1-(P_1+2P_2)/t\) if and only if \(t(t-1)P_1\geq4P_2\), which follows from~\eqref{eq:pineapple-pair} and \(b/a\leq t/\ell\).
+
+If three coordinates have type \(ZT\) with the same orientation, choose those three. With \(j\) assignments to \(T\) their sum, up to a shift and a possible sign reversal, has the binomial distribution with parameters \(j,1/t\). For \(t\geq4\) its maximum atom is \((1-1/t)^j\). Using the bound on the probability of two assignments to \(T\), and dropping a nonpositive cubic term in the expansion, its average is at most \(1-3x+3x^2\leq1-2x\). For \(t=3\) the four possible maximum atoms are \(1,2/3,4/9,4/9\); they are the values of
+\[
+                 1-j/3+\binom{j}{2}/9+\binom{j}{3}/9
+\]
+for \(j=0,1,2,3\). Their average is at most \(1-3x+3x^2+3x^3\leq1-2x\) because \(x\leq1/5\).
+
+It remains to consider at most two \(ZT\) coordinates, with the same orientation if there are two. For one such coordinate alone or with an \(LL\) coordinate, a tie requires the \(ZT\) difference to be zero, an event of probability \((t-1)x\leq1-2x\). With a \(ZL\) coordinate, a tie requires the \(ZT\) difference to be nonzero, of probability \(a+x\leq1-2x\).
+
+For two \(ZT\) coordinates alone, given the number of assignments to \(T\), the tie probability is zero, \(1/t\) or \((1-1/t)^2\). Its maximum is at most \(1-2/(t+2)\leq1-2x\). For two \(ZT\) coordinates and a \(ZL\) coordinate, a tie requires exactly one \(ZT\) difference to be zero, by parity. Its probability is bounded by
+\[
+                    \frac{t-1}{t}P_1+\frac{2(t-1)}{t^2}P_2,
+\]
+where \(P_j\) refers to the two \(ZT\) coordinates. Here \(n\geq3\), so \(P_1\leq2/3\): at a fixed population \(m\) of \(T\) coordinates the probability is \(2m(n-m)/(n(n-1))\leq2/3\). Since the coefficient of \(P_1\) is larger, the displayed bound is at most \(2(1-1/t^2)/3\leq1-2/(t+2)\). With an \(LL\) coordinate in place of \(ZL\), even parity is required and the bound is
+\[
+                P_0+P_1/t+P_2\bigl((t-1)^2+1\bigr)/t^2.
+\]
+This is at most \(1-2x\) if and only if \(t(t-2)P_1\geq2P_2\), again a consequence of~\eqref{eq:pineapple-pair}. This completes the proof for \(t\geq3\).
+
+\subsection{Two vertices in the noncentral clique}
+
+Suppose \(t=2\). Now the target probability is \(a=1-2x\geq\ell/(\ell+2)\geq1/2\). A coordinate of type \(ZT\) or \(TT\) gives a fair binary contribution when assigned to \(T\), and a deterministic contribution on \(L\); either of the two possible \(T\) values differs from the deterministic \(L\) value.
+
+First let all \(s\) changed coordinates have type \(ZT\) or \(TT\). If the deterministic sum with all \(s\) coordinates assigned to \(L\) is nonzero, the collision probability is at most \(1/2\). Otherwise, exactly one assignment to \(T\) makes a tie impossible, while for two or more such assignments the bound \(1/2\) still holds. The case \(s=1\) is immediate from the conditional laws. For \(s\geq2\), letting \(P_j\) now denote the probability of exactly \(j\) assignments to \(T\) among the \(s\) coordinates, it follows that the collision probability is at most \((1+P_0-P_1)/2\).
+
+We claim \(P_0-P_1\leq1-2b\). At a fixed integer population \(m\leq n/2\) of \(T\) coordinates, if \(P_0>0\), then
+\[
+ \frac{P_1}{P_0}=\frac{sm}{n-m-s+1}\geq\frac{m}{n-m},
+ \qquad P_0\leq1-m/n.
+\]
+Consequently \(P_0-P_1\leq1-2m/n\); this also holds if \(P_0=0\). For odd \(n\), the two populations \(m=(n\pm1)/2\) both give \(P_1\geq P_0\) by the same ratio when \(P_0>0\) and \(s\geq2\). Thus the claim holds also at mean population \(n/2\). Since our population distribution is supported on the adjacent integers surrounding its mean \(nb\leq n/2\), the claim follows by interpolation between integer populations and, when needed, the half-integer \(n/2\). Hence the collision bound is at most \(1-b=a\).
+
+Next let one of the \(s\geq2\) changed coordinates have type \(ZL\) or \(LL\), and the rest have type \(ZT\) or \(TT\). Condition on the number of assignments to \(T\). For at least two assignments the collision probability is at most \(1/2\), by a fair binary contribution. For no assignment to \(T\) it is at most \(1-1/\ell\). For exactly one, each of the \(s\) possible placements is equally likely. The exceptional placement is that in which the \(ZL\) or \(LL\) coordinate is assigned to \(T\); then the sum is deterministic. If it is nonzero, the conditional collision probability is at most \(1/2\). If it is zero, consider moving the single assignment to \(T\) to a different coordinate. Moving it to a \(TT\) coordinate changes that coordinate's value by \(\pm1\), whereas the change of the \(ZL\) or \(LL\) coordinate is even, so a tie is impossible. Moving it to a \(ZT\) coordinate changes its value by \(1\) or \(2\) up to a sign. Only the change of magnitude two, of probability \(1/2\), can be canceled by the change of magnitude two at the \(ZL\) or \(LL\) coordinate, with the required sign and conditional probability \(1/\ell\). Hence each of these placements has collision probability at most \(1/(2\ell)\). For \(s\geq3\),
+\[
+                  \frac{1+(s-1)/(2\ell)}{s}\leq\frac12.
+\]
+If \(s=2\) and the additional coordinate has type \(LL\), exceptional success requires the other coordinate to have type \(TT\), so the swapped placement cannot tie and the same bound \(1/2\) holds. If \(s=2\) and the additional coordinate has type \(ZL\), exceptional success is possible only when the other coordinate is of type \(ZT\) with opposite orientation.
+
+Outside this final configuration, the average collision probability is thus bounded by
+\[
+         \frac12+\left(\frac12-\frac1\ell\right)P_0
+         \leq\frac12+\left(\frac12-\frac1\ell\right)a^s
+         \leq a.
+\]
+The first inequality uses the falling-factorial bound for \(L\) assignments. For the last, replace \(a^s\) by \(a^2\); the difference between \(a\) and the resulting expression is concave in \(a\), and is nonnegative at both endpoints of \([\ell/(\ell+2),1]\).
+
+In the final configuration take the two coordinates in the order \(ZL,TZ\). Write \(A_2\) for the probability of two assignments to \(L\), and \(AB=a-A_2\) for the probability of one specified assignment to \(L\) and the other to \(T\). Directly using Table~\ref{tab:pineapple-laws}, the collision probability is
+\[
+          (1-1/\ell)A_2+(1+1/(2\ell))AB\leq a
+          \quad\Longleftrightarrow\quad A_2\geq a/3.
+\]
+For \(n\geq4\), Jensen's inequality gives
+\[
+     A_2=\frac{\E[K(K-1)]}{n(n-1)}
+          \geq\frac{a(na-1)}{n-1}\geq a/3.
+\]
+For \(n=3\), the integer inequality \(K(K-1)\geq2(K-1)\) instead gives \(A_2\geq a-1/3\geq a/3\). For \(n=2,\ell\geq3\), we have \(A_2\geq2a-1\geq a/3\) by \(a\geq3/5\). The only case not covered by the candidate law is \(\ell=t=n=2\).
+
+\subsection{The exceptional square}
+
+Let \(\ell=t=n=2\). Averaging a landmark law over the permutations of labels within each class in each coordinate and the interchange of coordinates cannot increase its largest collision probability. The resulting law is uniform on each of the six classes of words, of types \(ZZ,ZL,ZT,LL,LT,TT\), with arbitrary total probabilities on the classes.
+
+Consider comparisons of distance differences of types \((ZL,LZ)\), \((ZL,TZ)\) and \((TT,\text{unchanged})\). Their collision probabilities conditional on each of the six landmark classes are the entries of the rows of the matrix
+\[
+ \begin{array}{c|cccccc}
+     & ZZ&ZL&ZT&LL&LT&TT\\ \hline
+ (ZL,LZ)&1&1/2&1&1/2&1/2&1\\
+ (ZL,TZ)&1&3/4&1/2&1/2&5/8&0\\
+ (TT,\text{unchanged})&1&1&1/2&1&1/2&0
+ \end{array}.
+\]
+These entries follow by averaging the indicator of equality of the two distance sums over the landmark words in each class. More explicitly, number the vertices \(0,1,2,3,4\), with \(0=Z\), \(1,2\in L\), and \(3,4\in T\), and use the distance matrix
+\[
+ D_0=\begin{pmatrix}
+ 0&1&1&1&1\\1&0&2&2&2\\1&2&0&2&2\\1&2&2&0&1\\1&2&2&1&0
+ \end{pmatrix}.
+\]
+For the first two comparisons take the ordered symbol pairs \(((0,1),(1,0))\) and \(((0,1),(3,0))\), respectively, and for the third take \(((3,4),(0,0))\). In each case the entry for a landmark class \(O\) is the count
+\[
+ \frac{1}{|O|}\sum_{(u,v)\in O}
+     \mathbf{1}_{\{D_0(i,u)-D_0(j,u)+D_0(k,v)-D_0(l,v)=0\}},
+\]
+where \(((i,j),(k,l))\) is the indicated pair of symbol pairs. Multiplying the three rows by \(6/11,4/11,1/11\), respectively, and summing gives a row with every entry at least \(6/11\). This certifies the required lower bound for every law.
+
+For an attaining law, take total probabilities \(2/11,8/11,1/11\) on the landmark classes \(LL,LT,TT\), respectively, and zero on the others. Equivalently, give individual landmark words in those classes weights \(2/44,4/44,1/44\), respectively. The nine possible ordered comparison types in one coordinate, modulo permutations within the classes, are
+\[
+             0,\ ZL,\ LZ,\ ZT,\ TZ,\ LL,\ TT,\ LT,\ TL,
+\]
+where \(0\) means unchanged. Their representative ordered symbol pairs are, in the same order,
+\[
+ (0,0),\ (0,1),\ (1,0),\ (0,3),\ (3,0),\
+ (1,2),\ (3,4),\ (1,3),\ (3,1).
+\]
+Using the same distance matrix \(D_0\), the complete collision table multiplied by \(44\) is
+\[
+ \begin{pmatrix}
+ 44&0&0&10&10&20&24&12&12\\
+ 0&20&24&10&24&0&10&6&4\\
+ 0&24&20&24&10&0&10&4&6\\
+ 10&10&24&17&10&2&17&12&5\\
+ 10&24&10&10&17&2&17&5&12\\
+ 20&0&0&2&2&8&16&14&14\\
+ 24&10&10&17&17&16&10&5&5\\
+ 12&6&4&12&5&14&5&10&6\\
+ 12&4&6&5&12&14&5&6&10
+ \end{pmatrix}.
+\]
+Each entry is the sum of the integer weights \(2,4,1\) for the words of the corresponding \(LL,LT,TT\) classes satisfying the same distance equality as above. This supplies a finite exact computation of every entry with no approximation. The entry \(44\) corresponds to changing neither coordinate and is excluded. The largest other entry is \(24\), proving \(c_2=6/11\). Equation~\eqref{eq:frac} gives the asserted fractional dimension.
+
+\subsection{Irrational limits and the first-order term}
+
+For fixed \(\ell,t\), the rounded count in the candidate law has variance at most \(1/4\). Thus, uniformly in \(p\),
+\[
+ F_n(p)=1-2p+2p^2-\frac{2p(1-\ell p)}{\ell(n-1)}
+                   +O(n^{-2}).
+\]
+The limiting crossing is \(A_0(p_0)=1-2p_0+2p_0^2\), giving
+\[
+              p_0=\frac{\ell+t-\sqrt{(\ell+t)^2-4t}}{2t}.
+\]
+It lies in \((0,1/\ell)\), by the strict opposite inequalities at the two endpoints. The derivative of the difference \(A_0(p)-(1-2p+2p^2)\) is \(2\ell/t+2-4p\), bounded below by \(2\ell/t>0\) throughout \([0,1/\ell]\). The uniform estimate therefore yields \(p_n-p_0=O(1/n)\). Expanding the crossing equation at \(p_0\) gives
+\[
+ p_0-p_n=\frac{2p_0(1-\ell p_0)}
+                 {\ell(2\ell/t+2-4p_0)n}+O(n^{-2}).
+\]
+Since \(c=\lim c_n=A_0(p_0)\), multiplication by \(2\ell/t\) proves~\eqref{eq:pineapple-rate}. The limiting value is also the collision parameter \(c\) in~\eqref{eq:base}, by Theorem~\ref{thm:cap}.
+
+Put \(u=\ell+t\). If \(t<\ell\), then the discriminant \(u^2-4t\) lies strictly between \((u-1)^2\) and \(u^2\). If \(t\geq\ell\), then it lies strictly between \((u-2)^2\) and \((u-1)^2\), since \(2u-1<4t<4u-4\). It is never a square, so the limiting collision probability \(c\), the limiting separation \(1-c\), and the limiting fractional metric dimension \(1/(1-c)\) are irrational. In particular, no rational optimizing base distribution exists for any of these graphs: for a rational base law all entries in~\eqref{eq:base} are rational.
+
+When \(\ell=t=2\), \(p_0=1-1/\sqrt2\) and \(c=2-\sqrt2\). In this case~\eqref{eq:pineapple-rate} reduces to
+\[
+ c-c_n=\frac{(\sqrt2-1)^2}{2n}+O(n^{-2}).
+\]
+Expanding \(1/(1-c_n)\) proves the stated formula for \(\dim_f(P_{2,2}^{\square n})\), completing the proof of Theorem~\ref{thm:pineapple}. Every finite graph has a rational fractional metric dimension by linear programming with rational data. Thus none of the irrational limiting fractional values of these pineapple graphs is attained at a finite power.
+
+\section{Irrational optima and a general finite-power improvement}
+\label{sec:irrational}
+
+The exact pineapple result gives specific irrational examples and their precise finite-power optima. We now show that a strict finite-power improvement and polynomial-size saturated sets exist for every finite table with irrational limiting collision parameter.
+
+\subsection{Strict finite-power improvement}
+
+\begin{proof}[Proof of Theorem~\ref{thm:irrational}]
+Let \(c\) be irrational, take an optimizer \(\nu\) for \(C\), and restrict the base question alphabet to its support \(Y_0\). All its probabilities on \(Y_0\) are positive. Denote the probability vector \(p_f^\nu\) simply by \(p_f\); the projection of a signed vector \(v\) on \(Y_0\) to difference values is denoted by \(v_f\).
+
+Let \(F\) be the rational affine space of vectors of total mass one on \(Y_0\) obtained by imposing every equality between whole difference-law vectors \(p_f=p_g\) that holds at \(\nu\). These are rational linear constraints. For each \(f\) satisfying \(\|p_f\|_2^2=c\), its projection cannot be constant on \(F\): a nonempty rational affine linear system has a rational solution, so a constant projection would be rational coordinatewise and its squared norm rational. There is therefore a tangent vector \(v\) to \(F\) with \(v_f\ne0\) for every such \(f\). Indeed, the finitely many conditions \(v_f=0\) describe proper linear subspaces of the tangent space. In addition \(v_f=v_g\) whenever \(p_f=p_g\).
+
+There is a probability law \(\omega\) on \(Y_0\) with \(A(\omega)<c\). The minimum of \(A\) on this restricted simplex is rational by linear programming, and is at most \(c\), so it is strictly smaller. For a small positive constant \(\delta\), set
+\[
+                        \nu^{(n)}=\nu+\frac{\delta}{n}(\omega-\nu).
+\]
+Choose signs \(\sigma_1,\ldots,\sigma_n\in\{-1,1\}\) uniformly subject to equal numbers of both signs if \(n\) is even. If \(n\) is odd, choose the majority sign uniformly and the signs uniformly subject to counts differing by one. In both cases each sign has mean zero, and for \(i\ne j\),
+\[
+            \E\sigma_i\sigma_j=
+             \begin{cases}-1/(n-1),&n\text{ even},\\
+                           -1/n,&n\text{ odd}.
+             \end{cases}
+\]
+Conditional on the signs, draw the landmark coordinates independently with laws \(\nu^{(n)}+\tau\sigma_i v\), where \(\tau>0\) is a sufficiently small fixed constant. Positivity on \(Y_0\) is maintained if \(\tau,\delta\) are sufficiently small.
+
+Under the resulting law, the marginal is \(\nu^{(n)}\). Every one-coordinate collision inequality that was tight at \(\nu\) is reduced by a positive constant times \(1/n\); all others retain a fixed gap for small \(\delta\). For a two-coordinate comparison, because opposite difference functions also belong to \(\mathcal F\), write its collision probability as the coincidence probability for two difference values of types \(f,g\). At the product law it is \(\langle p_f,p_g\rangle\leq c\). Equality implies \(p_f=p_g\) and \(\|p_f\|_2^2=c\), by Cauchy--Schwarz and the definition of \(c\). Under our new law the probability is exactly
+\[
+      \langle p_f^{\nu^{(n)}},p_g^{\nu^{(n)}}\rangle
+                         +\tau^2\E(\sigma_i\sigma_j)\langle v_f,v_g\rangle.
+\]
+For a previously tight pair, \(v_f=v_g\ne0\). Fix \(\tau>0\) sufficiently small; then take \(\delta>0\) so small that the \(O(\delta/n)\) change in the first term is dominated by the negative second term, whose magnitude is at least \(\tau^2\|v_f\|_2^2/n\). The maximum over this finite collection is at most \(c-\gamma/n\) for some \(\gamma>0\). The nontight comparisons stay uniformly below \(c\) by smallness of the perturbations.
+
+For three or more differing coordinates, condition on the signs and all but three of those coordinates. At the base law every triple convolution has maximum atom at most \(c-\epsilon\) by Lemma~\ref{lem:gap}. The probabilities of all triple atoms are continuous functions of the three finite laws. A small choice of \(\tau,\delta\) therefore keeps all the conditional triple atom probabilities below \(c-\epsilon/2\), uniformly in the sign patterns and \(n\geq2\). This proves that the new law on the power has separation at least \(s_*+\gamma'/n\) for a fixed \(\gamma'>0\). Theorem~\ref{thm:cap} gives the matching upper bound of order \(1/n\).
+
+Sample \(m=\lceil L n^2\log n\rceil\) independent landmarks from the law just constructed, with \(L\) sufficiently large. The number of profiles with one or two active positions is \(O(n^2)\), and for each their collision probability is at most \(c-\gamma'/n\). Hoeffding's inequality and the union bound show that with probability tending to one all such profiles have empirical collision fraction at most \(c\). For the at most \((1+|\mathcal F|)^n\) other profiles the gap is fixed, so the analogous union bound also tends to zero. Finally, all conditional base laws give at least two symbols masses bounded below by a positive constant. The probability of any fixed word is at most \((1-\gamma'')^n\) for a constant \(\gamma''>0\), by conditioning on the signs. The chance of a repeated landmark is thus bounded by \(O(m^2)(1-\gamma'')^n=o(1)\). A distinct saturated set of the desired cardinality exists for all sufficiently large \(n\).
+\end{proof}
+
+\section{Polynomial-size saturated sets for all finite tables}
+
+The preceding theorem does not cover the possibility that \(c\) is rational but no rational optimizer is known to exist. We now treat this case.
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly}]
+The irrational case is Theorem~\ref{thm:irrational}; hence assume \(c\) rational. Let \(\nu\) be an optimizing law with support \(Y_0\). On the space of vectors of total mass one on \(Y_0\), impose every rational affine equality satisfied by \(\nu\), and denote the resulting affine space by \(F\). A finite rational system of equations suffices, because the space of coefficient vectors of affine equations on this finite-dimensional space has finite dimension. In particular \(F\) has a rational point and a basis of rational tangent vectors. We will round coordinates in that basis, rather than probabilities separately.
+
+Every active one-coordinate constraint \(p_f^\nu(0)=c\) is preserved throughout \(F\), since \(c\) is rational. Every equality \(p_f^\nu=p_g^\nu\) between two whole difference laws is also preserved. Moreover, if all entries of \(p_f^\nu\) are rational, then that projection is constant on \(F\). For any active quadratic constraint \(\|p_f^\nu\|_2^2=c\) with at least one irrational entry, the projection varies on \(F\), as a constant projection would be rational by evaluation at a rational point of \(F\). Choose a rational tangent vector \(v\) such that \(v_f\ne0\) for every such active irrational projection (a finite union of proper linear subspaces cannot cover the tangent space, and rational vectors are dense there). If there are none, take \(v=0\). Fix a small rational \(\tau>0\) such that \(\nu\pm\tau v\) are positive on \(Y_0\), and sufficiently close to \(\nu\) to retain a fixed strict three-term gap as in Lemma~\ref{lem:gap}.
+
+By Bertrand's postulate, take a prime \(P\) between \(n^2\) and \(2n^2\) and, using a fixed rational point and basis for \(F\), round the coordinates of \(\nu\) in this basis to multiples of \(1/P\). The rounded vector \(\nu'\) belongs to \(F\), satisfies \(\|\nu'-\nu\|=O(P^{-1})\), and, for all sufficiently large \(n\), is positive on \(Y_0\). The two laws \(\nu'\pm\tau v\) have a common denominator dividing \(D_1P\), for a fixed positive integer \(D_1\) independent of \(n\). They also retain the strict three-term gap.
+
+We construct a finite family of sign vectors using a binary character table. Let \(B=2^{\lceil\log_2(n+1)\rceil}\) and take \(n\) distinct nonconstant binary characters on a group of order \(B\) that is a vector space over \(\F_2\). Across its \(B\) rows, the characters have zero mean, and the product of any two different characters has zero mean. Delete the all-plus row of the identity element and concatenate the negatives of all remaining rows. The resulting \(2(B-1)\) sign vectors \(\sigma\) satisfy
+\begin{equation}\label{eq:signs}
+        \E\sigma_i=0,\qquad \E\sigma_i\sigma_j=-1/(B-1)
+                           \quad(i\ne j),
+\end{equation}
+under the uniform law on these rows. Here \(n\leq B-1<2(n+1)\).
+
+For each sign vector make a block using the same fixed strength-two array on a raw alphabet of size \(D_1P\), whose construction is specified below. Relabel every column independently and uniformly, and decode the raw symbols in coordinate \(i\) to the law \(\nu'+\tau\sigma_i v\), possible since its probabilities are multiples of \(1/(D_1P)\). Across the collection of these blocks, called one stack, all one-coordinate tie fractions are at most \(c\). Indeed their mean base law is \(\nu'\), which preserves the active equalities and, for sufficiently large \(n\), the inactive slack. The tie fraction for a two-coordinate comparison with difference laws \(p_f,p_g\), reversing the second function as necessary, is exactly
+\begin{equation}\label{eq:poly-tie}
+             \langle p_f^{\nu'},p_g^{\nu'}\rangle
+                          -\frac{\tau^2}{B-1}\langle v_f,v_g\rangle
+\end{equation}
+by~\eqref{eq:signs} and the exact two-column marginals. At a previously tight pair \(p_f^\nu=p_g^\nu\) and the common projection has squared norm \(c\). If its entries are rational, then it is constant on \(F\) and \(v_f=v_g=0\); the expression in~\eqref{eq:poly-tie} is exactly \(c\). Otherwise \(v_f=v_g\ne0\); the negative term has order \(1/n\) and dominates the rounding error \(O(P^{-1})=O(n^{-2})\) in the first term. All nontight inequalities keep their slack for large \(n\). These assertions about one- and two-coordinate comparisons hold for every realization of the relabeling.
+
+For every comparison differing at at least three coordinates, the expected block tie fraction is at most \(c-\epsilon'\) for some \(\epsilon'>0\) independent of \(n\). For each fixed raw row the relabelings are independent, giving the prescribed coordinate laws; the uniform gap for three independent differences gives the bound after conditioning on the rest. The tie fractions in different blocks are independent and bounded in \([0,1]\). A fixed sufficiently large number of independent stacks contains a sufficiently large constant times \(n\) such blocks. Hoeffding's inequality, with a union bound over at most \((1+|\mathcal F|)^n\) difference profiles, shows that with probability tending to one all these comparisons have tie fraction at most \(c\).
+
+We give a polynomial-size raw array with distinct rows differing in a positive fraction of the coordinates. For large \(n\), the prime \(P\) does not divide \(D_1\). Represent a raw symbol by its components in finite fields of orders \(q_1,\ldots,q_j,P\), where the \(q_i\) are the mutually coprime prime-power factors of \(D_1\). For the field \(\F_P\), take as rows all linear functionals on \(\F_P^2\), evaluated at \(n\) different vectors \((1,a)\) with \(a\in\F_P\). Two different columns give independent uniform entries. Two distinct rows agree in at most one position.
+
+For each fixed field \(\F_q\) among the other factors, take the least integer \(b\geq2\) with \((q^b-1)/(q-1)\geq n\). There exist \(n\) different one-dimensional subspaces of \(\F_q^b\) such that every hyperplane contains at most \(3n/4\) of them. To see this, choose a uniform \(n\)-subset of all the one-dimensional subspaces. For any hyperplane the proportion of subspaces that it contains is less than \(1/q\leq1/2\). A sampling-without-replacement Hoeffding inequality bounds the chance of containing more than \(3n/4\) sampled lines by an exponentially small quantity. There are \(O_q(n)\) hyperplanes by minimality of \(b\), so the union bound tends to zero. Choose representatives of these \(n\) subspaces and use all linear functionals on \(\F_q^b\) as rows. Any two columns are independent uniform since their representatives are linearly independent. Two different rows agree only on a hyperplane, so differ in at least \(n/4\) entries.
+
+Take the Cartesian product of the row sets of the component arrays, using the product of their entries at each position as the raw symbol. The new array has strength two, and any two different rows differ at a positive fraction of the positions, because they differ in some component. It has at most
+\[
+                          P^2\prod_{i=1}^j O_{q_i}(n)
+                                      =O_{D_1}(n^{4+j})
+\]
+rows; an empty product is allowed when \(D_1=1\). A fixed number of stacks has \(O(n)\) blocks and thus polynomially many rows in total.
+
+Finally, two rows in one raw block which differ in a positive fraction of their positions have exponentially small probability of identical decoded words. At each unequal raw entry, the chance of unequal decoding is bounded below uniformly in \(n\), since the decoded laws \(\nu'\pm\tau v\) each assign positive masses bounded below to at least two symbols. Relabelings are independent across columns. Rows in separate blocks likewise have an exponentially small probability of equality, by independence and the uniform strict bound below one on the largest atom of their base laws. The union bound over polynomially many pairs proves that all decoded rows are distinct with probability tending to one. Together with the separation property, this produces a distinct saturated set of polynomial size and proves the theorem.
+\end{proof}
+
+\section{Concluding remarks}
+
+The convex criterion in Theorem~\ref{thm:dichotomy} separates the exact separation problem into a case in which \(n/\log n\) equal-weight landmarks suffice for graphs, and a case in which linear support is necessary even when arbitrary weights and dependence are admitted. The latter case has a matching linear construction whenever the base optimization has a rational optimizer. In particular, the difference between the binary or ternary Hamming graph and the Hamming graphs with larger fixed alphabets is an order-of-growth distinction, not just a difference in a bounded coefficient. At the same time the pineapple family in Theorem~\ref{thm:pineapple} shows that the rationality assumption cannot simply be presumed. It also gives exact finite-power fractional values and their limiting expansion for a non-vertex-transitive family.
+
+Several quantitative questions remain open. The leading cardinality coefficients in the strict-gap case are generally not determined by the bounds proved here. Nor do we determine the least support at an irrational optimum: the linear lower bound and the polynomial upper bound do not match. The power optimum itself can exceed its limit by order \(1/n\), as shown in Theorem~\ref{thm:irrational}. It would be interesting to characterize when the finite-power separation equals its limiting value, independently of the size of the sets attaining it.
+
+\paragraph{Reproducibility.}
+All the arguments in this paper are analytical. The auxiliary source includes finite arithmetic checks of the five-vertex irrational limit, the complete primal and dual tables for the exceptional pineapple square, the character and special-column array construction, and the balanced-sign construction. These checks are illustrations, not assumptions used in the asymptotic arguments.
+
+\paragraph{AI usage.}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AM}
+S.~Arumugam and V.~Mathew,
+The fractional metric dimension of graphs,
+Discrete Math. \textbf{312} (2012), 1584--1590.
+\href{https://doi.org/10.1016/j.disc.2011.05.039}{doi:10.1016/j.disc.2011.05.039}.
+
+\bibitem{AMS}
+S.~Arumugam, V.~Mathew and J.~Shen,
+On fractional metric dimension of graphs,
+Discrete Math. Algorithms Appl. \textbf{5} (2013), 1350037.
+\href{https://doi.org/10.1142/S1793830913500377}{doi:10.1142/S1793830913500377}.
+
+\bibitem{Berman}
+G.~Berman,
+Families of generalized weighing matrices,
+Canad. J. Math. \textbf{30} (1978), 1016--1028.
+\href{https://doi.org/10.4153/CJM-1978-086-8}{doi:10.4153/CJM-1978-086-8}.
+
+\bibitem{BB}
+R.~C. Bose and K.~A. Bush,
+Orthogonal arrays of strength two and three,
+Ann. Math. Statist. \textbf{23} (1952), 508--524.
+\href{https://doi.org/10.1214/aoms/1177729331}{doi:10.1214/aoms/1177729331}.
+
+\bibitem{DJstar}
+A.~Davoodi and M.~Jannesari,
+Metric dimension of Cartesian product of stars,
+preprint (2025).
+\href{https://arxiv.org/abs/2512.04620v1}{arXiv:2512.04620v1}.
+
+\bibitem{ER}
+P.~Erd\H{o}s and A.~R\'enyi,
+On two problems of information theory,
+Publ. Math. Inst. Hungar. Acad. Sci. \textbf{8} (1963), 229--243.
+\href{https://www.renyi.hu/~p_erdos/1963-12.pdf}{Article}.
+
+\bibitem{FLW}
+M.~Feng, B.~Lv and K.~Wang,
+On the fractional metric dimension of graphs,
+Discrete Appl. Math. \textbf{170} (2014), 55--63.
+\href{https://doi.org/10.1016/j.dam.2014.01.006}{doi:10.1016/j.dam.2014.01.006};
+\href{https://arxiv.org/abs/1112.2106v2}{arXiv:1112.2106v2}.
+
+\bibitem{FKKMY}
+E.~Fern\'andez, S.~Klav\v{z}ar, D.~Kuziak, M.~Mu\~noz-M\'arquez and I.~G.~Yero,
+On the weak \(k\)-metric dimension of Hamming graphs,
+Discrete Optim. \textbf{60} (2026), 100945.
+\href{https://doi.org/10.1016/j.disopt.2026.100945}{doi:10.1016/j.disopt.2026.100945}.
+
+\bibitem{GM}
+P.~B. Gibbons and R.~Mathon,
+Construction methods for Bhaskar Rao and related designs,
+J. Austral. Math. Soc. Ser. A \textbf{42} (1987), 5--30.
+\href{https://doi.org/10.1017/S1446788700033929}{doi:10.1017/S1446788700033929}.
+
+\bibitem{JP}
+Z.~Jiang and N.~Polyanskii,
+On the metric dimension of Cartesian powers of a graph,
+J. Combin. Theory Ser. A \textbf{165} (2019), 1--14.
+\href{https://doi.org/10.1016/j.jcta.2019.01.002}{doi:10.1016/j.jcta.2019.01.002}.
+
+\bibitem{KYY}
+C.~X. Kang, I.~G. Yero and E.~Yi,
+The fractional \(k\)-metric dimension of graphs,
+Appl. Anal. Discrete Math. \textbf{13} (2019), 203--223.
+\href{https://arxiv.org/abs/1706.05550v2}{arXiv:1706.05550v2}.
+
+\bibitem{LN}
+K.~Laipaporn and K.~Neammanee,
+A non-uniform concentration inequality for randomized orthogonal array sampling designs,
+Thai J. Math. \textbf{4} (2006), 11--34.
+\href{https://thaijmath.com/index.php/thaijmath/article/download/33/31/40}{Article}.
+
+\bibitem{Owen}
+A.~B. Owen,
+Orthogonal arrays for computer experiments, integration and visualization,
+Statist. Sinica \textbf{2} (1992), 439--452.
+\href{https://www3.stat.sinica.edu.tw/statistica/j2n2/j2n27/j2n27.htm}{Article}.
+
+\bibitem{Rankin}
+R.~A. Rankin,
+The closest packing of spherical caps in \(n\) dimensions,
+Glasgow Math. J. \textbf{2} (1955), 139--144.
+\href{https://doi.org/10.1017/S2040618500033219}{doi:10.1017/S2040618500033219}.
+
+\bibitem{Shrikhande}
+S.~S. Shrikhande,
+Generalized Hadamard matrices and orthogonal arrays of strength two,
+Canad. J. Math. \textbf{16} (1964), 736--740.
+\href{https://doi.org/10.4153/CJM-1964-070-1}{doi:10.4153/CJM-1964-070-1}.
+
+\bibitem{Tang}
+B.~Tang,
+Orthogonal array-based Latin hypercubes,
+J. Amer. Statist. Assoc. \textbf{88} (1993), 1392--1397.
+\href{https://doi.org/10.1080/01621459.1993.10476423}{doi:10.1080/01621459.1993.10476423}.
+
+\bibitem{TSH}
+H.~Topcu, S.~Sorgun and W.~H.~Haemers,
+On the spectral characterization of pineapple graphs,
+Linear Algebra Appl. \textbf{507} (2016), 267--273.
+\href{https://doi.org/10.1016/j.laa.2016.06.018}{doi:10.1016/j.laa.2016.06.018}.
+
+\bibitem{Tripodo}
+J.~Tripodo,
+Linear-size two-thirds resolving sets in ternary Hamming graphs,
+\href{https://hexagonmath.org/2612.04080v1}{Hexagon 2612.04080v1} (2026).
+
+\end{thebibliography}
+\end{document}

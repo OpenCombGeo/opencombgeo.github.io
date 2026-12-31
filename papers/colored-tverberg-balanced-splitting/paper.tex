@@ -1,0 +1,481 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{graphicx}
+\hypersetup{pdftitle={Colored Tverberg partitions with a bounded number of colors},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\VC}{\operatorname{VCdim}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\title{Colored Tverberg partitions with a bounded number of colors}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let a point--convex-set separable convexity space have Helly number at most \(h\) and a halfspace range space of VC dimension at most \(v\). We prove that \(O(hv\log(2h))\) color classes, each consisting of exactly \(r\) points, admit a partition into \(r\) rainbow sets whose convex hulls have a common point. In particular, in such a space of Radon number \(D\), \(O(D^2\log(2D))\) colors suffice, independently of \(r\). Under the convex-set separation axiom \(S_4\), we prove that \(O(D\min\{h,r\})\) colors suffice; the resulting quadratic bound in \(D\) is optimal in the worst case along a sequence, by the known uncolored lower bound. Our first proof constructs a partition of a finite range space into rainbow transversals, each retaining a fixed fraction of the relative density of every heavy range. The second adapts the separation-tree method to injective random allocations of prescribed color classes and completes a full rainbow partition after extraction.
+\end{abstract}
+\noindent\textbf{Keywords:} colored Tverberg theorem, abstract convexity, VC dimension, epsilon-nets, balanced splitting.
+
+\section{Introduction}
+
+The classical Tverberg theorem asserts that every set of \((d+1)(r-1)+1\) points in \(\mathbb R^d\) can be partitioned into \(r\) subsets whose convex hulls have a common point. Its colored variants require the parts to satisfy prescribed constraints with respect to a coloring of the original set. In particular, B\'ar\'any and Larman \cite{BL} proved that any three classes of \(r\) points in the plane admit a partition into \(r\) rainbow triples with intersecting convex hulls. The corresponding sharp question in dimension \(d\) asks for \(d+1\) color classes of size \(r\). We consider an abstract convexity setting and seek a number of colors depending on the complexity of the space, but not on \(r\).
+
+We first recall the relevant definitions.
+
+\begin{definition}
+A \emph{convexity space} is a pair \((X,\mathcal C)\), where \(X\) is a set and \(\mathcal C\) is a family of subsets containing \(X\) and \(\varnothing\) and closed under intersections. Members of \(\mathcal C\) are called convex sets. The convex hull of \(A\subseteq X\), denoted by \(\conv(A)\), is the intersection of all convex sets containing \(A\).
+
+The Helly number is at most \(h\) if every finite family of convex sets has nonempty intersection whenever each of its subfamilies of at most \(h\) members does. The Radon number is at most \(D\) if every \(D\)-element subset of \(X\) can be partitioned into two nonempty subsets with intersecting convex hulls. A halfspace is a set \(H\subseteq X\) for which both \(H\) and \(X\setminus H\) are convex. Write \(\mathcal H\) for the family of halfspaces.
+
+The space satisfies the separation axiom \(S_3\) if for every convex set \(C\) and \(x\notin C\) there is a halfspace containing \(x\) and disjoint from \(C\). It satisfies \(S_4\) if any two disjoint convex sets can be separated by a halfspace, that is, one is contained in the halfspace and the other in its complement. When singletons are convex, \(S_4\) implies \(S_3\); we do not impose singleton convexity in the results under \(S_4\).
+\end{definition}
+
+\begin{definition}
+For a family of subsets \(\mathcal R\) of a set \(P\), a subset \(A\subseteq P\) is shattered if the traces \(\{R\cap A:R\in\mathcal R\}\) comprise all subsets of \(A\). The VC dimension \(\VC(\mathcal R)\) is the supremum of the sizes of shattered finite subsets.
+
+Given pairwise disjoint classes \(P_1,\ldots,P_\ell\) of labels, a \emph{rainbow transversal} contains exactly one label from each class. A rainbow partition is a partition of their union into rainbow transversals. The labels can represent points of \(X\), allowing several labels to represent the same point. In that case the convex hull of a set of labels means the convex hull of its image in \(X\).
+\end{definition}
+
+In July 2026, Keller and Smorodinsky \cite{KS} obtained two quantitative colored Tverberg theorems for separable convexity spaces of Radon number \(D\). Their Theorem 1.5 gives a partition of color classes of size \(r\) such that every \(k\) of the resulting convex hulls intersect, provided that there are \(O(kD\log(kDr))\) classes. Taking \(k=D-1\) and applying the Helly theorem yields a common intersection with \(O(D^2\log(Dr))\) colors when \(r>D\). Thus the class size is optimal, but the number of colors grows with \(r\). Their Theorem 1.10 instead fixes the number of colors at \(O(D^3)\) and requires each class to have at least \(C_Dr\) points for a constant \(C_D\).
+
+Cho, Holmsen, Jung and Liu \cite{CHJL} subsequently proved a centerpoint theorem and an uncolored Tverberg bound of order \(hv\log(2h)r\) under \(S_3\), where \(h\) is the Helly number and \(v\) is the VC dimension of the halfspaces. In their Appendix A they also established a rainbow epsilon-net lemma and a colorful selection lemma: for \(O(hv\log(2h))\) colors, some point lies in at least half the hulls of all rainbow transversals. Their Corollary A.5 then obtains \(r\) disjoint rainbow sets with intersecting hulls from classes of size at least \(2\ell(r-1)+1\). These results do not give a common intersection for a full partition of classes of size exactly \(r\).
+
+Our main result combines the optimal class size with a number of colors independent of \(r\).
+
+\begin{theorem}\label{thm:main}
+Let \((X,\mathcal C)\) satisfy \(S_3\), have Helly number at most \(h\), and satisfy \(\VC(\mathcal H)\le v\), where \(h,v\) are positive integers. Let \(r\ge1\) be an integer. If \(P_1,\ldots,P_\ell\) are disjoint classes, each consisting of exactly \(r\) labels representing points of \(X\), and
+\begin{equation}\label{eq:size}
+\ell\ge \left\lceil 2^{20}hv\log(2h)\right\rceil,
+\end{equation}
+then there is a rainbow partition \(T_1,\ldots,T_r\) such that
+\[
+\bigcap_{j=1}^r\conv(T_j)\ne\varnothing .
+\]
+All logarithms in this note are natural.
+\end{theorem}
+
+\begin{corollary}\label{cor:radon}
+Let \((X,\mathcal C)\) satisfy \(S_3\) and have finite Radon number \(D\ge2\). Then \(O(D^2\log(2D))\) colors, each consisting of exactly \(r\) points, suffice for a rainbow partition into \(r\) parts with intersecting convex hulls, uniformly for all positive integers \(r\).
+\end{corollary}
+
+The corollary has no extra compactness assumption and requires only point--convex-set separation. It does not settle the sharp Euclidean problem of \(d+1\) colors, nor does it improve the colorful shattering theorem of \cite{KS}, which has additional \(k\)-wise and union-of-convex-sets applications.
+
+For comparison, Cho et al.\ \cite[Theorem 5.3 and Corollary 5.4]{CHJL} obtained the uncolored upper bound \(O(D^2\log(2D)r)\) under \(S_3\). In October 2026, Keller, Parvatikar and Tran \cite[Theorem 1.3 and Theorem 4.1]{KPT} proved the stronger uncolored bound \(O(Dhr)\) under \(S_4\), using a separation tree, and established a matching quadratic obstruction in the Radon number \cite[Theorem 1.5]{KPT}. We adapt their method to obtain the following colored counterpart.
+
+\begin{theorem}\label{thm:s4}
+Let \((X,\mathcal C)\) satisfy \(S_4\), have finite Radon number \(D\ge3\), and have Helly number \(h\). Let \(r\ge1\) be an integer and let \(q\) be the least power of two not smaller than \(\min\{h,r\}\). If there are at least \(2^{30}Dq\) disjoint color classes, each consisting of exactly \(r\) labels representing points of \(X\), then there is a rainbow partition into \(r\) sets whose convex hulls have a common point.
+\end{theorem}
+
+In particular \(O(D\min\{h,r\})\) colors suffice, and by Levi's inequality \(h<D\) this gives a uniform \(O(D^2)\) bound independent of \(r\). The quadratic lower bound in \cite{KPT} applies here as well, since every rainbow partition is an uncolored partition. We give the precise transfer in Section~\ref{sec:s4}. Both results concern the exact-size rainbow partition, rather than a new uncolored upper bound.
+
+We first prove Theorem~\ref{thm:main} through simultaneous heavy-range preservation. Section~\ref{sec:s4} then develops the stronger estimate using convex-set separation.
+
+\section{Rainbow partitions of heavy ranges}
+
+We prove the combinatorial statement underlying Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:range}
+Let \(P=P_1\sqcup\cdots\sqcup P_\ell\), where each \(P_i\) is a finite set of \(r\) labels, and let \(\mathcal R\subseteq 2^P\) have VC dimension at most \(v\). Let \(h,v\ge1\) be integers, and suppose \eqref{eq:size} holds. There exists a rainbow partition \(T_1,\ldots,T_r\) such that for every \(R\in\mathcal R\) with \(|R|\ge |P|/h\) and every \(j\),
+\begin{equation}\label{eq:retention}
+\frac{|R\cap T_j|}{\ell}
+\ge \frac12\frac{|R|}{|P|}.
+\end{equation}
+\end{theorem}
+
+In particular every transversal is an epsilon-net for the same range system at \(\varepsilon=1/h\), with no dependence on the number of transversals in the bound \eqref{eq:size}. The essential distinction from the usual epsilon-net problem is that the transversals must exhaust a prescribed partition of the ground set. One good transversal, or a positive fraction of good transversals in a random partition, need not leave suitable sets for the remaining labels.
+
+The proof avoids a union bound over the \(r\) transversals. Instead, we split the classes simultaneously into two smaller groups of equal class sizes, preserving the relative densities of all original heavy ranges in both groups. We then repeat the same procedure within each group. Recursive splitting and summation of degree losses have been used in cover-decomposition, notably by Bollob\'as, Pritchard, Rothvo{\ss} and Scott \cite{BPRS}. Here the number of relevant traces is controlled by VC dimension, and the split is constrained by the given color classes.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\textwidth]{figure-1.png}
+\caption{Balanced splitting within each color class. Every node has the same number \(m\) of labels in each class; each child inherits either \(\lfloor m/2\rfloor\) or \(\lceil m/2\rceil\) labels from each class. The dark outlines represent membership in one fixed heavy range. The relative density loss is controlled at every split, so each terminal rainbow transversal meets the range. The figure illustrates the recursion, not the numerical threshold of the theorem.}
+\label{fig:split}
+\end{figure}
+
+We use the following standard finite sampling estimate.
+
+\begin{lemma}\label{lem:concentration}
+Suppose \(\ell\) disjoint classes each contain \(m\) labels, with \(a_i\) marked labels in class \(i\). Independently in each class choose a uniformly random \(s\)-element subset, where \(1\le s\le m\). Let \(Z\) be the number of marked labels among all chosen labels, and let
+\[
+\mu=\Exp Z=\frac{s}{m}\sum_{i=1}^{\ell}a_i.
+\]
+Then, for every \(0<\delta<1\),
+\[
+\Prob\{Z<(1-\delta)\mu\}\le\exp(-\delta^2\mu/2).
+\]
+\end{lemma}
+\begin{proof}
+Put \(q_i=a_i/m\). The count \(Z_i\) in class \(i\) is hypergeometric. The moment generating function comparison for sampling without replacement \cite[Section 6]{Hoeffding} gives, for any real \(t\),
+\[
+\Exp e^{tZ_i}\le(1-q_i+q_i e^t)^s.
+\]
+Indeed, the left-hand side is the elementary symmetric mean of order \(s\) of \(m\) positive numbers, namely \(a_i\) copies of \(e^t\) and \(m-a_i\) copies of \(1\). Maclaurin's inequality bounds this mean by the \(s\)-th power of their arithmetic mean. Independence across classes now gives
+\[
+\Exp e^{tZ}\le
+\prod_{i=1}^{\ell}(1-q_i+q_i e^t)^s
+\le \exp\big(\mu(e^t-1)\big).
+\]
+For \(t=\log(1-\delta)<0\), Markov's inequality yields
+\[
+\Prob\{Z<(1-\delta)\mu\}
+\le\exp\big(-\mu[\delta+(1-\delta)\log(1-\delta)]\big)
+\le \exp(-\delta^2\mu/2).
+\]
+The last step follows by differentiating the inequality
+\(\delta+(1-\delta)\log(1-\delta)\ge\delta^2/2\).
+\end{proof}
+
+\subsection{One balanced split}
+
+Fix the collection of original heavy ranges
+\[
+\mathcal R_0=\{R\in\mathcal R: |R|\ge |P|/h\}.
+\]
+At a stage of the recursion let the current node be a set \(Q\subseteq P\) containing exactly \(m\) labels of each class, \(m\ge2\). For \(R\in\mathcal R_0\) put \(p_Q(R)=|R\cap Q|/(\ell m)\). Assume that \(p_Q(R)\ge 1/(2h)\) for every \(R\in\mathcal R_0\).
+
+Choose uniformly a subset of size \(\lfloor m/2\rfloor\) from the current labels of each class, independently across the classes, and place these subsets in the first child. The residual labels form the second child. Each child has a fixed size \(s\) per class and is marginally a uniformly random such selection independently across classes; the two children themselves are not independent. In both cases \(s\ge m/3\).
+
+Define
+\begin{equation}\label{eq:delta}
+\delta_m=\left(\frac{24hv}{\ell m}\log\frac{2e\ell m}{v}\right)^{1/2}.
+\end{equation}
+We will verify below that \(0<\delta_m<1/2\) for every \(m\ge2\) under \eqref{eq:size}. For a fixed original heavy range \(R\) and either child \(Q'\), the expected number of labels in \(R\cap Q'\) is \(\mu=p_Q(R)\ell s\ge\ell m/(6h)\). Lemma~\ref{lem:concentration} gives
+\begin{align*}
+\Prob\{p_{Q'}(R)<(1-\delta_m)p_Q(R)\}
+&\le \exp(-\delta_m^2\mu/2)\\
+&\le \exp\left(-2v\log\frac{2e\ell m}{v}\right).
+\end{align*}
+The number of distinct traces of \(\mathcal R_0\) on \(Q\) is at most the number of traces of \(\mathcal R\), which by the Sauer--Shelah lemma \cite{Sauer,Shelah} is at most
+\[
+\sum_{j=0}^{v}\binom{\ell m}{j}\le(e\ell m/v)^v,
+\]
+since \(\ell m\ge v\). Two ranges with the same trace have identical failure events. Taking the union over traces and the two children, the probability of any failure is at most
+\[
+2(e\ell m/v)^v(2e\ell m/v)^{-2v}
+=\frac{2}{(4e\ell m/v)^v}<1.
+\]
+Consequently there exists a split for which
+\begin{equation}\label{eq:child}
+p_{Q'}(R)\ge(1-\delta_m)p_Q(R)
+\qquad (R\in\mathcal R_0)
+\end{equation}
+in both children simultaneously.
+
+\subsection{Accumulation of relative losses}
+
+We show that the total loss along any branch of this recursion is less than \(1/2\). Suppose a root-to-leaf branch contains internal node sizes \(m_0,m_1,\ldots,m_b\), indexed in reverse order from the smallest size to the largest. Since every internal node has at least two labels of each class and every child has at most the ceiling of half its parent's size, we have
+\[
+m_0\ge2,\qquad m_{j+1}\ge2m_j-1.
+\]
+It follows that \(m_j\ge2^j+1\). Put \(B=2e\ell/v\). Since \(\ell\ge v\), we have \(B\ge2e\), and the function \(x\mapsto \log(Bx)/x\) is decreasing on \(x\ge1\). By \eqref{eq:delta},
+\begin{align*}
+\sum_{j=0}^b\delta_{m_j}
+&\le\sqrt{\frac{24hv}{\ell}}
+\sum_{j=0}^{\infty}\sqrt{\frac{\log B+j\log2}{2^j}}\\
+&\le\sqrt{\frac{24hv\log B}{\ell}}
+\sum_{j=0}^{\infty}(j+1)2^{-j/2}\\
+&=(6+4\sqrt2)\sqrt{\frac{24hv\log B}{\ell}}\\
+&<12\sqrt{\frac{24hv\log B}{\ell}}.
+\end{align*}
+Here we used \(\log B\ge\log2\) and \(\sqrt{j+1}\le j+1\).
+
+Write \(\ell_0=\lceil 2^{20}hv\log(2h)\rceil\). For \(h,v\ge1\), \(\ell_0\le 2^{21}hv\log(2h)\), so
+\begin{align*}
+\log(2e\ell_0/v)
+&\le22\log2+1+\log h+\log\log(2h)\\
+&\le26\log(2h).
+\end{align*}
+We used \(1<2\log2\), \(\log h\le\log(2h)\), and \(\log\log(2h)\le\log(2h)\). The square of the preceding upper bound on the loss, at \(\ell=\ell_0\), is therefore at most
+\[
+\frac{3456\cdot 26}{2^{20}}<\frac14.
+\]
+Moreover, \(\log(2e\ell/v)/\ell\) is decreasing for \(\ell\ge v\). Thus under \eqref{eq:size}, every such branch satisfies
+\begin{equation}\label{eq:sum}
+\sum_{j=0}^b\delta_{m_j}<\frac12.
+\end{equation}
+The same calculation bounds the sum for any initial portion of a branch, or for a single node of size \(m\ge2\). In particular \(0<\delta_m<1/2\) whenever a split is required.
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+If \(r=1\), the entire label set is already a rainbow transversal and \eqref{eq:retention} is immediate. Suppose \(r\ge2\). At the root, \(p_P(R)\ge1/h\) for \(R\in\mathcal R_0\). At every node, choose a split satisfying \eqref{eq:child}. The choice is possible by the preceding estimate provided the node densities are at least \(1/(2h)\).
+
+We verify that this hypothesis is maintained. At a node reached by successive splits of sizes \(m^{(1)},\ldots,m^{(a)}\), we have
+\[
+p_Q(R)\ge p_P(R)\prod_{i=1}^{a}(1-\delta_{m^{(i)}})
+\ge p_P(R)\left(1-\sum_{i=1}^{a}\delta_{m^{(i)}}\right)
+>\frac{p_P(R)}2\ge\frac1{2h}.
+\]
+The product inequality follows by induction from nonnegativity of the losses, and the strict bound follows from \eqref{eq:sum}. This proves inductively that every required split is possible. No common random success event over different nodes is necessary.
+
+The process terminates at nodes containing exactly one label of each class. Since every split partitions each class without omissions, there are exactly \(r\) such terminal nodes and they form a rainbow partition of \(P\). The last density estimate at each terminal node gives \eqref{eq:retention}.
+\end{proof}
+
+\section{The geometric application}
+
+We recall the centerpoint lemma from Cho, Holmsen, Jung and Liu \cite[Lemma 5.1]{CHJL}, including the short proof because it explains how the heavy ranges arise.
+
+\begin{lemma}\label{lem:center}
+Let \((X,\mathcal C)\) have Helly number at most \(h\), and let \(P\) be a nonempty finite set of labels representing points of \(X\). Then there is a point \(x\in X\) such that every halfspace \(H\) containing \(x\) contains the images of at least \(|P|/h\) labels, counted with their multiplicities.
+\end{lemma}
+\begin{proof}
+Write \(N=|P|\). Consider the finite family of convex hulls of the images of label subsets \(A\subseteq P\) satisfying \(|A|>(1-1/h)N\). The complements of any at most \(h\) such label sets have total cardinality strictly less than \(N\); hence these sets have a common label. Their hulls therefore intersect, and the Helly property yields a point \(x\) common to the entire finite family.
+
+If a halfspace \(H\) contains \(x\) but fewer than \(N/h\) labels have images in \(H\), the labels whose images lie outside \(H\) form a set of size greater than \((1-1/h)N\). Its convex hull is contained in the complementary convex halfspace \(X\setminus H\). This contradicts the choice of \(x\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(P\) be the disjoint union of the color classes, and let \(\pi:P\to X\) map every label to its represented point. The family of label traces
+\[
+\mathcal R=\{\pi^{-1}(H):H\in\mathcal H\}
+\]
+has VC dimension at most \(v\). Indeed, a shattered label subset cannot contain two labels with the same image, and its image must then be shattered by \(\mathcal H\).
+
+Choose \(x\) as in Lemma~\ref{lem:center} for \(P\). Each halfspace containing \(x\) gives a range in \(\mathcal R\) of cardinality at least \(|P|/h\). Apply Theorem~\ref{thm:range} to obtain a rainbow partition \(T_1,\ldots,T_r\) which meets every such halfspace in every part.
+
+Suppose that \(x\notin\conv(T_j)\) for some \(j\). By \(S_3\), a halfspace containing \(x\) is disjoint from \(\conv(T_j)\), and hence from every image of a label of \(T_j\). This contradicts the hitting property. Thus \(x\) belongs to every convex hull.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:radon}]
+The classical inequality between the Helly and Radon numbers gives \(h\le D-1\), as also recalled in \cite[Corollary 5.4]{CHJL}. Furthermore \(\VC(\mathcal H)\le D-1\). To see this, if a set of \(D\) points were shattered by halfspaces, for every partition of it into two nonempty parts there would be a halfspace containing the first part and disjoint from the second. The convex hull of the first part would lie in that halfspace and the convex hull of the second in its complement. Hence the set would have no Radon partition, a contradiction. Substituting \(h=v=D-1\) in Theorem~\ref{thm:main} proves the assertion.
+\end{proof}
+
+\section{A quadratic bound under convex-set separation}\label{sec:s4}
+
+Under \(S_4\), the stronger bound in Theorem~\ref{thm:s4} is obtained by adapting the separation-tree argument of Keller, Parvatikar and Tran \cite[Section 4]{KPT}. There are two differences from their uncolored proof. First, the random allocation must put the labels of each prescribed color into distinct bins. Second, after obtaining intersecting hulls of some bins, we must complete the bins without repeating any color. We establish the required probability estimate using conditional uniform permutations and then apply their extraction lemma.
+
+\subsection{The geometric input}
+
+We record explicitly the results from \cite{KPT} that will be used. The \emph{colorful Helly number} \(h_c\) of a convexity space is the least integer such that, given \(h_c\) finite nonempty families of convex sets, if every choice of one set from each family has nonempty intersection, then at least one family has nonempty total intersection. Keller, Parvatikar and Tran \cite[Theorem 1.1]{KPT} proved that in a convexity space of Helly number \(h\) and finite Radon number \(D\ge3\),
+\begin{equation}\label{eq:hc}
+h_c\le h2^D.
+\end{equation}
+We will use the following extraction lemma.
+
+\begin{lemma}[Keller, Parvatikar and Tran, Lemma~3.6]\label{lem:extract}
+Let a convexity space have Helly number \(h\ge2\) and colorful Helly number \(h_c\), and let \(k\ge h\). Consider a labeled family of \(2k\) convex sets, with repetitions allowed. Call an \(h\)-element subfamily bad if its intersection is empty. If at most
+\[
+(4h^2h_c)^{-h}\binom{2k}{h}
+\]
+of its \(h\)-element subfamilies are bad, then some \(k\) members have nonempty intersection.
+\end{lemma}
+
+The statement permits empty convex sets. It is the extraction lemma for ordinary Tverberg partitions in \cite{KPT}, and will be applied without modification to labeled bins. We also use their following separation-tree lemma, recalling the short geometric argument.
+
+\begin{lemma}[Keller, Parvatikar and Tran, Lemma~4.2]\label{lem:septree}
+Let \(Q_1,\ldots,Q_q\) be disjoint finite label sets representing points of an \(S_4\)-separable convexity space, where \(q\ge2\) is a power of two. If
+\[
+\bigcap_{j=1}^q\conv(Q_j)=\varnothing,
+\]
+there is a full binary tree of depth \(\log_2 q\), with leaves labeled \(1,\ldots,q\) in order, and a halfspace query at every internal node, such that every label in \(\bigsqcup_{j=1}^q Q_j\) is routed to a leaf different from its own index.
+\end{lemma}
+\begin{proof}
+A node has a convex region \(U\) of points routed to it and a subset \(I\) of consecutive leaf indices. Maintain
+\[
+U\cap\bigcap_{j\in I}\conv(Q_j)=\varnothing.
+\]
+At the root this is the hypothesis with \(U=X\). Let \(I_0,I_1\) be the equal halves of \(I\) corresponding to the two children. The convex sets
+\[
+U\cap\bigcap_{j\in I_0}\conv(Q_j)
+\quad\text{and}\quad
+U\cap\bigcap_{j\in I_1}\conv(Q_j)
+\]
+are disjoint. By \(S_4\), a halfspace \(H\) contains the first and misses the second. Route points in \(U\setminus H\) to \(I_0\) and points in \(U\cap H\) to \(I_1\). This preserves the invariant. The argument includes empty convex sets, since \(\varnothing\) and \(X\) are themselves halfspaces. At a leaf \(j\) the region misses \(\conv(Q_j)\), and hence misses the image of every label of \(Q_j\).
+\end{proof}
+
+The tree has a predetermined binary grouping of the leaf indices. It is the halfspace queries that may depend on the configuration. The proof of the next lemma bounds the probability that any such queries can route every label incorrectly.
+
+\subsection{An allocation estimate for prescribed colors}
+
+Let \(C=2^{30}\). In this subsection \(q\ge2\) is a power of two, \(D\ge3\), and \(L=CDq\). Suppose there are \(L\) prescribed color classes each containing \(q\) positions. Each position is either a real label representing a point of an \(S_4\)-separable space of Radon number \(D\), or an auxiliary blank position. Real and blank positions are distinguished even when the underlying points agree. Independently for each class choose a uniformly random permutation assigning its positions to \(q\) labeled bins.
+
+\begin{lemma}\label{lem:allocation}
+If the total number \(m\) of real labels satisfies
+\[
+Lq/4\le m\le Lq,
+\]
+then the probability that the convex hulls of the real labels in the \(q\) bins have empty intersection is at most \(2q\exp(-8092Dq)\).
+\end{lemma}
+\begin{proof}
+Expose the permutations by levels of the fixed binary tree whose leaves are the \(q\) bins. At a level with \(q/t\) nodes, each node corresponds to \(t\) descendant bins, where \(t\) decreases through the powers of two from \(q\) to \(2\). Before exposing this level, we know for every class which of its positions belong to each node, but not their positions within the node. Conditional on the entire information exposed so far, the assignments within the nodes are independent uniform permutations of \(t\) positions for every pair consisting of a class and a node. Indeed, each such assignment extends the known memberships in the same number of ways. In particular, exposing the next level amounts to choosing uniformly the \(t/2\) positions of each class and node that go to the left child; the complement goes to the right child. Blanks are exposed along with real labels, but are never queried by a halfspace.
+
+Consider possible choices of halfspace queries. At the root all \(m\) real labels are retained. For any partial choice of queries, maintain a pool of retained labels whose predicted routes so far agree with their actual bin groups. We will permit deterministic discarding of some retained labels, but never restore discarded labels. Let \(n_t\) denote the size of the pool at level \(t\). We maintain \(n_t\le Lt\) by discarding excess labels if necessary. At the root this bound follows from \(m\le Lq\).
+
+Fix a current pool and one choice of halfspace queries at its nodes, conditional on the membership information already exposed. These queries predict either left or right for each pooled label. The prediction is correct if the label in fact belongs to the predicted child. Let \(Z_0\) and \(Z_1\) count correct predictions among those labels predicted to go left and right, respectively. Each of these counts is a sum of independent hypergeometric variables over the pairs consisting of a class and a node. Write their means as \(\mu_0,\mu_1\); then
+\[
+\mu_0+\mu_1=n_t/2,\qquad
+0\le\mu_0,\mu_1\le n_t/2.
+\]
+The two counts need not be mutually independent.
+
+Set
+\[
+\delta_t=\frac{t^{-1/4}}{32}.
+\]
+Call a prediction pattern successful for the current pool if \(Z_0+Z_1\ge(1-\delta_t)n_t/2\). Otherwise one of \(Z_0,Z_1\) falls below its mean by at least \(\delta_t n_t/4\). By Lemma~\ref{lem:concentration}, the probability of this event is at most
+\begin{equation}\label{eq:level-tail}
+2\exp(-\delta_t^2 n_t/16).
+\end{equation}
+In detail, if a side has mean \(\mu>0\) and the deficit \(a=\delta_t n_t/4\) satisfies \(a<\mu\), its lower tail is at most \(\exp(-a^2/(2\mu))\le\exp(-\delta_t^2 n_t/16)\). If the deficit is at least the mean, the strict lower-tail event is impossible. The union bound over the two sides gives \eqref{eq:level-tail}.
+
+After a successful level retain exactly
+\[
+\min\{Z_0+Z_1,Lt/2\}
+\]
+correctly predicted labels, chosen in a fixed order of the labels. The resulting pool at the child level \(t/2\) then has size at most \(Lt/2\). On any sequence of successful levels, induction also gives
+\[
+n_t\ge \frac{Lt}{4}\prod_{u>t}(1-\delta_u),
+\]
+where the product is over the levels previously processed. Indeed this holds at the root, and both the count of correctly predicted labels and the cap \(Lt/2\) at a successful split are at least the asserted lower bound for the next level. Since the internal node sizes are powers of two and
+\[
+\sum_{j=1}^{\infty}\frac{2^{-j/4}}{32}
+=\frac{1}{32(2^{1/4}-1)}<\frac12,
+\]
+we have \(n_t\ge Lt/8\) at every successful prefix. Here the last strict inequality follows, for example, from \((17/16)^4<2\). Substituting \(L=CDq\) into \eqref{eq:level-tail} now gives
+\begin{equation}\label{eq:level-exp}
+\frac{\delta_t^2 n_t}{16}
+\ge \frac{CDq\sqrt t}{131072}
+=8192Dq\sqrt t.
+\end{equation}
+
+It remains to count possible queries, which may depend on the exposed allocation. The halfspace range space has VC dimension at most \(D-1\), by the Radon argument in the proof of Corollary~\ref{cor:radon}. This argument does not require \(S_3\) or that singletons be convex. Pulling halfspaces back to labels does not increase their VC dimension.
+
+At a node containing \(a\) pooled labels the number of distinct prediction patterns is therefore at most
+\[
+\big(e(1+a/D)\big)^D.
+\]
+This follows from the Sauer--Shelah lemma if \(a\ge D\), and from the trivial bound \(2^a\le e^D\) otherwise. At level \(t\) multiply over its \(q/t\) nodes. The sum of their pool sizes is at most \(Lt\), and the arithmetic-geometric mean inequality bounds the number of joint predictions by
+\begin{equation}\label{eq:patterns}
+A_t=\exp\left(D\frac qt\log\big(e(1+Ct^2)\big)\right).
+\end{equation}
+
+We now take the union bound over candidate prefixes. Condition on the entire actual history of membership splits before level \(t\), not on any event defined in terms of future assignments. For this fixed history, the number of pools reachable by successful prefixes is at most the product of the bounds \(A_u\) at earlier levels: each current pool and distinct prediction pattern produces one next pool, since the exposure and the discarding rule are fixed. Thus the number of pairs of a reachable pool and a current prediction pattern is at most \(\prod_{u\ge t} A_u\), over the levels up to and including \(t\). This estimate also holds if different prefixes produce the same pool.
+
+Earlier levels have sizes \(u=2^j t\), so
+\begin{align*}
+\log\prod_{u\ge t} A_u
+&\le D\frac qt
+ \sum_{j=0}^{\infty}2^{-j}
+ \big[\log(e(1+Ct^2))+2j\log2\big]\\
+&=D\frac qt\big[2\log(e(1+Ct^2))+4\log2\big]\\
+&<100Dq.
+\end{align*}
+For the last inequality, use \(C=2^{30}\), \(t\ge2\),
+\(\log(e(1+Ct^2))\le1+31\log2+2\log t\), and \((\log t)/t\le1\).
+
+The conditional probability that any reachable pool and prediction pattern fails at this level is now at most \(2\exp(-8092Dq)\), by \eqref{eq:level-exp} and the count just proved. The estimate is uniform over the actual earlier history. Consequently, by the union bound over at most \(\log_2 q\le q\) levels, the probability of any first failure of a candidate prefix is at most \(2q\exp(-8092Dq)\). Outside this event, every sequence of halfspace queries keeps a nonempty pool of real labels until the leaves: the final lower bound is \(L/8>0\). Such a retained label has all predicted route bits equal to its actual leaf label.
+
+If the hulls of the \(q\) bins had empty intersection, Lemma~\ref{lem:septree} would supply a sequence of queries routing every label to a wrong leaf. This is impossible outside the event just bounded. The lemma follows.
+\end{proof}
+
+\subsection{Extracting and completing the rainbow partition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s4}]
+Let \(h\) be the Helly number. If \(r=1\), take the single transversal; if \(h=1\), any full rainbow partition has intersecting hulls by the Helly property. Assume \(r,h\ge2\), and let \(q\) be the least power of two not smaller than \(\min(h,r)\). Use \(L=CDq\) of the original color classes, temporarily leaving the remaining classes unassigned. Set
+\[
+b=\begin{cases}
+2r,&r\ge h,\\
+q,&r<h.
+\end{cases}
+\]
+Then \(b\ge r\) and \(q\le b\). Independently in every one of the \(L\) classes, assign its \(r\) distinct labels by a uniform injection into \(b\) labeled bins, so that a bin contains at most one label of each color.
+
+Fix a \(q\)-element set \(I\) of bins. Let \(m\) count the real labels assigned to \(I\). It is a sum of independent hypergeometric counts, with expectation \(Lrq/b\ge Lq/2\), since \(b=2r\) in the first case and \(r\ge q/2\) in the second. Hence Lemma~\ref{lem:concentration} gives
+\begin{equation}\label{eq:bin-lower}
+\Prob\{m<Lq/4\}\le\exp(-Lq/16).
+\end{equation}
+Also \(m\le Lq\) by injectivity.
+
+Condition on the exact subset of labels of each class that lies in \(I\). Within \(I\) these labels are now assigned uniformly to distinct bins, independently across the classes: the number of extensions of any given assignment to the bins outside \(I\) is independent of the assignment inside \(I\). Equivalently, pad the selected subset of each class to \(q\) positions with distinct blanks and apply an independent uniform permutation. Thus when \(m\ge Lq/4\), Lemma~\ref{lem:allocation} bounds the conditional probability of an empty intersection of the hulls in \(I\). Combining with \eqref{eq:bin-lower}, we have
+\begin{equation}\label{eq:badI}
+\Prob\left\{\text{the hulls of the bins in }I\text{ have empty intersection}\right\}
+\le e^{-Lq/16}+2q e^{-8092Dq}
+<e^{-100Dq}.
+\end{equation}
+The final inequality follows from \(L=2^{30}Dq\), \(D\ge3\) and \(q\ge2\).
+
+If \(r<h\), there are just \(q\) bins. By \eqref{eq:badI} an allocation exists for which all their hulls intersect; choose any \(r\) of the bins.
+
+Suppose now that \(r\ge h\). There are \(2r\) bins, and every bad \(h\)-element subfamily of their convex hulls is contained only in bad \(q\)-element subfamilies. Consequently the fraction of bad \(h\)-element subfamilies is at most the fraction of bad \(q\)-element subfamilies. This follows by choosing a uniformly random \(q\)-element subset of bins, then a uniformly random \(h\)-element subset of it. By \eqref{eq:badI}, the expected bad fraction for \(h\)-element subfamilies is less than \(e^{-100Dq}\). From \eqref{eq:hc}, \(h\le D-1\), and \(q\ge h\), we have
+\[
+e^{-100Dq}\le(4h^2h_c)^{-h}.
+\]
+Indeed, \(\log(4h^2h_c)\le\log4+3\log D+D\log2<100D\). There is therefore an allocation for which the hypothesis of Lemma~\ref{lem:extract} holds with \(k=r\). This yields \(r\) bins whose convex hulls have a common point.
+
+In either case, keep \(r\) bins with a common hull point. Complete these bins to a full rainbow partition as follows. For each of the \(L\) classes used initially, if \(a\) of its labels lie in kept bins then they occupy distinct bins. There are exactly \(r-a\) labels of this color outside the kept bins and exactly \(r-a\) kept bins missing this color. Assign them bijectively. For each remaining original class, assign its \(r\) labels bijectively to the kept bins. Every bin now contains exactly one label of every color, and together they partition all labels. Enlarging the bins preserves their common hull point. This proves the claimed bound.
+\end{proof}
+
+The quadratic dependence on \(D\) in Theorem~\ref{thm:s4} is necessary in the worst case, by an application of the lower bound of Keller, Parvatikar and Tran \cite[Theorem 1.5]{KPT}. For an unbounded sequence of finite \(S_4\)-separable spaces with Radon number \(D\), their result gives a finite configuration of \(\Omega(D^2 r)\) points with no ordinary \(r\)-Tverberg partition, for a suitable \(r\) depending on the space. Delete fewer than \(r\) points to make its size a multiple of \(r\). The remaining configuration still has no ordinary \(r\)-Tverberg partition, since such a partition could be extended by adding back the deleted points. Group the remaining points into arbitrary classes of \(r\) points. There are \(\Omega(D^2)\) classes, and a rainbow Tverberg partition would in particular be an ordinary one. Thus the order \(D^2\) is optimal along this sequence. The lower-bound configurations are those of \cite{KPT}, not new constructions here.
+
+\section{Concluding remarks}
+
+The number of labels per color in Theorems~\ref{thm:main} and \ref{thm:s4} is the smallest possible for a partition into \(r\) rainbow transversals. Under \(S_4\) the quadratic order in the Radon number is also optimal in the worst case, by the lower bound in \cite{KPT}. The corresponding general upper bound under \(S_3\) is within a logarithmic factor in the Radon number of this obstruction, since the box convexities used for the lower bound have convex singletons.
+
+At the level of general range spaces, the logarithm in an epsilon-net size bound cannot be eliminated solely by bounded VC dimension: the classical lower bounds of Pach and Woeginger, discussed and strengthened geometrically by Pach and Tardos \cite{PT}, show this already for VC dimension two. The use of halfspaces of an abstract convexity space may provide additional structure. It would be interesting to determine whether the bound on the number of colors in Corollary~\ref{cor:radon} can be reduced to \(O(D^2)\) under \(S_3\) alone.
+
+The first method uses the same centerpoint and heavy-halfspace interpretation as \cite{CHJL} and gives simultaneous preservation of all heavy ranges. The second method uses the binary separation and extraction lemmas of \cite{KPT} together with uniform injections to respect the prescribed colors. Neither method gives a new bound for general colorful shattering or for Tverberg partitions with arbitrary unions of convex sets.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+I.~B\'ar\'any and D.~G.~Larman,
+A colored version of Tverberg's theorem,
+\emph{J. London Math. Soc.} (2) \textbf{45} (1992), 314--320.
+\href{https://doi.org/10.1112/jlms/s2-45.2.314}{DOI}.
+
+\bibitem{BPRS}
+B.~Bollob\'as, D.~Pritchard, T.~Rothvo{\ss} and A.~Scott,
+Cover-decomposition and polychromatic numbers,
+\emph{SIAM J. Discrete Math.} \textbf{27} (2013), 240--256.
+\href{https://doi.org/10.1137/110856332}{DOI}.
+
+\bibitem{CHJL}
+M.~Cho, A.~F.~Holmsen, A.~Jung and H.~Liu,
+Strong invariants and Tverberg numbers in convexity spaces,
+\href{https://arxiv.org/abs/2607.29403v1}{arXiv:2607.29403v1} (2026).
+
+\bibitem{Hoeffding}
+W.~Hoeffding,
+Probability inequalities for sums of bounded random variables,
+\emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{DOI}.
+
+\bibitem{KPT}
+C.~Keller, S.~Parvatikar and T.~Tran,
+On colorful Helly numbers and the growth of Tverberg numbers,
+\href{https://arxiv.org/abs/2608.06437v3}{arXiv:2608.06437v3} (2026).
+
+\bibitem{KS}
+C.~Keller and S.~Smorodinsky,
+A colorful extension of VC-dimension and geometric applications,
+\href{https://arxiv.org/abs/2607.10496v1}{arXiv:2607.10496v1} (2026).
+
+\bibitem{PT}
+J.~Pach and G.~Tardos,
+Tight lower bounds for the size of epsilon-nets,
+\emph{J. Amer. Math. Soc.} \textbf{26} (2013), 645--658.
+\href{https://doi.org/10.1090/S0894-0347-2012-00759-0}{DOI}.
+
+\bibitem{Sauer}
+N.~Sauer,
+On the density of families of sets,
+\emph{J. Combin. Theory Ser. A} \textbf{13} (1972), 145--147.
+\href{https://doi.org/10.1016/0097-3165(72)90019-2}{DOI}.
+
+\bibitem{Shelah}
+S.~Shelah,
+A combinatorial problem; stability and order for models and theories in infinitary languages,
+\emph{Pacific J. Math.} \textbf{41} (1972), 247--261.
+\href{https://doi.org/10.2140/pjm.1972.41.247}{DOI}.
+
+\end{thebibliography}
+\end{document}

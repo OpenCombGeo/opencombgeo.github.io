@@ -1,0 +1,1046 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Big lines and convex polygons with linear collinearity dependence},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\title{Big lines and convex polygons with linear collinearity dependence}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(ES_{\ell}(n)\) be the least integer such that every set of that many distinct planar points contains either \(\ell\) collinear points or \(n\) points in convex position. We prove that
+\[
+ ES_{\ell}(n)\leq
+    \ell\,2^{\,n+O(\log(n+2))}
+\]
+uniformly for \(\ell,n\geq3\). This removes the quadratic dependence on \(\ell\) in the upper bound of Conlon, Fox, He, Mubayi, Suk and Verstra\"ete, and improves its error term in the exponent. We give two arguments. The first is an elementary modification of their support-region proof, using a joint downset encoding to obtain a linear factor in \(\ell\). The second adapts the recent rank-path reduction of Hu, Shao and Shen for point sets in general position. We construct rank sweeps on the whole active ground, replace the complementary-bound and grouping arguments by versions allowing exceptional secants, and use the reduction in both vertical orientations. A weighted good-ground restriction is needed only initially and at the terminal scale. This gives the stated polynomial factor in \(n\). The general-position bound itself is not improved.
+\end{abstract}
+\noindent\textbf{Keywords.} Erd\H{o}s--Szekeres problem; collinear points; convex polygons; cups and caps; lattice paths.
+
+\section{Introduction}
+
+For integers \(n,\ell\geq3\), let \(ES_{\ell}(n)\) denote the least integer \(N\) such that every set of \(N\) distinct planar points contains either \(\ell\) collinear points or \(n\) points in convex position. Here a set is in convex position if each of its points is a vertex of its convex hull. In particular, three collinear points are not in convex position.
+The classical Erd\H{o}s--Szekeres number \(ES(n)\) is \(ES_3(n)\).
+
+In 1935 Erd\H{o}s and Szekeres~\cite{ES35} established the finiteness of \(ES(n)\) and conjectured that \(ES(n)=2^{n-2}+1\), with the corresponding lower bound proved in~\cite{ES61}. Suk~\cite{Suk} obtained \(ES(n)=2^{n+o(n)}\); Holmsen, Mojarrad, Pach and Tardos~\cite{HMPT} improved the error in the exponent to \(O(\sqrt{n\log n})\). More recently, Hu, Shao and Shen reported the bounds \(2^{n+O(n^{1/3})}\)~\cite{HSS1} and \(2^{n+O(\log n)}\)~\cite{HSS2}. The latter arguments use rank paths and apply to sets in general position.
+
+For sets with collinearities, Conlon, Fox, He, Mubayi, Suk and Verstra\"ete~\cite{CFHMSV} established
+\begin{equation}\label{eq:old-bounds}
+ (3\ell-1)2^{n-5}< ES_{\ell}(n)
+ \leq \ell^2 2^{\,n+O(\sqrt{n\log n})}.
+\end{equation}
+They asked for the correct dependence on \(\ell\). Their cups--caps theorem also gives a bound linear in \(\ell\) for each fixed \(n\); the difficulty is to retain this dependence uniformly while keeping the leading exponent \(n\).
+The usual extraction of points in general position, recalled in~\cite{CFHMSV} and combined with the latest general-position bound~\cite{HSS2}, gives the alternative estimate
+\[
+ ES_{\ell}(n)\leq
+       2^{2n+O(\log n)}+\ell\,2^{n+O(\log n)}.
+\]
+Neither estimate obtains the desired dependence uniformly in the intermediate regime \(\ell=2^{\alpha n+O(1)}\), where \(0<\alpha<1\).
+
+Our main result is the following. All implied constants in its statement are absolute.
+
+\begin{theorem}\label{thm:main}
+For every pair of integers \(n,\ell\geq3\),
+\[
+ ES_{\ell}(n)\leq
+       \ell\,2^{\,n+O(\log(n+2))}.
+\]
+\end{theorem}
+
+Combining Theorem~\ref{thm:main} with the lower bound in~\eqref{eq:old-bounds} gives
+\[
+ \log_2(ES_{\ell}(n)/\ell)
+         = n+O(\log(n+2)),
+\]
+uniformly in \(\ell\).
+Thus the multiplicative dependence on \(\ell\) is linear, with a polynomial factor beyond the leading \(2^n\) dependence.
+This does not determine the exact power of \(n\), nor does it improve the bound of Hu, Shao and Shen for sets in general position.
+
+There are two stages to the article. Section~\ref{sec:elementary} gives a short, elementary proof of a uniform bound with the error term \(O(\sqrt{n\log n})\), based on a joint encoding of two complementary partial orders in the support regions of~\cite{CFHMSV}. Section~\ref{sec:transfer} begins the proof of the stronger bound by adapting the rank-path reduction in~\cite{HSS2}. In the second argument we use their combinatorial selection and reduction lemmas, while explicitly accounting for the modifications needed at exceptional secants and showing why no successive polynomial losses from restrictions of the active sets are necessary. Figure~\ref{fig:scheme} illustrates the two mechanisms.
+
+\section{An elementary bound by joint downsets}
+\label{sec:elementary}
+
+We first prove the following bound. Although weaker than Theorem~\ref{thm:main}, it provides a direct geometric explanation for why the two factors depending on collinearity in the support-region proof can be replaced by a single factor.
+
+\begin{theorem}\label{thm:elementary}
+There is an absolute constant \(C>0\) such that for every \(n,\ell\geq3\),
+\[
+               ES_{\ell}(n)\leq \ell\,2^{\,n+C\sqrt{n\log n}}.
+\]
+\end{theorem}
+
+\subsection{A downset bound for complementary orders}
+
+In the proof of the classical cups--caps theorem, Moshkovitz and Shapira~\cite{MS} encode a point by a downset in a rectangular grid. Conlon et al.~\cite{CFHMSV} extended that argument to point sets with collinearities. We will apply two such encodings simultaneously, so that the multiplicity resulting from collinearities is charged only once.
+
+\begin{lemma}[Joint downset bound]\label{lem:joint}
+Let \(Q\) be a finite set of distinct planar points, with no \(\ell\) collinear points. Suppose that a strict total order \(<\) on \(Q\) is the disjoint union of two strict partial orders \(<_{1}\) and \(<_{2}\). Thus for each \(p<q\), exactly one of \(p<_{1}q\) and \(p<_{2}q\) holds.
+
+For \(d=1,2\), suppose that the chains in \(<_{d}\) have two types of sequences, with the following properties:
+\begin{enumerate}
+\item Every one- or two-element chain is a sequence of both types.
+\item Every noncollinear three-element chain is a sequence of at least one type.
+\item A sequence of either type ending in \(p',p\) can be extended by \(q\) if \(p<_{d}q\) and the chain \(p',p,q\) has that type.
+\end{enumerate}
+Let \(A_d,B_d\geq1\) be upper bounds for the sizes of sequences of the two types in \(<_{d}\). Then
+\begin{equation}\label{eq:joint}
+ |Q|\leq
+ \left[1+(\ell-2)\sum_{d=1}^{2}
+                    \min\{A_d-1,B_d-1\}\right]
+ \prod_{d=1}^{2}\binom{A_d+B_d-2}{A_d-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each \(p<_{d}q\), associate the pair of lengths of the longest sequences of the two types ending in \(p,q\), where length is size minus one. The resulting label \(L_d(p,q)\) lies in
+\[
+ \mathcal{P}_d=[A_d-1]\times[B_d-1],
+\]
+ordered coordinatewise. We use \([0]=\varnothing\).
+For a point \(q\), let \(D_d(q)\) be the downset of \(\mathcal{P}_d\) generated by
+\[
+ \{L_d(p,q):p<_{d}q\}.
+\]
+A rectangular grid \([a]\times[b]\) has \(\binom{a+b}{a}\) downsets, as can be seen by tracing their lattice-path boundaries. This formula includes the case of an empty grid.
+
+Fix a nonempty class \(F\) of points with a common pair of downsets
+\((D_1,D_2)\), and let \(p\) be the first point of \(F\) in the order \(<\).
+For each \(d\), consider the lines \(pq\) for which \(q\in F\) and \(p<_{d}q\), selecting one representative \(q\) for each distinct line.
+We claim that the labels of these representatives are pairwise incomparable in \(\mathcal{P}_d\).
+
+Indeed, suppose that two representatives \(q,q'\) have comparable labels. After interchanging them if necessary, let
+\[
+ L_d(p,q)\geq L_d(p,q').
+\]
+Since \(L_d(p,q)\in D_d(q)=D_d(p)\), there exists a predecessor \(p'<_{d}p\) such that
+\[
+ L_d(p',p)\geq L_d(p,q)\geq L_d(p,q').
+\]
+The lines \(pq,pq'\) are distinct, so at least one of the triples \(p',p,q\) and \(p',p,q'\) is noncollinear. The noncollinear triple is of at least one of the two types.
+The longest sequence of this type ending in \(p',p\) can therefore be extended by the last point of that triple. Its label coordinate strictly increases, contradicting the preceding inequalities. Here transitivity of \(<_{d}\) ensures that the extension is still a chain.
+
+The width of \(\mathcal{P}_d\) is \(\min\{A_d-1,B_d-1\}\), since distinct elements of an antichain have distinct first coordinates and distinct second coordinates.
+Consequently the points of \(F\setminus\{p\}\) following \(p\) in \(<_{d}\) lie on at most \(\min\{A_d-1,B_d-1\}\) lines through \(p\). Each such line contains at most \(\ell-2\) points other than \(p\).
+Every point of \(F\setminus\{p\}\) follows \(p\) in one of the two partial orders, so
+\[
+ |F|\leq 1+(\ell-2)\sum_{d=1}^{2}
+                      \min\{A_d-1,B_d-1\}.
+\]
+Multiplying this bound by the number of possible pairs \((D_1,D_2)\) gives~\eqref{eq:joint}.
+\end{proof}
+
+Equivalently, if \(X\) is uniform on \(Q\), the same proof bounds the entropy of \(X\) by
+\[
+ H(X)=H(D_1(X),D_2(X))+H(X\mid D_1(X),D_2(X)).
+\]
+Subadditivity bounds the first term by the logarithm of the product of the two grid counts, while the logarithm of the bound on \(|F|\) controls the second term.
+The important point in either formulation is that two separate encodings use one common fiber bound.
+
+\subsection{Complementary orders in a support region}
+
+We establish the geometric form of Lemma~\ref{lem:joint} needed below.
+Let \(L,A,C,R\) be four vertices of a strictly convex quadrilateral in this cyclic order. Write \(B=[L,R]\). Consider the open region \(T\) outside the quadrilateral across the edge \(AC\), bounded by the line through \(AC\) and the two extended lines through \(LA\) and \(CR\).
+Thus its points lie on the side of \(AC\) opposite \(L,R\), and in the open halfplanes of \(LA,CR\) containing the other vertices of the quadrilateral.
+Let \(Q\) be a finite subset of this region.
+
+For a convex set \(K\) disjoint from \(Q\), use the terminology of~\cite{CFHMSV}: a subset \(S\subseteq Q\) is an \emph{inner-cap with respect to \(K\)} if, for every \(p\in S\), a line strictly separates \(p\) from \((S\setminus\{p\})\cup K\).
+It is an \emph{outer-cup with respect to \(K\)} if, for every \(p\in S\), a line strictly separates \(\{p\}\cup K\) from \(S\setminus\{p\}\).
+The corresponding condition for a singleton has its natural vacuous meaning when there are no other points to separate.
+
+The partial order
+\[
+    p<_{1}q
+       \quad\Longleftrightarrow\quad
+    p\neq q,\qquad p\in\operatorname{conv}(B\cup\{q\})
+\]
+is the containment order used in~\cite{CFHMSV}. We now define a compatible order on its incomparable pairs.
+
+Apply an invertible affine transformation so that \(L=(0,0)\), \(R=(1,0)\) and \(T\) lies above the horizontal axis. For \(p=(x_p,y_p)\in Q\), put
+\[
+ u_p=\frac{x_p}{y_p},\qquad v_p=\frac{1-x_p}{y_p}.
+\]
+These coordinates are injective, since \(u_p+v_p=1/y_p\). For distinct points \(p,q\),
+\begin{equation}\label{eq:coordinates-order}
+ p<_{1}q\quad\Longleftrightarrow\quad
+ u_p\geq u_q,\quad v_p\geq v_q.
+\end{equation}
+To verify this, a point \(p\in\operatorname{conv}(B\cup\{q\})\) has the representation
+\[
+ p=\alpha q+(1-\alpha)b,\qquad
+ b\in B,\qquad \alpha=y_p/y_q.
+\]
+The conditions \(x_p\geq\alpha x_q\) and \(1-x_p\geq\alpha(1-x_q)\) are precisely the two inequalities in~\eqref{eq:coordinates-order}. Conversely, these inequalities imply \(0<\alpha\leq1\); equality would imply \(p=q\), and otherwise solving for \(b\) gives \(b\in B\).
+
+Order \(Q\) lexicographically by decreasing \(u\) and then decreasing \(v\), and define
+\[
+ p<_{2}q\quad\Longleftrightarrow\quad
+              u_p>u_q,\quad v_p<v_q.
+\]
+Both \(<_{1}\) and \(<_{2}\) are strict partial orders, and their disjoint union is the stated total order. In particular, ties in either coordinate give no ambiguity. The chains in \(<_{2}\) are exactly the antichains in \(<_{1}\), with the indicated ordering.
+
+\paragraph{Sequences in the containment order.}
+Suppose \(p<_{1}q\).
+The line \(pq\) intersects \(B\), and the segment joining \(q\) to this intersection passes from the outer to the inner side of \(AC\). The crossing point lies in the relative interior of \(AC\): the segment stays in the two closed side halfplanes of \(LA,CR\), and it is strictly inside both at every point other than possibly its endpoint on \(B\). Hence \(A\) and \(C\) lie strictly on opposite sides of \(pq\).
+
+For this paragraph choose affine coordinates in which \(A=(0,0)\), \(C=(c,0)\) with \(c>0\), and \(T\) lies in \(y>0\). Consider the projective coordinate map on this halfplane
+\begin{equation}\label{eq:point-projective}
+ (x,y)\longmapsto (X,Y)=\left(\frac{x}{y},\frac1y\right).
+\end{equation}
+The first coordinate is strictly decreasing along a chain of \(<_{1}\).
+In fact the line \(pq\) crosses \(AC\) at some \((t,0)\), \(0<t<c\), and can be written \(x=t+dy\) for some real \(d\).
+As \(p\) lies between \(q\) and a point of \(B\), one has \(0<y_p<y_q\), and therefore \(X_p=t/y_p+d>t/y_q+d=X_q\).
+The argument covers the boundary case where the intersection with \(B\) is one of its endpoints.
+
+A line strictly separating a point from other points and \(A\), or separating that point together with \(A\) from the others, can be normalized with \(A\) on its positive side:
+\[
+ 1-mx-by=0.
+\]
+Under~\eqref{eq:point-projective} the sign of \(1-mx-by\) is the sign of \(Y-mX-b\). Thus an inner-cap with respect to \(A\) becomes an ordinary lower cup in the transformed coordinates, and an outer-cup with respect to \(A\) becomes an ordinary upper cap.
+Conversely, a strict lower or upper supporting line at each transformed vertex gives the corresponding separator in the original coordinates.
+
+We will also use the fact that an outer-cup with respect to \(A\), within a chain of \(<_{1}\), is an inner-cap with respect to \(C\).
+Indeed, every pair line in the original coordinates separates \(A\) and \(C\), as proved above. In the transformed coordinates its slope \(m\) therefore satisfies \(1-mc<0\).
+For an upper cap, each vertex admits an upper supporting slope between its two adjacent chord slopes (or slightly outside the adjacent chord slope at an endpoint), so the support can be chosen with \(1-mc<0\) as well.
+After returning to the original coordinates, \(C\) and all the other vertices lie strictly on the negative side of this supporting line.
+A slight shift of the line strictly separates the vertex from \(C\) and the other vertices.
+The argument also applies to a two-point chain, using slopes on the appropriate sides of its single chord; a singleton is immediate.
+
+Consequently, the two types of sequences on chains of \(<_{1}\) can be taken to be the outer-cups and the inner-caps with respect to \(A\). Every two-element chain is both types, and every noncollinear triple is exactly one type.
+The sequence extension property follows from ordinary cup or cap slope monotonicity in~\eqref{eq:point-projective}. The order of traversal is decreasing rather than increasing in the first coordinate, which does not affect the extension argument.
+
+\paragraph{Sequences in the complementary order.}
+Return to the affine normalization \(L=(0,0),R=(1,0)\). For a chain of \(<_{2}\), apply
+\[
+ (x,y)\longmapsto (u,w)=\left(\frac{x}{y},\frac1y\right)
+                    =(u,u+v).
+\]
+Here \(u\) is strictly decreasing and \(v\) is strictly increasing along the chain. Consequently every pair chord in the transformed coordinates has slope
+\[
+ m=\frac{\Delta u+\Delta v}{\Delta u}<1.
+\]
+The corresponding original pair line has equation \(1-mx-by=0\) for some \(b\).
+For every \((t,0)\in B\) its left-hand side is \(1-mt>0\), so the line misses \(B\).
+
+An inner-cap with respect to \(B\) is also an inner-cap with respect to \(L\), and similarly for an outer-cup. By the point argument above, their images are respectively lower cups and upper caps.
+Conversely, if a transformed chain is a lower cup or an upper cap, all its pair chord slopes are less than \(1\).
+At each vertex choose a strict lower or upper supporting slope \(m<1\), between adjacent chord slopes or slightly outside the adjacent chord slope at an endpoint.
+Returning to the original coordinates, the entire segment \(B\) is strictly on the positive side of this supporting line.
+A sufficiently small shift gives a line strictly separating the required point or the union of the point and \(B\) from the other vertices.
+Thus the two types of sequences on chains of \(<_{2}\) are precisely the inner-caps and outer-cups with respect to \(B\). Again, the extension property follows from strict slope monotonicity. This proof includes all coordinate ties in the containment order, because a chain of the complementary order has strictly different first coordinates.
+
+\begin{lemma}\label{lem:region}
+Suppose that \(Q\subset T\) has no \(\ell\) collinear points.
+Let \(a,b\) be the maximum sizes of inner-caps with respect to \(C,A\), respectively, which are chains in the containment order.
+Let \(w,z\) be the maximum sizes of inner-caps and outer-cups with respect to \(B\), respectively, which are antichains in that order.
+If \(Q\neq\varnothing\), then
+\[
+ |Q|\leq
+ \bigl[1+(\ell-2)(\min\{a-1,b-1\}+\min\{w-1,z-1\})\bigr]
+ \binom{a+b-2}{a-1}\binom{w+z-2}{w-1}.
+\]
+\end{lemma}
+\begin{proof}
+The preceding construction verifies the hypotheses of Lemma~\ref{lem:joint}.
+For \(<_{1}\), the upper bounds on outer-cups and inner-caps with respect to \(A\) are \(a,b\); the bound on the former follows from the implication from an outer-cup with respect to \(A\) to an inner-cap with respect to \(C\).
+For \(<_{2}\), the corresponding upper bounds are \(w,z\).
+Apply Lemma~\ref{lem:joint}. No equality of the two maximum sizes involving the endpoints of \(AC\) is needed.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:elementary}}
+
+We use the support construction and the geometric assembly observations in~\cite[Theorem~3.1 and Observations~4.2--4.3]{CFHMSV}.
+Let \(P\) be an \(N\)-point set without \(\ell\) collinear points and without \(n\) points in convex position. It suffices to treat sufficiently large \(n\), since for each of the remaining finitely many values of \(n\), the cups--caps theorem of~\cite[Theorem~2.1]{CFHMSV} gives a bound \(O_n(\ell)\).
+
+Set \(k=2\lceil\sqrt{n\log_2 n}\rceil\).
+Suppose that
+\[
+       N\geq \ell\,2^{n+C\sqrt{n\log_2 n}}
+\]
+with a sufficiently large absolute constant \(C\). In particular,
+\(N>c_1\ell 2^{32(k+3)}\), where \(c_1\) is the constant in~\cite[Theorem~3.1]{CFHMSV}.
+That theorem gives a cap or a cup
+\(X=\{x_1,\ldots,x_{k+3}\}\), with the points ordered by their first coordinates, for which the associated support regions \(T_1,\ldots,T_{k+2}\) each contain at least \(N/2^{32(k+3)}\) points of \(P\).
+Reflecting if necessary, we may suppose that \(X\) is a cap.
+For \(2\leq i\leq k+1\), take \(Q_i=P\cap\operatorname{int}T_i\). Since the boundary of each internal support region is contained in three lines,
+\begin{equation}\label{eq:regions-lower}
+ |Q_i|\geq \frac{N}{2^{32(k+3)}}-3\ell
+            \geq\frac{N}{2^{40k}},
+\end{equation}
+for sufficiently large \(n\).
+
+For each such \(i\), denote by \(a_i,b_i,w_i,z_i\) the four maximum sizes from Lemma~\ref{lem:region}, with
+\[
+ (L,A,C,R)=(x_{i-1},x_i,x_{i+1},x_{i+2}).
+\]
+These are the parameters \(a_i,b_i,w_i,z_i\) of~\cite[Section~4]{CFHMSV}.
+Each lies between \(1\) and \(n-1\), because the regions are nonempty and all the relevant sequences are strictly convex configurations.
+The two assembly observations of Conlon et al. state that alternating inner-caps on antichains can be assembled in convex position, and that inner-caps on chains in neighboring regions with respect to their common vertex can be joined in convex position.
+They give, respectively,
+\[
+ \sum_{i=2}^{k+1} w_i<2n,\qquad
+ a_i+b_{i+1}<n\quad(2\leq i\leq k).
+\]
+These observations concern the same internal support regions and containment order, and do not require a general-position assumption. In particular,
+\[
+ \sum_{i=2}^{k+1}(a_i+b_i)<(k+1)n.
+\]
+
+By Lemma~\ref{lem:region},
+\[
+ |Q_i|
+ \leq 2n\ell
+       \binom{a_i+b_i-2}{a_i-1}
+       \binom{w_i+z_i-2}{w_i-1}
+ \leq 2n\ell\,2^{a_i+b_i}(2n)^{w_i}.
+\]
+This is the step that differs from the original argument of~\cite{CFHMSV}: instead of separately bounding the height and width of the containment order and taking their product, the two ordered sequence encodings are combined before the collinear multiplicity is counted.
+
+Combining these estimates with~\eqref{eq:regions-lower} and multiplying over the \(k\) internal support regions yields
+\[
+ \frac{N^k}{2^{40k^2}}
+ \leq \prod_{i=2}^{k+1}|Q_i|
+ \leq (2n\ell)^k\,2^{(k+1)n}(2n)^{2n}.
+\]
+Taking \(k\)th roots, we obtain
+\[
+ N\leq 2n\ell\,
+    2^{\,n+n/k+2n\log_2(2n)/k+40k}
+  =\ell\,2^{n+O(\sqrt{n\log n})}.
+\]
+The implied constant is absolute and independent of \(\ell\). Choosing \(C\) larger than this constant proves the theorem.
+The same constant may be increased to cover the finitely many small values of \(n\) and integer rounding. \(\square\)
+
+
+\section{Rank paths and bounded collinearity}\label{sec:transfer}
+
+The stronger estimate uses the rank-path reduction of Hu, Shao and Shen~\cite{HSS2}. We retain their combinatorial selection procedure and the arguments based on sign words and knot records, and prove the geometric and combinatorial modifications needed for collinearities. The central distinction is that the active grounds need not be pairwise good at every reduction stage. We first construct sweeps with weak inequalities on all points, then prove a modified complementary-bound lemma and a grouping lemma for these sweeps. Finally we use the reduction in two vertical orientations. The last, terminal step alone uses a fresh good ground. Throughout this section and the sections that follow, logarithms are to base two.
+
+For a finite nonempty planar point set \(P\), write \(\chi(P)\) for the largest size of a subset in convex position.
+
+\begin{lemma}\label{lem:sample}
+Let \(P_0\) be a set of \(M\) points with no \(\ell\) collinear points, and let \(m=M/\ell\geq2\). There is a subset \(P\subseteq P_0\) with
+\[
+ |P|\geq m/2,\qquad
+ \text{no }r\text{ collinear points},\qquad
+ r=\lceil 4\log m\rceil+4.
+\]
+\end{lemma}
+\begin{proof}
+Choose each point independently with probability \(1/\ell\). For each line determined by two points of \(P_0\), let \(k_L\) be its number of points of \(P_0\). The expected number of collinear \(r\)-tuples in the sample is at most
+\[
+ \sum_L\binom{k_L}{r}\ell^{-r}
+ \leq\frac{1}{\ell^2r!}\sum_L k_L(k_L-1)
+ \leq\frac{m^2}{r!}.
+\]
+The middle inequality uses \(k_L\leq\ell\); the last follows because each ordered pair of distinct points determines exactly one line. Deleting a point from each offending tuple eliminates all collinear \(r\)-tuples. The expected number of points left is at least \(m-m^2/r!\geq m/2\), since \(r!\geq 2^{r-1}\geq8m^4\).
+\end{proof}
+
+We prove the following quantitative assertion, then apply Lemma~\ref{lem:sample}.
+
+\begin{proposition}\label{prop:bounded-collinearity}
+For any fixed absolute constant \(C_0\), there is a constant \(C_1\) such that the following holds. If a nonempty finite planar set \(P\), with \(h=\chi(P)\), has no \(r\) collinear points, where \(r\leq C_0h+C_0\), then
+\[
+ \log |P|\leq h+C_1\log(h+2).
+\]
+\end{proposition}
+
+
+\subsection{Rank paths and exceptional pairs}
+
+Rotate the plane so that distinct points have distinct abscissae and write \(p\prec q\) for the abscissa order. Write \(\theta(p,q)\) for the secant slope. For a nonempty \(X\subseteq P\), let \(A(X)\) and \(U(X)\) be the largest lengths in edges of strict caps and cups in \(X\), respectively. Caps have strictly decreasing and cups strictly increasing successive slopes in the abscissa order. Length zero and length one chains meet both conditions. Put \(S(X)=A(X)+U(X)\) and \(h=\chi(P)\). Slope averaging gives \(A(X),U(X)\leq h-1\); a strict cap and a strict cup with the same distinct endpoints form a set in convex position of size the sum of their lengths, also when both consist of the same single edge.
+
+For \(p\in X\), let \(x_p^X(\theta)\) and \(z_p^X(\theta)\) be the maximum lengths of caps and cups ending at \(p\) with last slope at least and at most \(\theta\), respectively. Let \(x'_p,z'_p\) denote the corresponding ranks with strict inequalities. For starting chains we use the strict ranks
+\[
+ w_p(\theta)=\max\{\text{cap length starting at }p
+                 \text{ with first slope}<\theta\},
+\]
+\[
+ v_p(\theta)=\max\{\text{cup length starting at }p
+                 \text{ with first slope}>\theta\}.
+\]
+Length zero satisfies all these conditions. Write \(y_p=U(X)-z_p\), \(y'_p=U(X)-z'_p\) and \(u_p=A(X)-w_p\). At every slope
+\begin{equation}\label{eq:join-ranks}
+                  x_p+w_p\le A(X),\qquad z_p+v_p\le U(X).
+\end{equation}
+The strict starting convention permits concatenation with the inclusive ending chain. It is also monotone under restriction of \(X\), which is important below.
+
+As the slope decreases, both coordinates of each pair \((x_p,y_p)\), \((u_p,v_p)\) are nondecreasing. At a slope, at most one coordinate changes upon reaching the slope and the other only when leaving it. Interpolate the changes by unit steps to obtain the ending and starting lattice paths from \((0,0)\) to \((A(X),U(X))\), as in~\cite[Section 2]{HSS2}. The ordinary secant vertex uses the inclusive ending ranks. We also prescribe the post-slope vertex \((x_p,y'_p)\), attained immediately below that slope. The pre-slope and post-slope positions can be chosen in the adjacent open intervals of the finite list of all secant slopes of \(P\).
+
+\begin{definition}
+A slope is critical at \(p\) if replacing at least one of the four inclusive ending and starting rank inequalities by a strict one decreases its value. (For the two starting ranks this definition refers to their inclusive counterparts.) A pair in \(X\) is exceptional if its slope is critical at either endpoint, and good otherwise. A good ground in \(X\) is a subset all of whose pairs are good in \(X\); the ranks remain those on \(X\).
+\end{definition}
+
+At a good pair \(p\prec q\), all the relevant strict and inclusive ranks agree. Appending or prepending the secant gives
+\begin{equation}\label{eq:good-ineq}
+         x_p<x_q,\qquad y_p>y_q,\qquad u_p<u_q,\qquad v_p>v_q
+\end{equation}
+at its slope. For instance, the strict starting witness at \(q\) can be prepended to form an inclusive starting witness at \(p\) and the latter rank agrees with its strict version by noncriticality. At an arbitrary pair we still have
+\begin{equation}\label{eq:weak-ineq}
+ x_p\le x_q,\quad z_p\le z_q,\quad
+ x'_p+1\le x_q,\quad z'_p+1\le z_q .
+\end{equation}
+To see the weak inequalities when the last edge of an ending witness equals the secant slope, replace its last vertex \(p\) by \(q\); collinearity preserves the preceding strict turn. The strict witnesses can instead be extended by one edge.
+
+\begin{lemma}\label{lem:bad-graph}
+The exceptional-pair graph of \(X\) admits an orientation of outdegree \(O(hr+1)\), and a proper coloring of size \(O(hr+1)\). A good ground therefore retains at least the reciprocal of this number of the total mass for any nonnegative weights. The multiplicity of the ending-path map is also \(O(hr+1)\).
+\end{lemma}
+\begin{proof}
+There are \(O(h)\) critical slopes at each point, by monotonicity of the four bounded integer ranks. Each slope line has fewer than \(r\) points. Orient an exceptional edge from one certifying endpoint. The outdegree bound gives the corresponding bound for the average degree of every induced subgraph, hence a greedy coloring. Choose a color of largest weight. A path fiber is a clique in the exceptional graph: the two secant vertices at a good pair would be incomparable by~\eqref{eq:good-ineq} but all vertices of one monotone path are comparable.
+\end{proof}
+In particular,
+\begin{equation}\label{eq:coarse-count}
+                 |P|\leq 2^{2h-2}O(hr+1).
+\end{equation}
+
+\subsection{Sweeps on the whole ground}
+
+A sweep is a sequence of strict total orders, from the abscissa order to its reverse, in which every pair changes order exactly once. Copies of a point are always tied when we extend a sweep to a list. For a point \(p\), write \((k_j(p),j)\) for the end of the \(j\)-th north step of its ending path.
+
+\begin{lemma}\label{lem:weak-sweep}
+There is a row sweep \(\pi_0,\ldots,\pi_{U(X)}\) of the whole \(X\). If \(p\prec q\) exchanges in row \(j\), at \(\theta=\theta(p,q)\) one has
+\begin{equation}\label{eq:exchange}
+ y_q<j\leq y'_p,\qquad k_j(p)\le x_p\le x_q\le k_j(q).
+\end{equation}
+At a good pair this gives the exact strict exchange inequalities of~\cite[Lemma 3.1]{HSS2}; reflection similarly gives a column sweep with \(x_p\le i<x_q\) at its exchange of a good pair. Moreover, on one level \(k_j=k\), the graph of exchanged pairs oriented in the original abscissa order has outdegree at most \(r-1\), and every triple fully reversing its order on that level is collinear.
+\end{lemma}
+\begin{proof}
+Fix \(a\in\{0,\ldots,U(X)\}\). Call \(uv\), \(u\prec v\), forced if \(y'_u(\theta(u,v))\le a\). Draw an arrow \(p\to v\) if \(u\preccurlyeq p\prec v\) and some forced segment \(uv\) passes on or above \(p\). Reverse \(pq\) if there is a directed path of arrows from \(p\) to \(q\). As in HSS, this defines a total order: two consecutive paths concatenate. If a path from \(p\) to \(r\) crosses the abscissa of an intermediate \(q\), let \(u v\) supply the crossing arrow. If \(q\) is on or below the segment, it supplies the arrow from \(q\); otherwise the steeper segment \(uq\) is forced by monotonicity, and supplies the arrow to \(q\). This excludes the two cyclic orders on a triple. Reversals are nested as \(a\) increases.
+
+If \(y'_p(\theta(p,q))\le a\) the arrow from \(pq\) reverses the pair. Conversely consider the first arrow on a path reversing \(pq\) whose end lies on or below the line through \(p,q\). The initial endpoint \(u\) of the corresponding forced segment \(uv\) lies on or above that line. Consequently
+\(\theta(u,v)\le\theta(u,q)\le\theta(p,q)\).
+A strict ending-cup witness at \(u\) for \(\theta(u,v)\) appends \(uq\), so
+\[
+ y_q(\theta(p,q))\le y_q(\theta(u,q))
+       \le y'_u(\theta(u,v))-1 <a .
+\]
+In particular there are no reversals at \(a=0\) and all pairs reverse by \(a=U(X)\). The exchange row lies between the stated bounds. At \(p\) its north step has been taken either at the inclusive slope or just after it, in the same column \(x_p\); at \(q\) it has not yet been taken at the slope. This proves~\eqref{eq:exchange} together with~\eqref{eq:weak-ineq}. Reflecting the strict row argument gives the column statement.
+
+If \(k_j(p)=k_j(q)=k\), then \(x_p=x_q=k\) at the secant. By~\eqref{eq:weak-ineq}, \(x'_p<k\). There is at most one slope at which the inclusive \(x_p\) jumps from below \(k\) to \(k\). All outgoing exchanged neighbors of \(p\) in its level therefore lie on a single line, giving the asserted outdegree. In a fully reversing triple the earliest point has both other points among these outgoing neighbors.
+\end{proof}
+
+We will use the two strict conventions only for the prescribed slopes. In particular there is no assertion that the full row and column sweeps agree at every common vertex of arbitrary paths. The following compatibility that is needed for primary cells is nevertheless exact.
+
+\begin{lemma}\label{lem:compat}
+Fix a permanent good ground \(Y_P\) in \(P\). Traverse a separate primary ending path on \(P\) and all the rank families on all ambient subsets \(X\) on a common list of positions, allowing each path to pause and reserving the ordinary, pre-slope and post-slope positions. During the \(j\)-th north step of the \(X\)-ending path of \(p\), let \(\iota_j(p)\) be the first coordinate of the separate primary path. Then, on the subset of \(X\cap Y_P\) with \(\iota_j=i\), the orders
+\[
+                 \pi_{j-1}^X,\quad\pi_j^X,\quad\sigma_i^P
+\]
+agree. Here \(\sigma_i^P\) is the primary column order on the good ground.
+\end{lemma}
+\begin{proof}
+Fix a pair \(p\prec q\) of the subset, and its exchange row \(r_X\) and primary exchange column \(s_P\). If \(r_X\le j\), then \(q\)'s \(j\)-step follows the ordinary secant position by~\eqref{eq:exchange}; thus \(x_q^P\le i\) there. If \(r_X\ge j\), the \(j\)-step of \(p\) occurs no later than its post-slope position, and the primary first coordinate does not change between the ordinary and post-slope positions. Thus \(i\le x_p^P\). The primary pair is good; hence the first case implies \(s_P<i\) and the second \(s_P\ge i\). Equality \(r_X=j\) is impossible. The other cases give precisely the same relative orders in all three orders. This is the compatibility of~\cite[(5.3)]{HSS2}.
+\end{proof}
+
+During the common traversal, the separate primary path can move independently of the current rank paths, as in HSS. The extra stationary prescriptions use no additional steps. Reflecting the plane vertically reverses the slope list and swaps the two coordinates of each reversed path, both for ending and strict starting ranks. The reflected traversal can therefore be taken to be the reversed interleaving with coordinates swapped.
+
+\subsection{Scale parameters and the selection lemma}
+
+We now specify the quantitative changes to the selection and counting part of~\cite{HSS2}. We use its notation except that \(h\) denotes the maximum convex-position size and \(\nu\) denotes the length of a selected word, to distinguish these from the polygon parameter in Theorem~\ref{thm:main}. The symbol \(H\) below is \(h+2\), whereas \(\mathcal H\) is an exponential scale parameter.
+
+Suppose Proposition~\ref{prop:bounded-collinearity} fails for some fixed \(C_0\). Then
+\[
+ \frac{\log|P|-h}{L}
+       \quad\text{is unbounded},\qquad L=\lceil\log(h+2)\rceil .
+\]
+By~\eqref{eq:coarse-count} and \(r=O(h)\), failure along an unbounded-ratio sequence requires \(h\) to tend to infinity. Hence for each sufficiently large positive integer \(\Lambda\) we may choose a counterexample with \(h\) as large as needed. This is a separate choice, not a consequence of the scale inequality below.
+Set
+\[
+ \begin{split}
+ H&=h+2,\qquad
+ N_0=\lfloor\sqrt{\Lambda}\rfloor,\qquad
+ W_0=\Lambda^{16},\qquad \rho_0=2^{W_0},\\
+ K_0&=\rho_0^{32},\qquad
+ t_0=K_0L,
+ \end{split}
+\]
+and choose the counterexample so that
+\begin{equation}\label{eq:contradiction}
+              \log|P|>h+4\Lambda t_0,\qquad L>32W_0.
+\end{equation}
+The weak path count~\eqref{eq:coarse-count} gives \(h\geq3\Lambda t_0\) for sufficiently large choices. In particular the following scales are nonempty.
+
+For integers \(s\leq h\) with \(t=s/\Lambda\geq t_0\), let
+\[
+     \nu=h+s,\qquad b=10t,\qquad
+     \mathcal H=2^{t/\Lambda}=2^{s/\Lambda^2},
+     \qquad \eta=\mathcal H^{-3}.
+\]
+As in HSS, a copy is a pair consisting of a point and a selection of \(\nu\) steps on its primary path (the ending path calculated on \(P\)).
+All selections are counted separately even if their sign words coincide.
+For a path \(V\), its sign word has a positive sign at an east step and a negative sign at a north step.
+The distance between sign words is the supremum distance of their height functions, continued constantly past their endpoints.
+
+We invoke HSS Lemma~4.2, their combinatorial selection lemma for marked subsets of a two-letter word, unchanged. It involves no geometric hypotheses.
+The proof of HSS Lemma~4.1 then transfers with one polynomial multiplicity correction, as we now verify. Its conclusions give a scale and a list of \(M_{\mathrm{sel}}\geq2^h\) copies with these two properties:
+\begin{enumerate}
+\item In a system of comparison requests on the list, if the requests met by each ball of radius \(30t\) involve at most \(2^{t/2}\) different rank families, at most \(\eta M_{\mathrm{sel}}\) copies fail some request.
+\item Apart from at most \(\eta M_{\mathrm{sel}}\) copies, words of length \(\nu\) can be assigned at distance at most \(30t\) from the selected words, with each assigned word used at most
+\[
+    M_0=\lfloor M_{\mathrm{sel}}2^{s/3-h}\rfloor
+\]
+times.
+\end{enumerate}
+Here requests may use rank families on arbitrary subsets of \(P\), with the always-strict starting convention. The rank families are defined on every ambient subset from the beginning.
+
+The initial number of copies at a scale is at most \(|P|2^{2h}\leq2^{4h+O(\log h)}\) by~\eqref{eq:coarse-count}. Thus the number of rounds in the marking and word-covering procedure of HSS Lemma~4.1 remains \(O(h/\eta)=2^{o(t)}\), yielding exactly the estimates on the sets of covered words and recorded families in their (4.1). The path comparisons, the choice of a shortest violating interval, and the substitution of its rank increments by a run of one letter use only monotone paths with the common traversal convention. The record lengths and long-run estimates of their Section~4 therefore remain valid.
+
+The change occurs at reconstruction of a point from its record. Such a record specifies the scale, the resulting word, the recorded primary vertices delimiting selected intervals, the rank family used on each interval, and the integer offsets that reconstruct its two coordinates.
+There are \(O(h)\) recorded families, since the intervals in each coordinate are disjoint and each ends at a primary step.
+If two distinct points \(p,q\) with the same record are good in \(P\) and in every recorded ambient family containing them, then the reconstruction argument in~\cite[proof of Lemma 4.1]{HSS2} applies: at their common secant slope the primary vertices are incomparable, so they lie on the same strict side of each recorded primary vertex. Consequently the reconstruction uses the same interval or gap and the same family and offset for each coordinate at that prescribed stationary position. No inserted run occurs at that position. Each family being used contains both points, and~\eqref{eq:good-ineq} in that family gives one reconstructed vertex strictly smaller in its first coordinate and strictly larger in its second than the other. This cannot occur on a single reconstructed word.
+The argument also works when different rank families are used for the two coordinates.
+
+It follows that every same-record fiber is a clique in the union of the exceptional-pair graphs of \(P\) and of the \(O(h)\) recorded families. On a given fiber, Lemma~\ref{lem:bad-graph}'s edge-orientation argument bounds the number of edges of this union by \(O(h^2r)\) times its cardinality. The fiber therefore has size \(O(h^2r+1)=H^{O(1)}\).
+This replaces the unique reconstruction by a polynomial multiplicity. The counting estimates of HSS Section~4 are unchanged. More explicitly, writing \(j\) for the number of chosen violating intervals, for a scale \(t>t_0\) their estimate for the number of records, with that scale and interval count fixed, is
+\[
+ H^{O(1)}2^h\min\{2^{s-7jt},2^{jt-s/5}\}\leq H^{O(1)}2^h.
+\]
+For \(t=t_0\) the same argument using the prescribed runs gives at most \(H^{O(1)}2^{h+\Lambda t_0}\) records. There are polynomially many scale and interval counts. Thus the original total record bound \(H^{O(1)}2^{h+\Lambda t_0}\) remains valid, and the additional polynomial fiber factor is absorbed by \(H^{O(1)}\). If all scales had fewer than \(2^h\) uncovered copies, this would still give
+\[
+            |P|\leq H^{O(1)}2^{h+\Lambda t_0},
+\]
+contrary to~\eqref{eq:contradiction}.
+All remaining parts of HSS Lemma~4.1 are the same finite marking and assignment argument, giving the two conclusions above.
+
+We also retain their variation estimate (4.2): except for a fraction at most \(\eta+2^{-\Omega(s)}\) of the copies, for any collection of \(j\leq s/L\) disjoint intervals \((u_i,v_i]\) of total length \(l\) in a selected word,
+\begin{equation}\label{eq:variation}
+ \sum_{i=1}^{j}|H_V(v_i)-H_V(u_i)|
+              \leq8\sqrt{sl}+2000jt.
+\end{equation}
+Their proof is a word count using only the bounded multiplicities of assigned words from the second conclusion of Lemma~4.1. In particular, it does not use geometric general position, and the estimate on the exceptional fraction is unchanged.
+
+
+\subsection{Primary data in both orientations}
+
+Keep copies with the assigned words and the variation estimate, and take one good color class of the primary exceptional graph, weighted by its number of such copies. Also fix a common selected endpoint \((a,c)\). These two restrictions cost at most \(H^{O(1)}\) in total. Denote the good ground by \(Y_P\). No subsequent nonterminal stage will take another good restriction.
+
+For a fixed endpoint, a selected height has reflected height
+\[
+ H^\dagger(u)=H(\nu-u)-H(\nu),\qquad 0\le u\le\nu,
+\]
+with endpoint \((c,a)\); the transformation is an isometry on this space. Interpret balls using the sup norm on all real functions on \(\{0,\ldots,\nu\}\). A centre need not be a height function, as permitted by the metric version of~\cite[Lemma 5.1]{HSS2}. The original balls restrict to this domain, so reflection with the fixed endpoint maps a \(30t\)-ball to a \(30t\)-ball, not a \(60t\)-ball. Reflection of an assigned word subtracts its own endpoint; its distance from the reflected selected word is at most \(60t\), and assignment multiplicities are unchanged because reverse-and-negate is bijective on all length-\(\nu\) words. The variation estimate is unchanged under reversing intervals.
+
+Apply HSS Lemma~5.1(i) to the primary order cells in each orientation on the same restricted list. In each, pad and bisect the primary column orders of \(Y_P\) into cells at successive depths, and use the special index \(\varnothing\) with cell \(Y_P\). The pad depth is at most \(2h-2\), because the primary paths are distinct on \(Y_P\). The incidence count is \(H^{O(1)}\), the metric radius is \(450t\), \(m=\mathcal H\), and the available-incidence bound uses \(450t/15=30t\). This step is unchanged: the sweeps are on a primary good ground. In each orientation perform the construction of HSS Lemma~5.2, but before choosing the largest class of boundary data, perform both constructions. Discard the exceptional witness and failed singleton requests in both. The latter fail outright because the singleton path has length zero and \(\nu>2b\). The request error is still at most \(\eta M_{\mathrm{sel}}\) for each system, and after the polynomial restriction is \(o(1)\). Reflected requests on rank families translate into original requests by reversing intervals and swapping coordinates, preserving (3.4). A \(30t\)-ball in the real-function metric has all its selected words within \(60t\) of any one such word, a legal centre for the ensuing \(1000t\)-ball condition.
+
+Take a largest combined class fixing the at most three consecutive pieces of primary columns, selected vertices at the piece boundaries, and interval numbers in each orientation. This gives one list \(\Omega_0\) for both orientations with \(M_{\mathrm{sel}}/|\Omega_0|=H^{O(1)}\). For each piece in each orientation use the auxiliary word \(W_i\) of the HSS grouping. Its distance from the selected word is at most \(2\cdot450t+60t<1000t\), and the word assignment count gives maximum multiplicity density at most \(2^{2s-\nu}\), as in HSS (5.5) up to the polynomial loss. For rare sets \(T\), namely all copies of a point and copies in a cell excluding its index, we have
+\begin{equation}\label{eq:rare}
+             \sum_w\max_T\operatorname{dens}_{\Omega_0}(W_i=w,T)
+                        \le \mathcal H^{-4}.
+\end{equation}
+Indeed, HSS Lemma~5.1(i) gives density at most \(\mathcal H^{-5}\) in its partitions, and taking a combined class increases the sum by at most \(H^{O(1)}\). Finally any request system in either orientation using only available indices, and at most \(\mathcal H\) families per index-cell within each \(1000t\)-ball, fails on at most \(\mathcal H^{-2}|\Omega_0|\) copies. For the proof, a \(30t\)-ball has at most \(\mathcal H^{O(1)}\) available index-cell incidences from Lemma~5.1(i); the original Lemma~4.1 allows the resulting \(\mathcal H^{O(1)}=2^{o(t)}\) families, after reversing reflected requests as necessary. Relative error is \(\eta M_{\mathrm{sel}}/|\Omega_0|\le \mathcal H^{-2}\).
+
+This establishes all the conclusions of~\cite[Lemma 5.2]{HSS2} on the common list, independently in the two orientations. We will use the two sets of data separately on the same assigned list and combine the results only after the stage.
+\section{Complementary bounds without restrictions}\label{sec:complements}
+
+We now modify HSS Sections~6 and~7 at the nonterminal scales. Throughout let
+\begin{equation}\label{eq:parameters}
+\begin{gathered}
+  3W_0/4<W\le L,\qquad \rho=2^W,\qquad
+  D=s\rho^{16},\quad D_1=s\rho^{12},\quad D_2=s\rho^9,\quad
+  d=\lfloor D_1/10\rfloor,\\
+  \mathcal L=W+s/W^{1/4},\qquad F=2^{\Lambda\mathcal L}.
+\end{gathered}
+\end{equation}
+Each copy of a nonempty sublist \(\Omega^{\mathrm{init}}\subseteq\Omega_0\) is assigned an ambient set \(X\subseteq P\) containing its point. Put \(E(X)=S(X)-h\), and let \(M_{\mathrm{loc}}\) be the largest number of distinct assigned sets in any \(D_1\)-ball of selected heights (balls may be centred at arbitrary real height functions). The hypotheses of the reduction are
+\begin{equation}\label{eq:reduction-gate}
+ E(X)\le D,\qquad
+ M_{\mathrm{loc}}|\Omega_0|/|\Omega^{\mathrm{init}}|
+                  \le\mathcal H^{1/\sqrt\Lambda}.
+\end{equation}
+All estimates will be uniform subject to these hypotheses and the scale constraints from the preceding section. In particular
+\begin{equation}\label{eq:scale-margins}
+  H^{O(1)}=\mathcal H^{o(1)},\quad
+  \mathcal H^{O(1)}=2^{o(t)},\quad
+  N_0t=o(s),\quad
+  \log D=O(\mathcal L),\quad
+  \Lambda\mathcal L=O(s/K_0+s/\Lambda^3).
+\end{equation}
+The first assertions follow from \(s\ge\Lambda K_0 L\) and \(\Lambda\to\infty\); the last follows from \(W>3W_0/4\). The rank families and comparisons refer to the full ambient sets. We explicitly do not restrict the active points to a new good ground at these scales.
+
+\subsection{Groups and estimates}
+
+In either orientation, request comparison with the ending family on the assigned \(X\) at index \(\varnothing\). This is admissible by \(1000t\le D_1\) and~\eqref{eq:reduction-gate}. Discard the failed comparisons; their fraction is \(o(1)\). A comparison with error \(b\) means, in the notation of HSS (3.4), that on each interval of the common traversal the selected coordinate increments satisfy
+\begin{equation}\label{eq:comparison}
+                         \Delta f_i\le\Delta C_{p,i}+b
+                         \qquad(i=1,2).
+\end{equation}
+Here \(C\) is the compared ending or starting family, and \(f_1,f_2\) are the selected step counts. The initial comparison on \(X\) gives \(S(X)\ge \nu-2b\), hence \(E(X)\ge s-2b>0\). At any traversal position the four increments of \(P_p^X\) before and after the position minus the corresponding selected increments have sum at most \(D-s\) and each is at least \(-b\); thus the coordinate differences are bounded by \(D\) in absolute value. Heights of the selected path and the ambient ending path are within \(2D\) in sup norm, by HSS (2.1).
+
+We recall the exact temporal estimate from HSS (7.2). Let selected heights \(V_p,V_q\) differ by at most \(3D\) at a single time \(u\). If at times \(u,v\) of the corresponding ambient ending paths of \(q,p\) one coordinate differs by at most \(g\le 10D\), then
+\begin{equation}\label{eq:temporal}
+ |u-v|\le 2g+8D,\qquad |k_j(p)-k_j(q)|\le 10D
+  \quad(u=t_j(q),\ v=t_j(p)),
+\end{equation}
+where \(t_j(p)=k_j(p)+j\). Indeed, time is twice a coordinate plus or minus height; the variation bound~\eqref{eq:variation} gives
+\[
+ |u-v|\le 2g+7D+8\sqrt{s|u-v|}+2000t .
+\]
+This first gives \(|u-v|=O(D)\) and then the stated estimate for the actual parameters. We use HSS's equivalent estimate with the constant extension of heights. For the two north steps take \(g=0\). This argument does not involve strict secant inequalities.
+
+A label \(J\) records \(X\) and the ambient boundary rows at the primary piece boundaries. For \(W>W_0\), the groups consisting of copies with the same \(J\) have the same row ranges and the same bounds on label counts as HSS (7.3):
+\begin{equation}\label{eq:group-count}
+     \#\{J\text{ at fixed }X\}\le (D+2)^{O(1)}
+                                   =2^{O(\mathcal L)} .
+\end{equation}
+This holds because the selected boundary vertices are fixed and each ambient row differs from the selected coordinate by at most \(D\). Fix the underlying point set \(X^0\subseteq X\) of each group even if some copies are subsequently removed. For a piece its range of rows is determined by these boundary rows.
+
+We shall repeatedly use the following consequence of~\eqref{eq:rare}, which is HSS (7.1). On a product of the selected list with any finite auxiliary data, partition by a record determined by \(W_i\) and those data. Retain a fraction \(\mathcal H^{-o(1)}\) and subdivide each record class into at most \(\mathcal H^{o(1)}\) parts. If \(\mathcal F_i\) is the resulting partition, then
+\begin{equation}\label{eq:rare-after}
+ \sum_{B\in\mathcal F_i}
+   \frac{|B|}{\sum_{B'}|B'|}
+     \max_T\operatorname{dens}_{B}(T)
+       \le \mathcal H^{-4+o(1)} .
+\end{equation}
+Indeed, before normalization the numerator sums \(\max_T|B\cap T|\), which cannot increase upon merging classes. Restriction costs at most the reciprocal of the retained fraction after normalization, and subdivision at most its number of parts per class. This also applies when further rare sets with a corresponding initial density bound are included.
+
+\subsection{Two threshold bounds}
+
+Fix a label, row \(j\), and band \([k,l]\) of columns with \(l-k\le10D\). Allow exchanges \(p\prec q\) in this row with \(k\le k_j(p)\le k_j(q)\le l\); equal levels are permitted. At their slope \(\theta\) the left \emph{mark} is the post-slope vertex \(M=(x_p(\theta),y'_p(\theta))\), and the right mark is the ordinary vertex \(N=(x_q(\theta),y_q(\theta))\). In the following, a left or right mark on a set means that its respective vertex is realized at every point by some slope from the prescribed list, not necessarily the same slope for all points. Their first coordinates are in the band by~\eqref{eq:exchange}. By~\eqref{eq:temporal}, their times differ from the times of the \(j\)-th ambient north steps by at most \(30D\). At every position attaining either mark the selected time differs from the ambient time by at most \(2D\). Consequently if the sending level is \(k'\in[k,l]\), the selected time of an attaining position obeys
+\begin{equation}\label{eq:mark-time}
+                        |u-(k'+j)|\le 50D.
+\end{equation}
+There are \((D+2)^{O(1)}\) possible pairs of marks: both coordinates are constrained to intervals of length \(O(D+1)\) by the band and the time estimate.
+
+For a left mark \(M\) at \(p\) let \(\theta_p^+,\theta_p^-\) be the largest and smallest slopes in the full \(P\)-slope list at whose post-slope vertices \(p\) attains \(M\) in \(X\). These are fixed once \(X,p,M\) are fixed. At the left mark we evaluate the cap ending rank inclusively at \(\theta_p^+\) and the cup ending rank strictly at \(\theta_p^-\), at the respective post-slope positions. For a right mark \(N\) let \(\theta_p^+,\theta_p^-\) be the corresponding extrema of slopes attaining the ordinary vertex \(N\); evaluate the strict cap starting rank at \(\theta_p^-\), and the strict cup starting rank at \(\theta_p^+\). All these ranks on a carrier use the fixed slopes, without reselecting them. A left or right bound at the mark consists of a carrier of points attaining the mark and two nonnegative integer upper bounds on these ranks for all its points; the sum of its entries is the sum of the bound. The selected positions are also fixed by the thresholds. For a left bound, let \(L_e,L_l\) be the earlier (cap) and later (cup) positions. For a right bound, let \(R_e,R_l\) be the earlier (cup) and later (cap) positions.
+
+At a left bound with entries \(l_x,l_z\), comparison on its carrier implies
+\[
+ f_1(L_e)\le l_x+b,\quad c-f_2(L_l)\le l_z+b.
+\]
+At a right bound with entries \(r_w,r_v\) it gives
+\[
+ a-f_1(R_l)\le r_w+b,\quad f_2(R_e)\le r_v+b.
+\]
+Write \(\Delta\) for the sum of the two slacks. Let \(u\) be selected time at \(L_e\) or \(R_l\), respectively. Both positions of a bound attain the same ambient ending vertex; thus comparison with \(X\) gives
+\[
+ e=f_2(L_l)-f_2(L_e)\quad\text{or}\quad
+ e=f_2(R_l)-f_2(R_e)\quad\text{in }[0,b].
+\]
+Adding the inequalities with their slacks yields the exact identity
+\begin{equation}\label{eq:slack}
+ \alpha H_V(u)+\Delta=T-\beta+2b+e,\quad
+ (\alpha,\beta)=(1,c)\text{ on the left},\
+              (-1,a)\text{ on the right}.
+\end{equation}
+We call a bound \(d\)-tight if its comparison holds and \(\Delta\le d\). In the modified nonterminal reduction complementary bounds will have sums adding to \(h-1\). Their selected representative heights then satisfy
+\begin{equation}\label{eq:complement}
+ H_{V_q}(u_R)-H_{V_p}(u_L)
+        \ge s+1-6b+\Delta_p+\Delta_q.
+\end{equation}
+The older HSS complement sum \(h-2\) will be used in the terminal argument on a good ground.
+
+\subsection{Extracting a complete marked product}
+
+From the weak sweep, for an allowed edge the entry limits on the left and right are respectively
+\[
+ (l,U(X)-j),\qquad(A(X)-k,j-1).
+\]
+The right limits use the exact joins~\eqref{eq:join-ranks}. Write \(F_L,F_R\) for the sums of these limits. They satisfy
+\begin{equation}\label{eq:entry}
+          F_L+F_R=h-1+\Delta_*,\qquad
+                     \Delta_*=E(X)+l-k\le11D.
+\end{equation}
+
+We use the following elementary special case of the polynomial density method for semialgebraic graphs of Fox, Pach and Suk~\cite{FPS}. We include a proof of the particular form needed here.
+
+\begin{lemma}\label{lem:rectangle}
+Suppose two nonempty lists of planar points are separated in abscissa, and each point of each list has an assigned interval of slopes. If a fraction \(\delta>0\) of all pairs have their common secant slope in both assigned intervals, then there are sublists retaining fractions \(\delta^{O(1)}\) on each side on whose full product this condition holds.
+\end{lemma}
+\begin{proof}
+For a right point \((\xi,\eta)\) with assigned interval \([a,b]\), include it in six-dimensional space with coordinates
+\((\xi,\eta,a,b,a\xi-\eta,b\xi-\eta)\).
+For a fixed left point, checking the two interval conditions is a conjunction of four affine halfspace tests on this vector, by clearing the positive difference of abscissae. Perturb each affine threshold slightly so that no data point lies on its boundary and all original tests remain valid on the finite data. Repeated occurrences are counted with multiplicity.
+
+Choose \(\varepsilon=\delta/16\). There is a sample of \(O(\varepsilon^{-2})\) hyperplanes from the multiset of all four tests per left occurrence such that any relatively open simplex crossed by more than an \(\varepsilon\) fraction of the hyperplanes is crossed by a sample hyperplane. Here crossing means that the hyperplane has both positive and negative signs in the relative interior. To verify the sampling assertion, signs at each of at most seven simplex vertices among \(m\) hyperplanes have only polynomially many possibilities in \(m\), by the arrangement count in fixed dimension. Thus the crossing ranges have polynomial shatter count. In two independent samples of size \(R\), if a witness range of mass \(>\varepsilon\) misses the first sample, the second has at least \(\varepsilon R/2\) hits with probability at least \(1/2\) for sufficiently large \(R\varepsilon\). Conditional on the pooled multiset and a random split, the probability of any specified pattern with that many hits lying entirely in the second sample is at most \(2^{-\varepsilon R/2}\). Summing over the polynomially many patterns in the pooled sample proves the assertion for \(R=C\varepsilon^{-2}\) with a large absolute constant.
+
+Inside a bounding simplex containing the data, triangulate the sample arrangement into relatively open simplices, including lower-dimensional faces. The number is polynomial in \(R\) (for instance use barycentric subdivision of faces in the fixed ambient dimension). Each simplex containing a data point has constant sign for every noncrossing test: a hyperplane containing the whole simplex would contain that data point, excluded by the perturbation. No sample test crosses it, so at most an \(\varepsilon\) fraction of all original tests cross it. In each simplex discard from the array the rows with a crossing test. At most \(4\varepsilon\) of the rows are discarded there; over all the columns, at most \(4\varepsilon\) of all entries are lost. Remaining row conditions are constant on the simplex. Some simplex therefore accounts for at least \(\delta\) divided by a polynomial in \(1/\delta\) of the original entries as an entirely qualifying rectangle. The two retained fractions are each at least this entry fraction. All counts used multiset weights, so the proof applies to lists.
+\end{proof}
+
+\begin{lemma}\label{lem:complementary}
+Suppose \(B\prec C\) are nonempty sets and all their cross edges are allowed exchanges in the prescribed row and band. There are integers \(t_L,t_R\) with \(t_L+t_R=h-1\) and \(F_i-\Delta_*\le t_i\le F_i\), such that for any nonempty list in either side \(i\), a bound of that sum covers at least a fraction \((D+2)^{-O(1)}\) of the list. Every covered mark is realized by an allowed cross edge.
+\end{lemma}
+\begin{proof}
+As in HSS Lemma~7.1, it suffices to find compatible sums for one worst list on each side: define its least attainable sum in the specified integer interval for a fixed required retention \(\gamma=(D+2)^{-C}\) (use a sentinel \(F_i+1\) if none). Choose lists maximizing these integers. A sum attaining the retention on these lists also works on every list, by increasing an entry of a bound.
+
+Color the cross array by \((M,N)\). Some color has density at least \((D+2)^{-O(1)}\). Discard its zero rows and columns if needed (each side retains at least its density fraction). On each remaining point assign the slope interval of its mark extrema specified above. The color condition is exactly membership in both these intervals, since the rank path is monotone. Lemma~\ref{lem:rectangle} supplies a complete product of that color with polynomial fractions in both lists.
+
+For arbitrary outer endpoints \(p,q\) in this product, take the longest cap starting at \(p\) that ends on the left at some \(u\) with its last slope at least \(\theta_u^+\), and the longest cup starting at \(p\) with last slope less than \(\theta^-_{u'}\) at its endpoint. On the right take the longest cap ending at \(q\) that starts with slope less than \(\theta^-_v\), and the longest cup ending at \(q\) that starts with slope greater than \(\theta^+_{v'}\). Zero length is allowed. Join the caps by \(uv\), cups by \(u'v'\). Every joining edge is of the chosen color, thus has slope within the two respective intervals. The two cup joins and the right cap join are strict. Equality can occur only at the left cap join, and in that case delete the join point \(u\): the chord replacing the last entering edge and the joining edge has their common slope, so the adjacent turns stay strict. The outer endpoints are unchanged. The resulting two strict chains with outer endpoints \(p,q\) have combined length at least the sum of the four original lengths plus one. Their union has at most \(h\) points.
+
+Let \(a_L,a_R\) be the independent maxima over \(p,q\) of the corresponding two original lengths on each side. The entry limits bound \(a_i\le F_i\); the preceding joining gives \(a_L+a_R\le h-1\). Increase these to \(t_i\le F_i\) summing to \(h-1\). At every retained point raise its two chain-length bounds within the component limits to sum \(t_i\). Their deficits from the limits have total \(F_i-t_i\le\Delta_*\), so at most \(\Delta_*+1\) pairs occur. Retain the most frequent entry pair on each side. Every eligible cap and cup in the left carrier starts at some point there, and every eligible chain in the right carrier ends at a point there. Hence the lengths are bounded by the chosen common entries on the corresponding carriers, which gives the required bounds. All points attain the marks at actual cross edges. Choosing the constant \(C\) in \(\gamma\) larger than the fixed polynomial exponents proves the lemma on the worst lists and thus on all lists.
+\end{proof}
+
+\subsection{Receiving intervals with exceptional exchanges}
+
+We explain the modification to HSS's receiving sets, which will retain the same number of indices without any good-ground coloring. For copy \(p\) at row \(j\), take the available primary index of greatest depth in column \(\iota_j(p)\); intersect its cell with the group point set \(X^0\) and the level conditions \(k_j=k_j(p),\iota_j=\iota_j(p)\). Denote this set by \(C_j(p)\). It is determined by the index and its cell, the group and the two levels. In one direction of sending at row \(j\), write \(<_{1},<_{2}\) for the pre- and post-row orders if sending from the earlier side, and the post- and pre-row orders if sending from the later side. Let \(\mu,\nu'\) denote the sending and receiving sides in the abscissa order and set \(\alpha=1\) for a left receiver and \(-1\) for a right receiver. Fix sending level \(k\). The band \(B_k\) consists of points with \(0\le \alpha(k-k_j(p))\le10D\). For each distinct \(G=C_j(q)\) at level \(k\), define
+\[
+             Y_G=\{p\in B_k:G<_{1}p,\ p<_{2}G\}.
+\]
+All points of \(G\) exchange with all points of \(Y_G\) in the row, with the specified initial orientation; their weak level inequalities put them in the band. If \(Y_G\ne\varnothing\), Lemma~\ref{lem:complementary} supplies sums \(S_G,T_G\), on \(G,Y_G\), respectively, with \(S_G+T_G=h-1\).
+
+Write \(D_{\mathrm{bad}}=r\). On a fixed receiving level \(j'\), the exchanged-pair graph directed earlier to later has outdegree at most \(D_{\mathrm{bad}}\) by Lemma~\ref{lem:weak-sweep}. We use this to replace each trace \(V=Y_G\cap\{k_j=j'\}\) by a first-order interval with few errors.
+
+For an earlier sender, every hole in the first-order span of \(V\) that precedes a later member of \(V\) exchanges with that member: it is in the first-order suffix but excluded by the second-order prefix. Thus such a hole points to each later member in the span. Remove the last \(D_{\mathrm{bad}}\) distinct vertices of \(V\) in the first order (or all if fewer). The remaining set is an interval in the first order on the level, because any hole inside its span would point to its last retained member and to all the removed tail, contradicting the outdegree bound. At most \(D_{\mathrm{bad}}\) members are lost.
+
+For a later sender, take the full first-order span of \(V\). Each hole precedes its last member in the first order but follows that member in the pre-row (second) order. The last member is therefore the earlier vertex in each such exchange, and there are at most \(D_{\mathrm{bad}}\) holes in this span. In both cases the modified interval is in the first order on the level.
+
+Fix the receiving sum \(T\) and level \(j'\) and use only \(T_G=T\). Apply the greedy interval-cover argument of~\cite[Section 7]{HSS2} to the modified intervals. At the first uncovered point choose an interval reaching furthest right and use its uncovered suffix \(I\). Each original modified interval meets at most two such suffixes, because if it meets the second, its entire remaining part was available when that suffix was chosen. For the suffix generated by \(G_e\), keep its points in \(Y_{G_e}\), omitting an empty result. Let \(P_e\) be the intersection of the spans in the two full orders of these retained points, with index
+\[
+                     e=(J,\mu,j,k,j',T,I).
+\]
+For fixed numerical data the sets \(P_e\) are disjoint, already because their first-order spans are separated. They satisfy
+\begin{equation}\label{eq:band}
+           \alpha(k-k_j(p))\ge0\quad(p\in P_e),
+                         \qquad P_e\cap B_k\subseteq Y_{G_e}.
+\end{equation}
+Indeed both interval orders imply the cut inequalities for \(G_e\) on their intersection, and the weak level order applies. A copy \(q\) sends to the indices whose generating suffix meets the modified interval of its \(Y_G\), with receiving sum \(T_G\). There are at most two per level, hence \(O(D+1)\) at the row. These \(P_e\)'s cover the receiver trace except for the deleted tail (at most \(D_{\mathrm{bad}}\) points) or the holes of at most two generators (at most \(2D_{\mathrm{bad}}\) points). This includes discarded empty suffixes. No additional color count is incurred.
+
+Use the sending lists of copies with a given \(C_j=G\) and receiving lists with points in the band and \(C_j(p)\subseteq P_e\), exactly as in HSS. The receiving sum comes from the generator \(G_e\) by~\eqref{eq:band}; sending sums complement it by construction. Apply Lemma~\ref{lem:complementary} iteratively to each nonempty list, covering a polynomial fraction until at most \(2^{-D}\) remain uncovered. This uses \((D+2)^{O(1)}\) bounds per list. For each covered copy request comparison on the chosen carrier at its available index of greatest depth. The requests satisfy the admissibility criterion of the primary grouping: for fixed index and cell, the group and the two levels fix \(C_j(p)\); on the receiving side at most one \(P_e\) for each fixed numerical tuple contains that set, by disjointness. There are \(H^{O(1)}\) choices of the row and other numerical data, polynomially many bounds per list, and at most \(\mathcal H^{o(1)}\) labels in a \(1000t\)-ball by~\eqref{eq:group-count} and~\eqref{eq:reduction-gate}. This gives at most \(\mathcal H\) families as required. Discard all failed requests and all uncovered copies from these lists; per copy the number of lists is polynomial in \(H\), so the total failure fraction is \(o(1)\) as in HSS (7.4)--(7.5)'s construction.
+
+Allow any repetitions of the surviving copies, with inherited data, and for each index let \(N_e\) be a sublist of its eligible copies. Call an exchange successful from \(q\) to \(p\) if \(q\) sends to some \(e\) for which \(C_j(p)\subseteq P_e\) and \(p\notin N_e\). The corresponding fixed sending and receiving bounds have complementary sums and satisfied comparisons. The following is the modified HSS Lemma~7.2.
+
+\begin{lemma}\label{lem:failures}
+Let two nonempty lists in one group each have density at most \(\epsilon\) in every rare set of the piece, including the \(N_e\). Among all ordered pairs in the product of the two lists, the fraction that exchange in a specified initial direction within the row and band range in that piece and fail in at least one direction is at most
+\[
+                       O\big((H^4+H(D+1)D_{\mathrm{bad}})\epsilon\big).
+\]
+\end{lemma}
+\begin{proof}
+For any intersection \(I\) of intervals in the two row orders, its trace on an \(\iota_j\)-level is an interval of the primary column order by Lemma~\ref{lem:compat}. If \(p\in I\) and \(C_j(p)\not\subseteq I\), the cell through \(p\) of least depth wholly inside the span of that trace in the primary order is excluded; otherwise the cell used by \(p\) would be contained in it. At each depth there are at most two choices of such cells (a parent crosses an endpoint). Thus at most \(4H^2\) rare sets cover these failures, exactly as HSS. For fixed receiver \(p\), apply the estimate on the sending list to the intersection of the two exchange intervals through \(p\), so that the sender's \(C_j(q)\) is wholly in it except for this loss. Then \(p\in Y_{C_j(q)}\). For fixed sender \(q\), the modified trace cover misses at most \(2D_{\mathrm{bad}}\) point vertices on each of \(O(D+1)\) levels, hence \(O((D+1)D_{\mathrm{bad}})\) in total. Charge their point-copy sets. On the remaining receiver list apply the first estimate to each of the at most \(2H\) sets \(P_e\) used by this sender, allowing also \(N_e\). Summing over at most \(H\) rows and both directions proves the bound.
+\end{proof}
+
+The proof of HSS Lemma~6.1 (exchange selection from two matched lists) is a combinatorial walk argument on partitions and a once-exchanging sweep; no agreement of the two orders on the current \(k_j\)-levels is used there. Our full sweeps therefore meet its hypotheses. In any application where the sender and receiver lists have densities at most \(\delta_0=\mathcal H^{-1}\) and \(\delta_0^{1/4}\) in each rare set, Lemma~\ref{lem:failures} excludes \(o(1)\) of the product by~\eqref{eq:scale-margins}. Thus a positive fraction provided by HSS Lemma~6.1 remains successful in both directions. The original grouping and path-height argument (HSS (7.6)--(7.7)) places the exchanges in the required band, by~\eqref{eq:temporal}. Only the weak band assurance~\eqref{eq:band} is used here.
+
+For later use the timing test at index \(e\) with sending level \(k\) and row \(j\) is the HSS test at \(u=k+j\). With the receiver's sign \(\alpha\), offset \(\beta\), and receiving sum \(T\), put \(\tau_e=T-\beta+D_2\). The sender and receiver bounds have representative mark times within \(50D\) of \(u\) by~\eqref{eq:mark-time}. The height change over this distance is at most \(8\sqrt{50sD}+2000t=o(D_2)\). The error terms \(2b+e\) in~\eqref{eq:slack} are at most \(3b=o(D_2)\). Thus we obtain the unchanged estimates of HSS (7.8)--(7.9):
+\begin{equation}\label{eq:test}
+ \alpha H_{V_p}(u)\le \tau_e,\qquad
+ \tau_e-\alpha H_{V_q}(u)\le 2D_2,\qquad
+ 0\le\Delta_p\le \tau_e-\alpha H_{V_p}(u),
+\end{equation}
+for receivers \(p\) and senders \(q\) of the index, respectively. The test slack for a receiving path \(V\) is \(\tau_e-\alpha H_V(u)\). For example, at the sending mark its complement sum is \(h-1-T\) and its opposite offset is \(a+c-\beta\), so \(\alpha H_{V_q}(u)\ge T-\beta+s+1-D_2\), which implies the second inequality. The other inequalities follow directly from the receiving identity. In particular the modified complementary sum incurs no cumulative loss at this stage.
+\section{Grouping and separating the marks}
+
+We next show that the counting argument of HSS Sections~8 and~9 works with the modified bounds. One of its combinatorial grouping lemmas requires a change, because the two row orders need not agree on an entire \(k_j\)-level. We first prove the needed variant.
+
+\subsection{The grouping lemma on weak levels}
+
+Use the setup of~\cite[Lemma 5.1(ii)]{HSS2}: a list \(X_0\) of copies with a once-exchanging sweep, rows partitioned into levels, each index \(e\) specifying a row, \(V_e\) the intersection of two order intervals of that row, \(N_e\subseteq V_e\), and an incidence \((x,e)\) only when \(x\in V_e\setminus N_e\). Each \(x\) has a reference \(z(x)\) in a metric space. Every ball of radius \(R\) meets at most \(m\) levels per row used, and for every \(x\) at most \(m\) indices \(e\) occurring at a reference within \(4R\) have \(x\in V_e\setminus N_e\). In particular \(|E(x)|\le m\). The list is partitioned into parts \(C\) of constant reference; there is a family of rare sets including point-copy sets and all \(N_e\), such that for each \(x\) and each \(C\) at most \(|C|/h_0^2\) members share a rare set with \(x\). In this subsection \(h_0\) is the auxiliary grouping parameter, growing faster than every fixed power of \(m\); it is not the convex-position size nor the padding depth. Our actual values will be
+\begin{equation}\label{eq:aux-parameters}
+ m=\lceil D^{12}\rceil,\quad h_0=\lfloor\mathcal H^{1/3}\rfloor,
+ \quad R=38D_2,\quad \lambda=R/19=2D_2 .
+\end{equation}
+In addition, the swap graph within any one level of one row has an orientation of outdegree at most \(D_{\mathrm{bad}}\le H^{O(1)}\), and all triples fully reversing on a level lie on a line of fewer than \(r=H^{O(1)}\) points. These are exactly the geometric properties from Lemma~\ref{lem:weak-sweep}. We use \(h_0\gg H^{O(1)}\) in the estimates, which follows from~\eqref{eq:scale-margins} for the actual parameters.
+
+\begin{lemma}\label{lem:weak-group}
+In this setup one can designate accepted incidences and produce three partitions \(F_1,F_2,F_3\) of \(X_0\), each part in an \(R\)-ball, with the following properties. Outside a sublist of size \(o(|X_0|)\), the unaccepted incidences in any \(\lambda\)-ball involve at most \(m^{O(1)}\) indices. For all but \(o(|X_0|)\) copies, the rows can be divided into three consecutive intervals, possibly empty, such that for every accepted incidence \((x,e)\) on interval \(i\),
+\[
+ \operatorname{dens}_{F_i(x)}(V_e)\le m^{-5}.
+\]
+In each \(F_i(x)\) for these copies every rare set has density at most \(1/h_0\).
+\end{lemma}
+\begin{proof}
+We modify the proof of HSS Lemma~5.1(ii), retaining its hitting-set argument. Put \(d_*=m^{20}\), \(\epsilon=d_*^{-5}\), \(K=\lceil\epsilon^{-2}\rceil\). A choice \((x,T)\) is a nonempty subset of at most \emph{ten} of the incidences at \(x\). There are at most \(m^{10}\) choices at a copy. Successively take groups \(B\) of \(Kh_0\) distinct copies in an \(R\)-ball, no two sharing a rare set, with one previously unused choice at each and with \(\operatorname{dens}_B(V_e)\le \epsilon\) for the indices used. Thus \(\sum_B |B|\le m^{10}|X_0|\).
+
+For any \(R\)-ball, take a maximal collection of unused choices at distinct copies, no two sharing a rare set, with each index used at most \(h_0\) times. It has fewer than \(2Kh_0\) choices: otherwise use \(2Kh_0\) of them. The sum of the densities of all encountered \(V_e\setminus N_e\) is at most \(m\), and \(|B\cap N_e|\le1\). Hence fewer than \(4m/\epsilon\) of the \(V_e\)'s have density greater than \(\epsilon/2\). Discard their choices, at most \(4mh_0/\epsilon<Kh_0\), and keep \(Kh_0\) others to form a new group. This contradicts maximality. There are at most \(20K\le2Km\) saturated indices used \(h_0\) times. List them. All unused choices in the ball meet the list, except at points sharing a rare set with some member of the maximal collection. Within each reference part the exceptional fraction is at most \(2K/h_0\).
+
+For completeness, the short-list argument of HSS uses a rooted tree of depth at most the maximum choice size: at a node with index set \(D'\) find a list disjoint from \(D'\), if any, and branch by adjoining each of its entries. If a set of at most ten indices meets all tested lists, it meets every list; each minimal hitting set of size \(i\le10\) occurs at depth \(i\). With list lengths bounded by \(b_*=2Km\), the tree tests at most \(1+b_*+\cdots+b_*^{10}\) lists. Apply this to lists of balls containing a given reference part. Their exceptional mass is \(o(1)\), since \(h_0\) exceeds every fixed power of \(m\). Outside those exceptions every unused choice meets all its possible ball lists.
+
+Set \(\lambda=R/19\). For each unused choice \((x,T)\), choose a smallest subset \(A\subseteq T\) of size \(i\ge1\) meeting the lists of all balls whose centres are within \((2i-1)\lambda\) of \(z(x)\), and leave one of its indices unaccepted. Such a subset exists since \((2|T|-1)\lambda\le R\). For a \(\lambda\)-ball about \(z\), the subsets \(A\) of size \(i\) at its members are minimal hitting sets for the common family of lists with centres within \((2i-2)\lambda\) of \(z\): they meet these by the triangle inequality, and deleting any index misses a list within \((2i-3)\lambda\) of \(z(x)\) by minimality (for \(i=1\) use the list at \(z\)). Thus they contribute at most \(\sum_{i\le10} i b_*^i=m^{O(1)}\) unaccepted indices in the ball. Mark exceptional copies unaccepted altogether and accept all other undecided incidences. In particular every choice of at most ten accepted indices was used in a group.
+
+It remains to show that three intervals suffice. In a group \(B\), call an index \(e\in\bigcup_{x\in B} E(x)\) heavy if its \(V_e\) occupies at least \(1/d_*\) of \(B\). There are at most \(2md_*\) such indices by the same incidence-density bound. At each row of a heavy index, and at the initial order regarded as a row with identical orders, partition \(B\) into levels and membership patterns in all heavy sets. By HSS (5.1) there are at most \(m\,O((md_*)^2)\) classes, since the sweep exchanges each pair at most once.
+
+A witness for a used choice at \(x\) agrees with \(x\) on heavy-set membership and misses all sets of the choice; at the indicated row it also lies on the same level strictly to its right in both orders. Each group has distinct underlying points because copies of any one point form a rare set. At a fixed row the total within-level swap graph restricted to \(B\) has at most \(D_{\mathrm{bad}}|B|\) edges. Exclude vertices of degree greater than \(\epsilon|B|\), at most \(2D_{\mathrm{bad}}/\epsilon\) of them. For a remaining \(x\), more than \(12\epsilon|B|\) members to its right in the first order within its class leave more than \(\epsilon|B|\) witness candidates: at most \(\epsilon|B|\) disagree in the second order and at most \(10\epsilon|B|\) belong to the chosen sets. Thus exclude the last \(12\epsilon|B|+1\) members per class, besides the high-degree exceptions. The initial order is simpler and meets the same bound. Summing over the groups and heavy rows, the fraction of excluded choices as \(x\) is bounded by
+\[
+ O(m^{10}\,md_*\,m(md_*)^2\epsilon)
+       +O\!\left(\frac{m^{10}md_*D_{\mathrm{bad}}}
+                          {\epsilon K h_0}\right)=o(1).
+\]
+Here the first term is \(O(m^{-26})\); the second is negligible by \(h_0\gg H^{O(1)}\). Exclude these copies as \(x\) without deleting groups. All allowable witness classes now contain more than \(\epsilon|B|>r\) distinct witness points.
+
+At a row, among the accepted sets take their points on the level of \(x\) to its right in \emph{both} orders. If this collection is nonempty, let \(v_1\) be its rightmost point in the first order and \(v_2\) its rightmost point in the second order, and reserve one accepted index for each attaining set. If none exists, no such index can be heavy in a group with the required witness. In a group using both reserves, suppose some accepted index in the row is heavy. Its witness belongs to this heavy set and misses both reserved sets. By the extremal definitions of \(v_1,v_2\) and the rectangle form of their sets,
+\[
+                 v_2<_{1}w<_{1}v_1,\qquad
+                 v_1<_{2}w<_{2}v_2
+\]
+for any such witness \(w\). If the two extrema coincide there is an immediate contradiction. Otherwise all three points would reverse on the same level, so \(w\) lies on the line \(v_1v_2\). But there are more than \(r\) possible witnesses, and fewer than \(r\) points lie on that line. This proves that the reserves force the row to contain no heavy accepted index. A choice using both reserves exists because both are accepted.
+
+Call an interval of rows good if in some group using a choice at \(x\) none of its accepted indices are heavy. The preceding argument says that every single row is good. HSS's longest-good-initial-interval argument needs two reserves at the two shared rows only to force the heavy indices away from those shared rows. In our version reserve at most four indices there (two each). If four intervals were necessary, extend the first three by the first row of the next. The three extended intervals are not good and consecutive ones share one row. In every group whose choice includes the reserves, each has some heavy accepted index away from its shared rows. We give the remaining once-exchange argument to make the change in choice size explicit.
+
+Fix an initially-right witness in each such group. Among them choose the rightmost at the first shared boundary, the leftmost at the second, and the rightmost initially, allowing repetitions. In the first witness's group choose one heavy accepted index from each of the first two extended intervals; in the second's choose one from each of the last two; in the third's choose one from each of the first and last. These six indices, together with the at most four reserves, fit into a single used choice at \(x\). Its initially-right witness misses all six sets. Each selected set contains both \(x\) and the witness for which it was chosen, by agreement on heavy membership. A witness missing such an intersection of two intervals while right of \(x\) in both orders lies beyond the contained witness in at least one order, and if left in both it precedes the contained witness in at least one order. The new witness starts to the right of \(x\) and can change sides at most once. If it stays to the right throughout the middle interval, the first two selected indices contradict the rightmost witness choice at the first boundary: the two witnesses would exchange twice. If it stays to the left throughout the middle interval, the last two intervals contradict the leftmost witness at the second boundary in the same way. Otherwise it is right in the first and left in the last, and the initial-rightmost witness yields the three relative orders (initial, first interval, last interval) forcing two exchanges. This is precisely HSS's argument following their two reservations. It uses no equality of orders on a level; the only altered part was obtaining good shared rows. A fourth interval is impossible.
+
+At each good copy choose a witnessing group for each interval, and use any group for an empty interval. Form parts by the chosen group, using the original reference part for exceptional copies or copies without accepted incidences. Remove exceptional parts smaller than \(|B|/m^{11}\) within a group or part \(B\). Their total fraction is at most \((m^{10}+1)/m^{11}=o(1)\). Accepted densities in the other parts are at most \(m^{11}/d_*<m^{-5}\), and rare densities are at most \(m^{11}\max(1/(Kh_0),1/h_0^2)\le1/h_0\). The claimed variant follows.
+\end{proof}
+
+\subsection{The counting and cut arguments in one orientation}
+
+We describe precisely the use of HSS Sections~8--9. Their knot-record counting lemma uses only the variation estimate, the primary word multiplicity bound and rare estimate, the timing estimates and complementary test inequalities, and the interval structure of the \(P_e\)'s. These are now established in both orientations. Here and below we use their original numerical parameters and records, except for the radius change made in~\eqref{eq:aux-parameters}.
+
+To summarize the relevant data, let \(A_*\) be the largest power of two at most \(D_1/100\), \(g=\lfloor\sqrt W\rfloor\), \(B_0=2^g\), and \(Q=A_*^7\). The enlarged list in HSS Section~8 attaches to each copy the knot values on the grid
+\(\{-1,-1+1/B_0,\ldots,1\}\) at interior times \(jQ\), with piecewise-linear interpolation \(\Psi\) taking values \(A_*\) times these knots, and the permutations of step positions in the prescribed blocks. The reference heights \(Z_i\) of their records satisfy
+\begin{equation}\label{eq:reference}
+             \|H_V-\Psi-Z_i\|_\infty\le D_2
+\end{equation}
+as in HSS (8.1), since \(W_i\) lies within \(1000t\) of the selected word and each adjusted block introduces at most \(4B_0\) additional error. The records and the count of words with a fixed set of recorded data involve only sign words. Their binomial coefficient estimate under changes of two knots, and their height reflection argument, are unchanged.
+
+A listed test at \(e\) uses the time \(k+j\), threshold \(\tau_e\) in~\eqref{eq:test}, and receiver's sign \(\alpha\). For each piece, if an eligible member has reference within \(6A_*/5\) of this signed threshold at its time and is in a relevant record class, use the same candidate-list rule as HSS. The extra rare sets \(N_e\) are the copies whose eligible fraction in their record class is at most \(\mathcal H^{-2}\). For fixed numerical data \((\mu,j,k,j',T)\) the eligible sets are disjoint, even as the group label varies, because groups partition the copies and the \(P_e\)'s are disjoint within each group. Thus in a record class at most \(\mathcal H^2\) such indices have eligible fraction greater than \(\mathcal H^{-2}\), just as in HSS Section~8. Erasing the three first-block integers in the coarse record still multiplies the count by at most \((M_*+1)^3\), with \(M_*=2B_0A_*^6\) as in HSS. It follows that the number of listed indices per full record class is at most \(H^{O(1)}\mathcal H^2\). Failure of \(C_j(p)\subseteq P_e\) when the index is listed is covered by the same \(4H^2\) rare sets for rectangle containment, using Lemma~\ref{lem:compat}. By~\eqref{eq:rare-after} their summed exceptional fraction is at most \(H^{O(1)}\mathcal H^2\mathcal H^{-4+o(1)}<H^{-8}\). This is the exceptional bound needed in their counting proof.
+
+For an eligible copy with matching reference, its selected height and that of a matching sender are within \(3D\) at the sending time by~\eqref{eq:reference}. Estimate~\eqref{eq:temporal} ensures \(|k_j(p)-k|\le10D\); the weak sign condition~\eqref{eq:band} is enough to place \(p\) in \(B_k\). Thus whenever the listed index has \(C_j(p)\subseteq P_e\), the receiving estimate~\eqref{eq:test} implies the exact HSS (8.3), namely
+\[
+ 0\le \Delta_p\le\tau_e-\alpha H_{V_p}(k+j)
+                  \le 6A_*/5+A_*+D_2<d .
+\]
+This is the only use of the band sign in the candidate-list argument. Membership of \(P_e\)'s is still membership in intersections of two intervals of a sweep, so the HSS (5.1) count for lists of tests is also unchanged. Their Lemma~8.1 can therefore be used with these verified inputs: at least \(9/10\) of enlarged-list members are nonexceptional and all their listed bounds are \(d\)-tight; the sum of their time-group charges is \(O(s)\). A time group contains times \(jQ\le u<(j+1)Q\); its charge is \(g\) when a listed test has sufficiently small slack (at most \(A_*/B_0\)), one if occupied and no such test exists, and zero otherwise. The proof of this lemma is their knot-reflection and word-counting argument (HSS (8.4)--(8.9)); it introduces no further geometric assumption. All its slack, density and record hypotheses were verified above.
+
+We need only the \(LR\) order of the cut argument in HSS Section~9: a cut at an integer vertex-time on the current ending path must have all left marks at or before it and all right marks strictly after it. The opposite order will not be used. We check the modified proof of HSS Lemma~9.2 for this order.
+
+Take \(R=38D_2\) and apply Lemma~\ref{lem:weak-group} instead of HSS Lemma~5.1(ii), with \(\lambda=R/19\) (the original \(R/15\) is valid only for choices of size eight). All numerical estimates of HSS Section~9 survive this absolute change:
+\[
+ 10(N_0+1)R=o(D),\quad
+ A_*+3D_2+10(N_0+1)R+4R<6A_*/5,
+ \quad 2D_2+10(N_0+1)R<A_*/B_0.
+\]
+Indeed \(D/D_2=\rho^7\), \(A_*\ge D_1/200\), \(D_2/A_*\le200/\rho^3\) and \(B_0\le\rho\). The radius for the local unaccepted count is still exactly \(2D_2\).
+
+The HSS pairing of members with prescribed cuts in the proof of Lemma~9.2 uses their cut blocks of \(2Q\) rows, binary prefixes with charged bits, and matching knot values on the shared relevant positions. Its estimates (9.3)--(9.5) involve only the row-time relation \eqref{eq:temporal}, the record count and the charge bound. Those inputs were verified above, so the proof gives the same labels, matched lists, and local label bound \(2^{O(\mathcal L)}\). In a paired label, the argument using marked knots and small test slack proves that a successful exchange in both directions with the prescribed reference closeness is separated from the cut-block interval by more than \(50D\) rows. In detail the expanded time-group interval cannot meet the cut-block interval: otherwise the first differing bit of one pair has charge less than \(g\), forcing its test slack \(>A_*/B_0\). The matching of marked/relevant knots makes the two perturbations equal at the test time; by~\eqref{eq:reference} and~\eqref{eq:test} that slack is at most \(2D_2+10(N_0+1)R\), contradiction. A mark of the receiving bound is within \(30D\) rows of the exchange by~\eqref{eq:mark-time}'s ambient estimate, so the receiving direction (right before the block, left after it) violates the \(LR\) cut.
+
+There is also a singleton-label case, where both cut paths visit the same cut vertex \((i,j)\). This is where weak ranks would obstruct the opposite order, but the \(LR\) direction uses only rows. If the exchange row \(r\le j\), a receiving right mark has row \(y_q<r\le j\) and is strictly before the cut. If \(r>j\), a receiving left post-slope mark has row \(y'_p\ge r>j\) and is strictly after the cut. These are consequences of~\eqref{eq:exchange} for the actual edge realizing that bound, whether or not its other endpoint is the actual sending copy. Thus in both cases the corresponding receiving bound violates the \(LR\) cut. We do not assert the analogous property for the opposite cut order. 
+
+In the remaining proof of HSS Lemma~9.2 the incidences are selected from successful exchanges across these matched lists, choosing the indicated receiver. The failure estimate in Lemma~\ref{lem:failures} and the reference estimate \eqref{eq:reference} ensure a positive fraction of successful exchanges in any product supplied by HSS Lemma~6.1, exactly as explained after Lemma~\ref{lem:failures}. We verify the inputs to the altered grouping lemma on these lists.
+
+The old (9.1) counts at most \(O(sQ(D+1)^3)=O(D^{11})\) listed indices at a copy together with those it sends on the listed rows: there are \(O(s)\) occupied groups, each of at most \(2Q\) relevant rows after padding, and \(O(D+1)\) possibilities for each sending level, receiving level and receiving sum \(T\). The same holds here, including equal levels. Disjointness for the fixed numerical data has already been checked. The first incidence condition (9.7) follows since success in the reverse direction places the row on the sender's list and the total count is bounded as above. For the other condition, if \(p\in P_e\setminus N_e\) and \(e\) was chosen by a member with reference within \(4R\) of \(p\)'s, then it is on \(p\)'s list: they have the same group label, so \(p\) is eligible, and the matching-reference argument in HSS (8.2),(9.7) applies using \eqref{eq:reference}, \eqref{eq:test} and the displayed strict radius estimate. This proves the incidence bound with \(m=\lceil D^{12}\rceil\). A reference ball of radius \(R\) meets at most \(10D+1\le m\) levels because the selected heights differ by at most \(2A_*+3R<3D\), so use \eqref{eq:temporal}. A copy lies in \(H^{O(1)}\) rare sets, by disjointness of \(P_e\) for each fixed numerical tuple and the primary cell count. By \eqref{eq:rare-after}, after the record restrictions all but \(o(1)\) of the members are in parts in which every rare set (including \(N_e\)) has density at most \(\delta_0=\mathcal H^{-1}\). Hence each \(x,C\) have at most \(H^{O(1)}\delta_0 |C|\le |C|/h_0^2\) members sharing a rare set. These are exactly the other hypotheses of Lemma~\ref{lem:weak-group}; its swap condition was proved in Lemma~\ref{lem:weak-sweep}. No additional levels or indices from colorings are introduced.
+
+Let \(B(\mathcal A)\) be the maximum, at fixed assigned \(X\) and fixed knot vector, of the number of distinct receiving bounds used by a family \(\mathcal A\) within a \(D_2\)-ball of selected heights, as HSS (9.2). The bound is subadditive under union. Suppose \(LR\) cuts are prescribed on at least \(1/5\) of the enlarged members. Assume for a contradiction that there is no nonempty family \(\mathcal A\) consisting entirely of incidences that violate their prescribed cuts and satisfying
+\[
+                         B(\mathcal A)\le
+                      F|\mathcal A|/|\widetilde\Omega|.
+\]
+Apply the amended grouping lemma on the paired lists. Choose one unaccepted incidence at each member having one, ignoring its small exceptional sets. For fixed \(X\) and knot vector, a \(D_2\)-ball of selected heights corresponds by \eqref{eq:reference} to a \(2D_2=\lambda\) reference ball. There are \(2^{O(\mathcal L)}\) labels, polynomially many unaccepted indices per label from Lemma~\ref{lem:weak-group}, and polynomially many bounds per index. Thus \(B(\mathcal A)\le2^{O(\mathcal L)}\) for this family. Because all its incidences violate the prescribed cuts, the supposition bounds the fraction of its members by \(2^{O(\mathcal L)}/F=o(1)\), even after the HSS restriction costs. Declare these members exceptional as well. Except for \(o(1)\) on the matched lists, every chosen incidence is accepted and on its assigned interval the corresponding receiving part has \(P_e\)-density at most \(m^{-5}\) and rare density at most \(1/h_0\le\delta_0^{1/4}\). HSS Lemma~6.1 then gives a positive fraction of nonexceptional pairs successful in both directions in the specified interval (our failure lemma applies). Each fixed sender uses at most \(m\) indices by the preceding incidence estimate. Hence at most \(m\cdot m^{-5}=o(1)\) of this product can be successful in the prescribed direction, a contradiction. This proves HSS Lemma~9.2 in order \(LR\) for the modified data. We have justified all uses of its combinatorial cut and knot machinery; no assertion about order \(RL\) on this weak ground is necessary.
+
+Now choose a maximal family of incidences satisfying the displayed local bound. If a fraction at least \(1/5\) of the enlarged list admitted an \(LR\) cut respecting all its marks, apply the just-proved cut lemma and adjoin the new violating family, disjoint from the maximal one. Subadditivity gives a contradiction. As at least \(9/10\) of enlarged members are tight/nonexceptional, at least \(7/10\) have right and left marks with \(R\le L\) on their path, both \(d\)-tight. Indeed failure of an \(LR\) separation implies this: with only left marks the final cut works, and with only right marks the initial cut works (a right mark is noninitial since \(x_q\ge1\) for its realized edge). All other mark times are integral rank-vertex times, so if every left mark were strictly before every right mark, a cut would exist. The local count of all chosen bounds is at most \(mF\le F^2\) by the per-member list count and the maximal-family inequality. Fix a knot vector witnessing at least \(7/10\) of the represented copies, since auxiliary permutations have fixed multiplicity, and retain one pair of bounds on each such copy. Discarding the initial \(o(1)\) losses, this keeps at least \(7/10-o(1)\) of the original assigned list.
+
+\subsection{Reduction of the cap and cup lengths}
+
+We prove the reduction from the ordered pair \(R\le L\) obtained in one orientation. Suppose that a subgroup of copies has the same ambient \(X\) and the same two \(d\)-tight ordered bounds; let \(Y\) be its underlying points. Let \(R_l\) be the latest cap position of the right bound, and \(L_e\) the earliest cap position of the left.
+
+If \(R<L\) as rank vertices, all positions of \(R\) precede those of \(L\). Comparison on the left carrier \(Z\) between \(R_l,L_e\) gives
+\[
+ x^Y_p(R_l)\le x^Z_p(R_l)
+    \le x^Z_p(L_e)+b-f_1(L_e)+f_1(R_l)
+    \le f_1(R_l)+d.
+\]
+The right strict starting bound gives
+\[
+                 w^Y_p(R_l)\le a-f_1(R_l)+d.
+\]
+For every copy the value \(f_1(R_l)\) lies in a fixed interval of length \(d\), by the common right entry and its slack. Any cap in \(Y\) can be divided into an eligible prefix and suffix with at most one intervening joining edge: at point \(p\) use its right cap slope \(\theta_p\) as the threshold. A prefix is eligible if the incoming slope is at least \(\theta_p\), a suffix if the outgoing slope is less than \(\theta_p\); empty prefix/suffix always eligible. A point cannot fail both, by strict decrease of slopes. Hence a split occurs at one vertex or across two adjacent vertices (take the last prefix-eligible vertex prior to the first suffix-eligible one). The two rank bounds and the variation of \(f_1(R_l)\) across copies yield \(A(Y)\le a+3d+1\). This argument does not require the orders on a mark carrier to agree.
+
+If \(R=L=M\), use the two separate thresholds: prefix eligibility at the left highest cap slope \(\theta_{L,p}^+\), suffix eligibility at the right lowest cap slope \(\theta_{R,p}^-\). Choose the last prefix-eligible vertex before the first suffix-eligible one (or a common split if available). There cannot be two consecutive intervening vertices \(p,q\). Indeed, at \(p\) an intervening vertex has incoming slope less than \(\theta_{L,p}^+\), and hence its strictly smaller outgoing slope is also less. The ambient cap of length \(M_x\) at the left threshold appends \(pq\) strictly. At an intervening \(q\) its next outgoing slope is at least \(\theta_{R,q}^-\) and is strictly smaller than the slope of \(pq\); the augmented cap therefore qualifies for the ambient inclusive rank \(x_q(\theta_{R,q}^-)=M_x\), a contradiction. Thus the bridge has at most two edges. Now use the left entry bound \(x_p^Y(L_e)\le f_1(L_e)+d\) and the right bound \(w_q^Y(R_l)\le a-f_1(R_l)+d\). At each point both positions attain \(M\) in the ambient path, so comparison on \(X\) gives \(|f_1(L_e)-f_1(R_l)|\le b\). Across copies \(f_1(R_l)\) varies by at most \(d\) as above. Consequently \(A(Y)\le a+3d+b+2\) also in this case.
+
+Perform the \(LR\) reduction independently in the reflected orientation on the \emph{same initial assigned list}, before filtering to the original-orientation subgroup. The selected endpoint is swapped. Its cap reduction is the original cup reduction, and the complete argument applies to the reflected rank families and primary data. Each orientation retains at least \(7/10-o(1)\) of the initial copies, so their intersection retains at least \(2/5-o(1)\), in particular at least \(1/4\) for sufficiently large \(\Lambda\). Fix the two witnessing knot vectors separately. Group the intersection by its former \(X\) and the four chosen bounds (two in each orientation), and assign the new underlying set \(X'\) of each group. Its cap and cup bounds yield
+\begin{equation}\label{eq:new-excess}
+                    E(X')\le s+6d+2b+4 < D_1.
+\end{equation}
+For fixed old \(X\), the number of new assignments within a \(D_2\)-ball is at most \(F^8\), since each of the four bounds uses at most \(F^2\) choices and reflection is an isometry on the selected heights with fixed endpoint. These are the nonterminal reduction estimates with a fixed fraction of copies and no further good-ground restriction.
+\section{Terminal contradiction and the uniform bound}
+
+The argument in Sections~\ref{sec:complements} and following was used only when \(W>W_0\). At the final scale \(3W_0/4<W\le W_0\), we can afford one more weighted good-ground restriction and revert to the exact geometric inequalities of HSS. We describe this step separately; in particular we do not require the nonterminal weak sweep to have a strict column inequality at an arbitrary pair.
+
+For each assigned ambient \(X\) choose a good ground \(Y\) in \(X\) among its active points, using Lemma~\ref{lem:bad-graph} and weights equal to the copy multiplicities. This costs a factor at most \(H^{O(1)}\) once. All subsequent ambient ranks are still those on \(X\). On \(Y\), recompute the usual HSS row and column sweeps; the arrow construction of Lemma~\ref{lem:weak-sweep} uses only points of \(Y\), and the force threshold at every pair equals the inclusive one since the pair is good. The strict inequalities~\eqref{eq:good-ineq} and the reflection argument give the full exchange inequalities HSS (3.1). Compatibility with the permanently fixed primary ground and cells is the same proof as Lemma~\ref{lem:compat}. In particular the row orders agree both on each \(k_j\)-level and on each \(\iota_j\)-level (with the primary order on the latter). Work in the original vertical orientation only.
+
+\subsection{Ordinary marked products on the terminal good ground}
+
+Let \(M\) be a lattice vertex on the ending paths of the points of a nonempty subset of \(Y\). For a pair of these points, their ending secant vertices are incomparable by~\eqref{eq:good-ineq}; hence both secant vertices lie strictly before \(M\) on their respective paths or both strictly after \(M\). The exact good-pair exchange inequalities give the same order on this common ground from the row and the column sweeps at \(M\).
+
+We follow the mark convention of~\cite[Definition 3.2]{HSS2}, but all realizing edges are taken within \(Y\). A mark on a set \(Z\subseteq Y\) is a common vertex \(M\) attained by each point of \(Z\) in its \(X\)-ending path at a secant slope of an edge from that point to another point of \(Y\).
+For each \(p\in Z\) use the prescribed slope \(\theta_p^X(M)\) from HSS, namely the largest secant slope of the full \(P\) at which \(p\) attains \(M\) in \(X\).
+This slope is used without change when computing ranks on any smaller family.
+
+We need the following strictness property.
+
+\begin{lemma}\label{lem:mark-strict}
+If \(M\) is a mark on \(Z\subseteq Y\) and \(p\in Z\), no secant from \(p\) to a different point of \(Z\) has slope \(\theta_p^X(M)\).
+At this slope, the strict starting ranks on any subset of \(Z\) containing \(p\) agree with their ordinary inclusive versions, and hence are monotone under restriction of such subsets.
+\end{lemma}
+\begin{proof}
+If an edge \(pq\) in \(Z\) had the stated slope, then \(M\) would be the ending secant vertex of \(p\) at that edge. The ending secant vertex of \(q\) is incomparable with \(M\) by~\eqref{eq:good-ineq}. But the ending path of \(q\) visits \(M\), a contradiction.
+Thus there is no equality in an incident slope comparison within \(Z\), and the same is true within its subsets. Their strict and inclusive slope thresholds at the prescribed slope give the same ranks.
+\end{proof}
+
+The proof of~\cite[(3.2)]{HSS2} is now valid on \(Z\): the common order at \(M\), on comparison with \(p\), distinguishes the two strict sides of the line of slope \(\theta_p^X(M)\) through \(p\).
+More explicitly, if \(O_M\) denotes that order, then
+\[
+ q<_{O_M}p\quad\Longleftrightarrow\quad
+ \eta_q-\eta_p>
+          \theta_p^X(M)(\xi_q-\xi_p),
+\]
+where \((\xi_p,\eta_p)\) are the original coordinates and \(q\in Z\setminus\{p\}\).
+To verify this, an edge with slope greater than the prescribed slope is before \(M\), by monotonicity of the ending paths and incomparability of the two secant vertices; an edge with smaller slope is after it. The equality case is excluded by Lemma~\ref{lem:mark-strict}. The common order reverses precisely the edges before \(M\), so the assertion follows for both abscissa orientations.
+
+Consequently, a cap in \(Z\) splits at \(M\) into an initial part before the mark and a final part after it; a cup splits in the opposite order, as in~\cite[(3.3)]{HSS2}. Conversely the corresponding chains can be joined at their common endpoint, because the slope comparison is strict there. Thus for every nonempty subset \(Z'\subseteq Z\) we have
+\begin{equation}\label{eq:mark-ranks}
+ \begin{split}
+ A(Z')&=\max_{p\in Z'}\bigl(x_p^{Z'}(M)+w_p^{Z'}(M)\bigr),\\
+ U(Z')&=\max_{p\in Z'}\bigl(z_p^{Z'}(M)+v_p^{Z'}(M)\bigr).
+ \end{split}
+\end{equation}
+Here rank evaluations at marks always mean the fixed prescribed slopes from \(X\), not slopes reselected from \(Z'\).
+Here the starting ranks are always strict, and Lemma~\ref{lem:mark-strict} ensures that the terminal comparisons at the marks coincide with the original inclusive conventions of HSS.
+
+
+
+Use the ordinary single-slope marks for every bound at this terminal step, as in HSS Section~3; write both left and right ranks at the single prescribed position. They satisfy~\eqref{eq:slack} with \(e=0\). The marks of each cross edge are now its inclusive secant vertices, incomparable by~\eqref{eq:good-ineq}. With \(j\) and band \([k,l]\) as in the preceding construction, the exact entry limits are
+\[
+  (l-1,U(X)-j),\quad (A(X)-k-1,j-1).
+\]
+Their sum is \(h-2+\Delta_*\) with \(\Delta_*=E(X)+l-k-1\).
+We justify that HSS Lemma~7.1, with total \(h-2\), applies on this good ground. Color the product by its two inclusive secant marks and keep a complete product of one color of polynomial relative size, either by the original red-span argument (HSS Lemma~7.1) or by Lemma~\ref{lem:rectangle} above. For the latter, the slopes attaining a specified inclusive vertex again form intervals, by monotonicity. On each side the before/after characterization established above splits chains at every mark, and the mark slope cannot be an internal secant in that side. Each edge of a chain before \(M\) has slope greater than any realizing cross-edge slope at its endpoint, while one after \(M\) has slope less: membership of the common vertex on both internal paths and incomparability of their secant vertices exclude its equality with the internal edge vertices. Consequently the cap and cup joins across a monochromatic product are strict on both sides, exactly as HSS Fig.~2 and Lemma~7.1. Their combined length is now the four lengths plus two, giving complementary sum \(h-2\). The max-of-least-good-sum and entry-deficit arguments are the same as Lemma~\ref{lem:complementary}. Equivalently one can invoke the original HSS Lemma~7.1 using the verified geometric inputs in this paragraph.
+
+For clarity, all comparison requests at these marks use the same always-strict starting families already defined throughout the proof: Lemma~\ref{lem:mark-strict} ensures agreement with the ordinary inclusive ranks on the carrier and its restrictions at the particular mark slope. The comparison inequalities use increments of these already-defined monotone paths before and after the mark. Thus no new selection requests or new rank families are needed.
+
+Build exactly the original HSS receiving sets for this terminal step: \(C_j(p)\) is the same primary-cell trace, \(Y_G\) the same cut intersection. Now the trace on every \(k_j\)-level is an interval of the two coincident orders, so HSS's unmodified greedy cover by suffixes and the disjoint intersections of their two spans apply, with no tail deletion or hole losses. Its original Lemma~7.2 follows from the \(\iota_j\) agreement and the primary rare sets (or from Lemma~\ref{lem:failures} with no missed-point exceptions). The original direction/time estimates apply, since the rank path comparisons and group labels up to this point use full ambient \(X\) and the good-ground sweeps give the exact row--column inequalities. As previously, the bounds per list are polynomial in \(D+1\), so the primary requests fail on only \(o(1)\) of the terminal assigned list.
+
+There is one extra label in HSS's terminal case. On each selected word greedily choose disjoint intervals of length at most \(100D\) with absolute change of height greater than \(s/2\): choose the earliest ending remaining interval, record its last step number, and remove intervals containing that step. The recorded steps meet every such interval. If the first \(j\le s/L\) intervals are chosen, their total length is at most \(100jD\). By~\eqref{eq:variation},
+\[
+          js/2<8\sqrt{100jsD}+2000jt,
+\]
+hence \(j=O(D/s)=O(\rho_0^{16})\). Since \(s/L\ge\Lambda K_0\) while \(\rho_0^{16}=\sqrt{K_0}\), the process stops before the allowed number of intervals is exceeded. Record also the ambient path vertex at which the path pauses while that selected step is traversed. For \(W\le W_0\), these additions to label \(J\) give \(H^{O(\rho_0^{16})}=\mathcal H^{o(1)}\) labels per \(X\), as \(\rho_0^{16}L\le t/\sqrt{K_0}\). This is the original terminal labeling of HSS Section~7. It still gives admissible comparison requests, rather than a new polynomial mass restriction.
+
+Take \(N_e=\varnothing\) in the terminal argument. For each piece partition by \((W_i,J)\). The mean rare density is \(\mathcal H^{-4+o(1)}\) by~\eqref{eq:rare-after}, so the fraction in parts with some rare density exceeding \(\delta_0=\mathcal H^{-1}\) is \(o(1)\). Averaging over the groups gives one group in which this holds on every piece. Match its two copies by identity, designate the left point to receive, and use HSS Lemma~6.1 with the just-defined partitions, \(Z_i=H_{W_i}\), common reference \(Z_p^\circ=H_{V_p}\) and radius \(2000t\). The walk closeness bound (HSS (7.7)) gives selected heights within \(10(N_0+1)2000t=o(s)\), so the exchange is in the band; the exact Lemma~7.2 yields some successful pair in both directions. Let \(u,w\) be the selected times of its complementary left and right marks. Their sums add to \(h-2\), hence the exact identity gives
+\[
+                 H_{V_q}(w)-H_{V_p}(u)
+                         \ge s+2-4b.
+\]
+
+We recall why these times lie on the same side of each recorded step. At a row exchange \(r\) on the good ground, with sending level \(k\), a left receiving mark has column \(<k\) and row \(\ge r\); a right receiving mark has column \(>k\) and row \(<r\). At a common recorded ambient vertex \((i,j)\) on the group's paths, \(r\le j\) implies \(k\le i\) and both marks strictly before this common vertex, while \(r>j\) implies \(k\ge i\) and both strictly after. This argument also applies if the mark's realizing edge uses another sender: the sending level and row are the same, and every point of the group visits the recorded vertex. Therefore the selected step numbers strictly between \(u\) and \(w\) include no recorded step (if one mark precedes a recorded pause the selected time is before that step, and if it follows, at least that step). By~\eqref{eq:mark-time}, \(|u-w|\le100D\), so if the height change on the interval between them exceeded \(s/2\), that interval would have a recorded step. Using the selected-height closeness we conclude
+\[
+                 H_{V_q}(w)-H_{V_p}(u)
+                 \le |H_{V_q}(w)-H_{V_q}(u)|
+                            +\|H_{V_q}-H_{V_p}\|_\infty
+                 \le s/2+o(s).
+\]
+Since \(b=10s/\Lambda=o(s)\), these inequalities contradict each other. This proves the terminal contradiction with exactly one additional good-ground restriction.
+
+\subsection{Accumulating the reduction costs}
+
+Begin with \(W=L\), \(\Omega^{\mathrm{init}}=\Omega_0\), assigning every copy the ambient \(P\). The excess bound in~\eqref{eq:reduction-gate} holds, since \(S(P)\le2h-2\) and \(D=s2^{16L}\), and initially \(M_{\mathrm{loc}}=1\).
+When \(W>W_0\), use the two-orientation nonterminal reduction to retain at least \(1/4\) of the copies and replace \(X\) by its corresponding \(X'\). Set \(W\leftarrow3W/4\); this replaces the pair of radii \((D,D_1)\) by \((D_1,D_2)\). By~\eqref{eq:new-excess} the excess bound persists. In a new local ball the assignment count increases by at most \(F^8\), since that ball lies within an old \(D_1\)-ball and the four bounds have the asserted local counts. Thus the ratio in~\eqref{eq:reduction-gate} increases at each nonterminal stage by at most \(4F^8\).
+
+The number of stages is \(O(\log(2L))\). Following HSS (10.1), the sum of their logarithmic costs is
+\[
+  \sum_W(2+8\Lambda\mathcal L)
+          =O\bigl(\Lambda L+\Lambda s/W_0^{1/4}\bigr)
+          =O(s/K_0+s/\Lambda^3).
+\]
+In fact the first terms \(W\) form a decreasing geometric progression and the inverse fourth powers increase geometrically up to the final scale. The terminal good restriction incurs one additional \(O(L)\) logarithmic cost, bounded by \(O(s/(\Lambda K_0))\). The primary restrictions were incurred only once in the construction of \(\Omega_0\). The total is
+\[
+          O(s/K_0+s/\Lambda^3+s/(\Lambda K_0))
+                       =o(s/\Lambda^{5/2})
+                       =o(\log\mathcal H/\sqrt{\Lambda}).
+\]
+Thus the gate \eqref{eq:reduction-gate} holds through every stage, including the final good restriction. The terminal contradiction just proved is unavoidable. This proves Proposition~\ref{prop:bounded-collinearity}.
+
+\subsection{The uniform estimate}
+
+Let \(P_0\) be a finite set with no \(\ell\) collinear points and no \(n\) points in convex position. Write \(M=|P_0|\) and \(m=M/\ell\).
+If \(m<2\), the claimed upper bound is trivial.
+Otherwise use Lemma~\ref{lem:sample} to obtain a subset \(P\) with \(N=|P|\geq m/2\), with no \(r\) collinear points, where \(r=O(\log(m+2))=O(\log(N+2))\).
+Let \(h=\chi(P)\leq n-1\).
+
+The coarse count~\eqref{eq:coarse-count}, which did not presuppose \(r=O(h)\), gives
+\[
+ \log N\leq2h+O\bigl(\log(h+2)+\log(\log(N+2))\bigr).
+\]
+Absorbing the last logarithmic term first gives \(\log(N+2)=O(h+1)\), and therefore \(r=O(h+1)\), with an absolute implied constant.
+Proposition~\ref{prop:bounded-collinearity} now gives
+\[
+ \begin{split}
+ \log (M/\ell)
+  &\leq \log N+1\\
+  &\leq h+O\bigl(\log(h+2)\bigr)\\
+  &\leq n-1+O\bigl(\log(n+2)\bigr).
+ \end{split}
+\]
+Since integer rounding can be absorbed in the absolute constant, this proves Theorem~\ref{thm:main}.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\textwidth]{figure-1.png}
+ \caption{Two mechanisms for the generalized Erd\H{o}s--Szekeres problem. Left: a containment triangle defines comparability in the support-region order, while incomparable pairs form the complementary order. The joint downset encoding counts both orders before charging the collinear multiplicity. Right: a good pair has incomparable ending secant vertices on its two rank paths. Full sweeps use weak inequalities at exceptional secants. A weighted good-ground restriction is needed only initially and at the terminal scale.}
+ \label{fig:scheme}
+\end{figure}
+
+\section{Concluding remarks}
+
+The elementary argument and the rank-path transfer give two treatments of the collinearity dependence. The first uses the same support geometry as the generalized theorem of Conlon et al., but counts the two ordered sequence structures jointly. The second keeps the rank-path architecture of Hu, Shao and Shen. The strict-force sweep, two-threshold complementary bounds, and the level grouping argument permit nonterminal reductions on the full active grounds. Taking the two vertical orientations separately avoids the need for the column-strict inequality there. The final estimate has a polynomial factor in \(n\), as in the latest general-position upper bound, and the dependence on \(\ell\) is linear. The exact Erd\H{o}s--Szekeres conjecture, and the optimal polynomial factor for this generalized problem, are not determined here.
+
+\paragraph{Reproducibility.}
+All the arguments in this article are analytical. The separate diagram illustrates the geometric order and rank-path mechanisms; no numerical experiment or computer-assisted assumption is used.
+
+\paragraph{AI usage.}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{CFHMSV}
+D.~Conlon, J.~Fox, X.~He, D.~Mubayi, A.~Suk and J.~Verstra\"ete,
+Big line or big convex polygon,
+Comput. Geom. \textbf{131} (2026), 102218.
+\href{https://doi.org/10.1016/j.comgeo.2025.102218}{doi:10.1016/j.comgeo.2025.102218};
+\href{https://arxiv.org/abs/2405.03455v1}{arXiv:2405.03455v1}.
+
+\bibitem{ES35}
+P.~Erd\H{o}s and G.~Szekeres,
+A combinatorial problem in geometry,
+Compos. Math. \textbf{2} (1935), 463--470.
+\href{https://www.numdam.org/item/CM_1935__2__463_0/}{Article}.
+
+\bibitem{ES61}
+P.~Erd\H{o}s and G.~Szekeres,
+On some extremum problems in elementary geometry,
+Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math.
+\textbf{3--4} (1960/61), 53--62.
+\href{https://www.renyi.hu/~p_erdos/1960-09.pdf}{Article}.
+
+\bibitem{FPS}
+J.~Fox, J.~Pach and A.~Suk,
+A polynomial regularity lemma for semialgebraic hypergraphs and its applications in geometry and property testing,
+SIAM J. Comput. \textbf{45} (2016).
+\href{https://doi.org/10.1137/15M1007355}{doi:10.1137/15M1007355};
+\href{https://arxiv.org/abs/1502.01730}{arXiv:1502.01730}.
+
+\bibitem{HMPT}
+A.~F.~Holmsen, H.~Nassajian Mojarrad, J.~Pach and G.~Tardos,
+Two extensions of the Erd\H{o}s--Szekeres problem,
+J. Eur. Math. Soc. \textbf{22} (2020), 3981--3995.
+\href{https://doi.org/10.4171/JEMS/1000}{doi:10.4171/JEMS/1000}.
+
+\bibitem{HSS1}
+Y.~Hu, G.~Shao and G.~Shen,
+A new upper bound for the Erd\H{o}s--Szekeres conjecture,
+\href{https://arxiv.org/abs/2611.29344v4}{arXiv:2611.29344v4} (2026).
+
+\bibitem{HSS2}
+Y.~Hu, G.~Shao and G.~Shen,
+The Erd\H{o}s--Szekeres conjecture up to a polynomial factor,
+\href{https://arxiv.org/abs/2612.37321v1}{arXiv:2612.37321v1} (2026).
+
+\bibitem{MS}
+G.~Moshkovitz and A.~Shapira,
+Ramsey theory, integer partitions and a new proof of the Erd\H{o}s--Szekeres theorem,
+Adv. Math. \textbf{262} (2014), 1107--1129.
+\href{https://doi.org/10.1016/j.aim.2014.06.008}{doi:10.1016/j.aim.2014.06.008}.
+
+\bibitem{Suk}
+A.~Suk,
+On the Erd\H{o}s--Szekeres convex polygon problem,
+J. Amer. Math. Soc. \textbf{30} (2017), 1047--1053.
+\href{https://arxiv.org/abs/1604.08657}{arXiv:1604.08657}.
+
+\end{thebibliography}
+\end{document}

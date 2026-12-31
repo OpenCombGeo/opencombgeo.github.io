@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Finite Helly witnesses for multipiercing on the line and circle},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\calV}{\mathcal V}
+\numberwithin{equation}{section}
+\title{Finite Helly witnesses for multipiercing on the line and circle}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(\mathcal K\) be a fixed finite collection of bounded subsets of the real line, each a finite union of intervals. We prove that, for every fixed \(k\), a finite family of translates of members of \(\mathcal K\) that cannot be pierced by \(k\) points has a subfamily of bounded size that also cannot be pierced by \(k\) points. The bound depends on \(k\) and on the templates, and applies to arbitrary real endpoints, including open and half-open intervals. More generally, each prescribed translation coordinate may impose a monotone Boolean condition on a fixed list of labeled centers. The proof localizes the centers, aligns endpoints using short cycles, and compresses a sweep of the resulting one-dimensional events. It also gives finite witnesses on a circle. For congruent closed circular arcs we prove a sharper result: we characterize all inclusion-minimal non-\(k\)-pierceable families and determine the exact maximum cardinality of such a family. This yields an explicit lower bound for a template consisting of two congruent intervals on the line.
+\end{abstract}
+\noindent\textbf{Keywords.} Helly-type theorem; piercing number; translates; finite unions of intervals; circular arcs.
+
+\section{Introduction}
+
+A family of sets is \(k\)-pierceable if there are at most \(k\) points such that every member of the family contains at least one of them. A Helly-type theorem for \(k\)-pierceability asks whether failure of this property can always be witnessed by a subfamily whose size is bounded independently of the size of the original family. For families of intervals on the line the answer is classical: the Helly number for \(k\)-pierceability is \(k+1\). In higher dimensions, even for axis-parallel boxes, the answer depends on the dimension and on \(k\); see Danzer and Gr\"unbaum~\cite{DG} and the discussion of Katz and Nielsen~\cite{KN}. For single intervals in arbitrary dimension, a Helly--Gallai bound polynomial in \(k\) was obtained by Huicochea, Jer\'onimo-Castro, Montejano and Oliveros~\cite{HJMO}. Nasz\'odi~\cite[Problem 1]{Naszodi} formulated related questions for several classes of geometric sets, including an open-ended invitation to investigate additional classes.
+
+We study a different issue: a family of translates of a fixed, possibly disconnected, one-dimensional template. Here the number of interval components alone cannot control a Helly number. Gr\"unbaum~\cite[Theorem 1]{Grunbaum} proved that any fixed finite union of disjoint compact convex sets has a finite individual Helly number, even for nonsingular affine images, and gave examples of two congruent intervals for which the individual Helly number is arbitrarily large~\cite[Example 1]{Grunbaum}. Katchalski and Liu~\cite[Section 3, Theorem 6]{KL} obtained related examples for translates of two congruent intervals. Larman~\cite{Larman} showed the absence of a general bound for unions of a prescribed number of disjoint compact convex sets. The result of Gr\"unbaum in particular settles the question for one piercing point and one fixed closed template. We do not regard either that case or the need for dependence on the geometry of the template as new.
+
+When \(k\geq2\), the space of candidate piercing points is a configuration space. Even if every original set is a finite union of disjoint closed intervals, the constraint that at least one of the \(k\) points belongs to that set is represented by a union of overlapping, generally unbounded sets in the configuration space. The individual Helly theorem of Gr\"unbaum does not directly apply to this union. Similarly, Helly theorems based on a bound for the number of convex components of every intersection, such as those studied by Amenta~\cite{Amenta}, need a hypothesis on intersections that is not available here.
+
+Our first result is a finite-witness theorem for every fixed finite menu of interval templates and every fixed \(k\). The theorem also allows the templates to differ between labeled centers, and allows more general monotone requirements than the existence of a single piercing point in each set. The result is an individual Helly-type property, with a bound depending on the menu; it is not a uniform assertion about convex sets in arbitrary dimension.
+
+Our second result concerns congruent closed arcs on a circle. The piercing number of a fixed-length circular society, as a function of its size and arc length, was studied by Mazur, Sondjaja, Wright and Yarnall~\cite[Section 3]{MSWY}. For fixed \(n,k\), their threshold is
+\[
+        Q(n,k)=\frac{\lceil n/k\rceil-1}{k\lceil n/k\rceil-k+1}:
+\]
+for positive arc length \(\lambda\), every family of \(n\) congruent arcs is \(k\)-pierceable when \(\lambda\geq Q(n,k)\), while a non-\(k\)-pierceable family exists when \(\lambda<Q(n,k)\). Their equally spaced configurations establish sharpness. We consider the different, complementary question of which families are inclusion-minimal with respect to failure of \(k\)-pierceability. In the corresponding covering problem for points on a circle, we obtain an exact condition on every such configuration and determine the maximum size of a minimal obstruction. We then use this result to obtain a lower bound for the individual Helly number of a two-interval template on \(\R\).
+
+\section{Finite templates and the main results}
+
+Let \(\mathcal K\) be a finite collection of bounded subsets of \(\R\), each of which is a finite union of intervals. Closed, open and half-open intervals, singleton intervals, and the empty set are allowed. A \emph{template} will mean a member of this fixed collection; its endpoints and endpoint conventions do not vary with the translation parameter.
+
+\begin{definition}
+Fix integers \(k,J\geq1\). A constraint type \(j\in\{1,\ldots,J\}\) consists of a list
+\[
+  (S_{j,1},\ldots,S_{j,k})\in\mathcal K^k
+\]
+and a monotone Boolean function \(f_j:\{0,1\}^k\longrightarrow\{0,1\}\).
+Here monotonicity means that increasing any of its input bits cannot decrease its value. A constraint of type \(j\) at \(x\in\R\) on a tuple of labeled centers \(p=(p_1,\ldots,p_k)\in\R^k\) is
+\begin{equation}\label{eq:constraint}
+ f_j\bigl(\one_{\{x\in p_1+S_{j,1}\}},\ldots,
+          \one_{\{x\in p_k+S_{j,k}\}}\bigr)=1.
+\end{equation}
+A system of constraints is feasible if there is a tuple satisfying all its constraints.
+\end{definition}
+
+The ordinary piercing problem for translates \(x+K_j\) is obtained by taking \(S_{j,i}=-K_j\) for each \(i\) and \(f_j\) to be the Boolean disjunction. Indeed, \(p_i\in x+K_j\) is equivalent to \(x\in p_i-K_j\). Another example is a constraint requiring membership for at least \(r\) of the \(k\) labeled centers, for a prescribed integer \(r\).
+One can also restrict the set of labels that may satisfy a given constraint.
+We do not require the centers to be pairwise distinct and impose no additional conditions on their positions.
+
+\begin{theorem}\label{thm:main}
+For every fixed finite menu \(\mathcal K\) and every fixed finite list of constraint types, there is an integer \(H\) such that any infeasible finite system of constraints of these types has an infeasible subsystem of at most \(H\) constraints.
+
+More explicitly, let \(E\) be the finite set of endpoints occurring in the templates, ignoring empty interval components. If \(E=\varnothing\), one may take \(H=1\). If \(E=\{A\}\), one may take \(H=\max\{k+1,kJ\}\). Otherwise put
+\[
+ A=\min E,\qquad B=\max E,\qquad D=B-A,
+\]
+and define
+\begin{align}
+ \eta&=\min\left\{
+   \left|\sum_{s=1}^{t}(a_s-b_s)\right|:
+     1\leq t\leq k,\quad a_s,b_s\in E,\quad
+     \sum_{s=1}^{t}(a_s-b_s)\neq0\right\},\label{eq:eta}\\
+ \delta&=\frac{\eta}{2k},\qquad
+ M=k\left\lceil\frac{3D}{\delta}\right\rceil.\label{eq:M}
+\end{align}
+Then a valid bound is
+\begin{equation}\label{eq:H}
+ H=\max\bigl\{k+1,\,
+      k+M^k k|E|J(2^k+2k)\bigr\}.
+\end{equation}
+\end{theorem}
+
+The set defining \(\eta\) is finite and nonempty (it includes the nonzero difference \(B-A\)), so \(\eta>0\). There is no rationality assumption on the endpoints.
+
+\begin{corollary}\label{cor:piercing}
+For any fixed finite collection of bounded finite unions of intervals, and any fixed \(k\), the class of translates of these sets has a finite Helly number for \(k\)-pierceability.
+The same is true on a fixed circle for a fixed finite collection of finite unions of arcs. For closed templates, the corresponding assertions hold also for infinite families if all subfamilies up to the stated bound are \(k\)-pierceable.
+\end{corollary}
+
+We now state the exact circular result. Normalize the circumference to one, and regard the circle as \(\R/\Z\).
+
+\begin{definition}
+For a length \(\lambda\in[0,1]\), a finite set \(X\subset\R/\Z\) is \emph{critical} for coverage by \(k\) closed arcs of length \(\lambda\) if it cannot be covered by \(k\) such arcs, while \(X\setminus\{x\}\) can be so covered for every \(x\in X\).
+\end{definition}
+
+\begin{theorem}\label{thm:circle}
+Fix \(k\geq1\) and \(0\leq\lambda<1/k\), and put \(\varepsilon=1-k\lambda\).
+A finite set \(X\) of \(n\) distinct points on the circle is critical if and only if there is an integer \(r\geq1\) such that \(n=kr+1\) and the increasing periodic lifts \(x_i\) of its points satisfy
+\begin{equation}\label{eq:windows}
+ x_{i+r-1}-x_i\leq\lambda<x_{i+r}-x_i
+                    \qquad(i\in\Z),
+ \qquad x_{i+n}=x_i+1.
+\end{equation}
+In particular, the possible cardinalities of critical sets are exactly the integers \(n\equiv1\pmod{k}\), \(n\geq k+1\), satisfying
+\begin{equation}\label{eq:admissible}
+             \frac1n<\varepsilon\leq\frac{k+1}{n}.
+\end{equation}
+Every such cardinality is attained by equally spaced points. The maximum possible cardinality, and hence the exact Helly number for \(k\)-pierceability of congruent closed circular arcs of length \(\lambda\), is
+\begin{equation}\label{eq:circle-h}
+       h=k\left\lfloor
+                 \frac{(k+1)/\varepsilon-1}{k}
+                \right\rfloor+1.
+\end{equation}
+\end{theorem}
+
+For \(\lambda\geq1/k\), the entire circle can be covered by \(k\) equally spaced arcs of length \(\lambda\), so there are no obstructions; we use the convention that the least positive Helly bound is \(1\).
+The theorem also covers the classical case of one center, but the new circular contribution concerns \(k\geq2\).
+
+\section{Proof of the finite-template theorem}
+
+We first restrict each possible center to one of a bounded number of short intervals. Within the product of those intervals, all moving endpoints can be written as translates of \(k\) independent real variables. Finally, a sweep of these variables replaces an arbitrarily large system by a bounded subsystem.
+
+\subsection{Localization of the centers}
+
+Consider a nonempty infeasible finite system. We omit types for which \(f_j(0,\ldots,0)=1\), since by monotonicity these constraints are tautologies. Identical constraints may also be removed. Every remaining constraint requires at least one true membership bit.
+
+If \(E=\varnothing\), all the templates are empty, and any remaining constraint is impossible. If \(D=0\), every nonempty template consists of the same singleton \(\{A\}\). In this case \(k+1\) different target coordinates cannot be served by \(k\) centers. If there are at most \(k\) target coordinates, there are at most \(kJ\) distinct constraints. This proves the claimed bounds in the degenerate cases.
+
+Suppose henceforth that \(D>0\). Let \(X\) be the set of target coordinates of the remaining constraints. Choose an inclusion-maximal subset \(T\subseteq X\) with pairwise distances strictly greater than \(D\). At each point of \(T\), retain one original constraint, which we call an anchor constraint.
+
+If \(|T|\geq k+1\), any \(k+1\) anchor constraints form an infeasible subsystem: for a fixed center \(p_i\), all target coordinates at which it can contribute a true membership bit lie in \([p_i+A,p_i+B]\), an interval of diameter \(D\). Each anchor constraint requires at least one true bit; the \(k\) centers therefore cannot serve \(k+1\) separated anchors.
+
+Otherwise \(1\leq |T|\leq k\), and maximality gives
+\[
+       X\subseteq\bigcup_{a\in T}[a-D,a+D].
+\]
+Write
+\begin{equation}\label{eq:U0}
+       U_0=\bigcup_{a\in T}[a-D-B,a+D-A].
+\end{equation}
+For any subsystem of the original constraints, a center \(p_i\) that satisfies at least one membership bit of the subsystem lies in \(U_0\): if \(x\in p_i+S_{j,i}\), then \(x-p_i\in[A,B]\), and \(x\) is within \(D\) of an anchor.
+
+Cover \(U_0\) by a list of at most \(M\) closed intervals of length \(\delta\), where \(M\) is as in~\eqref{eq:M}. This is possible because each of the at most \(k\) intervals in~\eqref{eq:U0} has length \(3D\). The last covering interval is allowed to extend beyond the interval it covers.
+The list is chosen once from the full system.
+
+In any feasible subsystem, a center that contributes no true bit can be moved into \(U_0\). Such a move cannot turn a true bit into a false one, so monotonicity preserves feasibility. It follows that if a subsystem is feasible, it has a feasible tuple in one of at most \(M^k\) boxes of the form
+\begin{equation}\label{eq:box}
+       \mathcal B=\prod_{i=1}^{k}[l_i,l_i+\delta].
+\end{equation}
+We will find a bounded subsystem that excludes each particular box.
+
+\subsection{Aligning the endpoints within a box}
+
+Fix a box \(\mathcal B\). For \(i\in\{1,\ldots,k\}\) and \(e\in E\), the possible values of the endpoint \(p_i+e\) belong to the closed interval
+\[
+       I_{i,e}=[l_i+e,l_i+e+\delta].
+\]
+Call these intervals endpoint bands.
+
+On the set of center labels \(\{1,\ldots,k\}\), build an undirected multigraph, giving each edge an orientation and a real label as follows. Whenever \(I_{i,e}\) and \(I_{j,e'}\) intersect, insert an edge directed from \(i\) to \(j\) with label \(e-e'\). The opposite traversal has the negative label.
+We include loops and parallel edges. An intersection of the bands implies
+\begin{equation}\label{eq:edge-error}
+ \bigl|(l_j-l_i)-(e-e')\bigr|\leq\delta.
+\end{equation}
+
+On any elementary cycle of this multigraph the absolute sum of the oriented labels is at most \(k\delta=\eta/2\): the terms \(l_j-l_i\) telescope in~\eqref{eq:edge-error}, and an elementary cycle has at most \(k\) edges. This includes a loop and a cycle formed by two parallel edges.
+The label sum is a sum of at most \(k\) differences of endpoints. By~\eqref{eq:eta}, it must be zero.
+
+It follows that there are real numbers \(d_1,\ldots,d_k\) satisfying
+\begin{equation}\label{eq:potentials}
+ d_j-d_i=e-e'
+\end{equation}
+for every edge as above.
+For completeness, choose a spanning forest, fix one potential arbitrarily in each component and assign the others by summing oriented labels along tree paths. Each additional edge, together with the corresponding tree path, forms an elementary cycle of zero label sum, which proves consistency.
+
+Next consider the intersection graph whose vertices are the individual bands \(I_{i,e}\). Each component has a union that is a closed interval, and different components have disjoint unions.
+Call these unions the band groups.
+For a group \(g\), relation~\eqref{eq:potentials} makes \(d_i+e\) constant over all bands \(I_{i,e}\) in the group. Denote the constant by \(c_g\), and introduce variables
+\[
+             r_i=p_i-d_i,\qquad i=1,\ldots,k.
+\]
+Every endpoint belonging to \(g\) is now exactly \(r_i+c_g\).
+The box \(\mathcal B\) becomes the system of individual bounds
+\begin{equation}\label{eq:cuts-bounds}
+ L_i\leq r_i\leq U_i,\qquad
+ L_i=l_i-d_i,\quad U_i=l_i+\delta-d_i.
+\end{equation}
+The number of band groups is at most \(k|E|\).
+The small choice of \(\delta\) is used only to establish exact alignment in~\eqref{eq:potentials}; no endpoint or translation parameter has been rounded.
+
+\subsection{A common event stream}
+
+Each membership bit in~\eqref{eq:constraint} is determined by comparisons between \(x\) and endpoints \(p_i+e\), together with the prescribed endpoint conventions of the template.
+If \(x\) lies outside the union of the band groups, every such comparison has a constant strict sign throughout \(\mathcal B\). A constraint with constant false value then excludes the box by itself, and a constraint with constant true value can be discarded for this box.
+
+Otherwise there is a unique group \(g\) containing \(x\). All endpoints from other groups are fixed strictly to one side of \(x\). Within \(g\), comparison of \(x\) with \(p_i+e\) is equivalent to comparison of
+\[
+                   z=x-c_g
+\]
+with \(r_i\). Thus the constraint is a Boolean test determined entirely by the three sets of labels
+\[
+ \{i:r_i<z\},\qquad \{i:r_i=z\},\qquad \{i:r_i>z\}.
+\]
+This holds equally for open, closed and half-open intervals and for singletons. It holds even if \(x\) lies in a group but outside one of its individual bands.
+
+Make one event at each distinct value \(z\) arising in this way, and at that event impose all of its associated tests. Also make a mandatory event at each of the values \(L_i,U_i\) in~\eqref{eq:cuts-bounds}: the first imposes \(r_i\geq L_i\) and the second \(r_i\leq U_i\).
+If events coincide, combine their tests. There are at most \(2k\) events containing a mandatory test.
+At a given event there are at most \(k|E|J\) distinct original constraints, since a band group \(g\) and a type \(j\) determine the target coordinate uniquely as \(z+c_g\).
+
+\subsection{Compressing the sweep}
+
+Process the distinct event values in strictly increasing order \(z_1<\cdots<z_m\). Immediately before an event at \(z\), let \(\calV\) be the collection of subsets \(P\subseteq\{1,\ldots,k\}\) that can occur as the set of labels with \(r_i<z\), subject to all the already processed tests. Initially \(\calV\) is the family of all subsets: the interval bounds are encoded by mandatory events, and are not imposed separately during the sweep.
+
+For \(P\in\calV\), choose any subset \(F\) of its complement to be the set of labels with \(r_i=z\).
+All remaining labels must satisfy \(r_i>z\). Check every test at this event using the three-way partition \((P,F,\{1,\ldots,k\}\setminus(P\cup F))\).
+Let \(\mathcal W\) consist of all sets \(P\cup F\) arising from a choice that passes every test.
+The state before the next distinct event is exactly
+\begin{equation}\label{eq:sweep}
+           \calV'=\{S:\text{some }W\in\mathcal W
+                                 \text{ satisfies }W\subseteq S\}.
+\end{equation}
+Indeed, every unplaced label may either be put strictly between the two successive event values or be postponed until the next event or later. These placements do not affect earlier comparisons.
+Conversely, an assignment satisfying the processed tests gives such a choice at the event and such a superset at the next event.
+This establishes the sweep invariant by induction.
+After the final event, the same transition amounts to allowing the remaining labels to lie above it, and feasibility is equivalent to a nonempty state. In particular, when all mandatory events have been processed, any feasible assignment satisfies~\eqref{eq:cuts-bounds}.
+
+The collection \(\calV\) is upward closed at every stage, by~\eqref{eq:sweep}.
+Since every \(W\in\mathcal W\) contains some member of \(\calV\), we have
+\begin{equation}\label{eq:descent}
+                       \calV'\subseteq\calV.
+\end{equation}
+The initial collection consists of \(2^k\) subsets. Therefore there can be at most \(2^k\) events at which the state decreases strictly.
+
+Suppose that the sweep ends with an empty state. Omit every event that leaves its state unchanged, except for events containing a mandatory test. Processing only the retained events gives exactly the same state at each retained step: omitted events were identities on the then-current state, and the transition rule depends only on the tests at the event, not on the distances to neighboring distinct event values.
+The intervals between retained event values are still nonempty. Hence the invariant continues to hold.
+
+There are at most \(2^k+2k\) retained events and at most \(k|E|J\) original constraints at each. Keeping these original constraints and all mandatory tests gives a system that is still infeasible within \(\mathcal B\). In the case where a constant false constraint had already excluded the box, one constraint suffices.
+
+\subsection{Completion of the proof}
+
+The original system is infeasible, so every box in~\eqref{eq:box} is excluded by a subsystem of at most \(k|E|J(2^k+2k)\) original constraints.
+Take their union over the at most \(M^k\) boxes, together with the at most \(k\) anchor constraints.
+If that subsystem were feasible, the localization argument would give a feasible tuple in one of the boxes, contradicting its retained subsystem. Its cardinality is at most the quantity in~\eqref{eq:H}, proving Theorem~\ref{thm:main}. \(\square\)
+
+\section{Closed templates and circular lifting}
+
+We give the extensions in Corollary~\ref{cor:piercing}.
+
+For closed templates, suppose every subsystem of at most \(H\) constraints is feasible.
+Theorem~\ref{thm:main} ensures that all finite subsystems are feasible.
+After removing tautologies, choose separated anchors as in the localization argument, now greedily. The procedure must stop after at most \(k\) anchors, since \(k+1\) would form an infeasible finite subsystem. If there are no remaining constraints the assertion is trivial.
+Every target coordinate lies within \(D\) of one of these anchors. Thus each feasible finite subsystem has a feasible tuple in the same compact set \(U_0^k\), after moving centers that contribute no true bit.
+For a monotone Boolean function, its true set is described by a finite disjunction of conjunctions of positive membership conditions. Each of these membership conditions is closed for closed templates. Consequently the feasible tuples for any one constraint form a closed subset of \(U_0^k\). The finite intersection property gives a tuple satisfying every constraint.
+The degenerate cases \(E=\varnothing\) and \(D=0\) follow directly from the finite analysis: the latter leaves at most \(k\) distinct target coordinates. No compactness assertion is made for infinite systems with open templates.
+
+Now consider a fixed circle \(\R/L\Z\) of circumference \(L>0\). Each template that is a finite union of arcs has a periodic inverse image on the real line. Intersect that inverse image with \([-L,L]\). This gives a bounded finite union of intervals with the appropriate endpoint conventions.
+Choose representatives of all target coordinates and of the centers in \([0,L)\). Their differences belong to \((-L,L)\); with these representatives, each circular membership condition is exactly the corresponding membership condition for the bounded lift.
+Conversely, if arbitrary real centers satisfy the lifted constraints, reducing them modulo \(L\) gives circular centers. A true membership bit for the lifted template remains true on the circle, since the lift projects into the original template; additional memberships cannot hurt by monotonicity.
+Thus circular feasibility is equivalent to real-line feasibility for these lifted templates. Theorem~\ref{thm:main} applies to the fixed finite menu of lifts and yields finite witnesses on the circle.
+For closed circular templates, the infinite-family extension also follows directly from compactness of the product of \(k\) circles.
+Taking the disjunction and reflected templates proves Corollary~\ref{cor:piercing}.
+
+\section{Critical configurations of congruent circular arcs}
+
+We next prove Theorem~\ref{thm:circle}. We work with coverage of points by closed arcs; the equivalence to piercing follows by reflection. For example, to pierce the translates of \([0,\lambda]\) on the circle is to cover their translation coordinates by translates of \([-\lambda,0]\).
+
+Let \(X\) consist of \(n\) distinct points, and let \(x_i\) be its strictly increasing periodic lifts, with \(x_{i+n}=x_i+1\). For \(0\leq\lambda<1/k\) define the successor map
+\begin{equation}\label{eq:successor}
+          f(i)=\min\{j>i:x_j>x_i+\lambda\}.
+\end{equation}
+The minimum exists and satisfies \(i<f(i)\leq i+n\).
+In particular, \(f(i+n)=f(i)+n\).
+
+Starting a closed arc at \(x_i\) covers precisely the consecutive points \(x_i,\ldots,x_{f(i)-1}\) in the increasing lift. On a line, this greedy procedure is optimal for covering an ordered list of points by a prescribed number of intervals of a fixed length. To see this, one may replace a covering interval containing the first point by the interval starting at the first point. This does not lose any of the later points that were covered by that interval. Induction on the number of remaining intervals then proves the assertion.
+
+If \(f^k(j)\geq j+n\), where \(f^k\) denotes the \(k\)-fold iterate of \(f\), the \(k\) greedy intervals starting from \(j\) cover a full period of \(X\). Their projections therefore cover \(X\) on the circle. In particular,
+\begin{equation}\label{eq:iter-upper}
+         f^k(j)\leq j+n-1\qquad(j\in\Z)
+\end{equation}
+whenever \(X\) is not coverable by \(k\) arcs.
+
+Suppose now that \(X\) is critical. Since each point can be covered individually, \(n\geq k+1\).
+Delete the point represented by \(x_{j-1}\), and cover the remaining points by \(k\) closed arcs of length \(\lambda\).
+No arc in this cover can contain the deleted point, since otherwise the same arcs would also cover \(X\).
+Cutting the circle at that point therefore turns the arcs into ordinary closed intervals of length \(\lambda\), covering the ordered list
+\[
+                x_j,\ldots,x_{j+n-2}.
+\]
+The greedy procedure covers at least this initial segment of the periodic list, whence \(f^k(j)\geq j+n-1\). Together with~\eqref{eq:iter-upper}, this gives the exact identity
+\begin{equation}\label{eq:iter}
+               f^k(j)=j+n-1\qquad(j\in\Z).
+\end{equation}
+
+The map \(f\) commutes with its iterate \(f^k\). By~\eqref{eq:iter},
+\[
+               f(j+n-1)=f(j)+n-1.
+\]
+On the other hand, periodicity gives \(f(j+n)=f(j)+n\). Applying the former identity at \(j+1\) and comparing the two expressions shows that \(f(j+1)=f(j)+1\). Thus
+\begin{equation}\label{eq:rigid}
+                    f(j)=j+r
+\end{equation}
+for a fixed integer \(r\geq1\). Substituting into~\eqref{eq:iter} gives \(kr=n-1\). The definition of \(f\) yields exactly the inequalities~\eqref{eq:windows}.
+
+Conversely, suppose \(n=kr+1\) and~\eqref{eq:windows} holds.
+A closed arc of length \(\lambda<1\) contains at most \(r\) points of \(X\): if it contained \(r+1\), it would contain a consecutive block from \(x_i\) through \(x_{i+r}\) of span at most \(\lambda\), contrary to~\eqref{eq:windows}.
+Thus \(k\) arcs cover at most \(kr=n-1\) points. After deleting the predecessor of \(x_j\), the remaining \(kr\) points are covered by the \(k\) arcs starting at
+\[
+                x_j,\ x_{j+r},\ldots,x_{j+(k-1)r},
+\]
+since every consecutive group of \(r\) points has span at most \(\lambda\). This proves the characterization of critical configurations.
+
+To determine their possible cardinalities, note that for a nonnegative integer \(s\leq n\),
+\[
+             \sum_{i=1}^{n}(x_{i+s}-x_i)=s:
+\]
+each cyclic gap is counted \(s\) times, and the sum of all gaps is one.
+Summing~\eqref{eq:windows} over a period therefore gives
+\[
+                  \frac{r-1}{n}\leq\lambda<\frac{r}{n}.
+\]
+Using \(kr=n-1\) and \(\varepsilon=1-k\lambda\), these inequalities are precisely~\eqref{eq:admissible}.
+Conversely, if \(n\equiv1\pmod{k}\), \(n\geq k+1\), and~\eqref{eq:admissible} holds, the equally spaced points \(x_i=i/n\) satisfy~\eqref{eq:windows}.
+
+The largest integer \(n\equiv1\pmod{k}\) with \(n\leq(k+1)/\varepsilon\) is the right-hand side of~\eqref{eq:circle-h}. This integer is at least \(k+1\); moreover it is strictly greater than
+\[
+         (k+1)/\varepsilon-k\geq1/\varepsilon
+\]
+because \(\varepsilon\leq1\). It therefore satisfies both inequalities of~\eqref{eq:admissible}. Every finite noncoverable set contains an inclusion-minimal noncoverable subset, so the maximum cardinality of a critical set is exactly the Helly number in~\eqref{eq:circle-h}.
+Reflection transfers this statement to piercing of congruent arcs. Repeated arc translates cannot occur in an inclusion-minimal obstruction. This completes the proof of Theorem~\ref{thm:circle}. \(\square\)
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\textwidth]{figure-1.png}
+ \caption{Two mechanisms used in the proofs. Left: overlapping endpoint bands become comparisons of the residual cuts with a common event after their offsets are aligned. Right: for \(k=2\), seven equally spaced points with arc length \(2/7\) are critical; after omitting the hollow point, two arcs cover the two consecutive blocks of three points.}
+ \label{fig:scheme}
+\end{figure}
+
+\section{Dependence on the shape of the template}
+
+The exact circular result gives a lower bound on the line problem for a particularly simple disconnected template. For \(0<\lambda<1/k\), put
+\[
+        S_\lambda=[-1,-1+\lambda]\cup[0,\lambda].
+\]
+This is a union of two disjoint congruent closed intervals of length \(\lambda\).
+If \(X\subset[0,1)\) is a finite set, covering \(X\) by \(k\) translates of \(S_\lambda\) is equivalent to covering its image on \(\R/\Z\) by \(k\) closed arcs of length \(\lambda\).
+One implication follows by reduction modulo one. For the other, choose the starting points \(p_i\) of the circular arcs in \([0,1)\); for every \(x\in X\) the difference \(x-p_i\) belongs to \((-1,1)\). Its residue is in the projection of \([0,\lambda]\) if and only if \(x-p_i\) is in one of the two indicated real intervals. This establishes the equivalence with all closed endpoint conventions.
+
+Let \(h_k(K)\) denote the Helly number for \(k\)-pierceability of translates of one fixed template \(K\) on \(\R\).
+
+\begin{corollary}\label{cor:lower}
+For \(0<\lambda<1/k\), put \(\varepsilon=1-k\lambda\). Then
+\[
+ h_k(-S_\lambda)\ \geq\
+       k\left\lfloor\frac{(k+1)/\varepsilon-1}{k}\right\rfloor+1.
+\]
+In particular, for fixed \(k\) the individual Helly number is unbounded over suitable unions of two congruent closed intervals.
+\end{corollary}
+\begin{proof}
+Take representatives in \([0,1)\) of the equally spaced critical configuration of maximum cardinality from Theorem~\ref{thm:circle}.
+By the equivalence just proved, the associated covering problem for \(S_\lambda\) on the line is also critical.
+Reflection gives a minimal non-\(k\)-pierceable family of translates of \(-S_\lambda\) of the asserted size.
+As \(\lambda\) tends to \(1/k\) from below, this size tends to infinity.
+\end{proof}
+
+The lower bound does not determine the exact value of \(h_k(-S_\lambda)\): a line configuration need not be contained in one period. The finiteness of this number for every fixed \(\lambda\) follows from Theorem~\ref{thm:main}.
+The example also makes clear why the arithmetic quantity \(\eta\) and the geometry of the template are allowed to enter the finite-witness bound.
+
+As discussed in the introduction, unbounded individual Helly numbers already occur for one piercing point and two congruent intervals~\cite{Grunbaum,KL}. More concretely, Katchalski and Liu~\cite[Theorem 6]{KL} give, for integers \(r,q>1\), the \(rq\) translates
+\[
+ [i,(r-1)q+i]\ \cup\ [rq+i,(2r-1)q+i],
+ \qquad 1\leq i\leq rq,
+\]
+of two congruent intervals. Every \(r\) intersect, but the whole family does not intersect. Scaling by \(1/(rq)\) gives two intervals of length \((r-1)/r\) with starting points separated by one, the same type of template as \(S_\lambda\) up to translation. This is an explicit old antecedent to the shape dependence in the one-center case. Furthermore, equally spaced configurations for congruent circular arcs and exact existence thresholds for non-\(k\)-pierceable families were studied in~\cite{MSWY}. Our use of the circular theorem is not a claim of novelty for those examples.
+The exact statement in Theorem~\ref{thm:circle} concerns all deletion-critical configurations and their maximum cardinality; it is different from the minimum cardinality at which some obstruction exists.
+
+\section{Concluding remarks}
+
+The finite-witness theorem uses the fixed collection of endpoint differences only to choose the scale at which overlapping bands admit exact potentials. The compression of the ensuing event sequence requires at most \(2^k\) strict changes of state, independently of the number of target coordinates. The geometry is important for obtaining a common event parameter, even though the final sweep is purely an order argument.
+
+The bound in~\eqref{eq:H} is not claimed to be sharp. It would be interesting to obtain effective smaller bounds in terms of the geometry of simple templates, and in particular to determine the exact multipiercing Helly number of a union of two congruent intervals. A further question is whether similar local descriptions can be obtained for additional classes of one-dimensional constraints. The theorem here does not allow varying dilation factors, additional constraints coupling the centers, or nonmonotone demands, and does not assert a higher-dimensional counterpart.
+
+\paragraph{Reproducibility.}
+All the mathematical arguments in this article are analytical. The auxiliary drawing illustrates the endpoint alignment and one critical circular configuration; no numerical experiment or computer-assisted assumption is used in the proof.
+
+\paragraph{AI usage.}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Amenta}
+N.~Amenta,
+Helly-type theorems and generalized linear programming,
+Discrete Comput. Geom. \textbf{12} (1994), 241--261.
+\href{https://doi.org/10.1007/BF02574379}{doi:10.1007/BF02574379}.
+
+\bibitem{DG}
+L.~Danzer and B.~Gr\"unbaum,
+Intersection properties of boxes in \(\R^d\),
+Combinatorica \textbf{2} (1982), 237--246.
+\href{https://doi.org/10.1007/BF02579232}{doi:10.1007/BF02579232}.
+
+\bibitem{Grunbaum}
+B.~Gr\"unbaum,
+A variant of Helly's theorem,
+Proc. Amer. Math. Soc. \textbf{11} (1960), 517--522.
+\href{https://faculty.washington.edu/moishe/branko/BG19.Variant.of.Helly.pdf}{Article}.
+
+\bibitem{HJMO}
+M.~Huicochea, J.~Jer\'onimo-Castro, L.~Montejano and D.~Oliveros,
+About the piercing number of a family of intervals,
+Discrete Math. \textbf{338} (2015), 2545--2548.
+\href{https://doi.org/10.1016/j.disc.2015.06.020}{doi:10.1016/j.disc.2015.06.020}.
+
+\bibitem{KN}
+M.~J.~Katz and F.~Nielsen,
+On piercing sets of objects,
+technical report, 1996.
+\href{https://www2.sonycsl.co.jp/person/nielsen/PT/piercinghelly/kn-pso-1996.pdf}{Report}.
+
+\bibitem{KL}
+M.~Katchalski and A.~Liu,
+Arcs on the circle and \(p\)-tuplets on the line,
+Discrete Math. \textbf{27} (1979), 59--69.
+\href{https://doi.org/10.1016/0012-365X(79)90069-4}{doi:10.1016/0012-365X(79)90069-4}.
+
+\bibitem{Larman}
+D.~G.~Larman,
+Helly type properties of unions of convex sets,
+Mathematika \textbf{15} (1968), 53--59.
+\href{https://doi.org/10.1112/S0025579300002370}{doi:10.1112/S0025579300002370}.
+
+\bibitem{MSWY}
+K.~Mazur, M.~Sondjaja, M.~Wright and C.~Yarnall,
+Piercing numbers in circular societies,
+in \emph{Mathematical Analyses of Decisions, Voting and Games},
+Contemp. Math., vol.~795, Amer. Math. Soc., 2024, pp.~37--56.
+\href{https://doi.org/10.1090/conm/795/15966}{doi:10.1090/conm/795/15966};
+\href{https://arxiv.org/abs/2008.01749v2}{arXiv:2008.01749v2}.
+
+\bibitem{Naszodi}
+M.~Nasz\'odi,
+A Helly type question on piercing certain set families in \(\R^d\),
+8th Eml\'ekt\'abla Workshop, problem booklet, 2018, p.~16.
+\href{https://users.renyi.hu/~emlektab/emlektabla8problems.pdf}{Problem booklet}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={Finite tests for unavoidable arrangements of pseudolines and pseudocircles},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\title{Finite tests for unavoidable arrangements of pseudolines and pseudocircles}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Kyn\v{c}l, Medina and Salazar asked which simple arrangements of pseudocircles with exactly \(k\) crossings per pair are unavoidable in the Ramsey sense. We give an effective finite characterization for pseudocircles and for pseudolines. Every unavoidable arrangement is obtained from an ordered, oriented template on three curves. Such a template has extensions of all sizes if it passes a consistency test and a genus-zero test on four curves. The resulting algorithm lists all unavoidable arrangements of \(m\) curves in \(\exp(O(k))\operatorname{poly}(m)\) time, in a combinatorial representation. We also obtain a uniform upper bound \(C(k+1)^D100^k\) on their number for absolute constants \(C,D\), improving the previous explicit exponential upper bound for pseudocircles. The characterization uses the local embeddability theorem for graph arrangements and the structure of regular tableaux.
+\end{abstract}
+
+\noindent\textbf{Keywords:} pseudoline arrangements, pseudocircle arrangements, Ramsey theory, rotation systems, regular tableaux.
+
+\section{Introduction}
+
+The Erd\H{o}s--Szekeres phenomenon has analogues for arrangements of curves. A particularly natural setting is that of simple arrangements of pseudolines, where any two curves cross once, and of pseudocircles, where any two curves cross twice. In the first setting the cyclic arrangement is unavoidable in every sufficiently large arrangement. In the second setting there are exactly three unavoidable types of each size at least three, as proved by Medina, Ram\'irez-Alfons\'in and Salazar \cite{MRS}.
+
+\begin{definition}
+A simple \(k\)-arrangement of pseudolines is a finite family of proper embedded copies of \(\mathbb R\) in the plane such that any two curves intersect at exactly \(k\) points, at all of which they cross, and no three curves have a common point. A simple \(k\)-arrangement of pseudocircles is a family of simple closed curves on the sphere with the analogous intersection properties. For pseudolines \(k\) is any positive integer; for pseudocircles \(k\) is a positive even integer. Two arrangements are isomorphic if an ambient homeomorphism maps one family to the other.
+\end{definition}
+
+In particular, for pseudocircles we do not distinguish an exterior face. Throughout the paper all arrangements are simple in this sense. A subarrangement is obtained by retaining some of the curves.
+
+\begin{definition}
+An arrangement \(A\) of \(m\) curves is \emph{packable} if, for arbitrarily large \(n\), there is an arrangement of \(n\) curves every \(m\)-curve subarrangement of which is isomorphic to \(A\). A collection of \(m\)-curve types is \emph{unavoidable} if all sufficiently large arrangements contain a subarrangement of a type in that collection, and the collection is minimal with this property.
+\end{definition}
+
+Kyn\v{c}l, Medina and Salazar \cite[Proposition~1]{KMS} proved that the unavoidable collection is unique and consists precisely of the packable types. Write \(\mathcal L_{k,m}\) and \(\mathcal C_{k,m}\) for these collections for pseudolines and pseudocircles, respectively. Their recent work proves that the cardinalities grow exponentially with \(k\), uniformly in \(m\ge3\), and gives an explicit upper exponential base of approximately \(382.54\) for pseudocircles, using the enumeration of planar maps by Ren, Liu and Li \cite{RLL}.
+
+The question of describing the unavoidable types was raised in \cite[Section~5]{MRS} and is restated as Question (I) in \cite[Section~1.2]{KMS}. There is a difficulty even for two curves: for odd \(k\) all two-pseudoline \(k\)-arrangements are packable, by \cite[Observation~7]{KMS}, and such arrangements are closely related to open meanders. Thus one should distinguish a finite decision criterion from a closed formula enumerating all the types.
+
+We give a finite decision criterion, based on a more detailed use of ordered codes. Signed crossing codes and reconstruction from triples are already used in \cite{KMS}. In particular, they apply Ramsey's theorem to extract an ordered arrangement all of whose three-curve codes coincide. Our contribution is a converse: which of those codes extend to arrangements of arbitrary size can be decided on a fixed number of curves. We combine the reconstruction with local embeddability theorems for graph arrangements. The published theorem of Colin de Verdi\`ere, Medina, Rold\'an-Pensado and Salazar \cite{CMRS} gives a sufficient five-curve test; a recent preprint of Jandhyala \cite{Jandhyala} strengthens that criterion to four members for pairwise intersecting graph arrangements, and hence allows four curves to suffice here. 
+
+In the counting step, we use the regular-tableau theorem of Dobbins, Holmsen and Hubard \cite{DHH}, originally developed for the study of regular systems of paths. These authors already give an extendability characterization for the \(x\)-monotone path setting. We drop the \(x\)-monotonicity requirement, retaining the crossing orders and signs as topological data.
+
+\begin{theorem}\label{thm:main}
+For every allowed \(k\) there is a finite list of ordered, oriented templates on three curves, defined by consistency and genus-zero tests on four curves, such that each template determines a simple \(k\)-arrangement of every size \(n\ge2\). The packable \(k\)-arrangements on \(m\ge2\) curves are exactly the isomorphism types of the \(m\)-curve arrangements obtained in this way.
+
+The list of packable types on \(m\) curves can be computed in \(\exp(O(k))\operatorname{poly}(m)\) time in a combinatorial map representation.
+\end{theorem}
+
+\begin{theorem}\label{thm:count}
+There are absolute constants \(C,D>0\) such that, for all \(m\ge2\) and allowed \(k\),
+\[
+ |\mathcal L_{k,m}|\le C(k+1)^D100^k,
+ \qquad
+ |\mathcal C_{k,m}|\le C(k+1)^D100^k.
+\]
+The second inequality applies to even \(k\). In particular, any constant larger than \(100\) can be used as an upper exponential base for both collections for sufficiently large \(k\), uniformly in \(m\).
+\end{theorem}
+
+The algorithm does not require the evaluation of a Ramsey number. Its output is a list of combinatorial types, rather than a list of geometric drawings with prescribed coordinates. In particular, the results do not give a closed-form enumeration of meanders or claim an optimal exponential base.
+
+\section{Signed crossing codes}\label{sec:codes}
+
+We use a variant of the codes in \cite[Sections~3,4]{KMS}. Related encodings of arrangements of oriented pseudocircles were studied by Linhart and Ortner \cite{LO}. Choose an orientation of the ambient surface, label the curves \(1,\ldots,n\), and give each curve a direction. On a pseudocircle also choose a startpoint other than a crossing. Starting there, read the crossings once along the curve; on a pseudoline read them from its initial end to its terminal end.
+
+For each pair \(i<j\), name its crossings \((i,j,r)\), \(1\le r\le k\), in the order encountered along curve \(i\). For each curve its \emph{key} is the resulting linear list of incident crossing names. For a pseudocircle this list is read cyclically when forming the curve, with the marked startpoint only specifying where the list begins. At each crossing one bit specifies the local cyclic order of the four incident half-edges, alternating between the two curves. For example, denote the outgoing and incoming half-edges of \(i\) by \(i^+\) and \(i^-\). For \(i<j\), the two choices of cyclic order, up to cyclic shift, are
+\[
+  (i^+,j^+,i^-,j^-)
+  \quad\text{and}\quad
+  (i^+,j^-,i^-,j^+).
+\]
+Thus the crossing names and bits specify the full local data, including the direction of each curve.
+
+For pseudolines record one further cyclic order. Compactify the plane to the sphere by adjoining the point at infinity. Each curve then has its two ends at the distinguished vertex \(\infty\), and the half-edges of all the ends have a cyclic order at this vertex. Label these half-edges by \((i,-)\) and \((i,+)\) for the initial and terminal end of curve \(i\), respectively. We include this cyclic order in the code. Equivalently, one can truncate the arrangement at a disk containing all the crossings and record the order of its endpoints on the boundary, as in \cite[Section~4.3]{KMS}.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\textwidth]{figure-1.png}
+ \caption{Two examples of homogeneous codes: four oriented lines with one crossing per pair (left), and five oriented circles with two crossings per pair (right). Restricting to any three curves and relabeling increasingly gives the same crossing orders within each example. The diagram is illustrative; the tests below use only the combinatorial data.}
+ \label{fig:templates}
+\end{figure}
+
+A \emph{rotation system} on a graph is a cyclic order of the incident half-edges at each vertex. The graph equipped with this data will be referred to as a rotation map. Our code specifies a rotation map: join consecutive crossings in each key by edges, including the wraparound edge for a pseudocircle, while for a pseudoline join the two extreme crossings to \(\infty\) using its labelled ends. Allow parallel edges, in particular when there are exactly two crossings on a circle. The rotations at the crossing vertices and at \(\infty\), if present, are prescribed. This graph is connected, since every pair of curves intersects.
+
+There is also a converse. If a rotation map of this form embeds in the oriented sphere respecting the rotations, then following the prescribed edges gives simple curves. Indeed, each curve encounters each of its named crossings only once, and at every crossing the two curves follow opposite half-edges. No other intersection can occur. For the augmented pseudoline map remove \(\infty\), identifying the rest of the sphere with the plane; the resulting proper lines have just the required incidences. In the other direction, the compactification of a finite arrangement of proper lines is an embedded finite graph, since the finite abstract graph obtained by identifying the ends maps continuously and injectively to the compactified sphere.
+
+A connected rotation map with a sphere embedding determines that embedding up to an orientation-preserving homeomorphism: form its regular neighborhood from vertex disks and untwisted edge bands and cap the boundary components with disks. Allowing simultaneous reversal of the rotations accounts for orientation-reversing homeomorphisms. The curve continuations are intrinsic as the opposite pairs of half-edges at crossing vertices. In the pseudoline case \(\infty\) is marked, and the continuations away from it determine the individual lines. Consequently, forgetting the auxiliary labels, directions and starts, and allowing global reversal, gives exactly the isomorphism types we wish to enumerate.
+
+The restriction of a code to a subset of curve labels means deleting all other curves, deleting their crossing names from the retained keys, and restricting the cyclic order of ends for pseudolines. Relabel the retained curves increasingly. The names of crossings of a retained pair keep their encounter indices \(r\). At the graph level, this amounts to taking the union of the retained curves and suppressing the degree-two vertices where a deleted curve used to cross. The restriction of a valid code is therefore the code of the corresponding arrangement, and successive restrictions commute.
+
+\section{The finite extension tests}
+
+\begin{definition}
+An ordered, oriented code on at least three curves is \emph{homogeneous} if the codes of all its three-curve restrictions agree after increasing relabeling. A \emph{triple template} is a formal code on three curves, consisting of the keys, crossing bits, and, for pseudolines, the cyclic order of the six ends. A template is \emph{admissible} if it passes the tests specified below.
+\end{definition}
+
+A formal code need not come from an arrangement. We shall distinguish consistency of the orders from existence of a sphere embedding.
+
+\subsection{Order consistency}
+
+First require that the three pair restrictions of a template coincide as ordered two-curve codes; denote the common code by \(P\). This equality is necessary in every homogeneous code on at least four curves. To see it, the pair \(13\) in triples \(123\) and \(134\) occupies positions \(13\) and \(12\), respectively. Likewise the pair \(23\) in triples \(123\) and \(234\) occupies positions \(23\) and \(12\).
+
+\begin{lemma}\label{lem:orders}
+Suppose the three pair restrictions of a template agree. If the prescribed comparison orders on four labels are consistent, together with the cyclic end order in the pseudoline case, then the template determines a unique formal homogeneous code on every \(n\ge3\). On two labels use the common pair code \(P\).
+\end{lemma}
+
+\begin{proof}
+For each pair \(i<j\), use \(P\) to specify its crossing names and bits and the order in which the \(k\) crossings occur on each of the two curves. Then fix a label \(i\). If two crossings on curve \(i\) have the same partner, their order is already specified by \(P\). Otherwise their order is found in the template on the increasing triple consisting of \(i\) and the two partners. Agreement of the pair codes ensures that the crossing indices are interpreted consistently.
+
+These comparisons specify one order for every pair of distinct entries in the key of \(i\). A complete system of strict comparisons fails to be transitive only if it contains a directed cycle of length three. Such a cycle among crossing symbols involves curve \(i\) and at most three partners, hence at most four curve labels. Their comparisons are precisely the ones inherited from the consistent four-label test. There can therefore be no such cycle. This constructs a linear key for every curve. Its restriction to any set of curves has exactly the prescribed comparisons on that set.
+
+For pseudolines there remains the cyclic order of the ends. For any three distinct end symbols, use the cyclic order in the pair or triple on their curve labels. There must be at least two such labels, since one curve has only two ends. Agreement of pair restrictions makes the ternary order independent of the choice of a containing triple. Temporarily fix one end \(e\) and order the remaining ends by putting \(a\) before \(b\) when the cyclic order of \((e,a,b)\) is positive. Transitivity of these comparisons is tested on at most four distinct end symbols and thus on at most four curve labels. It follows that they form a total order. The cyclic order obtained by starting at \(e\) and reading this list realizes the prescribed orientation of every triple, since the four symbols \(e,a,b,c\) already have consistent cyclic order. It is the only cyclic order with these ternary orientations.
+
+All the constructions use only the relative order of the labels and agree with restriction. They give a unique formal homogeneous code.
+\end{proof}
+
+Order consistency on four labels is an explicit finite computation: form the comparison relation for each key, check that it is a linear order, and, in the pseudoline case, check the cyclic order obtained by the construction in the proof. If consistency fails, reject the template.
+
+\subsection{Topological consistency}
+
+We use the following established topological theorem \cite[Theorem~1]{CMRS}.
+
+\begin{theorem}[Colin de Verdi\`ere, Medina, Rold\'an-Pensado and Salazar]\label{thm:local}
+Let \(G_0,\ldots,G_n\) be connected subgraphs of a graph with a fixed rotation system, with \(G_0\) meeting each \(G_i\). Their union embeds in the oriented sphere respecting its rotations if and only if every union of at most five of the subgraphs containing \(G_0\) has such an embedding.
+\end{theorem}
+
+This is the genus-zero case of their theorem for an arbitrary orientable surface. The earlier criterion of Ortner \cite{Ortner} uses four curves in the setting of pseudocircles crossing exactly twice per pair. Jandhyala's recent preprint \cite[Theorem~1.1]{Jandhyala} gives a four-member test for arbitrary pairwise intersecting connected subgraphs.
+
+\begin{theorem}[Jandhyala]\label{thm:local-four}
+Let a graph with a fixed rotation system be the union of a family of nonempty connected subgraphs, any two of which intersect. Their union embeds in the oriented sphere respecting the rotations if and only if every union of at most four of them has such an embedding.
+\end{theorem}
+
+This is the threshold-one case of the orientable-genus witness theorem in \cite{Jandhyala}. We use it only in this form, with the original inherited rotations, not unrelated choices of rotations for the different restrictions. The two local embeddability theorems are prior results; the application here is to the extension problem for homogeneous templates.
+
+Construct the formal homogeneous map on four labels, using Lemma~\ref{lem:orders}, augmented by \(\infty\) for pseudolines, and check whether it has genus zero. This, together with the pair and order checks, defines admissibility.
+
+\begin{lemma}\label{lem:topology}
+Every admissible template is realized by a homogeneous simple \(k\)-arrangement on \(n\) curves for every \(n\ge2\).
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:orders} constructs the formal code and hence the rotation map for every \(n\).
+
+The map is the union of the connected subgraphs corresponding to the curves, each of which is a cycle (for a line, through \(\infty\)). Every two meet at the \(k\) named crossing vertices. The union of any at most four of these subgraphs, after suppressing the degree-two vertices from omitted crossings, is precisely a restriction of the tested map. Subdivision does not change embeddability with the prescribed rotations. Thus each of these unions is planar with its inherited rotations. By Theorem~\ref{thm:local-four}, the entire map embeds in the oriented sphere.
+
+There is also a proof using only Theorem~\ref{thm:local} if the circle test is enlarged to five curves. For circles choose curve \(1\) as \(G_0\); it meets every other curve, and each required union of at most five curves is planar by restriction of the tested five-curve map. For lines no enlargement is necessary: choose the singleton vertex \(\infty\) as \(G_0\), with the compactified lines as the other connected graphs, each containing it. Any subfamily of at most five graphs containing this singleton involves at most four lines, and the tested four-line map suffices. Hence the five-curve test for circles and the four-curve test for lines follow already from the published theorem.
+
+In both cases, the embeddings recover exactly the curves and incidences, as explained in Section~\ref{sec:codes}. For lines remove \(\infty\). Sizes below the tested size can be obtained by restriction.
+\end{proof}
+
+The genus test is elementary to implement once the rotation map has been constructed. Let \(\alpha\) be the involution reversing each directed edge (dart), and let \(\rho\) be the permutation of the darts which gives their cyclic order at each vertex. The number \(F\) of boundary walks is the number of cycles of \(\rho\alpha\). For the connected orientable surface obtained by thickening and capping, the genus is zero precisely when
+\begin{equation}\label{eq:euler}
+ V-E+F=2.
+\end{equation}
+This counts parallel edges as distinct edges. In the line case the rotation at \(\infty\) is used along with every crossing rotation.
+
+\subsection{Packability}
+
+\begin{proof}[Proof of the characterization in Theorem~\ref{thm:main}]
+An admissible template gives the homogeneous arrangements of Lemma~\ref{lem:topology}. Every \(m\)-curve restriction of any of these arrangements on \(n\ge m\) curves has the code prescribed for size \(m\). Thus the corresponding type is packable.
+
+Conversely, let \(A\) be packable on \(m\) curves. Put \(N=\max(m,4)\). There are finitely many possible three-curve codes, depending only on \(k\); let \(q\) be their number, or any finite upper bound on this number. In an arrangement witnessing packability of \(A\) on at least \(R_3(N;q)\) curves, choose directions, startpoints for circles, and a label order. Here \(R_3(N;q)\) is the Ramsey number for \(q\)-colorings of triples. Color each triple of curves by its code, relabeling increasingly.
+
+Ramsey's theorem yields \(N\) curves all of whose triple codes agree. Their common template has equal pair restrictions, and its four-label comparisons are consistent. The four-curve map is the restriction of an actual arrangement, hence has genus zero. The template is admissible. Every \(m\)-curve restriction is of type \(A\) and, by Lemma~\ref{lem:orders}, has exactly the code prescribed by the template for size \(m\). This proves the claimed characterization, including \(m=2\).
+\end{proof}
+
+In particular, even a finite arrangement of a specified sufficiently large size already witnesses packability.
+
+\begin{corollary}\label{cor:threshold}
+With \(q\) and \(N\) as in the proof, a given \(m\)-curve arrangement \(A\) is packable if and only if there exists an arrangement of \(R_3(N;q)\) curves all of whose \(m\)-curve subarrangements are isomorphic to \(A\).
+\end{corollary}
+
+The implication from this finite test follows from the same Ramsey extraction and extension proof. In contrast with the algorithm below, this test involves a Ramsey number. The finite alphabet \(q\) counts all three-curve codes, not only those that eventually pass our tests.
+
+\section{Counting admissible templates}\label{sec:count}
+
+We next show that it suffices to enumerate substantially fewer templates than all decorated three-curve arrangements. There are two separate ingredients: the pair codes and the way their orders are interleaved.
+
+\begin{lemma}\label{lem:pairs}
+The number of possible planar ordered two-curve codes for \(k\)-arrangements, for each of the two kinds of curves, is at most \(C_0(k+1)^{D_0}4^k\) for absolute constants \(C_0,D_0\). A list containing all such codes can be constructed within this bound times a polynomial in \(k\).
+\end{lemma}
+
+\begin{proof}
+First consider pseudocircles. Straighten the first curve to an equator, so its \(k\) crossings are ordered cyclically, with encounter indices \(1,\ldots,k\) determined by its direction and its start. The successive arcs of the second curve on each of the two sides of the equator give a noncrossing perfect matching of those \(k\) positions. Each matching has at most
+\[
+ C_{k/2}\le4^{k/2}=2^k
+\]
+possibilities, where \(C_j\) is the \(j\)-th Catalan number. The union of the two matchings must give one alternating cycle; discard it otherwise. For \(k=2\) the two matching edges are parallel, giving the required cycle of length two. Choosing a direction and a start interval on the second curve introduces at most \(2k\) choices. The two sides and directions determine the crossing bits, with at most a constant factor for the orientation convention. There is no additional factor for reordering the crossings on the first curve, whose encounter order defines their names.
+
+For pseudolines, straighten the first line to an axis. The arcs of the second curve in each open half-plane give a noncrossing matching, except for positions incident with one of its two unbounded tails. There are at most two such positions in each half-plane. Choose these positions on each side in at most \((k+1)^2\) ways. The remaining positions on each side have a noncrossing perfect matching, with at most \(2^k\) possibilities. The union must give one path through all \(k\) crossings with two free ends. For \(k=1\) this is a single crossing with its two ends. Again choose the direction of the second curve, and include at most \(4!\) choices of cyclic order of the four ends. Some of these nominal patterns may obstruct the escape of a tail to infinity, but retaining them as formal candidates only enlarges the bound; the genus test rejects inadmissible patterns.
+
+Noncrossing matchings can be enumerated recursively by the first pair and the matchings on the intervals separated by that pair, or equivalently by balanced parenthesis words. Computing the ordering along the second curve and its crossing bits takes polynomial time. This gives the asserted count and enumeration bound.
+\end{proof}
+
+Counting pair arrangements by noncrossing matchings is a standard meander encoding. Kyn\v{c}l, Medina and Salazar \cite[Section~4.1]{KMS} already use an exponential bound from this connection, citing Albert and Paterson \cite{AP}. The role of Lemma~\ref{lem:pairs} here is to count the single common pair code of an admissible template, rather than three independently chosen pair codes.
+
+In a template that admits a homogeneous extension, each of its three keys is formed by interleaving two sequences already prescribed by its common pair code. Erase the crossing indices, leaving only the labels of the partner curves. These three unsigned words each have length \(2k\) and contain \(k\) instances of each of their two letters. The erased indices and all crossing bits can be recovered from the pair code and the unsigned words by reading the two partner sequences in order.
+
+\begin{definition}
+A word on two distinct letters \(a,b\) is \emph{balanced} if it is a concatenation of blocks of the form \(a^r b^r\) or \(b^r a^r\), with \(r\ge1\). Its block-size sequence consists of the integers \(r\) in this decomposition. A sequence of positive integers refines another if the latter is obtained by summing consecutive groups in the former. A run of a word is a maximal nonempty consecutive string of one letter.
+\end{definition}
+
+We need a consequence of the regular-tableau theorem of Dobbins, Holmsen and Hubard \cite[Proposition~3.13]{DHH}. A regular tableau consists of a row of partner-label occurrences for each label, whose restrictions to three labels, retaining the corresponding rows, all agree after increasing relabeling. The proposition is combinatorial: it concerns these words irrespective of the existence of an \(x\)-monotone drawing.
+
+\begin{lemma}\label{lem:words}
+For an admissible template, the first and third unsigned key words are balanced. The block-size sequence of the first word refines the lengths of the runs of label \(3\) in the middle word, and that of the third word refines the lengths of the runs of label \(1\) in the middle word.
+\end{lemma}
+
+\begin{proof}
+Take its homogeneous extension to four labels and erase the crossing indices and bits. The resulting words form a regular tableau on four labels. Its common triple restriction is the three-word pattern of the template. The two balancing conditions and two refinement conditions are exactly the necessary conditions of \cite[Proposition~3.13]{DHH}.
+\end{proof}
+
+For completeness, the refinement condition has a simple interpretation. On a given middle curve, two partners on the same side of its label have the same interleaving with any fixed partner on the opposite side. The successive crossings with that opposite-side partner therefore divide both same-side sequences into the same consecutive groups of ranks. A balanced block in the same-side interleaving cannot cross the boundary of one of these groups, because all crossings in an earlier group must precede all crossings in a later group. The two extreme rows of the triple give the same-side interleavings. We use only the necessary conditions in the lemma; they need not suffice for the signed rotation map to be planar.
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Fix the common pair code \(P\). We count the possible three unsigned keys satisfying Lemma~\ref{lem:words}.
+
+For each run of length \(r\) in the middle word, there are \(2\cdot3^{r-1}\) ways to decompose the corresponding consecutive ranks of one extreme row into balanced blocks and choose the order of their two letters within each block. One chooses the orientation of the first block in two ways. At each of the next \(r-1\) ranks, either continue the current block or begin a new block in either of the two orientations. These counts are exact for the balanced decompositions: their block boundaries are the positive positions at which the two letter counts first return to equality, repeated successively.
+
+Let the middle word \(w\) have \(R(w)\) runs. It has \(2k\) entries in all. By the refinement conditions, the total number of possibilities for the two extreme keys, for this fixed middle word, is at most
+\[
+ 2^{R(w)}3^{2k-R(w)}.
+\]
+Here the runs of each letter govern the corresponding extreme key. The signs and crossing orders within a fixed pair pattern introduce no additional choices.
+
+There are exactly \(2\binom{2k-1}{R-1}\) binary words of length \(2k\) with \(R\) runs. Allowing all these words, not only those with equal letter counts, gives the upper estimate
+\begin{equation}\label{eq:shuffles}\begin{aligned}
+ \sum_w 2^{R(w)}3^{2k-R(w)}
+ &\le \sum_{R=1}^{2k}
+          2\binom{2k-1}{R-1}2^R3^{2k-R} \\
+ &= 2\cdot3^{2k}\frac23
+       \left(1+\frac23\right)^{2k-1}\\
+ &=\frac45\,25^k.
+\end{aligned}\end{equation}
+
+By Lemma~\ref{lem:pairs} there are at most \(C_0(k+1)^{D_0}4^k\) choices for \(P\). In the pseudoline case also allow at most \(6!\) choices for the relative cyclic order of the six ends of the triple. Some of the resulting formal patterns may not have consistent pair restrictions, and some may fail the genus test. Allowing them only increases the count. Therefore the number of admissible templates is at most
+\[
+ C_1(k+1)^{D_0}4^k25^k
+\]
+for an absolute constant \(C_1\). Each admissible template yields only one type of each size \(m\). The characterization in Theorem~\ref{thm:main} completes the proof.
+\end{proof}
+
+The counting bound uses the regularity of the crossing orders rather than estimating all signed triples. In particular, the upper exponential base \(100\) (up to a polynomial factor) is smaller than the explicit upper base \((196/27)^3\) for pseudocircles obtained in \cite[Section~5.2]{KMS}. We do not seek the optimal base here; sharper bounds for meander numbers may further reduce our pair-code estimate.
+
+\section{The classification algorithm}\label{sec:algorithm}
+
+We describe how to turn the proofs into a finite algorithm whose running time has the form in Theorem~\ref{thm:main}. Its input consists of \(k\), \(m\) and the choice of pseudolines or pseudocircles, with \(m\ge2\).
+
+\begin{enumerate}
+ \item Enumerate the pair-code candidates by the matching construction of Lemma~\ref{lem:pairs}.
+ \item For each such candidate, enumerate the middle unsigned key words with \(k\) occurrences of each partner label. For every such word, generate the two extreme words by choosing balanced blocks refining its corresponding runs. Reinsert the crossing indices from the pair code and use its crossing bits. For pseudolines also try all cyclic orders of the six ends.
+ \item Reject candidates whose three pair restrictions do not match. Test all comparison orders on four curves, including the end order for pseudolines. Reject those that fail.
+ \item Construct the rotation map on four curves (augmented by \(\infty\) for pseudolines). Apply the genus-zero test \eqref{eq:euler}.
+ \item For every passing template, construct its homogeneous map on \(m\) curves. Remove auxiliary starts, directions and curve labels, retaining the distinguished infinity vertex for pseudolines. Identify isomorphic maps, allowing global orientation reversal, and output one representative of each type.
+\end{enumerate}
+
+All true packable types occur by Theorem~\ref{thm:main} and Lemma~\ref{lem:words}. Conversely every passing template produces a packable type, so the procedure has no false positives.
+
+For clarity, we justify the computational claims. Steps 1 and 2 enumerate at most a polynomial in \(k\) times \(100^k\) candidates, as in the proofs of Lemma~\ref{lem:pairs} and Theorem~\ref{thm:count}. Generating each candidate and performing Steps 3 and 4 require polynomial time in \(k\): the number of labels there is bounded, the comparisons form finite tournaments, and the number of boundary walks is a permutation orbit count.
+
+To construct the map on \(m\) labels, specify the comparisons of each key as in Lemma~\ref{lem:orders} and sort its crossing symbols. The number of graph vertices and edges is \(O(km^2)\), and the comparison computation and sorting have polynomial complexity in \(k,m\). A connected rotation map can be canonically encoded up to oriented isomorphism by rooting it at a dart, traversing all the darts by the permutations \(\alpha,\rho\) in a fixed order, and recording the induced numbering and permutations. Connectedness ensures that every dart is reached; rooted isomorphisms preserve the traversal record. Taking the least record over all choices of root dart and both global orientations is a canonical code. For pseudolines also record the vertex \(\infty\). Isomorphism of these records preserves the original curves, by the opposite continuation rule at crossings. This test takes polynomial time in the size of the map.
+
+Finally, comparing or sorting the resulting canonical records gives the exact output without duplicates. These operations take \(\exp(O(k))\operatorname{poly}(m)\) time. They also allow recognition of packability of an input arrangement when its finite map data are supplied. This proves the algorithmic assertion of Theorem~\ref{thm:main}.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AP}
+M.~H. Albert and M.~S. Paterson,
+Bounds for the growth rate of meander numbers,
+\emph{J. Combin. Theory Ser. A} \textbf{112} (2005), 250--262.
+\href{https://doi.org/10.1016/j.jcta.2005.02.006}{doi:10.1016/j.jcta.2005.02.006}.
+
+\bibitem{CMRS}
+\'E. Colin de Verdi\`ere, C. Medina, E. Rold\'an-Pensado and G. Salazar,
+Embeddability of arrangements of pseudocircles and graphs on surfaces,
+\emph{Discrete Comput. Geom.} \textbf{64} (2020), 386--395.
+\href{https://doi.org/10.1007/s00454-019-00126-6}{doi:10.1007/s00454-019-00126-6}.
+
+\bibitem{DHH}
+M.~G. Dobbins, A.~F. Holmsen and A. Hubard,
+Regular systems of paths and families of convex sets in convex position,
+\emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 3271--3303.
+\href{https://doi.org/10.1090/tran/6437}{doi:10.1090/tran/6437}.
+
+\bibitem{Jandhyala}
+V. Jandhyala,
+A sharp genus bound for pairwise intersecting graph arrangements,
+Hexagon preprint, version 3 (27 December 2026).
+\href{https://hexagonmath.org/pdf/2612.02564v3}{hexagon:2612.02564v3}.
+
+\bibitem{KMS}
+J. Kyn\v{c}l, C. Medina and G. Salazar,
+\(k\)-arrangements of pseudolines and pseudocircles,
+preprint (2026).
+\href{https://arxiv.org/abs/2610.00773v1}{arXiv:2610.00773v1}.
+
+\bibitem{LO}
+J. Linhart and R. Ortner,
+On the combinatorial structure of arrangements of oriented pseudocircles,
+\emph{Electron. J. Combin.} \textbf{11} (2004), Research Paper 30.
+\href{https://doi.org/10.37236/1783}{doi:10.37236/1783}.
+
+\bibitem{MRS}
+C. Medina, J. Ram\'irez-Alfons\'in and G. Salazar,
+The unavoidable arrangements of pseudocircles,
+\emph{Proc. Amer. Math. Soc.} \textbf{147} (2019), 3165--3175.
+\href{https://doi.org/10.1090/proc/14450}{doi:10.1090/proc/14450}.
+
+\bibitem{Ortner}
+R. Ortner,
+Embeddability of arrangements of pseudocircles into the sphere,
+\emph{European J. Combin.} \textbf{29} (2008), 457--469.
+\href{https://doi.org/10.1016/j.ejc.2007.02.006}{doi:10.1016/j.ejc.2007.02.006}.
+
+\bibitem{RLL}
+H. Ren, Y. Liu and Z. Li,
+Enumeration of \(2\)-connected loopless \(4\)-regular maps on the plane,
+\emph{European J. Combin.} \textbf{23} (2002), 93--111.
+\href{https://doi.org/10.1006/eujc.2001.0533}{doi:10.1006/eujc.2001.0533}.
+
+\end{thebibliography}
+\end{document}

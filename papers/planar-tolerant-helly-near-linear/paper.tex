@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\usepackage{graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\depth}{\operatorname{depth}}
+\title{A near-linear bound for Helly's theorem with tolerance in the plane}
+\author{Alexander Tolmachev}
+\date{31 December 2026}
+\hypersetup{pdftitle={A near-linear bound for Helly's theorem with tolerance in the plane},pdfauthor={Alexander Tolmachev}}
+\definecolor{ink}{HTML}{23454B}
+\definecolor{jade}{HTML}{17736F}
+\definecolor{copper}{HTML}{AB5E30}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let \(h_2(t)\) be the Helly number for finite families of convex sets in the plane when at most \(t\) members may be discarded. We prove that \(h_2(t)=O((t+1)\log(t+2))\), improving the previous quadratic upper bound obtained via critical \(3\)-uniform hypergraphs. Our argument establishes a more general statement about maximum-depth points: if a family of \(n\) planar convex sets has maximum depth \(n-s\) and no member contains every maximum-depth point, then \(n=O(s\log(s+1))\). We select a minimal collection of maximum-depth incidences, minimize the perimeter of the polygon of their representatives, and count gains and losses of convex sets along inward radial segments. This also improves the known asymptotic lower bounds on the deficit in geometric maximum-clique piercing problems. The constant-ratio form of that problem and the exact asymptotic order of \(h_2(t)\) remain open.
+\end{abstract}
+
+\section{Introduction}
+
+Helly's theorem states that a finite family of convex sets in the plane has a common point whenever every three members have a common point. Its version with tolerance, due to Eckhoff~\cite{eckhoff} and independently to Montejano and Oliveros~\cite[Theorem 3.1]{mo}, allows exceptions in both the hypothesis and the conclusion.
+
+\begin{definition}
+A finite indexed family \(\mathcal F\) of convex sets has a common point with tolerance \(t\), where \(t\) is a nonnegative integer, if some point belongs to all but at most \(t\) members of \(\mathcal F\). The \emph{planar Helly number with tolerance} \(t\), denoted by \(h_2(t)\), is the least integer \(h\) such that any finite family of planar convex sets has a common point with tolerance \(t\) if every subfamily of size at most \(h\) does.
+\end{definition}
+
+We treat families as indexed, so that members may repeat. Convex sets need not be compact, bounded, or closed.
+
+The classical result is \(h_2(0)=3\). The general tolerant Helly theorem yields
+\[
+ h_d(t)\leq \eta(d+1,t+1),
+\]
+where \(\eta(r,u)\) is the maximum order of an \(r\)-uniform hypergraph without isolated vertices whose transversal number equals \(u\) and strictly decreases when any edge is removed. Here \(h_d(t)\) is defined in \(\R^d\), analogously to \(h_2(t)\). See also Kim and Lew~\cite[Theorem 1.1]{kimlew} for a discussion of this reduction and its topological extensions. In the plane the resulting general bound is quadratic in \(t\). Eckhoff's conjecture concerned the explicit upper bound
+\[
+ h_2(t)\leq \binom{t+3}{2}.
+\]
+Jobson, K\'ezdy and Lehel~\cite{eckproblem} showed that this bound would follow from the Szemer\'edi--Petruska conjecture~\cite{sp} on critical \(3\)-uniform hypergraphs, and established some small-tolerance cases. K\'ezdy and Lehel~\cite{kl} proved its asymptotic form \(\eta(3,u)\leq\binom{u+2}{2}+O(u^{5/3})\). A recent preprint by Bai~\cite[Theorem 1.2 and Corollary 1.4]{bai} reports a proof of the exact general hypergraph bound, and consequently of Eckhoff's conjecture. These bounds apply to a broader class of set systems than planar convex families.
+
+Our main result exploits planarity directly.
+
+\begin{theorem}\label{thm:helly}
+For every nonnegative integer \(t\),
+\[
+ h_2(t)\leq
+ 6(t+1)\left[1+20\left(1+\left\lceil
+               \log_2(12(t+1))\right\rceil\right)\right].
+\]
+In particular, \(h_2(t)=O((t+1)\log(t+2))\).
+\end{theorem}
+
+The estimate improves the order of the upper bound as \(t\) tends to infinity, rather than the precise bounds for small \(t\). The standard construction using repeated sides of a triangle gives \(h_2(t)\geq 3(t+1)\); we recall the construction in Section~\ref{sec:tolerance}. Thus the upper and lower bounds now differ by at most a logarithmic factor.
+
+We obtain Theorem~\ref{thm:helly} from an extremal intersection result concerning all points of maximum depth.
+
+\begin{definition}
+For a finite indexed family \(\mathcal F=(C_1,\dots,C_n)\) of subsets of \(\R^2\), the \emph{depth} of \(x\in\R^2\) is
+\[
+ D_{\mathcal F}(x)=|\{j\in[n]:x\in C_j\}|,
+ \qquad [n]=\{1,\dots,n\}.
+\]
+Write \(k=\max_x D_{\mathcal F}(x)\) and call \(s=n-k\) the \emph{deficit}. A \emph{core member} is a set \(C_j\) containing every point of depth \(k\).
+\end{definition}
+
+\begin{theorem}\label{thm:core}
+Let \(n\geq1\), and let \(C_1,\dots,C_n\) be convex subsets of the plane with maximum depth \(n-s\). If the family has no core member, then \(s\geq1\) and
+\begin{equation}\label{eq:B}
+ n\leq B(s):=
+ 6s\left[1+20\left(1+\left\lceil\log_2(12s)\right\rceil\right)\right].
+\end{equation}
+Consequently, a family without a core member has deficit
+\[
+ s=\Omega\left(\frac{n}{\log(n+1)}\right).
+\]
+\end{theorem}
+
+This theorem is also related to Petruska's question on planar convex sets. To describe the connection, consider the \(3\)-uniform hypergraph on the indices of a planar convex family, whose edges are the intersecting triples. A clique is a set of indices all of whose triples are edges, and, for cliques of size at least three, Helly's theorem makes this equivalent to the corresponding convex sets having a common point. Thus, when \(k\geq3\), the maximum cliques are precisely the sets of indices attained at maximum-depth points. A set of indices \emph{pierces} the maximum cliques if it has nonempty intersection with each of them. In particular, a core member corresponds to a one-element piercing set.
+
+Jobson, K\'ezdy, Lehel, Pervenecki and T\'oth~\cite[Sections 5--6]{petruska} introduced the function \(n^*(\omega,a;d)\), the minimum size of a family of convex sets in \(\R^d\) for which the maximum clique size of the \((d+1)\)-uniform intersection hypergraph is \(\omega\) and no \(a\)-element set of indices pierces its maximum cliques. They asked whether \(n^*(\omega,2;2)\) exceeds \(\omega\) by a positive linear fraction as \(\omega\) grows, and gave the previously known lower bound of order \(\omega+\sqrt{\omega}\). For \(a=1\), their polygon construction gives examples of families without a core member with maximum-depth ratio approaching \(3/4\). The geometric constant-ratio question in general dimension was subsequently discussed by Holmsen, Jung, Keszegh, Simon and Tardos~\cite[Question 1]{hjkst}. Their preprint was withdrawn after the authors noted that its main general hypergraph problem was part of the older Szemer\'edi--Petruska literature; we refer to the first version only for the stated geometric question.
+
+Theorem~\ref{thm:core} implies the following improvement of the large-order geometric estimate.
+\begin{corollary}\label{cor:cliques}
+As \(\omega\to\infty\),
+\[
+ n^*(\omega,2;2)\geq n^*(\omega,1;2)
+ \geq \omega+\Omega\left(\frac{\omega}{\log(\omega+1)}\right).
+\]
+\end{corollary}
+It does not settle whether the logarithmic factor can be omitted.
+
+The proof of Theorem~\ref{thm:core} replaces an abstract hypergraph estimate by a geometric comparison at several scales. The first step is to choose a well-positioned collection of points of maximum depth.
+
+\section{A minimal polygon of maximum-depth representatives}
+
+Throughout the proof of Theorem~\ref{thm:core}, assume there is no core member. A maximum of the depth function exists because its values belong to the finite set \(\{0,\dots,n\}\). If \(k=0\), then \(n=s\) and~\eqref{eq:B} holds. If \(k=n\), every member is a core member. We may therefore assume \(1\leq k<n\).
+
+Let
+\[
+ I(x)=\{j\in[n]:x\in C_j\}.
+\]
+The absence of a core member means that the intersection of all index sets \(I(x)\) with \(|I(x)|=k\) is empty. Choose an inclusion-minimal subcollection \(I_1,\dots,I_m\) with empty intersection. Since \(k\geq1\), we have \(m\geq2\). For each \(i\), minimality gives an index \(j_i\) satisfying
+\begin{equation}\label{eq:private}
+ j_i\notin I_i,\qquad j_i\in I_h\quad (h\ne i).
+\end{equation}
+These indices are distinct, so \(m\leq n\).
+
+Choose a representative \(p_i\) from \(\bigcap_{j\in I_i}C_j\). Its incidence set is precisely \(I_i\), as its depth cannot exceed \(k\). Condition~\eqref{eq:private} shows that \(C_{j_i}\) contains every representative other than \(p_i\), and does not contain \(p_i\). Convexity therefore gives
+\[
+ p_i\notin\conv\{p_h:h\ne i\}.
+\]
+This holds for \emph{every} choice of the representatives. In particular the representatives are distinct, and for \(m\geq3\) they are the vertices of a convex polygon with no three collinear vertices.
+
+Every member misses at least one of these points, and each point misses exactly \(s\) members. Hence
+\begin{equation}\label{eq:incidences}
+ \sum_{j=1}^n|\{i:p_i\notin C_j\}|=ms,\qquad n\leq ms.
+\end{equation}
+If \(m<12\), inequality~\eqref{eq:B} follows immediately. Assume from now on that \(m\geq12\).
+
+We next make the representatives satisfy a stronger geometric property. Starting with any choice of them, shrink each set to the convex hull of those representatives that it contains, taking the empty hull to be empty. Neither the incidences at these points nor the maximum depth \(k\) change. The new family consists of compact sets, and
+\[
+ K_i=\bigcap_{j\in I_i}C_j
+\]
+is nonempty and compact for each \(i\). We use the notation \(C_j\) for the shrunken sets.
+
+Over all choices \(p_i\in K_i\), minimize the perimeter of
+\[
+ P=\conv\{p_1,\dots,p_m\}.
+\]
+A minimum exists by compactness, since the perimeter of a convex hull is continuous in the positions of its vertices. For example, this follows by integrating the support function over unit directions.
+
+\begin{lemma}\label{lem:minimal}
+For a minimizing choice of the representatives,
+\[
+ K_i\cap P=\{p_i\}\qquad (i\in[m]).
+\]
+\end{lemma}
+\begin{proof}
+Suppose \(q\in K_i\cap P\) and \(q\ne p_i\). Replacing \(p_i\) by \(q\) gives another admissible choice of representatives, still in strictly convex position by~\eqref{eq:private}. The new polygon is contained in \(P\) and does not contain the old extreme point \(p_i\). Indeed, this point cannot be a convex combination of other points of \(P\). Thus the containment of the polygons is proper. Their support functions are ordered pointwise and differ strictly in an open interval of directions, by strict separation of \(p_i\) from the new compact polygon. The perimeter formula then gives a strict decrease, a contradiction.
+\end{proof}
+
+Keep these minimizing representatives and shrink the members a second time to the hulls of their subsets of \(\{p_1,\dots,p_m\}\). This does not alter the incidences at the representatives, and it can only decrease each \(K_i\). In particular Lemma~\ref{lem:minimal} remains valid. From now on every member is the convex hull of a subset of the vertices of \(P\). We retain the notation \(C_j,K_i\) for the resulting sets. Equation~\eqref{eq:incidences} also remains valid.
+
+\section{An interior point and the short angular spans}\label{sec:spans}
+
+We use a centerpoint \(c\) of the \(m\) vertices of \(P\), that is, a point such that every closed halfplane containing \(c\) contains at least \(m/3\) vertices. For completeness, intersect the convex hulls of all subsets of more than \(2m/3\) vertices. Every three such subsets have a common vertex, and Helly's theorem gives a point \(c\) in all their hulls. If a closed halfplane containing this point contained fewer than \(m/3\) vertices, the hull of the vertices in its open complement would not contain \(c\), a contradiction.
+
+The centerpoint lies in the interior of \(P\). Otherwise a supporting line through \(c\) gives a halfplane containing at most two vertices, because no three of them are collinear. Moreover, every point sufficiently close to \(c\) has at least \(m/3-2\) vertices in each closed halfplane through it. Indeed, otherwise we could take a sequence of violating halfplanes through points tending to \(c\), pass to a limit of their unit normal vectors, and obtain a closed halfplane through \(c\). All vertices strictly in its interior belong to the approximating halfplanes for large indices, and at most two vertices lie on its boundary. This contradicts the centerpoint property.
+
+Choose a point \(x_0\) in this neighborhood in \(\operatorname{int}P\) that lies on none of the lines determined by two vertices of \(P\). Since \(m\geq12\), each closed halfplane with boundary through \(x_0\) contains at least \(m/6\) vertices.
+
+\begin{definition}
+A member is called \emph{low} if it contains \(x_0\), and \emph{high} otherwise. Write \(H\) for the number of high members.
+\end{definition}
+
+A low member contains \(x_0\) in its interior: the boundary of the convex hull of any subset of the vertices, including degenerate hulls, is contained in the union of the excluded pair lines. A nonempty high member can be strictly separated from \(x_0\) by a line through \(x_0\), so it misses at least \(m/6\) vertices. The same is true of empty members. By~\eqref{eq:incidences},
+\begin{equation}\label{eq:H}
+ H\leq 6s.
+\end{equation}
+
+List the representatives in their boundary cyclic order, which agrees with their angular order viewed from \(x_0\). For each nonempty high member, the rays from \(x_0\) to its vertices lie in an open angular semicircle. The shortest closed angular arc containing the rays has length strictly less than \(\pi\); its first and last vertices will be called the \emph{endpoints} of that member. They are uniquely determined, since the omitted angular arc has length greater than \(\pi\). For a singleton the endpoints coincide, and an empty high member has no endpoints.
+
+\begin{lemma}\label{lem:vertices}
+Every vertex \(p_i\) of \(P\) is an endpoint of a high member that contains it. In particular,
+\[
+ m\leq 2H\leq12s.
+\]
+\end{lemma}
+\begin{proof}
+If a low member contains \(p_i\), it contains the segment \([x_0,p_i]\). Consider instead a high member containing \(p_i\) that is not one of its endpoints, and let \(A,B\) be its endpoints. The ray from \(x_0\) to \(p_i\) lies strictly between the rays to \(A,B\) in their short angular arc. It therefore meets \([A,B]\) at a point strictly between \(x_0\) and \(p_i\); the latter strict inequality follows from extremeness of \(p_i\) in \(P\). The triangle \(\conv\{A,B,p_i\}\) is contained in the high member, so this member contains a nondegenerate radial segment inward from \(p_i\).
+
+If \(p_i\) were not an endpoint of any covering high member, all \(k\) members covering it would contain a common inward radial segment, by finiteness. This contradicts Lemma~\ref{lem:minimal}. Each high member supplies at most two endpoints, proving the bound.
+\end{proof}
+
+\section{A radial counting inequality}\label{sec:radial}
+
+A low member misses at least one vertex by~\eqref{eq:incidences}.
+
+\begin{definition}
+A \emph{gap} of a low member is a maximal nonempty run of vertices that it misses in the cyclic list \(p_1,\dots,p_m\). The length of a gap is its number of vertices. The two included vertices adjacent to the run are its bracketing vertices.
+\end{definition}
+
+For a low member \(C\), the bracketing vertices \(a,b\) of a gap are consecutive vertices of the hull defining \(C\), and the chord \([a,b]\) is an edge of this hull. The angular arc from \(a\) to \(b\) through the gap has length less than \(\pi\); otherwise all included vertices would lie in a closed semicircle viewed from \(x_0\), contradicting that \(x_0\) is interior to \(C\). Hence for each missed vertex \(p_i\) in this gap, the radial intersection of \(C\) is
+\[
+ C\cap[x_0,p_i]=[x_0,q_C(i)],\qquad
+ q_C(i)=[a,b]\cap[x_0,p_i].
+\]
+The inclusion follows from convexity, and the chord separates the missed gap from the interior of \(C\).
+
+For each positive integer \(r\) and every \(i\), let \(L_r(i)\) be the number of low members missing \(p_i\) in a gap of length at most \(r\). For two vertices define their cyclic distance to be the minimum number of steps between them in the two directions around the list.
+
+\begin{lemma}\label{lem:radial}
+For every positive integer \(r\),
+\[
+ \sum_{i=1}^{m}L_r(i)\leq 2H(2r+3).
+\]
+\end{lemma}
+\begin{proof}
+Fix \(i\) with \(L_r(i)>0\). For the low members counted by \(L_r(i)\), choose a point \(q=q_C(i)\) closest to \(x_0\) on the radial segment. At this point all \(L_r(i)\) low members counted are gained, in addition to those previously covering \(p_i\). Indeed, the radial segment of every low member contains \(x_0\), and the chosen point lies no farther from \(x_0\) than any of the other crossing points.
+
+Let \(a,b\) be the bracketing vertices of the chosen gap. The point \(q\) is the intersection of their chord with the ray, and each of \(a,b\) is at most \(r+1\) cyclic steps from \(p_i\) on its respective side.
+
+Consider a high member \(D\) covering \(p_i\) whose endpoints \(A,B\) both have cyclic distance greater than \(r+1\) from \(p_i\). We claim that \(D\) also contains \(q\). In fact, the angular arc from \(A\) to \(B\) specifying \(D\)'s span contains the direction of \(p_i\) and hence both bracketing vertices: there are more than \(r+1\) steps from \(p_i\) to either endpoint within this arc. The chord \([A,B]\) separates \(x_0\) from the vertices of \(P\) lying in that short arc. Thus \([a,b]\), and in particular \(q\), lie on the closed side of the line \(AB\) containing \(p_i\). The ray from \(x_0\) to \(p_i\) meets \([A,B]\) at a point no farther from \(x_0\) than \(q\). Since \(D\) contains the triangle \(\conv\{A,B,p_i\}\), it contains \(q\). Figure~\ref{fig:radial} illustrates this comparison. The argument concerns only the cyclic order and convexity of \(P\), not the sizes of its angles or side lengths.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.47\linewidth]{figure-1.png}
+\caption{A low member has bracketing vertices \(a,b\) around the missed vertex \(p_i\). A covering high member with a larger angular span has endpoints \(A,B\) and contains the shaded triangle \(ABp_i\). On the inward ray, the point \(q\) gaining the low member lies between the chord intersection \(q'\) of the high member and \(p_i\), so the high member is retained. The regular spacing in the schematic is not required in the argument.}
+\label{fig:radial}
+\end{figure}
+
+Consequently every high member lost when moving from \(p_i\) to \(q\) has an endpoint within cyclic distance \(r+1\) of \(p_i\). Let \(E_r(i)\) count \emph{all} high members with such an endpoint, whether or not they initially cover \(p_i\). Since the depth at \(p_i\) equals \(k\), and the depth at \(q\) is at most \(k\), the gains cannot exceed the losses. This proves \(L_r(i)\leq E_r(i)\), also when \(L_r(i)=0\).
+
+Each high member has at most two endpoints, and each endpoint lies within cyclic distance \(r+1\) of at most \(\min(m,2r+3)\) vertices. Summing the inequality over \(i\) gives the result.
+\end{proof}
+
+\section{Dyadic counting and the tolerance bound}\label{sec:tolerance}
+
+We finish the proof of Theorem~\ref{thm:core} by summing Lemma~\ref{lem:radial} over length scales. Every low member \(C\) has a largest gap, of length \(g(C)\geq1\). Group the low members according to
+\[
+ \frac r2<g(C)\leq r,\qquad
+ r=1,2,4,\dots,2^{\lceil\log_2 m\rceil}.
+\]
+For \(r=1\) this includes a member with largest gap of length one. Each member in the group contributes at least \(g(C)>r/2\) to the sum \(\sum_i L_r(i)\). Lemma~\ref{lem:radial} bounds the number of members in that group by
+\[
+ \frac2r\cdot 2H(2r+3)\leq20H.
+\]
+There are \(1+\lceil\log_2 m\rceil\) groups. Including the high members and using~\eqref{eq:H} and Lemma~\ref{lem:vertices}, we obtain
+\begin{align*}
+ n
+ &\leq H\bigl[1+20(1+\lceil\log_2 m\rceil)\bigr]\\
+ &\leq 6s\bigl[1+20(1+\lceil\log_2(12s)\rceil)\bigr].
+\end{align*}
+Together with the cases \(k=0\) and \(m<12\), this proves Theorem~\ref{thm:core}. Its asymptotic assertion follows by \(s\leq n\). Corollary~\ref{cor:cliques} follows from the interpretation of maximum cliques above and the fact that failure of two-element piercing implies failure of one-element piercing. More explicitly, \(n-\omega=\Omega(n/\log(n+1))\) implies \(n-\omega=\Omega(\omega/\log(\omega+1))\) since \(x/\log(x+1)\) increases for positive \(x\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:helly}]
+Suppose that a finite family fails to have a point in common with tolerance \(t\). Choose an inclusion-minimal subfamily \(\mathcal G\) with this property. Let \(n\) be its size, \(k\) its maximum depth and \(s=n-k\). Failure means \(s\geq t+1\). Removal of one member changes maximum depth from \(k\) either to \(k\) or to \(k-1\); hence it changes the deficit from \(s\) either to \(s-1\) or to \(s\). By minimality, removal of any member must leave a family with deficit at most \(t\). It follows that \(s=t+1\) and that maximum depth remains \(k\) after every removal.
+
+For every member of \(\mathcal G\), a maximum-depth point of the family obtained by removing it has depth \(k\) and cannot lie in the removed member, since otherwise the original depth would be at least \(k+1\). Thus \(\mathcal G\) has no core member. Theorem~\ref{thm:core} gives \(|\mathcal G|\leq B(t+1)\). A failure of tolerance \(t\) therefore always has a witness of this size or smaller, as required.
+\end{proof}
+
+For the lower bound, take \(t+1\) copies of each of the three sides of a nondegenerate triangle. Any point belongs to at most two different sides, and each corner attains membership in two full groups of copies. The maximum depth is \(2(t+1)\), and the deficit is \(t+1\). Deleting any one member leaves the other two full groups meeting at their common corner, so the resulting deficit is \(t\). This is the triangle construction used by Jobson et al.~\cite[Section 5.2]{petruska}. One can also choose distinct sets, by taking slightly different sufficiently small closed convex neighborhoods of the three sides. Neighborhoods of all three sides still have empty intersection, while each pair of groups contains its common corner. Hence the same maximum depths and deletion property hold.
+
+We have thus obtained the bounds
+\[
+ 3(t+1)\leq h_2(t)\leq O((t+1)\log(t+2)).
+\]
+The logarithm in the upper bound comes from grouping the missing runs in Lemma~\ref{lem:radial} by length. Whether one can count their gains against the high-member endpoints without this loss is open. A stronger estimate of the form \(n=O(s)\) when no core member exists would simultaneously yield a linear upper bound for tolerant planar Helly numbers and a positive linear deficit in Corollary~\ref{cor:cliques}. The present proof uses the cyclic order of the vertices in an essential way and gives no corresponding bound in higher dimensions.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bai}
+X. Bai,
+\href{https://www.alphaxiv.org/abs/2612.proof-of-the-szemeredi-petruska-conjecture}{A proof of the Szemer\'edi--Petruska conjecture},
+AI Track preprint, alphaXiv, 22 December 2026.
+
+\bibitem{eckhoff}
+J. Eckhoff,
+Problems in discrete geometry,
+in \emph{Convexity and Discrete Geometry Including Graph Theory}, 2016, 269--273.
+
+\bibitem{hjkst}
+A. Holmsen, A. Jung, B. Keszegh, D. G. Simon and G. Tardos,
+\href{https://arxiv.org/abs/2604.21588v1}{Piercing all maximum cliques in hypergraphs},
+arXiv:2604.21588v1, April 2026 (subsequently withdrawn).
+
+\bibitem{eckproblem}
+A. S. Jobson, A. E. K\'ezdy and J. Lehel,
+\href{https://doi.org/10.37236/9978}{Eckhoff's problem on convex sets in the plane},
+Electronic Journal of Combinatorics \textbf{28} (2021), P3.43.
+
+\bibitem{petruska}
+A. S. Jobson, A. E. K\'ezdy, J. Lehel, T. J. Pervenecki and G. T\'oth,
+\href{https://arxiv.org/abs/1912.08080}{Petruska's question on planar convex sets},
+Discrete Mathematics (2020).
+
+\bibitem{kl}
+A. E. K\'ezdy and J. Lehel,
+\href{https://doi.org/10.1016/j.disc.2023.113469}{An asymptotic resolution of a conjecture of Szemer\'edi and Petruska},
+Discrete Mathematics \textbf{346} (2023), 113469.
+
+\bibitem{kimlew}
+M. Kim and A. Lew,
+\href{https://doi.org/10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006.
+
+\bibitem{mo}
+L. Montejano and D. Oliveros,
+\href{https://doi.org/10.1007/s00454-010-9296-6}{Tolerance in Helly-type theorems},
+Discrete \& Computational Geometry \textbf{45} (2011), 348--357.
+
+\bibitem{sp}
+E. Szemer\'edi and G. Petruska,
+On a combinatorial problem I,
+Studia Scientiarum Mathematicarum Hungarica \textbf{7} (1972), 363--374.
+\end{thebibliography}
+\end{document}
