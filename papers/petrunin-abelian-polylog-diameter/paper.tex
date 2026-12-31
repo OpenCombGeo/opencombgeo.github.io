@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\hypersetup{pdftitle={An effective polylogarithmic diameter bound for abelian Cayley graphs with short relations},pdfauthor={Alexander Tolmachev}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\numberwithin{equation}{section}
+\title{An effective polylogarithmic diameter bound for abelian Cayley graphs with short relations}
+\author{Alexander Tolmachev}
+\date{December 31, 2026}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $G$ be a finite abelian group of order $N$, let $S$ be a symmetric generating set, and suppose that filling all simple closed loops of length at most $k$ in its Cayley graph kills the first real homology. We prove that the diameter of the Cayley graph is at most $(k/2)\lfloor\log_2N\rfloor^{3/2}$, independently of the size of the generating set. The proof uses a maximal dissociated set of generators to obtain integer coordinates of logarithmic dimension. The short relations have full real rank in these coordinates, which permits a randomized rounding argument. This establishes the abelian specialization of Petrunin's polylogarithmic diameter conjecture, as formulated by Zamora, although the proposed sharper logarithmic bound remains open. As consequences, we give an effective diameter bound for quotients of compact geodesic spaces by finite abelian groups and a polylogarithmic bound for finite nilpotent groups of fixed class under the same short-loop hypothesis.
+\end{abstract}
+\noindent\textbf{Keywords.} Cayley graphs; graph diameter; universal covers; abelian groups; bounded relators; dissociated sets.
+
+\section{Introduction}
+
+How much can the diameter of a compact Riemannian manifold increase when we pass to its universal cover, assuming that the universal cover is compact? In 2009, Petrunin~\cite{PetruninMO} asked for a bound in terms of the order of the fundamental group. An elementary estimate is linear in that order. The question is whether the topological restriction leads to a much smaller bound.
+
+Zamora~\cite[Theorem~2]{Zamora} proved that if $X$ is a compact geodesic space with vanishing first Betti number and $G$ is a finite group of isometries, then
+\[
+ \frac{\diam X}{\diam(X/G)}\leq 4\sqrt{|G|}.
+\]
+An asymptotic improvement, recorded in~\cite[Theorem~3]{Zamora} as a consequence of the work of Benjamini, Finucane, and Tessera~\cite{BFT}, gives a subpower bound as $|G|\to\infty$, but is non-effective. The problem also has a combinatorial formulation, concerning the diameter of a Cayley graph whose group admits a presentation with short relations.
+
+\begin{definition}\label{def:cayley}
+For a finite group $G$ and a symmetric generating set $S$, the \emph{Cayley graph} $\Cay(G,S)$ is the undirected graph with vertex set $G$ and edges $\{g,gs\}$ for $g\in G$ and $s\in S\setminus\{1\}$. Every edge has length one, and we equip the vertices with the shortest-path metric.
+\end{definition}
+
+The identity can be removed from a generating set without changing the graph metric. We use the usual simple undirected graph convention; if an identity loop is retained and filled, it has no effect on the first homology of the complex considered below.
+
+\begin{definition}\label{def:complex}
+For a graph $\Gamma$ and an integer $k\geq3$, let $P_k(\Gamma)$ be the two-dimensional complex obtained by attaching a two-cell along each simple closed graph loop of length at most $k$.
+\end{definition}
+
+This is the notation of Zamora~\cite[Section~1.1]{Zamora}. In particular, $P_k(\Cay(G,S))$ is simply connected if and only if $G$ has a presentation on $S$ with relations of word length at most $k$~\cite[Remark~7]{Zamora}. The following conjecture is due to Petrunin and is stated as Conjecture~15 in that paper.
+
+\medskip
+\noindent\textbf{Petrunin's conjecture.}
+There is a constant $C>0$ such that, if $G$ is finite and $S$ is a generating set for which $P_3(\Cay(G,S))$ is simply connected, then
+\[
+ \diam\Cay(G,S)=O((\log|G|)^C).
+\]
+\medskip
+
+The estimate of Zamora~\cite[Theorem~9]{Zamora} for abelian groups under the weaker assumption $H_1(P_k(\Cay(G,S));\R)=0$ is
+\begin{equation}\label{eq:old}
+ \diam\Cay(G,S)\leq
+ \frac{|S|+1-\cos(2\pi/k)}{2(1-\cos(2\pi/k))}
+ \log |G|+1 .
+\end{equation}
+It gives a logarithmic bound if the number of generators is bounded independently of the group, but does not give a uniform polylogarithmic estimate when that number is large. In the original discussion, Kuperberg suggested using an integer matrix of relations to obtain a logarithmic bound for abelian groups, while leaving its proof open~\cite[comment of December 26, 2009]{PetruninMO}. The possibility of the exponent $C=1$ in the abelian case is also stated in~\cite[Section~2.1]{Zamora}.
+
+We prove an upper bound independent of the number of generators. The new ingredient is to compress the short-relation coordinates using the standard ternary span of a maximal dissociated subset~\cite{LY}. We use only real spanning of the lifted short relations, not generation of their full integer lattice. This allows a rounding argument that also applies to the abelianizations of nonabelian groups. Combined with the known transfer through the lower central series, it gives a polylogarithmic bound for every fixed nilpotence class.
+
+\section{Main result}
+
+For a group $G$, write $G_{\mathrm{ab}}=G/[G,G]$ for its abelianization, and, for $S\subset G$, write $\bar S$ for the image of $S$ in $G_{\mathrm{ab}}$. Our main result is the following estimate.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite group, $S$ a symmetric generating set, and $k\geq3$ an integer. Suppose that
+\[
+ H_1(P_k(\Cay(G,S));\R)=0.
+\]
+Then
+\begin{equation}\label{eq:main}
+ \diam\Cay(G_{\mathrm{ab}},\bar S)
+ \leq \frac{k}{2}
+        \left\lfloor\log_2|G_{\mathrm{ab}}|\right\rfloor^{3/2}.
+\end{equation}
+In particular, for an abelian group $G$,
+\begin{equation}\label{eq:abelian}
+ \diam\Cay(G,S)
+ \leq \frac{k}{2}\left\lfloor\log_2|G|\right\rfloor^{3/2}.
+\end{equation}
+\end{theorem}
+
+Thus \eqref{eq:abelian} proves the abelian specialization of Petrunin's conjecture with exponent $3/2$, and even for the weaker hypothesis of vanishing first real homology and arbitrary bounded relation length. It does not settle the conjectured logarithmic bound. Example~17 of Zamora~\cite{Zamora}, based on Petrunin's binary generators for a cyclic group of order $2^n$, shows that an exponent smaller than one is impossible in general.
+
+Combining Theorem~\ref{thm:main} with the geometric reduction of~\cite[Propositions~4 and 5]{Zamora}, we will obtain
+\begin{equation}\label{eq:geometricintro}
+ \frac{\diam X}{\diam(X/G)}
+ \leq 2+3\left\lfloor\log_2|G|\right\rfloor^{3/2}
+\end{equation}
+for compact geodesic spaces $X$ with vanishing first real homology and finite abelian isometry groups $G$. No dimension, curvature or injectivity-radius hypothesis is needed. The same estimate applies to the ratio of the diameters of a closed Riemannian manifold with finite abelian fundamental group and its universal cover.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $A=G_{\mathrm{ab}}$, written additively, and let $\bar s$ denote the image in $A$ of $s\in G$. We first choose a smaller set of coordinates for the abelian group.
+
+\begin{definition}\label{def:dissociated}
+A finite subset $\{d_1,\ldots,d_d\}$ of an abelian group is \emph{dissociated} if the equality
+\[
+ \sum_{j=1}^d \varepsilon_j d_j=0,\qquad
+ \varepsilon_j\in\{-1,0,1\},
+\]
+implies $\varepsilon_j=0$ for every $j$.
+\end{definition}
+
+\begin{lemma}\label{lem:coordinates}
+Let $D=\{d_1,\ldots,d_d\}$ be an inclusion-maximal dissociated subset of a generating set $\bar S$ of a finite abelian group $A$. Then
+\[
+ d\leq\lfloor\log_2|A|\rfloor,
+\]
+and every element of $\bar S$ is the image of a vector in $\{-1,0,1\}^d$ under the map
+\[
+ \pi:\Z^d\longrightarrow A,\qquad
+ \pi(v)=\sum_{j=1}^d v_jd_j.
+\]
+In particular, $\pi$ is surjective.
+\end{lemma}
+
+\begin{proof}
+The $2^d$ subset sums of a dissociated set are distinct, which gives the cardinality bound. For $s'\in\bar S\setminus D$ the set $D\cup\{s'\}$ is not dissociated. Therefore there is a nontrivial relation on this set with coefficients in $\{-1,0,1\}$. The coefficient of $s'$ must be nonzero, since $D$ is dissociated. Solving this relation for $s'$ gives its lift to $\{-1,0,1\}^d$. For $d_j$ use the $j$th standard basis vector. These lifts show that $D$ generates $A$.
+\end{proof}
+
+Choose a maximal dissociated set in $\bar S$ as in Lemma~\ref{lem:coordinates}. If $d=0$, then $A$ is trivial, so the claimed diameter bound is zero. Assume from now on that $d\geq1$. For every $s\in S$ choose an integer lift $a(s)\in\{-1,0,1\}^d$ of $\bar s$ according to Lemma~\ref{lem:coordinates}. Choose the same lift for all generators with the same image in $A$, choose the standard basis vectors for the selected elements $d_j$, and choose $a(s)=0$ when $\bar s=0$.
+
+\subsection{The real rank of the lifted relations}
+
+Put $L=\ker\pi$. Consider the following finite set of vectors:
+\begin{equation}\label{eq:relations}
+ \mathcal R=
+ \left\{a(s_1)+\cdots+a(s_l):
+       1\leq l\leq k,\quad
+       s_1,\ldots,s_l\in S,\quad s_1\cdots s_l=1
+ \right\}.
+\end{equation}
+Every vector in $\mathcal R$ is in $L$, and all of its coordinates have absolute value at most $k$. Notice that the relations in \eqref{eq:relations} are taken in the original group $G$, not in its abelianization. Our topological hypothesis concerns the original Cayley graph.
+
+\begin{lemma}\label{lem:rank}
+Under the hypothesis of Theorem~\ref{thm:main}, the real linear span of $\mathcal R$ is $\R^d$.
+\end{lemma}
+
+\begin{proof}
+Suppose that a real linear functional $\ell$ on $\R^d$ annihilates $\mathcal R$. Define $f(s)=\ell(a(s))$ for every $s\in S$.
+
+Since $S$ is symmetric, every generator $s$ gives a relation $ss^{-1}=1$ of length two. Therefore
+\[
+ f(s^{-1})=-f(s).
+\]
+In particular, $f(s)=0$ for self-inverse generators. Assign to an oriented Cayley edge from $g$ to $gs$ the value $f(s)$. Every edge of the ordinary undirected graph has a uniquely determined generator in each orientation, and these two values have opposite signs. Thus the assignment defines a real cellular one-cochain.
+
+The sum of its values along each attaching loop of $P_k(\Cay(G,S))$ is zero, because that loop has length at most $k$ and its labels form a relation of the form used in \eqref{eq:relations}. Hence the one-cochain is a cocycle. Its cohomology class vanishes, by the assumption of zero first real homology and the degree-one universal coefficient theorem over a field. In other words, there is a real function $F$ on the vertices of the Cayley graph such that
+\[
+ F(gs)-F(g)=f(s)\qquad(g\in G,\ s\in S).
+\]
+Summing over all $g\in G$ and using that right translation by $s$ is a permutation of the finite group, we find $|G|f(s)=0$. Thus $f(s)=0$ for all $s\in S$.
+
+For each selected element $d_j$ there is some $s\in S$ with $\bar s=d_j$, and we chose $a(s)$ to be the $j$th standard basis vector. Consequently $\ell$ vanishes on the standard basis, and $\ell=0$. This proves that the annihilator of $\mathcal R$ is zero.
+\end{proof}
+
+Lemma~\ref{lem:rank} requires only real full rank of the short relations. In particular, it does not assert that they generate $L$ as an integer lattice. Nor do we need to assert that the first real homology vanishes after passing to the Cayley graph of the abelianization.
+
+\subsection{Rounding in the compressed coordinates}
+
+Select linearly independent vectors $b_1,\ldots,b_d\in\mathcal R$, so that they form a real basis of $\R^d$. Let $h$ be any element of $A$ and choose an integer vector $v\in\Z^d$ such that $\pi(v)=h$. By the real basis property we can write
+\[
+ v=\sum_{i=1}^{d} t_i b_i,\qquad t_i\in\R.
+\]
+We are free to subtract arbitrary integer multiples of the $b_i$ from $v$ without changing its image under $\pi$. We choose these multiples by independent randomized rounding.
+
+For each $i$, let $U_i$ be a random integer taking the two values $\lfloor t_i\rfloor$ and $\lceil t_i\rceil$ with probabilities chosen so that $\E U_i=t_i$. If $t_i$ is an integer, take $U_i=t_i$ deterministically. Choose all the $U_i$ independently. They satisfy
+\[
+ \Var(U_i)=(t_i-\lfloor t_i\rfloor)
+             (1-t_i+\lfloor t_i\rfloor)\leq\tfrac14.
+\]
+The rounded residual
+\begin{equation}\label{eq:residual}
+ Y=v-\sum_{i=1}^d U_i b_i
+\end{equation}
+is an integer vector, and $\pi(Y)=h$ for every outcome (Figure~\ref{fig:rounding}).
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.73\textwidth]{figure-1.pdf}
+ \caption{Schematic rounding in two coordinates. The four corners correspond to possible independent rounding outcomes of the two relation coefficients; subtracting any of the corners from $v$ leaves its image under $\pi$ unchanged.}
+ \label{fig:rounding}
+\end{figure}
+
+Each coordinate of $Y$ has expectation zero. By independence and the coordinate bounds on the lifted relations,
+\begin{equation}\label{eq:variance}
+ \Var(Y_j)=\sum_{i=1}^d (b_i)_j^2\Var(U_i)
+          \leq \frac{dk^2}{4}\qquad(1\leq j\leq d).
+\end{equation}
+Cauchy--Schwarz now gives
+\[
+ \E\|Y\|_1
+ =\sum_{j=1}^d \E|Y_j|
+ \leq \sum_{j=1}^d \sqrt{\Var(Y_j)}
+ \leq \frac{k}{2}d^{3/2}.
+\]
+Some outcome is therefore an integer vector with $\pi(Y)=h$ and $\|Y\|_1\leq(k/2)d^{3/2}$.
+
+Since $D\subset\bar S$ and $\bar S$ is symmetric, the equality $h=\sum_j Y_jd_j$ supplies a word of length at most $\|Y\|_1$ in the generators $\bar S$. We have shown that every $h\in A$ is at distance at most $(k/2)d^{3/2}$ from zero. By translation invariance and Lemma~\ref{lem:coordinates},
+\[
+ \diam\Cay(A,\bar S)
+ \leq \frac{k}{2}d^{3/2}
+ \leq \frac{k}{2}\lfloor\log_2|A|\rfloor^{3/2}.
+\]
+This completes the proof of Theorem~\ref{thm:main}.
+\hfill$\square$
+
+The use of independent rounding is important for the uniform exponent in this argument. Deterministic rounding to the nearest integer, followed by the triangle inequality for coordinates, gives the weaker estimate $kd^2/2$. Taking the first absolute moments by way of the centered second moments in \eqref{eq:variance} replaces the quadratic factor by $d^{3/2}$.
+
+\section{Finite nilpotent groups of fixed class}\label{sec:nilpotent}
+
+The diameter of a finite nilpotent group's Cayley graph can often be controlled through its abelianization. El-Baz and Pagano~\cite[Section~2.2]{EP} used this principle to study random Cayley graph diameters, based on the multilinearity of the commutator maps on the lower central quotients. Hermon and Olesker-Taylor~\cite[Section~5.1]{HOT} obtained related quantitative bounds. Their estimates involve the number of generators and the nilpotence class; they can be stronger when the number of generators is bounded.
+
+For our purposes it suffices to give a direct version of this established lifting argument whose bound does not involve the number of generators. The new input for the following consequence is the abelianization estimate of Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:nilpotent}
+Let $G$ be a finite nilpotent group of class at most $c$, let $S$ be a symmetric generating set, and suppose that
+\[
+ H_1(P_k(\Cay(G,S));\R)=0
+\]
+for an integer $k\geq3$. Write $A=G_{\mathrm{ab}}$ and put
+\[
+ B=\diam\Cay(A,\bar S).
+\]
+If $c\geq2$, then
+\begin{equation}\label{eq:nilpotent}
+ \diam\Cay(G,S)
+ \leq B+2^{c-1}(B+2)\log_2|G|.
+\end{equation}
+In particular, for each fixed class $c$ the diameter is $O_c(k(\log|G|)^{5/2})$, independently of the number of generators. For class one, the stronger estimate \eqref{eq:abelian} applies.
+\end{corollary}
+
+\begin{proof}
+Define the lower central series by $\gamma_1=G$ and $\gamma_{i+1}=[\gamma_i,G]$. Thus $\gamma_{c+1}=\{1\}$. For commutators we use $[u,v]=u^{-1}v^{-1}uv$ and left-normed iteration
+\[
+ [s_1,\ldots,s_i]=[[s_1,\ldots,s_{i-1}],s_i].
+\]
+The usual graded commutator facts~\cite[Section~2.2]{EP} are as follows. Each $\gamma_i/\gamma_{i+1}$ is abelian and is generated by the images of the left-normed commutators of weight $i$ with entries in $S$. The image of such a commutator modulo $\gamma_{i+1}$ is multilinear in the images of all its entries in $G/\gamma_2$.
+
+Indeed, the lower central series satisfies $[\gamma_a,\gamma_b]\subseteq\gamma_{a+b}$. The identities
+\[
+ [uv,w]=[u,w]^v[v,w],\qquad
+ [u,vw]=[u,w][u,v]^w ,
+\]
+where $z^v=v^{-1}zv$, give multiplicativity in either argument modulo the next lower central term. The conjugation errors lie in that next term. Changing an input by an element of $\gamma_2$ also contributes only a term of weight at least $i+1$ to a commutator of weight $i$. Iteration gives the stated multilinearity, and the generation assertion follows by induction from $\gamma_i=[\gamma_{i-1},G]$.
+
+For each $2\leq i\leq c$ select a generating subset of these commutators for $\gamma_i/\gamma_{i+1}$ of cardinality at most
+\[
+ q_i=\left\lfloor\log_2|\gamma_i/\gamma_{i+1}|\right\rfloor .
+\]
+This can be done by successively adjoining a commutator outside the subgroup already generated. Every such step increases the order of that subgroup by a factor of at least two.
+
+Since the quotient is abelian, every element of $\gamma_i/\gamma_{i+1}$ is a product of integer powers of the selected commutators. To represent the $a$th power of $[s_1,\ldots,s_i]$ in this quotient, we may use the commutator $[s_1^a,s_2,\ldots,s_i]$ by multilinearity. Choose a word $w$ in $S$ of length at most $B$ whose image in $A$ equals the image of $s_1^a$. Then
+\[
+ [w,s_2,\ldots,s_i]\equiv
+ [s_1,\ldots,s_i]^a\pmod{\gamma_{i+1}}.
+\]
+The length of the displayed word is at most
+\[
+ L_i=2^{i-1}B+2^i-2.
+\]
+Indeed, starting with the word $w$ of length at most $B$, taking a commutator with one further generator at most doubles the preceding word length and adds two.
+
+It follows that any element of $\gamma_i/\gamma_{i+1}$ is represented by a word belonging to $\gamma_i$ of length at most $q_iL_i$. Given an element of $G$, first choose a word of length at most $B$ representing its image modulo $\gamma_2$. Then correct the residual in $\gamma_2/\gamma_3$, followed by the residual in $\gamma_3/\gamma_4$, and continue to the trivial final term. The total length is at most
+\[
+ B+\sum_{i=2}^{c}q_i L_i .
+\]
+Since $\prod_{i=1}^{c}|\gamma_i/\gamma_{i+1}|=|G|$, we have $\sum_{i=2}^{c}q_i\leq\log_2|G|$. Also $L_i\leq 2^{c-1}(B+2)$ for $i\leq c$. This proves \eqref{eq:nilpotent}. The polylogarithmic consequence follows by substituting \eqref{eq:main}.
+\end{proof}
+
+The dependence on the class in \eqref{eq:nilpotent} is exponential, so this does not establish a uniform polylogarithmic bound for nilpotent groups of unbounded class. For each fixed class it establishes the corresponding specialization of Petrunin's conjecture. The upper bound for the original group is a consequence of the new abelianization estimate and the established lower-central-series method; it is not a separate conjecture about this transfer.
+
+\section{Geometric consequences}\label{sec:geometry}
+
+We now return to Petrunin's original diameter question. Equip the quotient $X/G$ of a metric space by a finite group of isometries with the distance
+\[
+ d_{X/G}([x],[y])=\min_{g\in G}d_X(x,gy).
+\]
+In this setting the minimum is attained.
+
+\begin{corollary}\label{cor:geometry}
+Let $X$ be a compact geodesic space with $H_1(X;\R)=0$, and let $G$ be a finite abelian subgroup of its isometry group. If $\diam(X/G)>0$, then
+\begin{equation}\label{eq:quotient}
+ \frac{\diam X}{\diam(X/G)}
+ \leq 2+3\left\lfloor\log_2|G|\right\rfloor^{3/2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Put $R=\diam(X/G)$, choose $p\in X$, and fix $r>2R$. Use the generating set
+\[
+ S_r=\{g\in G:d_X(p,gp)\leq r\}.
+\]
+By the \v{S}varc--Milnor reduction in~\cite[Proposition~4]{Zamora}, the set $S_r$ is symmetric and generates $G$. In addition, the graph metric $d_\Gamma$ of $\Gamma=\Cay(G,S_r)$ satisfies
+\[
+ d_X(gp,hp)\leq r\,d_\Gamma(g,h)\qquad(g,h\in G).
+\]
+Proposition~5 of~\cite{Zamora}, under the same hypotheses, states that the fundamental group of $P_3(\Gamma)$ is a quotient of the fundamental group of $X$. Taking real first homology shows that $H_1(P_3(\Gamma);\R)=0$. This is precisely the geometric-to-combinatorial reduction used in the proof of Zamora's Theorem~2 and also in the abelian setting of his Corollary~11.
+
+For each $x\in X$, the definition of the quotient metric gives an element $g\in G$ with $d_X(x,gp)\leq R$. Thus the orbit $Gp$ is $R$-dense in $X$. For any $x,y\in X$, choose such elements $g,h$ respectively. Then
+\[
+ d_X(x,y)\leq 2R+d_X(gp,hp)
+           \leq 2R+r\diam\Gamma.
+\]
+Theorem~\ref{thm:main} applied with $k=3$ gives
+\[
+ \diam X\leq 2R+\frac{3r}{2}
+             \left\lfloor\log_2|G|\right\rfloor^{3/2}.
+\]
+The bound holds for every $r>2R$. Letting $r$ decrease to $2R$ and dividing by $R$ proves \eqref{eq:quotient}.
+\end{proof}
+
+If $\diam(X/G)=0$ and $X$ is nonempty, then $X$ is a single orbit of the finite group, and hence finite. A nonempty finite geodesic space is a singleton, so only the positive-diameter case is relevant to the ratio.
+
+\begin{corollary}\label{cor:universal}
+Let $M$ be a closed connected Riemannian manifold with finite abelian fundamental group of order $N$. Its universal cover $\widetilde M$, equipped with the lifted metric, satisfies
+\[
+ \diam\widetilde M
+ \leq
+ \left(2+3\lfloor\log_2N\rfloor^{3/2}\right)\diam M.
+\]
+\end{corollary}
+
+\begin{proof}
+The universal cover is compact, and the deck transformation group acts isometrically on it with quotient $M$. The cover is simply connected and therefore has zero first real homology. Apply Corollary~\ref{cor:geometry}.
+\end{proof}
+
+The new effective estimate relies neither on an a priori bound for the size of the short-displacement generating set nor on a lower bound for curvature or injectivity radius. It gives the abelian case of the original polylogarithmic problem, while leaving open the sharp logarithmic order suggested by the known lower examples. For general finite groups the abelianization estimate alone does not control the whole group; in particular, it gives no resolution of Petrunin's full conjecture.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{BFT}
+I.~Benjamini, H.~K. Finucane, and R.~Tessera,
+\emph{On the scaling limit of finite vertex transitive graphs with large diameter},
+Combinatorica \textbf{37} (2017), 333--374.
+\href{https://doi.org/10.1007/s00493-015-2975-4}{DOI: 10.1007/s00493-015-2975-4}.
+
+\bibitem{EP}
+D.~El-Baz and C.~Pagano,
+\emph{Diameters of random Cayley graphs of finite nilpotent groups},
+J. Group Theory \textbf{24} (2021), 1043--1053.
+\href{https://doi.org/10.1515/jgth-2020-0066}{DOI: 10.1515/jgth-2020-0066}.
+
+\bibitem{HOT}
+J.~Hermon and S.~Olesker-Taylor,
+\emph{Geometry of random Cayley graphs of Abelian groups},
+Ann. Appl. Probab. \textbf{33} (2023), 3520--3562.
+\href{https://doi.org/10.1214/22-AAP1899}{DOI: 10.1214/22-AAP1899}.
+
+\bibitem{LY}
+V.~F. Lev and R.~Yuster,
+\emph{On the size of dissociated bases},
+Electron. J. Combin. \textbf{18} (2011), no.~1, Paper P117.
+\href{https://doi.org/10.37236/604}{DOI: 10.37236/604}.
+
+\bibitem{PetruninMO}
+A.~Petrunin,
+\emph{Diameter of universal cover},
+MathOverflow, question 8534, December 18, 2009.
+Discussion includes G.~Kuperberg's comment of December 26, 2009.
+\href{https://mathoverflow.net/questions/8534/diameter-of-universal-cover}{MathOverflow: 8534}.
+
+\bibitem{Zamora}
+S.~Zamora,
+\emph{Fundamental groups and group presentations with bounded relator lengths},
+Geom. Dedicata \textbf{218} (2024), article 80.
+\href{https://doi.org/10.1007/s10711-024-00915-1}{DOI: 10.1007/s10711-024-00915-1};
+\href{https://arxiv.org/abs/1807.08827}{arXiv:1807.08827v4}.
+
+\end{thebibliography}
+\end{document}

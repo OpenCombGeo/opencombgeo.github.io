@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2026-12-31"><title>Exact regular simplex counts in even dimensions</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/regular-simplices-even-exact-optimizer/">Result overview</a><a href="../../preprints/regular-simplices-even-exact-optimizer.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Exact regular simplex counts in even dimensions</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">31 December 2026</p><div class="abstract"><p class="abstract-title">Abstract</p><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\ge k\ge4</annotation></semantics></math>
+be fixed integers. Clemen, Dumitrescu and Liu reduced the maximum number
+of regular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(k-1)</annotation></semantics></math>-simplices
+among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+points in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mrow><mn>2</mn><mi>r</mi></mrow></msup><annotation encoding="application/x-tex">\mathbb R^{2r}</annotation></semantics></math>
+to an integer optimization problem for sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+but left its maximizer unspecified. We solve this optimization for all
+such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+The unique unordered optimal allocation of the points to the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+orthogonal circles is obtained by balancing blocks of size four when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r&lt;2k-3</annotation></semantics></math>,
+and blocks of size two when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r\ge2k-3</annotation></semantics></math>,
+with at most one incomplete block. Thus the simplex count is an explicit
+eventual quasipolynomial. The transition threshold
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=2k-3</annotation></semantics></math>
+is detected by the coefficient of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k-2</annotation></semantics></math>,
+and the next coefficient resolves equality.</p>
+</div></header><div class="article-reader-body reading-body"><p><strong>Keywords:</strong> regular simplex, Lenz construction,
+extremal geometry, integer optimization, quasipolynomial.</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>A regular simplex on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+vertices is a set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+distinct points with all mutual distances equal. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mi>d</mi><mi>k</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_d^k(n)</annotation></semantics></math>
+for the maximum number of such unordered sets among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+points in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>,
+where the common side length may differ between simplices. Counting
+regular simplices generalizes several classical questions of Erdős and
+Purdy about repeated distances and triangles; see [<a href="#ref-erdospurdy">1</a>; <a href="#ref-cdl">2</a>] for
+background.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn><mi>k</mi><mo>≥</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">d\ge2k\ge6</annotation></semantics></math>,
+Clemen, Dumitrescu and Liu [<a href="#ref-cdl">2, Theorem 2</a>]
+recently determined the leading term of this extremal function. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>d</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">r=\lfloor d/2\rfloor</annotation></semantics></math>,
+it is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mi>d</mi><mi>k</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">S_d^k(n)=\binom rk(n/r)^k+o(n^k).</annotation></semantics></math>
+In even dimensions they obtained an exact formula for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math>
+and reduced the exact problem for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k\ge4</annotation></semantics></math>
+to optimizing the numbers of points on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+orthogonal circles with a common center and radius [<a href="#ref-cdl">2, Theorems 3 and 5</a>]. Theorem 5 and the sentence
+immediately following it explicitly leave the exact maximizing
+allocation unspecified. This remains the formulation in the latest
+October 23, 2026 version of their paper. In September 2026, Clemen and
+Liu [<a href="#ref-cl">3</a>] also described the even-dimensional exact
+count for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k\ge4</annotation></semantics></math>
+as conditional on this optimization, and determined the order of the
+second term for odd dimensions instead.</p>
+<p>We identify the exact allocation in all the parameters covered by
+Theorem 5 of [<a href="#ref-cdl">2</a>]. The result exhibits a
+transition between two distinct residue patterns. The usual allocation
+into parts differing by at most one need not be optimal.</p>
+<p>For a nonnegative integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>x</mi></msub><mo>=</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>∤</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi><mi>z</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>δ</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>z</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\delta_x=\mathbf 1_{\{4\nmid x\}},\qquad
+ P_x(z)=1+xz+(x-\delta_x)z^2.</annotation></semantics></math> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>z</mi><mi>j</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">[z^j]P(z)</annotation></semantics></math>
+denote the coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mi>j</mi></msup><annotation encoding="application/x-tex">z^j</annotation></semantics></math>
+in a polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.</p>
+<span id="main-theorem-anchor"></span><div id="thm:main" class="theorem">
+<p><strong>Theorem 1</strong>. <em>Fix integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\ge k\ge4</annotation></semantics></math>.
+Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left"><mn>4</mn><mo>,</mo></mtd><mtd columnalign="left"><mi>r</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mn>2</mn><mo>,</mo></mtd><mtd columnalign="left"><mi>r</mi><mo>≥</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">h=
+ \begin{cases}
+ 4,&amp;r&lt;2k-3,\\
+ 2,&amp;r\ge2k-3.
+ \end{cases}</annotation></semantics></math> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>h</mi><mi>r</mi><mi>a</mi><mo>+</mo><mi>h</mi><mi>t</mi><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">n=hra+ht+u</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\ge0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">0\le t&lt;r</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>u</mi><mo>&lt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">0\le u&lt;h</annotation></semantics></math>
+are integers. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b_1,\ldots,b_r)</annotation></semantics></math>
+be the multiset consisting of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(a+1)</annotation></semantics></math>,
+one entry
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>a</mi><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">ha+u</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u&gt;0</annotation></semantics></math>,
+and all remaining entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">ha</annotation></semantics></math>.
+Then, for sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mrow><mn>2</mn><mi>r</mi></mrow><mi>k</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>z</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><msub><mi>P</mi><msub><mi>b</mi><mi>i</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">S_{2r}^k(n)=[z^k]\prod_{i=1}^r P_{b_i}(z).</annotation></semantics></math>
+Moreover, this is the unique unordered maximizing allocation in the
+optimization problem of [<a href="#ref-cdl">2, Theorem 5</a>].</em></p>
+</div>
+<p>The result replaces the full integer optimization by a coefficient of
+a product with at most three distinct factors. For each fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">r,k</annotation></semantics></math>,
+it is a polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+for each residue class modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">4r</annotation></semantics></math>,
+once
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is sufficiently large. Figure <a href="#fig:phase" data-reference-type="ref" data-reference="fig:phase">1</a> illustrates
+the boundary between the two allocations.</p>
+<p>For instance, take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>k</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r=k=4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>16</mn><mi>a</mi><mo>+</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">n=16a+7</annotation></semantics></math>.
+The optimal sizes are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>a</mi><mo>,</mo><mn>4</mn><mi>a</mi><mo>,</mo><mn>4</mn><mi>a</mi><mo>+</mo><mn>3</mn><mo>,</mo><mn>4</mn><mi>a</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4a,4a,4a+3,4a+4</annotation></semantics></math>.
+In contrast, when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>5</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r=5,k=4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10</mn><mi>a</mi><mo>+</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">n=10a+7</annotation></semantics></math>,
+the optimal sizes are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>,</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mo>,</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mo>,</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2a,2a+1,2a+2,2a+2,2a+2</annotation></semantics></math>.
+The latter case lies exactly at the transition.</p>
+<figure id="fig:phase">
+<img src="figure-1.png" alt="Phase diagram for fixed simplex size k and number of circles r, with the block-size-four region below r=2k−3 and the block-size-two region on and above the boundary.">
+<figcaption>Figure 1. The two optimal allocation regimes for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\ge k\ge4</annotation></semantics></math>.
+Filled circles on the boundary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=2k-3</annotation></semantics></math>
+belong to the size-two regime.</figcaption>
+</figure>
+<p>The new argument is arithmetic rather than a new geometric stability
+theorem. We first recall why the problem reduces to a product of the
+polynomials
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>x</mi></msub><annotation encoding="application/x-tex">P_x</annotation></semantics></math>,
+using the stability theorem of Clemen, Dumitrescu and Liu. A transfer of
+four points bounds the spread of optimal part sizes. The two highest
+distribution-dependent coefficients then determine the maximizing
+multiset, including the boundary case.</p>
+<h2 id="the-geometric-reduction">2. The geometric reduction</h2>
+<p>Theorem 7 of [<a href="#ref-cdl">2</a>] states that if an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-point
+subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mrow><mn>2</mn><mi>r</mi></mrow></msup><annotation encoding="application/x-tex">\mathbb R^{2r}</annotation></semantics></math>
+spans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mrow><mn>2</mn><mi>r</mi></mrow><mi>k</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{2r}^k(n)-o(n^k)</annotation></semantics></math>
+regular simplices, then there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+pairwise orthogonal circles
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">C_1,\ldots,C_r</annotation></semantics></math>
+of common center and radius such that each contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>r</mi><mo>−</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n/r-o(n)</annotation></semantics></math>
+of the points. Orthogonality here means that the direction spaces of the
+affine planes of the circles are orthogonal. We use this theorem as an
+input. For completeness, we give the geometric reduction for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k\ge4</annotation></semantics></math>,
+rederiving the argument for the removal of exceptional points in [<a href="#ref-cdl">2, Claim 20</a>] and the pure pair count from their
+circle construction. In particular, we do not need to optimize any count
+of equilateral triangles within one circle.</p>
+<div id="lem:geometry" class="lemma">
+<p><strong>Lemma 2</strong>. <em>For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\ge k\ge4</annotation></semantics></math>
+and sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mrow><mn>2</mn><mi>r</mi></mrow><mi>k</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>max</mo><mtable><mtr><mtd columnalign="center"><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>n</mi><mi>r</mi></msub><mo>=</mo><mi>n</mi></mrow></mtd></mtr><mtr><mtd columnalign="center"><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub></mrow></mtd></mtr></mtable></munder><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>z</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><msub><mi>P</mi><msub><mi>n</mi><mi>i</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">S_{2r}^k(n)=
+ \max_{\substack{n_1+\cdots+n_r=n\\n_i\in\mathbb Z_{\ge0}}}
+ [z^k]\prod_{i=1}^r P_{n_i}(z).</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+be an extremal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-point
+set. Apply the stability theorem and translate the common center to the
+origin. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma&gt;0</annotation></semantics></math>
+for the common radius,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>i</mi></msub><annotation encoding="application/x-tex">E_i</annotation></semantics></math>
+for the two-dimensional plane of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>,
+and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mi>X</mi><mo>∩</mo><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">A_i=X\cap C_i</annotation></semantics></math>.
+The planes form an orthogonal direct sum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mrow><mn>2</mn><mi>r</mi></mrow></msup><annotation encoding="application/x-tex">\mathbb R^{2r}</annotation></semantics></math>.
+The circles are disjoint, and the set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mi>X</mi><mo>\</mo><munderover><mo>⋃</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">A_0=X\setminus\bigcup_{i=1}^r C_i</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|A_0|=o(n)</annotation></semantics></math>,
+while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>n</mi><mi>/</mi><mi>r</mi><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|A_i|=n/r+o(n)</annotation></semantics></math>
+for each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</p>
+<p>Suppose that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">v\in A_0</annotation></semantics></math>.
+We estimate the number of regular simplices containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
+Those containing another point of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>0</mn></msub><annotation encoding="application/x-tex">A_0</annotation></semantics></math>
+number at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|A_0|n^{k-2}=o(n^{k-1})</annotation></semantics></math>.
+Those containing two points on one circle number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{k-2})</annotation></semantics></math>:
+for a given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msub><mi>A</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x\in A_i</annotation></semantics></math>,
+at most two points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y\in C_i</annotation></semantics></math>
+satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|x-y\|=\|x-v\|</annotation></semantics></math>.
+Indeed, within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>i</mi></msub><annotation encoding="application/x-tex">E_i</annotation></semantics></math>
+this condition is the intersection of two circles with distinct centers.
+There are thus at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|A_i|</annotation></semantics></math>
+unordered pairs that can form an equilateral triangle with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+and at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">n^{k-3}</annotation></semantics></math>
+ways to choose the remaining points for each such pair.</p>
+<p>All remaining simplices containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>
+different circles. The distance between any two points on different
+circles is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>γ</mi></mrow><annotation encoding="application/x-tex">\sqrt2\,\gamma</annotation></semantics></math>.
+Hence each selected point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x\in C_i</annotation></semantics></math>
+must satisfy
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⋅</mo><mi>v</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>−</mo><msup><mi>γ</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">x\cdot v=\frac{\|v\|^2-\gamma^2}{2}.</annotation></semantics></math>
+If the projection of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>i</mi></msub><annotation encoding="application/x-tex">E_i</annotation></semantics></math>
+is nonzero, the last equation cuts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>
+in at most two points. If that projection is zero, all points of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>
+satisfy the equation only when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\|v\|=\gamma</annotation></semantics></math>,
+and otherwise none do. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo><mo>≠</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\|v\|\ne\gamma</annotation></semantics></math>,
+the number of remaining simplices is therefore bounded in terms of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">r,k</annotation></semantics></math>
+alone. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\|v\|=\gamma</annotation></semantics></math>,
+there must be at least two nonzero projections, because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+does not belong to any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>.
+At most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r-2</annotation></semantics></math>
+circles are then fully eligible, and any tuple using one of the other
+circles contributes only to an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{k-2})</annotation></semantics></math>
+count. The total number of simplices containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is at most
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\binom{r-2}{k-1}(n/r)^{k-1}+o(n^{k-1}),</annotation></semantics></math>
+where a binomial coefficient with lower index exceeding its upper index
+is zero.</p>
+<p>Replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+by a point of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>r</mi></msub><mo>\</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">C_r\setminus X</annotation></semantics></math>.
+Taking one point from each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>
+other circles already gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\binom{r-1}{k-1}(n/r)^{k-1}+o(n^{k-1})</annotation></semantics></math>
+new regular simplices. The difference between the two leading binomial
+coefficients is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\binom{r-2}{k-2}&gt;0</annotation></semantics></math>.
+All counting error estimates depend only on the part sizes and the fixed
+parameters, not on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>.
+Thus, for sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+extremality is contradicted by the replacement. It follows that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>0</mn></msub><annotation encoding="application/x-tex">A_0</annotation></semantics></math>
+is empty.</p>
+<p>A regular simplex on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k\ge4</annotation></semantics></math>
+vertices cannot lie in one circle: its affine dimension is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>,
+whereas a circle lies in a plane. Consequently its side length must
+equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>γ</mi></mrow><annotation encoding="application/x-tex">\sqrt2\,\gamma</annotation></semantics></math>,
+the distance between points on different circles. No such simplex can
+use three points of one circle, since an inscribed equilateral triangle
+has side length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mspace width="0.167em"></mspace><mi>γ</mi></mrow><annotation encoding="application/x-tex">\sqrt3\,\gamma</annotation></semantics></math>.</p>
+<p>It remains to count pairs on a circle at distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>γ</mi></mrow><annotation encoding="application/x-tex">\sqrt2\,\gamma</annotation></semantics></math>.
+A rotation through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math>
+partitions the circle into disjoint four-point orbits. In each orbit the
+graph of these pairs is a four-cycle. If all four vertices of an orbit
+occur, it contributes four edges. A nonempty proper subset contributes
+at most its number of vertices minus one. Thus a set of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+points has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><msub><mi>δ</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">x-\delta_x</annotation></semantics></math>
+such pairs. Equality is attained by taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>x</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor x/4\rfloor</annotation></semantics></math>
+full orbits and, when needed, consecutive points of one additional
+orbit. Distinct orbits may be chosen at arbitrarily many distinct angles
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math>.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">n_i=|A_i|</annotation></semantics></math>.
+On circle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>
+a regular simplex can take no point, one of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>i</mi></msub><annotation encoding="application/x-tex">n_i</annotation></semantics></math>
+points, or one of at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>−</mo><msub><mi>δ</mi><msub><mi>n</mi><mi>i</mi></msub></msub></mrow><annotation encoding="application/x-tex">n_i-\delta_{n_i}</annotation></semantics></math>
+pairs. All choices from distinct circles are mutually compatible,
+because the cross-distances equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>γ</mi></mrow><annotation encoding="application/x-tex">\sqrt2\,\gamma</annotation></semantics></math>.
+This gives the claimed coefficient as an upper bound. The orbit
+construction attains the coefficient for every allocation, proving the
+reverse bound and the lemma. ◻</p>
+</div>
+<p>All simplices in the construction of Lemma <a href="#lem:geometry" data-reference-type="ref" data-reference="lem:geometry">2</a> have one
+side length. Thus dilation also realizes the same maximum for any
+prescribed positive side length, as already observed in [<a href="#ref-cdl">2, Proposition 26</a>].</p>
+<h2 id="bounding-the-spread-of-the-optimal-sizes">3. Bounding the spread of
+the optimal sizes</h2>
+<p>Put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>n</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>z</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><msub><mi>P</mi><msub><mi>n</mi><mi>i</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">F(n_1,\ldots,n_r)=[z^k]\prod_{i=1}^r P_{n_i}(z).</annotation></semantics></math>
+We optimize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+over nonnegative integers of fixed sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+In this section we establish that all maximizing sizes differ by at most
+four, for sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<p>The elementary symmetric function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>n</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e_k(n_1,\ldots,n_r)</annotation></semantics></math>
+is the
+degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+homogeneous contribution to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>.
+Every other contribution uses at least one quadratic term in a factor
+and therefore involves at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>
+nonconstant factors. Their total is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mi>r</mi></msup><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3^r n^{k-1}</annotation></semantics></math>,
+since each coefficient is nonnegative and at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<p>For nonnegative arguments of fixed sum,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>k</mi></msub><annotation encoding="application/x-tex">e_k</annotation></semantics></math>
+is maximized at equality. To see the strictness required here, a
+positive maximum has at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+positive arguments. Holding all but two fixed, the dependence on their
+product is through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">e_{k-2}</annotation></semantics></math>
+of the remaining arguments, with positive coefficient: this symmetric
+function is positive if at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k-2</annotation></semantics></math>
+of those arguments are positive. Thus averaging any unequal pair
+strictly increases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>k</mi></msub><annotation encoding="application/x-tex">e_k</annotation></semantics></math>.
+If at least one
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>i</mi></msub><annotation encoding="application/x-tex">n_i</annotation></semantics></math>
+is zero, it follows that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>n</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>n</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">e_k(n_1,\ldots,n_r)\le
+ \binom{r-1}{k}\left(\frac{n}{r-1}\right)^k.</annotation></semantics></math>
+At a balanced integer allocation, every size is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n/r-1</annotation></semantics></math>,
+and for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">n\ge r</annotation></semantics></math>
+its value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is at least
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><mo>−</mo><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\binom rk(n/r-1)^k
+ \ge \binom rk(n/r)^k-k\binom rk(n/r)^{k-1}.</annotation></semantics></math>
+The gap
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>r</mi><mi>k</mi></msup></mfrac><mo>−</mo><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">G=\frac{\binom rk}{r^k}
+   -\frac{\binom{r-1}{k}}{(r-1)^k}</annotation></semantics></math> is
+strictly positive for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">r\ge k</annotation></semantics></math>,
+as follows from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>r</mi><mi>k</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>k</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>j</mi><mi>/</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\binom rk/r^k=(1/k!)\prod_{j=0}^{k-1}(1-j/r)</annotation></semantics></math>.
+Therefore every maximizing allocation has positive entries for
+sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+In particular, this holds if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">n\ge r</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>G</mi><mo>&gt;</mo><msup><mn>3</mn><mi>r</mi></msup><mo>+</mo><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>r</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">nG&gt;3^r+k\binom rk/r^{k-1}.</annotation></semantics></math></p>
+<div id="lem:spread" class="lemma">
+<p><strong>Lemma 3</strong>. <em>For sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+every maximizing allocation satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mi>i</mi></munder><msub><mi>n</mi><mi>i</mi></msub><mo>−</mo><munder><mo>min</mo><mi>i</mi></munder><msub><mi>n</mi><mi>i</mi></msub><mo>≤</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_i n_i-\min_i n_i\le4.</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Suppose two entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">a-b\ge5</annotation></semantics></math>.
+Replace them by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mn>4</mn><mo>,</mo><mi>b</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">a-4,b+4</annotation></semantics></math>,
+leaving all the other entries unchanged. The indicators
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>a</mi></msub><mo>,</mo><msub><mi>δ</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">\delta_a,\delta_b</annotation></semantics></math>
+are unchanged, and the increase in the product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math>
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta=4(a-b-4)\ge4.</annotation></semantics></math>
+The constant and linear coefficients of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>a</mi></msub><msub><mi>P</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">P_aP_b</annotation></semantics></math>
+are unchanged. The increases in its coefficients of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mn>2</mn></msup><mo>,</mo><msup><mi>z</mi><mn>3</mn></msup><mo>,</mo><msup><mi>z</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">z^2,z^3,z^4</annotation></semantics></math>,
+respectively, are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>2</mn><mi>Δ</mi><mo>+</mo><mn>4</mn><msub><mi>δ</mi><mi>b</mi></msub><mo>−</mo><mn>4</mn><msub><mi>δ</mi><mi>a</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mo>+</mo><mn>4</mn><msub><mi>δ</mi><mi>b</mi></msub><mo>−</mo><mn>4</mn><msub><mi>δ</mi><mi>a</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta,\qquad
+ 2\Delta+4\delta_b-4\delta_a,\qquad
+ \Delta+4\delta_b-4\delta_a.</annotation></semantics></math> All three
+are nonnegative, and the first is positive. The product of the other
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r-2</annotation></semantics></math>
+factors has nonnegative coefficients and strictly positive coefficient
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">z^{k-2}</annotation></semantics></math>,
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>2</mn><mo>≥</mo><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r-2\ge k-2</annotation></semantics></math>
+and all the remaining sizes are positive. Hence the transfer strictly
+increases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>,
+a contradiction. ◻</p>
+</div>
+<p>Now set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>4</mn><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">q=4\lfloor n/(4r)\rfloor</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>n</mi><mo>−</mo><mi>r</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">s=n-rq</annotation></semantics></math>,
+so that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>&lt;</mo><mn>4</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">0\le s&lt;4r</annotation></semantics></math>.
+Write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mi>q</mi><mo>+</mo><msub><mi>d</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n_i=q+d_i,\qquad \sum_i d_i=s.</annotation></semantics></math>
+By Lemma <a href="#lem:spread" data-reference-type="ref" data-reference="lem:spread">3</a>, the integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>
+belong to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3,7]</annotation></semantics></math>.
+Indeed, their average is in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,4)</annotation></semantics></math>,
+their spread is at most four, and a minimum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math>
+would force every entry to be nonpositive and their sum negative. For
+each fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r,k,s</annotation></semantics></math>,
+we have a finite collection of polynomials
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><mi>q</mi><mo>+</mo><msub><mi>d</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(q+d_1,\ldots,q+d_r)</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+Their ordering for large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is determined by their coefficients in descending order of degree. We
+will compare these coefficients without any search over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<p>For the arithmetic optimization this comparison also yields an
+effective threshold. Each factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>q</mi><mo>+</mo><msub><mi>d</mi><mi>i</mi></msub></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{q+d_i}(z)</annotation></semantics></math>,
+viewed as a polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">q,z</annotation></semantics></math>,
+has sum of absolute coefficients at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>.
+Therefore the sum of absolute coefficients of the difference of any two
+objective polynomials is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>18</mn><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">2\cdot18^r</annotation></semantics></math>.
+Its leading nonzero coefficient is an integer of absolute value at least
+one. Its sign consequently determines the sign of the difference for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>2</mn><mo>⋅</mo><msup><mn>18</mn><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">q&gt;2\cdot18^r</annotation></semantics></math>.
+Together with the preceding positivity bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+this gives a sufficient arithmetic threshold. The geometric threshold of
+Lemma <a href="#lem:geometry" data-reference-type="ref" data-reference="lem:geometry">2</a>, which comes from the earlier
+stability theorem, need not be effective in this form.</p>
+<h2 id="the-second-order-coefficient">4. The second-order coefficient</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>i</mi></msub><mo>=</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>∤</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow></msub></mrow><annotation encoding="application/x-tex">\delta_i=\mathbf 1_{\{4\nmid d_i\}}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>δ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">D=\sum_i\delta_i</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is divisible by four, these are also the indicators of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>i</mi></msub><annotation encoding="application/x-tex">n_i</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>z</mi><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">T=z+z^2</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>j</mi></msub><annotation encoding="application/x-tex">e_j</annotation></semantics></math>
+denote the elementary symmetric function of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e_0=1</annotation></semantics></math>.
+The exact generating polynomial can be expanded as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><mi>q</mi><mo>+</mo><msub><mi>d</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>z</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>q</mi><mi>T</mi><mo>+</mo><msub><mi>d</mi><mi>i</mi></msub><mi>T</mi><mo>−</mo><msub><mi>δ</mi><mi>i</mi></msub><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>z</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>r</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>q</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>r</mi><mo>−</mo><mi>j</mi></mrow></msup><msub><mi>e</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mi>T</mi><mo>−</mo><msub><mi>δ</mi><mn>1</mn></msub><msup><mi>z</mi><mn>2</mn></msup><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>r</mi></msub><mi>T</mi><mo>−</mo><msub><mi>δ</mi><mi>r</mi></msub><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{split}
+ F(q+d_1,\ldots,q+d_r)
+ &amp;= [z^k]\prod_{i=1}^r
+       (1+qT+d_iT-\delta_i z^2)\\
+ &amp;= [z^k]\sum_{j=0}^r
+    (1+qT)^{r-j}e_j(d_1T-\delta_1z^2,\ldots,
+                         d_rT-\delta_r z^2).
+\end{split}</annotation></semantics></math> For the coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">q^{k-2}</annotation></semantics></math>,
+only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j\le2</annotation></semantics></math>
+can contribute. The terms of degrees
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>
+depend only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r,k,s</annotation></semantics></math>.
+In degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k-2</annotation></semantics></math>,
+the distribution-dependent terms are exactly
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>e</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>D</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\binom{r-2}{k-2}e_2(d_1,\ldots,d_r)
+ -\binom{r-1}{k-2}D.</annotation></semantics></math> Indeed,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>=</mo><mi>s</mi><mi>T</mi><mo>−</mo><mi>D</mi><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">e_1=sT-Dz^2</annotation></semantics></math>,
+whose second term contributes the displayed multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>;
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j=2</annotation></semantics></math>,
+only the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mn>2</mn></msup><annotation encoding="application/x-tex">z^2</annotation></semantics></math>
+term of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>
+contributes. The remaining terms depend only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r,k,s</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">2e_2(d_1,\ldots,d_r)=s^2-\sum_i d_i^2</annotation></semantics></math>,
+maximizing this coefficient is equivalent to minimizing
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒞</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mi>τ</mi><mi>D</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>τ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>r</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>&gt;</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal C(d_1,\ldots,d_r)=\sum_{i=1}^r d_i^2+\tau D,
+ \qquad
+ \tau=\frac{2(r-1)}{r-k+1}&gt;2.</annotation></semantics></math></p>
+<p>First consider the possible values of the deviations. If a minimizing
+allocation with spread at most four contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u&lt;0</annotation></semantics></math>,
+it must also contain some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v&gt;0</annotation></semantics></math>,
+because the sum is nonnegative. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>
+are nonmultiples of four with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn><mo>≤</mo><mi>u</mi><mo>&lt;</mo><mn>0</mn><mo>&lt;</mo><mi>v</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">-3\le u&lt;0&lt;v\le3</annotation></semantics></math>.
+Replacing them by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>u</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">0,u+v</annotation></semantics></math>
+decreases the sum of squares by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>u</mi><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-2uv&gt;0</annotation></semantics></math>,
+and cannot increase
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+The resulting values lie between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
+In the same way, if some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&gt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u&gt;4</annotation></semantics></math>,
+there must be another
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">v&lt;4</annotation></semantics></math>.
+The spread bound gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>≤</mo><mi>u</mi><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">5\le u\le7</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>v</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1\le v\le3</annotation></semantics></math>.
+Replacing this pair by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4,u+v-4</annotation></semantics></math>
+decreases the sum of squares by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2(u-4)(4-v)&gt;0</annotation></semantics></math>
+and cannot increase
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Thus a maximizing allocation for large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+has every deviation in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1,2,3,4\}</annotation></semantics></math>.</p>
+<p>Next, at most one deviation is odd. Replacing two entries equal to
+one by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,2</annotation></semantics></math>,
+or two entries equal to three by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2,4</annotation></semantics></math>,
+increases the sum of squares by two but decreases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+by one. This strictly decreases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math>,
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\tau&gt;2</annotation></semantics></math>.
+Replacing one and three by two and two decreases the sum of squares by
+two with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+unchanged.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">p\in\{0,1\}</annotation></semantics></math>
+be the parity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.
+There are exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+odd entries. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">o\in\{1,3\}</annotation></semantics></math>
+for the odd value, and otherwise set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">o=0</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+denote the number of entries equal to two,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>4</mn></msub><annotation encoding="application/x-tex">C_4</annotation></semantics></math>
+the number equal to four, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>=</mo><mi>r</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">m_0=r-p</annotation></semantics></math>
+be the number of even entries. Then, setting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">L=(s-o)/2</annotation></semantics></math>,
+we obtain
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>+</mo><mn>2</mn><msub><mi>C</mi><mn>4</mn></msub><mo>=</mo><mi>L</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>B</mi><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>,</mo><mn>2</mn><msub><mi>m</mi><mn>0</mn></msub><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>≡</mo><mi>L</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">B+2C_4=L,\qquad
+ 0\le B\le\min(L,2m_0-L),\qquad B\equiv L\pmod2.</annotation></semantics></math>
+For each feasible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">o,B</annotation></semantics></math>,
+all the multiplicities are now determined. Moreover,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mi>𝒞</mi></mtd><mtd columnalign="left"><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi><mo>+</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>o</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mo>=</mo><mn>4</mn><mi>s</mi><mo>+</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{split}
+ \mathcal C
+ &amp;=4(s-o)+(\tau-4)B+p(o^2+\tau)\\
+ &amp;=4s+p(\tau-3)+(\tau-4)B.
+\end{split}</annotation></semantics></math> The last equality uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>o</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>o</mi><mo>=</mo><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">o^2-4o=-3</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math>.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>&gt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\tau&gt;4</annotation></semantics></math>,
+or equivalently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r&lt;2k-3</annotation></semantics></math>,
+we must minimize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+For even
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+the minimum is zero or one according as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+is zero or two modulo four. For odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>,
+taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>
+congruent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+modulo four makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+even and permits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=0</annotation></semantics></math>.
+The other choice of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>,
+when feasible, makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+odd. The congruent choice is always feasible:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mi>o</mi></mrow><annotation encoding="application/x-tex">s-o</annotation></semantics></math>
+is divisible by four and lies between zero and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">4(r-1)</annotation></semantics></math>.
+In all cases this determines a unique multiset, composed of zeros and
+fours except possibly one residual entry. This is precisely the
+allocation with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">h=4</annotation></semantics></math>.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\tau&lt;4</annotation></semantics></math>,
+or equivalently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r&gt;2k-3</annotation></semantics></math>,
+we must maximize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+For each feasible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>,
+its maximum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>,</mo><mn>2</mn><msub><mi>m</mi><mn>0</mn></msub><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(L,2m_0-L)</annotation></semantics></math>,
+which has the required parity. When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+is even this gives only zeros and twos, or only twos and fours. When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn><mi>t</mi><mi>′</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=2t'+1</annotation></semantics></math>,
+the options
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">o=1,3</annotation></semantics></math>
+correspond to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>t</mi><mi>′</mi><mo>,</mo><mi>t</mi><mi>′</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L=t',t'-1</annotation></semantics></math>,
+respectively. If both are feasible, the maxima of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+differ by exactly one, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">o=1</annotation></semantics></math>
+favored for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>′</mi><mo>≤</mo><msub><mi>m</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">t'\le m_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">o=3</annotation></semantics></math>
+favored for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>′</mi><mo>&gt;</mo><msub><mi>m</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">t'&gt;m_0</annotation></semantics></math>.
+At the two ends of the range only one choice is feasible, and it agrees
+with the same rule. Thus the sizes consist of the two nearest even
+values straddling their average, with at most one intermediate odd
+value. Equivalently, writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>r</mi><mi>a</mi><mo>+</mo><mn>2</mn><mi>t</mi><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">n=2ra+2t+u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>u</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\le u&lt;2</annotation></semantics></math>,
+gives the formula with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">h=2</annotation></semantics></math>.
+Again the multiset is unique.</p>
+<h2 id="the-transition-case">5. The transition case</h2>
+<p>It remains to settle equality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\tau=4</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=2k-3</annotation></semantics></math>.
+The coefficient of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k-2</annotation></semantics></math>
+does not distinguish the feasible choices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>,</mo><mi>o</mi></mrow><annotation encoding="application/x-tex">B,o</annotation></semantics></math>
+just described, so a further comparison is necessary.</p>
+<p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>3</mn><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=k-3\ge1</annotation></semantics></math>,
+so that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=2m+3</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub><msub><mi>δ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C=\sum_i d_i\delta_i</annotation></semantics></math>.
+From the expansion in the preceding section, only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j\le3</annotation></semantics></math>
+contribute to the coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mi>m</mi></msup><annotation encoding="application/x-tex">q^m</annotation></semantics></math>.
+Ignoring terms depending only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r,k,s</annotation></semantics></math>,
+this coefficient is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mi>V</mi><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left"><mi>−</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>D</mi></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mi>+</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>e</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>s</mi><mi>D</mi><mo>+</mo><mi>C</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mi>+</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>3</mn></mrow><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>e</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{split}
+ V={}&amp;-m\binom{r-1}{m}D\\
+ &amp;+\binom{r-2}{m}
+       \big((m+2)e_2(d_1,\ldots,d_r)-sD+C\big)\\
+ &amp;+\binom{r-3}{m}e_3(d_1,\ldots,d_r).
+\end{split}</annotation></semantics></math> For clarity, the first term
+comes from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>D</mi><msup><mi>z</mi><mn>2</mn></msup><msup><mi>T</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">-D z^2 T^m</annotation></semantics></math>.
+Expanding the second elementary symmetric function gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>i</mi></msub><mi>T</mi><mo>−</mo><msub><mi>δ</mi><mi>i</mi></msub><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>e</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>T</mi><mn>2</mn></msup><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>D</mi><mo>−</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><msub><mi>e</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>z</mi><mn>4</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">e_2(d_iT-\delta_i z^2)
+ =e_2(d_i)T^2-(sD-C)Tz^2+e_2(\delta_i)z^4,</annotation></semantics></math>
+where only the first two terms contribute to degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m+3</annotation></semantics></math>
+after multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mi>m</mi></msup><annotation encoding="application/x-tex">T^m</annotation></semantics></math>.
+Their coefficients are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m+2</annotation></semantics></math>
+and one, respectively. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=3</annotation></semantics></math>,
+only the lowest-degree part
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>z</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">e_3(d_i)z^3</annotation></semantics></math>
+contributes.</p>
+<p>For the remaining allocations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mn>4</mn><mi>D</mi><mo>=</mo><mn>4</mn><mi>s</mi><mo>+</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\sum_i d_i^2+4D=4s+p</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e_2(d_i)</annotation></semantics></math>
+is a constant plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>D</mi></mrow><annotation encoding="application/x-tex">2D</annotation></semantics></math>.
+Newton’s identity similarly gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>s</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>s</mi><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>d</mi><mi>i</mi><mn>3</mn></msubsup></mrow><mn>6</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">e_3(d_i)
+ =\frac{s^3-3s\sum_i d_i^2+2\sum_i d_i^3}{6}.</annotation></semantics></math>
+Among the even deviations,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">d^3-4d^2</annotation></semantics></math>
+equals zero at zero and four, and equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">-8</annotation></semantics></math>
+at two. Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w(0)=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">w(1)=-3</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">w(3)=-9</annotation></semantics></math>.
+As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>D</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">B=D-p</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>d</mi><mi>i</mi><mn>3</mn></msubsup><mo>=</mo><mn>4</mn><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mn>8</mn><mi>B</mi><mo>+</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>s</mi><mo>+</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>24</mn><mi>D</mi><mo>+</mo><mn>8</mn><mi>p</mi><mo>+</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_i d_i^3
+ =4\sum_i d_i^2-8B+w(o)
+ =4(4s+p)-24D+8p+w(o).</annotation></semantics></math> Also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>2</mn><mi>D</mi><mo>−</mo><mn>2</mn><mi>p</mi><mo>+</mo><mi>o</mi></mrow><annotation encoding="application/x-tex">C=2D-2p+o</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>m</mi></mrow><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_0=\binom{2m}{m}&gt;0</annotation></semantics></math>.
+The ratios of the binomial coefficients in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>0</mn></msub><annotation encoding="application/x-tex">A_0</annotation></semantics></math>
+are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>3</mn></mrow><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>m</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\binom{r-3}{m}}{A_0}=1,\qquad
+ \frac{\binom{r-2}{m}}{A_0}=\frac{2m+1}{m+1},\qquad
+ \frac{\binom{r-1}{m}}{A_0}=\frac{2(2m+1)}{m+2}.</annotation></semantics></math>
+Substitution yields a constant, depending only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r,k,s</annotation></semantics></math>,
+plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mi>D</mi><mo>+</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_0(E D+U(o))</annotation></semantics></math>,
+where
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mi>E</mi></mtd><mtd columnalign="left"><mo>=</mo><mi>−</mi><mfrac><mrow><mn>2</mn><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>m</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>6</mn><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mn>2</mn><mi>s</mi><mo>−</mo><mn>8</mn></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mo>=</mo><mfrac><mrow><mn>8</mn><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi><mi>s</mi><mo>+</mo><mn>8</mn><mi>m</mi><mo>+</mo><mn>2</mn><mi>s</mi><mo>−</mo><mn>4</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{split}
+ E
+ &amp;= -\frac{2m(2m+1)}{m+2}
+    +\frac{(2m+1)(2m+6-s)}{m+1}+2s-8\\
+ &amp;= \frac{8m^2+ms+8m+2s-4}{(m+1)(m+2)}.
+\end{split}</annotation></semantics></math> When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U(0)=0</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math>,
+we can take
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>o</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mrow><mn>8</mn><mo>+</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">U(o)=\frac{2m+1}{m+1}(o-2)+\frac{8+w(o)}{3}.</annotation></semantics></math>
+In particular,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>m</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U(3)-U(1)=2m/(m+1)</annotation></semantics></math>.
+On the other hand,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>−</mo><mfrac><mrow><mn>2</mn><mi>m</mi></mrow><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>m</mi><mo>+</mo><mi>m</mi><mi>s</mi><mo>+</mo><mn>2</mn><mi>s</mi><mo>−</mo><mn>4</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E-\frac{2m}{m+1}
+ =\frac{6m^2+4m+ms+2s-4}{(m+1)(m+2)}&gt;0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s\ge0</annotation></semantics></math>.
+Thus increasing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+by at least one strictly outweighs any difference between the two odd
+options. For a fixed odd option, increasing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+strictly increases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+as well.</p>
+<p>It follows that the maximizing allocation is the one with largest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+or equivalently largest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>D</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">B=D-p</annotation></semantics></math>.
+As shown in the previous section, there is a unique such multiset,
+including when both odd choices are feasible. This is the size-two
+allocation at equality, as required in Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a>. No further
+coefficients are needed. Together with the geometric reduction, this
+completes the proof of the theorem.</p>
+<h2 id="scope-and-verification">6. Scope and verification</h2>
+<p>The proof determines the fixed-parameter,
+sufficiently-large-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+exact count for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\ge k\ge4</annotation></semantics></math>
+in ambient dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math>.
+It does not claim an exact count for odd dimensions, for three vertices,
+or uniformly when either parameter grows with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+Nor does it introduce a new geometric stability theorem. The phase
+transition concerns the allocation of the point counts on the circles,
+not the uniqueness of the locations of the points on those circles.</p>
+<p>As a supplement to the analytic argument, the accompanying Python
+program computes the exact coefficient vectors of the objective
+polynomials for every admissible nondecreasing deviation tuple in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">}</mo><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">\{0,1,2,3,4\}^r</annotation></semantics></math>,
+grouping them by the sum of their entries. It compares them
+lexicographically in descending order of degree and checks the formula
+of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a>. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4\le r\le12</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">4\le k\le r</annotation></semantics></math>,
+and all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>&lt;</mo><mn>4</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">0\le s&lt;4r</annotation></semantics></math>,
+all 1,680 parameter and residue cases have a unique predicted maximizing
+multiset. The program uses only integers; it is a finite supplement to
+the general proof, not a certificate of a geometric stability
+threshold.</p>
+<p>The separate triangle-count problem has other subtleties. An
+unaudited online commentary [<a href="#ref-pith">4</a>] dated August 6,
+2026 discusses version 4 of [<a href="#ref-cdl">2</a>], including its
+mixed square-pair and equilateral-triangle counting for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math>.
+We do not rely on that commentary as a mathematical source, and we draw
+no conclusion about its objections or about the latest version’s
+triangle theorem. The elementary reduction in Section 2 uses only
+Theorem 7 and deals with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k\ge4</annotation></semantics></math>,
+where no mixed triangle term occurs. Recent work on congruent or similar
+triangles [<a href="#ref-davis">5</a>] likewise concerns three-vertex
+configurations rather than the optimization solved here.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-erdospurdy"><p>P. Erdős and G. Purdy, Some extremal problems in geometry,
+<em>Journal of Combinatorial Theory, Series A</em> <strong>10</strong>
+(1971), 246–252. <a
+href="https://users.renyi.hu/~p_erdos/1971-20.pdf">Original
+scan</a>.</p>
+</li><li id="ref-cdl"><p>F. C. Clemen, A. Dumitrescu, and D. Liu, The number of regular
+simplices in higher dimensions, <em>Bulletin of the London Mathematical
+Society</em> <strong>58</strong> (2026), e70452. <a
+href="https://doi.org/10.1112/blms.70452">doi:10.1112/blms.70452</a>; <a
+href="https://arxiv.org/abs/2507.19841v5">arXiv:2507.19841v5</a>, 23
+October 2026.</p>
+</li><li id="ref-cl"><p>F. C. Clemen and D. Liu, On the number of regular simplices in odd
+dimensions, <a
+href="https://arxiv.org/abs/2609.26801v1">arXiv:2609.26801v1</a>, 7
+September 2026.</p>
+</li><li id="ref-pith"><p>Pith, Unaudited online commentary on the number of regular simplices
+in higher dimensions, version 4, 6 August 2026. <a
+href="https://pith.science/paper/2507.19841">Online commentary</a>.</p>
+</li><li id="ref-davis"><p>Davis, The largest family of congruent or similar triangles in even
+dimensions, December 2026. <a
+href="https://itsdavis.com/solved-conjectures/results/erdos-purdy-triangle-shapes/proof/">Online
+proof</a>.</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Exact regular simplex counts in even dimensions, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, December 31, 2026. <a href="https://opencombgeo.github.io/preprints/regular-simplices-even-exact-optimizer.pdf">https://opencombgeo.github.io/preprints/regular-simplices-even-exact-optimizer.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{opencombgeo2026regularsimplexexact,
+  author = {Tolmachev, Alexander},
+  title = {Exact regular simplex counts in even dimensions},
+  year = {2026},
+  howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+  url = {https://opencombgeo.github.io/preprints/regular-simplices-even-exact-optimizer.pdf}
+}
+</pre></details></div></main></body></html>

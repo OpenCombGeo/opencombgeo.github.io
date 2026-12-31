@@ -1,0 +1,2 @@
+# Exact arithmetic verification
+Run `python check_criterion.py` with SymPy installed. The script checks the squared-height and horizontal projection algebra, the six distances of the four-point example, the two leading limits, and the rational inequality in the sufficient uniform bound. The paper's geometric and topological proof is analytic; this is a supplementary symbolic check, not formal verification.
