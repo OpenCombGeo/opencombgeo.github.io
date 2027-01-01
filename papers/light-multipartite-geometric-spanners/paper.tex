@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Light Multipartite Geometric Spanners and a Logarithmic Bound in the Plane}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $G$ join points of different colors in a finite planar set of $n$ points, with Euclidean edge lengths. For $0<\varepsilon<1$ we construct a $(3+\varepsilon)$-spanner of $G$ with $O(n(1+\log(1/\varepsilon)))$ edges and weight at most $O(1+\log(1/\varepsilon))$ times the minimum spanning tree weight of $G$. The bounds are independent of the number of colors. In each fixed dimension and at every stretch between three and four, the worst-case optimal lightness is comparable to the worst-case optimal number of edges per vertex even when the latter is restricted to two small, separated monochromatic clusters. This reduction preserves the stretch exactly. In the plane the local construction groups pairs by the transverse displacement of one endpoint from a nearest neighbor of the other.
+\end{abstract}
+
+\section{Introduction}
+
+In a complete bipartite geometric graph, replacing an edge requires at least three edges. If the two color classes lie in small neighborhoods far apart, all these edges have nearly the same length. This explains the obstruction below stretch three, but it also suggests a question above three: can one economize on total length by learning how to economize on edges just in this configuration?
+
+\begin{definition}
+Let $P$ consist of $n$ distinct points in $\mathbb R^d$, colored with at least two colors present. Write $G=G(P)$ for the undirected graph whose edges, called demands, are precisely the pairs of different colors. The weight of $xy$ is its Euclidean length $|xy|$. Write $w$ for total edge weight, $M$ for the weight of a minimum spanning tree of $G$, and $d_H$ for shortest-path distance in a graph $H$. A $t$-spanner is a spanning subgraph $H$ of $G$ with $d_H(x,y)\le t\,d_G(x,y)$ for all $x,y$. Its sparsity and lightness are respectively
+\[
+  \frac{|E(H)|}{n}\qquad\text{and}\qquad\frac{w(H)}{M}.
+\]
+\end{definition}
+
+On each demand $d_G(x,y)=|xy|$ by the triangle inequality. Testing the stretch on demands suffices, by concatenation along a shortest path in $G$. No extra vertices or same-color edges are permitted.
+
+Bose, Carmi, Couture, Maheshwari, Morin and Smid \cite{B} obtained $O(n\log n)$ edges at stretch $3+\varepsilon$ for fixed $\varepsilon>0$ and showed the obstruction below three even for two colors. Fung and T\'oth \cite{FT} obtained $O(n/\sqrt{\varepsilon})$ edges in the plane and described an extension giving $O_d(n\varepsilon^{-(d-1)/2})$ edges in fixed dimension $d\ge2$. Their Section~6 asks for lightness bounds for bichromatic sets in the plane at stretch greater than three. The line presents a separate question: Schubr \cite{S} reports the sharp lightness constant two at stretch three for two colors on the line.
+
+\begin{theorem}\label{main}
+For $0<\varepsilon<1$, every planar input admits a single $(3+\varepsilon)$-spanner with sparsity and lightness both $O(1+\log(1/\varepsilon))$, uniformly in the number of colors.
+\end{theorem}
+
+Taking $\varepsilon=\min\{t-3,1/2\}$ covers every fixed $t>3$. The theorem gives a logarithmic answer to the planar lightness question and improves the general planar sparsity bound. For sufficiently small $\varepsilon$ and sufficiently many points the lower bound for both quantities is $\Omega(\log\log(1/\varepsilon))$, as we explain at the end using the construction of \cite{FT}. The dependence on $\varepsilon$ remains open.
+
+\begin{definition}
+Fix $h=1/1000$. A local input consists of two nonempty monochromatic sets of different colors, each of diameter at most $h$ times the least distance between the sets. For a size cap $N\ge2$, write $S_d(t,N)$ for the supremum over local inputs of at most $N$ points of the minimum sparsity of a $t$-spanner. Write $A_d(t,N)$ and $B_d(t,N)$ for the corresponding suprema over all inputs of at most $N$ points of minimum sparsity and minimum lightness, respectively.
+\end{definition}
+
+\begin{theorem}\label{transfer}
+For every fixed $d\ge1$, uniformly for $3\le t\le4$ and $N\ge2$,
+\[
+ A_d(t,N)\asymp_d S_d(t,N)\asymp_d B_d(t,N).
+\]
+Here comparability is up to positive factors depending only on $d$. Every input of size at most $N$ has one $t$-spanner attaining both upper bounds within these factors.
+\end{theorem}
+
+The minima in the definition are separate. The comparison concerns worst cases, not the two optima on a given input. It applies at $t=3$ without asserting a bound independent of $N$ there. Using optimal local graphs is an existence argument; the proof also transfers any available uniform local upper bound.
+
+\subsection{Comparison with the general sparse oracle method}
+
+An upper bound independent of $n$ for $t>3$ can already be inferred by combining \cite{FT} with Le and Solomon \cite{LS}. We give the deduction since restricting the input to a subset need not preserve distances between terminals of the same color.
+
+\begin{definition}
+A general sparse spanner oracle of stretch $\tau$ takes a terminal set $T\subseteq P$ and a scale $L>0$ and returns in polynomial time a subgraph of $G$ preserving distances within factor $\tau$ for terminal pairs with $L\le d_G(x,y)<2L$. Its weak sparsity is the supremum of the output weight divided by $|T|L$ over nonempty $T$ and positive $L$.
+\end{definition}
+
+For $d\ge2$ fixed, set $\tau=3+\varepsilon/2$. Apply the construction of \cite{FT} to $T$ if it has at least two colors. This serves different-color terminal pairs. To treat equal colors, let $r(x)$ be the distance from $x$ to its nearest point of another color in $P$. Use a grid of half-open cubes of diameter $L/10$. For each cell and each terminal color present there, choose a terminal $x_0$ of that color in the cell minimizing $r$, and a nearest unlike point $z$ of $x_0$. Join $z$ to all terminals of the chosen color in that cell and in cells at distance at most $2L$ from it.
+
+For a relevant same-color pair order the endpoints so $r(x)\le r(y)$. The first and last edges of a shortest path are distinct, so $2r(x)\le d_G(x,y)$. Using the choice in the cell of $x$, we get
+\[
+ |xz|+|zy|\le 2r(x)+|xy|+L/5\le 2.2\,d_G(x,y).
+\]
+Each terminal is a leaf of only $O_d(1)$ such stars, since its color is fixed. Discard edges of length at least $2\tau L$ throughout: no required route uses one. The resulting weak sparsity is $O_d(\varepsilon^{-(d-1)/2})$.
+
+By Definitions~1.10--1.11 and Theorem~1.12 of \cite{LS}, for $\tau\ge2$ and weak sparsity $Q$ one obtains stretch $\tau(1+\rho)$ and lightness $\widetilde O(Q/\rho)$, suppressing logarithmic factors in $1/\rho$. Taking $\rho=\varepsilon/8$ gives stretch at most $3+\varepsilon$ and lightness $\widetilde O_d(\varepsilon^{-(d+1)/2})$. Theorem~\ref{transfer} avoids both the increase in stretch and the extra factor in lightness. Its input is a sparsity bound only for the local class.
+
+\section{From separated clusters to general inputs}
+
+Put $S=S_d(t,N)$. A two-point input gives $S\ge1/2$. On a local input of size $m$ with minimum cross distance $a$, every edge has weight in $[a,(1+2h)a]$. Thus $M\le(m-1)(1+2h)a$, and even a minimum-weight spanner has lightness at least the minimum sparsity divided by $1+2h$. Consequently $A_d(t,N)\ge S$ and $B_d(t,N)\ge S/(1+2h)$.
+
+\subsection{Edges paid for by nearest neighbors}
+
+Keep the notation $r(p)$ from the oracle argument. Charging each vertex to an incident tree edge gives
+\[
+ \sum_{p\in P}r(p)\le2M.
+\]
+Set $\alpha=1/100$ and $\beta=1/10000$. Consider each dyadic interval $[L,2L)$ containing a demand length. At this scale call a point high if $r(p)\ge\alpha L$, and low otherwise. Use a grid of half-open cubes of side $\beta L/\sqrt d$. A cell containing a high point is monochromatic. Each cell has only $O_d(1)$ possible partner cells for demands at this scale, by the upper length bound $2L$.
+
+For each cell pair supporting high-high demands at this scale take just the high vertices incident to these demands in the two cells. Their colors differ across cells. One witnessing demand puts all cross distances in $[(1-2\beta)L,(2+2\beta)L]$. Since $\beta/(1-2\beta)<h$, use a local $t$-spanner on these vertices of sparsity at most $S$. For each high vertex $p$ and each cell containing low endpoints of demands from $p$ at this scale, select one such endpoint $z$ and include $pz$.
+
+Take the union over scales, discarding duplicates. Each participating high vertex satisfies $r(p)/2<L\le r(p)/\alpha$, so participates at most eight times in the scale sum. At each scale the edge count can be charged at $O_d(S)$ per participating high vertex by the local size bound and the bound on partner cells. Each charged edge costs at most $(2+2\beta)L=O(r(p))$. Thus the initial graph has $O_d(Sn)$ edges and weight $O_d(SM)$.
+
+\subsection{Greedy completion}
+
+Process all demands in nondecreasing length, breaking ties arbitrarily. Insert a demand of length $D$ if the current graph has no route of length at most $tD$ for it. Let $F$ consist of the inserted edges. The final graph has the required stretch.
+
+Before processing a demand of length $D$, a gap from $p$ to $q$ of length $g=|pq|$ can be traversed for at most
+\[
+ t(g+2r(p))\qquad\text{if}\qquad g+r(p)<D.
+\]
+Indeed, if the colors differ use the already processed demand. For like colors detour through a nearest unlike point of $p$; both demands are strictly shorter than $D$. A zero gap needs no edge.
+
+For a high-low demand $pq$ with $p$ high, take the selected $pz$ in the cell of $q$. The gap from $z$ to $q$ satisfies the strict condition since $(\beta+\alpha)L<D$. The resulting cost is at most
+\[
+ D+\beta L+t(\beta+2\alpha)L<3D.
+\]
+High-high demands are served initially. Hence every endpoint $p$ of every $e\in F$ satisfies $r(p)<\alpha |e|$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figure-1.pdf}
+\caption{Left: three oriented inserted edges; the dashed gaps close the cycle. Right: a local demand $xy$ (dashed) and its walk through the common column $z$ and the row $p$ chosen for $y$. Both diagrams are schematic.}
+\end{figure}
+
+\subsection{Weight and degree of the completion}
+
+\begin{definition}
+A segment set has the $(2,4)$-leapfrog property if, for every cyclic ordering and orientation of any nonempty subset of distinct segments, twice the length of any designated segment is strictly less than the sum of the other lengths plus four times the total length of the gaps from each end to the next start.
+\end{definition}
+
+We use the Euclidean leapfrog weight bound in its two-parameter form, equation~(1) and Lemma~13 of Damian, Pandit and Pemmaraju \cite{DPP}; see also Das, Narasimhan and Salowe \cite{DNS} for the one-parameter formulation. For the fixed parameters above the segment weight is at most a dimension-dependent constant times the Euclidean minimum spanning tree weight on the endpoints.
+
+In any such cycle in $F$, designate first the last inserted edge, of length $D$. Let $U$ sum the other lengths and $V$ the gaps. A gap of length at least $(1-\alpha)D$ gives $U+4V>2D$ immediately. Otherwise every gap starts at an endpoint with radius less than $\alpha D$, so the gap estimate applies before the last insertion. The sum of the starting radii is less than $\alpha(D+U)$. All other segments were already present. Traversing the complement of the designated edge in the undirected graph and using the insertion criterion yields
+\[
+ tD<U+tV+2t\alpha(D+U).
+\]
+Since $t(1-2\alpha)/(1+2t\alpha)>2$ and $t/(1+2t\alpha)\le4$, we obtain $2D<U+4V$. Equivalently $3D$ is less than the total segment length plus $4V$. As $D$ is maximal, every designation works.
+
+If $F$ is nonempty, its endpoint set has Euclidean spanning tree weight at most $2M$: double a minimum tree of $G$ and shortcut the traversal to the endpoints using Euclidean distances. These shortcuts are only for comparison, not spanner edges. The leapfrog bound gives $w(F)=O_d(M)$, trivially also for empty $F$.
+
+Finally suppose $pq,ps\in F$ were inserted in this order with lengths $\ell\le D$. If their unit directions at $p$ are at distance at most $1/4$, compare $q$ to the point at distance $\ell$ on $ps$. Then $|qs|\le D-3\ell/4$. Since $r(q)<\alpha\ell$, the gap estimate gives a route for $ps$ at insertion time costing at most
+\[
+ \ell+t(D-3\ell/4+2\alpha\ell)<tD,
+\]
+a contradiction. Disjoint balls of radius $1/8$ about the unit directions lie in a ball of radius $9/8$, so the degree in $F$ is at most $9^d$. This proves Theorem~\ref{transfer}.
+
+\section{One transverse scale per planar demand}
+
+Normalize a local planar input by putting a shortest cross pair at $(0,0)$ and $(1,0)$. Every transverse coordinate lies in $[-h,h]$, and longitudinal separations across the clusters are at least $1-2h$. We work with squared costs to exploit cancellation when comparing two choices of neighbor.
+
+\begin{definition}
+For a demand $xy$ put $C(x,y)=|xy|^2$. Fix a nearest opposite point $z(x)$ for every vertex $x$, and write $m(x)=C(x,z(x))$. Orient each demand from a row $x$ to a column $y$ so that its row deficit
+\[
+ \delta=C(x,y)-m(x)
+\]
+is at least its column deficit $C(x,y)-m(y)$. Break ties arbitrarily.
+\end{definition}
+
+Treat the two possible source colors separately, reflecting the longitudinal coordinate to put the rows on the left. Write $x=(a,u)$, $y=(b,v)$ and use subscripts for coordinates of specified points. Split once more according to the sign of $v_{z(x)}-v$, assigning equality to just one class. Reflect the transverse coordinate in the negative class, so that always $v_{z(x)}\ge v$.
+
+For a group of oriented demands let $X,Y$ be the incident rows and columns. We will choose a row $x_0\in X$ and use the common column $z=z(x_0)$, which need not belong to $Y$. Include $xz$ for all $x\in X$. For each $y\in Y$ choose $p=p(y)$ minimizing $C(p,y)$ among the rows whose demand to $y$ belongs to this group, and include $py$. The walk $x,z,p,y$ then exists, with repetitions allowed. We spend at most $|X|+|Y|$ edges. The issue is to control the cost of using $z$ instead of $z(x)$.
+
+\begin{lemma}\label{nearest}
+For two columns $z,z'$ chosen as nearest points by rows,
+\[
+ |b_z-b_{z'}|\le3h|v_z-v_{z'}|.
+\]
+If $z=z(x_0)$ and $z'=z(x)$, then
+\[
+ C(x,z)-m(x)\le 2\bigl(|a-a_0|\,|b_z-b_{z'}|+
+ |u-u_0|\,|v_z-v_{z'}|\bigr).
+\]
+\end{lemma}
+\begin{proof}
+At the row choosing the larger longitudinal coordinate, expand the difference of the two squared costs. The longitudinal difference has multiplier at least $2(1-2h)$, whereas the transverse multiplier has magnitude at most $4h$. The first bound follows from $4h/(2-4h)<3h$. For the second subtract the nonpositive difference $C(x_0,z)-C(x_0,z')$ from $C(x,z)-C(x,z')$ and expand. The resulting inner product is also bounded above by $2|xx_0|\,|zz'|$.
+\end{proof}
+
+\subsection{Small transverse displacement}
+
+When $v_{z(x)}-v<\varepsilon$, group by the half-open interval of length $\varepsilon$ containing $v$, using the grid with origin zero. Choose any incident $x_0$. All nearest transverse coordinates of participating rows lie in an interval of length $2\varepsilon$. By Lemma~\ref{nearest}, $|z\,z(x)|\le3\varepsilon$, so
+\[
+ C(x,z)\le m(x)+6h\varepsilon.
+\]
+The same estimate holds for $p$, and $m(p)\le C(p,y)\le C(x,y)$. The three squared lengths sum to at most $3C(x,y)+12h\varepsilon$. By Cauchy--Schwarz the squared walk length is at most
+\[
+ 9C(x,y)+36h\varepsilon\le(3+\varepsilon)^2 C(x,y)
+\]
+since $C(x,y)\ge1$.
+
+\subsection{Choosing a representative at larger displacements}
+
+For the remaining pairs take $W=2^j\varepsilon$, $j\ge0$, such that
+\[
+ W\le v_{z(x)}-v<2W.
+\]
+Set $\eta=1/100$. Group by the ordered pair of half-open grid intervals of length $\eta W$ containing $v$ and $v_{z(x)}$, respectively. Among demands of the group choose $(x_0,y_0)$ minimizing
+\[
+ W u_0+\delta_0,\qquad \delta_0=C(x_0,y_0)-m(x_0).
+\]
+The linear term favors low rows. For a higher row the fixed column $z=z(x_0)$ gains relative to its target $y$ as the row moves upward. This gain will control the separation between rows without a second subdivision by deficit.
+
+\begin{lemma}
+For every demand $xy$ in this group, $C(x,z)\le C(x,y)$.
+\end{lemma}
+\begin{proof}
+Put $s=u-u_0$. By the minimizing choice,
+\[
+ \delta_0\le\delta+Ws.
+\]
+The orientation gives $C(x,y)-C(x_0,y)\le\delta$ and $C(x_0,y_0)-C(x,y_0)\le\delta_0$. If $a<a_0$ expand the first inequality; if $a>a_0$ expand the second. In either case
+\[
+ (2-4h)|a-a_0|\le4h|s|+\max\{\delta,\delta_0\},
+ \qquad |a-a_0|\le3h|s|+\delta+\delta_0.
+\]
+
+For $s<0$, nonnegativity of $\delta_0$ already gives $W|s|\le\delta$. Suppose now $s\ge0$. At the representative row compare the actual target $y$, not necessarily $y_0$, with $z$. Put $G_0=C(x_0,y)-C(x_0,z)\ge0$. Since $v$ and $v_{y_0}$ share an interval,
+\[
+ (1-\eta)W\le v_z-v\le(2+\eta)W.
+\]
+Expanding $G_0$ gives $(2-4h)|b-b_z|\le G_0+4h(2+\eta)W$, hence $|b-b_z|\le G_0+9hW$. The cost difference at $x$ now satisfies
+\[
+\begin{aligned}
+ \delta &\ge C(x,y)-C(x,z)\\
+ &=G_0+2s(v_z-v)-2(a-a_0)(b-b_z)\\
+ &\ge (1-2h)G_0+2(1-\eta)Ws-18hW(3hs+2\delta+Ws).
+\end{aligned}
+\]
+Here we used $|a-a_0|\le h$ on the $G_0$ term and the preceding row comparison on the remaining term. Therefore
+\[
+ (1+36hW)\delta\ge [2(1-\eta)-54h^2-18hW]Ws.
+\]
+Since $W\le2h$, the left multiplier is at most $1.000072$ and the right one at least $1.97991$. Combining both signs gives
+\[
+ W|s|\le2\delta,\qquad \delta_0\le3\delta,\qquad
+ W|a-a_0|\le 6h\delta+4W\delta\le14h\delta.
+\]
+
+Finally $v_z$ and $v_{z(x)}$ share the second interval. Lemma~\ref{nearest} gives
+\[
+ C(x,z)-m(x)\le 2\eta W(|s|+3h|a-a_0|)
+ \le 2\eta(2+42h^2)\delta\le0.05\delta .
+\]
+This includes zero deficits and proves the claim.
+\end{proof}
+
+Applying the lemma to $py$ as well gives $|pz|\le |py|\le |xy|$. Thus the walk at these scales has length at most $3|xy|$.
+
+For each fixed orientation and sign, a row in the small-displacement case has its targets in an interval of length $\varepsilon$, and a column has its own fixed interval. At any larger scale the nearest column interval is fixed for a given row and the target interval is fixed for a given column. The other interval is within $2W$ of the fixed one, so there are only $O(1/\eta)$ possibilities. Each vertex thus contributes a bounded number of times at each scale. There are $O(1+\log(1/\varepsilon))$ scales since $W\le2h$. Summing the group sizes and applying Theorem~\ref{transfer} proves Theorem~\ref{main}.
+
+\section{Other dimensions and the planar lower bound}
+
+\begin{corollary}
+In every fixed dimension $d\ge2$ and for $0<\varepsilon<1$ there is a $(3+\varepsilon)$-spanner of sparsity and lightness both $O_d(\varepsilon^{-(d-1)/2})$.
+\end{corollary}
+\begin{proof}
+We give a local version of the directional construction of Fung and T\'oth \cite{FT}. Normalize the least cross distance to one and orient all pairs from the first cluster to the second. Set $\lambda=\sqrt{\varepsilon}/10$. Choose a maximal set of unit vectors at pairwise distances greater than $\lambda$. The disjoint balls of radius $\lambda/2$ about them lie in the annulus of radii $1\pm\lambda/2$, of volume $O_d(\lambda)$. Hence the set has size $O_d(\lambda^{1-d})$, and by maximality every unit direction is within $\lambda$ of some chosen vector.
+
+Assign each pair to such a vector for its unit direction and use that vector as longitudinal axis. The transverse norm of a demand vector is at most $(1+2h)\lambda$, and its longitudinal component is at least $1-\lambda^2/2\ge0.995$. Group the assigned demands by the two transverse grid cubes of diameter $\lambda$ containing their endpoints. Each cube has only $O_d(1)$ partner cubes for this axis.
+
+In a group, all cross vectors between incident rows and columns have positive longitudinal component, at least $0.995-2h$, and transverse norm at most $(3+2h)\lambda$. Choose the row of largest longitudinal coordinate and the column of smallest longitudinal coordinate. Join each to every incident vertex on the other side. For a demand $xy$ use the chosen column and then the chosen row. Each of the three longitudinal differences is at most that of $xy$. Each squared length is therefore at most
+\[
+ |xy|^2+(3+2h)^2\lambda^2\le |xy|^2+0.091\varepsilon .
+\]
+Since $|xy|\ge1$, the total length is at most $(3+\varepsilon)|xy|$. Each axis costs $O_d(n)$ edges. Theorem~\ref{transfer} gives the assertion.
+\end{proof}
+
+\subsection{The lower bound for both quantities}
+
+For sufficiently small $\varepsilon$, put $m=2\lfloor1/(3\sqrt{\varepsilon})\rfloor$. Corollary~1 of \cite{FT} supplies $m$ points of two colors on opposite sides of a unit square forcing $\Omega(m\log\log(1/\varepsilon))$ edges at stretch $3+\varepsilon$. On this single square all available lengths lie in $[1,\sqrt2]$. Thus the same example forces lightness $\Omega(\log\log(1/\varepsilon))$ and suffices for every size cap $N\ge m$.
+
+For each exact size $n\ge m$ we adapt the separated squares of Theorem~2 of \cite{FT}. Place $\lfloor n/m\rfloor$ copies at successive horizontal offsets $12i$ starting at zero. Put any remaining points on the corresponding sides of the next square with the corresponding colors. A route of length at most $(3+\varepsilon)\sqrt2$ between points of one full square cannot leave that square, since different squares are at distance at least eleven. Thus the bound applies separately in each full square, and these squares contain at least $n/2$ points altogether. Every edge costs at least one, but edges between distant copies need not be short. To bound $M$, take trees within full squares, link consecutive full squares by one unlike edge each, and attach each remaining point to an opposite point in the last full square. All these edges cost at most fourteen, so $M=O(n)$. This proves both lower bounds for every such $n$.
+
+The sharper upper estimate in Proposition~1 of \cite{FT} concerns a special equally spaced configuration. Whether the doubly logarithmic order suffices for arbitrary planar inputs remains open. By Theorem~\ref{transfer} it suffices to decide this for the edge count on two separated clusters.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{B} P. Bose, P. Carmi, M. Couture, A. Maheshwari, P. Morin and M. Smid, \href{https://arxiv.org/abs/0712.0554}{Spanners of complete $k$-partite geometric graphs}, arXiv:0712.0554, 2007.
+\bibitem{DPP} M. Damian, S. Pandit and S. Pemmaraju, \href{https://homepage.cs.uiowa.edu/~sriram/papers/DD.Spanner.pdf}{Distributed spanner construction in doubling metric spaces}, OPODIS 2006, author version, p.~10, equation~(1) and Lemma~13.
+\bibitem{DNS} G. Das, G. Narasimhan and J. Salowe, \href{https://ranger.uta.edu/~gdas/websitepages/preprints-papers/malnourished.pdf}{A new way to weigh malnourished Euclidean graphs}, Theorem~1.1 and Section~3.2.
+\bibitem{FT} T. Fung and C. D. T\'oth, \href{https://arxiv.org/pdf/2607.10062v2}{Bichromatic geometric spanners}, arXiv:2607.10062v2, 2026. Conference version: \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.6}{APPROX 2026}.
+\bibitem{LS} H. Le and S. Solomon, \href{https://arxiv.org/pdf/2111.13748}{A unified framework of light spanners II: Fine-grained optimality}, arXiv:2111.13748, 2021, Definitions~1.10--1.11 and Theorem~1.12.
+\bibitem{S} S. Schubr, \href{https://doi.org/10.5281/zenodo.25645269}{Light bichromatic spanners on a line}, Luminary Research Archive, edition~5, 25 December 2026.
+\end{thebibliography}
+\end{document}

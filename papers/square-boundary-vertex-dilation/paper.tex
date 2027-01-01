@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Minimum Vertex Dilation on the Boundaries of Squares and Nearly Square Rectangles}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Among noncrossing chord systems on the boundary of a square, the minimum vertex dilation is approximately $1.42293134$. We give an exact formula valid for all rectangles of aspect ratio at most $1.01$. For arbitrary finite samples containing the corners, the error is at most a constant times the largest boundary gap after normalization. The proof slides two pairs of terminals until competing detours balance, then averages four reflected configurations. It also shows that the central contacts in every nearly optimal triangulation approach the side midpoints. The matching construction completes the midpoint diamond with two kinds of fans at each corner.
+\end{abstract}
+
+\section{Introduction}
+
+How much longer than a straight segment must some trip along a plane graph be? On the perimeter of a square, shortcuts between the top and bottom compete with shortcuts between the left and right sides. The choice of a central diagonal limits both types of travel, even when all other chords can be chosen freely subject to noncrossing.
+
+Galant's talks in 2022 and 2023, reporting joint work with Pilatte and Troestler, proposed the diamond through the four side midpoints with one diagonal \cite{G}. They describe a central quadrilateral reduction, use oppositely oriented pairs of terminals and propose the origin as the unique minimizer in four parameters. The slides report localization near the origin by interval arithmetic and describe the remaining analysis as work in progress. They also credit Pilatte for results on limit triangulations in the circular case.
+
+Here we keep the two extreme chords joining opposite sides separate. This yields six contacts, with no initial assumption that the central strip collapses to a diagonal. Instead of optimizing over all terminal pairs, we prescribe their height difference and slide each pair until the two detour bounds agree. Supporting lines for Euclidean lengths then give both the optimum and a quantitative form of the midpoint condition. Our upper bound uses the proposed central pattern with a modified completion near the corners.
+
+\begin{definition}
+Write $Q_w=[-w,w]\times[-1,1]$, with $1\le w\le101/100$. A \emph{sample} $S$ is a finite subset of its boundary containing all four corners. Its \emph{mesh} $\varepsilon$ is the greatest arclength gap between cyclically consecutive samples. A plane straight-line graph $G$ on precisely $S$ has \emph{vertex dilation}
+\[
+ \delta(G)=\max_{P\ne Q\in S}\frac{d_G(P,Q)}{|P-Q|},
+\]
+where $d_G$ is shortest-path distance with Euclidean edge lengths, infinite between components. Put $\delta(S)=\min_G\delta(G)$.
+\end{definition}
+
+\begin{definition}
+A \emph{boundary system} allows travel along the whole perimeter and along a family of straight chords with endpoints there. Two chords with four distinct endpoints may not alternate in cyclic order. Travel between chords is allowed only at boundary points. Use the infimum of lengths of finite routes of chords and boundary arcs for the distance, and the supremum of the ratios over distinct boundary points for the dilation.
+\end{definition}
+
+There are no interior Steiner vertices. We do not measure distances between interior points of the chords. Neither the problem for regular polygons nor the worst-case minimum dilation triangulation problem \cite[Conjecture~8]{FKP} reduces to the boundary question considered here.
+
+\begin{theorem}\label{main}
+Put
+\[
+ F_w(u)=\frac{\sqrt{w^2+(1-u)^2}+\sqrt{w^2+1}+u}
+                  {2\sqrt{w^2+u^2}},\qquad
+ K(w)=\max_{0\le u\le1} F_w(u).
+\]
+The minimum dilation of a boundary system on $Q_w$ is $K(w)$. For every sample,
+\[
+ \delta(S)=K(w)+O(\varepsilon)
+\]
+as $\varepsilon\to0$, uniformly in $w$. In particular,
+$1.42293133<K(1)<1.42293134$.
+\end{theorem}
+
+We give the stability statement after defining the contacts. The upper bound will also show why locating the contacts does not determine the entire chord system.
+
+\section{The choice of height difference}
+
+Write $f(u)=\sqrt{w^2+(1-u)^2}$ and $G_0=f(0)$. The sign of $F_w'(u)$ is that of
+\[
+ D(u)=w^2-G_0 u+\frac{u^2-u-w^2}{f(u)}.
+\]
+Indeed, $D(u)=2(w^2+u^2)^{3/2}F_w'(u)$. On $[0,1]$ we have
+\[
+ D'(u)=-G_0+\frac{2u-1}{f(u)}
+          +\frac{(u^2-u-w^2)(1-u)}{f(u)^3}<0,
+\]
+since $1/w<G_0$. Also $D(0)>0$ and
+$D(1/5)<1.021-1.41/5-1.16/1.29<0$.
+Let $t$ denote the unique root, so $0<t<1/5$ and $K(w)=F_w(t)$.
+
+For $0\le u\le1/5$, the quotient $F_w(u)$ decreases strictly with $w>0$: the constants $1-u$ and $1$ in the two radicals exceed $u$. In particular,
+\[
+ K(w)\ge F_{1.01}(0.12)>1.416>\sqrt2 .
+\]
+For the middle inequality, bound the two radicals in the numerator below by $1.3395$ and $1.42125$, and the radical in the denominator above by $1.0172$, by squaring.
+
+For completeness the numerical bounds in Theorem~\ref{main} can be verified with rational arithmetic. For $w=1$ put $l=0.12012748993$, $h_0=0.12012748994$. Substitution gives $D(l)>0>D(h_0)$ and
+\[
+ 1.42293133<
+ \frac{f(h_0)+G_0+l}{2\sqrt{1+h_0^2}}
+ \le K(1)\le
+ \frac{f(l)+G_0+h_0}{2\sqrt{1+l^2}}<1.42293134.
+\]
+To reproduce both comparisons, enclose each $\sqrt{p/q}$ between $j/10^{15}$ and $(j+1)/10^{15}$, where $j$ is the integer square root of $\lfloor10^{30}p/q\rfloor$. The last fraction in $D$ has negative numerator, so its lower bound uses the lower endpoint for $f$.
+
+\section{The central strip}
+
+First include all consecutive boundary edges, subdividing any segments on a flat side without changing their length. Draw the cyclic list of vertices abstractly in strictly convex position. Two remaining chords with alternating endpoints would have crossed in the original rectangle. Thus we can complete the abstract graph to a triangulation. We keep the original lengths on all edges, including those added, and do not allow extra switches along overlapping segments. These changes can only decrease the distances being bounded below.
+
+Label the vertices by their sides in four consecutive blocks $L,T,R,B$ (left, top, right, bottom); assign each corner to either incident side. For sufficiently small mesh all four blocks are nonempty. An edge joins opposite blocks. Indeed, otherwise send each block to the corresponding vertex of an auxiliary square, in cyclic order, extending affinely on triangles. Each triangle would map into a single side, giving a filling in the square boundary of a loop of degree one, which is impossible. Edges of both opposite types cannot occur, since they would alternate.
+
+If necessary rotate and rescale so that opposite edges join $T$ to $B$. The new half-width is $v=w$ in the original orientation and $v=1/w$ after the change. The half-height is one. The mesh remains at most $\varepsilon$.
+
+\begin{definition}
+Order the $T$--$B$ edges from left to right. Their two endpoint coordinates are nondecreasing by nonalternation. Denote the first and last edges by $T_1B_1,T_2B_2$, where
+\[
+ T_i=(a_i,1),\qquad B_i=(b_i,-1).
+\]
+The \emph{central strip} lies between these edges, which may coincide or share an endpoint. Its width is $\max(a_2-a_1,b_2-b_1)$. The \emph{contacts} are the four displayed endpoints, counted with multiplicity, and the third vertices of the triangles just to the left and right of the strip, denoted by
+$L_0=(-v,\lambda)$ and $R_0=(v,\mu)$.
+\end{definition}
+
+Indeed, the triangle on the left has its third vertex in the block $L$: the block $R$ is on the other side, and another $T$ or $B$ vertex would give an earlier opposite edge. The right-hand assertion follows in the same way.
+
+\begin{theorem}\label{stability}
+Fix $w$ and put $\eta=\varepsilon+\delta(G)-\delta(S)$ for a graph on the sample. As $\eta\to0$, every such completion has strip width $O(\eta)$ and
+\[
+ \max\{|a_1|,|a_2|,|b_1|,|b_2|,|\lambda|,|\mu|\}=O(\sqrt{\eta}).
+\]
+For $w>1$ the opposite edges must eventually join the original horizontal sides. For a square either orientation is possible.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figure-1.pdf}
+\caption{Left: the two extreme chords and their outer triangles. The dashed segment marks a terminal pair, not a graph edge. Right: the midpoint diamond and a finite selection of the two families of fans in the upper bound. The change of fan on each vertical half-side occurs at height $2/3$ in absolute value.}
+\end{figure}
+
+\section{Balancing the detours}
+
+For terminals $P=(-v,p)$ in $L$ and $Q=(v,q)$ in $R$ set
+\[
+ H(x,p,l)=\max\left\{\sqrt{x^2+(1-p)^2},
+                      \sqrt{x^2+(1-l)^2}+l-p\right\}.
+\]
+Define
+\[
+\begin{aligned}
+ A(p,q)&=H(v+a_1,p,\lambda)+a_2-a_1+H(v-a_2,q,\mu),\\
+ B(p,q)&=H(v+b_1,-p,-\lambda)+b_2-b_1+H(v-b_2,-q,-\mu).
+\end{aligned}
+\]
+Every route has length at least
+\[
+ \min\{A(p,q),B(p,q),4-|p-q|\}.
+\]
+To see this, take the first visit to an endpoint of $T_1B_1$ and the last visit to an endpoint of $T_2B_2$. The edges separate the two terminal blocks in the abstract polygon, so the visits exist and occur in this order, possibly simultaneously. If one visit is at the top and one at the bottom, vertical variation alone gives the third bound.
+
+For two top visits the intermediate length is at least $a_2-a_1$. The prefix to $T_1$ costs at least the direct distance. If $p<\lambda$, the edge $L_0B_1$ separates $P$ from $T_1$; the prefix avoids $B_1$, so it must visit $L_0$. This gives the second term of the maximum in $H$. If $p\ge\lambda$, the direct bound dominates this term by the triangle inequality. Reversing the suffix gives the other term in $A$, and reflection gives $B$ for two bottom visits.
+
+We may now choose hypothetical heights $p,q$. For any subset of the vertices containing the corners and having mesh at most $\varepsilon$, terminals in its side interiors lie within $\varepsilon$ of the desired positions, even at a corner. The displayed lower bound and the denominator $\sqrt{4v^2+(p-q)^2}$ change by $O(\varepsilon)$ under this rounding, uniformly in the contacts. The denominator is bounded away from zero. In particular the terminals need not range over all vertices of the completion.
+
+Use the same $t$ determined by $w$, even when $v=1/w$. Write
+\[
+ f_v=\sqrt{v^2+(1-t)^2},\qquad G_v=\sqrt{v^2+1},\qquad
+ M=f_v+G_v+t.
+\]
+We have $M<3.1$ and $4-2t>3.6$. Consider the two choices
+\[
+ (p,q)=(s+t,s-t)\quad\text{and}\quad(s-t,s+t),
+ \qquad -1+t\le s\le1-t .
+\]
+In each case $A\ge4-2t$ at the lower endpoint and $B\ge4-2t$ at the upper endpoint. If $A-B$ never vanishes for one choice, the smaller bound is at least $4-2t$ at one of these endpoints. Otherwise choose a shift $s_1,s_2$ respectively at which $A=B$ for each choice.
+
+Reflect the second configuration by negating the horizontal coordinate. Take these two configurations and their central inversions. All four have the first orientation, and their top bounds are the two common values, each occurring twice. In this order their shifts are $s_1,s_2,-s_1,-s_2$, their right contact heights are $\mu,\lambda,-\lambda,-\mu$, and their left and right horizontal distances to the top contacts are respectively
+\[
+ \begin{aligned}
+ &(v+a_1,v-a_2,v-b_2,v+b_1),\\
+ &(v-a_2,v+a_1,v+b_1,v-b_2).
+ \end{aligned}
+\]
+Both rows have mean $v-d/2$, where $d=(a_2-a_1+b_2-b_1)/2$ is the mean top gap.
+
+In each top bound use only the direct term on the left and the term through the contact on the right. Writing $X,Y$ for the respective horizontal distances and $m$ for the right contact height, the two vectors in the resulting norms are
+\[
+ U=(X,1-s-t),\qquad V=(Y,1-m).
+\]
+The remaining terms are the top gap and $m-s+t$. Bound each norm below by projection onto the corresponding unit vector
+\[
+ e=(v,1-t)/f_v,\qquad e'=(v,1)/G_v .
+\]
+On averaging the four lower bounds we obtain
+\[
+ M+d\left(1-\frac{v}{2f_v}-\frac{v}{2G_v}\right).
+\]
+The coefficient of $d$ is uniformly positive. Thus at one of the two shifts both detours cost at least $M$, and the mixed route costs more. Including the case without a zero, some pair in the prescribed sample has ratio at least
+\[
+ \frac{M}{2\sqrt{v^2+t^2}}-O(\varepsilon)=F_v(t)-O(\varepsilon).
+\]
+For $v=w$ this is the desired lower bound. For $w>1$ and $v=1/w$ the main term is strictly larger than $K(w)$ by monotonicity at fixed $t$.
+
+\section{Stability of the contacts}
+
+Assume for now the matching finite upper bound proved below. Then $\delta(G)\le K(w)+O(\eta)$, excluding the rotated orientation for fixed $w>1$ and small $\eta$. For a square $v=w$ in either orientation. The strict slack for the case without a zero forces both balancing shifts to exist. At each shift the common bound is at most $M+O(\eta)$ by terminal rounding, since the mixed bound exceeds $M$ by a fixed amount.
+
+The averaged estimate therefore gives $d=O(\eta)$, and each individual projection loss $|U|-e\cdot U$ or $|V|-e'\cdot V$ is $O(\eta)$, since all losses are nonnegative. For any vector $Z$ and unit vector $u$, the squared perpendicular component equals
+$(|Z|-u\cdot Z)(|Z|+u\cdot Z)$. All vectors here are bounded, so the perpendicular components are $O(\sqrt{\eta})$.
+
+Write $\simeq$ for equality up to $O(\sqrt{\eta})$. The four relations for $V$ give
+\[
+ \mu\simeq a_2/v,\qquad \lambda\simeq-a_1/v,\qquad
+ \lambda\simeq b_1/v,\qquad \mu\simeq-b_2/v.
+\]
+The first and third relations for $U$ give
+\[
+ -s_1\simeq(1-t)a_1/v,\qquad s_1\simeq-(1-t)b_2/v .
+\]
+Since both gaps are $O(\eta)$, the first display gives $a_1\simeq-b_2$ and the second gives $a_1\simeq b_2$. This proves the claimed midpoint and width estimates.
+
+\section{Two fans at each corner}
+
+Let $T=(0,1)$, $B=(0,-1)$ and $h=2/3$. Include $TB$. Join $T$ to both vertical sides at every height in $[0,h]$. From each point $(\pm w,h)$ join every point of the corresponding half of the top side. Reflect all these chords in the horizontal axis. The two fans in each corner share their transition chord and occupy disjoint interiors, so the system is noncrossing. The four side midpoints form the diamond. The second fan gives points in the interior of a horizontal half-side an exit other than its two ends.
+
+Pairs on one side or on adjacent sides have boundary routes of ratio at most $\sqrt2$. For opposite vertical sides put
+\[
+ g(u)=f(\min\{u,h\})+\max\{u-h,0\},\qquad 0\le u\le1.
+\]
+From height $u\ge0$ one can reach $T$ at cost at most $g(u)$, using boundary travel above $h$. We have $g(u)\le G_0$ because $f(h)+1/3\le G_0$, equivalent upon squaring to $G_0\le3/2$. For heights of like signs route via the nearer pole to get ratio at most $G_0/w\le\sqrt2$.
+
+For unlike signs let $u\ge v_0$ be the two absolute heights, and $z=(u+v_0)/2$. Route from the higher absolute height to its nearer pole, then to the opposite side midpoint and along that side. The length is at most
+\[
+ g(u)+G_0+v_0\le g(z)+G_0+z
+\]
+since $g(u)-u$ is nonincreasing. For $z\le h$ division by $2\sqrt{w^2+z^2}$ gives $F_w(z)$. For $z\ge h$ the bound becomes
+\[
+ \frac{c+2z}{2\sqrt{w^2+z^2}},\qquad c=f(h)-h+G_0\le2G_0-1<2w^2 .
+\]
+It increases up to $z=1$ since $2w^2-cz>0$. Its final value is at most $1+1/(2G_0)<\sqrt2$.
+
+For opposite horizontal sides take absolute abscissae $x,y$. When the signs differ, travel via $T,B$ gives ratio at most $(2+x+y)/\sqrt{4+(x+y)^2}\le\sqrt2$. For like signs and $x+y\le4/5$ this route gives ratio at most $1.4$. Otherwise use the two transition points on the same vertical side. Writing $L_0^\ast$ for the route length, we obtain
+\[
+ \begin{aligned}
+ L_0^\ast &\le 2h+\sqrt{(w-x)^2+1/9}+\sqrt{(w-y)^2+1/9}\\
+ &\le \frac43+\sqrt{1.01^2+1/9}+\sqrt{0.21^2+1/9}\\
+ &<2\sqrt2 .
+ \end{aligned}
+\]
+Indeed the summands decrease in their arguments $x,y$, and on $x+y=4/5$ convexity gives the maximum at an endpoint. The last two radicals are less than $1.064$ and $0.395$, respectively, by squaring. The denominator is at least two.
+
+This proves the upper bound. Small changes of $h$ also work: the estimates $f(h)+1-h<G_0$, $c<2w^2$ and the last transition-route inequality with $(1-h)^2$ in place of $1/9$ are strict at $2/3$. The midpoint condition does not imply a unique fan completion.
+
+\section{Passing between samples and the boundary}
+
+On each side round to a nearest sample point, breaking ties monotonically and fixing every sample point. Keep the images of the constructed chords, discarding collapsed edges and duplicates, and realize boundary travel by consecutive edges. Cyclic order is preserved weakly, so no alternating pair arises. For opposite sides the routes above have a bounded number of straight pieces before boundary subdivision. Their total length increases by at most $O(\varepsilon)$ and the denominator is at least two. The boundary routes for equal or adjacent sides need no rounding. This proves the finite upper bound and completes the stability argument. When $w=1$, rotation of the construction gives the other orientation as well.
+
+Finally take any boundary system with finite dilation $L$ and a sample of mesh $\varepsilon$. For every original sample pair choose a finite route with ratio at most $L+\varepsilon$. Enlarge the sample by all chord endpoints and boundary turns used in these finitely many routes. The resulting finite plane graph, after subdivision along the sides, still has ratios at most $L+\varepsilon$ on the original pairs. Apply the central strip argument to a completion of this enlarged graph, choosing the rounded terminals only from the original sample. It gives $L+\varepsilon\ge K(w)-O(\varepsilon)$. Letting the mesh tend to zero proves Theorem~\ref{main}.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{FKP} S. P. Fekete, P. Keldenich and M. Perk, \href{https://arxiv.org/abs/2502.18189}{Exact algorithms for minimum dilation triangulation}, preprint, 2025.
+\bibitem{G} D. Galant, \href{https://orbi.umons.ac.be/bitstream/20.500.12907/48115/1/slides.pdf}{Optimal bounds for geometric dilation and computer-assisted proofs}, talks of 7 September 2022 and 3 May 2023, joint work with C. Pilatte and C. Troestler. See the square discussion on pp.~64--73 of the linked 2023 slides.
+\end{thebibliography}
+\end{document}

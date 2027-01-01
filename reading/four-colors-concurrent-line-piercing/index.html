@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2027-01-01"><title>Four Colors Suffice for Concurrent Line Piercing</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+mtable.slices mtd:nth-child(3),mtable.slices mtd:nth-child(6),mtable.palettes mtd:not(:last-child){border-right:1px solid currentColor}
+mtable.palettes mtr:first-child mtd{border-bottom:1px solid currentColor}
+mtable.palettes mtd:nth-child(2){text-align:left}
+main.article-reader-body math, body.article-reader main math {font-family:"OpenCombGeo Math","STIX Two Math","Cambria Math","Latin Modern Math","DejaVu Math TeX Gyre","Noto Sans Math",math,serif}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/four-colors-concurrent-line-piercing/">Result overview</a><a href="../../preprints/four-colors-concurrent-line-piercing.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Four Colors Suffice for Concurrent Line Piercing</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">1 January 2027</p><div class="abstract"><p class="abstract-title">Abstract</p><p>Let four families of nonempty compact connected sets in the plane
+have bounded union. If every three sets from different families admit a
+common line transversal, then three concurrent lines pierce one entire
+family. This reduces the number of families in Csizmadia’s theorem from
+five to four. It suffices that for each such triple the three convex
+hulls of pairwise unions have a common point. For unbounded unions we
+allow three parallel lines as well. The proof uses a balance condition
+on the six sectors of three concurrent lines. Its solutions have odd
+total degree modulo two, but a half-turn exchanges two classes of
+solutions of equal degree unless some family is pierced.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="introduction">1. Introduction</h2>
+<p>A family of plane sets has property
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(3)</annotation></semantics></math>
+if every subfamily of at most three members admits a line transversal,
+that is, a line meeting every member of the subfamily. How many lines
+suffice to <em>pierce</em> the whole family, in the sense that their
+union meets every member? For compact convex sets, Eckhoff [<a href="#ref-E">3</a>] proved that four lines suffice and asked whether
+three would do. McGinnis and Zerbib [<a href="#ref-MZ">6</a>] answered
+this question affirmatively by proving a colorful theorem.</p>
+<p>In the colorful problem we have several families, called colors. A
+<em>rainbow triple</em> consists of one member from each of three
+distinct colors. Only rainbow triples are tested, and the conclusion is
+required for just one color. Thus fewer colors make the problem harder:
+a theorem for fewer colors can always be applied to a subcollection of
+the colors. Taking all families equal recovers the uncolored
+conclusion.</p>
+<div class="definition">
+<p><strong>Definition 1</strong>. Following Holmsen [<a href="#ref-H">4</a>], we call
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A,B,C</annotation></semantics></math>
+a <em>tight triple</em> if
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>conv</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mo>conv</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>∪</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mo>conv</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo>∪</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mi>∅</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{conv}(A\cup B)\cap\operatorname{conv}(B\cup C)
+ \cap\operatorname{conv}(C\cup A)\ne\varnothing .</annotation></semantics></math></p>
+</div>
+<p>We use the symmetric formula as in McGinnis [<a href="#ref-M">5,
+Section 1</a>]. A line transversal implies tightness: select one point
+of each set on the line and take the middle point. The converse fails
+even for three closed unit disks centered at the vertices of an
+equilateral triangle of side
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>.
+The centroid is at distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt{3}/2</annotation></semantics></math>
+from each side, so it belongs to all three pair hulls. Yet the centers
+cannot lie in a strip of width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>,
+since the minimum width of the triangle is its altitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3\sqrt{3}/2</annotation></semantics></math>.</p>
+<p>McGinnis and Zerbib [<a href="#ref-MZ">6, Theorem 1.1</a>] treated
+six colors of compact connected sets under the tightness hypothesis,
+without requiring concurrence. For rainbow triples with line
+transversals, Csizmadia [<a href="#ref-C">2, Theorems 3 and 10</a>]
+reduced six colors to five and obtained concurrent lines for bounded
+unions, allowing also parallel lines in general. Our result concerns the
+number of colors.</p>
+<span id="main-theorem-anchor"></span><div id="main" class="theorem">
+<p><strong>Theorem 2</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℱ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ℱ</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">\mathcal F_1,\ldots,\mathcal F_4</annotation></semantics></math>
+be families of nonempty compact connected sets in the plane. Suppose
+that every rainbow triple is tight. Then some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℱ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\mathcal F_c</annotation></semantics></math>
+can be pierced by three concurrent or three parallel lines. If the union
+of all the sets is bounded, three concurrent lines suffice.</em></p>
+</div>
+<p>In particular the theorem applies when every rainbow triple has a
+line transversal. We do not prescribe a point or a direction for one of
+the lines, as in the additional conclusions discussed in [<a href="#ref-C">2</a>]. McGinnis and Zerbib [<a href="#ref-Survey">7,
+Section 3.4, before Theorem 3.9</a>] suggest that even three families
+should suffice for compact convex sets under the transversal hypothesis,
+without requiring concurrence. Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a> does not settle
+that question.</p>
+<p>The proofs in [<a href="#ref-MZ">6</a>; <a href="#ref-C">2</a>] use
+the colorful Knaster–Kuratowski–Mazurkiewicz theorem to find regions
+containing sets of distinct colors. We keep the geometric obstruction
+provided by three alternating sectors, but instead of assigning distinct
+colors to regions we balance equal contributions from the four colors.
+At balance, the even and odd sectors must use disjoint pairs of colors.
+The main point is to follow the degree contributed by each of two
+classes of balanced configurations as the initial ray turns. We need not
+follow any individual configuration continuously.</p>
+<h2 id="sectors-and-the-balance-map">2. Sectors and the balance map</h2>
+<p>We first prove the bounded case. An empty family gives the conclusion
+at once. By a similarity put all the sets in the open unit disk.
+Suppose, to the contrary, that no color can be pierced by three
+concurrent lines.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+for the closed unit disk,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mi>α</mi><mo>,</mo><mo>sin</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(\alpha)=(\cos\alpha,\sin\alpha)</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>g</mi><mo>∈</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mn>3</mn></msup><mo>:</mo><msub><mi>g</mi><mn>0</mn></msub><mo>+</mo><msub><mi>g</mi><mn>1</mn></msub><mo>+</mo><msub><mi>g</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>X</mi><mo>=</mo><mi>D</mi><mo>×</mo><mi>Δ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta=\{g\in[0,1]^3:g_0+g_1+g_2=1\},\qquad X=D\times\Delta .</annotation></semantics></math>
+The interior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+and boundary of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+are taken in its four-dimensional affine span. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">(p,g)\in X</annotation></semantics></math>
+and an initial angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mn>0</mn></msub><mo>=</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\alpha_0=\theta</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><mi>π</mi><msub><mi>g</mi><mrow><mi>i</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>3</mn></mrow></mrow></msub><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_{i+1}=\alpha_i+\pi g_{i\bmod 3}\qquad(0\le i&lt;6).</annotation></semantics></math>
+The six rays from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+in directions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>α</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(\alpha_i)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">0\le i&lt;6</annotation></semantics></math>,
+form at most three lines, since opposite rays differ in angle by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.
+Index sectors modulo six, with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo>+</mo><mi>r</mi><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mi>r</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>α</mi><mi>i</mi></msub><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msub><mi>α</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S_i=\{p+r v(\alpha):r&gt;0,\ \alpha_i&lt;\alpha&lt;\alpha_{i+1}\}.</annotation></semantics></math>
+Thus a zero gap gives an empty sector.</p>
+<div id="alternate" class="lemma">
+<p><strong>Lemma 3</strong>. <em>If all gaps are positive, three sets
+contained respectively in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>,</mo><msub><mi>S</mi><mn>2</mn></msub><mo>,</mo><msub><mi>S</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">S_0,S_2,S_4</annotation></semantics></math>
+cannot be tight. The same holds for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>,</mo><msub><mi>S</mi><mn>3</mn></msub><mo>,</mo><msub><mi>S</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">S_1,S_3,S_5</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">i=0,2,4</annotation></semantics></math>
+the open half-plane with directions from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\alpha_i+\pi</annotation></semantics></math>
+contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>i</mi><mo>+</mo><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">S_{i+2}</annotation></semantics></math>,
+hence the convex hull of the corresponding pair of sets. The first two
+half-planes intersect in precisely
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>2</mn></msub><annotation encoding="application/x-tex">S_2</annotation></semantics></math>,
+which misses the third. Shifting the indices proves the other
+assertion. ◻</p>
+</div>
+<p>For each color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">E_{ci}</annotation></semantics></math>
+be the event in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℝ</mi><mi>/</mi><mn>2</mn><mi>π</mi><mi>ℤ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X\times(\mathbb R/2\pi\mathbb Z)</annotation></semantics></math>
+that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math>
+contains an entire member of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℱ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\mathcal F_c</annotation></semantics></math>.
+This is open. Indeed, for any particular member so contained, its
+distance from the vertex is positive and its directions, lifted into the
+defining interval, stay a positive distance from both endpoints by
+compactness. These strict inequalities persist under small
+perturbations, also for an interval of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.</p>
+<p>For each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+the six events cover the parameter space. Otherwise every member of that
+color meets the lines: a connected member missing them lies in one
+component of their complement, hence in one nonempty sector. Even if
+lines coincide we can complete them to three distinct lines through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+contrary to our assumption.</p>
+<p>Use the product metric with the usual circle distance. For a
+parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=(p,g,\theta)</annotation></semantics></math>
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>dist</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><msubsup><mi>E</mi><mrow><mi>c</mi><mi>i</mi></mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi></mrow></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>q</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>d</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>5</mn></munderover><msub><mi>d</mi><mrow><mi>c</mi><mi>j</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><msub><mi>q</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">d_{ci}(y)=\operatorname{dist}(y,E_{ci}^{\mathrm{comp}}),\qquad
+ q_{ci}=\frac{d_{ci}}{\sum_{j=0}^5 d_{cj}},\qquad
+ x_i=\frac32\sum_{c=1}^4 q_{ci}.</annotation></semantics></math> Here
+the superscript on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">E_{ci}</annotation></semantics></math>
+denotes the complement, which is nonempty because the sector can
+collapse. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">q_{ci}</annotation></semantics></math>
+are continuous, sum to one in each row, and are positive only on the
+indicated events. The masses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>
+sum to six. Since a half-turn is an isometry of the parameter space,
+<span id="shift" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>θ</mi><mo>+</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>q</mi><mrow><mi>c</mi><mo>,</mo><mi>i</mi><mo>+</mo><mn>3</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{shift}
+ q_{ci}(p,g,\theta+\pi)=q_{c,i+3}(p,g,\theta).</annotation></semantics></math><span class="equation-tag">(1)</span></span></p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>h</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>3</mn></msup><mo>:</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">H=\{h\in\mathbb R^3:\sum_i h_i=0\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>π</mi><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u_i=v(i\pi/3)</annotation></semantics></math>.
+For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>θ</mi></msub><mo>:</mo><mi>X</mi><mo>→</mo><mi>H</mi><mo>×</mo><msup><mi>ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F_\theta:X\to H\times\mathbb R^2</annotation></semantics></math>
+by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></msubsup><mo>,</mo><mspace width="0.222em"></mspace><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>5</mn></munderover><msub><mi>x</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">F_\theta(p,g)=
+ \left((x_i+x_{i+3}-2)_{i=0}^2,\ \sum_{i=0}^5 x_i u_i\right).</annotation></semantics></math>
+The vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_i</annotation></semantics></math>
+are fixed, not the actual ray directions.</p>
+<div id="pattern" class="lemma">
+<p><strong>Lemma 4</strong>. <em>The map vanishes precisely when
+<span id="alternating" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msup><mi>t</mi><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>−</mo><mn>1</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{alternating}
+ x_i=1+(-1)^i t\quad(0\le i&lt;6),\qquad -1\le t\le1 .</annotation></semantics></math><span class="equation-tag">(2)</span></span>
+There are no zeros on the boundary of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> At a zero the opposite masses sum to two and their
+three differences form a vector in the kernel of the matrix with columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u_0,u_1,u_2</annotation></semantics></math>.
+This kernel is spanned by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-1,1)</annotation></semantics></math>,
+giving <a href="#alternating" data-reference-type="eqref" data-reference="alternating">(2)</a> by nonnegativity. The
+converse follows by substitution.</p>
+<p>A vanishing gap omits two opposite sectors, contrary to their
+required sum. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|p|=1</annotation></semantics></math>
+and all gaps are positive, directions from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+into the disk lie in the open inward semicircle. At most three rays lie
+strictly inside it, one per opposite pair. Thus it meets at most four
+consecutive sectors, leaving two adjacent masses zero. This contradicts
+<a href="#alternating" data-reference-type="eqref" data-reference="alternating">(2)</a>, in which adjacent masses
+sum to two. ◻</p>
+</div>
+<h2 id="an-odd-degree">3. An odd degree</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>deg</mo><mn>2</mn></msub><annotation encoding="application/x-tex">\deg_2</annotation></semantics></math>
+for Brouwer degree at zero reduced modulo two, using affine coordinates
+on the domain and linear coordinates on the target. We use additivity,
+excision, homotopy invariance in the absence of boundary zeros, and the
+count modulo two at regular zeros; see [<a href="#ref-Degree">1,
+Theorems 3.9, 3.10 and 3.15</a>].</p>
+<div id="degree" class="lemma">
+<p><strong>Lemma 5</strong>. <em>For every initial angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>deg</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mi>θ</mi></msub><mo>,</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\deg_2(F_\theta,U)=1</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+be uniform in arc length on the unit circle. Replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>
+by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><mn>6</mn><mspace width="0.167em"></mspace><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>∈</mo><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">m_i=6\,\mathbb P(z\in S_i).</annotation></semantics></math>
+These masses are continuous by dominated convergence: for limiting
+parameters the only possible exceptional circle points are the vertex
+and intersections with the finitely many rays. Thus their sum is six
+even at boundary centers. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|p|=1</annotation></semantics></math>,
+every circle point other than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is seen in the open inward semicircle. Consequently the missing sectors
+in the proof of Lemma <a href="#pattern" data-reference-type="ref" data-reference="pattern">4</a> have zero mass for both systems. Straight
+interpolation between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>i</mi></msub><annotation encoding="application/x-tex">m_i</annotation></semantics></math>
+gives a homotopy without boundary zeros.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|p|&lt;1</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>p</mi><mo>⋅</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a=p\cdot v(\alpha)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">b=(1-|p|^2+a^2)^{1/2}</annotation></semantics></math>.
+The ray in direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(\alpha)</annotation></semantics></math>
+reaches the circle at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>p</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=p+(b-a)v(\alpha)</annotation></semantics></math>.
+Writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=v(\phi)</annotation></semantics></math>
+and differentiating with respect to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>,
+take the scalar product with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v'(\alpha)</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>v</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>z</mi><mo>⋅</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">v'(\phi)\cdot v'(\alpha)=z\cdot v(\alpha)=b</annotation></semantics></math>,
+we obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>ϕ</mi><mi>′</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b\phi'=b-a</annotation></semantics></math>.
+Thus the direction of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">z-p</annotation></semantics></math>
+has density
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">f_p(\alpha)=\frac{1}{2\pi}\left(1-\frac{a}{b}\right).</annotation></semantics></math>
+Opposite densities sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">1/\pi</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>+</mo><msub><mi>m</mi><mrow><mi>i</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>=</mo><mn>6</mn><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">m_i+m_{i+3}=6g_i</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\le i\le2</annotation></semantics></math>.
+The first component of the model map therefore forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>0</mn></msub><mo>=</mo><msub><mi>g</mi><mn>1</mn></msub><mo>=</mo><msub><mi>g</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">g_0=g_1=g_2=1/3</annotation></semantics></math>.</p>
+<p>At these gaps let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+be rotation by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>+</mo><mi>π</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\theta+\pi/6</annotation></semantics></math>
+and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mi>R</mi><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_i=Ru_i</annotation></semantics></math>,
+the midpoint directions. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>s</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>p</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>s</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">h_p(s)=s/(1-|p|^2+s^2)^{1/2}</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>−</mo><msub><mi>m</mi><mrow><mi>i</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>=</mo><mi>−</mi><mfrac><mn>6</mn><mi>π</mi></mfrac><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>π</mi><mi>/</mi><mn>6</mn></mrow><mrow><mi>π</mi><mi>/</mi><mn>6</mn></mrow></msubsup><msub><mi>h</mi><mi>p</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>p</mi><mo>⋅</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><mi>π</mi><mi>/</mi><mn>6</mn><mo>+</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>δ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">m_i-m_{i+3}=-\frac6\pi\int_{-\pi/6}^{\pi/6}
+ h_p\big(p\cdot v(\alpha_i+\pi/6+\delta)\big)\,d\delta .</annotation></semantics></math>
+The two arguments at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">-\delta</annotation></semantics></math>
+sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>p</mi><mo>⋅</mo><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">2\cos(\delta)\,p\cdot v_i</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>p</mi></msub><annotation encoding="application/x-tex">h_p</annotation></semantics></math>
+is odd and strictly increasing, the sum of its two values has the same
+sign as this sum of arguments, including zero. Hence for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p\ne0</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>⋅</mo><mi>R</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>5</mn></munderover><msub><mi>m</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>i</mi></msub><mo>−</mo><msub><mi>m</mi><mrow><mi>i</mi><mo>+</mo><mn>3</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>p</mi><mo>⋅</mo><msub><mi>v</mi><mi>i</mi></msub><mo>&lt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">p\cdot R\sum_{i=0}^5 m_i u_i
+ =\sum_{i=0}^2 (m_i-m_{i+3})\,p\cdot v_i&lt;0 ,</annotation></semantics></math>
+as the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+span the plane. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=0</annotation></semantics></math>
+all six masses are one, giving the only zero.</p>
+<p>The model is smooth near this zero. At equal gaps the derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>−</mo><msub><mi>m</mi><mrow><mi>i</mi><mo>+</mo><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">m_i-m_{i+3}</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+at zero is the functional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>↦</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mi>/</mi><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>w</mi><mo>⋅</mo><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w\mapsto-(6/\pi)w\cdot v_i</annotation></semantics></math>,
+since the integral of the unit direction over the sector is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>.
+The rotated second component therefore has derivative
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mfrac><mn>6</mn><mi>π</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><msub><mi>v</mi><mi>i</mi></msub><msubsup><mi>v</mi><mi>i</mi><mi>𝖳</mi></msubsup><mo>=</mo><mi>−</mi><mfrac><mn>9</mn><mi>π</mi></mfrac><msub><mi>I</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">-\frac6\pi\sum_{i=0}^2 v_i v_i^{\mathsf T}=-\frac9\pi I_2 .</annotation></semantics></math>
+The first component is independent of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+and has derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">6I</annotation></semantics></math>
+on the gap tangent plane
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.
+The full derivative is invertible, so the unique zero contributes one
+modulo two. ◻</p>
+</div>
+<h2 id="the-half-turn">4. The half-turn</h2>
+<div id="pairs" class="lemma">
+<p><strong>Lemma 6</strong>. <em>At each zero, the colors with positive
+entries in even columns of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q_{ci})</annotation></semantics></math>
+form a pair. The colors with positive entries in odd columns form the
+complementary pair.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Choose the parity with mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">1+|t|</annotation></semantics></math>
+in each of its three sectors, taking either in a tie. Join each of its
+columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+to the colors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_{ci}&gt;0</annotation></semantics></math>.
+A matching covering the three columns would give a rainbow triple
+forbidden by Lemma <a href="#alternate" data-reference-type="ref" data-reference="alternate">3</a>. Each column has a neighbor, and any
+two columns have at least two neighbors between them: together they
+carry mass at least two, while one color supplies only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math>.
+Hall’s theorem now forces the three columns together to have at most two
+neighbors. In particular,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><mo>⋅</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>=</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">3(1+|t|)\le 2\cdot\frac32=3 .</annotation></semantics></math>
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>
+and the same argument applies to the other parity. Every color occurs
+somewhere because its row sums to one. The two pairs must therefore be
+disjoint. ◻</p>
+</div>
+<figure><img src="figure-1.png" alt="The initial ray points right, then left. The teal and blue dots stay in place as their even sector labels become odd."><figcaption>Half-turn of the initial ray (bold arrow). Each dot represents half a unit of mass, not a set. The sector labels change, but the colors stay in place. This diagram illustrates the split in Lemma 6.</figcaption></figure><p>Consider the compact joint zero set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>X</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>:</mo><msub><mi>F</mi><mi>θ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Z=\{(p,g,\theta)\in X\times[0,\pi]:F_\theta(p,g)=0\}.</annotation></semantics></math>
+On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+the pair of even colors is locally constant: one positive entry for each
+of its two colors persists nearby, and Lemma <a href="#pairs" data-reference-type="ref" data-reference="pairs">6</a> allows no third
+color. Split
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+into compact sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>0</mn></msub><mo>,</mo><msub><mi>Z</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Z_0,Z_1</annotation></semantics></math>
+according as color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+occurs in even or odd columns. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z_j(\theta)</annotation></semantics></math>
+for their slices in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.</p>
+<p>For each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_j(\theta)</annotation></semantics></math>
+to be the degree modulo two of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">F_\theta</annotation></semantics></math>
+on an open neighborhood
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z_j(\theta)</annotation></semantics></math>
+whose closure is compact in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+and disjoint from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mn>1</mn><mo>−</mo><mi>j</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z_{1-j}(\theta)</annotation></semantics></math>.
+Such a neighborhood exists by compactness and separation; excision makes
+the degree independent of its choice. An empty slice contributes zero.
+By additivity and Lemma <a href="#degree" data-reference-type="ref" data-reference="degree">5</a>,
+<span id="sum" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>D</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{sum}
+ D_0(\theta)+D_1(\theta)=1\pmod 2 .</annotation></semantics></math><span class="equation-tag">(3)</span></span></p>
+<p>Both degrees are constant on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,\pi]</annotation></semantics></math>.
+Indeed, fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+as above. For all sufficiently close angles the selected slice stays
+inside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+and the other slice misses its closure. Otherwise compactness of the
+respective joint sets gives a limiting zero violating one of these
+conditions at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.
+This also shows that an empty slice remains empty locally. Homotopy
+invariance on the fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+proves local constancy, hence constancy on the interval.</p>
+<p>By <a href="#shift" data-reference-type="eqref" data-reference="shift">(1)</a>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Z</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z_0(\pi)=Z_1(0)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Z</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z_1(\pi)=Z_0(0)</annotation></semantics></math>
+as subsets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.
+Moreover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>π</mi></msub><annotation encoding="application/x-tex">F_\pi</annotation></semantics></math>
+is obtained from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>0</mn></msub><annotation encoding="application/x-tex">F_0</annotation></semantics></math>
+by negating the second component. This target transformation is a
+rotation through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>
+on the last two coordinates and is joined to the identity through
+invertible maps. Using the same isolating neighborhood at the two
+endpoints gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>D</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_0(\pi)=D_1(0)</annotation></semantics></math>.
+Constancy now contradicts <a href="#sum" data-reference-type="eqref" data-reference="sum">(3)</a>, proving the bounded case of Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>.</p>
+<h2 id="compactness-and-scope">5. Compactness and scope</h2>
+<p>For the general case consider triples of real projective lines whose
+homogeneous coefficient vectors have determinant zero. This is a closed
+subset of the cube of the dual projective plane, hence compact. Its
+triples have a common projective point. For any compact affine set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>,
+the condition that at least one of the three lines meet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+is closed: for each choice of line project the closed incidence set in
+the product with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>,
+then take the finite union.</p>
+<p>A triple meeting every member of a nonempty family in this sense
+yields the required affine lines. Discard repetitions and the line at
+infinity, which hits no affine set. The remaining lines pass through a
+common affine point or share a direction, and can be completed to three
+distinct lines of the same kind. Thus if no color admits the desired
+piercing, compactness gives a finite subfamily of each color already
+admitting no such triple. Their union is bounded, contrary to the
+bounded case. This proves Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>.</p>
+<div class="corollary">
+<p><strong>Corollary 7</strong>. <em>For four finite families of
+nonempty connected plane sets, compactness of the members is
+unnecessary: if every rainbow triple is tight, three concurrent lines
+pierce one family.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Use the reduction of McGinnis and Zerbib [<a href="#ref-MZ">6, Section 3</a>]. For each rainbow triple choose a
+common point of the three pair hulls and express it in each hull as a
+finite convex combination of points of the pair. In each member mark all
+its points used in these expressions and one additional point of the
+member. Replace the member by the convex hull of its marked points. The
+resulting compact convex sets still satisfy tightness and have bounded
+union. A line meeting a replacement meets the original member: the
+projection of the original member onto a normal to the line is an
+interval by connectedness and contains the projection of the
+replacement. Apply Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>. ◻</p>
+</div>
+<p>The use of four colors in Lemma <a href="#pairs" data-reference-type="ref" data-reference="pairs">6</a> is essential to
+this argument. With three colors supplying mass two each, one could
+assign the first color mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>
+in every even column, the second
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>
+in every odd column, and the third
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>
+in every column. All columns would have mass one and neither parity
+would admit a rainbow matching, yet the third color would occur in both.
+This is only a table of masses, not a geometric counterexample.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-Degree"><p>P. Benevieri, M. Furi, M. P. Pera and M. Spadini, <a
+href="https://arxiv.org/abs/2304.06463">An introduction to topological
+degree in Euclidean spaces</a>, preprint, 2023.</p>
+</li><li id="ref-C"><p>M. Csizmadia, <a
+href="https://doi.org/10.1016/j.disc.2026.115248">Improvement on line
+transversals of families of connected sets in the plane</a>, Discrete
+Math. <strong>349</strong> (2026), 115248.</p>
+</li><li id="ref-E"><p>J. Eckhoff, <a href="https://doi.org/10.1007/BF02189319">A
+Gallai-type transversal problem in the plane</a>, Discrete Comput. Geom.
+<strong>9</strong> (1993), 203–214.</p>
+</li><li id="ref-H"><p>A. F. Holmsen, <a
+href="https://doi.org/10.1007/978-3-642-41498-5">Geometric transversal
+theory:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(3)</annotation></semantics></math>-families
+in the plane</a>, in Geometry—Intuitive, Discrete, and Convex, Bolyai
+Soc. Math. Stud. <strong>24</strong> (2013), 187–203.</p>
+</li><li id="ref-M"><p>D. McGinnis, <a
+href="https://doi.org/10.1016/j.comgeo.2024.102087">Piercing families of
+convex sets in the plane that avoid a certain subfamily with lines</a>,
+Comput. Geom. <strong>120</strong> (2024), 102087.</p>
+</li><li id="ref-MZ"><p>D. McGinnis and S. Zerbib, <a
+href="https://doi.org/10.1137/21M1408920">Line transversals in families
+of connected sets in the plane</a>, SIAM J. Discrete Math.
+<strong>36</strong> (2022), 2916–2919.</p>
+</li><li id="ref-Survey"><p>D. McGinnis and S. Zerbib, <a
+href="https://arxiv.org/abs/2408.03921">Using the KKM theorem</a>,
+preprint, 2024.</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Four Colors Suffice for Concurrent Line Piercing, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, January 1, 2027. <a href="https://opencombgeo.github.io/preprints/four-colors-concurrent-line-piercing.pdf">https://opencombgeo.github.io/preprints/four-colors-concurrent-line-piercing.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2027fourcolors,
+ author = {Alexander Tolmachev},
+ title = {Four Colors Suffice for Concurrent Line Piercing},
+ year = {2027},
+ howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+ url = {https://opencombgeo.github.io/preprints/four-colors-concurrent-line-piercing.pdf}
+}
+</pre></details></div></main></body></html>
