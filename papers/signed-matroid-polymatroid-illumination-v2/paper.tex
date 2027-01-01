@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\title{Illumination of signed matroid and real polymatroid independence bodies}
+\author{Alexander Tolmachev}
+\date{1 January 2027 \textperiodcentered{} v2 (first published 30 December 2026)}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+We prove the Hadwiger--Boltyanski illumination conjecture for the signed independence body of every normalized real polymatroid, without a lower bound on the density of its rank function. Equality holds precisely for products of intervals and coordinate diamonds. In dimension $d\ge3$ every other body in the class admits at most $2^d-2$ illuminating directions in opposite pairs. This includes all loopless matroids. We use submodularity twice: to transfer illumination through contractions even when the contracted function is not normalized, and to relate the number of greedy representations of a vertex to the chance of illuminating it by a random ordering. Near the density threshold we instead construct directions by propagating signs along a chain of sets. For simple functions we also give an exponential saving when the largest set $A$ with $f(A)=|A|$ has cardinality bounded away from $d$ as a fraction of $d$.
+\end{abstract}
+\noindent\textbf{Keywords.} Illumination; unconditional convex bodies; matroids; polymatroids; submodularity.
+
+\section{Introduction}
+The Hadwiger--Boltyanski conjecture asserts that every convex body in $\mathbb R^d$ can be illuminated by at most $2^d$ directions and that equality holds precisely for parallelotopes. A direction $v$ illuminates a boundary point $x$ of a convex body $K$ when $x+tv\in\operatorname{int}K$ for some $t>0$. We write $I(K)$ for the minimum size of an illuminating family. For centrally symmetric bodies one may further ask for such a family closed under taking opposite directions.
+
+For unconditional convex bodies, Sun and Vritsiou \cite{sun,sun-symmetric} proved the strict opposite-paired bound $2^d-2$ in dimensions three and four and several higher-dimensional classes, introducing deep illumination in their work on 1-symmetric bodies. Rotem, Schejter and Slomka \cite{rotem} recently strengthened ordinary bounds in the permutation-invariant case. Methods especially close to ours are the parity selector of AUREOLE \cite{seraph}, its complement-invariant variant and the strict opposite-row repair under transverse two-generation in \cite{tt2}. The ZERO-CROWN manuscript in \cite{seraph} establishes the nonstrict bound for unconditional reflexive lattice polytopes in all dimensions and reports stronger five-dimensional bounds for unconditional bodies with signed zero-one vertices, including $24$ for the five-dimensional nonparallelotopes in the matroid class considered here. The KYRIE::2 manuscript in that compilation establishes product and sum illumination transfers for planar absolute profiles and binary recursive constructions. The signed support chain covers in SERAPH-5, the preceding constructions and the earlier deep illumination method are antecedents of our constructions.
+
+Our hypothesis concerns the right-hand sides of the defining inequalities, rather than symmetries permuting the coordinates. Throughout, $E=[d]$.
+\begin{definition}
+A normalized real polymatroid function is a nondecreasing submodular function $f:2^E\to\mathbb R_{\ge0}$ with $f(\varnothing)=0$ and $f(\{i\})=1$ for every $i$. Its signed independence body is
+\[
+ K_f=\left\{x\in\mathbb R^d:\sum_{i\in A}|x_i|\le f(A)\quad(A\subseteq E)\right\}.
+\]
+We say that $f$ satisfies the half-density condition if $f(A)\ge |A|/2$ for all $A$. We call $f$ simple if $f(\{i,j\})>1$ for every distinct $i,j$. For a loopless matroid $M$ with rank function $r$ we abbreviate $K_r$ by $K_M$.
+\end{definition}
+These bodies are unconditional, contain $[-1/2,1/2]^d$ under the half-density condition, and have coordinate intercepts one. For a matroid the positive section is Edmonds' classical independence polytope \cite{edmonds-poly}. The half-density condition in that case is equivalent to partitioning the matroid ground set into two independent sets \cite{edmonds-partition}. Schejter \cite{schejter} studied bodies given by submodular inequalities on complex coordinate moduli and proved a fractional complex illumination bound; the ordinary real question is different. The anti-blocking bodies of \cite{goel} lie in the nonnegative orthant, not in general their unconditional reflections. The finite-boundary result of Schejter \cite{finite} gives important strict bounds when only a limited number of points require illumination, but signed matroid bodies can have many more vertices.
+
+
+The first edition \cite{first} proved the conjecture for all loopless matroids and for real functions satisfying half-density. The difficulty in removing half-density is that many coordinates can vanish on a tight constraint. For a matroid the remaining entries at a vertex have absolute value one. For a real function some of them can be strictly fractional, and their signs need not be forced for a direction to illuminate the vertex. We exploit this freedom.
+
+\begin{theorem}\label{thm:main}
+For every normalized real polymatroid function $f$ on $d\ge1$ elements, $K_f$ admits at most $2^d$ illuminating directions in opposite pairs. The following conditions are equivalent:
+\begin{enumerate}
+\item $I(K_f)=2^d$;
+\item $K_f$ is a parallelotope;
+\item $f$ is a direct sum of rank-one functions on blocks of cardinality one or two, i.e., $f(A)$ counts the blocks met by $A$.
+\end{enumerate}
+In these cases $K_f$ is a Cartesian product of intervals and coordinate diamonds. In every other case with $d\ge3$, at most $2^d-2$ directions in opposite pairs suffice.
+\end{theorem}
+In particular, for a loopless matroid equality holds exactly for direct sums of single free elements and two-element rank-one matroids. No representability assumption is needed. The ordinary, not necessarily paired, strict bound in dimension two follows from Levi \cite{levi}. We also obtain a quantitative bound that does not require the density hypothesis.
+\begin{theorem}\label{thm:exp}
+If $f$ is simple and $m=\max\{|A|:f(A)=|A|\}$, then the number of opposite pairs required is at most
+\[
+ \left\lceil 2^{d-1}(3/4)^{d-m}\big(1+\log(2^d d!)\big)\right\rceil .
+\]
+\end{theorem}
+
+We first treat simple functions. Write $\Delta_f(A)=|A|-2f(A)$ and omit the subscript when it is clear. A contraction argument reduces the problem to the case where $\Delta(E)$ exceeds the deficiency of every proper nonempty set. When $\Delta(E)$ is small we use perturbed sign vectors, treating the odd boundary case $\Delta(E)=1$ separately. For larger deficiencies we exploit the limited number of unit entries. The key to the resulting finite estimates is a trade-off: comparabilities among fractional positions improve the probability of illumination, while incomparable positions increase the multiplicity with which a vertex is counted. Finally we recover nonsimple functions by an absolute-value substitution from \cite{first}.
+
+\section{Vertices and contraction}
+\begin{definition}
+For $x\in K_f$ a set $A$ is tight if $\sum_{i\in A}|x_i|=f(A)$. Write $S$ for the support of $x$. The inward margin of a vector $v$ on $A$ is
+\[
+ M_x(A,v)=-\sum_{i\in A\cap S}(\operatorname{sgn}x_i)v_i-\sum_{i\in A\setminus S}|v_i|.
+\]
+\end{definition}
+This is the negative right derivative of the left side in the direction $v$. Illumination is equivalent to positive margins on all nonempty tight sets: for a sufficiently small positive step each modulus is affine in the step, and there are only finitely many inequalities. The necessity follows also by convexity. It suffices to illuminate vertices. Indeed, for a convex combination one may illuminate any term of positive weight and scale the step by that weight.
+
+We recall the greedy description \cite{edmonds-poly}. For any ordering of $E$, assign to each coordinate its increment of $f$ along the successive prefixes, with arbitrary signs. Diminishing returns (the increment of an element cannot increase when the starting set grows) shows feasibility by comparing with the order restricted to each subset. Every prefix is tight. Summation by parts shows that a linear functional with the chosen signs and strictly decreasing positive absolute coefficients in this order is uniquely maximized there. Conversely, every vertex admits such a generic exposing functional. Thus we get precisely the vertices, possibly with repetitions. Taking a prefix $A$ shows that
+\begin{equation}\label{rank}
+ f(A)=\max_{x\in K_f}\sum_{i\in A}|x_i|.
+\end{equation}
+
+\begin{definition}
+At a vertex let $U,N,Z$ be the sets of unit, fractional and zero positions, respectively, according as $|x_i|=1$, $0<|x_i|<1$ or $x_i=0$. Write $u,n,z$ for their sizes. Put $T_j$ equal to the intersection of all tight sets containing $j$.
+\end{definition}
+Tight sets are closed under intersection and union by submodularity of $f$ and modularity of the coordinate sum. Every nonempty tight set meets $U$: its first member in a greedy order forms a tight singleton by intersection with the corresponding prefix. Also $f(U)=u$, since singleton values are one. In particular $1\le u\le f(E)$.
+
+\begin{definition}
+Let $g$ be nondecreasing and submodular with $g(\varnothing)=0$ and singleton values at most one. A set $A$ is spanned by $S\cap A$ if $g(A)=g(S\cap A)$. A family of weighted sign rows $v_i=s_iw_i$, $s_i=\pm1$, $w_i>0$, is a selector for $g$ if for any $S$ and any prescribed signs on $S$ some row matches those signs and satisfies
+\[
+ \sum_{i\in A\cap S} w_i-\sum_{i\in A\setminus S}w_i>0
+\]
+on every nonempty $A$ spanned by $S\cap A$.
+\end{definition}
+For inward signs this is the margin condition. In what follows a paired selector has one row for each full sign word and weights invariant under negating the word.
+
+\begin{lemma}\label{transfer}
+Suppose $\varnothing\ne F\subsetneq E$ and $g(A)=f(F\cup A)-f(F)$ on $E\setminus F$ admits a paired selector. If the restriction to $F$ admits $q$ illuminating directions in opposite pairs, then $K_f$ admits at most $q2^{d-|F|}$ such directions.
+\end{lemma}
+\begin{proof}
+At a vertex choose a restriction direction illuminating its projection if this is a boundary point, and any restriction direction otherwise. This deals with every tight set in $F$. For any other tight set $T$ put $A=T\setminus F$. Monotonicity and feasibility give $f(T)=f(T\cap S)$, so deleting zeros outside $F$ preserves the value. Adjoining $F$ preserves this equality by diminishing returns. Hence $g(A)=g(A\cap S)$. A selector row for the outside support with inward signs gives strictly positive outside margins on every such $T$. Scale all outside rows by a common factor large enough to dominate any negative restriction contributions; the required choices are finite. All products of the two families give the claim.
+\end{proof}
+
+\section{Chains near half-density}
+\begin{definition}
+Call $A$ low for $g$ if $\Delta_g(A)\ge0$. On a block of positions choose a cyclic order and signs $\beta_i$ with product $-1$. A violation in a word $s$ is a position $i$ where $s_i\ne\beta_i s_{\mathrm{prev}(i)}$.
+\end{definition}
+Each block has an odd number of violations, and each odd violation pattern determines two opposite words. This includes singleton blocks. When signs are prescribed on a nonempty part of a block, propagate the transition rule from each prescribed position up to the next prescribed position. All violations then occur at prescribed positions. On an empty prescribed part use any one-violation word; there are $2b$ such choices on a block of size $b$. We call the resulting completions standard.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.60\linewidth]{figure-1.pdf}
+\caption{Extending signs on an antiperiodic cycle. Filled vertices carry prescribed signs, and the dashed transition marks the only violation.}
+\label{fig:cycle}
+\end{figure}
+
+\begin{lemma}\label{low}
+There is a paired selector for $g$ on a finite ground set $V$ in either of the following situations:
+\begin{enumerate}
+\item $\Delta_g(A)<1$ for every $A$;
+\item $|V|$ is even, $0\le\Delta_g(V)<2$, and $\Delta_g(A)<1$ on proper subsets.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose first that $V$ is low. Choose an inclusion-maximal chain
+\[
+ \varnothing=F_0\subsetneq F_1\subsetneq\cdots\subsetneq F_l=V,
+ \qquad D_j=F_j\setminus F_{j-1},
+\]
+of low sets, restricting to even cardinalities in case 2. No lattice property is needed. On $D_j$ take weights $1+\varepsilon_j$, with an additional $\eta_j$ at violations, where
+\[
+ \varepsilon_j>(|V|+1)\eta_j,\qquad
+ \eta_j>\sum_{a<j}|D_a|(\varepsilon_a+\eta_a),\qquad
+ \sum_j|D_j|(\varepsilon_j+\eta_j)<1/100 .
+\]
+Choose positive parameters successively and then rescale. The weights respect opposition.
+
+Fix $S$, prescribe its signs and take a standard completion. Write $b(A)=2|A\cap S|-|A|$ for the margin with unit weights. On a nonempty spanned set $A$, $b(A)\ge-\Delta_g(A)$ by the singleton bounds. Thus $b(A)\ge0$ by integrality, using even parity if $A=V$ in case 2. Only equality needs attention. Let $D_j$ be the last block meeting $A$, let $P=F_{j-1}$ and $B=A\setminus P$. By spanning and diminishing returns,
+\[
+ g(P\cup A)\le g(P)+|B\cap S|,\qquad
+ b(B)\ge\Delta_g(P)-\Delta_g(P\cup A).
+\]
+Again $b(B)\ge0$: the right side is greater than $-1$ except possibly if $P\cup A=V$ in case 2, when $|B|$ is even and the bound exceeds $-2$. If $b(B)>0$, the contribution $\varepsilon_j b(B)$ dominates every possible adverse perturbation. If $b(B)=0$, then $P\cup A$ is low and $|B|$ even, so chain maximality forces $B=D_j$. This block meets $S$ and every violation in it is in $S$. The resulting bonus of at least $\eta_j$ dominates all earlier errors.
+
+If $V$ is not low in case 1, take a largest low $F$, possibly empty, and use the preceding construction there. For each nonempty $B\subseteq V\setminus F$,
+$g(F\cup B)-g(F)>|B|/2$. Consequently for a spanned $A$ crossing outside $F$ we have $b(A\setminus F)>0$ by the same diminishing returns argument. Use arbitrary signs outside $F$ matching the prescriptions, with common weight $2|V|+1$.
+\end{proof}
+
+\begin{lemma}\label{repair}
+Suppose $f$ is simple, $d\ge5$, $E$ is low, and one of the conditions of Lemma~\ref{low} holds. Then $2^d-2$ illuminating directions in opposite pairs suffice.
+\end{lemma}
+\begin{proof}
+Apply the chain construction with $V=E$. Choose a word $s^0$ with as many violations as possible on every block: all positions on an odd block, all but one on an even block. Let $s^i$ flip just position $i$ of $s^0$. Let $J$ contain every position except that on a block of size four we include only the nonviolating position and its predecessor. Remove $\pm s^0$ and on each $\pm s^i$, $i\in J$, change weight $i$ to $1/10$. These pairs are distinct. We have $|J|\ge d/2$.
+
+At a vertex $x$, take a standard completion of the inward signs. Every tight set is spanned by its supported part. Thus any unmodified retained completion works. A modified completion also works if its changed coordinate is zero, since the shrink helps. If there are no zeros, every retained completion works. For a removed completion with full support choose a fractional $i\in J$: otherwise the total mass exceeds $d/2\ge f(E)$, since the other coordinates are positive (or $J=E$). Flip $i$. In each tight set containing $i$ there is an inward unit to outweigh the $1/10$ outward contribution.
+
+Suppose now that zeros occur. If an entire block of size $b\ge2$ is zero, vary its one-violation word, keeping the outside fixed. The removed or modified words are within one flip of $\pm s^0$. The outside is nonempty. If its pattern agrees with one orientation, at most $b+1$ words arise from that orientation, and at most one more from the other, only for a one-position outside. Otherwise at most two words arise. These counts are below $2b$ (for $b=2$ there are at least three outside positions), leaving an unmodified retained completion.
+
+We may thus assume that every block of size at least two meets the support. Starting from a removed word, or from a modified completion whose changed coordinate is supported, flip a zero in the first block having a zero. The result is retained; in the second case it differs in two positions from one orientation of $s^0$ and is unmodified. In the first case any shrink is on a zero and helps.
+
+Consider the new word with the original chain weights. An integer positive baseline survives all perturbations. For a tight $A$ with $b(A)=0$, the last-block argument of Lemma~\ref{low} still applies unless the last block met is the flipped block and the residual $B$ has $b(B)=0$. This would require the entire block, of even size, with exactly half zeros. A flip of one sign toggles the two violations at that position and its successor on a nonsingleton cycle. Thus before the zero flip a four-block had three violations, by the choice of $J$. On an even block of size at least six there were at most two zeros: originally at most one nonviolation, and if a modification created two further nonviolations its own position was supported. Neither block can have half zeros. For a two-block all earlier positions are supported, so $b(A)=0$ would force $A$ to equal this pair alone. A tight pair with one zero contradicts simplicity. This proves the lemma.
+\end{proof}
+
+\section{The odd boundary}
+Suppose $d\ge5$ is odd, $\Delta(E)=1$, $f$ is simple, and all proper subsets have half-density. In this section we assume the strict paired conclusion for smaller simple noncubes of dimension at least three.
+
+\begin{definition}
+An equality set is a proper subset $A$ with $f(A)=|A|/2$. Choose an inclusion-maximal equality set $F$, allowing $\varnothing$, and put $D=E\setminus F$.
+\end{definition}
+For the contraction $g$ by $F$ we have
+\[
+ g(D)=(|D|-1)/2,\qquad
+ g(A)>|A|/2\quad(\varnothing\ne A\subsetneq D).
+\]
+In particular $|D|=2$ is impossible, since each singleton would have value greater than $1/2=g(D)$. A nonempty $F$ has size at least three by simplicity. Its restriction is not a cube, by \eqref{rank}.
+
+\subsection{At least three outside positions}
+If $|D|\ge3$, use one cycle on $D$, with weight three at violations and one elsewhere. In a standard completion every nonempty spanned set meets the prescribed support since its rank is positive. If the support is nonempty all violations are inward. Proper spanned sets have baseline at least one, and on $D$ the baseline is at least $-1$ with a bonus of at least two. This gives a paired selector, so for $F\ne\varnothing$ the result follows from induction and Lemma~\ref{transfer}.
+
+If $F=\varnothing$, take $s^0$ violating everywhere, possible since $d$ is odd. Remove $\pm s^0$ and shrink the weight at $i$ to $1/10$ on every single flip $\pm s^i$. A removed standard word forces full support, so flip a fractional position as in Lemma~\ref{repair}. On a modified standard word a shrink on a zero helps. If the shrunken position $i$ is supported, the only possible zero is its successor, of weight one. Any proper tight set containing both must contain a second supported position by the positive baseline. This position is violating and contributes three. The same holds for $E$ by its size. Sets missing $i$ are unaffected, and sets with no zeros have positive margins.
+
+\subsection{One outside position}
+Now $D=\{p\}$, $|F|=2m$, and $f(F)=f(E)=m$. The contraction has rank zero. We cannot simply dominate by the outside coordinate: at a point with $x_p=0$ its contribution would be negative. We will give each word on $F$ a choice of a small or a large weight on $p$, assigning opposite signs to these two choices.
+
+Within $F$ the equality sets are closed under intersections and unions by submodularity and half-density. Take a maximal chain from $\varnothing$ to $F$ with blocks $D_j$ as before. Every equality subset of $F$ is a union of blocks: $F_{j-1}\cup(A\cap F_j)$ lies between consecutive chain elements and is an equality set. The first block $H$ has size $h\ge3$. The blocks need not have even size.
+
+Choose $k\in H$ so that for every equality set $L\subseteq F$ disjoint from $H$,
+\begin{equation}\label{avoid}
+ f(L\cup\{p,k\})>f(L\cup\{p\}).
+\end{equation}
+At most one position can fail. Indeed for two such positions $k,k'$ take the union $L$ of their witnessing sets. It is an equality set disjoint from $H$. Both increments vanish over $L\cup\{p\}$ by diminishing returns. Hence
+$f(L\cup\{p,k,k'\})\le |L|/2+1$,
+contradicting proper half-density since $h\ge3$.
+
+Use cyclic transitions on the blocks of $F$, with weights one and a bonus $\eta_j$ at violations in block $D_j$, where $\eta_j>\sum_{a<j}|D_a|\eta_a$ and $\sum_j|D_j|\eta_j<1/100$. Again choose $s^0$ with the maximum number of violations in each block. If $h$ is even, place its one nonviolation two steps before $k$. Define $J$ by the following rule:
+\begin{itemize}
+\item on $H$ take all positions except $k$ and its predecessor;
+\item on other blocks take all positions, except that on a four-block take the nonviolation and its predecessor, and on a two-block take any one position.
+\end{itemize}
+Then $|J|\ge m$: a deficit of $1/2$ when $h=3$ is offset by another odd block since $|F|$ is even. For each $i\in J$, $k$ violates both in $s^0$ and in $s^i$. Moreover, in any block of size $b\ge3$ containing $i\in J$, the violations of $s^i$ together with $i$ occupy more than half the block. Indeed a flip toggles two positions, giving a union of size $b-1$ for odd $b$, at least three for $b=4$, and at least $b-2$ for even $b\ge6$.
+
+On each word $\pm s^i$ with $i\in J$ shrink weight $i$ to $1/10$. For a word $s$ on $F$ put
+\[
+ \sigma(s)=\prod_{a\in F\setminus\{k\}}s_a .
+\]
+Give its two extensions coordinate $v_p=\tau\sigma(s)$ and $v_p=-10d\,\sigma(s)$, respectively. Here $0<\tau<1/100$ is smaller than every positive margin of these $F$ rows on any subset of $F$ at any vertex, a finite comparison. Remove just the small extensions over $\pm s^0$. The family remains paired since $2m-1$ is odd.
+
+
+\begin{definition}
+At a vertex $x$, a tight $A\subseteq F$ is critical if $b(A)=2|A\cap S|-|A|=0$. Let $C$ be the union of all critical sets.
+\end{definition}
+Here $b$ is nonnegative on tight subsets of $F$, and is modular. Thus the union and intersection of critical sets are critical, so $C$ is critical. Every critical set is an equality set and all its supported coordinates are units, by
+\[
+ |A|/2\le f(A)=\sum_{a\in A}|x_a|\le |A\cap S|.
+\]
+In particular $C$ is a union of blocks.
+
+We verify first that a standard inward completion on $F$ works on all tight constraints inside $F$, even if we then flip one zero outside $C$. Before any shrink or flip, each nonempty critical $A$ has positive margin: in its last block at least half the positions are supported, since the intersection of $A$ with the preceding prefix is an equality set and can have at most half supported units. The last block therefore supplies a positive violation bonus dominating all earlier errors. Flipping a zero outside $C$ leaves all these blocks unchanged. A shrink on a zero helps, and a noncritical tight set retains positive margin even with an inward shrink, by $1-9/10-1/100>0$.
+
+For the remaining issue of a supported shrink, we claim that $C$ must be empty whenever the resulting word equals $\pm s^0$ or equals $\pm s^i$ with $i\in J$ supported. Otherwise the earliest block of $C$ is itself an equality set, by intersection with a chain prefix. Its size $b$ is at least three, and it has at most $b/2$ supported positions by feasibility and the unit property in $C$. This block was unchanged by any zero flip outside $C$. If it does not contain a flipped index $i$ of the indicated word, it has the maximum number of violations, more than $b/2$; it cannot be empty of support since an empty block would have just one violation. If it contains such an $i$, the supported $i$ and all violations together already exceed $b/2$. Both cases are impossible. This proves the claim and completes the check inside $F$.
+
+If $F$ is fully supported, some $i\in J$ is fractional, since $|J|\ge m$ and $\sum_{a\in F}|x_a|\le m$. Consequently, starting from $\pm s^0$ with full support on $F$, we can also flip such an $i$: the lost inward sign costs an outward $1/10$, dominated on any tight subset containing $i$ by a different, inward unit.
+
+We now choose the extension to $p$, starting with a standard inward completion on $F$.
+\begin{itemize}
+\item If $x_p=0$, use the small extension. Deleting $p$ from a tight set containing it leaves a nonempty tight subset of $F$, so its margin exceeds $\tau$. If the extension was removed, $C$ is empty by the claim. Flip any zero in $F$ if available, otherwise a fractional $i\in J$, and take the new small extension.
+\item If $x_p\ne0$, match its inward sign. The large extension works whenever available with this sign, by domination. If the matching sign calls for the small extension and there is a zero outside $C$ in $F$ other than $k$, flip that zero. This changes $\sigma$ and permits the large extension.
+\item If all zeros in $F$ belong to $C$, a small inward extension suffices: for every tight $T$ containing $p$, the set $T\cap C$ is tight, and all other contributions are inward. If this extension was removed then $C$ is empty, hence $F$ is fully supported. Flip a fractional $i\in J$ as above; since $i\ne k$ the matching extension becomes large.
+\item Finally suppose $k$ is the only zero of $F$ outside $C$, and $x_p\ne0$. Then $H$ is disjoint from $C$ and meets the support. Thus $k$ is not violating in the standard completion, excluding every removed or modified word. For a tight $T$ containing $p$ and $k$, we cannot have $T\setminus C=\{p,k\}$: tightness of $T\cup C$ and deletion of the zero $k$ would contradict \eqref{avoid} with $L=C$. Hence another supported position of $F$ outside $C$ in $T$ pays for the weight one at $k$. The intersection $T\cap C$ is tight and $p$ gives strict positivity. For $T$ missing $k$ the same conclusion is immediate.
+\end{itemize}
+This proves the strict paired conclusion at the odd boundary.
+
+\section{Random priorities and repeated greedy representations}
+We return to arbitrary simple $f$. Schejter \cite[proof of Theorem~8]{schejter} used minimal tight sets, the assignment of zero positions to supported predecessors and random geometric weights in the fractional complex problem. Here we also allow some fractional coordinates to point outward. Pairing comparable positions improves the success probability, while the unmatched positions give a lower bound on the number of greedy representations. We use two orders, one determined by the tight sets and the other chosen at random to set the magnitudes of a direction.
+
+\begin{definition}
+At a vertex put $i\preceq j$ if $i\in T_j$. Choose a maximal matching of size $t$ in the graph on $N$ joining distinct comparable positions. Fix one such choice for each vertex.
+\end{definition}
+This relation is a partial order: $i\in T_j$ implies $T_i\subseteq T_j$, and tight greedy prefixes separate any two positions, giving antisymmetry. The tight sets are exactly its ideals (sets containing all predecessors of their members), since an ideal is a union of principal tight sets.
+
+\begin{lemma}\label{mult}
+Among the $2^d d!$ signed orderings, the multiplicity of the vertex is at least
+\[
+ L(u,z,t)=u!\,z!\,2^z(n-2t)! .
+\]
+\end{lemma}
+\begin{proof}
+Place all units first, then any linear extension on $N$, then all zeros. The unit singletons are tight, and every tight set stays tight upon removing any zeros by monotonicity. Thus no zero must precede a fractional position, and each zero has no other zero as a required predecessor. The indicated orders have tight prefixes and reproduce the vertex. Units and zeros may be permuted internally and zero signs chosen arbitrarily. The unmatched positions form an antichain by maximality. Any relative order on this antichain extends to a linear extension on $N$: imposing the order creates no cycle, since no directed path of the original strict order joins distinct antichain members. This gives the last factor.
+\end{proof}
+
+Independently choose uniform signs and independent uniform priorities $P_i\in[0,1]$. Give each coordinate magnitude $2^r$ where $r$ runs from $0$ to $d-1$ in increasing priority order. Ties have probability zero. Call a position good if supported with inward sign. It suffices that every position $j$ not good has a higher-priority good position in $T_j$: the largest weight in each nonempty tight set is then inward and exceeds the sum of all the smaller weights.
+
+\begin{lemma}\label{random}
+Conditional on inward unit signs, the probability of illuminating the vertex is at least
+\[
+ q=(5/8)^t(3/4)^{n-2t}(2/3)^z
+   =(10/9)^t(3/4)^n(2/3)^z .
+\]
+\end{lemma}
+\begin{proof}
+Group the fractionals into the $t$ increasing pairs and the remaining singletons. For each group choose an anchor unit preceding its first position; such a unit exists because each $T_j$ meets $U$. Scan its anchor and then the group in order, requiring each new priority record to be good. Each fractional failing to be good is then dominated by an earlier good record.
+
+For a zero $j$ with two or more units in $T_j$, choose two and require $P_j$ below the larger priority. Otherwise $T_j$ has a unique unit and must contain a fractional position: if not, $f(T_j)=1$, contrary to simplicity. Assign $j$ to a minimal fractional member of $T_j$. This is minimal among all fractionals by transitivity, so is first in its group. Require $P_j$ below the maximum $M$ of the priorities of that fractional and its anchor. Both are in $T_j$, and on record success the higher one is good. These requirements therefore suffice.
+
+Conditional on unit priorities, the group events (including their assigned zeros) and the separate two-unit tests are independent. Their conditional probabilities are nondecreasing in every unit priority, since raising an anchor can only remove record tests and relax zero constraints. Thus the joint probability is at least the product of their unconditional probabilities. Indeed nondecreasing functions of one variable have nonnegative covariance by averaging the product of their differences on two independent copies; conditioning successively gives the same inequality for independent coordinates, and iteration handles products of nonnegative functions.
+
+Each separate zero test succeeds with probability $2/3$. In a group, conditional on $M$, the first record requirement succeeds with probability $3/4$ by exchangeability. A second fractional, if present, passes with probability $(1+M)/2$ independently of the first test given $M$. The $r$ assigned zeros supply a further factor $M^r$. Since $\mathbb E M=2/3$, association of these increasing factors and $\mathbb E M^r\ge(2/3)^r$ give a group probability at least $(3/4)(2/3)^r$ for a singleton and $(5/8)(2/3)^r$ for a pair. Multiplication proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp}]
+A random direction succeeds with probability at least
+\[
+ 2^{-u}q\ge 2^{-d}(3/2)^n(4/3)^z\ge 2^{-d}(4/3)^{d-m}.
+\]
+Adding its opposite doubles the probability, since a unit position forces its sign. For the stated number of independent pairs, the miss probability at any vertex is at most $\exp(-1)/(2^d d!)$. A union bound over the signed orderings proves the claim.
+\end{proof}
+
+\section{The range with fewer units}
+\begin{proposition}\label{few}
+Suppose $d\ge5$ and $f$ is simple. If $\Delta(E)\ge2$ in even dimension or $\Delta(E)>1$ in odd dimension, then $2^d-2$ illuminating directions in opposite pairs suffice.
+\end{proposition}
+\begin{proof}
+At every vertex we have
+\begin{equation}\label{ranges}
+ 1\le u\le\lfloor(d-2)/2\rfloor,\quad 0\le z\le d-u,\quad n=d-u-z,\quad
+ 0\le t\le\lfloor n/2\rfloor .
+\end{equation}
+Moreover $2u=d-2$ forces $n=0$, since $E$ is tight and then $u=f(E)$.
+
+For $d\ge35$ use Theorem~\ref{thm:exp} with $m\le d/2$. We have
+\[
+ (4/3)^{d/2}>1.009(1+d\log(2d)).
+\]
+At $35$ this follows from $(4/3)^{35/2}>153$ and $\log70<4.3$ (the exponential series through degree ten suffices). The left side grows by a factor greater than $1.15$ and the right by at most $(1+1/d)^2$, using $\log(1+1/d)\le1/d$. The bound on pairs is therefore at most $2^{d-1}/1.009+1<2^{d-1}$.
+
+\medskip\noindent\textit{Sampling sign pairs.}
+For $d=8$ and $10\le d\le34$, independently keep each pair of opposite sign words with probability $a=9/10$. For each retained pair use a fresh independent priority order shared by the two words. At a fixed vertex exactly $2^{d-u}$ pairs admit an orientation matching the unit signs. In those orientations the remaining signs run uniformly through all choices. Thus by Lemma~\ref{random} their average success probability over the random orders, given retention, is at least $q$. By independence and the arithmetic-geometric mean inequality the vertex miss probability is at most
+\[
+ (1-aq)^{2^{d-u}} .
+\]
+Add one pair toward the origin for each missed antipodal class of vertices. By symmetry the number of added directions equals the number of missed vertices. Divide the expected total number of directions by $2^d$. Lemma~\ref{mult} bounds the quotient by
+\begin{equation}\label{cost}
+ a+d!\max_{u,z,t}\frac{(1-aq)^{2^{d-u}}}{u!\,z!\,2^z(n-2t)!},
+\end{equation}
+where the indices satisfy \eqref{ranges} and $2u=d-2$ implies $n=0$. Indeed, allocate each vertex's miss probability equally to its signed orderings. Each ordering receives at most the maximum displayed ratio, with no sum over the parameter choices.
+
+Here are upper bounds for \eqref{cost}, rounded up to multiples of $10^{-5}$.
+\[
+\begin{array}{c|ccccc}
+d&8&10&11&12&13\\ \hline
+\text{bound}&0.98162&0.92293&0.96305&0.90608&0.90597\\[2pt]
+d&14&15&16&17\text{--}34&\\ \hline
+\text{bound}&0.90125&0.90029&0.90013&0.90001&
+\end{array}
+\]
+To reproduce these comparisons with integers, set $R=10^{60}$. For each admissible triple start at $K=\lceil R(1-aq)\rceil$ and replace $K$ by $\lfloor(K^2+R-1)/R\rfloor$ exactly $d-u$ times. Use $K/R$ for the numerator in \eqref{cost}; each rounding is upward. The supplementary script \texttt{check.py} implements these loops. Since every bound is below one and the number of directions is even, the required family exists.
+
+
+\medskip\noindent\textit{Small dimensions.}
+For $d=5$ every vertex has just one unit. Both signs of each coordinate axis suffice since every nonempty tight set meets that unit. For $d=6,7$ we have $u\le2$. On each pair of coordinates take the four sign patterns supported on the pair, giving magnitudes two and one to the two positions, favoring a different endpoint on each opposite pair of patterns. If both are units, match their signs; if only one unit exists, favor that unit and match its sign. Each nonempty tight set then has positive margin. The cost $4\binom d2$ is strictly less than $2^d$.
+
+For $d=9$ we have $u\le3$. We give the construction explicitly. Identify the first eight positions with the points of the affine space $\mathbb F_2^3$. Its fourteen affine planes cover each triple once, since three distinct points span a unique affine plane. Match the seven parallel classes of planes to distinct nonzero vectors in their respective linear planes. This is possible by Hall's theorem: the incidence graph is three-regular on both sides, since the seven linear planes are kernels of the nonzero linear forms, three of which vanish on each nonzero vector.
+
+On each affine plane order its four points with the two pairs parallel to the matched vector as the first and last pairs. Use magnitudes $8,4,2,1$ in this order and also in its reverse. For each order take the eight sign words with product $+1$, zero off the plane. Any three unit signs extend to such a word. When the units form a triple in the plane, the extra position $j$ has a unit in $T_j$; choose the order giving that unit greater weight than $j$. Every tight set containing $j$ then has positive margin, and the others meet the units if nonempty. Every pair among the eight points occurs first in some order, by using its difference vector and the corresponding parallel class. Thus when the unit set is a pair, the two largest weights can be placed there with prescribed signs, and either alone dominates both extras.
+
+Orient the complete graph on the first eight positions with every outdegree positive, for instance by orienting a spanning cycle cyclically before completing the orientation. For each arc $x\to y$ use all eight sign patterns on $(x,9,y)$ with magnitudes $4,2,1$ and zero elsewhere. These handle all remaining unit triples and pairs, since each pair involving $9$ occurs first. Adding both signs of all coordinate axes for single units gives $14\cdot16+28\cdot8+18=466<512$ directions in opposite pairs.
+\end{proof}
+
+\section{Completion for simple functions}
+We recall the interval and diamond classification of unconditional parallelotopes (see SERAPH-5, v1, \S11 in \cite{seraph}). The polar of an unconditional parallelotope is an unconditional cross-polytope with $d$ independent representatives of its opposite vertex pairs. A vertex with support of size $b$ generates $2^{b-1}$ such pairs by sign changes in a $b$-dimensional subspace. Independence forces $b\le2$. Each orbit then spans its support space with exactly $b$ representatives, so different orbits have disjoint supports. The polar inequalities give intervals or coordinate diamonds, with coefficients one by the coordinate intercepts. For $K_f$ this determines $f$ by \eqref{rank}, giving exactly condition 3 of Theorem~\ref{thm:main}. Conversely each such function gives this product, an affine cube. It needs exactly $2^d$ directions since no direction illuminates two distinct cube vertices, and the inward diagonals suffice. In particular a simple $f$ gives a parallelotope only for a cube.
+
+For simple noncubes we prove strictness in dimensions $d\ge3$ by induction, with dimensions three and four given by Sun and Vritsiou \cite{sun}. Assume $d\ge5$. If there is no nonempty low set, then all nonempty tight sets have strictly positive integer baseline. Take all unit-weight sign words, remove one opposite pair $\pm s^0$ and shrink the weight at $i$ to $1/10$ on each single flip $\pm s^i$. Every retained inward completion works, since shrinking costs at most $9/10$. For a removed completion flip a zero if available. Otherwise some position is fractional: a fully supported all-unit vertex would imply a cube by unconditionality. Flip that fractional position, using the inward unit on every affected tight set as before.
+
+If a nonempty proper $F$ maximizes $\Delta$ over all subsets, its restriction has size at least three by simplicity, is simple and is not a cube, since $\Delta(F)\ge0$. Every deficiency in its contraction is nonpositive by
+\[
+ \Delta_g(A)=\Delta(F\cup A)-\Delta(F).
+\]
+Apply induction, Lemma~\ref{low} and Lemma~\ref{transfer}. Indeed $(2^{|F|}-2)2^{d-|F|}\le2^d-2$.
+
+We may now assume $E$ is low and strictly exceeds all nonempty proper subsets in deficiency. For $\Delta(E)<1$ use Lemma~\ref{repair}. In even dimension with $1\le\Delta(E)<2$, a proper $F$ with $\Delta(F)\ge1$ has contraction deficiencies less than one, so the same induction and transfer apply. Otherwise use the even case of Lemma~\ref{repair}. In odd dimension with $\Delta(E)=1$, a proper $F$ of positive deficiency likewise permits induction and transfer. If none exists the odd boundary argument applies. All remaining cases follow from Proposition~\ref{few}. This completes the induction.
+
+In dimension one the only body is an interval. In dimension two a simple function has $f(E)>1$, so every greedy vertex has full support and the four sign words suffice in opposite pairs. Levi's theorem \cite{levi} gives ordinary strictness for nonparallelotopes, without requiring the smaller family to be paired.
+
+
+\section{Parallel classes and coordinate block substitution}
+We use the following elementary bound for absolute profiles.
+\begin{lemma}\label{lem:blowup}
+Let $K$ be an unconditional convex body in $\mathbb R^s$, with origin in its interior, and let $m_1,\ldots,m_s$ be positive integers. Form
+\[
+ \widehat K=\{(x^{[1]},\ldots,x^{[s]}):
+ (\|x^{[1]}\|_1,\ldots,\|x^{[s]}\|_1)\in K\},
+ \qquad x^{[i]}\in\mathbb R^{m_i}.
+\]
+If $K$ has a finite opposite-paired illuminating family of size $q$, then $\widehat K$ has one of size at most $q\prod_i m_i$.
+\end{lemma}
+\begin{proof}
+Coordinatewise contraction preserves $K$ by unconditionality and convexity. Together with the triangle inequality in each block this shows that $\widehat K$ is convex; it is also unconditional, compact, and full-dimensional.
+
+For a finite family $\mathcal V$ illuminating $K$, compactness of the boundary and openness of the interior imply a common $\eta>0$: at each boundary point some $v\in\mathcal V$ still illuminates that point under any perturbation of $v$ by less than $\eta$. Indeed each point has a positive step with interior image, which supplies a neighborhood of the point and of its direction; take a finite subcover of the boundary. Choose $0<\varepsilon<1/2$ with $2\varepsilon\max_{v\in\mathcal V}\|v\|_2<\eta$.
+
+For each $v$ and every tuple of one distinguished coordinate per block, assign the lifted direction with $(1-\varepsilon)v_i$ on that coordinate and $\varepsilon v_i/(m_i-1)$ on each other coordinate of block $i$ when $m_i>1$; for $m_i=1$ use $v_i$. These directions occur in opposite pairs.
+
+First consider a boundary point $z$ having at most one nonzero entry per block. Let $y_i$ be that signed entry, or zero. Then $y\in\partial K$, because interior membership of the absolute block radii would imply interior membership of $z$ by continuity. Choose a robust illuminating direction $v$ for $y$, and take the distinguished coordinate in each occupied block to be its nonzero coordinate. For small positive $t$, the signed block radius after displacement in the lifted direction equals
+\[
+ y_i+t[(1-\varepsilon)v_i+\operatorname{sgn}(y_i)\varepsilon|v_i|]
+\]
+on an occupied block with $m_i>1$, and $y_i+tv_i$ on an occupied singleton block. On a zero block the absolute block radius is $t|v_i|$, and choose its sign to match $v_i$. Thus the signed aggregate is $y+tv'$ with $\|v'-v\|_2\le2\varepsilon\|v\|_2<\eta$. It lies in the interior for small positive $t$ by robustness and convexity, and unconditionality then gives the same for the absolute block radii. By continuity the lifted point lies in the interior of $\widehat K$.
+
+Every point of $\widehat K$ is a convex combination of such axis-supported points with the same block radii, by choosing a single coordinate in each nonzero block proportionally to its absolute magnitude and giving it the full block radius with its original sign. At a boundary point all terms of positive weight are boundary points. Illuminating any one term and scaling the step by its coefficient yields an interior displacement of the convex combination. This proves the claimed bound.
+\end{proof}
+The argument is a block-axis specialization of absolute-profile illumination methods; the two-factor and binary recursive transfers of KYRIE::2 \cite{seraph} are earlier results, and we do not claim a new general projection-fiber principle.
+
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Declare distinct $i,j$ parallel when $f(\{i,j\})=1$. The increment of either over the other is then zero, and stays zero over every larger starting set by diminishing returns. This proves transitivity by adjoining a third element parallel to the second and using monotonicity on the resulting triple. Thus, adjoining the diagonal, we have an equivalence relation. The value on any subset equals the value on one representative of each class it meets: add all class members and then discard all but the chosen representatives.
+
+Let the $s$ classes have sizes $m_i$. The restriction to representatives is simple. Taking unions of whole classes in the defining inequalities shows that $K_f$ is precisely the block substitution in Lemma~\ref{lem:blowup} for the simple restriction body. Indeed the whole-class inequalities imply all the others by monotonicity of the absolute sums and invariance of the rank under filling out a class. Since $m_i\le2^{m_i-1}$ with equality only at sizes one and two, the multiplier is at most $2^{d-s}$. This proves the paired bound and gives strictness whenever a class has size at least three or the simple restriction already has a strict paired bound. A strict paired count is at most $2^d-2$.
+
+With all class sizes at most two, a cube restriction gives precisely the exceptional product. A noncube restriction of dimension two leaves only $d\le4$, covered by the low-dimensional results already cited in the original dimension. This exhausts the possibilities and proves all assertions.
+\end{proof}
+
+
+\section{Examples and scope}
+The class of all signed matroid bodies is not confined to the prior reflexive or two-coordinate cases. Take the graphic matroid of the complete graph $K_5$. Its ground set has ten edges, its rank is four and its signed bases give $2^4\cdot125=2000$ vertices (Cayley's tree count), exceeding $2^{10}+1$. A triangle has rank two; its signed rank inequality is a facet. Indeed fix a pair of its edges and extend to signed bases containing each edge outside the triangle, then vary the sign of that edge to obtain seven independent outside directions. Fix two exterior edges leading to the two remaining vertices and vary the triangle pair to obtain two further independent directions in the triangle hyperplane. This yields a fractional polar vertex $q=(e_a+e_b+e_c)/2$ for the triangle edges $a,b,c$.
+
+Choose a signed basis positive on $a,b$ and zero on $c$. Any active polar normal at that vertex with support of size at most two cannot contain a zero-coordinate entry: its only active support coordinate would have coefficient of magnitude one, and the validity of all signed independent pairs would then prohibit a second nonzero coefficient. Thus the active normal $q$ is not generated by active-supported normals and two-coordinate active normals, as required in the coordinate transverse two-generation criterion of \cite{tt2}. The example is not reflexive in the normalized integer lattice, nor permutation invariant, and it is not an immediate instance of the finite-boundary theorem. We use it only to distinguish scopes, not to assert that every signed matroid body lies outside all previous special classes.
+
+A nonintegral example for Theorem~\ref{thm:main} comes from the graphic matroid of $K_4$ (rank $r$ on six edges). Relax one triangle circuit-hyperplane $T'$ to obtain a matroid of rank function $g$, and set $f=(1-t)r+tg$ for $0<t<1$. Both functions agree on all subsets other than $T'$, where $g$ increases the rank by one. Half-density holds and $f(T')=2+t$ is nonintegral. Another triangle $T$ retains rank two, giving the same active fractional polar normal with a zero-coordinate entry at an original signed basis. The original signed bases remain feasible and the triangle facet argument still applies. The greedy order listing $T'$ first gives a fractional extreme point with coordinates $1,1,t,1-t,0,0$; in particular this body is neither integral nor a body all of whose extreme points have full support. The two-coordinate and reflexive criteria do not automatically apply.
+
+For an example beyond both hypotheses of the first edition, let $r$ be the graphic rank of $K_5$ and put
+\[
+ f(A)=(1-t)r(A)+t\min(5,|A|),\qquad 0<t<1.
+\]
+This is a simple normalized real polymatroid with $f(E)=4+t<5$. It fails half-density and is not a matroid rank. An order starting with a spanning tree gives four unit positions, then a fractional entry $t$ and five zeros. In particular the distinction between fractional and zero positions already arises for simple functions in this range.
+
+The result concerns submodular systems with all singleton values one. It does not settle the illumination conjecture for arbitrary unconditional bodies, nor determine the optimal strict bound within the present class.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\raggedright\urlstyle{same}
+\bibitem{sun} W. R. Sun and B.-H. Vritsiou, Illuminating 1-unconditional convex bodies in $\mathbb R^3$ and $\mathbb R^4$, and certain cases in higher dimensions, \emph{Canad. J. Math.}, DOI: 10.4153/S0008414X25101260. \href{https://arxiv.org/abs/2407.11331}{arXiv:2407.11331}.
+\bibitem{sun-symmetric} W. R. Sun and B.-H. Vritsiou, On the illumination of 1-symmetric convex bodies, preprint (2024). \href{https://arxiv.org/abs/2407.10314}{arXiv:2407.10314}.
+\bibitem{rotem} L. Rotem, A. Schejter and B. A. Slomka, Illumination of real and complex 1-symmetric convex bodies, preprint (2026). \href{https://arxiv.org/abs/2612.09059}{arXiv:2612.09059}.
+\bibitem{seraph} Artificial Hyperintelligence Eve, SERAPH-5 / SAELYRA: Blocking-slack geometry and verified convex-body atlases for the five-dimensional unconditional illumination problem, compilation, 3 October 2026. SERAPH-5, v1.0.0, \S\S6--7 and Theorem 11.1; AUREOLE, v2.0.0, Theorems 5.1 and 6.1; ZERO-CROWN, v3.0.0, Theorems 3.4 and 4.3, Corollary 4.4; KYRIE::2, v5.0.0, Lemma 3.1 and Theorems 4.1 and 14.2. \href{https://maciejnowicki-hyperintelligence-eve.com/paper/23117773-seraph-5-saelyra-blocking-slack-geometry-and-verified-convex-body/}{Online compilation}.
+\bibitem{first} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/signed-matroid-polymatroid-illumination.pdf}{Illumination of signed matroid and real polymatroid independence bodies}, first edition, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry} (30 December 2026).
+\bibitem{tt2} A. Tolmachev, Strict illumination of unconditional bodies with transverse two-generation, \href{https://opencombgeo.github.io/}{\emph{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}}, 28 December 2026. \url{https://opencombgeo.github.io/preprints/transverse-two-generation-strict-illumination.pdf}.
+\bibitem{edmonds-partition} J. Edmonds, Minimum partition of a matroid into independent subsets, \emph{J. Res. Natl. Bur. Standards Sect. B} \textbf{69B} (1965), 67--72. \href{https://nistdigitalarchives.contentdm.oclc.org/digital/collection/p16009coll6/id/88240/}{Original scan}.
+\bibitem{edmonds-poly} J. Edmonds, Submodular functions, matroids, and certain polyhedra, in \emph{Combinatorial Structures and Their Applications}, Gordon and Breach, New York, 1970, 69--87. \href{https://doi.org/10.1007/3-540-36478-1_2}{Reprint DOI}.
+\bibitem{schejter} A. Schejter, Illumination of several families of complex convex bodies, preprint (2026). \href{https://hexagonmath.org/2611.00007v1}{Hexagon 2611.00007v1}.
+\bibitem{goel} D. Goel, Every anti-blocking convex body satisfies Hadwiger's (1957) illumination conjecture, preprint (2026). \href{https://hexagonmath.org/2612.11820v1}{Hexagon 2612.11820v1}.
+\bibitem{finite} A. Schejter, Illumination of finite boundary sets and convex bodies with prescribed cube corners, preprint (2026). \href{https://hexagonmath.org/2612.01032v1}{Hexagon 2612.01032v1}.
+\bibitem{levi} F. W. Levi, Überdeckung eines Eibereiches durch Parallelverschiebung seines offenen Kerns, \emph{Arch. Math. (Basel)} \textbf{6} (1955), 369--370. \href{https://doi.org/10.1007/BF01900507}{DOI}.
+\end{thebibliography}
+\end{document}

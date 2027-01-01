@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2027-01-01"><title>Sharp facet-depth bounds for rainbow pushability</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+mtable.slices mtd:nth-child(3),mtable.slices mtd:nth-child(6),mtable.palettes mtd:not(:last-child){border-right:1px solid currentColor}
+mtable.palettes mtr:first-child mtd{border-bottom:1px solid currentColor}
+mtable.palettes mtd:nth-child(2){text-align:left}
+main.article-reader-body math, body.article-reader main math {font-family:"OpenCombGeo Math","STIX Two Math","Cambria Math","Latin Modern Math","DejaVu Math TeX Gyre","Noto Sans Math",math,serif}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/rainbow-pushability-facet-depth/">Result overview</a><a href="../../preprints/rainbow-pushability-facet-depth.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Sharp facet-depth bounds for rainbow pushability</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">1 January 2027</p><div class="abstract"><p class="abstract-title">Abstract</p><p>Rainbow pushability measures the probability that collectively
+balanced independent random vertices of a polytope lie on a common
+facet. We characterize equality in the untruncated facet-depth bound,
+prove the existence of an asymptotic leading constant, and characterize
+asymptotic equality. We also obtain exact values for products of
+crosspolytopes and for simplices centered at their barycenter. For the
+latter, a Lorentzian polynomial argument yields a sharp result with
+tolerance and identifies the minimizing vertex distributions.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="introduction">1. Introduction</h2>
+<p>Martínez-Sandoval and Olvera-Sampieri [<a href="#ref-MOS">1</a>]
+recently introduced rainbow pushability in connection with colorful
+polytopal KKMS theorems and geometric transversal problems. In addition
+to computing this quantity for cubes, they gave an upper bound in terms
+of the relative depths of the facets. In Section 7 of their paper they
+ask for exact values for further polytopes and for a better
+understanding of when the bound is sharp. We address this direction by
+studying both exact and asymptotic equality and two infinite classes of
+polytopes. We do not settle the separate questions concerning orthogonal
+star transversals, including the three-color problem in dimension
+four.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊂</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">P\subset\mathbb R^d</annotation></semantics></math>
+be a full-dimensional polytope containing the origin in its interior,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+denote its vertex set. For each facet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>F</mi></msub><annotation encoding="application/x-tex">h_F</annotation></semantics></math>
+be the linear functional such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>F</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h_F=1</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>F</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h_F\le1</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+Put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>F</mi></msub><mo>=</mo><mi>−</mi><munder><mo>min</mo><mi>P</mi></munder><msub><mi>h</mi><mi>F</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>θ</mi><mi>F</mi></msub><mo>=</mo><mfrac><msub><mi>a</mi><mi>F</mi></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>a</mi><mi>F</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">a_F=-\min_P h_F,\qquad \theta_F=\frac{a_F}{1+a_F}.</annotation></semantics></math>
+In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>F</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_F&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>θ</mi><mi>F</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\theta_F&lt;1</annotation></semantics></math>.</p>
+<div class="definition">
+<p><strong>Definition 1</strong>. Following [<a href="#ref-MOS">1,
+Definition 3.1</a>], define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi_r(P)</annotation></semantics></math>
+to be the maximum of
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mtext mathvariant="normal">there is a facet </mtext><mspace width="0.333em"></mspace></mrow><mi>F</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> with </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>X</mi><mi>i</mi></msub><mo>∈</mo><mi>F</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> for every </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb P(\text{there is a facet }F\text{ with }X_i\in F\text{ for every }i)</annotation></semantics></math>
+over independent random vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">X_1,\ldots,X_r</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></msubsup><mi>𝔼</mi><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_{i=1}^r\mathbb EX_i=0</annotation></semantics></math>.
+We call such a tuple collectively balanced. A vertex is <em>saturated
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></em>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>−</mi><msub><mi>a</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">h_F(v)\in\{1,-a_F\}</annotation></semantics></math>.</p>
+</div>
+<p>The maximum exists by compactness, and the same value is obtained by
+allowing independent finitely supported point distributions in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+by refinement within minimal faces [<a href="#ref-MOS">1,
+Proposition 3.2</a>]. Let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>r</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>F</mi></munder><msubsup><mi>θ</mi><mi>F</mi><mi>r</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">B_r=\sum_F\theta_F^r.</annotation></semantics></math>
+The facet-depth estimate of [<a href="#ref-MOS">1, Theorem 4.1</a>]
+states that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>B</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi_r(P)\le\min(1,B_r)</annotation></semantics></math>.
+Our first theorem characterizes equality with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>r</mi></msub><annotation encoding="application/x-tex">B_r</annotation></semantics></math>,
+including the transition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>r</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B_r=1</annotation></semantics></math>;
+it does not characterize all cases with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\pi_r=1</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>r</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B_r&gt;1</annotation></semantics></math>.
+The next two sections describe the asymptotic behavior and exact
+examples. In dimension one the sum bound is always attained by
+independent sampling of the two vertices with barycentric
+probabilities.</p>
+<h2 id="equality-in-the-facet-depth-estimate">2. Equality in the
+facet-depth estimate</h2>
+<span id="main-theorem-anchor"></span><div id="finite" class="theorem">
+<p><strong>Theorem 2</strong>. <em>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\ge2</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>B</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\pi_r(P)=B_r</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>−</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P=-P</annotation></semantics></math>
+and there are vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">v_1,\ldots,v_r</annotation></semantics></math>,
+not necessarily distinct, which are saturated for every facet and for
+which the words
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>h</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(h_F(v_1),\ldots,h_F(v_r))</annotation></semantics></math>
+are distinct over all facets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For a maximizing tuple, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>∈</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_{iF}=\mathbb P(X_i\in F)</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>F</mi></msub><annotation encoding="application/x-tex">E_F</annotation></semantics></math>
+denote the event that every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>
+lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>.
+From
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>a</mi><mi>F</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mn>1</mn><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>a</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">h_F(v)\ge (1+a_F)1_F(v)-a_F</annotation></semantics></math>
+and collective balance,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo>≤</mo><mi>r</mi><msub><mi>θ</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\sum_i p_{iF}\le r\theta_F</annotation></semantics></math>.
+Independence, the union bound and the arithmetic-geometric mean
+inequality give
+<span id="sum" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><munder><mo>∑</mo><mi>F</mi></munder><munder><mo>∏</mo><mi>i</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo>≤</mo><munder><mo>∑</mo><mi>F</mi></munder><msubsup><mi>θ</mi><mi>F</mi><mi>r</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{sum}
+ \pi_r(P)\le\sum_F\prod_i p_{iF}\le\sum_F\theta_F^r.</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+Equality requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">p_{iF}=\theta_F</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">i,F</annotation></semantics></math>,
+and every vertex in every support must be saturated for every facet.
+Moreover, the events
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>F</mi></msub><annotation encoding="application/x-tex">E_F</annotation></semantics></math>
+are pairwise disjoint modulo null sets. In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>F</mi></msub><mo>+</mo><msub><mi>θ</mi><mi>G</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\theta_F+\theta_G\le1</annotation></semantics></math>
+for distinct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>,</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">F,G</annotation></semantics></math>,
+since otherwise each independent draw has positive probability of lying
+in both facets. Equivalently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>F</mi></msub><msub><mi>a</mi><mi>G</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_Fa_G\le1</annotation></semantics></math>.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>F</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_F&gt;1</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>G</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_G&lt;1</annotation></semantics></math>
+for every other facet. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\ge2</annotation></semantics></math>,
+take a nonzero vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mo>ker</mo><msub><mi>h</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">u\in\ker h_F</annotation></semantics></math>
+and scale it so that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>max</mo><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>h</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\max_G|h_G(u)|=1</annotation></semantics></math>.
+The maximum is positive before scaling because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is bounded. Both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-u</annotation></semantics></math>
+lie in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+and one has value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+under some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>G</mi></msub><annotation encoding="application/x-tex">h_G</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>≠</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">G\ne F</annotation></semantics></math>.
+This gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>G</mi></msub><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_G\ge1</annotation></semantics></math>,
+a contradiction. Thus all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>F</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_F\le1</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>P</mi><mo>⊆</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">-P\subseteq P</annotation></semantics></math>,
+and reflection gives equality.</p>
+<p>We now have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p_{iF}=1/2</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">i,F</annotation></semantics></math>.
+Given distinct facets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>,</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">F,G</annotation></semantics></math>,
+there is some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>∈</mo><mi>F</mi><mo>∩</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbb P(X_i\in F\cap G)=0</annotation></semantics></math>.
+Both marginals have probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>,
+so every vertex of this support belongs to precisely one of the two
+facets. Pick an arbitrary vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+from each support. The resulting words distinguish every pair of
+facets.</p>
+<p>Conversely, for the asserted vertices independently take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X_i=v_i</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">-v_i</annotation></semantics></math>
+with equal probability. Each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>F</mi></msub><annotation encoding="application/x-tex">E_F</annotation></semantics></math>
+is then a single sign word of probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>r</mi></mrow></msup><annotation encoding="application/x-tex">2^{-r}</annotation></semantics></math>.
+Distinct words realize equality in <a href="#sum" data-reference-type="eqref" data-reference="sum">(1)</a>. ◻</p>
+</div>
+<div class="corollary">
+<p><strong>Corollary 3</strong>. <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>−</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P=-P</annotation></semantics></math>,
+the untruncated estimate is eventually attained if and only if the set
+of vertices saturated for every facet separates the facets. In this case
+it is attained for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">r\ge d</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If all such vertices separate the facets, a basis of
+their linear span separates them, by linearity of the facet functionals.
+Use these at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+vertices and repeat as necessary in Theorem <a href="#finite" data-reference-type="ref" data-reference="finite">2</a>. Necessity
+follows from the same theorem. ◻</p>
+</div>
+<h2 id="asymptotic-behavior">3. Asymptotic behavior</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msub><mo>max</mo><mi>F</mi></msub><msub><mi>θ</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\theta=\max_F\theta_F</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>
+be the family of facets with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>F</mi></msub><mo>=</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta_F=\theta</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>J</mi></msub><annotation encoding="application/x-tex">S_J</annotation></semantics></math>
+denote the set of vertices saturated for every facet in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>⊆</mo><mi>𝒟</mi></mrow><annotation encoding="application/x-tex">J\subseteq\mathcal D</annotation></semantics></math>.
+A probability law on vertices is centered if its mean is zero, and it
+separates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+if for each distinct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>,</mo><mi>G</mi><mo>∈</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">F,G\in J</annotation></semantics></math>
+it gives positive mass to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>△</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">F\triangle G</annotation></semantics></math>.</p>
+<div id="asy" class="theorem">
+<p><strong>Theorem 4</strong>. <em>One has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>limsup</mo><mrow><mi>r</mi><mo>→</mo><mi>∞</mi></mrow></msub><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>B</mi><mi>r</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\limsup_{r\to\infty}\pi_r(P)/B_r=1</annotation></semantics></math>
+if and only if there is a centered probability law on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>𝒟</mi></msub><annotation encoding="application/x-tex">S_{\mathcal D}</annotation></semantics></math>
+separating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>.
+In that case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>B</mi><mi>r</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>c</mi><mi>r</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi_r(P)/B_r=1-O(c^r)</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c&lt;1</annotation></semantics></math>.
+Otherwise the ratio is bounded away from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+for all sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If such a law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+exists, it gives mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+to every facet in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>,
+since its mean is zero and all its support vertices are saturated for
+these facets. It gives strictly smaller mass to each pairwise
+intersection of these facets. For independent identically distributed
+samples from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>,
+the first two inclusion-exclusion terms show that the union probability
+is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝒟</mi><mo stretchy="true" form="postfix">|</mo></mrow><msup><mi>θ</mi><mi>r</mi></msup><mo>−</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mn>1</mn></msub><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|\mathcal D|\theta^r-O((c_1\theta)^r)</annotation></semantics></math>,
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c_1&lt;1</annotation></semantics></math>.
+The other facets contribute only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mn>2</mn></msub><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O((c_2\theta)^r)</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>r</mi></msub><annotation encoding="application/x-tex">B_r</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c_2&lt;1</annotation></semantics></math>.
+This proves sufficiency and the rate.</p>
+<p>Conversely suppose the ratio tends to one along a subsequence and use
+a maximizing tuple for each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+in that subsequence. Every deepest product in <a href="#sum" data-reference-type="eqref" data-reference="sum">(1)</a> must satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>i</mi></msub><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>θ</mi><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">\prod_i p_{iF}=(1-o(1))\theta^r</annotation></semantics></math>.
+In addition, for distinct deepest facets,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>F</mi></msub><mo>∩</mo><msub><mi>E</mi><mi>G</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>θ</mi><mi>r</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(E_F\cap E_G)=o(\theta^r),</annotation></semantics></math>
+as the union bound may be reduced by this intersection probability. For
+each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>∈</mo><mi>𝒟</mi></mrow><annotation encoding="application/x-tex">F\in\mathcal D</annotation></semantics></math>
+the product estimate gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mi>θ</mi></mfrac><mo>−</mo><mn>1</mn><mo>−</mo><mo>log</mo><mfrac><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mi>θ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mi>θ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_i\left(\frac{p_{iF}}\theta-1-\log\frac{p_{iF}}\theta\right)
+ +\sum_i\left(1-\frac{p_{iF}}\theta\right)=o(1).</annotation></semantics></math>
+Every summand in the first sum is nonnegative, and the second sum is
+nonnegative by collective balance. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo>→</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">p_{iF}\to\theta</annotation></semantics></math>
+uniformly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+Furthermore the sum over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+of the probability of being nonsaturated for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">o(1)</annotation></semantics></math>:
+the slack in the displayed support inequality from Section 2 sums to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>a</mi><mi>F</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>θ</mi><mo>−</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1+a_F)(r\theta-\sum_i p_{iF})=o(1)</annotation></semantics></math>,
+and each nonsaturated vertex incurs strictly positive slack.
+Consequently
+<span id="mass" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>∉</mo><msub><mi>S</mi><mi>𝒟</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{mass}
+ \sum_i\mathbb P(X_i\notin S_{\mathcal D})=o(1).</annotation></semantics></math><span class="equation-tag">(2)</span></span>
+The average law is centered, and a subsequential limit is a centered law
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>𝒟</mi></msub><annotation encoding="application/x-tex">S_{\mathcal D}</annotation></semantics></math>.</p>
+<p>If no such law separates the deepest facets, there is some fixed
+distinct pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>,</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">F,G</annotation></semantics></math>
+indistinguishable by every centered law supported on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>𝒟</mi></msub><annotation encoding="application/x-tex">S_{\mathcal D}</annotation></semantics></math>.
+Otherwise mixing the finitely many pairwise separating laws would yield
+one law separating all pairs. There is a constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+such that every centered vertex law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mi>△</mi><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>C</mi><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>\</mo><msub><mi>S</mi><mi>𝒟</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mu(F\triangle G)\le C\mu(V\setminus S_{\mathcal D}).</annotation></semantics></math>
+Indeed, both sides are linear in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>,
+and at every extreme point of the polytope of centered vertex laws where
+the right side is zero so is the left; take the largest required ratio
+among the finitely many extreme points with positive denominator (or
+zero if there are none). Apply this inequality to the average law and
+use <a href="#mass" data-reference-type="eqref" data-reference="mass">(2)</a> to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>∈</mo><mi>F</mi><mi>△</mi><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_i\mathbb P(X_i\in F\triangle G)=o(1)</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo>≥</mo><mi>θ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p_{iF}\ge\theta/2</annotation></semantics></math>
+for large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+independence then yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>F</mi></msub><mo>∩</mo><msub><mi>E</mi><mi>G</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∏</mo><mi>i</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>F</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>2</mn><mi>θ</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>∈</mo><mi>F</mi><mi>△</mi><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(E_F\cap E_G)\ge
+ \left(\prod_i p_{iF}\right)
+ \left(1-\frac2\theta\sum_i\mathbb P(X_i\in F\triangle G)\right).</annotation></semantics></math>
+This contradicts the required
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>θ</mi><mi>r</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">o(\theta^r)</annotation></semantics></math>
+bound. If there is only one deepest facet, separation is vacuous. ◻</p>
+</div>
+<div class="definition">
+<p><strong>Definition 5</strong>. A nonempty subfamily
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>⊆</mo><mi>𝒟</mi></mrow><annotation encoding="application/x-tex">J\subseteq\mathcal D</annotation></semantics></math>
+is compatible if a centered vertex law exists on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>J</mi></msub><annotation encoding="application/x-tex">S_J</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi_r(J)</annotation></semantics></math>
+for the maximum probability of a common facet in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+under the original collective balance constraint.</p>
+</div>
+<div id="limit" class="theorem">
+<p><strong>Theorem 6</strong>. <em>The limit
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>r</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>θ</mi><mi>r</mi></msup></mfrac><mo>=</mo><munder><mo>max</mo><mrow><mi>J</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> compatible</mtext></mrow></mrow></munder><munder><mo>sup</mo><mrow><mi>s</mi><mo>≥</mo><mn>1</mn></mrow></munder><mfrac><mrow><msub><mi>π</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>θ</mi><mi>s</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">L(P)=\lim_{r\to\infty}\frac{\pi_r(P)}{\theta^r}
+ =\max_{J\text{ compatible}}\sup_{s\ge1}\frac{\pi_s(J)}{\theta^s}</annotation></semantics></math>
+exists. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is the largest size of a compatible subfamily, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">1\le L(P)\le M</annotation></semantics></math>.
+If a compatible subfamily of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+has a separating centered law on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>J</mi></msub><annotation encoding="application/x-tex">S_J</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">L(P)=M</annotation></semantics></math>
+and convergence is exponentially fast.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Each singleton deepest facet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is compatible: choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">y\in P</annotation></semantics></math>
+minimizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>F</mi></msub><annotation encoding="application/x-tex">h_F</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>y</mi><mi>/</mi><msub><mi>a</mi><mi>F</mi></msub><mo>∈</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">-y/a_F\in F</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>y</mi><mi>/</mi><msub><mi>a</mi><mi>F</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>a</mi><mi>G</mi></msub><mi>/</mi><msub><mi>a</mi><mi>F</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h_G(-y/a_F)\le a_G/a_F\le1</annotation></semantics></math>
+for every facet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+Give these two points weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">1-\theta</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+respectively and refine each into vertices of its respective face to
+obtain a centered law on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mo stretchy="false" form="prefix">{</mo><mi>F</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><annotation encoding="application/x-tex">S_{\{F\}}</annotation></semantics></math>.</p>
+<p>For compatible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>,
+append an independent draw from a centered law on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>J</mi></msub><annotation encoding="application/x-tex">S_J</annotation></semantics></math>
+to an optimal tuple for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi_s(J)</annotation></semantics></math>.
+Conditional on a successful tuple, select any witness facet from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>.
+Its probability of remaining a witness is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>θ</mi><msub><mi>π</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi_{s+1}(J)\ge\theta\pi_s(J)</annotation></semantics></math>,
+and the normalized sequence is nondecreasing and bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>J</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|J|</annotation></semantics></math>.</p>
+<p>For every incompatible nonempty
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>⊆</mo><mi>𝒟</mi></mrow><annotation encoding="application/x-tex">I\subseteq\mathcal D</annotation></semantics></math>,
+the continuous function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>F</mi><mo>∈</mo><mi>I</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>−</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{F\in I}(\theta-\mu(F))</annotation></semantics></math>
+has strictly positive minimum over centered vertex laws
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>.
+Indeed each term is nonnegative and simultaneous equality implies
+support in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>I</mi></msub><annotation encoding="application/x-tex">S_I</annotation></semantics></math>.
+Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varepsilon\in(0,\theta)</annotation></semantics></math>
+smaller than every such minimum divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>I</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|I|</annotation></semantics></math>
+(arbitrary if all families are compatible). For an optimal tuple with
+average law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>,
+the deepest facets with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>θ</mi><mo>−</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\mu(F)&gt;\theta-\varepsilon</annotation></semantics></math>
+therefore form a compatible family if nonempty. The other deepest facets
+contribute at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝒟</mi><mo stretchy="true" form="postfix">|</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">|\mathcal D|(\theta-\varepsilon)^r</annotation></semantics></math>
+by the arithmetic-geometric mean inequality. The shallower facets also
+give exponentially small contributions relative to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>θ</mi><mi>r</mi></msup><annotation encoding="application/x-tex">\theta^r</annotation></semantics></math>.
+It follows that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mrow><mi>J</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> compatible</mtext></mrow></mrow></munder><mfrac><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>θ</mi><mi>r</mi></msup></mfrac><mo>≤</mo><mfrac><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>θ</mi><mi>r</mi></msup></mfrac><mo>≤</mo><munder><mo>max</mo><mrow><mi>J</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> compatible</mtext></mrow></mrow></munder><mfrac><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>θ</mi><mi>r</mi></msup></mfrac><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>c</mi><mi>r</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max_{J\text{ compatible}}\frac{\pi_r(J)}{\theta^r}
+ \le \frac{\pi_r(P)}{\theta^r}
+ \le \max_{J\text{ compatible}}\frac{\pi_r(J)}{\theta^r}+O(c^r)</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c&lt;1</annotation></semantics></math>.
+The conclusion now follows by monotone convergence for finitely many
+sequences. The lower bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+follows from the singleton case. For a separating compatible family of
+size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+independent samples from the separating law give the lower bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>c</mi><mn>1</mn><mi>r</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M-O(c_1^r)</annotation></semantics></math>
+by pairwise inclusion-exclusion as in Theorem <a href="#asy" data-reference-type="ref" data-reference="asy">4</a>; the upper bound is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>c</mi><mi>r</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M+O(c^r)</annotation></semantics></math>. ◻</p>
+</div>
+<p>The variational identity in Theorem <a href="#limit" data-reference-type="ref" data-reference="limit">6</a> does not give a
+finite evaluation or an exponential convergence rate in general. By
+contrast, the criterion in Theorem <a href="#asy" data-reference-type="ref" data-reference="asy">4</a> is a finite linear
+feasibility test: maximize the minimum probability of a symmetric
+difference over centered vertex laws on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>𝒟</mi></msub><annotation encoding="application/x-tex">S_{\mathcal D}</annotation></semantics></math>,
+or merely test feasibility when there is only one deepest facet.</p>
+<h2 id="products-of-crosspolytopes">4. Products of crosspolytopes</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>B</mi><mn>1</mn><mi>d</mi></msubsup><mo>=</mo><mo>conv</mo><mo stretchy="false" form="prefix">{</mo><mi>±</mi><msub><mi>e</mi><mi>i</mi></msub><mo>:</mo><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>d</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B_1^d=\operatorname{conv}\{\pm e_i:1\le i\le d\}</annotation></semantics></math>
+be the unit crosspolytope. The following construction extends the
+complementary-word construction for cubes in [<a href="#ref-MOS">1,
+Theorem 1.7</a>] to arbitrary products of crosspolytopes.</p>
+<div class="theorem">
+<p><strong>Theorem 7</strong>. <em>For positive integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">d_1,\ldots,d_m</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msubsup><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup><msubsup><mi>B</mi><mn>1</mn><msub><mi>d</mi><mi>j</mi></msub></msubsup></mrow><annotation encoding="application/x-tex">P=\prod_{j=1}^m B_1^{d_j}</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>r</mi></mrow></msup><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mn>2</mn><msub><mi>d</mi><mi>j</mi></msub></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>≥</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\pi_r(P)=\min\left(1,2^{-r}\sum_{j=1}^m 2^{d_j}\right)
+ \qquad(r\ge1).</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The facets are indexed by a block and a sign vector
+of that block, hence the depth estimate gives the upper bound. Choose
+vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+of the product and independently take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mi>±</mi><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X_i=\pm v_i</annotation></semantics></math>
+with equal probabilities. In a block, each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+specifies one signed coordinate, and the corresponding facet events form
+words in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>±</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">\{\pm1\}^r</annotation></semantics></math>.
+A block of dimension at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+can realize all words by using distinct coordinates in the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+positions.</p>
+<p>Otherwise quotient the sign words by simultaneous negation,
+representing each pair by its word with first sign positive. There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{r-1}</annotation></semantics></math>
+binary addresses of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r-1</annotation></semantics></math>.
+A block of dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>j</mi></msub><annotation encoding="application/x-tex">d_j</annotation></semantics></math>
+can realize any initial-prefix cylinder of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{d_j-1}</annotation></semantics></math>:
+use coordinate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+in the first position, use signed copies of it in the next
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><msub><mi>d</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r-d_j</annotation></semantics></math>
+positions encoding the desired prefix, and use coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">2,\ldots,d_j</annotation></semantics></math>
+once each in the final
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d_j-1</annotation></semantics></math>
+positions. The signs in the final positions are unrestricted.</p>
+<p>Allocate the block sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{d_j-1}</annotation></semantics></math>
+in nonincreasing order as consecutive intervals of binary addresses in
+lexicographic order, stopping when all addresses are filled. Each
+interval starts at a multiple of its own size, so is a prefix cylinder;
+it cannot overrun because the remaining space is divisible by that size.
+Unneeded blocks can be chosen arbitrarily. Choices in distinct blocks
+are independent specifications of a single product vertex, so the
+resulting union covers exactly the required number of sign words. ◻</p>
+</div>
+<figure>
+<img src="figure-1.png" alt="Eight binary addresses are partitioned into four prefix cylinders of sizes four, two, one and one.">
+<figcaption>Figure 1. The complementary sign classes for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r=4</annotation></semantics></math>
+have eight binary addresses. Blocks of dimensions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3,2,1,1</annotation></semantics></math>
+fill them by prefix cylinders of sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4,2,1,1</annotation></semantics></math>.</figcaption>
+</figure>
+<h2 id="simplices-and-tolerance">5. Simplices and tolerance</h2>
+<p>We next compute the complementary probability for a simplex centered
+at its barycenter. A stronger statement allows deletion of up to a
+specified number of sampled vertices. Its proof uses the Lorentzian
+polynomial theory of Brändén and Huh [<a href="#ref-BH">2</a>] and the
+sharp coefficient inequality with uniqueness of Gurvits and Leake [<a href="#ref-GL">3</a>].</p>
+<div id="simp" class="theorem">
+<p><strong>Theorem 8</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+be a simplex on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>
+vertices with barycenter zero. Among collectively balanced independent
+random vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">X_1,\ldots,X_r</annotation></semantics></math>,
+the minimum probability of having at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+samples outside every facet, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t\ge1</annotation></semantics></math>
+is an integer, equals
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><msup><mi>n</mi><mi>r</mi></msup></mfrac><munder><mo>∑</mo><mtable><mtr><mtd columnalign="center"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>α</mi><mi>n</mi></msub><mo>=</mo><mi>r</mi></mrow></mtd></mtr><mtr><mtd columnalign="center"><mrow><msub><mi>α</mi><mi>j</mi></msub><mo>≥</mo><mi>t</mi><mspace width="0.278em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mtd></mtr></mtable></munder><mfrac><mrow><mi>r</mi><mi>!</mi></mrow><mrow><msub><mi>α</mi><mn>1</mn></msub><mi>!</mi><mi>⋯</mi><msub><mi>α</mi><mi>n</mi></msub><mi>!</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac1{n^r}\sum_{\substack{\alpha_1+\cdots+\alpha_n=r\\\alpha_j\ge t\;(1\le j\le n)}}\frac{r!}{\alpha_1!\cdots\alpha_n!}.</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>n</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">r\ge nt</annotation></semantics></math>
+the minimum is attained only by uniform vertex laws in every color. The
+value also holds when finitely supported point laws in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+are allowed. In particular,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>n</mi><mi>!</mi><mspace width="0.167em"></mspace><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>n</mi><mi>r</mi></msup></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">\pi_r(P)=1-\frac{n!\,S(r,n)}{n^r},</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(r,n)</annotation></semantics></math>
+is a Stirling number of the second kind.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> A facet misses exactly the samples equal to its
+opposite vertex. Thus every vertex label must occur at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+times, and the assertion for vertex laws is trivial when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>n</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">r&lt;nt</annotation></semantics></math>.
+Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>n</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">r\ge nt</annotation></semantics></math>,
+and write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+for the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">r\times n</annotation></semantics></math>
+matrix of row probabilities. Its row sums are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+and its column sums are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">r/n</annotation></semantics></math>,
+by collective balance and affine independence. Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mtable><mtr><mtd columnalign="center"><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>α</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>r</mi></mrow></mtd></mtr><mtr><mtd columnalign="center"><mrow><msub><mi>α</mi><mi>j</mi></msub><mo>≥</mo><mi>t</mi></mrow></mtd></mtr></mtable></munder><mfrac><mrow><mi>r</mi><mi>!</mi></mrow><mrow><mi>α</mi><mi>!</mi></mrow></mfrac><msup><mi>z</mi><mi>α</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>𝖳</mi></msup><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">F(z)=\sum_{\substack{|\alpha|=r\\\alpha_j\ge t}}\frac{r!}{\alpha!}z^\alpha,
+ \qquad g(x)=F(A^\mathsf{T}x).</annotation></semantics></math> The
+support of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is M-convex (one may exchange a surplus unit to a deficit coordinate in
+comparing any two support vectors). The normalized generating polynomial
+of an M-convex set is Lorentzian [<a href="#ref-BH">2,
+Theorem 3.10</a>]. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+is Lorentzian, as is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+by nonnegative substitution [<a href="#ref-BH">2, Theorem 2.10</a>]. In
+particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+is strongly log-concave [<a href="#ref-BH">2, Theorem 2.30</a>].
+Symmetry and Euler’s homogeneous identity show that at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>𝟏</mn></mrow><annotation encoding="application/x-tex">z=(r/n)\mathbf1</annotation></semantics></math>
+each partial derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(z)</annotation></semantics></math>.
+Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(\mathbf1)&gt;0</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>i</mi></msub><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_i g(\mathbf1)=g(\mathbf1)\quad(1\le i\le r).</annotation></semantics></math>
+Applying Gurvits–Leake [<a href="#ref-GL">3, Theorem 1.4</a>] to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>/</mi><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g/g(\mathbf1)</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>x</mi><mn>1</mn></msub><mi>⋯</mi><msub><mi>x</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mi>g</mi><mo>≥</mo><mfrac><mrow><mi>r</mi><mi>!</mi></mrow><msup><mi>r</mi><mi>r</mi></msup></mfrac><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">[x_1\cdots x_r]g\ge \frac{r!}{r^r}g(\mathbf1).</annotation></semantics></math>
+Expansion shows that the coefficient on the left is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">r!</annotation></semantics></math>
+times the required probability: each ordered assignment of labels with
+the prescribed count restrictions contributes once for each permutation
+of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+slots. Also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(\mathbf1)=(r/n)^r F(\mathbf1)</annotation></semantics></math>,
+giving the desired bound, attained by uniform row probabilities.</p>
+<p>For equality, the same theorem of Gurvits and Leake implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mi>/</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">g(x)=g(\mathbf1)(\sum_i x_i/r)^r</annotation></semantics></math>.
+We must still deduce that the individual rows of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+are uniform. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>
+for row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+and specialize all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>j</mi></msub><annotation encoding="application/x-tex">x_j</annotation></semantics></math>
+except
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">x_i=w</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>𝟏</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>a</mi><mi>i</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>r</mi><mo>−</mo><mn>1</mn><mo>+</mo><mi>w</mi></mrow><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">F\big((r/n)\mathbf1+(w-1)a_i\big)
+ =g(\mathbf1)\left(\frac{r-1+w}{r}\right)^r.</annotation></semantics></math>
+In particular its second derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w=1</annotation></semantics></math>
+equals that for a uniform row. At a positive constant vector the Hessian
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+has a common diagonal strictly smaller than its common off-diagonal. To
+see the strict inequality, compare
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>11</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_{11}(\mathbf1)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>12</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_{12}(\mathbf1)</annotation></semantics></math>
+after dividing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(r-1)</annotation></semantics></math>
+and fixing the remaining counts in coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">3,\ldots,n</annotation></semantics></math>,
+each at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+positions remain for coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,2</annotation></semantics></math>,
+the admissible first count is in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo>,</mo><mi>L</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[t-2,L-t]</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>11</mn></msub><annotation encoding="application/x-tex">F_{11}</annotation></semantics></math>
+and in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>L</mi><mo>−</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[t-1,L-t+1]</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>12</mn></msub><annotation encoding="application/x-tex">F_{12}</annotation></semantics></math>,
+intersected with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,L]</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mn>2</mn><mi>t</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">L\ge2t-2</annotation></semantics></math>
+the latter gains weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>L</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom L{t-1}</annotation></semantics></math>
+and loses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>L</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom L{t-2}</annotation></semantics></math>;
+the gain is strictly larger (use zero for a negative lower index). Both
+intervals are empty for smaller
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+and some choice with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mn>2</mn><mi>t</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">L\ge2t-2</annotation></semantics></math>
+occurs since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>n</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">r\ge nt</annotation></semantics></math>.
+This proves the claimed Hessian inequality at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>𝟏</mn><annotation encoding="application/x-tex">\mathbf1</annotation></semantics></math>,
+and homogeneity extends it to every positive constant vector. The
+Hessian is strictly negative definite on the zero-sum subspace and
+preserves the constant line. Since every row has sum one, equality of
+the two second derivatives forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mn>𝟏</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">a_i=\mathbf1/n</annotation></semantics></math>.
+This holds for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</p>
+<p>For general finitely supported point laws refine each sampled point
+independently into a vertex in its minimal face, preserving its
+conditional mean. Each facet incidence of the original point remains
+true after refinement. Hence the probability of at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+samples outside every facet cannot increase under refinement. Uniform
+vertex sampling attains the bound, proving sharpness in this larger
+class as well. In particular, when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>
+the count condition is surjectivity of the label sequence; the number of
+such sequences is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n!S(r,n)</annotation></semantics></math>. ◻</p>
+</div>
+<p>The case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>n</mi><mo>,</mo><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=n,t=1</annotation></semantics></math>
+is the classical van der Waerden permanent inequality. More generally,
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>n</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">r=nt</annotation></semantics></math>
+repeat each column of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+times and divide its entries by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+The resulting matrix is doubly stochastic, and its permanent is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>!</mi><mi>/</mi><msup><mi>t</mi><mi>t</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><annotation encoding="application/x-tex">(t!/t^t)^n</annotation></semantics></math>
+times the probability in Theorem <a href="#simp" data-reference-type="ref" data-reference="simp">8</a>. Thus the case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>n</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">r=nt</annotation></semantics></math>
+also follows from van der Waerden’s inequality and its equality
+statement. The contribution here is a geometric application of the known
+coefficient inequality, not a new general inequality for Lorentzian
+polynomials.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-MOS"><p>L. Martínez-Sandoval and A. Olvera-Sampieri, Pushed colorful
+polytopal KKMS Theorem and orthogonal star transversals, <a
+href="https://arxiv.org/abs/2610.17157">arXiv:2610.17157</a> (2026).</p>
+</li><li id="ref-BH"><p>P. Brändén and J. Huh, Lorentzian polynomials, <a
+href="https://arxiv.org/abs/1902.03719">arXiv:1902.03719</a>, Annals of
+Mathematics <strong>192</strong> (2020), 821–891.</p>
+</li><li id="ref-GL"><p>L. Gurvits and J. Leake, Unique Minimizers for Permanents, Mixed
+Discriminants, and Log-concave Polynomials, <a
+href="https://arxiv.org/abs/2609.21083">arXiv:2609.21083</a> (2026).</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Sharp facet-depth bounds for rainbow pushability, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, January 1, 2027. <a href="https://opencombgeo.github.io/preprints/rainbow-pushability-facet-depth.pdf">https://opencombgeo.github.io/preprints/rainbow-pushability-facet-depth.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2027rainbowpushability,
+  author = {Alexander Tolmachev},
+  title = {Sharp facet-depth bounds for rainbow pushability},
+  year = {2027},
+  howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+  url = {https://opencombgeo.github.io/preprints/rainbow-pushability-facet-depth.pdf}
+}
+</pre></details></div></main></body></html>

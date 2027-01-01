@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2027-01-01"><title>Diameter-Ramsey simplices</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+mtable.slices mtd:nth-child(3),mtable.slices mtd:nth-child(6),mtable.palettes mtd:not(:last-child){border-right:1px solid currentColor}
+mtable.palettes mtr:first-child mtd{border-bottom:1px solid currentColor}
+mtable.palettes mtd:nth-child(2){text-align:left}
+main.article-reader-body math, body.article-reader main math {font-family:"OpenCombGeo Math","STIX Two Math","Cambria Math","Latin Modern Math","DejaVu Math TeX Gyre","Noto Sans Math",math,serif}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/diameter-ramsey-simplices/">Result overview</a><a href="../../preprints/diameter-ramsey-simplices.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Diameter-Ramsey simplices</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">1 January 2027</p><div class="abstract"><p class="abstract-title">Abstract</p><p>A nondegenerate simplex of diameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+and circumradius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+is diameter-Ramsey if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≤</mo><mi>D</mi><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">R\le D/\sqrt2</annotation></semantics></math>.
+This proves the converse of the circumradius obstruction of Corsten and
+Frankl for simplices. In particular, triangles with largest angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>135</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">135^\circ</annotation></semantics></math>
+are diameter-Ramsey. The least uniform diameter bound for Ramsey
+witnesses is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mi>D</mi><mo>,</mo><msqrt><mn>2</mn></msqrt><mi>R</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\max\{D,\sqrt2 R\}</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mi>R</mi></mrow><annotation encoding="application/x-tex">D&lt;\sqrt2 R</annotation></semantics></math>,
+we determine the exact exponential rate at which the infimal witness
+diameter approaches this bound as the number of colors grows. We also
+obtain the sharp tolerance for simplices with almost equal sides. For
+the strict inequality we construct an ordered list of tensor products
+whose placements realize the prescribed distances. At equality we use
+several layers of different norms and a signed perturbation that
+preserves every diametral distance. Both constructions use only the
+ordinary finite Ramsey theorem for subsets.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="introduction">1. Introduction</h2>
+<div class="definition">
+<p><strong>Definition 1</strong>. A finite Euclidean set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is <em>diameter-Ramsey</em> if for every integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>
+there is a finite Euclidean set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>,
+possibly in higher dimension, of the same diameter as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+such that every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-coloring
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+contains a monochromatic copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+A copy means a congruent subset.</p>
+</div>
+<p>We identify a simplex with its set of vertices and assume that they
+are affinely independent. The circumradius is taken in their affine
+span. It need not equal the radius of the smallest enclosing ball.</p>
+<span id="main-theorem-anchor"></span><div id="main" class="theorem">
+<p><strong>Theorem 2</strong>. <em>A simplex on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>
+vertices, of diameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+and circumradius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>,
+is diameter-Ramsey if and only if
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≤</mo><mi>D</mi><mi>/</mi><msqrt><mn>2</mn></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">R\le D/\sqrt2.</annotation></semantics></math></em></p>
+</div>
+<p>Frankl, Pach, Reiher and Rödl [<a href="#ref-FPRR">3</a>] introduced
+the problem. They proved that acute and right triangles are
+diameter-Ramsey, excluded triangles with an angle greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>150</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">150^\circ</annotation></semantics></math>,
+and asked whether any obtuse triangle is diameter-Ramsey [<a href="#ref-FPRR">3, Theorems 3 and 4, Question 4.7</a>]. Corsten and
+Frankl [<a href="#ref-CF">2, Theorem 1.2 and Corollary 1.3</a>] proved
+the necessity in Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a> for all finite spherical sets. This excludes
+every triangle with an angle strictly greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>135</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">135^\circ</annotation></semantics></math>.
+They also record an independent proof of the circumradius obstruction by
+Frankl, Pach, Reiher and Rödl [<a href="#ref-CF">2, Remark 1.6</a>].</p>
+<p>Corsten and Frankl [<a href="#ref-CF">2, Conjecture 3.1</a>] proposed
+a different criterion for simplices: containment of the circumcenter in
+the convex hull. Mao constructed counterexamples in every dimension at
+least three [<a href="#ref-M2">4</a>] and subsequently proved that all
+triangles with largest angle strictly less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>135</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">135^\circ</annotation></semantics></math>
+are diameter-Ramsey [<a href="#ref-M">5, Theorem 1.2</a>]. The endpoint
+was left open [<a href="#ref-M">5, Remark 5.3</a>]. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>D</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>sin</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R=D/(2\sin\gamma)</annotation></semantics></math>
+for a triangle with largest angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>,
+Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a> gives the following classification.</p>
+<div class="corollary">
+<p><strong>Corollary 3</strong>. <em>A triangle is diameter-Ramsey if
+and only if its largest angle is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>135</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">135^\circ</annotation></semantics></math>.</em></p>
+</div>
+<p>Earlier sufficient conditions for simplices use the sum of the
+squared-distance deficits [<a href="#ref-FPRR">3, Lemma 4.9</a>] or
+their decomposition over subsets [<a href="#ref-M2">4, Theorem 3.1</a>].
+We use the entire matrix of deficits. After scaling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>,
+this matrix, with diagonal one, is a Gram matrix precisely when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R\le1</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R&lt;1</annotation></semantics></math>
+we realize it by placing one fixed list of vectors on ordered subsets.
+Scalar placements and the homogeneous-subset argument appear as spreads
+in Matoušek and Rödl [<a href="#ref-MR">6, Section 2, Lemma 2.2</a>].
+Mao [<a href="#ref-M">5, Lemma 2.1</a>] used nonnegative weights for the
+diameter constraint. We use vector entries to multiply inner products
+along words. A family of ordered lines makes almost all entries agree
+outside a single tensor factor while ensuring that even unrelated
+placements have nonnegative inner product.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R=1</annotation></semantics></math>
+the matrix is singular, and the approximation used in the strict case no
+longer gives an exact realization. We instead choose the vertices from
+different layers of a single finite set. The largest selected layer
+supplies a first-order change that makes the remaining Gram matrix
+positive definite. The main constraint is global: even two points in the
+same layer, with completely unrelated placements of the lists, must be
+at distance at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>.
+We establish this bound one coordinate at a time.</p>
+<h2 id="witness-diameters-and-the-gram-matrix">2. Witness diameters and the
+Gram matrix</h2>
+<p>Call a finite set forcing a monochromatic copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+in every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-coloring
+an
+<em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-witness</em>,
+without imposing a diameter condition. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_S(r)</annotation></semantics></math>
+for the infimum of the diameters of such witnesses, following [<a href="#ref-FPRR">3, Definition 6.2</a>]. We first recall the shell
+argument behind the obstruction of Corsten and Frankl [<a href="#ref-CF">2</a>] in a form that also gives a lower bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_S(r)</annotation></semantics></math>.</p>
+<div id="shell" class="lemma">
+<p><strong>Lemma 4</strong>. <em>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mi>R</mi></mrow><annotation encoding="application/x-tex">B&lt;\sqrt2 R</annotation></semantics></math>,
+there is an integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+for which no finite Euclidean set of diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-witness
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B\ge0</annotation></semantics></math>.
+Center a smallest enclosing ball of a nonempty finite set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+of diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+at the origin. Its center lies in the convex hull of its contact points:
+otherwise strict separation would allow a small movement towards them
+reducing all their distances, while the other points stay strictly
+inside. Thus there are contact points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>
+with nonnegative weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>
+of sum one and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_i w_i y_i=0</annotation></semantics></math>.
+The squared radius is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>≤</mo><msup><mi>B</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_i w_i\|y_i\|^2=\tfrac12\sum_{i,j}w_iw_j\|y_i-y_j\|^2\le B^2/2.</annotation></semantics></math>
+Write the circumcenter of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+in affine coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\mu_a</annotation></semantics></math>
+relative to its vertices. For any copy with vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>a</mi></msub><annotation encoding="application/x-tex">z_a</annotation></semantics></math>
+in corresponding order and circumcenter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>,
+expansion about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>=</mo><msub><mo>∑</mo><mi>a</mi></msub><msub><mi>μ</mi><mi>a</mi></msub><msub><mi>z</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">o=\sum_a\mu_a z_a</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>a</mi></munder><msub><mi>μ</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>z</mi><mi>a</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>o</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_a\mu_a\|z_a\|^2=R^2+\|o\|^2.</annotation></semantics></math>
+Partition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><msup><mi>B</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,B^2/2]</annotation></semantics></math>
+into finitely many intervals of length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><msub><mo>∑</mo><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>μ</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\eta\sum_a|\mu_a|&lt;R^2-B^2/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta&gt;0</annotation></semantics></math>.
+Color points by the interval containing their squared norm. If a copy
+had just one color, the left side would be at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>+</mo><mi>η</mi><msub><mo>∑</mo><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>μ</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">B^2/2+\eta\sum_a|\mu_a|</annotation></semantics></math>,
+a contradiction. The number of colors is independent of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+and its dimension. ◻</p>
+</div>
+<p>This proves necessity in Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>. Before turning to
+sufficiency we record a consequence of the full theorem. Frankl, Pach,
+Reiher and Rödl [<a href="#ref-FPRR">3, Corollary 6.5</a>] deduced
+boundedness of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_S(r)</annotation></semantics></math>
+from the spherical Ramsey theorem of Matoušek and Rödl [<a href="#ref-MR">6</a>]. Pálvölgyi [<a href="#ref-Pal">7, Theorem 1.1</a>]
+recently proved the corresponding sphere result for every finite Ramsey
+set. A sphere of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>+</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">R+\eta</annotation></semantics></math>
+gives a diameter bound of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>+</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(R+\eta)</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta&gt;0</annotation></semantics></math>.</p>
+<div id="bound" class="corollary">
+<p><strong>Corollary 5</strong>. <em>The least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+such that for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+there is an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-witness
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+of diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mo>*</mo></msub><mo>=</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mi>D</mi><mo>,</mo><msqrt><mn>2</mn></msqrt><mi>R</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">B_*=\max\{D,\sqrt2 R\}.</annotation></semantics></math>
+In fact, witnesses of diameter exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>*</mo></msub><annotation encoding="application/x-tex">B_*</annotation></semantics></math>
+exist for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>lim</mo><mrow><mi>r</mi><mo>→</mo><mi>∞</mi></mrow></msub><msub><mi>d</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>B</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">\lim_{r\to\infty}d_S(r)=B_*</annotation></semantics></math>.
+In particular, a simplex is almost diameter-Ramsey if and only if it is
+diameter-Ramsey, answering [<a href="#ref-FPRR">3, Question 6.4</a>] for
+simplices.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every witness has diameter at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+and Lemma <a href="#shell" data-reference-type="ref" data-reference="shell">4</a> gives the other lower bound in the limit
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_S(r)</annotation></semantics></math>
+is nondecreasing. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mo>*</mo></msub><mo>=</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">B_*=D</annotation></semantics></math>,
+apply Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>. Otherwise center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+at its circumcenter and add a point of norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+orthogonal to its span in one more dimension. The enlarged simplex has
+circumradius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+and all new edges have length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mi>R</mi></mrow><annotation encoding="application/x-tex">\sqrt2 R</annotation></semantics></math>.
+By Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a> it has same-diameter witnesses, which also
+work for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+Finally, almost diameter-Ramseyness means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">d_S(r)=D</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+[<a href="#ref-FPRR">3, Definition 6.3</a>]. ◻</p>
+</div>
+<p>When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mi>R</mi></mrow><annotation encoding="application/x-tex">D&lt;\sqrt2 R</annotation></semantics></math>,
+the convergence in Corollary <a href="#bound" data-reference-type="ref" data-reference="bound">5</a> has an exponential rate determined by the
+affine coordinates of the circumcenter. We return to this question in
+Section <a href="#rate" data-reference-type="ref" data-reference="rate">6</a>.</p>
+<p>For the proof of Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a> normalize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">D=\sqrt2</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>s</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>s</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{s_1,\ldots,s_n\}</annotation></semantics></math>
+set
+<span id="gram" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="postfix">∥</mo><msub><mi>s</mi><mi>a</mi></msub><mo>−</mo><msub><mi>s</mi><mi>b</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\label{gram}
+ G_{ab}=1-\tfrac12\|s_a-s_b\|^2\qquad (a,b\in[n]),</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">[n]=\{1,\ldots,n\}</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G_{aa}=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le G_{ab}&lt;1</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\ne b</annotation></semantics></math>.
+Zeros correspond precisely to diametral pairs.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R\le1</annotation></semantics></math>,
+center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+at its circumcenter and translate it by a perpendicular vector of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{1-R^2}</annotation></semantics></math>
+in one more dimension. The resulting unit vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>a</mi></msub><annotation encoding="application/x-tex">x_a</annotation></semantics></math>
+have Gram matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is positive semidefinite, unit vectors with Gram matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+realize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+and the projection of the origin onto their affine span is their
+circumcenter. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R\le1</annotation></semantics></math>.
+By affine independence the rank is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R&lt;1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R=1</annotation></semantics></math>.
+In the latter case the kernel is spanned by a vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+normalized by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>a</mi></msub><msub><mi>λ</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_a\lambda_a=1</annotation></semantics></math>,
+since a nonzero kernel vector of sum zero would give an affine
+dependence.</p>
+<h2 id="ordered-lines-and-tensor-products">3. Ordered lines and tensor
+products</h2>
+<div class="definition">
+<p><strong>Definition 6</strong>. A <em>line</em> in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>m</mi></msup><annotation encoding="application/x-tex">[n]^m</annotation></semantics></math>
+is an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-tuple
+of words agreeing outside one coordinate, in which word
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+has letter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+We call the list of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>th
+words of an ordered family of lines its <em>row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></em>.</p>
+</div>
+<div id="line" class="lemma">
+<p><strong>Lemma 7</strong>. <em>For every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta&gt;0</annotation></semantics></math>
+there are positive integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>k</mi><mo>,</mo><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">m,k,\ell</annotation></semantics></math>,
+a list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+words in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>m</mi></msup><annotation encoding="application/x-tex">[n]^m</annotation></semantics></math>
+and an ordered family of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>&gt;</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">\ell&gt;(1-\eta)k</annotation></semantics></math>
+lines such that every row is a subsequence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.
+Repetitions are allowed, and subsequences always use strictly increasing
+position indices.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math>
+take the list of words
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>i</mi></msup><msup><mn>1</mn><mrow><mi>m</mi><mo>−</mo><mi>i</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2^i1^{m-i}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">i=0,\ldots,m</annotation></semantics></math>
+in this order. Consecutive pairs give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+lines in order, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m/(m+1)</annotation></semantics></math>
+tends to one.</p>
+<p>Suppose the lemma holds for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+Figure <a href="#fig" data-reference-type="ref" data-reference="fig">1</a> illustrates the induction step. Start with a
+list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+lines as above, fixing the witnessing position indices in each row. Form
+a list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+by putting letter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+in the varying coordinate of each line and leaving its other letters
+unchanged.</p>
+<p>For an integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N\ge1</annotation></semantics></math>
+concatenate the levels
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>j</mi></msup><mo>×</mo><msup><mi>W</mi><mrow><mi>N</mi><mo>−</mo><mi>j</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>N</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">U^j\times W^{N-j},\qquad 0\le j\le N,</annotation></semantics></math>
+in increasing order of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
+Within a level concatenate the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+word segments in each tuple and order these words lexicographically by
+the tuple of <em>list indices</em>. For each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&lt;</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">j&lt;N</annotation></semantics></math>
+fix the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+segments from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+and the last
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N-j-1</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.
+In segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j+1</annotation></semantics></math>
+use each old line extended by its word from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+Order the resulting lines first by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
+then lexicographically by the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+indices, using the old line index in slot
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j+1</annotation></semantics></math>.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">a\le n</annotation></semantics></math>,
+replacing the line index by the corresponding position in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+for row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+preserves this order and gives a subsequence of level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+for the lines with index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
+Row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+runs through levels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">1,\ldots,N</annotation></semantics></math>
+in full. Thus the fraction of positions missed in any row is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mi>k</mi><mi>N</mi></msup><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>N</mi></munderover><msup><mo>ℓ</mo><mi>j</mi></msup><msup><mi>k</mi><mrow><mi>N</mi><mo>−</mo><mi>j</mi></mrow></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{k^N}{\sum_{j=0}^N\ell^j k^{N-j}}.</annotation></semantics></math>
+Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">1/(N+1)&lt;\eta</annotation></semantics></math>,
+then use the induction hypothesis with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\ell/k</annotation></semantics></math>
+sufficiently close to one. The new word length is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">Nm</annotation></semantics></math>. ◻</p>
+</div>
+<figure id="fig">
+<img src="figure-1.png" alt="Two highlighted combinatorial lines connect words at consecutive levels of the ordered-line induction.">
+<figcaption>Figure 1. From two letters to three with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N=2</annotation></semantics></math>.
+Spaces separate segments. Each pair of branches joins two old words to
+their extension in the next level. The first highlighted line varies in
+the first coordinate, the second in the fourth.</figcaption>
+</figure>
+<div class="definition">
+<p><strong>Definition 8</strong>. An <em>ordered profile</em> is a list
+of vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">w_1,\ldots,w_k</annotation></semantics></math>
+in a finite-dimensional Euclidean space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>w</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_i\|w_i\|^2=1</annotation></semantics></math>.
+A <em>placement</em> on a finite ordered set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+assigns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>
+to site
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>p</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">p_1&lt;\cdots&lt;p_k</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+and zero elsewhere. The resulting vector in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>E</mi><mi>V</mi></msup><annotation encoding="application/x-tex">E^V</annotation></semantics></math>
+has norm one; the inner product in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>E</mi><mi>V</mi></msup><annotation encoding="application/x-tex">E^V</annotation></semantics></math>
+is the sum of the site inner products.</p>
+</div>
+<p>We will use profiles with all entry inner products nonnegative. Then
+any two placements have nonnegative inner product, even when their sites
+meet in an arbitrary pattern.</p>
+<div id="profile" class="lemma">
+<p><strong>Lemma 9</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+be an entrywise nonnegative positive semidefinite matrix of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>
+with diagonal one. For the list and lines in Lemma <a href="#line" data-reference-type="ref" data-reference="line">7</a> there is a profile
+with nonnegative entry inner products and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+placements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>
+with Gram matrix
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>G</mi><mo accent="true">̃</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>G</mi><mo>+</mo><mi>δ</mi><msub><mi>I</mi><mi>n</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>δ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mo>ℓ</mo><mi>/</mi><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\widetilde G=(1-\delta)G+\delta I_n,\qquad \delta=1-\ell/k.</annotation></semantics></math>
+Moreover, for any finite nonempty family of such matrices that are
+positive definite, a single profile with nonnegative entry inner
+products realizes each matrix exactly as a Gram matrix of
+placements.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Choose unit vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>a</mi></msub><annotation encoding="application/x-tex">x_a</annotation></semantics></math>
+with Gram matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+For each word
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>u</mi></msub><mo>=</mo><msub><mi>x</mi><msub><mi>u</mi><mn>1</mn></msub></msub><mo>⊗</mo><mi>⋯</mi><mo>⊗</mo><msub><mi>x</mi><msub><mi>u</mi><mi>m</mi></msub></msub><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msub><mi>X</mi><mi>u</mi></msub><mo>,</mo><msub><mi>X</mi><mrow><mi>u</mi><mi>′</mi></mrow></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>G</mi><mrow><msub><mi>u</mi><mi>b</mi></msub><mi>u</mi><msub><mi>′</mi><mi>b</mi></msub></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">X_u=x_{u_1}\otimes\cdots\otimes x_{u_m},\qquad
+ \langle X_u,X_{u'}\rangle=\prod_{b=1}^m G_{u_b u'_b}.</annotation></semantics></math>
+Take the entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>u</mi></msub><mi>/</mi><msqrt><mi>k</mi></msqrt></mrow><annotation encoding="application/x-tex">X_u/\sqrt{k}</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+traverses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.
+Reserve one common site per line in order. In placement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>
+put the entry indexed by the chosen occurrence of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>th
+word of each line at its common site. Insert all remaining entries in
+order on fresh sites private to that placement. This is possible in the
+gaps before, between and after the common sites because every row is a
+subsequence. Each common site contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">G_{ab}/k</annotation></semantics></math>
+to the inner product for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\ne b</annotation></semantics></math>,
+and private sites contribute nothing. This proves the formula.</p>
+<p>For exact simultaneous realization form the block diagonal matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+of all targets. Apply Lemma <a href="#line" data-reference-type="ref" data-reference="line">7</a> to the alphabet of size equal to the order
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.
+Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+so small that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+is less than both one and the least eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.
+Use the construction just given with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>′</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>−</mo><mi>δ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q'=(Q-\delta I)/(1-\delta)</annotation></semantics></math>
+in place of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+This matrix is positive definite, entrywise nonnegative and has diagonal
+one. The resulting Gram matrix is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.
+Restricting to the rows of each target changes neither the profile nor
+its length. ◻</p>
+</div>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R&lt;1</annotation></semantics></math>,
+use the exact assertion for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+Take all placements of the resulting profile on a sufficiently large
+ordered set. Their distances are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>.
+An
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-coloring
+of the placements induces one of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-subsets,
+so the finite Ramsey theorem gives a homogeneous subset large enough to
+contain the ordered sites realizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+This yields a monochromatic copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+and also certifies that the host diameter is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>.</p>
+<h2 id="a-signed-profile-at-the-boundary">4. A signed profile at the
+boundary</h2>
+<p>Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R=1</annotation></semantics></math>
+for the rest of the proof of Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>. Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>
+and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L=r(n-1)+1</annotation></semantics></math>.
+We will construct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+layers so that any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+of them support a prescribed copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+one point per layer. For the diameter bound we need control over all
+placements, not just those in the prescribed copies.</p>
+<p>Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>v</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_v&lt;0</annotation></semantics></math>.
+Such an index exists because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G\lambda=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has nonnegative entries and diagonal one. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>th
+equation gives some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≠</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">q\ne v</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>q</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_q&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mi>q</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_{vq}&gt;0</annotation></semantics></math>.
+Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>v</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mi>q</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>λ</mi><mi>v</mi></msub></mrow><msub><mi>λ</mi><mi>q</mi></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∉</mo><mo stretchy="false" form="prefix">{</mo><mi>v</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p_v=0,\qquad p_q=1-\frac{1-\lambda_v}{\lambda_q},\qquad
+ p_a=1\quad(a\notin\{v,q\}).</annotation></semantics></math> Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>𝖳</mi></msup><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda^{\mathsf T}p=0</annotation></semantics></math>.
+Since the range of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>λ</mi><mo>⊥</mo></msup><annotation encoding="application/x-tex">\lambda^\perp</annotation></semantics></math>,
+there is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+in the span of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>a</mi></msub><annotation encoding="application/x-tex">x_a</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>h</mi><mo>,</mo><msub><mi>x</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msub><mi>p</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\langle h,x_a\rangle=p_a</annotation></semantics></math>:
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msub><mo>∑</mo><mi>a</mi></msub><msub><mi>b</mi><mi>a</mi></msub><msub><mi>x</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">h=\sum_a b_a x_a</annotation></semantics></math>
+for a solution of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>b</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">Gb=p</annotation></semantics></math>.
+In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>⊥</mo><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">h\perp x_v</annotation></semantics></math>.
+We will use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>a</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_a\le1</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>z</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_z=1</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><msub><mi>Z</mi><mi>v</mi></msub><mo>:=</mo><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>:</mo><msub><mi>G</mi><mrow><mi>v</mi><mi>a</mi></mrow></msub><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">z\in Z_v:=\{a:G_{va}=0\}</annotation></semantics></math>.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon&lt;1</annotation></semantics></math>
+be small. Apply the first part of Lemma <a href="#profile" data-reference-type="ref" data-reference="profile">9</a> to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&lt;</mo><msup><mi>ε</mi><mrow><mi>L</mi><mo>+</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\delta&lt;\varepsilon^{L+2}</annotation></semantics></math>.
+Keep the particular placements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>
+from its proof. We define a fixed ordered list of pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mi>s</mi></msub><mo>,</mo><msub><mi>H</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C_s,H_s)</annotation></semantics></math>
+of site vectors, called the <em>template</em>. The first components give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mi>C</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">C=C_v</annotation></semantics></math>
+with additional zero entries. Use the existing order on the sites of all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>,
+followed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+new lists of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+sites each. Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+as follows.</p>
+<ol>
+<li><p>On a common site replace the varying factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>v</mi></msub><annotation encoding="application/x-tex">x_v</annotation></semantics></math>
+of the entry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>v</mi></msub><annotation encoding="application/x-tex">C_v</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+retaining the factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mi>k</mi></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{k}</annotation></semantics></math>.
+Call this a changed entry.</p></li>
+<li><p>On the private sites of each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>z</mi></msub><annotation encoding="application/x-tex">C_z</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><msub><mi>Z</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">z\in Z_v</annotation></semantics></math>
+use the entries of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>z</mi></msub><annotation encoding="application/x-tex">C_z</annotation></semantics></math>.
+On all other private sites put zero.</p></li>
+<li><p>On each appended list put the full ordered profile from Lemma <a href="#profile" data-reference-type="ref" data-reference="profile">9</a>.</p></li>
+</ol>
+<p>The nonzero entries in the last two rules are called ordinary
+entries. In this placement
+<span id="normH" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi>H</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>:=</mo><mo stretchy="false" form="postfix">∥</mo><mi>H</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Z</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\langle C,H\rangle=0,\qquad
+ B:=\|H\|^2=(1-\delta)\|h\|^2+\delta|Z_v|+n-1,\label{normH}</annotation></semantics></math><span class="equation-tag">(2)</span></span>
+<span id="exactH" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>H</mi><mo>,</mo><msub><mi>C</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>p</mi><mi>a</mi></msub><mo>+</mo><mi>δ</mi><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>∈</mo><msub><mi>Z</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle H,C_a\rangle=(1-\delta)p_a+\delta\mathbf1_{\{a\in Z_v\}}.\label{exactH}</annotation></semantics></math><span class="equation-tag">(3)</span></span>
+Indeed, every common site contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>a</mi></msub><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">p_a/k</annotation></semantics></math>
+in <a href="#exactH" data-reference-type="eqref" data-reference="exactH">(3)</a>, and only a zero neighbor receives
+its own private entries. Thus the product is exactly one for every zero
+neighbor, even if several such neighbors have positive inner products
+with one another.</p>
+<p>A placement of the template places the entire list of pairs on
+distinct sites in order and extends both components by zero. Its first
+component, the <em>center</em>, is a placement of the original profile.
+Conversely, any placement of that profile can serve as a center after
+inserting fresh sites in the required order gaps. This extension works
+for finitely many centers at once, since the extra sites may all be
+distinct.</p>
+<div id="slack" class="lemma">
+<p><strong>Lemma 10</strong>. <em>For any two placements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mi>′</mi><mo>,</mo><mi>H</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(C,H),(C',H')</annotation></semantics></math>
+of the same template,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi>H</mi><mi>′</mi><mo stretchy="false" form="postfix">⟩</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\langle C,H'\rangle\le1</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c,d&gt;0</annotation></semantics></math>
+with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mi>c</mi></mfrac><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="postfix">∥</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">}</mo><mo>≤</mo><mn>1</mn><mo>−</mo><msub><mi>G</mi><mrow><mi>v</mi><mi>q</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{d}{c}\max\{1,\|h\|^2\}\le1-G_{vq},</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>c</mi><mi>C</mi><mo>−</mo><mi>d</mi><mi>H</mi><mo>,</mo><mi>c</mi><mi>C</mi><mi>′</mi><mo>−</mo><mi>d</mi><mi>H</mi><mi>′</mi><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mi>−</mi><mn>2</mn><mi>c</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\langle cC-dH,cC'-dH'\rangle\ge-2cd</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> At any site
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>s</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">b_s=1/k</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>s</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C_s\ne0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>s</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_s=0</annotation></semantics></math>
+otherwise, and define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><msub><mi>′</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">b'_s</annotation></semantics></math>
+similarly. We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mi>s</mi></msub><mo>,</mo><mi>H</mi><msub><mi>′</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>≤</mo><msub><mi>b</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\langle C_s,H'_s\rangle\le b_s</annotation></semantics></math>:
+each ordinary factor contributes a number in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>,
+and a changed factor contributes some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>a</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_a\le1</annotation></semantics></math>,
+possibly negative. Summing proves the first assertion.</p>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><msub><mi>G</mi><mrow><mi>v</mi><mi>q</mi></mrow></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho=G_{vq}&lt;1</annotation></semantics></math>.
+We claim that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>H</mi><mi>s</mi></msub><mo>,</mo><mi>H</mi><msub><mi>′</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle H_s,H'_s\rangle&lt;0</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>s</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mi>s</mi></msub><mo>,</mo><mi>H</mi><msub><mi>′</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><msub><mi>′</mi><mi>s</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><msub><mi>′</mi><mi>s</mi></msub><mo>,</mo><msub><mi>H</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(b_s-\langle C_s,H'_s\rangle)+(b'_s-\langle C'_s,H_s\rangle)
+ \ge (1-\rho)/k.</annotation></semantics></math> Two ordinary entries
+cannot have negative product. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>s</mi></msub><annotation encoding="application/x-tex">H_s</annotation></semantics></math>
+is changed and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><msub><mi>′</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">H'_s</annotation></semantics></math>
+ordinary, the latter word must have letter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+at the changed position, since only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>q</mi></msub><annotation encoding="application/x-tex">p_q</annotation></semantics></math>
+can be negative. The accompanying center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>s</mi></msub><annotation encoding="application/x-tex">C_s</annotation></semantics></math>
+is present and uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>v</mi></msub><annotation encoding="application/x-tex">x_v</annotation></semantics></math>
+there, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mi>s</mi></msub><mo>,</mo><mi>H</mi><msub><mi>′</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>≤</mo><mi>ρ</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\langle C_s,H'_s\rangle\le\rho/k</annotation></semantics></math>.
+The reverse case is symmetric.</p>
+<p>Two entries changed at the same position contribute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|h\|^2</annotation></semantics></math>
+in that factor and cannot give a negative product. At distinct changed
+positions exactly one of the two factors involving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+must be negative. Suppose it is the one involving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>s</mi></msub><annotation encoding="application/x-tex">H_s</annotation></semantics></math>.
+Replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><msub><mi>′</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">H'_s</annotation></semantics></math>
+by its accompanying center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>′</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">C'_s</annotation></semantics></math>.
+The negative factor remains, and the other factors are now all
+nonnegative. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><msub><mi>′</mi><mi>s</mi></msub><mo>,</mo><msub><mi>H</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C'_s,H_s\rangle\le0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><msub><mi>′</mi><mi>s</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">b'_s=1/k</annotation></semantics></math>.
+Exchanging the two placements treats the other possibility. This proves
+the claim.</p>
+<p>The absolute product at a site is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="postfix">∥</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">}</mo><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\max\{1,\|h\|^2\}/k</annotation></semantics></math>
+for the two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+entries. Hence on each site the sum of the two nonnegative differences
+in the claim, multiplied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">cd</annotation></semantics></math>,
+offsets any negative term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">⟨</mo><msub><mi>H</mi><mi>s</mi></msub><mo>,</mo><mi>H</mi><msub><mi>′</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">d^2\langle H_s,H'_s\rangle</annotation></semantics></math>.
+Now sum over sites, using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>s</mi></msub><msub><mi>b</mi><mi>s</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>s</mi></msub><mi>b</mi><msub><mi>′</mi><mi>s</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_s b_s=\sum_s b'_s=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi>C</mi><mi>′</mi><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C,C'\rangle\ge0</annotation></semantics></math>. ◻</p>
+</div>
+<h2 id="layers-and-prescribed-copies">5. Layers and prescribed copies</h2>
+<p>Use mutually orthogonal blocks numbered
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">0,1,\ldots,L</annotation></semantics></math>,
+each with its own ordered sites. Block zero will use a profile with
+nonnegative entry inner products, to be determined. Each other block
+uses the template just constructed. Set
+<span id="parameters" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><msup><mi>ε</mi><mrow><mi>L</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>i</mi></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><msubsup><mi>c</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>t</mi><mi>i</mi></msub><mi>/</mi><msqrt><mi>ε</mi></msqrt><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><msub><mi>t</mi><mi>i</mi></msub><mi>/</mi><msub><mi>c</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>F</mi><mo>=</mo><mn>1</mn><mo>−</mo><munderover><mo>∑</mo><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><msubsup><mi>c</mi><mi>b</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="1.0em"></mspace><msubsup><mi>A</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mi>F</mi><mo>−</mo><mn>2</mn><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><mi>B</mi><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\label{parameters}
+ t_i=\varepsilon^{L+1-i},\quad c_i^2=t_i/\sqrt\varepsilon,\quad d_i=t_i/c_i,\quad
+ F=1-\sum_{b=1}^L c_b^2,\quad A_i^2=F-2t_i-Bd_i^2</annotation></semantics></math><span class="equation-tag">(4)</span></span>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">i\in[L]</annotation></semantics></math>,
+taking positive roots. These exist for small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F\to1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is bounded by <a href="#normH" data-reference-type="eqref" data-reference="normH">(2)</a> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>t</mi><mi>i</mi></msub><msqrt><mi>ε</mi></msqrt></mrow><annotation encoding="application/x-tex">d_i^2=t_i\sqrt\varepsilon</annotation></semantics></math>.</p>
+<p>Choose a placement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>0</mn></msub><annotation encoding="application/x-tex">W_0</annotation></semantics></math>
+of the profile in block zero and independent template placements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><msup><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C^{(b)},H^{(b)})</annotation></semantics></math>
+in blocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">b\in[L]</annotation></semantics></math>.
+Denote the tuple of placement choices by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+The point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y_i(P)</annotation></semantics></math>
+in layer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+has blocks
+<span id="blocks" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>0</mn></msub><mo>=</mo><msub><mi>A</mi><mi>i</mi></msub><msub><mi>W</mi><mn>0</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Y</mi><mi>i</mi></msub><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>b</mi></msub><mo>=</mo><msub><mi>c</mi><mi>b</mi></msub><msup><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>−</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo>=</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><msub><mi>d</mi><mi>i</mi></msub><msup><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{blocks}
+ Y_i(P)_0=A_iW_0,\qquad
+ Y_i(P)_b=c_b C^{(b)}-\mathbf1_{\{b=i\}}d_i H^{(b)}\quad (b\in[L]).</annotation></semantics></math><span class="equation-tag">(5)</span></span>
+We call block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+active for this point and the other positive-numbered blocks
+passive.</p>
+<p>For all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>i</mi><mi>′</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">i,i'\in[L]</annotation></semantics></math>,
+<span id="diam" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>Y</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><msub><mi>t</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msub><mi>Y</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>Y</mi><mrow><mi>i</mi><mi>′</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mi>−</mi><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>′</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{diam}
+ \|Y_i(P)\|^2=1-2t_i,\qquad
+ \langle Y_i(P),Y_{i'}(Q)\rangle\ge-t_i-t_{i'}.</annotation></semantics></math><span class="equation-tag">(6)</span></span>
+The norm follows from <a href="#normH" data-reference-type="eqref" data-reference="normH">(2)</a>. For distinct layers the only
+possible negative contributions are bounded below by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>c</mi><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">-c_i d_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>c</mi><mrow><mi>i</mi><mi>′</mi></mrow></msub><msub><mi>d</mi><mrow><mi>i</mi><mi>′</mi></mrow></msub></mrow><annotation encoding="application/x-tex">-c_{i'}d_{i'}</annotation></semantics></math>
+by Lemma <a href="#slack" data-reference-type="ref" data-reference="slack">10</a>. For equal layers apply its second
+assertion in the common active block, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mi>/</mi><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><msqrt><mi>ε</mi></msqrt></mrow><annotation encoding="application/x-tex">d_i/c_i=\sqrt\varepsilon</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mi>q</mi></mrow></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G_{vq}&lt;1</annotation></semantics></math>
+is fixed. Block zero and all jointly passive blocks contribute
+nonnegatively. Consequently all squared distances are at most two.</p>
+<h3 class="unnumbered" id="prescribing-the-auxiliary-blocks">Prescribing
+the auxiliary blocks</h3>
+<p>Fix an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-subset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[L]</annotation></semantics></math>
+and write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mo>max</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">j=\max I</annotation></semantics></math>.
+Assign vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+to layer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+and the remaining vertices in increasing order to the remaining layers
+in increasing order. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>i</mi><mi>a</mi></msub><annotation encoding="application/x-tex">i_a</annotation></semantics></math>
+for the layer of vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+The following choices use finite ordered sets that we are free to
+enlarge by insertion.</p>
+<ul>
+<li><p>In block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+take the original simultaneous centers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>
+and for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+use the template in its defining placement, so that <a href="#exactH" data-reference-type="eqref" data-reference="exactH">(3)</a> holds.
+Extend the other centers to passive template placements by inserting
+fresh sites.</p></li>
+<li><p>In a block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>∈</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">b\in I</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">b&lt;j</annotation></semantics></math>
+place the active template first. Take its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+appended lists as the centers of the other vertices, one per vertex.
+Extend these centers passively as above. All centers are disjoint, and
+the active
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+has inner product one with each passive center.</p></li>
+<li><p>In every block outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+other than zero take the original simultaneous centers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>a</mi></msub><annotation encoding="application/x-tex">C_a</annotation></semantics></math>
+and extend all of them passively.</p></li>
+</ul>
+<p>Inserting new sites keeps all earlier inner products unchanged. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">B_{ab}</annotation></semantics></math>
+be the total inner product from blocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">1,\ldots,L</annotation></semantics></math>
+for vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\ne b</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_{ab}=0</annotation></semantics></math>,
+the center products vanish in every block by disjointness or by Lemma <a href="#profile" data-reference-type="ref" data-reference="profile">9</a>. Each active term involving one of the
+two vertices contributes exactly minus its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+parameter, by the appended lists or <a href="#exactH" data-reference-type="eqref" data-reference="exactH">(3)</a>. Hence
+<span id="zeros" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mi>−</mi><msub><mi>t</mi><msub><mi>i</mi><mi>a</mi></msub></msub><mo>−</mo><msub><mi>t</mi><msub><mi>i</mi><mi>b</mi></msub></msub><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{zeros}
+ B_{ab}=-t_{i_a}-t_{i_b}\qquad(G_{ab}=0).</annotation></semantics></math><span class="equation-tag">(7)</span></span></p>
+<h3 class="unnumbered" id="the-remaining-gram-matrix">The remaining Gram
+matrix</h3>
+<p>In view of <a href="#diam" data-reference-type="eqref" data-reference="diam">(6)</a>, the required squared distances
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mn>2</mn><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2-2G_{ab}</annotation></semantics></math>
+are obtained precisely when the unscaled placements of block zero have
+Gram matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K=K(I)</annotation></semantics></math>
+given by
+<span id="K" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>K</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>−</mo><msub><mi>t</mi><msub><mi>i</mi><mi>a</mi></msub></msub><mo>−</mo><msub><mi>t</mi><msub><mi>i</mi><mi>b</mi></msub></msub><mo>−</mo><msub><mi>B</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><mrow><msub><mi>A</mi><msub><mi>i</mi><mi>a</mi></msub></msub><msub><mi>A</mi><msub><mi>i</mi><mi>b</mi></msub></msub></mrow></mfrac><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>≠</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{K}
+ K_{aa}=1,\qquad K_{ab}=\frac{G_{ab}-t_{i_a}-t_{i_b}-B_{ab}}{A_{i_a}A_{i_b}}\quad(a\ne b).</annotation></semantics></math><span class="equation-tag">(8)</span></span>
+Equation <a href="#zeros" data-reference-type="eqref" data-reference="zeros">(7)</a> preserves the zeros of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+exactly. We prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+is positive definite for sufficiently small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>.</p>
+<p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>a</mi></msub><mo>=</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>=</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub></mrow><annotation encoding="application/x-tex">E_a=\mathbf1_{\{a=v\}}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mi>I</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">J=I\setminus\{j\}</annotation></semantics></math>.
+The block prescriptions give, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\ne b</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><msub><mi>B</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left"><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>\</mo><mi>J</mi></mrow></munder><msubsup><mi>c</mi><mi>s</mi><mn>2</mn></msubsup><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>−</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>i</mi><mi>a</mi></msub><mo>∈</mo><mi>J</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><msub><mi>t</mi><msub><mi>i</mi><mi>a</mi></msub></msub><mo>−</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>i</mi><mi>b</mi></msub><mo>∈</mo><mi>J</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><msub><mi>t</mi><msub><mi>i</mi><mi>b</mi></msub></msub></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mi>−</mi><msub><mi>t</mi><mi>j</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">⟨</mo><mi>H</mi><mo>,</mo><msub><mi>C</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><msub><mi>E</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">⟨</mo><mi>H</mi><mo>,</mo><msub><mi>C</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+ B_{ab}={}&amp;\Big(\sum_{s\in[L]\setminus J}c_s^2\Big)(1-\delta)G_{ab}
+ -\mathbf1_{\{i_a\in J\}}t_{i_a}-\mathbf1_{\{i_b\in J\}}t_{i_b}\\
+ &amp;-t_j\big(E_a\langle H,C_b\rangle+E_b\langle H,C_a\rangle\big),
+\end{aligned}</annotation></semantics></math> where the last line uses
+the defining placement. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">s&lt;j</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>s</mi></msub><mo>≤</mo><mi>ε</mi><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">t_s\le\varepsilon t_j</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>c</mi><mi>s</mi><mn>2</mn></msubsup><mo>≤</mo><msqrt><mi>ε</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_s^2\le\sqrt\varepsilon\,t_j</annotation></semantics></math>.
+Also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&lt;</mo><msup><mi>ε</mi><mrow><mi>L</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>≤</mo><msup><mi>ε</mi><mn>2</mn></msup><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\delta&lt;\varepsilon^{L+2}\le\varepsilon^2t_j</annotation></semantics></math>.
+Thus <a href="#exactH" data-reference-type="eqref" data-reference="exactH">(3)</a> and <a href="#parameters" data-reference-type="eqref" data-reference="parameters">(4)</a>
+yield
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><msub><mi>B</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>F</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>−</mo><msub><mi>t</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>a</mi></msub><msub><mi>p</mi><mi>b</mi></msub><mo>+</mo><msub><mi>E</mi><mi>b</mi></msub><msub><mi>p</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>t</mi><msub><mi>i</mi><mi>a</mi></msub></msub><mo>+</mo><msub><mi>t</mi><msub><mi>i</mi><mi>b</mi></msub></msub></mtd><mtd columnalign="left"><mo>=</mo><msub><mi>t</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>a</mi></msub><mo>+</mo><msub><mi>E</mi><mi>b</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>A</mi><msub><mi>i</mi><mi>a</mi></msub></msub><msub><mi>A</mi><msub><mi>i</mi><mi>b</mi></msub></msub></mtd><mtd columnalign="left"><mo>=</mo><mi>F</mi><mo>−</mo><msub><mi>t</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>a</mi></msub><mo>+</mo><msub><mi>E</mi><mi>b</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+ B_{ab}&amp;=(1-F)G_{ab}-t_j(E_ap_b+E_bp_a)+o(t_j),\\
+ t_{i_a}+t_{i_b}&amp;=t_j(E_a+E_b)+o(t_j),\\
+ A_{i_a}A_{i_b}&amp;=F-t_j(E_a+E_b)+o(t_j).
+\end{aligned}</annotation></semantics></math> For the last identity
+expand the square roots about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>,
+which is bounded away from zero, using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msubsup><mi>d</mi><msub><mi>i</mi><mi>a</mi></msub><mn>2</mn></msubsup><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>ε</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Bd_{i_a}^2=O(\sqrt\varepsilon\,t_j)</annotation></semantics></math>.
+The common term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+must be retained: contributions from unselected layers above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+need not be small compared to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>j</mi></msub><annotation encoding="application/x-tex">t_j</annotation></semantics></math>.</p>
+<p>Substitution in <a href="#K" data-reference-type="eqref" data-reference="K">(8)</a>, using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F\to1</annotation></semantics></math>
+after cancellation, gives
+<span id="change" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>G</mi><mo>+</mo><msub><mi>t</mi><mi>j</mi></msub><mi>M</mi><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo>=</mo><msub><mi>e</mi><mi>v</mi></msub><msup><mi>u</mi><mi>𝖳</mi></msup><mo>+</mo><mi>u</mi><msubsup><mi>e</mi><mi>v</mi><mi>𝖳</mi></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mi>G</mi><msub><mi>e</mi><mi>v</mi></msub><mo>+</mo><mi>p</mi><mo>−</mo><mn>𝟏</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\label{change}
+ K=G+t_j M+o(t_j),\qquad
+ M=e_v u^{\mathsf T}+u e_v^{\mathsf T},\qquad
+ u=G e_v+p-\mathbf1,</annotation></semantics></math><span class="equation-tag">(9)</span></span> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>v</mi></msub><annotation encoding="application/x-tex">e_v</annotation></semantics></math>
+is the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>th
+coordinate vector and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>𝟏</mn><annotation encoding="application/x-tex">\mathbf1</annotation></semantics></math>
+the all-ones vector. Indeed, the coefficient for a pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">v,b</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mi>b</mi></mrow></msub><mo>+</mo><msub><mi>p</mi><mi>b</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G_{vb}+p_b-1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>v</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_v=0</annotation></semantics></math>
+gives the correct diagonal. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G\lambda=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>𝖳</mi></msup><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda^{\mathsf T}p=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>𝖳</mi></msup><mn>𝟏</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda^{\mathsf T}\mathbf1=1</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mi>𝖳</mi></msup><mi>M</mi><mi>λ</mi><mo>=</mo><mi>−</mi><mn>2</mn><msub><mi>λ</mi><mi>v</mi></msub><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda^{\mathsf T}M\lambda=-2\lambda_v&gt;0 .</annotation></semantics></math>
+In an orthonormal basis starting with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>λ</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\lambda/\|\lambda\|</annotation></semantics></math>,
+the first diagonal entry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+is a positive constant times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>j</mi></msub><annotation encoding="application/x-tex">t_j</annotation></semantics></math>
+plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">o(t_j)</annotation></semantics></math>.
+The remaining principal block stays uniformly positive definite, and the
+off-diagonal block has norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(t_j)</annotation></semantics></math>.
+Taking the Schur complement subtracts only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>t</mi><mi>j</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(t_j^2)</annotation></semantics></math>
+from the first entry. This proves positive definiteness.</p>
+<p>All estimates hold uniformly over the finitely many
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">S,r</annotation></semantics></math>.
+Choose one
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+small enough for all the preceding bounds and for every positive entry
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+to remain positive in every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(I)</annotation></semantics></math>.
+The other off-diagonal entries are zero by <a href="#zeros" data-reference-type="eqref" data-reference="zeros">(7)</a>. Lemma <a href="#profile" data-reference-type="ref" data-reference="profile">9</a>
+now supplies <em>one</em> block-zero profile realizing all the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(I)</annotation></semantics></math>
+exactly. For each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+we have specified a pattern of placements in every block, and <a href="#K" data-reference-type="eqref" data-reference="K">(8)</a> ensures
+that its points form a copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+<h3 class="unnumbered" id="the-coloring-argument">The coloring
+argument</h3>
+<p>For each block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">b=0,\ldots,L</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>b</mi></msub><annotation encoding="application/x-tex">k_b</annotation></semantics></math>
+be its list length, counting all sites of a template, and choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>b</mi></msub><annotation encoding="application/x-tex">m_b</annotation></semantics></math>
+at least as large as the number of ordered sites needed in that block by
+any one of the prescribed patterns. Each pattern embeds by an increasing
+map into any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>b</mi></msub><annotation encoding="application/x-tex">m_b</annotation></semantics></math>
+sites. Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mo>*</mo></msub><mo>=</mo><msub><mo>∑</mo><mi>b</mi></msub><msub><mi>k</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">k_*=\sum_b k_b</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mo>*</mo></msub><mo>=</mo><msub><mo>∑</mo><mi>b</mi></msub><msub><mi>m</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">m_*=\sum_b m_b</annotation></semantics></math>.
+Take a common ordered index set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>N</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[N]</annotation></semantics></math>
+large enough for the finite Ramsey theorem with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mo>*</mo></msub><annotation encoding="application/x-tex">k_*</annotation></semantics></math>-subsets,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>r</mi><mi>L</mi></msup><annotation encoding="application/x-tex">r^L</annotation></semantics></math>
+colors and target size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mo>*</mo></msub><annotation encoding="application/x-tex">m_*</annotation></semantics></math>.
+Use a separate copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>N</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[N]</annotation></semantics></math>
+for each block.</p>
+<p>The host consists of all points <a href="#blocks" data-reference-type="eqref" data-reference="blocks">(5)</a> in all
+layers for all tuples of placements. Given an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-coloring,
+split each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mo>*</mo></msub><annotation encoding="application/x-tex">k_*</annotation></semantics></math>-subset
+in order into consecutive groups of sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>k</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">k_0,\ldots,k_L</annotation></semantics></math>.
+This specifies a tuple
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+Color the subset by the vector of colors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>Y</mi><mi>L</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y_1(P),\ldots,Y_L(P)</annotation></semantics></math>.
+On a homogeneous
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mo>*</mo></msub><annotation encoding="application/x-tex">m_*</annotation></semantics></math>-subset
+split the indices in order into groups of sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>m</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">m_0,\ldots,m_L</annotation></semantics></math>.
+Now <em>every</em> choice of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>b</mi></msub><annotation encoding="application/x-tex">k_b</annotation></semantics></math>
+sites in group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+yields the same color vector, since their union splits back into these
+choices.</p>
+<p>At least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+entries of this vector have the same color by the choice of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.
+Choose their layer set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+and embed the corresponding pattern in the groups. All
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+points have that color and realize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+The host diameter is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>
+by <a href="#diam" data-reference-type="eqref" data-reference="diam">(6)</a> and equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>
+because the copy contains a diametral pair. This completes the proof of
+Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>.</p>
+<h2 id="rate">6. The rate of convergence of witness diameters</h2>
+<p>We return to the function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_S(r)</annotation></semantics></math>
+of Frankl, Pach, Reiher and Rödl [<a href="#ref-FPRR">3, Section 6</a>],
+now with arbitrary diameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><msqrt><mn>2</mn></msqrt><mi>R</mi></mrow><annotation encoding="application/x-tex">D\ge\sqrt2 R</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">d_S(r)=D</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+by Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>. In the other case two radii suffice to
+realize a copy, but their separation must reflect the signs of the
+affine coordinates of the circumcenter.</p>
+<div id="exp" class="theorem">
+<p><strong>Theorem 11</strong>. <em>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mi>R</mi></mrow><annotation encoding="application/x-tex">D&lt;\sqrt2 R</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\lambda_a</annotation></semantics></math>
+be the affine coordinates of the circumcenter of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+and put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>λ</mi><mi>a</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>λ</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>λ</mi><mi>a</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><msub><mi>λ</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>N</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">N=\sum_{\lambda_a&lt;0}|\lambda_a|,\qquad P=\sum_{\lambda_a&gt;0}\lambda_a=1+N.</annotation></semantics></math>
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N&gt;0</annotation></semantics></math>,
+and there is a constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>
+depending only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+such that for every integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>N</mi><mi>P</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mo>≤</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><mfrac><mrow><msub><mi>d</mi><mi>S</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>≤</mo><msup><mi>R</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>N</mi><mi>P</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">c\left(\frac{N}{P}\right)^r
+ \le R^2-\frac{d_S(r)^2}{2}
+ \le R^2\left(\frac{N}{P}\right)^r .</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+at its circumcenter, writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>a</mi></msub><annotation encoding="application/x-tex">x_a</annotation></semantics></math>
+for its vertices. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>a</mi></msub><msub><mi>λ</mi><mi>a</mi></msub><msub><mi>x</mi><mi>a</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_a\lambda_a x_a=0</annotation></semantics></math>,
+and all inner products
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>x</mi><mi>a</mi></msub><mo>,</mo><msub><mi>x</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle x_a,x_b\rangle</annotation></semantics></math>
+are strictly positive since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>&gt;</mo><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R^2&gt;D^2/2</annotation></semantics></math>.
+This forces a negative coefficient. Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>P</mi><mi>/</mi><mi>N</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=P/N&gt;1</annotation></semantics></math>.</p>
+<p><em>Geometric shells.</em> Let an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-witness
+have diameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mi>R</mi></mrow><annotation encoding="application/x-tex">B&lt;\sqrt2 R</annotation></semantics></math>.
+As in Lemma <a href="#shell" data-reference-type="ref" data-reference="shell">4</a>, place it in a ball centered at zero of
+squared radius at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">B^2/2</annotation></semantics></math>.
+The quantity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s(y)=R^2-\|y\|^2</annotation></semantics></math>
+lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>δ</mi><mo>,</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[\delta,R^2]</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta=R^2-B^2/2&gt;0</annotation></semantics></math>.
+For a copy with vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>a</mi></msub><annotation encoding="application/x-tex">y_a</annotation></semantics></math>
+and circumcenter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>,
+the identity used in that lemma gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><munder><mo>min</mo><mi>a</mi></munder><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>N</mi><munder><mo>max</mo><mi>a</mi></munder><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><munder><mo>∑</mo><mi>a</mi></munder><msub><mi>λ</mi><mi>a</mi></msub><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>o</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">P\min_a s(y_a)-N\max_a s(y_a)
+ \le \sum_a\lambda_a s(y_a)=-\|o\|^2\le0.</annotation></semantics></math>
+Hence the largest and smallest values on a copy have ratio at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><msup><mi>R</mi><mn>2</mn></msup><msup><mi>q</mi><mrow><mi>−</mi><mi>r</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\delta&gt;R^2 q^{-r}</annotation></semantics></math>,
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+intervals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>δ</mi><msup><mi>q</mi><mi>i</mi></msup><mo>,</mo><mi>δ</mi><msup><mi>q</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[\delta q^i,\delta q^{i+1})</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">0\le i&lt;r</annotation></semantics></math>,
+cover the range and each has all ratios strictly below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+Coloring by these intervals contradicts the witness property. This
+proves the upper bound on the gap for every witness, hence also for the
+infimum.</p>
+<p><em>Realizing a copy at two radii.</em> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>a</mi></msub><mo>=</mo><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>λ</mi><mi>a</mi></msub><mo>&lt;</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow></msub></mrow><annotation encoding="application/x-tex">b_a=\mathbf1_{\{\lambda_a&lt;0\}}</annotation></semantics></math>.
+Choose a vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+in the span of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>a</mi></msub><annotation encoding="application/x-tex">x_a</annotation></semantics></math>
+satisfying
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><msub><mi>x</mi><mi>a</mi></msub><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>a</mi></msub><mo>+</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2\langle x_a,u\rangle=-(b_a+N)\qquad(a\in[n]).</annotation></semantics></math>
+Indeed the only linear dependence up to scaling has coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\lambda_a</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>a</mi></msub><msub><mi>λ</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>a</mi></msub><mo>+</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_a\lambda_a(b_a+N)=0</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">K=\|u\|^2</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;s&lt;t&lt;R^2-D^2/2</annotation></semantics></math>
+define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>N</mi><mi>t</mi><mo>−</mo><mi>P</mi><mi>s</mi><mo>−</mo><mi>K</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">f(s,t)=Nt-Ps-K(t-s)^2.</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(s,t)&gt;0</annotation></semantics></math>,
+translate every vertex by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>u</mi><mo>+</mo><msqrt><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mspace width="0.167em"></mspace><mi>e</mi></mrow><annotation encoding="application/x-tex">(t-s)u+\sqrt{f(s,t)}\,e</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+is a unit vector orthogonal to the span. For the translated point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>a</mi></msub><annotation encoding="application/x-tex">z_a</annotation></semantics></math>
+we obtain
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>z</mi><mi>a</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>a</mi></msub><mo>+</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>K</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><mi>s</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>b</mi><mi>a</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\|z_a\|^2=R^2-(t-s)(b_a+N)+K(t-s)^2+f(s,t)
+          =R^2-s-(t-s)b_a.</annotation></semantics></math> The
+translated vectors are linearly independent: a linear dependence would
+have coefficient sum zero by the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+component, contradicting affine independence. Their inner products are
+positive since both squared norms exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">D^2/2</annotation></semantics></math>
+and the squared distance is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mn>2</mn></msup><annotation encoding="application/x-tex">D^2</annotation></semantics></math>.
+Thus the Gram matrix of the normalized vectors is positive definite and
+entrywise positive.</p>
+<p><em>Choosing the radii.</em> Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>&gt;</mo><mi>K</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A&gt;K(q+1)^2/N+1</annotation></semantics></math>
+and choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&gt;0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>b</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Ab\le1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>K</mi><mi>b</mi><mo>&lt;</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">2Kb&lt;N</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">b&lt;R^2-D^2/2</annotation></semantics></math>.
+Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>
+so small that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>b</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">c\exp(Ab/(q-1))&lt;b</annotation></semantics></math>.
+Set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mi>c</mi><msup><mi>q</mi><mrow><mi>−</mi><mi>r</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>q</mi><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><mi>A</mi><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">s_0=cq^{-r},\qquad s_{i+1}=qs_i+As_i^2\qquad(0\le i&lt;r).</annotation></semantics></math>
+All
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math>
+are less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+Indeed, if the terms preceding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mo>ℓ</mo></msub><annotation encoding="application/x-tex">s_\ell</annotation></semantics></math>
+are less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mo>ℓ</mo></mrow></msub><msub><mi>s</mi><mi>i</mi></msub><mo>≤</mo><mi>b</mi><mi>q</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{i&lt;\ell}s_i\le bq/(q-1)</annotation></semantics></math>
+by geometric growth, and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mo>ℓ</mo></msub><mo>=</mo><mi>c</mi><msup><mi>q</mi><mrow><mo>ℓ</mo><mo>−</mo><mi>r</mi></mrow></msup><munder><mo>∏</mo><mrow><mi>i</mi><mo>&lt;</mo><mo>ℓ</mo></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>A</mi><msub><mi>s</mi><mi>i</mi></msub><mi>/</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>c</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>b</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s_\ell=cq^{\ell-r}\prod_{i&lt;\ell}(1+As_i/q)
+ \le c\exp(Ab/(q-1))&lt;b .</annotation></semantics></math> For
+consecutive terms,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><msub><mi>s</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>N</mi><mi>A</mi><mo>−</mo><mi>K</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo>+</mo><mi>A</mi><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(s_i,s_{i+1})=s_i^2\big(NA-K(q-1+As_i)^2\big)&gt;0.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>f</mi><mi>/</mi><mi>∂</mi><mi>t</mi><mo>=</mo><mi>N</mi><mo>−</mo><mn>2</mn><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\partial f/\partial t=N-2K(t-s)&gt;0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">0&lt;s&lt;t&lt;b</annotation></semantics></math>,
+all pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math>
+satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(s_i,s_j)&gt;0</annotation></semantics></math>.</p>
+<p><em>A single witness.</em> Apply Lemma <a href="#profile" data-reference-type="ref" data-reference="profile">9</a> simultaneously
+to the normalized Gram matrices for all pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">s_i,s_j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math>.
+On a sufficiently large ordered set take all placements of the resulting
+profile, each scaled by each of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math>
+radii
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msub><mi>s</mi><mi>i</mi></msub></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{R^2-s_i}</annotation></semantics></math>.
+Their inner products are nonnegative, so the squared diameter is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(R^2-s_0)</annotation></semantics></math>.</p>
+<p>Given an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-coloring,
+color each subset of the profile length by the vector of colors of its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math>
+scaled placements. By the finite Ramsey theorem there is a homogeneous
+subset large enough to realize any one of the prescribed matrices. Two
+indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math>
+have the same color in the common color vector. Realize their normalized
+matrix there and scale each placement by the radius indexed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>a</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_a=0</annotation></semantics></math>
+and by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b_a=1</annotation></semantics></math>.
+The points have the Gram matrix of the translated copy and all have the
+same color. This gives an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-witness
+and proves the lower bound on the gap. ◻</p>
+</div>
+<h3 class="unnumbered" id="witnesses-in-a-ball">Witnesses in a ball</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho_S(r)</annotation></semantics></math>
+be the infimum of the radii of closed Euclidean balls containing a
+finite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-witness
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+Corsten and Frankl [<a href="#ref-CF">2, Theorem 1.5</a>] showed that
+for any fixed radius less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+one can avoid a monochromatic copy with a bounded number of colors,
+uniformly in the dimension. The following quantitative statement does
+not require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><msqrt><mn>2</mn></msqrt><mi>R</mi></mrow><annotation encoding="application/x-tex">D&lt;\sqrt2 R</annotation></semantics></math>.</p>
+<div id="ball" class="corollary">
+<p><strong>Corollary 12</strong>. <em>For every simplex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>,</mo><mi>N</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\lambda,N,P</annotation></semantics></math>
+as in Theorem <a href="#exp" data-reference-type="ref" data-reference="exp">11</a>. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N=0</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>S</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">\rho_S(r)=R</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N&gt;0</annotation></semantics></math>,
+there is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>S</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_S&gt;0</annotation></semantics></math>
+such that for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>S</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mi>/</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mo>≤</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msub><mi>ρ</mi><mi>S</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><msup><mi>R</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mi>/</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">c_S(N/P)^r\le R^2-\rho_S(r)^2\le R^2(N/P)^r .</annotation></semantics></math>
+In particular, when the circumcenter lies outside the convex hull, a
+witness fits in a ball of radius strictly less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+for each finite number of colors.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N=0</annotation></semantics></math>,
+the identity in Lemma <a href="#shell" data-reference-type="ref" data-reference="shell">4</a> is a convex average of squared norms, so
+even one copy needs a ball of radius at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.
+Spherical witnesses of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>+</mo><mi>η</mi></mrow><annotation encoding="application/x-tex">R+\eta</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta&gt;0</annotation></semantics></math>
+exist by Matoušek and Rödl [<a href="#ref-MR">6</a>]. This gives an
+infimum, not an assertion of attainment.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N&gt;0</annotation></semantics></math>,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>P</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">q=P/N</annotation></semantics></math>
+and apply the geometric shell argument directly in a ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">B&lt;R</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>B</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\delta=R^2-B^2</annotation></semantics></math>,
+to obtain the upper bound on the gap. For the other bound repeat the
+two-radius construction with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mi>b</mi><mo>&lt;</mo><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">0&lt;s&lt;t&lt;b&lt;R^2</annotation></semantics></math>
+in place of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t&lt;R^2-D^2/2</annotation></semantics></math>,
+retaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>b</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Ab\le1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>K</mi><mi>b</mi><mo>&lt;</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">2Kb&lt;N</annotation></semantics></math>.
+The translated vectors remain linearly independent. Their normalized
+Gram matrices may now have negative entries, but the exact realization
+in Lemma <a href="#profile" data-reference-type="ref" data-reference="profile">9</a> still works without the sign condition if
+no sign restriction is imposed on the profile. Indeed,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">Q'</annotation></semantics></math>
+is positive definite with diagonal one, and the tensor identity on
+common sites is valid for either sign. The same coloring argument
+therefore gives a witness with every squared norm at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msub><mi>c</mi><mi>S</mi></msub><msup><mi>q</mi><mrow><mi>−</mi><mi>r</mi></mrow></msup></mrow><annotation encoding="application/x-tex">R^2-c_S q^{-r}</annotation></semantics></math>.
+No bound on distances between unrelated placements is needed. ◻</p>
+</div>
+<p>Without the sign restriction, exact realization for positive definite
+matrices also follows from the approximation by scalar spreads in [<a href="#ref-MR">6, Proposition 2.3</a>]. Indeed, their Gram matrices are
+dense among positive semidefinite matrices with diagonal one, and form a
+convex family by concatenating profiles on disjoint consecutive
+intervals with the square roots of the convex coefficients as scaling
+factors. A dense convex subset contains the relative interior, by
+approximating the vertices of a small surrounding simplex. A block
+diagonal target gives simultaneous realization. This argument alone does
+not control the diameter. Our ball construction uses several concentric
+spheres, not a single sphere of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.</p>
+<h2 id="the-sharp-tolerance-for-almost-equal-sides">7. The sharp tolerance
+for almost equal sides</h2>
+<p>Frankl, Pach, Reiher and Rödl [<a href="#ref-FPRR">3, Theorem 6</a>]
+proved that simplices with all sides sufficiently close to one are
+diameter-Ramsey. We determine their optimal tolerance. This concerns the
+<em>maximum</em> normalized deficit
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>max</mo><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mn>1</mn><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>s</mi><mi>a</mi></msub><mo>−</mo><msub><mi>s</mi><mi>b</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><msup><mi>D</mi><mn>2</mn></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta(S)=\max_{a&lt;b}\big(1-\|s_a-s_b\|^2/D^2\big).</annotation></semantics></math>
+Replacing the maximum by the average gives a different problem [<a href="#ref-CF">2, Problem 3.2</a>], with sharp threshold
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/\binom n2</annotation></semantics></math>
+[<a href="#ref-AVG">8</a>].</p>
+<div id="maxdef" class="corollary">
+<p><strong>Corollary 13</strong>. <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msqrt><mrow><mo stretchy="false" form="prefix">⌊</mo><msup><mi>n</mi><mn>2</mn></msup><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">T=\sqrt{\lfloor n^2/4\rfloor}</annotation></semantics></math>.
+Every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-vertex
+simplex with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta(S)\le1/T</annotation></semantics></math>
+is diameter-Ramsey, and no larger constant works. Equivalently, the
+largest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+for which this conclusion holds for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-vertex
+simplices with side lengths in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo>,</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1-\varepsilon,1+\varepsilon]</annotation></semantics></math>
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>T</mi></mrow></msqrt></mrow><mrow><mn>1</mn><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>T</mi></mrow></msqrt></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{1-\sqrt{1-1/T}}{1+\sqrt{1-1/T}}.</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Scale to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">D=\sqrt2</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta(S)</annotation></semantics></math>
+is the largest off-diagonal entry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+We include a sign argument for the least-eigenvalue bound (cf.
+Constantine [<a href="#ref-Con">1</a>]). Write any vector as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x=y-z</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y,z</annotation></semantics></math>
+its nonnegative positive and negative parts, of support sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s,t</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>t</mi><mo>≤</mo><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">st\le T^2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>𝖳</mi></msup><mi>G</mi><mi>x</mi><mo>≥</mo><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><msqrt><mrow><mi>s</mi><mi>t</mi></mrow></msqrt><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^{\mathsf T}Gx\ge\|y\|^2+\|z\|^2-2\Delta(S)\sqrt{st}\,\|y\|\|z\|\ge0</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta(S)\le1/T</annotation></semantics></math>.
+Here the first inequality drops nonnegative terms within each support
+and applies Cauchy–Schwarz to the two coordinate sums. Apply Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a>.</p>
+<p>For sharpness take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">s=\lfloor n/2\rfloor</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">t=\lceil n/2\rceil</annotation></semantics></math>
+and consider
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>β</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center"><msub><mi>I</mi><mi>s</mi></msub></mtd><mtd columnalign="center"><mi>β</mi><mi>a</mi><msup><mi>b</mi><mi>𝖳</mi></msup></mtd></mtr><mtr><mtd columnalign="center"><mi>β</mi><mi>b</mi><msup><mi>a</mi><mi>𝖳</mi></msup></mtd><mtd columnalign="center"><msub><mi>I</mi><mi>t</mi></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Q_\beta=\begin{pmatrix} I_s&amp;\beta ab^{\mathsf T}\\
+ \beta ba^{\mathsf T}&amp; I_t\end{pmatrix}.</annotation></semantics></math>
+Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>𝟏</mn></mrow><annotation encoding="application/x-tex">b=\mathbf1</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>t</mi></msup><annotation encoding="application/x-tex">\mathbb R^t</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s&lt;t</annotation></semantics></math>
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>𝟏</mn></mrow><annotation encoding="application/x-tex">a=\mathbf1</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>s</mi></msup><annotation encoding="application/x-tex">\mathbb R^s</annotation></semantics></math>;
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s=t</annotation></semantics></math>
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>τ</mi><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a=(1-\tau,1,\ldots,1)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\tau&lt;1</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>a</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="postfix">∥</mo><mi>b</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\beta_0=1/(\|a\|\|b\|)</annotation></semantics></math>
+the matrix is positive semidefinite with kernel spanned by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>a</mi><mo stretchy="false" form="postfix">∥</mo><mo>,</mo><mi>−</mi><mi>b</mi><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>b</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a/\|a\|,-b/\|b\|)</annotation></semantics></math>,
+as seen by restricting to the two indicated block directions. This
+vector has nonzero sum:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>s</mi></msqrt><mo>−</mo><msqrt><mi>t</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{s}-\sqrt{t}</annotation></semantics></math>
+in the odd case, and a strictly negative sum by strict Cauchy–Schwarz in
+the even case.</p>
+<p>Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><msub><mi>β</mi><mn>0</mn></msub></msub><annotation encoding="application/x-tex">Q_{\beta_0}</annotation></semantics></math>
+is positive definite on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>𝟏</mn><mo>⊥</mo></msup><annotation encoding="application/x-tex">\mathbf1^\perp</annotation></semantics></math>.
+Increasing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+slightly preserves that property but makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>β</mi></msub><annotation encoding="application/x-tex">Q_\beta</annotation></semantics></math>
+indefinite. Such a matrix still prescribes a simplex: for the orthogonal
+projection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>𝟏</mn><mo>⊥</mo></msup><annotation encoding="application/x-tex">\mathbf1^\perp</annotation></semantics></math>,
+the Gram matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><msub><mi>Q</mi><mi>β</mi></msub><mi>J</mi></mrow><annotation encoding="application/x-tex">JQ_\beta J</annotation></semantics></math>
+is positive semidefinite of rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>,
+with kernel spanned by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>𝟏</mn><annotation encoding="application/x-tex">\mathbf1</annotation></semantics></math>,
+and its quadratic forms on differences of coordinate vectors give
+squared distances
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mn>2</mn><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Q</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2-2(Q_\beta)_{ij}</annotation></semantics></math>.
+The simplex has diameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t\ge2</annotation></semantics></math>
+and the off-diagonal entries are nonnegative. It is not diameter-Ramsey
+by Theorem <a href="#main" data-reference-type="ref" data-reference="main">2</a> and <a href="#gram" data-reference-type="eqref" data-reference="gram">(1)</a>. Its
+maximum deficit is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>,
+arbitrarily close to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">1/T</annotation></semantics></math>
+from above by first taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+small in the even case.</p>
+<p>Finally, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le\varepsilon&lt;1</annotation></semantics></math>
+a simplex scales into the given interval precisely when its
+shortest-to-longest edge ratio is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1-\varepsilon)/(1+\varepsilon)</annotation></semantics></math>.
+This ratio is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>1</mn><mo>−</mo><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{1-\Delta(S)}</annotation></semantics></math>,
+giving the stated value. Larger tolerances fail by monotonicity. ◻</p>
+</div>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-Con"><p>G. Constantine, Lower bounds on the spectra of symmetric matrices
+with nonnegative entries, <a
+href="https://doi.org/10.1016/0024-3795(85)90095-3">Linear Algebra and
+its Applications <strong>65</strong> (1985), 171–178</a>.</p>
+</li><li id="ref-CF"><p>J. Corsten and N. Frankl, A note on diameter-Ramsey sets, European
+Journal of Combinatorics <strong>71</strong> (2018), 51–54, <a
+href="https://arxiv.org/abs/1708.07373v2">arXiv:1708.07373v2</a>.</p>
+</li><li id="ref-FPRR"><p>P. Frankl, J. Pach, C. Reiher and V. Rödl, Borsuk and Ramsey type
+questions in Euclidean space, in <em>Connections in Discrete
+Mathematics: A Celebration of the Work of Ron Graham</em>, Cambridge
+University Press (2018), 259–277, <a
+href="https://arxiv.org/abs/1702.03707">arXiv:1702.03707</a>.</p>
+</li><li id="ref-M2"><p>Y. Mao, Counterexamples to the Corsten-Frankl conjecture on
+diameter-Ramsey simplices, <a
+href="https://arxiv.org/abs/2604.19126">arXiv:2604.19126</a> (2026).</p>
+</li><li id="ref-M"><p>Y. Mao, Diameter-Ramsey triangles below the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>135</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">135^\circ</annotation></semantics></math>
+threshold, <a
+href="https://arxiv.org/abs/2604.22090v1">arXiv:2604.22090v1</a>
+(2026).</p>
+</li><li id="ref-MR"><p>J. Matoušek and V. Rödl, On Ramsey sets in spheres, <a
+href="https://doi.org/10.1016/0097-3165(95)90078-0">Journal of
+Combinatorial Theory, Series A <strong>70</strong> (1995),
+30–44</a>.</p>
+</li><li id="ref-Pal"><p>D. Pálvölgyi, Transitive sets and Graham’s radius conjecture, <a
+href="https://hexagonmath.org/pdf/2611.00890v1">Hexagon 2611.00890v1</a>
+(2026).</p>
+</li><li id="ref-AVG"><p>A. Tolmachev, <a
+href="https://opencombgeo.github.io/preprints/almost-regular-diameter-ramsey-sharp-threshold.pdf">The
+sharp almost-regularity threshold for diameter-Ramsey simplices</a>, <a
+href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted
+Mathematical Research in Combinatorial Geometry</a> (2026).</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Diameter-Ramsey simplices, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, January 1, 2027. <a href="https://opencombgeo.github.io/preprints/diameter-ramsey-simplices.pdf">https://opencombgeo.github.io/preprints/diameter-ramsey-simplices.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2027diameterramseysimplices,
+ author = {Alexander Tolmachev},
+ title = {Diameter-Ramsey simplices},
+ year = {2027},
+ howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+ url = {https://opencombgeo.github.io/preprints/diameter-ramsey-simplices.pdf}
+}
+</pre></details></div></main></body></html>
