@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\av}{\overline R}
+\newcommand{\ind}{\mathbf 1}
+\title{Cross-diameter bounds for Hamming list radii}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\hypersetup{pdftitle={Cross-diameter bounds for Hamming list radii},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Choose one word from each of $k$ families in the $q$-ary Hamming cube. In each coordinate we may keep $\ell$ letters and charge one miss for every occurrence of any other letter. Given an upper bound on the minimum total number of misses for every such choice of words, we determine the largest geometric mean of the family sizes up to a polynomial factor in the word length. The rate is a one-variable infimum with $O((k+1)^3(q+1)^5)$ explicit branches. The main step reduces an array of costs to a mixture of two nested binary cuts by using matching problems at consecutive integer capacities. For $k=\ell+1$ only three branches are needed, and unequal families can be exponentially better than identical ones. For every $1\le\ell<q$, a single list ball gives the correct rate at all radii precisely when $q\mid k$ for average radius and when $k\ge q$ for ordinary radius.
+\end{abstract}
+\noindent\textbf{Keywords.} Hamming space; cross-diameter; list radius; capacitated matchings; anticodes.
+
+\section{Introduction}
+
+How large can three families of words be if, on taking one word from each, we never see three different letters in the same position? If the families coincide, at most two letters can occur in any position, giving at most $2^n$ words of length $n$. But over ten letters we can fix the same word in the first two families and leave the third family unrestricted. The geometric mean of the sizes is then $10^{n/3}>2^n$. We shall see that this is optimal. What happens if a prescribed fraction of the positions may display three different letters?
+
+For more than three words we can count how many entries in a column must be changed to leave at most two letters, or more generally at most $\ell$ letters. The allowable letters can be chosen anew for each column of each tuple. Our main result gives the growth rate for the resulting cross-diameter problem. It allows unequal families throughout, rather than looking for conditions under which they can be taken equal.
+
+\subsection*{List radii}
+
+Write $[q]=\{1,\ldots,q\}$. Throughout, $q,k\ge2$, $n\ge1$ and $1\le\ell<q$ are integers. All logarithms are natural, and $0\log 0=0$.
+
+\begin{definition}
+A \emph{list center} is a sequence $S=(S_1,\ldots,S_n)$ of $\ell$-subsets of $[q]$. The number of misses of $w\in[q]^n$ is $d(w,S)=|\{r:w_r\notin S_r\}|$. For a tuple $w=(w_1,\ldots,w_k)$ of words, define the ordinary and average list radii by
+\[
+ R(w)=\min_S\max_i d(w_i,S),\qquad
+ \av(w)=\min_S\frac1k\sum_i d(w_i,S).
+\]
+\end{definition}
+
+For a column $z\in[q]^k$ write $n_j(z)$ for the number of occurrences of letter $j$ and $n_{(1)}\ge\cdots\ge n_{(q)}$ for the decreasing rearrangement. Keeping the $\ell$ most frequent letters gives
+\begin{equation}\label{loss}
+ L(z)=k-\sum_{j=1}^{\ell}n_{(j)}(z),\qquad
+ T(w):=k\av(w)=\sum_{r=1}^n L(w_{1r},\ldots,w_{kr}).
+\end{equation}
+We use $D$ for a bound per coordinate on the \emph{total} $T$, and $\rho$ for a bound per coordinate on either radius. Thus $D=k\rho$ for the average radius.
+
+\begin{definition}
+For a cost $U$ and $d\ge0$, let $W_n(U,d)$ be the largest geometric mean of the sizes of nonempty families $\A_i\subseteq[q]^n$ such that $U(w)\le nd$ for every \emph{transversal} $w\in\prod_{i=1}^k\A_i$. Write $A_n(U,d)$ for the maximum with all families equal. Words in the tuple may repeat.
+\end{definition}
+
+\subsection*{Related questions}
+
+For $k=2$ and $\ell=1$, $T$ is Hamming distance. The single-family problem is the classical diametric problem of Kleitman~\cite{K} and Ahlswede and Khachatrian~\cite{AK}; the cross version asks for a product bound under pairwise agreement across two families, as in Pach and Tardos~\cite{PT}. Bachoc and Z\'emor~\cite{BZ} studied multipoint distances and radii on the binary cube. For the general list radius and the top-$\ell$ plurality statistic in \eqref{loss}, see Resch, Yuan and Zhang~\cite{RYZ}, in particular their Definition~7 for the ordinary radius. Their list-recovery problem asks that no list ball contain too many distinct words. In our ordinary problem \emph{every} transversal must fit in some such ball. The corresponding change of quantifiers for $k=\ell+1$ turns separation by an all-distinct column into an upper bound on the number of these columns.
+
+For $\ell=1$ the companion paper~\cite{IP} gives both radius rates, including the ball criteria below, and treats a clipped version of the number of disagreements with a most frequent letter. For $\ell\ge2$ that number alone does not determine $L$: the multiplicities $(2,2,0)$ and $(2,1,1)$ give different losses for $\ell=2$. Our focus is the reduction of this more general loss to a polynomial number of one-column expressions. The passage from one column to long words uses a fiber argument and entropy maximization. For a different use of entropy and transport in two-set product isoperimetry, see Yu~\cite{Yu}.
+
+\section{The rate and its branches}\label{rate}
+
+If $k\le\ell$, both radii vanish identically. Assume for now that $k>\ell$. A real $k\times q$ array $h$ is called \emph{feasible} if
+\begin{equation}\label{feas}
+                 \sum_i h_{i,z_i}\ge L(z)\qquad(z\in[q]^k).
+\end{equation}
+For $t\ge0$ put
+\[
+       \Phi_t(h)=\frac1k\sum_i\log\sum_j e^{-t h_{ij}},
+       \qquad Z(t)=\sup_{h\ \mathrm{feasible}}\Phi_t(h).
+\]
+The following definition gives a finite prescription for $Z$ without testing the $q^k$ inequalities in \eqref{feas}.
+
+\begin{definition}\label{cut}
+A \emph{cut} consists of binary vectors $(x,b,v)$ of lengths $k,q,q$, with $b\le v$ componentwise. Two cuts are \emph{nested} if the first is at most the second in every component. Take any such pair, allowing equality, and let $(x,b,v)$ now denote their convex combination with weights $1-\theta,\theta$. Put
+\[
+ V=\sum_j v_j,\quad W=\sum_j(v_j-b_j),\quad X=\sum_i x_i,\quad
+ C_{ij}=1-v_j+(b_j-x_i)_+,
+\]
+where $u_+=\max(u,0)$. For an integer $0\le m\le k$ form the polygon in $(\theta,\tau)$ given by
+\begin{equation}\label{budget}
+\begin{gathered}
+ 0\le\theta\le1,\quad 0\le\tau\le k(q+1),\quad V\ge\ell\ge W,\\
+ \tau\ge m(V-\ell),\qquad \tau\ge X+(m+1)(W-\ell).
+\end{gathered}
+\end{equation}
+At each vertex record the array $h_{ij}=C_{ij}+\tau/k$. Let $\C$ be the resulting collection over all choices, up to permutations of rows and letters. We call $\Phi_t(h)$ for a recorded array a \emph{branch}.
+\end{definition}
+
+On a binary cut the zero entries of $C$ in row $i$ are the letters with $v_j=1$ and either $b_j=0$ or $x_i=1$. On a nested pair, $b_j-x_i$ cannot change strictly from positive to negative or conversely. Hence $C$ itself is the mixture of the two binary arrays. Neither the sets of zero entries nor the sets $\{j:v_j-b_j=1\}$ need be nested.
+
+\begin{theorem}\label{main}
+For every $k>\ell$ and $D\ge0$,
+\begin{align}
+ Z(t)&=\max_{h\in\C}\Phi_t(h)\qquad(t\ge0),\label{max}\\
+ \log W_n(T,D)&=n\inf_{t\ge0}\left\{\frac{tD}{k}+Z(t)\right\}
+                         +O_q(\log(n+1)).\label{inf}
+\end{align}
+The arrays in $\C$ are rational and can be listed using $O((k+1)^3(q+1)^5)$ branches. The error in \eqref{inf} is uniform in $D,k,\ell$.
+\end{theorem}
+
+The count concerns the number of expressions, not the bit complexity of finding the infimum. We prove \eqref{max} in Section~\ref{compress} and \eqref{inf} in Section~\ref{entropy}. Section~\ref{balls} determines when a single list ball suffices at every radius. Section~\ref{distinct} gives the exact zero-budget answer and a three-branch formula for $k=\ell+1$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.89\linewidth]{figure-1.pdf}
+\caption{Rows are words and columns are letters. For $k=6$, $q=4$, $\ell=2$, take $v=(1,1,1,0)$, $b=(0,1,1,0)$ and set $x_i=1$ on the first row or the first five rows, respectively. Mixing equally gives $V=3$, $W=1$, $X=3$. Both lower bounds in \eqref{budget} equal $1$ at $m=1$. The arrays shown omit the offset $1/6$ in each entry. With this offset the mixture is feasible but the second cut alone fails on $(1,2,2,3,3,1)$.}\label{fig}
+\end{figure}
+
+\section{Compression by consecutive capacities}\label{compress}
+
+The maximum in \eqref{max} involves two kinds of discreteness. Integer capacities determine the loss, whereas binary cuts describe vertices of a polytope after the capacities have been chosen. The link between them is a pair of ordered dual solutions.
+
+\subsection*{A matching test}
+
+Given a feasible array $h$, write $\alpha_i=\min_j h_{ij}$, $H_{ij}=h_{ij}-\alpha_i$ and $\sigma=\sum_i\alpha_i$. Thus $H\ge0$ and $\sigma\ge0$, the latter by choosing a minimizing letter in each row. For any nonnegative $H$ and real $\lambda\ge0$, set
+\[
+ M_H(\lambda)=\max\left\{\sum_{i,j}(1-H_{ij})p_{ij}:
+ p_{ij}\ge0,\ \sum_j p_{ij}\le1,\ \sum_i p_{ij}\le\lambda\right\}.
+\]
+This is a fractional partial matching of rows to letters.
+
+\begin{lemma}\label{test}
+With the above row minima, feasibility implies
+\begin{equation}\label{capacity}
+          M_H(r)\le\ell r+\sigma\qquad(r=0,1,2,\ldots).
+\end{equation}
+Conversely, for any $H\ge0$ and offsets $\alpha_i$ summing to $\sigma$, \eqref{capacity} implies feasibility of $H_{ij}+\alpha_i$, even if the row minima of $H$ are positive.
+\end{lemma}
+
+\begin{proof}
+At integer capacity a maximum can be chosen integral by bipartite flow integrality (use unit capacities into the rows and capacity $r$ out of each letter). Complete unmatched rows with minimizing letters. Of the matched rows at most $\ell r$ can be served by any $\ell$ letters, and the completion adds zero residual cost. Applying \eqref{feas} gives \eqref{capacity}.
+
+In the other direction, match $\min(n_j(z),r)$ of the rows displaying each letter $j$. By \eqref{capacity} and nonnegativity on the discarded rows,
+\[
+ \sigma+\sum_i H_{i,z_i}\ge\sum_j\min(n_j(z),r)-\ell r.
+\]
+The right side is at most $L(z)$, since the $\ell$ largest counts contribute at most $\ell r$ before subtraction. Equality holds at $r=n_{(\ell)}(z)$.
+\end{proof}
+
+\subsection*{Two covers}
+
+Linear programming duality gives
+\begin{equation}\label{dual}
+ M_H(\lambda)=
+ \min\left\{\sum_i u_i+\lambda\sum_j v_j:
+          0\le u_i,v_j\le1,\quad u_i+v_j\ge1-H_{ij}\right\}.
+\end{equation}
+Indeed, the usual nonnegative dual variables can be clipped at $1$ since the profits are at most $1$. Call a feasible pair in \eqref{dual} a cover.
+
+\begin{lemma}\label{ordered}
+For some integer $0\le m\le k$ there are optimal covers $(u,v)$ at $m$ and $(u',v')$ at $m+1$ satisfying
+\[
+ u\le u',\qquad v\ge v',\qquad \sum_jv_j\ge\ell\ge\sum_jv'_j.
+\]
+\end{lemma}
+
+\begin{proof}
+The function $M_H(\lambda)-\ell\lambda$ is the minimum of finitely many affine functions, one for each dual vertex. It is concave and has a maximizer $\lambda_*$ in $[0,k]$, since $M_H$ is constant from $k$ onward. Take $m=\lfloor\lambda_*\rfloor$. At $m<\lambda_*$ every active line has nonnegative slope, and at $m+1$ every active line has nonpositive slope. If $m=\lambda_*>0$, take a line active immediately to the left, also active at $m$. If $m=\lambda_*=0$, use $(0,\mathbf 1)$ at zero. This gives the asserted sums.
+
+Now replace the first pair by $(\min(u,u'),\max(v,v'))$ and the second by $(\max(u,u'),\min(v,v'))$, componentwise. Both cover: for the first consider the pair supplying the smaller row variable, and for the second the one supplying the smaller letter variable. The two objectives together cannot increase, as the larger letter variable goes to the smaller capacity. Optimality is thus preserved separately, and the sum inequalities persist.
+\end{proof}
+
+Subtract $\sum_i u_i$ from $\sigma$ to obtain $\tau$, adding $u_i$ to every entry of row $i$ of $H$. This transfer leaves $\Phi_t$ unchanged when the remaining offset is spread evenly over the rows. Set $x=u'-u$, $b=v-v'$. The two cover inequalities give
+\[
+ H_{ij}+u_i\ge\max(1-v_j,1-v'_j-x_i)=C_{ij}.
+\]
+By \eqref{capacity} at $m,m+1$ we have both lower bounds on $\tau$ in \eqref{budget}, and in particular $\tau\ge0$. Lowering entries to $C_{ij}$ and then taking the smallest allowed $\tau$ cannot decrease $\Phi_t$. This smallest offset is strictly below $k(q+1)$, since $m(V-\ell)\le k(q-1)$ and the other bound is at most $k$.
+
+Conversely, let $x,b,v$ be arbitrary vectors in the unit cube with $b\le v$, and impose the conditions on $V,W,\tau$ in \eqref{budget}. The covers $(0,v)$ and $(x,v-b)$ for $C$ give
+\[
+ M_C(r)-\ell r\le
+ \begin{cases}
+ r(V-\ell)\le\tau,&0\le r\le m,\\
+ X+r(W-\ell)\le\tau,&r\ge m+1.
+ \end{cases}
+\]
+All integer capacities are accounted for. Lemma~\ref{test} shows that $C_{ij}+\tau/k$ is feasible. A bound for real capacities in the gap is neither required nor used.
+
+\subsection*{Why two cuts suffice}
+
+\begin{proof}[Proof of \eqref{max}]
+Fix $t>0$ and $m$. Order all entries of $x,b,v$ weakly increasingly, with each $b_j$ preceding $v_j$ in case of equality. For any fixed order the possible vectors before the budget conditions form a simplex: its vertices have an initial string of zeros followed by ones, including both constant strings. They are nested cuts. The barycentric weights are the successive gaps in the ordered sequence augmented by $0$ and $1$. On this simplex $C$ is affine.
+
+Intersect the simplex times the offset interval with the four inequalities $V\ge\ell$, $W\le\ell$ and the two lower bounds on $\tau$ in \eqref{budget}. The resulting polytope, when nonempty, has a vertex maximizing the convex function $\Phi_t(C+\tau/k)$, by convexity of log-sum-exp. Its upper offset bound cannot be active because the objective strictly decreases in $\tau$.
+
+Two boundary cases are dominated by the common list. If $V=\ell$, then $C_{ij}\ge1-v_j$, and the secant bound $e^{-t(1-v)}\le v+(1-v)e^{-t}$ gives
+\begin{equation}\label{list}
+       \Phi_t(C+\tau/k)\le\log\bigl(\ell+(q-\ell)e^{-t}\bigr).
+\end{equation}
+If $W=\ell$, use $C_{ij}\ge1-(v_j-b_j)-x_i$ instead. The extra term $tX/k$ is canceled by $-t\tau/k$. Equality in \eqref{list} is attained by a cut with $v$ indicating an $\ell$-set, $b=x=0$, $\tau=0$, which occurs in $\C$.
+
+It remains to consider a vertex with $V>\ell>W$. If $p$ simplex weights are positive and $\tau>0$, there are $p$ free variables after imposing the weight sum and keeping the zero weights fixed. Only the two budget bounds can be active, so $p\le2$: otherwise one can perturb in both directions preserving both bounds as equalities whenever tight. If $\tau=0$, then $m=0$ and the first lower budget is redundant. With $\tau$ fixed the remaining budget leaves $p-1\le1$ at a vertex. Thus a maximizing vertex not dominated by \eqref{list} belongs to a face with at most two cuts. It remains a vertex after restriction to this face, as required in Definition~\ref{cut}. Together with the converse above and the trivial $t=0$ case this proves \eqref{max}.
+
+In a nested pair, each row bit has three possible histories $00,01,11$. For each letter the two histories of $b_j,v_j$ must be ordered, giving six possibilities. Their multiplicities determine the pair up to permutations. Thus we need at most
+\[
+             (k+1)\binom{k+2}{2}\binom{q+5}{5}
+\]
+polygons including the choice of $m$, each with a bounded number of rational vertices.
+\end{proof}
+
+\section{From one column to long words}\label{entropy}
+
+We now prove \eqref{inf}. The upper bound uses all feasible arrays. The lower bound needs only a finite collection attaining \eqref{max}, with nonnegative entries and a zero-cost choice in every row of at least one array.
+
+\subsection*{Fibers}
+
+For any nonempty product of families with $T\le B$ throughout and any $t>0$, we claim
+\begin{equation}\label{fib}
+         \frac1k\sum_i\log|\A_i|\le tB/k+nZ(t).
+\end{equation}
+Induct on $n$, starting with the empty word. Let $\A_i(j)$ be the suffixes of words in $\A_i$ beginning with $j$. For nonempty fibers define
+\[
+ h_{ij}=\frac{tB/k+(n-1)Z(t)-\log|\A_i(j)|}{t}.
+\]
+For a first column $z$ with all these fibers nonempty, induction with budget $B-L(z)$ gives $\sum_i h_{i,z_i}\ge L(z)$. Fill the empty entries with a sufficiently large number to satisfy all other constraints. Apply $\Phi_t(h)\le Z(t)$ and let the filler tend to infinity. Summing the fiber sizes gives \eqref{fib}. For $t=0$ the bound follows from $|\A_i|\le q^n$.
+
+\subsection*{Entropy and rounding}
+
+For each $h\in\C$ and distributions $P_i$ on $[q]$, form the point
+\[
+ (c,s)=\left(\sum_{i,j}P_i(j)h_{ij},\
+               \frac1k\sum_i H(P_i)\right),\qquad
+ H(P)=-\sum_j P(j)\log P(j).
+\]
+Note the sum in the cost and the mean in the entropy. Let $K$ be the convex hull of these points. It is compact, and the common list gives a point of cost zero. The entropy identity
+\[
+       \max_{(c,s)\in K}(s-tc/k)=Z(t)
+\]
+follows row by row by taking probabilities proportional to $e^{-t h_{ij}}$; the loss for any other probabilities is their relative entropy from these maximizers, averaged over the rows. Consequently
+\begin{equation}\label{hull}
+ \max_{(c,s)\in K,\ c\le D}s=\inf_{t\ge0}\{tD/k+Z(t)\}.
+\end{equation}
+Indeed, add the rightward and downward rays to $K$. A point strictly above this closed convex set at abscissa $D$ can be strictly separated by a functional with nonpositive cost coefficient and positive entropy coefficient. The latter cannot vanish because cost zero is available. Normalizing gives the displayed formula, including $D=0$, without requiring a finite minimizing $t$.
+
+By Carath\'eodory's theorem a maximizing point uses at most three points with weights $\lambda_a$. Assign each a block of $N_a=\lfloor n\lambda_a\rfloor$ coordinates. For a block of positive length $N$ and each row, choose a cheapest letter, round all other counts $NP_i(j)$ down and assign the balance to that letter. Allow every word of these counts in the row. For any transversal, \eqref{feas} bounds its total block loss by the sum of the row charges, now at most $Nc$. Because $c\ge0$, rounding block lengths down does not overspend the overall budget. In the at most two remaining positions put one fixed common letter.
+
+For clarity, if $P'$ is the resulting distribution, the logarithm of its multinomial coefficient is $NH(P')+O_q(\log(N+1))$ by Stirling's formula. Each probability changed by at most $(q-1)/N$. For $f(x)=-x\log x$ and $\delta=|x-y|>0$, integrating $|f'|$ gives $|f(x)-f(y)|\le\delta(2-\log\delta)$ on $[0,1]$. Thus replacing $P'$ by $P_i$ costs another $O_q(\log(N+1))$ in the logarithm. These errors are averaged over the rows. The block lengths lose at most $2\log q$ in mean entropy, and concatenation proves \eqref{inf}.
+
+The convex combination here is between feasible arrays on separate blocks. In contrast, the two cuts in Figure~\ref{fig} are mixed \emph{inside} a single array before exponentiation. Treating those cuts as independent blocks would not justify the same bound.
+
+\section{When a single list ball suffices}\label{balls}
+
+A list ball with center $S$ and relative radius $\rho$ consists of the words $w$ with $d(w,S)\le n\rho$. Put $p=1-\ell/q$ and, for $u=\min(\rho,p)$, write
+\[
+ B(\rho)=-u\log u-(1-u)\log(1-u)+(1-u)\log\ell+u\log(q-\ell).
+\]
+The ball has size $\sum_{0\le j\le\min(n,n\rho)}\binom nj\ell^{n-j}(q-\ell)^j$. Maximizing the summand on the exponential scale gives log size $nB(\rho)+O_q(\log(n+1))$ by the same rounding estimate as above. Equivalently,
+\begin{equation}\label{tangent}
+ B(\rho)=\inf_{t\ge0}\{t\rho+\log(\ell+(q-\ell)e^{-t})\}.
+\end{equation}
+For $0<\rho<p$ the minimizing parameter satisfies $\rho=(q-\ell)e^{-t}/(\ell+(q-\ell)e^{-t})$; the endpoints follow by limits. A common list ball is admissible for both radii.
+
+\begin{theorem}\label{threshold}
+Fix $q,k,\ell$. For either $M_n=A_n$ or $M_n=W_n$ the following equivalences hold:
+\begin{align*}
+ \lim_{n\to\infty} n^{-1}\log M_n(\av,\rho)=B(\rho)
+                   \ \text{for all }\rho\ge0
+          &\quad\Longleftrightarrow\quad q\mid k,\\
+ \lim_{n\to\infty} n^{-1}\log M_n(R,\rho)=B(\rho)
+                   \ \text{for all }\rho\ge0
+          &\quad\Longleftrightarrow\quad k\ge q .
+\end{align*}
+In the indicated ranges the error in the unnormalized logarithm is $O_q(\log(n+1))$.
+\end{theorem}
+
+We prove the upper bound directly from the matching test. The difficulty is that the tangent slope used below varies continuously while capacities in Lemma~\ref{test} must be integers.
+
+\begin{lemma}\label{prefix}
+Fix $t>0$ and put
+\[
+ F(z)=\frac{\log(1+(e^t-1)z)}{t},\quad z_0=\frac{\ell}{q},\quad
+ \beta=\frac{k}{q}F'(z_0),\quad d=F(z_0)-\frac{\ell\beta}{k}.
+\]
+Let $J$ take values $\lfloor\beta\rfloor,\lceil\beta\rceil$ with mean $\beta$. If $\lceil\beta\rceil\le k/q$ or $\lfloor\beta\rfloor\ge k/q$, then
+\begin{equation}\label{pre}
+             kF(j/q)\le kd+\E\min(k,jJ)\qquad(0\le j\le q,\ j\text{ integral}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Concavity gives $kF(z)\le kd+q\beta z$ and $d\ge0$. This proves \eqref{pre} if $j\lceil\beta\rceil\le k$, covering the first alternative. If $j\lfloor\beta\rfloor\ge k$, use $F\le1$.
+
+Otherwise $m=\lfloor\beta\rfloor\ge k/q$, so $m\ge1$ and $mj<k<(m+1)j$. Put
+\[
+ z=j/q,\qquad w=(k-mj)/q,\qquad a=k/(mq).
+\]
+Then $0<w<z=a-w/m\le a\le1$, and $w+z\ge a$. The derivative $F'$ is decreasing and convex, being a positive constant divided by a positive affine function of positive slope. Its mean on $[w,z]$ does not decrease if we shift the interval left to midpoint $a/2$, then expand it symmetrically to $[0,a]$: by convexity the mean of two values at equal distances from the midpoint increases with that distance. Thus
+\[
+              \frac{F(z)-F(w)}{z-w}\le\frac{F(a)}a\le\frac{mq}{k}.
+\]
+Combining with the tangent bound at $w$ gives
+\[
+        kF(z)\le kd+q\beta w+mq(z-w)
+                =kd+mj+(\beta-m)(k-mj),
+\]
+as required.
+\end{proof}
+
+\begin{lemma}\label{support}
+Under either hypothesis of Lemma~\ref{prefix},
+\[
+                   Z(t)=\log(\ell+(q-\ell)e^{-t}).
+\]
+\end{lemma}
+
+\begin{proof}
+For feasible $h$ take $H,\sigma$ as in Lemma~\ref{test}. In row $i$ sort the clipped profits $(1-H_{ij})_+$ decreasingly as $a_{i1},\ldots,a_{iq}$. For any sequence $f$ write $\Delta f(j)=f(j)-f(j-1)$ and put
+\[
+        P_j=\Delta [F(j/q)],\qquad V_j(J)=\Delta [\min(k,jJ)/k],
+\]
+where the differences are taken in $j$. Then
+\begin{equation}\label{linear}
+ \frac1t\log\left(\frac1q\sum_j e^{t a_{ij}}\right)
+        \le\sum_j P_ja_{ij}\le d+\E\sum_j V_j(J)a_{ij}.
+\end{equation}
+Indeed every decreasing vector in $[0,1]^q$ is a convex combination of the indicators of initial segments, including the empty segment: use the successive drops and the missing mass $1-a_{i1}$. On an initial segment of length $j$ the left and middle sides equal $F(j/q)$, and the second inequality is \eqref{pre}. Convexity on the left and affinity elsewhere prove \eqref{linear}.
+
+For each realization of $J$, put masses $V_j(J)$ in every row, restoring the original letter order of that row. The row sums are at most $1$, and every entry is at most $J/k$, so each letter receives at most $J$ in total. Delete entries of zero clipped profit. This is a fractional partial matching whose profit for the original weights $1-H_{ij}$ is exactly $\sum_{i,j} V_j(J)a_{ij}$. By Lemma~\ref{test} it is at most $\ell J+\sigma$. Hence
+\[
+ \frac{k}{t}\bigl(\Phi_t(h)-\log q\bigr)
+ \le -k-\sigma+kd+\ell\beta+\sigma=k(F(z_0)-1).
+\]
+Here the first two terms undo the shift by $1$ in the profits and the removal of the row minima, with clipping only increasing the bound. The common list attains equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{threshold}]
+If $q\mid k$, one of the two rounding conditions is automatic for every $t>0$. Apply \eqref{fib} with $B=nk\rho$ and use \eqref{tangent}. For $R$ and $k\ge q$, every $q$-subtuple of a transversal has average radius at most $n\rho$ whenever the whole tuple has ordinary radius at most $n\rho$. Each partial choice extends since all families are nonempty. Apply the result for $q$ rows and average the log bounds over all $q$-subsets; each row receives weight $1/k$. The ball lower bound finishes both sufficiency statements.
+
+For necessity let $k=aq+r$ with $0<r<q$. The sum of the largest $\ell$ multiplicities in any column is at least $\ell a+\min(\ell,r)$. Indeed moving one occurrence from a largest count to a smallest count when they differ by at least two cannot increase the maximum sum on an $\ell$-subset: a subset gaining one could previously have gained at least two by exchanging these two letters. Iterate until the counts are balanced. Since $\min(\ell,r)>\ell r/q$, the whole cube has average radius at most $n(1-(\ell a+\min(\ell,r))/k)<np$ on all tuples.
+
+If $k<q$, serve $\min(k,\ell)$ successive row indices cyclically in each column, shifting the start by one each time. Include their letters in the list and fill any vacancies arbitrarily. In each full block of $k$ columns every row is served at least $\min(k,\ell)$ times. Thus the whole cube satisfies $R\le n(1-\ell/k)_++k$. In both cases some fixed $\rho<p$ admits the entire cube for all large $n$, whereas $B(\rho)<\log q$.
+\end{proof}
+
+Even if $q\nmid k$, Lemma~\ref{support} applies at any interior radius for which the minimizing $t$ in \eqref{tangent} satisfies the rounding condition. Both radii then give the ball rate, since $\av\le R$. In particular this covers all sufficiently small positive radii when $k>q$, as $\beta\to0$ for $t\to\infty$.
+
+\section{Asymmetry and all-distinct columns}\label{distinct}
+
+\subsection*{Zero budget}
+
+At zero budget the two radii coincide as tests. Here the exact finite-length answer requires only an unweighted matching argument.
+
+\begin{theorem}\label{zero}
+For $k>\ell$,
+\[
+ A_n(T,0)=\ell^n,\qquad
+ W_n(T,0)=
+ \left(\max_{1\le a\le\ell}a^{k-\ell+a}q^{\ell-a}\right)^{n/k}.
+\]
+\end{theorem}
+
+\begin{proof}
+In one coordinate join each row to the letters appearing there in its family. A matching of size $\ell+1$ would give witnesses in different rows displaying more than $\ell$ letters; conversely such a column gives a matching. By K\H{o}nig's theorem there is a vertex cover of size at most $\ell$. If it contains $a$ letters, all but at most $\ell-a$ rows must use only these letters. Since $k>\ell$ and each row is nonempty, $a\ge1$. The product of projection sizes is thus at most $a^{k-\ell+a}q^{\ell-a}$. Multiply over coordinates, bounding each family by the product of its projections. Equality follows by leaving $\ell-a$ rows unrestricted and using a common $a$-set on every other row, independently in all coordinates.
+
+For equal families more than $\ell$ letters in any projection would already give $\ell+1$ witnesses. The product of $\ell$-sets attains the resulting bound.
+\end{proof}
+
+For the opening example $(q,k,\ell)=(10,3,2)$ the two products per coordinate are $10$ and $8$. The disparity persists for sufficiently small positive $D$. To see this more generally, choose $k$ independent uniform words from one admissible family $\A$, and let $P_r$ be the marginal law at position $r$. Write $f(P)$ for the expected loss of $k$ independent letters of law $P$. Then
+\[
+  \log|\A|\le\sum_r H(P_r),\qquad \sum_r f(P_r)\le nD
+\]
+by entropy subadditivity and admissibility. For $k>\ell$, $f(P)=0$ exactly on distributions supported on at most $\ell$ letters. For any $0<\varepsilon<\log(q/\ell)$, continuity and compactness give a positive minimum $\delta$ of $f$ on $H(P)\ge\log\ell+\varepsilon$. At most $nD/\delta$ positions can have such entropy. Hence
+\[
+ n^{-1}\log|\A|\le\log\ell+\varepsilon+(D/\delta)\log q .
+\]
+Whenever the zero-budget cross rate exceeds $\log\ell$, first choosing $\varepsilon$ and then $D$ small proves a strict exponential gap, even with the zero-budget construction on the cross side. The same argument applies to $R$ at $\rho=D/k$.
+
+\subsection*{Three branches}
+
+When $k=\ell+1$, let $N(w)$ count the columns with $k$ distinct letters. In such a column exactly one miss suffices and we may choose its row freely. Cycling this choice among the rows gives
+\begin{equation}\label{exactR}
+               T(w)=N(w),\qquad R(w)=\left\lceil N(w)/k\right\rceil .
+\end{equation}
+The lower bound for $R$ follows by averaging. Other columns require no misses.
+
+\begin{theorem}\label{three}
+Suppose $k=\ell+1\le q$. With $y=e^{-t}$ we have
+\[
+ k(Z(t)-\log q)=\max\left\{
+ -t,\ k\log\frac{k-1+(q-k+1)y}{q},\
+         2\log\frac{1+(q-1)y}{q}\right\}.
+\]
+Consequently \eqref{inf} gives the cross rate for $N$ with these three branches. The rate for $R$ at $\rho$ is the same as for $N$ at $D=k\rho$.
+\end{theorem}
+
+\begin{proof}
+We first reduce feasible arrays to rectangles. Transfer row minima to equal offsets as before, so $h\ge0$ without changing $\Phi_t$. Every assignment of the $k$ rows to distinct letters has cost at least $1$. The minimum-cost assignment problem with row sums $1$ and letter sums at most $1$ has an integral optimum by flow integrality. Its linear programming dual gives numbers $u_i$ and $v_j\ge0$ with
+\[
+                 u_i-v_j\le h_{ij},\qquad
+                 \sum_i u_i-\sum_j v_j\ge1 .
+\]
+Raise negative $u_i$ to zero, which is permissible since $h\ge0$.
+
+For $z>0$ let $S_z=\{i:u_i\ge z\}$ and $A_z=\{j:v_j\ge z\}$, of sizes $s_z,a_z$. Then
+\[
+ h_{ij}\ge (u_i-v_j)_+
+       =\int_0^\infty \ind_{\{i\in S_z,\ j\notin A_z\}}\,dz,\qquad
+ M:=\int_0^\infty(s_z-a_z)_+\,dz\ge1 .
+\]
+The last inequality follows by integrating the signed difference first. Retain only levels with $s_z>a_z$ and divide the retained integral for each entry by $M$. The result is a convex combination, with weights $(s_z-a_z)_+\,dz/M$, of arrays
+\[
+       h^{S,A}_{ij}=\frac{\ind_{\{i\in S,\ j\notin A\}}}{s-a},
+                  \qquad 0\le a=|A|<s=|S|\le k .
+\]
+Only finitely many sets occur. Each array is feasible: distinct letters in the $s$ rows force at least $s-a$ entries outside $A$. Monotonicity and convexity of $\Phi_t$ therefore give
+\begin{equation}\label{rect}
+ k(Z(t)-\log q)=
+      \max_{0\le a<s\le k}
+      s\log\left(\frac aq+\left(1-\frac aq\right)e^{-t/(s-a)}\right).
+\end{equation}
+
+Take $t>0$. Fix $s$, set $r=s-a$, and allow $1\le r\le s$ to vary continuously. Maximizing the argument of the logarithm is equivalent to minimizing
+\[
+                 g(r)=(q-s+r)(1-e^{-t/r}).
+\]
+Writing $x=t/r$, differentiation gives
+\[
+       \frac{e^x g'(r)}{x^2}
+       =\frac{e^x-1-x}{x^2}-\frac{q-s}{t}.
+\]
+The first term increases with $x$ by its power series, so the sign as $r$ increases can change only from positive to negative. The minimum occurs at an endpoint. At $r=s$ we get $-t$ in \eqref{rect}. At $r=1$, the case $s=1$ gives the same value; for $2\le s\le k$ the expression becomes
+\[
+             s\log\left(\frac{(1-y)(s-c)}q\right),
+                  \qquad c=1-\frac{q}{e^t-1}<1.
+\]
+Its second derivative in $s$ is $(s-2c)/(s-c)^2\ge0$. The endpoints $2,k$ prove the formula, which holds also at $t=0$.
+
+By \eqref{exactR} the exact budget for $N$ under $R\le n\rho$ is $k\lfloor n\rho\rfloor$. For $\rho>0$ the rate in \eqref{inf} is continuous at $k\rho$ because it is finite and concave on the positive half-line. Squeezing between fixed nearby budgets gives the assertion; at zero the tests coincide.
+\end{proof}
+
+The first branch charges one miss per column regardless of the letters. The second uses a common $(k-1)$-set in all rows. The third uses just one common letter on two rows and leaves the other rows free. In the example $q=10$, $k=3$, this third branch strictly exceeds the others for large $t$, since its limiting exponential factor after restoring $\log q$ is $10^{1/3}$ rather than $2$ or $0$. Theorem~\ref{zero} shows why imposing identical families in the optimization can change the answer. Determining the single-family rate for general positive budgets outside the ball regimes, or the ordinary cross rate beyond the cases proved here, requires further arguments.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{AK} R. Ahlswede and L. H. Khachatrian, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/132.pdf}{The diametric theorem in Hamming spaces---optimal anticodes}, Adv. Appl. Math. \textbf{20} (1998), 429--449.
+\bibitem{BZ} C. Bachoc and G. Z\'emor, \href{https://doi.org/10.3934/amc.2010.4.547}{Bounds for binary codes relative to pseudo-distances of $k$ points}, Adv. Math. Commun. \textbf{4} (2010), 547--565.
+\bibitem{K} D. J. Kleitman, \href{https://doi.org/10.1016/S0021-9800(66)80027-3}{On a combinatorial conjecture of Erd\H{o}s}, J. Combin. Theory \textbf{1} (1966), 209--214.
+\bibitem{PT} J. Pach and G. Tardos, Cross-intersecting families of vectors, \href{https://arxiv.org/abs/1405.2805}{arXiv:1405.2805}.
+\bibitem{RYZ} N. Resch, C. Yuan and Y. Zhang, Zero-rate thresholds and new capacity bounds for list-decoding and list-recovery, \href{https://arxiv.org/abs/2210.07754}{arXiv:2210.07754}.
+\bibitem{IP} A. Tolmachev, Diameter partitions for multipoint Hamming radii, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 1 January 2027.
+\bibitem{Yu} L. Yu, Exact exponents for concentration and isoperimetry in product Polish spaces, \href{https://arxiv.org/abs/2205.07596}{arXiv:2205.07596}.
+\end{thebibliography}
+\end{document}

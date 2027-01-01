@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\overline R}
+\title{Diameter partitions for multipoint Hamming radii}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\hypersetup{pdftitle={Diameter partitions for multipoint Hamming radii},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+How many centers can one choose in the $q$-ary Hamming cube if every $k$ of the corresponding balls of a prescribed radius intersect? We determine the exponential rate of the maximum number of centers and of the minimum number of parts in a partition subject to this condition. The size rate agrees with that of a single ball at every radius if and only if $k\ge q$. For the average distance to an optimal center the corresponding criterion is instead $q\mid k$. We obtain both formulas from a transversal inequality for the sum of the numbers of disagreements with a most frequent letter, with an integer cutoff applied to each column. The proof couples $k$ letter distributions with a common random integer bound on the largest multiplicity. For tuples with repetitions, the logarithmic errors are $O_q(\log(n+1))$ uniformly in the length $n$, the radius and $k$.
+\end{abstract}
+\noindent\textbf{Keywords.} Hamming balls; diameter partitions; anticodes; average radius; cross-intersection.
+
+\section{Introduction}
+
+If a collection of Hamming balls of radius $d$ has a common point, its centers lie in a ball of radius $d$. Suppose instead that every $k$ balls have a common point, which may depend on the choice of the $k$ balls. How much larger can the collection be? We ask this question on the exponential scale, with $d$ proportional to the dimension. We also ask how many colors are needed to color all possible centers so that the condition holds within each color.
+
+A natural relaxation replaces the largest distance to the common point by the average of the $k$ distances. For four ternary words the relaxation makes a difference even in the exponent. In each column some letter occurs at least twice, so every four words in the whole cube have average distance at most $n/2$ from a suitable word. Yet if every four words must lie in a ball of radius $\lfloor n/2\rfloor$, we shall see that even the largest family occupies an exponentially small fraction of the cube.
+
+\subsection*{Distances and families}
+
+Let $\Q=\{0,\ldots,q-1\}$, where $q\ge2$, and write $d_H$ for the number of differing coordinates of two words. Throughout, $n\ge1$ and $k\ge2$ are integers. The notation $[j]$ stands for $\{1,\ldots,j\}$, with $[0]=\varnothing$.
+
+\begin{definition}
+For a tuple $x=(x_1,\ldots,x_k)$ of words in $\Q^n$, write
+$M_j(x)=\max_{a\in\Q}|\{i:x_{ij}=a\}|$ for the largest multiplicity in column $j$. We use three costs:
+\begin{enumerate}
+\item the ordinary radius $R(x)=\min_y\max_i d_H(x_i,y)$;
+\item the average radius $\av(x)=\min_y k^{-1}\sum_i d_H(x_i,y)$;
+\item the clipped disagreement count
+$C_r(x)=\sum_{j=1}^n\min\{r,k-M_j(x)\}$, with $1\le r\le k$ an integer.
+\end{enumerate}
+Both minima are over $y\in\Q^n$.
+\end{definition}
+
+Choosing a most frequent letter in each column gives $C_k=k\av$. At the other endpoint, $C_1$ counts the nonconstant columns and is the generalized Hamming distance. Unlike $\av$, the ordinary radius need not be additive: an optimal center must balance its disagreements among the rows.
+
+\begin{definition}
+Fix one of these costs and $D\ge0$. A family $\A\subseteq\Q^n$ is \emph{admissible} if every tuple in $\A^k$ has cost at most $nD$. A list of nonempty families $\A_1,\ldots,\A_k$ is \emph{cross-admissible} if this bound holds on $\A_1\times\cdots\times\A_k$. A member of this product is a \emph{transversal}. Repetitions are allowed in both tests. Denote by $A_n$ the largest admissible size, by $W_n$ the largest geometric mean of the sizes of cross-admissible families, and by $P_n$ the least number of admissible parts in a partition of $\Q^n$.
+\end{definition}
+
+\subsection*{The rate formula}
+
+Use natural logarithms, with $0\log 0=0$, and put
+\[
+ p=1-1/q,\qquad h(u)=-u\log u-(1-u)\log(1-u)+u\log(q-1)
+ \quad(0\le u\le p).
+\]
+The two parameters in the answer are
+\begin{equation}\label{parameters}
+\begin{array}{c|cc}
+ \text{cost} & a & c\\ \hline
+ R & 1 & 1-1/\min\{k,q\}\\
+ \av & 1 & 1-\lceil k/q\rceil/k\\
+ C_r & k & \min\{r,k-\lceil k/q\rceil\}.
+\end{array}
+\end{equation}
+The parameter $a$ measures the cost of confining all the words to a ball of unit radius. The parameter $c$ is the asymptotic cost per unrestricted coordinate. For $R$ this interpretation concerns a block of coordinates, not one coordinate in isolation.
+
+\begin{definition}
+Let $K$ be the convex hull of $\{(au,h(u)):0\le u\le p\}$ and the point $(c,\log q)$. Set
+\[
+ S(D)=\max\{v:(z,v)\in K,\ z\le D\}.
+\]
+\end{definition}
+
+\begin{theorem}\label{main}
+For every cost in \eqref{parameters} there is a constant $B_q$ depending only on the alphabet size such that
+\begin{align}
+ nS(D)-B_q\log(n+1)&\le\log A_n\le\log W_n\le nS(D),\label{upper}\\
+ n(\log q-S(D))&\le\log P_n\le n(\log q-S(D))+B_q\log(n+1).\label{part}
+\end{align}
+In particular the estimates are uniform in $k,r$ and $D$.
+\end{theorem}
+
+The construction has a simple form: one block of coordinates is unrestricted, a second block lies in a single ball, and a bounded number of coordinates may be fixed. The upper bound allows the families in the different rows to be unrelated.
+
+\begin{corollary}\label{crit}
+The exponential size rate agrees with that of a single ball of radius $\lfloor nD\rfloor$ for every $D\ge0$ precisely when $k\ge q$ for $R$, and precisely when $q$ divides $k$ for $\av$.
+\end{corollary}
+
+\begin{proof}
+The single-ball rate is $h(\min\{D,p\})$ by the binomial estimate below. In both rows $a=1$ and $c\le p$. If $c=p$, concavity gives this same rate. If $c<p$, at $D=c$ we obtain $\log q>h(c)$. Substituting from \eqref{parameters} proves the assertion.
+\end{proof}
+
+For $k<q$ the two radii give the same rate, although the costs may differ. For $k\ge q$ with $q\nmid k$ they separate at the average-radius threshold. In the ternary example above, the two rates at $D=1/2$ are $h(1/2)=\tfrac32\log 2$ and $\log 3$. The tangent to $h$ at $1/3$ has slope $\log 4$ and passes through $(1/2,\log 3)$, giving the linear segment in Figure~\ref{fig}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{Logarithmic size per coordinate for four ternary words, with a closer view on the right. The ordinary-radius curve and the single-ball curve coincide. The average-radius curve follows their tangent from $1/3$ to $1/2$ and is constant thereafter.}
+\label{fig}
+\end{figure}
+
+\subsection*{Related work}
+
+For pairs, $C_r=d_H$, $2\av=d_H$ and $R=\lceil d_H/2\rceil$. The exact diametric theorems of Kleitman~\cite{Kleitman} and Ahlswede and Khachatrian~\cite{AK} give stronger single-family conclusions here. For a binary alphabet, the ordinary-radius size rate already follows by testing pairs and taking one ball. The result on $k$-fold intersections is not a Helly theorem: agreement of rates does not imply a common point of all the balls. For actual Helly numbers see Alon, Jin and Sudakov~\cite{AJS}.
+
+Bachoc and Z\'emor~\cite{BZ} studied the three binary quantities $C_1,R,\av$ under minimum separation conditions. Nonbinary radii also occur in the work of Resch, Yuan and Zhang~\cite{RYZ} and Zhang and Shangguan~\cite{ZS}. Our restriction has the opposite direction: we impose an upper bound on the cost of every tuple.
+
+For $C_1$ the binary condition is multiple agreement, as in Frankl and Kupavskii~\cite{FK}. Even over a general alphabet the exact single-family maximum follows by compression from the biased intersection theorem of Kupavskii and Shubin~\cite[Theorem~1.1(i)]{KS}. We give the reduction in Section~\ref{unanimity} and explain how known prefix methods also give the transversal estimate at this endpoint. For general $r$, counting columns containing nonzero entries does not retain the necessary multiplicities: the ternary columns $0011$ and $0111$ have respectively two and one disagreements with a most frequent letter.
+
+For pairwise diameter conditions, related product inequalities and conversions from size to partition estimates appear in~\cite{Finite,cap}; see also~\cite{many} for exact pairwise results at small diameter. Our main step is a one-column inequality for several rows. Its proof must control a largest multiplicity by an \emph{integer} bound even when the prescribed marginal distributions suggest a nonintegral bound. We construct a coupling that achieves the required interpolation simultaneously for every integer cutoff. The ordinary radius then follows by applying the average-radius bound to suitable subtuples.
+
+\section{A coupling with an integer multiplicity bound}\label{coupling}
+
+For $t>0$ define
+\[
+ F(x)=\frac1t\log(1+xz),\qquad z=\frac{e^t-1}{q},\qquad
+ w_j=F(j)-F(j-1)\quad(1\le j\le q).
+\]
+Since $F$ increases concavely from zero to one on $[0,q]$, $w$ is a decreasing probability vector. These probabilities will arise by evaluating a logarithmic mean on indicators of successive initial segments.
+
+\begin{lemma}\label{couple}
+Prescribe for each of $k$ random letters an arbitrary permutation of $w$ as its distribution. Set
+\[
+ b=\max\{\lceil k/q\rceil,kF(1)\}.
+\]
+There is a joint distribution of the letters and an integer $B\in\{\lfloor b\rfloor,\lceil b\rceil\}$ with $\E B=b$ such that their largest multiplicity $M$ satisfies $M\le B$. Consequently
+\[
+ \E\min\{r,k-M\}\ge\min\{r,k-b\}
+ \qquad(1\le r\le k,\ r\text{ integral}).
+\]
+\end{lemma}
+
+The two lower bounds defining $b$ are necessary for a common guarantee on $\E M$ over all permutations: one follows from the pigeonhole principle, the other by aligning the most probable letters. The issue is that merely controlling $\E M$ from above would not justify clipping.
+
+\begin{proof}
+Take $B$ with the specified law. We first prove
+\begin{equation}\label{prefix}
+ kF(j)\le \E\min\{k,jB\}\qquad (1\le j\le q).
+\end{equation}
+When $b$ is integral this follows from $F(j)\le\min\{1,jF(1)\}$. Otherwise write $b=kF(1)=m+d$, with $m=\lfloor b\rfloor\ge\lceil k/q\rceil$ and $0<d<1$. The same argument applies unless $jm<k<j(m+1)$. In this case $2\le j<q$, and writing $\ell=k-jm$ gives $1\le\ell<j$. We need
+\begin{equation}\label{target}
+ k(1-F(j))\ge\ell(1-d).
+\end{equation}
+
+To estimate this tail, shorten the interval $[0,q]$ while keeping the first increment fixed. Put $Q=\max\{j+1,k/m\}\le q$ and choose $T>0$ so that
+\[
+ G(x)=\frac1T\log\left(1+\frac{x(e^T-1)}Q\right),
+ \qquad G(1)=b/k.
+\]
+Indeed $G(1)$ increases strictly with $T$ from $1/Q\le m/k$ to $1$, by strict convexity of its numerator as a function of $T$ and its vanishing at zero. Since $Q\le q$, we have $T\le t$. At fixed $\beta=b/k$ the expression
+\[
+ G(j)=\frac{\log(1+j(e^{\beta T}-1))}{T}
+\]
+decreases with $T$: the second derivative of the numerator is
+$j(1-j)\beta^2 e^{\beta T}/(1+j(e^{\beta T}-1))^2$. Thus $G(j)\ge F(j)$.
+
+Now $G'$ is decreasing and convex. Its average on $[j,Q]$ is at least its average on $[Q-1,Q]$. Moreover $G'(u)+G'(Q-u)$ decreases on $[0,Q/2]$, so its average on $[0,1]$ is at least its average $2/Q$ on that half interval. Hence
+\[
+ \frac{1-G(j)}{Q-j}\ge 1-G(Q-1)\ge 2/Q-G(1).
+\]
+It follows that $k(1-F(j))\ge(Q-j)(2k/Q-b)$. If $Q=k/m$, the last expression equals $\ell(1-d/m)$. If $Q=j+1$, then $m\ge\ell$ and its excess over $\ell(1-d)$ is
+\[
+ (m-\ell)(1-2/Q)+(\ell-1)d\ge0.
+\]
+This proves \eqref{target} and therefore \eqref{prefix}.
+
+For each possible cap $B$, form the decreasing probability vector
+\[
+ v_j(B)=\frac{\min\{k,jB\}-\min\{k,(j-1)B\}}{k}.
+\]
+It sums to one since $qB\ge k$. By \eqref{prefix}, the partial sums of $\E v(B)$ dominate those of $w$. Thus $w$ is a convex combination of permutations of $\E v(B)$. Indeed any linear functional on $w$ is bounded above by its decreasing rearrangement applied to $w$, then by the same rearrangement applied to $\E v(B)$ by summation by parts. Separation proves the assertion.
+
+Condition on $B$ and use the same combination with $v(B)$ in place of its expectation. Permute the resulting vector separately for each row according to the given order. This produces a $k$ by $q$ matrix with row sums one, entries at most $B/k$, and hence column sums at most $B$. Its unconditional row distributions are the prescribed ones.
+
+To realize the conditional matrix by joint choices, split each column equally among $B$ copies. All column sums are now at most one. Pad with $qB-k$ rows of sum one by filling the column deficits, whose sum is exactly $qB-k$. The doubly stochastic matrix is a mixture of permutation matrices: the support has a perfect matching by Hall's theorem, and subtracting the smallest matched entry along this matching and renormalizing iterates the decomposition until no mass remains. Restrict to the original rows and merge the copies. Each letter occurs at most $B$ times. Finally $u\mapsto\min\{r,k-u\}$ is decreasing and affine between adjacent integers since $k-r$ is integral. Taking expectations gives the last assertion.
+\end{proof}
+
+\section{The transversal inequality}
+
+Write $c_r=\min\{r,k-\lceil k/q\rceil\}$ and
+\[
+ Z_r(t)=\max\{1+(q-1)e^{-t},q e^{-tc_r/k}\}.
+\]
+For a column $x\in\Q^k$ write $L_r(x)=\min\{r,k-M\}$, where $M$ is its largest multiplicity.
+
+\begin{lemma}\label{pot}
+Suppose real functions $H_i$ on $\Q$ satisfy
+\begin{equation}\label{feas}
+ \sum_{i=1}^k H_i(x_i)\le -L_r(x)\qquad(x\in\Q^k).
+\end{equation}
+Then for $t>0$,
+\begin{equation}\label{one}
+ \frac1k\sum_{i=1}^k\log\sum_{x\in\Q}e^{tH_i(x)}
+ \le\log Z_r(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Increase the functions successively, replacing each $H_i(x_i)$ by the minimum of
+$-L_r(x)-\sum_{j\ne i}H_j(x_j)$ over all choices of the other letters. Each step preserves \eqref{feas} and can only increase the left side of \eqref{one}. Changing one letter changes $L_r$ by at most one. Hence each replaced function has oscillation at most one, a property unaffected by the later steps.
+
+For any row arranged in decreasing order $h_1\ge\cdots\ge h_q$ we claim
+\begin{equation}\label{sort}
+ \frac1t\log\left(q^{-1}\sum_{j=1}^q e^{th_j}\right)
+ \le\sum_{j=1}^q w_j h_j.
+\end{equation}
+Subtract $h_q$ throughout. The resulting row is a convex combination of the indicators of $[j]$, with coefficients $h_j-h_{j+1}$ for $1\le j<q$ and residual weight $1-h_1+h_q$ on the empty segment. The left side is convex by H\"older's inequality and equals $F(j)$ on each such indicator. This proves \eqref{sort}.
+
+Apply Lemma~\ref{couple} with the orders given by the rows. The right sides of \eqref{sort} sum to the expected sum of the $H_i$ on that random column, at most $-\min\{r,k-b\}$ by \eqref{feas}. Thus the left side of \eqref{one} is at most
+\[
+ \log q-t\min\{c_r/k,1-F(1)\}=\log Z_r(t),
+\]
+using $qe^{-t+tF(1)}=1+(q-1)e^{-t}$.
+\end{proof}
+
+Both terms are attained. Use $H_i$ equal to zero at a common letter and $-1$ elsewhere for the first term, or constant $-c_r/k$ for the second.
+
+\begin{lemma}\label{tensor}
+If every transversal of nonempty families $\A_i\subseteq\Q^n$ satisfies $C_r\le L$, then for all $t>0$,
+\begin{equation}\label{prod}
+ \left(\prod_i|\A_i|\right)^{1/k}\le e^{tL/k}Z_r(t)^n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on $n$, the assertion being immediate for length zero. Let $\A_i(x)$ be the set of suffixes in row $i$ with first letter $x$. For nonempty fibers put
+\[
+ H_i(x)=\frac{\log|\A_i(x)|-(n-1)\log Z_r(t)-tL/k}{t}.
+\]
+Given first letters $x_i$ with nonempty fibers, the remaining budget is $L-L_r(x_1,\ldots,x_k)$. Applying induction to those fibers gives exactly \eqref{feas}. Fill the empty entries with a common sufficiently negative number; finitely many inequalities need to hold. Apply \eqref{one} and let this number tend to $-\infty$. Summing the fiber sizes now gives \eqref{prod}.
+\end{proof}
+
+\subsection*{From supporting lines to the two radii}
+
+The profile in Theorem~\ref{main} satisfies
+\begin{equation}\label{dual}
+ S(D)=\inf_{s\ge0}\left\{sD+
+ \max\{\log(1+(q-1)e^{-as}),\log q-cs\}\right\}.
+\end{equation}
+Indeed $S$ is concave and nondecreasing. At $D>0$ it has a supporting line of nonnegative slope. For a fixed slope $s\ge0$ the least possible intercept is the maximum of $v-sz$ on $K$, attained either at the free point $(c,\log q)$ or on the curve, where $h(u)-asu$ is maximized at $u=(q-1)/(e^{as}+q-1)$. At $D=0$ let $s\to\infty$.
+
+For $C_r$, take $L=nD$ and $t=ks$ in \eqref{prod}; for $\av$, use $r=k$, $L=knD$ and $t=s$. In either case \eqref{dual}, including the limit $s\downarrow0$, gives the upper bound in \eqref{upper}.
+
+For $R$ put $h_0=\min\{q,k\}$. In any $h_0$ rows, a transversal extends to one of the full list. Its average radius is at most the ordinary radius of the extension, by using a center of the latter. The average-radius bound on these $h_0$ rows has $a=1$ and $c=1-1/h_0$, since $\lceil h_0/q\rceil=1$. Average the resulting bounds on the means of the log sizes over all $h_0$-subsets of rows. Every row receives weight $1/k$, proving the last upper bound required.
+
+\section{Attainment and partitions}\label{attain}
+
+By concavity of $h$, combining several points of its graph into one at their mean abscissa cannot decrease the height. Consequently there are $\theta\in[0,1]$ and $u\in[0,p]$ such that
+\begin{equation}\label{mix}
+ S(D)=\theta\log q+(1-\theta)h(u),\qquad
+ \theta c+(1-\theta)au\le D.
+\end{equation}
+If $R$ is used and $k\ge q$, take $\theta=0$ by Corollary~\ref{crit} and its profile calculation.
+
+Choose a ball on $N=\lceil(1-\theta)n\rceil$ coordinates with radius $w=\lfloor(1-\theta)nu\rfloor$. The cost on this block is at most $aw$, by using the ball center and, for $C_r$, the inequality $C_r\le k\av$. For $C_r$ and $\av$ leave $m=\lfloor\theta n\rfloor$ further coordinates unrestricted. Their cost is at most $cm$ by the pigeonhole principle.
+
+For $R$ with $k<q$, leave instead $m=k\lfloor\theta n/k\rfloor$ coordinates unrestricted. For each tuple assign $m/k$ of these coordinates to each row, and form a center by copying the assigned row at each coordinate. Every row has distance at most $m-m/k=cm$ from this center on the free block. Concatenate with the ball center, and fix all remaining coordinates to zero. At most $k-1<q$ free coordinates have been sacrificed. When $k\ge q$ the ball alone suffices. In all cases \eqref{mix} ensures that the resulting family is admissible.
+
+For $N>0$, with $v=w/N$, the shell of weight $w$ has size at least
+\[
+ \binom Nw(q-1)^w\ge \frac{\exp(Nh(v))}{N+1}.
+\]
+Indeed $w$ is a mode of the binomial distribution with parameters $N,v$. Each shell of weight $j\le w$ has size at most $\exp(Nh(j/N))\le\exp(Nh(v))$ by the corresponding upper bound on a probability. These estimates also give the single-ball rate used earlier, by taking a shell at $\lfloor Np\rfloor$ when the radius is larger. Since $0\le Nu-w<2$, integrating $h'(x)=\log((q-1)(1-x)/x)$ gives $N(h(u)-h(v))=O_q(\log(N+1))$, even if $v=0$. For $N=0$ the ball contributes one word. Together the blocks give log size at least $nS(D)-O_q(\log(n+1))$. No rounding cost depends on $k$ or $r$. Taking the same family in each row proves \eqref{upper}.
+
+\subsection*{From one part to a partition}
+
+Identify the cube with $(\mathbb Z/q\mathbb Z)^n$. Every translate of an admissible family is admissible. Choose
+\[
+ J=\left\lceil(q^n/A_n)(1+n\log q)\right\rceil
+\]
+independent uniform translates of a largest family. The expected number of uncovered words is at most $q^n\exp(-JA_n/q^n)\le e^{-1}$. Some choice therefore covers, and assigning each word to its first covering translate gives a partition. As $P_n\ge q^n/A_n$, this proves \eqref{part} and completes the proof of Theorem~\ref{main}.
+
+\begin{definition}
+For a partition of the cube let $\pi_i$ be the proportions of the nonempty parts. The R\'enyi entropy of the color of a uniform word at order $\alpha\ge0$, $\alpha\ne1$, is
+$H_\alpha=(1-\alpha)^{-1}\log\sum_i\pi_i^\alpha$ for finite $\alpha$. Set $H_1=-\sum_i\pi_i\log\pi_i$ and $H_\infty=-\log\max_i\pi_i$.
+\end{definition}
+
+\begin{corollary}
+The minimum of $H_\alpha$ over admissible partitions is
+$n(\log q-S(D))+O_q(\log(n+1))$, uniformly also in $0\le\alpha\le\infty$.
+\end{corollary}
+\begin{proof}
+For each partition $H_\infty\le H_\alpha\le H_0$ by convexity of $\log\sum_i\pi_i^\alpha$ in $\alpha$. The largest atom is at most $A_n/q^n$, while the partition just constructed has at most $J$ atoms.
+\end{proof}
+
+\subsection*{Testing only distinct words}
+
+If a single family need pass the test only on pairwise distinct tuples, the logarithmic estimates for its maximum size, the partition number and the minimum entropies hold with error $O_q(\log(n+1))+\log k$ in absolute value, after increasing the constant if necessary. Indeed a family of size $N'\ge k$ splits into $k$ disjoint pieces of sizes at least $\lfloor N'/k\rfloor$. Every transversal of the pieces passes the test, so $N'\le k(e^{nS(D)}+1)$. This bound also covers smaller families, while the original constructions remain valid. For $R$ and $N'\ge k$ the test is actually unchanged: enlarge the support of a repeated tuple to $k$ distinct words and use their center. The qualification on size matters if $k$ grows: at zero budget a family of $k-1$ words passes vacuously whenever that many words exist. All our transversal statements require the test on the entire product.
+
+\section{Weighted coordinates}
+
+The additive bound admits a sharp extension in which the alphabets, cutoffs and weights vary. At position $j$ take an alphabet of size $q_j\ge2$, an integer $1\le r_j\le k$ and a weight $\lambda_j>0$. Give a tuple the cost
+\[
+ \sum_{j=1}^n\lambda_j\min\{r_j,k-M_j\}.
+\]
+For each $j$ let $K_j$ denote the hull for $C_{r_j}$ over this alphabet with horizontal coordinates multiplied by $\lambda_j$. Write $c_j=\min\{r_j,k-\lceil k/q_j\rceil\}$. For a total budget $L\ge0$ put
+\[
+ U(L)=\max\left\{\sum_j v_j:(z_j,v_j)\in K_j,\ \sum_j z_j\le L\right\}.
+\]
+
+\begin{theorem}\label{weighted}
+Every list passing the weighted test on all transversals satisfies
+\[
+ \frac1k\sum_i\log|\A_i|\le U(L).
+\]
+If all triples $(q_j,r_j,\lambda_j)$ belong to a fixed finite set $\mathcal T$, there is a single admissible family of log size at least $U(L)-O_{\mathcal T}(\log(n+1))$. The log partition number and the minimum color entropy of every order are then $\sum_j\log q_j-U(L)+O_{\mathcal T}(\log(n+1))$.
+\end{theorem}
+
+\begin{proof}
+Use the induction of Lemma~\ref{tensor} with the product of the remaining factors in place of $Z_r(t)^{n-1}$, and divide the first fiber numerator by $t\lambda_1$ instead of $t$. The loss in the remaining budget is $\lambda_1 L_{r_1}(x)$, so \eqref{feas} holds and Lemma~\ref{pot} applies at $t\lambda_1$. With $t=ks$ the resulting log bound is
+\[
+ sL+\sum_j\max\{\log(1+(q_j-1)e^{-ks\lambda_j}),\log q_j-s\lambda_j c_j\}.
+\]
+Its infimum over $s\ge0$ is $U(L)$ by the same supporting-line argument as in \eqref{dual}: a linear functional maximizes separately on each summand of the sum of the hulls.
+
+In an optimizing choice average the points of each identical type, preserving both totals by convexity. For a type with $N$ coordinates and mean point $(z,v)$, the unweighted construction at budget $Nz/\lambda$ gives log size at least $Nv-O_q(\log(N+1))$. Take the product over types and use the translation argument on the product of cyclic groups. This proves the claimed errors, with no assertion for a weighted ordinary radius.
+\end{proof}
+
+\section{The unanimity endpoint and multiple intersection}\label{unanimity}
+
+For clarity we record how much of the result at $r=1$ is already supplied by intersection theory. Suppose that $L=\lfloor nD\rfloor<n$ and put $T=n-L$. Otherwise there is no restriction. A tuple passes the test precisely when its words agree in at least $T$ positions.
+
+Compress each coordinate in turn: for every fixing of the other coordinates, replace the set of available letters by the initial segment of the same size, starting at zero. Do this in all families. If the compressed column of a transversal is nonconstant, at least one of its letter sets has size at least two. Thus the original column could also be made nonconstant without changing any other column. If it is constant, any original choices suffice for the comparison. The maximum number of nonconstant columns cannot increase. Earlier downward closures are preserved since inclusion of fibers is preserved by initial segments.
+
+In the resulting families the zero sets of any transversal have at least $T$ common positions. Indeed any unanimous nonzero column could be made nonconstant by lowering its entry in one row to zero, simultaneously for all such columns. For a family $\A_i$ write $\mathcal F_i$ for its zero sets. With $\mu_\rho$ denoting independent inclusion of each position with probability $\rho$, we have
+\[
+ |\A_i|/q^n\le\mu_{1/q}(\mathcal F_i)
+\]
+since a given zero set $Z$ has $(q-1)^{n-|Z|}$ possible words. Conversely all these words can be taken whenever the zero sets satisfy the common intersection condition.
+
+For one family this is exactly the biased $k$-wise $T$-intersection problem with repetitions allowed. By Kupavskii and Shubin~\cite[Theorem~1.1(i)]{KS}, since $1/q\le1/2$, the maximum relative size is
+\[
+ \max_{0\le d\le\lfloor L/k\rfloor}
+ \mu_{1/q}\{Z:|Z\cap[T+kd]|\ge T+(k-1)d\},
+\]
+where $d$ is integral. These are the Frankl families. Their lifts simply restrict the first $T+kd$ coordinates to a ball of radius $d$, leaving the rest free.
+
+For the cross estimate we recall the shifted-prefix argument; see Frankl~\cite{Frankl} on simultaneous shifting, Tokushige~\cite{Tok} on hitting a line, and~\cite{ST,cross} on cross-intersection bounds. After simultaneous left shifts of the $\mathcal F_i$, which preserve each biased measure and the intersection condition, the excess criterion of Shimizu and Tokushige~\cite[Lemma~7]{ST} (see also~\cite[Lemma~4]{cross} for a block version) gives, for every choice $Z_i\in\mathcal F_i$, some $j$ with
+\[
+ \sum_i |Z_i\cap[j]|-(k-1)j\ge T .
+\]
+Thus $a_i=\min_{Z\in\mathcal F_i}\max_{0\le j\le n}\{k|Z\cap[j]|-(k-1)j\}$ satisfy $\sum_i a_i\ge kT$ by taking the minimizers together.
+
+Under $\mu_{1/q}$ the walk $Y_j=k|Z\cap[j]|-(k-1)j$ has independent steps with exponential moment $M(s)=(e^s+(q-1)e^{-(k-1)s})/q$. For $s>0$ stop the martingale $e^{sY_j}/M(s)^j$ at the first hit of level $a_i$ or at time $n$, whichever comes first. On the hitting event its stopped value is at least $e^{sa_i}/\max\{1,M(s)\}^n$. Since membership implies a hit, multiplication of the resulting probability bounds yields
+\[
+ \left(\prod_i|\A_i|\right)^{1/k}
+ \le q^n e^{-sT}\max\{1,M(s)\}^n
+ = e^{sL}\max\{q e^{-s},1+(q-1)e^{-ks}\}^n.
+\]
+This is \eqref{prod} at $r=1$ and $t=ks$. For the other cutoffs the zero-set reduction need not keep track of the cost. The coupling in Section~\ref{coupling} avoids that reduction altogether. Our estimates for the two radii do not in general determine the exact extremal families at finite length.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{AK} R. Ahlswede and L. H. Khachatrian, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/132.pdf}{The diametric theorem in Hamming spaces---optimal anticodes}, Adv. Appl. Math. \textbf{20} (1998), 429--449.
+\bibitem{AJS} N. Alon, Z. Jin and B. Sudakov, The Helly number of Hamming balls and related problems, \href{https://arxiv.org/abs/2405.10275}{arXiv:2405.10275}.
+\bibitem{BZ} C. Bachoc and G. Z\'emor, \href{https://doi.org/10.3934/amc.2010.4.547}{Bounds for binary codes relative to pseudo-distances of $k$ points}, Adv. Math. Commun. \textbf{4} (2010), 547--565. \href{https://arxiv.org/abs/1002.3024}{arXiv:1002.3024}.
+\bibitem{Frankl} P. Frankl, \href{https://www.renyi.hu/~pfrankl/2017-1.pdf}{Some exact results for multiply intersecting families}, author manuscript.
+\bibitem{FK} P. Frankl and A. Kupavskii, Non-trivial $r$-wise agreeing families, \href{https://arxiv.org/abs/2404.14178}{arXiv:2404.14178}.
+\bibitem{Kleitman} D. J. Kleitman, \href{https://doi.org/10.1016/S0021-9800(66)80027-3}{On a combinatorial conjecture of Erd\H{o}s}, J. Combin. Theory \textbf{1} (1966), 209--214.
+\bibitem{KS} A. Kupavskii and Y. Shubin, A unified complete $t$-intersection theorem for multiply intersecting families, \href{https://arxiv.org/abs/2612.36093}{arXiv:2612.36093}.
+\bibitem{RYZ} N. Resch, C. Yuan and Y. Zhang, \href{https://doi.org/10.4230/LIPIcs.ITCS.2025.82}{Tight bounds on list-decodable and list-recoverable zero-rate codes}, ITCS 2025, LIPIcs \textbf{325}, 82:1--82:21.
+\bibitem{ST} T. Shimizu and N. Tokushige, A product inequality and its application to cross-intersecting families, \href{https://arxiv.org/abs/2609.33187}{arXiv:2609.33187}.
+\bibitem{Tok} N. Tokushige, The maximum measure of 3-wise $t$-intersecting families, \href{https://arxiv.org/abs/2112.08685}{arXiv:2112.08685}.
+\bibitem{Finite} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/diameter-partitions-finite-metric-powers-v3.pdf}{Diameter Partitions and Half-Diameter Balls in Powers of Finite Metric Spaces}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, v3, 1 January 2027.
+\bibitem{cap} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/hamming-diameter-partitions-graph-capacity-v2.pdf}{Diameter partitions of powers of binary word alphabets}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, v2, 1 January 2027.
+\bibitem{many} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/many-factor-metric-anticodes.pdf}{Optimal anticodes in long products of finite metric spaces}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 28 December 2026.
+\bibitem{cross} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/cross-intersection-cubes-slices.pdf}{Sharp Asymptotics for Cross-Intersecting Families in the Biased Cube and Products of Slices}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 1 January 2027.
+\bibitem{ZS} Chenyang Zhang and Chong Shangguan, Optimal list sizes for average-radius list-decoding, \href{https://arxiv.org/abs/2612.44914}{arXiv:2612.44914}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\title{Illumination of products of simplices with targets near face barycentres}
+\author{Alexander Tolmachev}
+\date{1 January 2027 $\cdot$ v2 (first published 31 December 2026)}
+\hypersetup{pdftitle={Illumination of products of simplices with targets near face barycentres},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For a set of targets in a product of simplices of dimensions at least two, we compare the minimum number of illuminating directions with the normalized volume of the union of the corresponding translates. We prove Goel's proposed bound when, in all but one factor, the targets project to vertices and central patches of faces of a fixed dimension at least two. The patches are homothetic copies of the faces with ratio $1/21$. We also allow mixed face dimensions under a separation condition. A second method applies to finite projections with at most $n-2$ positive coordinate levels above each row, counted across the $n$ barycentric coordinates, or with at most one positive level per coordinate. It preserves the barycentric probabilities of the labels. Both methods bound the expected number of labels on every subfamily by comparing deletion recurrences at reduced exponents. The hypotheses may vary from factor to factor, and equality holds exactly for pairwise antipodal targets.
+\end{abstract}
+
+\section{Introduction}
+
+A direction $v\ne0$ illuminates a point $x$ of a convex body $K$ if $x+tv\in\operatorname{int}K$ for some $t>0$. Hadwiger's covering conjecture \cite{H}, equivalently expressed in terms of illumination by Boltyanski \cite{Bo}, asserts that $2^d$ directions suffice to illuminate every $d$-dimensional convex body and that fewer suffice unless the body is a parallelotope. For a set $X\subset K$ denote by $m_K(X)$ the least number of directions that illuminate all its points, with $m_K(\varnothing)=0$, and put
+\[
+ V_K(X)=\frac{\vol(K+X)}{\vol(K)},\qquad K+X=\bigcup_{x\in X}(K+x).
+\]
+Volumes are taken in the appropriate affine hulls. Goel \cite{GoelA,Goel} considers the stronger comparison
+\begin{equation}\label{volume}
+ m_K(X)\le V_K(X).
+\end{equation}
+Since $K+X\subset 2K$, this would imply the upper bound in Hadwiger's conjecture. Here we study this stronger, target-dependent question, rather than ordinary illumination of the whole body.
+
+Goel \cite{Goel} proved \eqref{volume} for all targets in a single simplex and in products of triangles with at most one further arbitrary simplex. More general products are treated there when all but one projection satisfy one of five conditions: a triangular factor; a restriction on overlapping supports that includes targets on edges; a restriction after merging dominated incidence columns; the absence of incidence cycles whose lengths are not divisible by four; or a bound on the number of other points compatible with each target (that is, sharing a positive barycentric coordinate with it). See \cite[Theorem 1.2]{Goel}. The single-simplex comparison for finite sets already appeared in \cite[Proposition 12.1]{GoelA}. The use in illumination of random assignments of illuminating directions, simultaneous in expectation for all subfamilies, as well as a product integration argument, is due to Goel \cite{Goel,GoelB}. Goel also obtained a fractional comparison for arbitrary simplex products; for the broader fractional illumination context see Gorodzha \cite{G}.
+
+Let
+\[
+ \Delta_n=\{x\in\R^n:x_i\ge0,\ \sum_{i=1}^n x_i=1\},
+ \qquad \supp x=\{i:x_i>0\}.
+\]
+Thus $\Delta_n$ has dimension $n-1$. Write $[n]=\{1,\ldots,n\}$. A tangent direction is a vector of coordinate sum zero. It illuminates $x$ precisely when it is positive at all coordinates outside $\supp x$. In particular the direction $v_i$ with entry $1-n$ at $i$ and $1$ elsewhere illuminates exactly the targets with $i\in\supp x$. We call $i$ the label of $v_i$. Any common illuminating direction for a nonempty collection of targets can be replaced by such a label: some coordinate of the direction is negative, and all targets it illuminates have that coordinate in their support.
+
+\begin{definition}
+For a nonempty subset $S\subset[n]$ of cardinality $k$, let $b_S=\frac1k\sum_{i\in S}e_i$ be the barycentre of the face $\Delta_S=\operatorname{conv}\{e_i:i\in S\}$. For $3\le k\le n$, define
+\[
+ P_{n,k}=\{e_1,\ldots,e_n\}\ \cup\!
+ \bigcup_{|S|=k}\left(\frac{20}{21}b_S+\frac{1}{21}\Delta_S\right).
+\]
+We refer to the displayed homothetic copies as central face patches.
+\end{definition}
+
+\begin{theorem}\label{central}
+Let $3\le k\le n$. Choose a uniformly random ordering of $[n]$ and assign each point of $P_{n,k}$ the label that occurs first in its support. For every $X\subset P_{n,k}$, let $N(X)$ be the number of distinct labels used on $X$. Then
+\[
+ \E N(X)\le V_{\Delta_n}(X).
+\]
+Equality holds if and only if the supports of every two distinct points of $X$ are disjoint.
+\end{theorem}
+
+Each patch has nonempty relative interior in its face. Theorem~\ref{central} thus allows arbitrarily many points on each of all faces of the chosen dimension, with no restriction on the incidence relations between their supports. For barycentres the assignment is the permutation-minimum rule underlying MinHash (Broder \cite{Broder}) and coincides with the exponential coupling of Angel and Spinka \cite{AS} used by Goel. On the nonuniform patches we retain the permutation rule, which does not preserve the individual coordinate probabilities. The expected number of labels for this rule, rather than marginal coupling probabilities, is the quantity estimated here.
+
+\begin{definition}\label{levels}
+For a finite set $Y\subset\Delta_n$ let $L_i(Y)=\{x_i:x\in Y,\ x_i>0\}$. Define its \emph{level count above a row} $x\in Y$ and the corresponding maximum by
+\[
+ c_Y(x)=\sum_{i=1}^n|\{a\in L_i(Y):a>x_i\}|,\qquad
+ c(Y)=\max_{x\in Y}c_Y(x),\qquad c(\varnothing)=0.
+\]
+We say that $Y$ has \emph{one positive level per column} if $|L_i(Y)|\le1$ for every $i$.
+\end{definition}
+
+\begin{theorem}\label{levelsThm}
+Let $n\ge3$ and let $Y\subset\Delta_n$ be finite. Suppose that $c(Y)\le n-2$ or that $Y$ has one positive level per column. There is a random assignment $\ell$ on $Y$ with $\ell(x)\in\supp x$ and $\Pr(\ell(x)=i)=x_i$ such that, for every $Z\subseteq Y$,
+\[
+ \E|\{\ell(x):x\in Z\}|\le V_{\Delta_n}(Z).
+\]
+Equality holds exactly when distinct elements of $Z$ have disjoint supports.
+\end{theorem}
+
+A single law works for all $Z$; the inequality is in expectation, not for each outcome. The hypothesis measures how many levels a row misses, not how small its positive entries can be. For instance, if all positive entries in column $i$ equal $w_i$, the supports need only have total weight one. Neither their cardinalities nor the relative sizes of the weights are prescribed.
+
+\begin{definition}
+A supporting slack is a nonconstant affine function nonnegative on the body and vanishing somewhere on it. A family of such slacks is sufficient for a boundary set if at each target the strict positivity of the directional derivatives of all family members vanishing there implies illumination.
+\end{definition}
+
+On a product of simplices the barycentric coordinates are facet slacks. For finite boundary targets with one positive level per column in every factor, the slacks vanishing at some target take at most two values each and suffice to test illumination by their directional derivatives. Consequently Goel \cite[Theorem~1.6]{GoelC} already proves \eqref{volume} with the antipodality criterion in this case. Interior targets can be dropped for the upper bound if any boundary targets remain; otherwise one direction suffices for a nonempty set. Goel's Theorem~1.7 gives further tests involving orders of slack values. Our purpose is to control the cost of a specific random assignment simultaneously on subfamilies, including for columns with several positive levels. This allows one to combine factors with quite different hypotheses.
+
+Two points of a convex body are called antipodal if they lie on distinct parallel supporting hyperplanes of the body.
+
+\begin{corollary}\label{products}
+Let $K$ be a finite product of simplices of dimension at least two, and $X\subset K$. In all but at most one factor assume that the projection of $X$ satisfies the hypotheses of Theorem~\ref{central}, Theorem~\ref{levelsThm} or the separation theorem below (Theorem~\ref{mixed}). The choice can vary with the factor. Then \eqref{volume} holds, with equality precisely when every two distinct points of $X$ are antipodal in $K$.
+
+One may also use any factors admitting Goel's random assignment bound \cite{Goel} on all finite subfamilies of the projection, retaining the equality criterion if the bound is strict for subfamilies containing distinct nonantipodal points.
+\end{corollary}
+
+For instance, take as a projection the barycentres of all four triangular faces of a tetrahedron. This configuration is outside all five alternatives in \cite[Theorem 1.2]{Goel}: the incidence columns of the supports are incomparable; the triples share pairs of coordinates both before and after the allowed merging; the incidence graph has a simple cycle of length six; and each target is compatible with three others, whereas the degree bound is one. Two factors with such projections are therefore beyond the stated hypotheses of that theorem. Our result allows arbitrary correlations between the factors, and is stable under displacements within the specified patches.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figure-1.pdf}
+\caption{The four triangular faces of a regular tetrahedron, shown separately. The coloured triangles are the central patches at scale $1/21$. For the order $1,2,3,4$, the first vertex in each support gives the indicated label.}
+\label{fig:patches}
+\end{figure}
+
+The two main estimates come from the same question. After the first label has been chosen, how much of the volume bound is left for the supports that avoid it? For the patches we replace all positive entries by a common lower threshold and estimate the resulting loss in Sections~2--3. Section~4 treats separation directly. In Sections~5--6 we keep the exact entries by splitting columns and prove a merging inequality to compensate for the extra coordinates. Section~7 gives the product argument, and Section~8 compares the hypotheses and illustrates the limits of both methods.
+
+\section{An auxiliary volume functional}
+
+For any nonempty finite collection $J$ of points of $\Delta_n$, the intersection of their translates is described by the simultaneous lower bounds $z_i\ge \max_{x\in J} x_i$, with $\sum_i z_i=2$. Consequently its normalized volume is
+\begin{equation}\label{intersection}
+ \left(2-\sum_i\max_{x\in J} x_i\right)_+^{n-1},
+\end{equation}
+where $a_+=\max(a,0)$. For two points $x,y$ this is $(1-t(x,y))^{n-1}$, with $t(x,y)=\frac12\sum_i|x_i-y_i|$.
+
+Fix $k\ge3$, let $L=21k/20$, and put $\beta=1-k/L=1/21$. A point on a central face patch of rank $k$ (that is, support size $k$) has positive entries at least $1/L$. Let $\mathcal F$ be a family of distinct $k$-subsets using at most $r$ indices. Define, for integer $p\ge1$,
+\begin{equation}\label{shadow}
+ H_p(\mathcal F)=\sum_{\varnothing\ne J\subseteq\mathcal F}
+ (-1)^{|J|+1}\left(1-\frac{|\bigcup J|-k}{L}\right)_+^p .
+\end{equation}
+The empty family has value zero. If one substitutes $L=k$ in this definition and the targets are barycentres this is precisely the normalized volume in dimension $p=n-1$ by \eqref{intersection}. For arbitrary points in the patches we need a lower bound, including at the artificial exponent $p=r-2$.
+
+\begin{lemma}\label{threshold}
+Suppose $p+1\ge r-k$. Then $H_p$ is nondecreasing on adding sets and on increasing $p$. If $\mathcal F$ comprises supports of distinct representatives $x_S$ with positive entries at least $1/L$, then
+\[
+ V_{\Delta_n}(\{x_S:S\in\mathcal F\})\ge H_{n-1}(\mathcal F).
+\]
+For a family of $b$ pairwise disjoint $k$-sets,
+\[
+ b-\binom b2\beta^p\le H_p(\mathcal F)\le b.
+\]
+\end{lemma}
+\begin{proof}
+Order the sets and consider the increase in $H_p$ on adding $S$. Use $r-k$ distinct coordinates of a uniform probability vector in $\Delta_{p+1}$ to represent the indices outside $S$. Write $B$ for the indices whose coordinates are at least $1/L$. For any specified $a$ coordinates the probability that all exceed or equal $1/L$ is $(1-a/L)_+^p$ by translation and scaling. Inclusion--exclusion shows that the increase in \eqref{shadow} is the probability that no earlier $T$ satisfies $T\setminus S\subseteq B$.
+
+Thus the increase is nonnegative. A uniform probability vector is obtained by normalizing independent mean-one exponentials, as follows by changing variables from their values to their sum and proportions. Adding another independent exponential before normalizing decreases all the old coordinates. The avoidance event can only become more likely, proving monotonicity in $p$.
+
+For the volume comparison, write a point in the new translate as $x_S+h$, with $h$ uniform on $\Delta_n$. If it is in an earlier translate $x_T+\Delta_n$, then $h_i\ge1/L$ for every $i\in T\setminus S$. Hence the avoidance event just described implies that the new point belongs to no earlier translate. This proves the claimed lower bound by summing increments. Finally, if $T$ is disjoint from $S$, the event requires $k$ coordinates to exceed the threshold, with probability $\beta^p$. The last assertion follows by the union bound on each increment.
+\end{proof}
+
+\section{Deletion and the central face patches}
+
+For a family of supports write $P(\mathcal F)$ for the expected number of labels given by the uniform ordering. A matching is a family of pairwise disjoint supports. We first prove
+\begin{equation}\label{strongshadow}
+ P(\mathcal F)<H_{r-1}(\mathcal F)
+\end{equation}
+for every nonmatching family using exactly $r$ active indices. The matching case has $P(\mathcal F)=|\mathcal F|$; the functional $H_{r-1}$ may be slightly smaller, as quantified by Lemma~\ref{threshold}.
+
+Let $\mathcal F_i$ be the sets avoiding index $i$. Conditioning on the first active index gives the exact recurrence
+\begin{equation}\label{rec}
+ P(\mathcal F)=1+\frac1r\sum_{i=1}^r P(\mathcal F_i).
+\end{equation}
+Indeed this first index is used on every set containing it, and on the remaining sets the relative ordering is uniform. If $r>k$, inclusion--exclusion also gives the identity
+\begin{equation}\label{drift}
+ H_{r-1}(\mathcal F)-\frac1r\sum_i H_{r-2}(\mathcal F_i)
+ =\frac{kH_{r-2}+(r-L)(H_{r-1}-H_{r-2})}{r},
+\end{equation}
+where the terms without arguments refer to $\mathcal F$. To see this, a summand involving union size $u$ survives $r-u$ deletions. Substitute $r-u=r-k-L+L(1-(u-k)/L)$ into the average. Both powers are positive-exponent powers of the positive part, so the calculation also holds for nonpositive bases.
+
+We induct on $r$. Nonmatching families require $r\ge k+1$. The empty family and single supports are handled by the matching estimate. Monotonicity in Lemma~\ref{threshold} allows us to apply the induction hypothesis after deleting an index, even when further indices become inactive. For matching deletions use the last assertion of that lemma. It follows from \eqref{rec} that
+\begin{equation}\label{recbound}
+ P(\mathcal F)\le1+\frac1r\sum_i H_{r-2}(\mathcal F_i)+D,
+ \qquad
+ D=\begin{cases}0,&r\le2k,\\ (r^2/2)\beta^{r-2},&r>2k.\end{cases}
+\end{equation}
+A matching after a deletion has at most one set when $r\le2k$. In the other regime the stated $D$ dominates its entire possible deficit. We shall show that the drift in \eqref{drift} is strictly greater than $1+D$.
+
+For $r\ge L$ the drift is at least $kH_{r-2}/r$ by monotonicity. When $r<L$, the joint density of the $m=r-k$ exposed coordinates in the threshold argument is
+\[
+ \frac{p!}{(p-m)!}(1-z_1-\cdots-z_m)^{p-m},
+ \qquad z_i\ge0,\quad \sum z_i\le1.
+\]
+This follows by integrating the other coordinates of the uniform simplex measure. The density ratio for $p=r-1$ and $p=r-2$ is at most $(r-1)/(k-1)$. Applying the ratio bound to every avoidance increment yields
+\[
+ H_{r-1}\le\frac{r-1}{k-1}H_{r-2}.
+\]
+Since $(L-r)(r-k)\le k^2/1600$, the drift in this regime is bounded below by
+\begin{equation}\label{small}
+ \frac{\bigl(k-(L-r)(r-k)/(k-1)\bigr)H_{r-2}}{r}
+ >\frac{0.99 kH_{r-2}}{r}.
+\end{equation}
+
+Write $q=(1-1/L)^{r-2}$. Retaining any two distinct sets gives $H_{r-2}\ge2-q$. The inequality
+\[
+ -\log(1-1/L)\ge\frac{1}{L-1/2}
+\]
+follows by expanding the logarithm of $(1+s)/(1-s)$ for $s=1/(2L-1)$. Since $r\ge k+1$ and $k\ge3$, we get $q\le\exp(-2/2.65)<1/2$. In particular, if $r<L=1.05k$, \eqref{small} is greater than one.
+
+Next suppose $L\le r\le2k$. For at least three sets, Lemma~\ref{threshold} and the three-set inclusion--exclusion formula give $H_{r-2}\ge3-3q$. If $r\le1.5k$ this exceeds $r/k$. If $r>1.5k$, integer rounding gives $r-2\ge1.5(k-1)$, whence $q\le\exp(-3/2.65)<1/3$. Again $H_{r-2}>r/k$. If there are just two sets, put $h=r-k$. Nonmatching gives $1\le h\le k-1$. Their overlap summand satisfies
+\[
+ (1-h/L)^{r-2}\le q^h<2^{-h}
+ \le\frac1{h+1}\le1-h/k.
+\]
+Here the first inequality is Bernoulli's inequality and the last uses $(h+1)(k-h)\ge k$. Thus $H_{r-2}>1+h/k=r/k$. These estimates prove the desired drift bound throughout the regime $r\le2k$.
+
+Finally let $r>2k$ and $s=\lceil r/k\rceil\ge3$. Then
+\[
+ q\le \exp(-(s-1)/1.06).
+\]
+In fact $r-2\ge(s-1)k-1$, and $(k-1/2)/(1.05k-1/2)\ge1/1.06$ for $k\ge3$. For $s\ge3$ this implies
+\[
+ \binom{s+1}{2}q<0.92,\qquad \binom s2q<0.46:
+\]
+the respective exponential envelopes decrease from $s=3$, since their successive ratios are at most $2\exp(-1/1.06)<1$.
+
+If there are at least $s+1$ sets, retain any $s+1$. The threshold increment representation and the union bound on earlier hits give
+\[
+ H_{r-2}\ge s+1-\binom{s+1}{2}q>s+0.08\ge r/k+0.08.
+\]
+If there are exactly $s$ sets, let $\delta=sk-r$. Since the family is not a matching, $1\le\delta\le k-1$. Every pair of sets has intersection size at most $\delta$, by counting repeated occurrences of indices. Its overlap summand is bounded by
+\[
+ f(\delta/k),\qquad
+ f(t)=\bigl(1-(1-t)/1.05\bigr)^{r-2}.
+\]
+The convexity of $f$ on $[0,1-1/k]$, with endpoint values $\beta^{r-2}$ and $q$, gives
+\[
+ f(\delta/k)\le\beta^{r-2}+\frac{k}{k-1}q\,\frac\delta k.
+\]
+Using the union bound on the increments once more and $k/(k-1)\le1.5$, we obtain
+\[
+ H_{r-2}\ge s-D-0.69\delta/k
+ \ge r/k+0.31/k-D.
+\]
+There cannot be fewer than $s$ sets. In both cases the gain over $r/k$ gives $kH_{r-2}/r>1+D$. Indeed $rD<0.01$ for $r\ge7$, since it equals $r^3/(2\cdot21^{r-2})$, decreasing from a value below $0.01$ at $r=7$. Also $(r+k)D<0.02$. This verifies the drift bound in all regimes and proves \eqref{strongshadow} by \eqref{recbound}.
+
+\medskip
+We now pass from support families to actual targets. Select one representative from each support of size $k$. If some two representative supports intersect, \eqref{strongshadow} and Lemma~\ref{threshold}, with $n\ge r$, give the required strict inequality. If they form a matching the translates have disjoint interiors, by \eqref{intersection}, and both the number of labels and the normalized volume equal the number of representatives.
+
+Adjoin any vertices contained in the target set. A vertex $e_i$ not incident to a $k$-support contributes exactly one to both sides. If it is incident to such a support, its expected new-label contribution is at most $1-1/k$, by considering just one incident support. To lie also in a $k$-support translate, a point $e_i+h$ of the vertex translate must have at least $k-1$ other coordinates of $h$ at least $1/L$; translates whose supports avoid $i$ have zero volume of intersection. The normalized overlap is therefore bounded above by
+\[
+ \binom{n-1}{k-1}u^{n-1},\qquad u=1-(k-1)/L.
+\]
+This is strictly below $1/k$. For $k=3$, consecutive terms as a function of $n$ have ratio $nu/(n-k+1)$, so the maximum occurs at $n=4$ and is $3(23/63)^3<1/3$. For $k\ge4$ even the sum over $n\ge k$ is bounded by
+\[
+ \frac{u^{k-1}}{(1-u)^k}
+ \le1.4\cdot0.4^{k-1}<1/k,
+\]
+using $u/(1-u)=0.05+1.05/(k-1)\le0.4$. Other vertex translates have disjoint interiors. The increase in volume thus strictly exceeds the expected new-label contribution for an incident vertex.
+
+Finally, adding further points on an already represented support does not change the label counts. If the representative comparison is not already strict, their supports are disjoint. Any distinct new point on a represented support has strictly smaller than full-volume overlap with that representative, by \eqref{intersection}, and null overlap with all other representatives. It gives a strict volume increase. There are finitely many supports, so this argument also proves the comparison and its strictness for infinite target sets by monotonicity of volume. For measurability, the union of translates differs from the open union of their interiors only by a null set. Indeed each point in this difference belongs to a translate that contains an interior cone at that point, so it cannot be a density point of the complement of the open union. The Lebesgue density theorem gives the assertion.
+
+This proves Theorem~\ref{central}. For comparison, Goel's coordinate-maxima theorem \cite[Theorem 1.6]{Goel} already yields $V_{\Delta_n}(X)\ge r/k$ for barycentres of $k$-sets with $r$ active indices. That lower bound does not suffice for the expected label count: on the four triples of a four-element set every permutation uses two labels, while $r/k=4/3$. Our argument controls the auxiliary functional in a reduced dimension and compares its deletion drift with the cost recurrence \eqref{rec}.
+
+\section{A mixed-rank comparison}
+
+The preceding proof depends on the common rank through the union cardinality in \eqref{shadow}. Here we instead use pairwise separation to obtain a complementary statement.
+
+\begin{theorem}\label{mixed}
+Let $n\ge3$, $2\le r\le n$, and define
+\[
+ a=1-\left(\frac{2}{r(r+1)}\right)^{1/(n-1)}.
+\]
+Suppose $X\subset\Delta_n$ has supports in a fixed $r$-element universe, and for any two points on different supports $t(x,y)\ge a$. The permutation assignment in Theorem~\ref{central} satisfies $\E N(X)\le V_{\Delta_n}(X)$ for every such $X$, with equality precisely for pairwise disjoint supports.
+
+If the stronger separation $t(x,y)\ge a$ holds for every distinct pair, the same comparison and equality statement also hold for the exponential coupling assigning $x$ the label minimizing $E_i/x_i$ over positive coordinates, where $E_i$ are independent mean-one exponentials.
+\end{theorem}
+
+\begin{proof}
+For points with different supports, the probability of agreement under the permutation rule equals the intersection size divided by the union size of the supports. When they intersect this is at least $1/r$; meanwhile their translate overlap fraction is at most $2/[r(r+1)]$. Thus it is strictly less than $2/r$ times their agreement probability. Both quantities vanish for disjoint supports.
+
+For the exponential rule, separation ensures the target set is finite (by compactness). Its pair agreement probability $p(x,y)$ is obtained by conditioning on each candidate common minimum:
+\[
+ p(x,y)=\sum_{i:x_i y_i>0}\left(\sum_j\max(x_j/x_i,y_j/y_i)\right)^{-1}
+ \ge\frac{1-t(x,y)}{1+t(x,y)}.
+\]
+The lower bound follows because the denominator is at most $(1+t)/\min(x_i,y_i)$; the coupling and agreement estimate are from \cite{AS}. Put $d=n-1$ and $b=1-a$. For overlapping supports the ratio of overlap fraction to agreement probability is at most $(1+t)(1-t)^{d-1}$, which decreases with $t$ for $d\ge2$. At $t=a$ it is $(2-b)b^{d-1}<2/r$. For $r\ge4$ use $b^{d-1}<1/r$, which follows from $r(2/(r+1))^{d-1}\le r(2/(r+1))^{r-2}\le0.64$. For $r=3$ the expression decreases with $d$ since $b$ increases and $b^{d-1}$ decreases; at $d=2$ it is $2/\sqrt6-1/6<2/3$. For $r=2$, $0<b<1$ and the expression is at most $(2-b)b<1$.
+
+For the permutation assignment retain one point from each support. For the exponential assignment retain all points. In either case let $m$ be their number and $p(x,y)$ the agreement probability. The case $m=0$ is immediate. If $m\le r$, let $C_i$ count points assigned label $i$. In each outcome,
+\[
+ m-N=\sum_{i:C_i>0}(C_i-1)
+ \ge\frac2m\sum_i\binom{C_i}{2}.
+\]
+Together with the pair overlap bounds, this gives
+\[
+ m-\E N\ge\frac2r\sum_{\{x,y\}}p(x,y)
+ \ge\sum_{\{x,y\}}(1-t(x,y))^{n-1}.
+\]
+The second inequality is strict if any supports intersect. The union volume is at least $m$ minus the last sum by the Bonferroni inequality.
+
+If $m\ge r+1$, retain just $r+1$ points. Their normalized union volume is at least
+\[
+ r+1-\binom{r+1}{2}\frac{2}{r(r+1)}=r,
+\]
+whereas at most $r$ labels can occur on the whole set. To see strictness, if some index is not represented by its singleton, the random assignment has positive probability of avoiding that label entirely. For permutations put it last; for the exponential rule choose its exponential sufficiently large relative to all the others, using finiteness. Otherwise all $r$ vertices occur and give disjoint interiors and normalized union volume $r$. Any extra point $x$ has support size greater than one. The vector $h$ with entries $(1-x_i)/(n-1)$ is strictly interior to $\Delta_n$, with $x_i+h_i<1$ for every $i$ since $n\ge3$ and $x_i<1$. Thus an open subset of $x+\Delta_n$ lies outside all vertex translates. Again the volume inequality is strict.
+
+Disjoint supports give equality by the intersection formula. For the permutation assignment, extra points on the same support leave labels unchanged and give strictness as in Theorem~\ref{central} if the representative inequality was an equality. The finite support universe permits arbitrary, even infinite, target sets in this case.
+\end{proof}
+
+In particular the first part applies to all mixtures of face ranks if each positive coordinate is at least $a$. The maximal admitted rank is $\min(r,\lfloor1/a\rfloor)$, of order $\min(r,n/\log r)$; for $r=n\to\infty$ it is asymptotic to $n/(2\log n)$. The admitted points on each face of rank $k$ form a homothet centred at its barycentre with ratio $1-ka$. The ratio is positive: if $ka=1$ for $k\ge2$, then $(k/(k-1))^{n-1}=r(r+1)/2$ would be an integer, forcing $k=2$ and $r(r+1)=2^n$, impossible for consecutive positive integers with $r\ge2$. The singleton faces are themselves points. The rank threshold is conservative, but unlike Theorem~\ref{central} it permits mixed ranks and the stated cross-support separation condition does not require coordinate floors at all.
+
+\section{Merging coordinates at a reduced exponent}
+
+To preserve the marginal probabilities we shall divide each column into intervals between successive levels. This may produce many more coordinates than the dimension of the original simplex would allow. The following functional keeps the exponent fixed even when the number of coordinates changes.
+
+\begin{definition}
+For a finite indexed family $B$ of probability rows on $r$ columns and an integer $p\ge1$ put
+\[
+ G_p(B)=\sum_{\varnothing\ne J\subseteq B}(-1)^{|J|+1}
+ \left(2-\sum_{i=1}^r\max_{x\in J}x_i\right)_+^p .
+\]
+Subfamilies are taken by index; $G_p(\varnothing)=0$.
+\end{definition}
+
+Repeated rows have no effect, since the alternating sum over nonempty choices of their copies is one with the singleton sign convention. If $p\ge r-1$, padding with zero columns gives the volume in $\Delta_{p+1}$ by \eqref{intersection}. At smaller exponents this interpretation is not available in general.
+
+Goel \cite[Lemma~8.1]{Goel} compares genuine volumes under coordinate merging. Two further ingredients in \cite[Lemmas~9.4 and 9.5]{Goel} are the grouping of derivative terms by a forced pair and a decomposition of thresholds into layers. In the next lemma the sign of a group is determined by the number of columns still free to change, regardless of how many rows remain in the group.
+
+\begin{lemma}\label{contract}
+Suppose every row has at least $k$ positive entries, and all columns other than $i,j$ have at most one positive level each. Replacing the pair of entries $(x_i,x_j)$ by $(x_i+x_j,0)$ in every row cannot increase $G_p$ if $p\ge\max(1,r-k)$.
+\end{lemma}
+\begin{proof}
+Write $x$ for an original row and $x(t)$ for the row in which the two entries become $x_i+t x_j$ and $(1-t)x_j$, respectively, for $0\le t\le1$. Work on an open subinterval of $(0,1)$ where both column orders are fixed, breaking ties by fixed index orders. Persistent ties in the first column have equal slopes. Subdivide further at isolated zeros of the affine expressions inside the positive parts. There are finitely many intervals; identically zero expressions contribute zero.
+
+For a nonempty $J$ let $a,b$ be its highest rows in the first and second of these orders. The derivative of the untruncated expression is $b_j-a_j\ge0$, using the original entries. Only pairs with $b_j>a_j$ contribute. Fix such a pair occurring for some $J$. Then $J=\{a,b\}\cup D$, where $D$ is any subset of the remaining rows $R$ ranked below $a$ in column $i$ and below $b$ in column $j$. Put
+\[
+ m_l=\max(a_l(t),b_l(t)),\qquad s=2-\sum_l m_l .
+\]
+If $s\le0$ the contribution is zero. Otherwise the two mandatory rows give a minus sign, and the total derivative for this pair is $-p(b_j-a_j)$ times
+\begin{equation}\label{sign}
+ \sum_{D\subseteq R}(-1)^{|D|}
+ \left(s-\sum_l\max_{x\in D}(x_l(t)-m_l)_+\right)_+^{p-1}.
+\end{equation}
+An empty maximum here is zero, and $u_+^0$ denotes the indicator of $u>0$.
+
+The maxima in columns $i,j$ are fixed by the orders. In every other column with $m_l>0$ the only positive level has already been reached. Thus the set $U$ of remaining columns has size at most $r-k$, since neither row loses a positive entry for $0<t<1$. For $p\ge2$ assign distinct coordinates of a uniform vector in $\Delta_p$ to $l\in U$. Say that a row $x\in R$ is hit if all these coordinates reach the respective thresholds $(x_l(t)-m_l)_+/s$. By simplex scaling the probability of hitting all rows of $D$ is the unsigned summand of \eqref{sign} divided by $s^{p-1}$. Hence \eqref{sign} is $s^{p-1}$ times the probability of hitting no row. For $p=1$ there is at most one threshold per row: use the coordinate $1$ and require strict excess, with the empty test vacuous. This gives exactly the same identity. The derivative is therefore nonpositive on every interval. Continuity proves the lemma.
+\end{proof}
+
+\begin{definition}
+Let $\mathcal F$ consist of distinct subsets of a finite set of indices, called tokens, with weights $w_i>0$. Write $w(S)=\sum_{i\in S}w_i$ and require $w(S)=1$ for each $S\in\mathcal F$. A token is active if it occurs in a member. For nonempty $\mathcal F$ let $r$ be the number of active tokens, $A$ their total weight and $k=\min_{S\in\mathcal F}|S|$. Write $G_p(\mathcal F)$ for the functional on the rows with entries $w_i$ on $S$ and zero elsewhere.
+\end{definition}
+
+\begin{lemma}\label{weighted}
+For $\mathcal F\ne\varnothing$ and $p\ge\max(1,r-k)$,
+\[
+ G_{p+1}(\mathcal F)\ge G_p(\mathcal F)\ge A.
+\]
+The second inequality is strict if $p\ge r-k+1$ and two distinct members intersect.
+\end{lemma}
+\begin{proof}
+Choose $S$ of size $k$. Merge its columns successively into a single accumulating column, dropping each zero column. After $h$ steps there are $r-h$ columns and each row has at least $k-h$ positive entries. Only the accumulating column can have several positive levels, so Lemma~\ref{contract} applies at each step. The sum of the column maxima remains $A$, since $S$ simultaneously realizes every maximum being merged. The last array has $r-k+1\le p+1$ columns. Pad it to $p+1$ columns and apply Goel's coordinate-maxima bound \cite[Theorem~1.6]{Goel}.
+
+For strictness, $r\ge k+1$ and $p\ge2$. If $S$ is disjoint from all other members, the intersecting pair elsewhere survives unchanged. Otherwise choose $T\ne S$ meeting $S$. Positive weights and equal sums imply $S\setminus T\ne\varnothing$. Leave one token there separate and merge the other $k-1$ tokens of $S$ into one. This uses $r-k+2\le p+1$ columns, and the two rows remain distinct and intersect in the accumulating column. In either case the strict part of Goel's theorem applies.
+
+Finally add the rows in any order. As in Lemma~\ref{threshold}, the increment for $S$ is the probability that a uniform vector in $\Delta_{p+1}$ hits no earlier $T$, where a hit requires coordinates at least $w_i$ for all $i\in T\setminus S$. Indeed the weight of $S$ is one, and at most $r-k$ outside coordinates are needed. Adding one independent exponential before normalization decreases the old coordinates and can only increase the avoidance probability.
+\end{proof}
+
+\section{Weighted deletion and the level comparison}
+
+Give the active tokens independent exponential clocks of rates $w_i$. Each member takes its first token. Denote the expected number of distinct winning tokens by $W(\mathcal F)$, with $W(\varnothing)=0$.
+
+\begin{lemma}\label{race}
+For $\mathcal F\ne\varnothing$ and $p\ge r-k+1$ one has $W(\mathcal F)\le G_p(\mathcal F)$, with equality precisely for a matching.
+\end{lemma}
+\begin{proof}
+In a matching every member has its own winner and all terms involving at least two members vanish. Otherwise $r\ge k+1$, $p\ge2$ and $A>1$. Induct on the number of members. Let $\mathcal F_i$ contain those avoiding $i$. Conditional on $i$ ringing first, all members containing it take it, and the remaining clocks restart by memorylessness. Thus
+\[
+ W(\mathcal F)=1+\frac1A\sum_i w_i W(\mathcal F_i)
+ \le1+\frac1A\sum_i w_i G_{p-1}(\mathcal F_i).
+\]
+Indeed every nonempty residual family uses at most $r-1$ tokens and its minimum size is at least $k$. A term whose union weighs $u$ survives deletions of total weight $A-u$. Using $A(2-u)-(A-u)=1+(A-1)(1-u)$ gives
+\[
+ A G_p(\mathcal F)-\sum_i w_iG_{p-1}(\mathcal F_i)
+ =G_{p-1}+(A-1)(G_p-G_{p-1}),
+\]
+where the omitted argument is $\mathcal F$. Terms with $u\ge2$ vanish on both sides. The right side exceeds $A$ by Lemma~\ref{weighted}, since $G_p\ge G_{p-1}\ge A$ and $G_p>A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{levelsThm}]
+The empty case is immediate. List the positive levels of column $i$ in increasing order $a_1,\ldots,a_h$ and set $a_0=0$, separately for each column. Give the token $(i,j)$ weight $a_j-a_{j-1}$ for $1\le j\le h$. The set $S_x$ for row $x$ contains exactly the tokens with $a_j\le x_i$ in each column. Then $w(S_x)=1$, and for every nonempty subfamily $J$,
+\[
+ w\left(\bigcup_{x\in J}S_x\right)=\sum_i\max_{x\in J}x_i .
+\]
+Thus $G_{n-1}$ on the split sets is exactly the original normalized union volume. Two supports intersect exactly when the corresponding sets share a token, and distinct rows give distinct sets.
+
+Run the clocks once and return the column of each winner. The probability of winning for an individual token of $S_x$ equals its weight, giving the required marginals. On any nonempty $Z\subseteq Y$ we can ignore tokens inactive on $Z$. With $r,k$ computed there, $r-k$ is the largest number of active tokens omitted by one row. It is at most $c(Y)$, since ignoring tokens only lowers the count. If $c(Y)\le n-2$, Lemma~\ref{race} applies with $p=n-1$. Returning columns can only decrease the number of distinct winners; for pairwise disjoint supports even the columns are distinct.
+
+With one positive level per column there are at most $n$ tokens. The only possible exception to the numerical hypothesis has a singleton member. Its token has weight one and occurs nowhere else. Removing that row subtracts exactly one from both the number of labels and the normalized volume, by \eqref{intersection}. At most $n-1$ active tokens remain and the preceding proof applies with the original exponent. This argument concerns vertices obeying the same column condition as the other rows.
+\end{proof}
+
+The clocks implement Coupling~I of Angel and Spinka \cite[Sections~2.1 and 2.3, Proposition~5]{AS} with counting measure, the finite form of the Kleinberg--Tardos construction. Indeed in each column take an independent Poisson process of unit intensity in the height--time plane. The waiting time in each height interval is exponential with rate equal to its length, and each row accepts the earliest arrival below its coordinate heights. Thus a common arrival plays the role of a shared sample in consistent weighted sampling. It coincides for one positive level per column with Coupling~II, the exponential rule in Theorem~\ref{mixed}, but the constructions generally differ. The comparison with volume, rather than the sampling scheme, is the point here.
+
+For any coupling the expected number of distinct labels is at least the sum of column maxima, since the probability of seeing each label is at least its largest marginal. Makur and Singh \cite[Theorem~4]{MS} attain this lower bound, the max-Doeblin coefficient, when the columnwise second largest entries sum to at most one. Our estimate allows the expected count to exceed that lower bound.
+
+\section{Product comparison}
+
+For completeness we detail Goel's product integration argument \cite[Section~6]{Goel} (see also \cite{GoelB}) in this setting. Take a factor $A$ admitting a random assignment with the expected comparison for all subfamilies, and suppose the remaining product $C$ admits the deterministic comparison. Initially let $X\subset A\times C$ be finite. For each realized label $i$ on the $A$ projection, let $Y_i$ be the set of $C$ projections of the targets receiving this label. Pair the label direction with directions that illuminate $Y_i$ in $C$. A single sufficiently small positive step works in both factors for each illuminated point. This uses at most $\sum_i V_C(Y_i)$ directions.
+
+For any $z\in C+C$, the number of sets $C+Y_i$ containing $z$ equals the number of labels on the set of $A$ coordinates of targets $(x,y)$ for which $z\in C+y$. This latter set is a fixed subfamily before the random assignment. The expected comparison in $A$, integrated over $z$ by Fubini, now gives
+\[
+ \E\sum_i V_C(Y_i)\le V_{A\times C}(X).
+\]
+Some assignment therefore yields the desired bound. Iterate this argument, using Goel's single-simplex theorem \cite[Theorem~1.1]{Goel} for the last factor (or directly if there is only one factor). The bound on finite subfamilies required at each step follows from Theorems~\ref{central}, \ref{levelsThm} and \ref{mixed} in their respective cases.
+
+Two points of a simplex are antipodal precisely when their supports are disjoint: in that case a sum of coordinates in one support separates them at opposite supporting levels, and conversely common support precludes such opposite levels. In a product a separating linear functional attains its extrema componentwise, so antipodality is equivalent to disjoint supports in at least one factor. For pairwise antipodal targets the translates have disjoint interiors by \eqref{intersection}, and every direction serves at most one target, giving equality. Otherwise choose a pair of distinct targets that share a support coordinate in every factor. If their projections differ in a constrained factor with the strict random comparison, take it first in the product argument. The two remaining translates have positive-volume intersection by \eqref{intersection} in each simplex factor, so the integrated comparison is strict. If the only difference is in the one unrestricted simplex, the two identical projections in every other factor receive the same label, and the strict single-simplex comparison of Goel applies in the residual class containing both. More generally the equality statement remains valid for any constrained simplex factors having the stated strict random comparison.
+
+For infinite $X$, choose a finite representative set containing every tuple of supports that occurs, and include the desired compatible pair for strictness. Illumination by a given direction depends only on the tuple of supports, also when a component direction vanishes (then that factor must have an interior target). Thus a finite representative set has the same minimum number of lights as the full set. Volume is monotone, and measurability follows as in Section~3. This proves Corollary~\ref{products}, including its equality statement.
+
+\section{Examples and limits of the comparisons}
+
+\subsection{Several levels on overlapping faces}
+
+In $\Delta_5$ take the five rows $y_i$ of the following matrix $Y$, indexed by their missing coordinates:
+\[
+ \frac1{100}
+ \begin{pmatrix}
+ 0&1&33&33&33\\
+ 1&0&33&33&33\\
+ 17&17&0&33&33\\
+ 17&17&33&0&33\\
+ 17&17&33&33&0
+ \end{pmatrix}.
+\]
+The seven tokens give sets of sizes $4,4,6,6,6$, so $c(Y)=3$. The sum of the second largest entries is $1.33$. The patch floor for rank four is $5/21$, while $t(y_1,y_2)=0.01$ is below $1-15^{-1/4}$, the separation required for five active coordinates. Moreover none of the five alternatives of \cite[Theorem~1.2]{Goel} applies. The dimension is four, any two supports share three coordinates, and the five incidence columns are incomparable. Rows $1,2,3$ are joined cyclically through columns $3,1,2$, giving a six-cycle. Each row is compatible with four others, exceeding the bound two.
+
+Corollary~\ref{products} applies to every subset of $Y^3$. To compare the criteria on a set which is not a full Cartesian product, take
+\[
+ X=Y^3\setminus\{(y_1,y_1,y_1)\},\qquad K=(\Delta_5)^3 .
+\]
+All pairs are compatible, and $m_K(X)=4$. Indeed each direction serving a target can be replaced by a label triple, since each component must illuminate a boundary point. Four diagonal triples $(j,j,j)$, $1\le j\le4$, suffice: a target misses just three coordinates counting multiplicity. Conversely assign three proposed triples bijectively to the three factors. In each factor choose the row missing the label of its assigned triple. The resulting target defeats all three. If any proposed label differs from $1$, assign its triple to that factor to ensure the target was not removed. If all labels equal $1$, the target $(y_1,y_2,y_2)$ defeats them.
+
+The compatibility graph is complete on $124$ points. Goel \cite[Theorem~1.9]{GoelC} gives $V_K(X)\ge3$ when at least three lights are necessary and a balanced collection of unit outward normals at targets takes at most three values per normal on $X$. Here the five facet normals from the first factor suffice for that hypothesis: in the standard realization they sum to zero after unit normalization, and each reads a single coordinate up to affine rescaling. The conclusion alone does not give four.
+
+We also check the slack tests of \cite[Theorems~1.6 and 1.7]{GoelC}. Even after removing any pairwise antipodal reference set $Q$ (at most one point), every sufficient family of slacks for $X\setminus Q$ must contain each facet slack up to positive scaling. In fact each facet still contains a target. At that target the three vanishing coordinates, one per factor, are independent local inequalities. Any supporting slack zero there is a nonnegative linear combination of them: its derivative vanishes along their common kernel and is nonnegative on each positive coordinate ray in the quotient. A tangent vector with derivative zero on the designated coordinate and positive on the other two passes every such test except a pure multiple of the designated coordinate, yet does not illuminate the target.
+
+In particular the first coordinate in each of the first two factors is required and takes three values. Choose $h$ so that both $(y_2,y_3,y_h)$ and $(y_3,y_2,y_h)$ survive. The two slacks compare these targets oppositely, with values $0.01$ and $0.17$, and both derivatives are negative for a common light using label $1$ in the first two factors and any label in $\supp y_h$ in the third. This excludes the first test of Theorem~1.7. In either total order of the pair there is a slack decreasing strictly to the smaller positive value, and a third compatible target where it is zero. This excludes the second test. These are distinctions between sufficient conditions, not claims that the numerical bound for this example requires a general theorem.
+
+The number $\sum_i|L_i(Y)|$ of column--level pairs can even grow quadratically. Start at the barycentre of $\Delta_n$ and choose $0<\delta_1<\cdots<\delta_m<1/n$, where $m=n-2$. For each $i<n$ and each $j$ include the row moving $\delta_j$ from $i$ to $n$. There are $(n-1)(m+1)+m=n^2-n-1$ column--level pairs, but only $j+(m-j)=m$ levels above that row. This illustrates the count only: all rows are interior.
+
+\subsection{What fails without the hypotheses}
+
+The unweighted permutation rule can fail even on two points. For $e_1$ and $(1-\varepsilon)e_1+\varepsilon e_2$ with $0<\varepsilon<1$ it uses $3/2$ labels in expectation, whereas the volume ratio $2-(1-\varepsilon)^{n-1}$ tends to one as $\varepsilon\downarrow0$.
+
+The lower bound $G_p\ge A$ in Lemma~\ref{weighted} holds at $p=r-k$ when $r>k$. It is the winning-token comparison of Lemma~\ref{race} that need not hold there. Take two $k$-sets sharing $k-1$ tokens of total weight $a\in(0,1)$, with a private token of weight $1-a$ each. Then $r-k=1$ and
+\[
+ G_1=A=2-a,\qquad W=2-\frac{a}{2-a}>G_1,
+\]
+since the winners agree precisely when the first token is shared.
+
+The distinction between winners and labels matters even on a triangle. Take all ten rows $(a,b,c)/3$ for nonnegative integers with $a+b+c=3$. Their translates cover $2\Delta_3$: after multiplying a point there by three its coordinate floors sum to at least four, and can be reduced to integers summing to three. Hence the volume ratio is four. The vertices force exactly three distinct column labels.
+
+There are nine equally weighted tokens, so we may instead order them by independent uniform priorities in $[0,1]$, smaller first. Condition on priority $1-u$ for the token at height $j/3$ in a given column. To win some row, its $j-1$ predecessors in height must all be later in priority. One must then fill $m=3-j$ more positions from the initial runs of later tokens, starting above the chosen token in its column and at the bottom in the others. This is sufficient as well, since any run may be shortened. Conditional on the predecessor test, these are independent runs with success probability $u$. Each available length is at least $m$, so truncation does not affect whether the total reaches $m$. In untruncated trials this happens exactly when the $m$th success precedes the third failure. For $j=1,2$ the winning probability is therefore
+\[
+ \int_0^1 u^{j-1}\sum_{h=0}^2\binom{m+h-1}{h}u^m(1-u)^h\,du
+ =\begin{cases}3/5,&j=1,\\9/20,&j=2.\end{cases}
+\]
+For $j=3$ it is $\int_0^1u^2\,du=1/3$. Thus the expected number of distinct winning tokens is $3(3/5+9/20+1/3)=83/20>4$. This obstruction occurs before returning the column labels. It does not show that the level condition is necessary for the label comparison, and the integer volume bound for unrestricted products of simplices remains open.
+
+\clearpage
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{H} H. Hadwiger, Ungel\"oste Probleme Nr. 20, Elem. Math. \textbf{12} (1957), 121, \href{https://www.e-periodica.ch/}{journal archive}.
+\bibitem{Bo} V. G. Boltyanski, The problem of illuminating the boundary of a convex body, Izv. Mold. Fil. Akad. Nauk SSSR (1960), no. 10 (76), 77--84 (in Russian); see also the \href{https://hexagonmath.org/pdf/2612.12948v1#page=25}{bibliographic record in Goel, p.~25}.
+\bibitem{GoelA} D. Goel, Hadwiger's (1957) Illumination Conjecture Holds for Polytopes Where No Direction Illuminates Three Vertices, preprint (2026), \href{https://doi.org/10.5281/zenodo.25705722}{DOI}.
+\bibitem{Goel} D. Goel, Products of Triangles Satisfy Hadwiger's (1957) Illumination Bound in Volume Form for Every Set of Points, preprint v1, 28 December 2026, \href{https://hexagonmath.org/pdf/2612.12948v1}{Hexagon 2612.12948v1}, \href{https://doi.org/10.5281/zenodo.25725086}{DOI}, \href{https://github.com/david44hello/paper_illumination_volume_bound_simplices}{source}.
+\bibitem{GoelC} D. Goel, Polytopes Whose Vertices Split into Three Antipodal Sets Satisfy Hadwiger's (1957) Illumination Conjecture, preprint (2026), \href{https://hexagonmath.org/pdf/2612.12002v1}{Hexagon 2612.12002v1}.
+\bibitem{GoelB} D. Goel, A Volume Form of Hadwiger's (1957) Illumination Bound Holds for Every Finite Set in a Product of Ellipsoids, preprint (2026), \href{https://doi.org/10.5281/zenodo.25710556}{DOI}.
+\bibitem{G} Y. Gorodzha, Fractional illumination and the optimal exponential rate in Hadwiger's covering conjecture, preprint (2026), \href{https://arxiv.org/abs/2609.23913}{arXiv:2609.23913}.
+\bibitem{AS} O. Angel and Y. Spinka, Pairwise optimal coupling of multiple random variables, preprint (2021), \href{https://arxiv.org/abs/1903.00632v2}{arXiv:1903.00632v2}.
+\bibitem{Broder} A. Z. Broder, On the resemblance and containment of documents, Compression and Complexity of Sequences 1997, 21--29, \href{https://doi.org/10.1109/SEQUEN.1997.666900}{DOI}.
+\bibitem{MS} A. Makur and J. Singh, Doeblin Coefficients and Related Measures, \href{https://arxiv.org/abs/2309.08475}{arXiv:2309.08475}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\title{Small-error diameter bounds for products of~geometric~covers}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\hypersetup{pdftitle={Small-error diameter bounds for products of geometric covers},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $X$ be a finite point set in the plane. Suppose that any three words in a family in $X^n$ fit, coordinate by coordinate, into disks of a given radius except in at most $3nD$ coordinates. For every fixed sufficiently small $D>0$, the largest product measure of such a family is within a constant factor of that obtained by fixing the disks in advance and allowing each word $nD$ misses. We prove this for any finite cover whose minimal obstructions have size at most the number of words tested. The bound includes the inverse square-root factor in the binomial tail. Families of comparable mass concentrate within bounded mean deviation of a single shell. We couple the words so that an isolated miss forces a violation, while maintaining a hypercontractive inequality for every pair of prefixes. A change of measure on one randomly selected word then gives the square-root factor.
+\end{abstract}
+\noindent\textbf{Keywords.} Diameter problems; Helly's theorem; product measures; fractional covers; list radii.
+
+\section{Introduction}
+
+Any two vertices of a regular pentagon inscribed in the unit circle fit in a disk of radius slightly less than one. Such a disk can contain three consecutive vertices, but not three vertices whose triangle surrounds the center. Consider words formed from these five points. Suppose any three words can be covered in each coordinate by one such disk, with at most $3nD$ exceptions in length $n$. The disks may depend on all three words. How many words can there be?
+
+One construction fixes a block of three consecutive vertices in each coordinate and takes every word leaving its blocks at most $nD$ times. The condition holds by taking the union of the three sets of exceptional coordinates. We shall prove that for fixed small $D>0$ the construction gives the maximum size up to a constant factor, including the factor $n^{-1/2}$ in front of the exponential. The same conclusion holds if disk positions are allowed to depend on the triple but each word may miss only $nD$ disks. Even at zero error the distinction between pairs and triples is essential here.
+
+\subsection*{Windows and violations}
+Let $X$ be a nonempty finite set, $k\ge2$ an integer, and $\W$ a family of subsets covering $X$. We may and do close $\W$ under taking subsets.
+
+\begin{definition}
+Members of $\W$ are called \emph{windows}. A minimal nonmember is an \emph{obstruction}. We assume that each obstruction has at most $k$ elements. A column $x=(x_1,\ldots,x_k)$ has \emph{violation indicator}
+\[
+                L(x)=\ind\{\{x_1,\ldots,x_k\}\notin\W\}.
+\]
+A family $\A\subseteq X^n$ passes the \emph{violation test} at $D$ if
+\begin{equation}\label{test}
+           \sum_{j=1}^n L(w_{1j},\ldots,w_{kj})\le knD
+           \qquad(w_1,\ldots,w_k\in\A).
+\end{equation}
+Repetitions are allowed unless otherwise indicated.
+\end{definition}
+
+\begin{definition}
+For a sequence $S\in\W^n$ let $d(w,S)=|\{j:w_j\notin S_j\}|$. The \emph{ordinary} and \emph{average radii} of a tuple are
+\[
+ R(w_1,\ldots,w_k)=\min_S\max_i d(w_i,S),\qquad
+ \overline R(w_1,\ldots,w_k)=\min_S\frac1k\sum_i d(w_i,S).
+\]
+The corresponding tests require $R\le nD$ or $\overline R\le nD$ on every tuple. A \emph{fixed-window ball} is $B(S,r)=\{w:d(w,S)\le r\}$.
+\end{definition}
+
+Every $B(S,nD)$ passes the ordinary test, which implies the average test. The average test implies \eqref{test}, since a violation forces at least one miss for every choice of window. We need no converse to these implications.
+
+For a probability $\mu$ on $X$ put $a=\max_{S\in\W}\mu(S)$. If $a=1$, a product of windows already has full mass; assume $0<a<1$. Write $\mu^n$ for product measure and use natural logarithms, with $0\log 0=0$. Define
+\[
+ I_a(D)=D\log\frac{D}{1-a}+(1-D)\log\frac{1-D}{a},
+ \qquad F_n(D)=\frac{\exp(-nI_a(D))}{\sqrt{1+nD}} .
+\]
+
+\begin{theorem}\label{main}
+There are constants $0<D_0<1-a$ and $C<\infty$ depending only on $\W,k,\mu$ such that, for $n\ge1$ and $0\le D\le D_0$, every family passing \eqref{test} satisfies
+\begin{equation}\label{mainbound}
+                         \mu^n(\A)\le C F_n(D).
+\end{equation}
+If $\mu^n(\A)>0$, there are windows $S_j$ of mass $a$ such that
+\begin{equation}\label{shell}
+ \E_{\mu^n(\cdot\mid\A)} |d(w,S)-nD|
+ \le C\left(1+\max\left\{0,\log\frac{F_n(D)}{\mu^n(\A)}\right\}\right).
+\end{equation}
+For the test restricted to pairwise distinct words, \eqref{mainbound} always holds and \eqref{shell} holds if $|\A|\ge k$.
+\end{theorem}
+
+Thus a family within a fixed factor of the upper scale lies, apart from an arbitrarily small proportion of its mass, in a shell of bounded width about one sequence of windows. This does not assert containment in a ball of radius $nD$.
+
+\begin{corollary}\label{sharp}
+For each of the three tests, the maximum mass is comparable to $F_n(D)$ uniformly when $nD$ is integral, and also for each fixed $0<D\le D_0$ with constants allowed to depend on $D$. For the ordinary test the maximum is comparable to
+\[
+             \Pr\{\Bin(n,1-a)\le \lfloor nD\rfloor\}
+\]
+uniformly on the entire interval $[0,D_0]$. The same comparisons hold with distinct words.
+\end{corollary}
+\begin{proof}
+A sequence of maximizing windows gives precisely the displayed probability. At $r=nD$ integral its last term is comparable to $F_n(D)$ by Stirling's bounds, uniformly since $D_0<1$; at zero it is $a^n$. For fixed positive $D$, replacing $D$ by $\lfloor nD\rfloor/n$ changes $F_n$ by a bounded factor by differentiability of $I_a$ near $D$. For the ordinary test we can make this replacement before applying Theorem~\ref{main}, by integrality of $R$.
+\end{proof}
+
+For the violation test the upper scale need not be attained at varying nonintegral budgets. For instance, take two equiprobable letters, singleton maximal windows, $k=2$ and $nD=1/2$. Hamming diameter one permits at most two words, whereas $2^n F_n(D)$ has order $\sqrt n$.
+
+\subsection*{Previous results}
+
+For $k=2$ the obstructions are edges of a graph. The families in \eqref{test} are independent sets in its threshold product with threshold $\lfloor 2nD\rfloor+1$; see Langberg and Vilenchik~\cite{LV} for these products. This is the symmetric graph-cost instance of the maximum-cost problem of Ahlswede and Cai~\cite[Question 1, (1.2)]{AC}. For the complete graph and uniform measure the exact theorems of Kleitman~\cite{K} and Ahlswede and Khachatrian~\cite{AK} give much more than our estimate.
+
+Even for arbitrary graphs the small-error exponent alone follows from the two-distance product theorem of~\cite{Two}. Indeed, give distinct nonedges cost $\varepsilon$ and edges cost one, then let $\varepsilon$ decrease to zero. The maximum of $\sum_x\mu(x)z^{f(x)}$ under $f(x)+f(y)\ge L(x,y)$, $0<z<1$, still multiplies on powers: adding $n\varepsilon/2$ to a feasible function on the power suffices for the perturbed constraints. The one-letter maximum for small $z$ is $a+(1-a)z$. To see this, restrict to positive masses and truncate to $[0,1]$. A convex objective is maximized at one of finitely many vertices. The zero set is independent; if its mass is $a$, every other entry must be one by maximality, and smaller zero sets lose as $z\to0$. On the power take $f=nD$ on $\A$ and $f=n$ elsewhere. This gives the exponential estimate after optimizing $z$, but not the factor in \eqref{mainbound}.
+
+With singleton maximal windows, the violation count is the $k$-wise Hamming distance of Grolmusz and Sudakov~\cite[Definition 4]{GS}, who bound sizes in terms of the number of different distances. For related radii see Bachoc and Z\'emor~\cite[Definition 3.6]{BZ} and Resch, Yuan and Zhang~\cite[Definition 7]{RYZ}. The latter study list recovery, where one forbids rather than requires a common approximate center. The multipoint Hamming results of~\cite{IP} give all-budget rates for singleton maximal windows. For windows of size at most $\ell$, the cross problem in~\cite{List} permits a different family for each word. Even its exponential rate can be too large for our problem (Section~\ref{geo}).
+
+Our argument uses the identical family assumption twice. First, all rows have the same marginal law in a given column. This lets us enforce a violation at the cost of just one miss near a maximizing window. Second, the probability of two exceptional histories can be made smaller in order than that of one. Section~\ref{couple} constructs the requisite coupling, and Section~\ref{account} records what is lost at exceptional steps. Section~\ref{pref} converts the remaining relative entropy into the square-root factor. We then pass to fractional covers and geometric examples.
+
+\section{Coupling near one window}\label{couple}
+
+We work on the support of $\mu$, restricting $\A$ to its power and intersecting the windows with the support. This preserves $a$ and the obstruction bound. All letter masses are now positive. For every maximizing window $S$ and every $x\notin S$, the set $S\cup\{x\}$ contains an obstruction through $x$. Fix a sequence of $k-1$ letters in $S$ containing the other elements of this obstruction, padding by repetitions. We call this sequence a \emph{witness} for $x$ relative to $S$.
+
+\subsection*{Control of pairs}
+
+Fix $p=4/3$. For two finite random variables $Y,Z$ we use the hypercontractive inequality
+\begin{equation}\label{hc}
+              \E f(Y)g(Z)\le \|f(Y)\|_p\|g(Z)\|_p
+              \qquad(f,g\ge0).
+\end{equation}
+We recall two elementary facts, spelling out the second because our conditional laws can depend on more than the two rows under consideration. For general results on hypercontractivity under wirings see Beigi and Gohari~\cite[Theorem 3]{BG}.
+
+\begin{lemma}\label{pair}
+Let $r$ be the density of the joint law with respect to the product of its marginals. If $\|r-1\|_4\le 1/3$ under that product, then \eqref{hc} holds.
+
+Suppose an array is sampled one column at a time. Given the full past, let each row's next-letter marginal depend only on its own past, and let every pair of next letters satisfy \eqref{hc} conditionally. Then any two row prefixes of the same length satisfy \eqref{hc}.
+\end{lemma}
+
+\begin{proof}
+We use the scalar expectation case of Ricard and Xu~\cite[Theorem 1]{RX}:
+\[
+             \|f\|_p^2\ge(\E f)^2+(p-1)\|f-\E f\|_p^2 .
+\]
+Indeed, if $a_0=\E f>0$, set $b=f-a_0$, $z=a_0+sb$ for $0\le s<1$. Differentiation and H\"older give
+\[
+ \frac{d^2}{ds^2}(\E z^p)^{2/p}
+ \ge 2(p-1)(\E z^p)^{(2-p)/p}\E z^{p-2}b^2
+ \ge 2(p-1)\|b\|_p^2 .
+\]
+For the last step write $|b|^p=(z^{p-2}b^2)^{p/2}z^{p(2-p)/2}$. The first derivative at zero vanishes; integrate and pass to $s=1$. The zero-mean case is immediate for nonnegative $f$.
+
+Against $r-1$ we may center both functions since the marginals are unchanged. H\"older on the product law bounds the error above $\E f\,\E g$ by $(p-1)\|f-\E f\|_p\|g-\E g\|_p$. Two-dimensional Cauchy--Schwarz gives \eqref{hc}. For the array, apply \eqref{hc} conditionally to functions of the extended prefixes. The two resulting conditional $p$-norms are functions of their respective old prefixes. Applying the induction hypothesis to these functions proves the assertion, starting with empty prefixes.
+\end{proof}
+
+In particular two events, one on each prefix and each of probability $\delta$, occur together with probability at most $\delta^{3/2}$.
+
+\subsection*{Realizing the witnesses}
+
+Write $\nu_S=\mu(\cdot\mid S)$ for maximizing $S$, and put $m=\min_{S,x\in S}\nu_S(x)>0$ over these windows. Let $\TV$ denote half the $\ell^1$ distance.
+
+\begin{definition}
+A law $P$ is \emph{regular} for $S$ at tolerance $\eta$ if $\TV(P,\nu_S)<\eta$.
+\end{definition}
+
+\begin{lemma}\label{witness}
+For all sufficiently small $\eta>0$, if $P_1,\ldots,P_k$ are regular for the same maximizing $S$, their letters can be coupled so that every pair satisfies \eqref{hc} and
+\[
+                L(Y_1,\ldots,Y_k)=\sum_i\ind\{Y_i\notin S\}
+                \quad\text{almost surely}.
+\]
+\end{lemma}
+
+\begin{proof}
+With probability $p_i=P_i(S^c)$ select row $i$, making the selections mutually exclusive. In this case draw its letter from $P_i$ conditional on $S^c$ and put the corresponding witness in the other positions, in index order. Omit zero-probability choices. Write $h_i(x)$ for the unconditional mass supplied to row $i$ at $x\in S$ by selections of other rows. On the remaining event of probability $u=1-\sum_i p_i$, draw independently in $S$ with laws
+\[
+                         \frac{P_i(x)-h_i(x)}{u}.
+\]
+The numerators sum to $u$ for each row and are at least $m-k\eta$, since $p_i\le\eta$. The marginals and the asserted identity follow.
+
+For each pair the joint mass on any cell in $S^2$ differs from its product mass by $O_k(\eta)$, by the formula for the remaining event and the total selection probability. The product mass is at least $(m/2)^2$. On a cell with one letter outside $S$, the joint mass is bounded by the outside marginal, so the density is at most $2/m$ wherever defined. These cells have total product mass at most $2\eta$. Both letters outside have joint mass zero and product probability at most $\eta^2$. Thus $\|r-1\|_4^4=O_{k,m}(\eta)$ and Lemma~\ref{pair} applies.
+\end{proof}
+
+\section{Accounting for exceptional histories}\label{account}
+
+For probability laws $P,Q$ write $\KL(P\|Q)=\sum_x P(x)\log(P(x)/Q(x))$ with the usual infinite value when $P$ is not absolutely continuous with respect to $Q$. Set
+\[
+ J(P)=-\KL(P\|\mu),\qquad Z(t)=a+(1-a)e^{-t},\qquad
+ Q_{S,t}(x)=\frac{\mu(x)e^{-t\ind\{x\notin S\}}}{Z(t)}
+\]
+for maximizing $S$. We will repeatedly use
+\begin{equation}\label{gibbs}
+ J(P)-tP(S^c)=\log Z(t)-\KL(P\|Q_{S,t}).
+\end{equation}
+In particular the maximum of $J$ on laws supported on a window is $\log a$ when optimizing also over the window; equality requires $P=\nu_S$ for a maximizing $S$. We use Pinsker's inequality $\KL(P\|Q)\ge2\TV(P,Q)^2$, which follows by grouping the set $\{P>Q\}$ and its complement by convexity and using the second derivative $1/[x(1-x)]\ge4$ in the binary case.
+
+For a coupling of $k$ laws define its score to be
+\[
+                 H_t=\frac1k\left(\sum_i J(P_i)-t\E L\right).
+\]
+On regular inputs Lemma~\ref{witness} and \eqref{gibbs} make the score exactly $\log Z(t)$ minus the mean relative entropy to $Q_{S,t}$.
+
+\begin{lemma}\label{single}
+One can fix $\eta>0$ as in Lemma~\ref{witness}, $\gamma>0$ and $T>0$ so that whenever just one law is irregular for $S$, independent letters give $H_t\le\log Z(t)-\gamma$ for every $t\ge T$.
+\end{lemma}
+
+\begin{proof}
+Denote the exceptional law by $P_*$. First consider the case that $P_*(x)\le m/2$ at some $x\in S$. By compactness, there are $s_0,\gamma_0>0$ independent of $\eta$ such that if also $P_*(S^c)\le s_0$, then $J(P_*)\le\log a-\gamma_0$. Otherwise a limiting law supported on $S$ would maximize $J$ there without equaling $\nu_S$. There are finitely many $S$. Now choose $\eta<m/2$ small enough for Lemma~\ref{witness} and for every regular law to satisfy $J(P)\le\log a+\gamma_0/(2k)$. This gives a score deficit of at least $\gamma_0/(2k)$ in the stated subcase. If $P_*(S^c)>s_0$, the regular rows supply the prescribed witness with conditional probability at least $(m/2)^{k-1}$ given any outside letter. Thus $\E L\ge s_0(m/2)^{k-1}$, and $J\le0$ suffices for large $t$.
+
+In the remaining case every row has mass at least $m/2$ on each letter of $S$. Witnesses give $\E L\ge(m/2)^{k-1}P_i(S^c)$ for each $i$. Averaging these inequalities and applying \eqref{gibbs} with $v=t(m/2)^{k-1}/k$ gives
+\[
+                 H_t\le\log Z(v)-k^{-1}\KL(P_*\|Q_{S,v}).
+\]
+As $t\to\infty$, $Q_{S,v}\to\nu_S$ uniformly over $S$. The divergence is at least $\eta^2/2$ for all large $t$ by Pinsker, whereas $\log Z(v)-\log Z(t)\to0$. This gives the required common constants.
+\end{proof}
+
+\subsection*{The sequential construction}
+
+Assume $M=\mu^n(\A)>0$ and put $\pi=\mu^n(\cdot\mid\A)$. We construct $k$ rows with law $\pi$, not in general independent. Given all past columns, the next-letter marginal $P_{ij}$ for row $i$ will always be its law under $\pi$ conditional on that row's own prefix. This guarantees the row laws by induction. Write $P_j$ for the unconditional law in column $j$ under $\pi$.
+
+\begin{lemma}\label{aggregate}
+There are $c>0$ and $T>0$, a deterministic order of coordinates, maximizing windows $S_j$ fixed before sampling, and a coupling with a rule for marking each step before its letters are drawn, with the following properties. Let $N$ count marked steps, let $d$ be the number of misses against $S$ of a uniformly and independently selected row, and suppose \eqref{test} holds. For every $t\ge T$,
+\begin{align}
+ G:=n\log Z(t)+tnD-\log M
+ &\ge c\E N+\frac1k\sum_i \E\sum_{j\ {\rm unmarked}}
+                      \KL(P_{ij}\|Q_{S_j,t}),\label{aggregatebound}\\
+                           \E d&\le nD+\E N.\label{mean}
+\end{align}
+The constants depend only on $\W,k,\mu$.
+\end{lemma}
+
+\begin{proof}
+Fix $\eta,\gamma$ by Lemma~\ref{single}. We choose a small threshold $\delta_0>0$ depending on $\gamma,k,a$, then $\varepsilon\in(0,\eta/2)$, and finally enlarge $T$. Call a column near if $\TV(P_j,\nu_{S_j})<\varepsilon$ for some maximizing window $S_j$; fix one such choice. Use arbitrary maximizing windows for all other columns, called far. Process all far columns first, in a fixed order, followed by the near columns in a fixed order. Relabel columns accordingly.
+
+For each step let $H_{t,j}$ denote the score conditional on the full past. We show that
+\begin{equation}\label{step}
+ \log Z(t)-\E H_{t,j}\ge c\Pr(j\text{ marked})
+       +\frac1k\sum_i\E\left[\ind\{j\text{ unmarked}\}\KL(P_{ij}\|Q_{S_j,t})\right].
+\end{equation}
+Every transition will satisfy the conditional pair inequality of Lemma~\ref{pair}.
+
+\emph{Far columns.} Mark all these steps and use independent draws given the past. Since they come first, the row prefixes throughout this segment are independent. In particular the unconditional expected violation is $f(P_j)$, where $f(P)$ is the violation probability for $k$ independent draws from $P$. The continuous function $f$ vanishes precisely on laws supported on a window: otherwise an obstruction can be sampled in at most $k$ positions. Concavity gives
+\[
+                     \E H_{t,j}\le J(P_j)-t f(P_j)/k .
+\]
+On the compact set outside the open $\varepsilon$-neighborhoods of all maximizers, this last expression is uniformly below $\log a$ for large $t$. Indeed a sequence approaching or exceeding $\log a$ with $t\to\infty$ would have a limit point with $f=0$ and $J\ge\log a$, a contradiction.
+
+\emph{Near columns.} Let $\delta$ be the probability under a single $\pi$-prefix that its conditional law at this step is irregular for $S_j$. This number is deterministic, the same for every row. If $\delta>\delta_0$, mark the step and use independent draws. For each row,
+\[
+ \E J(P_{ij})=J(P_j)-\E\KL(P_{ij}\|P_j)
+ \le J(P_j)-2\delta_0(\eta-\varepsilon)^2.
+\]
+Choose $\varepsilon$ so small that $J(P_j)\le\log a+\delta_0\eta^2/4$ on near columns. This proves \eqref{step} with a positive margin without using the violation term.
+
+For $\delta\le\delta_0$, let $B$ count irregular rows at this step. If $B=0$ leave the step unmarked and use Lemma~\ref{witness}. This gives exactly the divergence term of \eqref{step} on these histories. Otherwise mark the step and draw independently. For $B=1$ the deficit is at least $\gamma$; for $B\ge2$ it is at least $\log a$ since $H_{t,j}\le0$. By Lemma~\ref{pair} on the prefixes,
+\[
+ \Pr(B\ge2)\le\tbinom k2\delta^{3/2},\qquad
+ \Pr(B=1)\ge k\delta-k(k-1)\delta^{3/2}.
+\]
+The second inequality uses $B\le B(B-1)$ for $B\ge2$. The total contribution from marked histories is therefore at least $\gamma k\delta/2$ for $\delta_0$ sufficiently small, hence at least $(\gamma/2)\Pr(B\ge1)$. This choice precedes that of $\varepsilon$. Taking a common positive $c$ proves \eqref{step} in all cases.
+
+Finally, the chain rule gives $\sum_j\E J(P_{ij})=-\KL(\pi\|\mu^n)=\log M$. Sum \eqref{step} and use \eqref{test} to obtain \eqref{aggregatebound}. On unmarked steps the number of misses over all rows equals the violation indicator. Their contribution to the selected row's expected misses is thus at most $nD$; marked steps add at most $\E N$.
+\end{proof}
+
+\section{The square-root factor and the shell}\label{pref}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First allow repetitions. At $D=0$, each coordinate projection of $\A$ is a window, since an obstruction in a projection could be witnessed by at most $k$ words. Hence $M\le a^n$. For the shell estimate use each maximizing projection as its own window, and choose arbitrary maximizing windows elsewhere. If $b<a$ is the largest mass of a nonmaximizing window and $u$ projections are nonmaximizing, $M\le a^{n-u}b^u$. Thus $d\le u\le\log(a^n/M)/\log(a/b)$ for $M>0$ and $b>0$. If $b=0$, all projections have mass $a$.
+
+Assume $M>0$ and $D>0$. Choose $D_0$ so small that throughout $(0,D_0]$ we have
+\[
+           t=\log\frac{(1-a)(1-D)}{aD}\ge T>0 .
+\]
+Then $Q_{S_j,t}(S_j^c)=D$, $\log Z(t)+tD=-I_a(D)$, and
+\[
+             H:=\log\frac{F_n(D)}{M}=G-\tfrac12\log(1+nD).
+\]
+We must bound $H$ from below by a constant and control the mean deviation when $H$ is small.
+
+\emph{Changing one row.} Let $U$ be the law in Lemma~\ref{aggregate} including the selected index $I$, which we may draw first. Define a reference law $V$ retaining this initial distribution and all marked transitions. On an unmarked step, draw the letter in row $I$ from $Q_{S_j,t}$ instead of $P_{Ij}$, then the remaining letters from their conditional law under $U$ given this letter, the index and the past. For letters impossible under $U$ use arbitrary remaining letters. Mark all subsequent steps after an impossible prefix and use any common extension of the marked transitions there. Then $U$ is absolutely continuous with respect to $V$. By cancellation of the other conditional probabilities in the chain rule,
+\begin{equation}\label{path}
+              G\ge c\E_U N+\KL(U\|V).
+\end{equation}
+Indeed, the divergence is precisely the sum in \eqref{aggregatebound} with its factor $1/k$, because $I$ is independent of the array under $U$.
+
+Under $V$, generate independent Bernoulli variables of parameter $D$, one at every step. Since marking precedes the draw, we can use each fresh variable to decide whether row $I$ misses on an unmarked step, ignoring it on a marked step. Their sum $Y$ has law $\Bin(n,D)$ and $|d-Y|\le N$. We use
+\[
+                       \sup_j\Pr(Y=j)\le C_1(1+nD)^{-1/2}.
+\]
+For example, Fourier inversion bounds this supremum by the mean over $[-\pi,\pi]$ of
+$(1-4D(1-D)\sin^2(s/2))^{n/2}$, bounded as claimed by $\sin(|s|/2)\ge |s|/\pi$ and $D\le D_0<1$. Summing a geometric series gives, for fixed $\lambda>0$,
+\[
+ \E_V e^{-\lambda(N+|d-nD|)}
+ \le \E e^{-\lambda|Y-nD|}\le C_\lambda(1+nD)^{-1/2}.
+\]
+Using $\KL(U\|V)\ge\E_U f-\log\E_V e^f$ (nonnegativity of divergence to the tilted law) with $f=-\lambda(N+|d-nD|)$ in \eqref{path}, we obtain
+\begin{equation}\label{cost}
+ H\ge(c-\lambda)\E_U N-\lambda\E_U|d-nD|-\log C_\lambda .
+\end{equation}
+
+\emph{Returning to the conditioned measure.} The windows were fixed before sampling. The selected word under $U$ has law $\pi$, so dropping membership in $\A$ in the numerator and tilting $\mu^n$ to $\prod_j Q_{S_j,t}$ gives
+\[
+ \Pr_U(d=j)\le\frac{Z(t)^n e^{tj}}{M}\Pr(Y=j)
+                 \le C_1\exp(H+t(j-nD)).
+\]
+For $s>0$ it follows by summation that $\Pr_U(nD-d\ge s)\le\min(1,C_2 e^{H-Ts})$. Integrating and using \eqref{mean} yields, with $H_+=\max(H,0)$,
+\[
+ \E_U|d-nD|=\E_U d-nD+2\E_U(nD-d)_+
+             \le \E_U N+C_3(1+H_+).
+\]
+Choose $\lambda=c/4$ in \eqref{cost}. We get $H\ge(c/2)\E_U N-C_4(1+H_+)$. For $H<0$ this gives $H\ge-C_4$, and in either case $\E_U N\le C_5(1+H_+)$. These are the desired two estimates.
+
+\emph{Distinct words.} Before restricting to the support of $\mu$, if $|\A|\ge k$, extend the distinct members of a repeated tuple to $k$ distinct words of $\A$. Every violating column remains a violation, proving \eqref{test} with repetitions. If $|\A|<k$, then $M\le(k-1)a^n$. Since
+\[
+          F_n(D)/a^n=(Z(t)/a)^n e^{tnD}/\sqrt{1+nD}
+                     \ge e^{TnD}/\sqrt{1+nD},
+\]
+with the limiting interpretation at zero, \eqref{mainbound} follows.
+\end{proof}
+
+The size proviso in the distinct version of \eqref{shell} is necessary. For $k=3$ take two equiprobable letters, singleton maximal windows, $D=0$ and the two constant words. The test is vacuous, yet the mean number of misses against every maximizing sequence is $n/2$.
+
+\section{Fractional covers}
+
+\begin{definition}
+For a family of sets covering a finite ground set, its \emph{fractional covering number} is the minimum total nonnegative weight on the sets such that the weight covering each point is at least one.
+\end{definition}
+
+Write $\tau$ for this number for $\W$ on $X$. On $X^n$ let $b_n(D)$ be the fractional covering number using only $B(S,nD)$, and let $p_n^*(D)$ and $p_n(D)$ be the fractional and ordinary covering numbers using all families passing a chosen test. Since passing is hereditary, $p_n(D)$ is also the minimum number of parts of a partition. If $\tau=1$ the whole alphabet fits in a window and all these numbers are one.
+
+\begin{theorem}\label{cover}
+For $\tau>1$, put $a_*=1/\tau$. At every $0\le D\le1$,
+\begin{equation}\label{exact}
+ b_n(D)=\frac{1}{\Pr\{\Bin(n,1-a_*)\le\lfloor nD\rfloor\}},
+ \qquad
+ p_n^*(D)\le b_n(D),\quad p_n(D)\le\lceil(1+n\log|X|)b_n(D)\rceil .
+\end{equation}
+For each of the three tests, with or without repetitions, there is $D_*>0$ such that
+\[
+ p_n^*(D)\asymp b_n(D)\asymp\sqrt{1+nD}\exp(n I_{a_*}(D))
+\]
+uniformly for $0\le D\le D_*$ with integral $nD$, and for each fixed $0<D\le D_*$ with constants allowed to depend on $D$. For the ordinary test $p_n^*(D)\asymp b_n(D)$ uniformly on this interval. At zero with repetitions $p_n^*(0)=\tau^n$.
+\end{theorem}
+
+\begin{proof}
+Normalize a minimum fractional cover to a probability on windows. Each point is covered with probability at least $a_*$. Thus independent windows cover a given word within $\lfloor nD\rfloor$ misses with probability at least the tail in \eqref{exact}, by coupling independent indicators with common uniform random numbers. Scaling the distribution of balls by the reciprocal tail gives a fractional cover. Conversely, by finite linear programming duality there are nonnegative weights on $X$ of sum $\tau$ giving each window weight at most one. After normalization this is a probability $\mu$ with maximum window mass $a_*$, since otherwise the weights could be increased proportionately. Under $\mu^n$ each ball has mass at most the tail, by the reverse comparison. Summing its mass against any fractional cover proves equality.
+
+Using the same random construction, after $s$ independent balls the expected number of uncovered words is at most $|X|^n e^{-s/b_n(D)}$. This proves the integral bound, a standard logarithmic rounding estimate (compare~\cite{NP}). Theorem~\ref{main} and Corollary~\ref{sharp} for this dual $\mu$ bound the mass of each admissible part, proving the comparisons by summation. At zero with repetitions each part lies in a product of windows, which gives exact equality.
+\end{proof}
+
+In particular the logarithm of the ordinary partition number is $n I_{a_*}(D)+O(\log(n+1))$ for each fixed sufficiently small $D$. The argument does not give a matching square-root factor for integral covers.
+
+\newpage
+\section{Geometric instances}\label{geo}
+
+\subsection*{Translates}
+
+Let $X\subset\mathbb R^h$ be finite and let $K$ be a nonempty compact convex set. A subset $S$ fits in a translate of $K$ precisely when
+\[
+                        \bigcap_{x\in S}(x-K)\ne\varnothing .
+\]
+The possible translation vectors form the displayed intersection. By Helly's theorem~\cite{Helly}, obstructions have size at most $h+1$. Indeed, in a minimal empty intersection choose for each member a point in all the others. If there are more than $h+1$ points, an affine dependence gives, by separating positive and negative coefficients and normalizing, two disjoint index sets whose convex hulls meet. Their common point belongs to every member, a contradiction. Thus all our bounds apply with $k\ge h+1$, or with smaller $k$ whenever the actual obstructions allow it. This use of Helly's theorem is confined to one coordinate; it makes no assertion about a common translate for all words at positive error.
+
+\subsection*{Odd polygons}
+
+Take the $2m+1$ vertices of a regular polygon on the unit circle, $m\ge2$, and closed disks of radius
+\[
+                        \cos\frac{\pi}{4m+2}\le R_0<1 .
+\]
+Any disk meeting the circle cuts out a subset of an open semicircle: if $z$ is its center, a covered point $x$ satisfies $2x\cdot z\ge1+|z|^2-R_0^2>0$. Thus the covered vertices lie in a block of $m+1$ successive vertices. Conversely the disk on the extreme chord of such a block as diameter has radius $\sin(m\pi/(2m+1))=\cos(\pi/(4m+2))$ and contains the intervening arc by the inscribed angle theorem. Hence these blocks are precisely the maximal windows.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.93\linewidth]{figure-1.pdf}
+\caption{Two triples on the same pentagon. Left: the disk with center $M$ and diameter $AC$ covers $A,B,C$. Right: the center $O$ is inside $ACD$, so no disk of radius less than one covers that triple. Nevertheless every pair fits.}\label{fig}
+\end{figure}
+
+Every pair lies in a block, but a triple with successive cyclic gaps $m,m,1$ does not, as no gap exceeds half the cycle. Thus the violation test is genuinely ternary and distinguishes triples of the same cardinality (Figure~\ref{fig}). By uniform measure and rotations, $a_*=(m+1)/(2m+1)$: the uniform law gives this maximum mass and the uniform random block gives this coverage probability.
+
+For the pentagon, at fixed sufficiently small $D>0$, any of the three tests with $k=3$ gives maximum size of order
+\[
+            \sum_{j=0}^{\lfloor nD\rfloor}\binom nj 3^{n-j}2^j
+          \asymp \frac{\exp(n[h(D)+(1-D)\log 3+D\log 2])}{\sqrt n},
+\]
+where $h(D)=-D\log D-(1-D)\log(1-D)$. The notation $\asymp$ allows constants depending on the fixed parameters.
+
+\subsection*{Lists and unequal families}
+
+On $q$ letters take all windows of size at most $\ell$, $1\le\ell<q$, and any $k>\ell$. The obstruction size is exactly $\ell+1$. At fixed sufficiently small $D>0$, the uniform version of Corollary~\ref{sharp} gives maximum cardinality of order
+\[
+              n^{-1/2}\exp\big(n[h(D)+(1-D)\log\ell+D\log(q-\ell)]\big)
+\]
+for each test. In particular this holds when $\ell<k<q$, where allowing different families can change even the exponent.
+
+For a geometric example take the ten vertices of a regular simplex of edge length one and balls of radius in $[1/2,1/\sqrt3)$. Every pair fits and no triple fits: the mean squared distance from a point to the three vertices equals $1/3$ plus its squared distance to their centroid. These are precisely the windows for $\ell=2$. With $k=3$, the cross example of~\cite{List} takes the first two families to consist of the same single word and the third to be unrestricted. The geometric mean $10^{n/3}$ is optimal at zero error. Indeed, in a coordinate the three nonempty projections cannot have distinct representatives. Order the three projection sizes as $u\le v\le w$. If $v=1$ the product is at most ten. Otherwise $w\le2$: for $w\ge3$ one could choose a new letter from each projection successively in this order. Thus in this case the product is at most eight. Multiply over coordinates. In contrast the identical-family maximum at zero is $2^n$. Since $h(D)+(1-D)\log 2+D\log 8$ tends to $\log 2<(\log 10)/3$, the strict gap persists for small positive $D$ even without changing the cross construction.
+
+The argument leaves open how far the small-error interval extends for general windows and when one can determine the optimal multiplicative constant. For instance, on the pentagon, is a single fixed-window ball exactly optimal for the ordinary test on triples whenever the integral radius is sufficiently small compared with the word length?
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\newpage
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{AC} R. Ahlswede and N. Cai, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/127.pdf}{Models of multi-user write-efficient memories and general diametric theorems}, Inform. and Comput. \textbf{135} (1997), 37--67.
+\bibitem{AK} R. Ahlswede and L. H. Khachatrian, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/132.pdf}{The diametric theorem in Hamming spaces---optimal anticodes}, Adv. Appl. Math. \textbf{20} (1998), 429--449.
+\bibitem{BZ} C. Bachoc and G. Z\'emor, \href{https://arxiv.org/abs/1002.3024}{Bounds for binary codes relative to pseudo-distances of $k$ points}, Adv. Math. Commun. \textbf{4} (2010), 547--565.
+\bibitem{BG} S. Beigi and A. Gohari, Monotone measures for non-local correlations, \href{https://arxiv.org/abs/1409.3665}{arXiv:1409.3665}.
+\bibitem{GS} V. Grolmusz and B. Sudakov, \href{https://doi.org/10.1006/jcta.2002.3264}{On $k$-wise set-intersections and $k$-wise Hamming-distances}, J. Combin. Theory Ser. A \textbf{99} (2002), 180--190.
+\bibitem{Helly} E. Helly, \href{https://gdz.sub.uni-goettingen.de/de/id/PPN37721857X_0032}{\"Uber Mengen konvexer K\"orper mit gemeinschaftlichen Punkten}, Jahresber. Dtsch. Math.-Ver. \textbf{32} (1923), 175--176.
+\bibitem{K} D. J. Kleitman, \href{https://doi.org/10.1016/S0021-9800(66)80027-3}{On a combinatorial conjecture of Erd\H{o}s}, J. Combin. Theory \textbf{1} (1966), 209--214.
+\bibitem{LV} M. Langberg and D. Vilenchik, Edge distribution in generalized graph products, \href{https://arxiv.org/abs/1211.1467}{arXiv:1211.1467}.
+\bibitem{NP} M. Nasz\'odi and A. Polyanskii, Approximating set multi-covers, \href{https://arxiv.org/abs/1608.01292}{arXiv:1608.01292}.
+\bibitem{RYZ} N. Resch, C. Yuan and Y. Zhang, Zero-rate thresholds and new capacity bounds for list-decoding and list-recovery, \href{https://arxiv.org/abs/2210.07754}{arXiv:2210.07754}.
+\bibitem{RX} E. Ricard and Q. Xu, \href{https://arxiv.org/abs/1405.0431}{A noncommutative martingale convexity inequality}, Ann. Probab. \textbf{44} (2016), 867--882.
+\bibitem{Two} A. Tolmachev, Diameter partitions of products of two-distance spaces, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, v4, 1 January 2027.
+\bibitem{IP} A. Tolmachev, Diameter partitions for multipoint Hamming radii, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 1 January 2027.
+\bibitem{List} A. Tolmachev, Cross-diameter bounds for Hamming list radii, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 1 January 2027.
+\end{thebibliography}
+\end{document}
