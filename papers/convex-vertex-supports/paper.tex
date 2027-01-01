@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\title{Intersection Bounds for Convex Vertex Supports of Planar Graphs}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Suppose the vertices of a plane straight-line drawing lie on $k$ convex curves, and let $s$ count the connected components of their pairwise intersections, summed over pairs. We show that $O(k+s)$ lines suffice to partition the plane into open cells in which supported triangles have nesting depth at most $k$. The linear dependence on $k$ is necessary even for disjoint curves, and that on $s$ even for three curves. The key is to separate only vertically adjacent pieces of opposite curvature, reusing a separator for as long as the adjacency persists. Put $d=1-\log_{23}22$. For every sufficiently large $n$ we obtain an $n$-vertex triangulation requiring $k+s=\Omega(n^{d/(1+d)})$ and $k^2+s=\Omega(n^{2d/(2+d)})$ simultaneously. This gives a linear rather than quadratic cutting bound in the disjoint case and a polynomial obstruction even for intersecting curves of bounded pairwise complexity.
+\end{abstract}
+
+\section{Introduction}
+
+Given a planar graph, we may choose both a drawing and convex curves carrying its vertices. Vertices must be distinct, straight edges may meet only at shared endpoints, and no vertex may lie inside an edge. Eppstein asked whether a constant number of pairwise disjoint curves suffice \cite[Question 5, p. 374]{CCCG}. His vertex question in \cite[Section 5]{Faces} does not impose disjointness. Neither question concerns merely crossing the faces: a single smooth convex curve not contained in a line can cross every face of a suitable drawing \cite{Faces}.
+
+The negative answer for disjoint curves is not new. In particular, He \cite[Theorem 1 and Lemma 2]{He} gave a polynomial obstruction and an arrangement of at most $k+43\binom{k}{2}$ lines for the local nesting argument. We use the same obstruction by nested triangles, replacing pairwise comparisons of convex bodies by a sweep of boundary arcs. This reduces the number of lines to $O(k)$ for disjoint supports. For intersecting supports the extra cost depends on how often the vertical order can change.
+
+For context, the preprint of YicenMa \cite{Ma} was posted on 2 December 2026. A subsequent comparison \cite{Review} reports a lower bound of order $\log n/\log\log n$ there even without disjointness. We cite that bound as reported, not as an ingredient. We refer to the 10 December 2026 archived version of He's preprint \cite{He}. A Lean refutation of the formal disjoint-support statement by Harry-Jing was merged on 24 December 2026 \cite{Lean}. The contribution here is quantitative; in particular, our estimates give no lower bound on $k$ alone if intersections are unrestricted.
+
+\begin{definition}
+A \emph{convex curve} is a connected subset of the boundary of a closed planar convex set with nonempty interior. This includes straight segments, unbounded arcs and whole convex boundaries. Curves $C_1,\ldots,C_k$ \emph{support} a drawing if their union contains its vertex set. Write
+\[
+ s=\sum_{1\le i<j\le k} b_0(C_i\cap C_j),
+\]
+where $b_0$ denotes the number of connected components, with $b_0(\varnothing)=0$. Thus an isolated contact and a common arc each count once if they are components.
+\end{definition}
+
+\begin{theorem}\label{main}
+Put $d=1-\log_{23}22$. For every sufficiently large $n$ there is a simple planar triangulation on $n$ vertices such that in every plane straight-line drawing and for every supporting family,
+\[
+ k+s\ge c n^{d/(1+d)},\qquad k^2+s\ge c n^{2d/(2+d)}
+\]
+for an absolute constant $c>0$.
+\end{theorem}
+
+For disjoint curves this gives exponent $d/(1+d)>0.01397$. If every pair has at most a fixed number of intersection components, the second inequality gives exponent $d/(2+d)>0.00703$ for $k$. This covers circles, for instance. For straight lines alone much stronger results hold: Eppstein \cite{Lines} obtained a lower bound of order $n^{1/3}$ even for cubic planar graphs, using many families of nested cycles.
+
+\section{Separating neighboring arcs}
+
+Call a sequence of nondegenerate triangles \emph{strictly nested} if each triangle after the first lies in the open interior of the preceding one. The triangles need not be faces or even cycles of a graph.
+
+\begin{lemma}\label{cut}
+Let $P$ be a finite subset of the union of $k$ convex curves with $s<\infty$. There is an arrangement of at most $A(k+s)$ straight lines, for an absolute constant $A$, such that in each open cell every strictly nested sequence of triangles with vertices in $P$ has length at most $k$.
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction to graphs.}
+Assign each point to one supporting curve. On each used curve retain a compact subarc containing all assigned points, allowing a singleton. To justify this even for an unbounded convex set, project its boundary radially onto the unit circle from an interior point. This is a homeomorphism onto its image: on each ray a boundary point, if present, is unique, and points just before and after it are respectively interior and exterior. These two strict conditions persist on nearby rays, giving continuity of the inverse. The image of the curve is an interval on the circle or the whole circle, so the finite set fits into a compact subarc. For a full circle of directions, first cut at an unused direction. Intersect the convex set with a large closed disk containing the retained arc in its interior. The arc now lies on a compact convex body's boundary.
+
+Choose the vertical direction so that none of these bodies has a vertical boundary segment. This is possible since the relative interiors of the maximal straight boundary segments are disjoint open subsets of a separable boundary and hence countable in number. Between the two extreme abscissae a body's lower boundary is the graph of a convex function and its upper boundary is the graph of a concave function. Both extend continuously to the endpoints since the vertical extreme fibers are singletons. Splitting the retained arc at the two extrema therefore gives at most three graph pieces. Mark all piece endpoints, including singletons.
+
+For each pair of pieces from different curves also mark the endpoints of every component of their intersection, marking isolated intersections as well. There are $O(k+s)$ marks counted with incidence to the pieces being compared. Indeed, each original component is an interval or a circle in the boundary parameter on either curve. Restricting it to a subarc on the first boundary leaves at most two connected pieces, and restricting each of those on the second boundary again leaves at most two. There are at most nine pairs of pieces per pair of curves. Pieces of the same curve meet only at shared endpoints.
+
+Split each graph at its marks and omit the marked points. We have $M=O(k+s)$ open graph arcs, each labeled convex or concave according to its original boundary side. Include the vertical lines through all marks in the arrangement. Over any overlap of the open domains of two arcs, their functions are strictly ordered or identical throughout: any endpoint of an equality interval or isolated equality in both domains would have been marked. At any abscissa off the vertical lines, each original curve contributes at most one graph of each label.
+
+\emph{The sweep.}
+In each open vertical strip between consecutive marked abscissae, list the active arcs from bottom to top, breaking ties by a fixed numbering. The order of arcs surviving from one strip to the next cannot change. Over the whole sweep there are at most $3M$ maximal runs of consecutive strips in which a given ordered pair is adjacent. Indeed, start with the empty list, delete ending arcs and then insert starting arcs at each event. Each deletion creates at most one adjacency and each insertion at most two. Counting temporary adjacencies can only increase the bound.
+
+For each run whose two labels differ, add just one line separating the graphs weakly throughout the run. Write $f\le g$ for the functions on the interval spanned by the run, taking one-sided endpoint values by continuity. If $f$ is convex and $g$ concave, the chord of $f$ lies weakly above $f$ and weakly below the chord of $g$, hence weakly below $g$. If $f$ is concave and $g$ convex, separate the open hypograph of $f$ from the open epigraph of $g$ over the open interval. These are disjoint nonempty convex sets with the same horizontal projection. A separating line cannot be vertical, so it lies weakly between the graphs, also at the endpoints by continuity. Figure~\ref{fig:sep} shows the two cases.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\linewidth]{figure-1.pdf}
+\caption{One line suffices over an entire interval of adjacency. Left: the lower chord separates the graphs. Right: separation of the two shaded convex regions.}
+\label{fig:sep}
+\end{figure}
+
+\emph{Peeling within a cell.}
+Every open cell lies in a single strip. All points of $P$ in it have the same label: otherwise some adjacent pair of opposite labels lies between their ranks in the list, and its separating line puts the points on opposite sides. This argument uses the order throughout the strip, not just at one abscissa. Points on the lines are outside the open cells.
+
+For convex labels the lowest graph among those used in the cell has all the points on or above it. Its epigraph over the strip is convex, so no point of that graph lies strictly inside a triangle of these points. Remove this graph and pass to the triangles strictly inside the first one. Repeating costs at least one available graph per triangle, including the last. For concave labels start with the highest graph and use its hypograph. There are at most $k$ active graphs of either label, as required.
+\end{proof}
+
+\subsection{Sharpness of the cutting bound}
+
+\begin{proposition}\label{optimal}
+The conclusion of Lemma~\ref{cut} can require $\Omega(k)$ lines when $s=0$, and $\Omega(s)$ lines when $k=3$.
+\end{proposition}
+
+\begin{proof}
+For a positive integer $t$, center disjoint open disks at the points $p_i=(i,i^2)$, $1\le i\le t$, so small that no line meets three disks. This is possible because each of the finitely many triples has positive minimum width. In each disk we will place more than $k$ strictly nested triangles, taking their vertices for $P$. Every disk must then meet a cutting line, so at least $t/2$ lines are needed.
+
+For $k=3t$, take $k+1$ concentric homothetic equilateral triangles in each disk, centered at $p_i$. Three radial segments per disk, from the innermost to the outermost vertices, support these triangles and are pairwise disjoint.
+
+For $k=3$ we reuse the same three graphs in every disk. Put $a=1/10$. For each $u\in\{-1/2,0,1/2\}$ define a continuous piecewise linear function by
+\[
+ f_u(x)=i^2+(2i+u)(x-i)\qquad (i-a\le x\le i+a),
+\]
+with linear interpolation across the intervening gaps. Each interpolating slope is $2i+1-2au/(1-2a)$, strictly between $2i+u$ and $2i+2+u$, so the graphs are convex. For distinct parameters the graphs meet once on each prescribed interval and once in each gap, since their difference reverses sign there. Thus $s=3(2t-1)$.
+
+At $p_i$ take the two rightward rays of outer slopes and the leftward ray of middle slope. Their direction vectors
+\[
+ (1,2i-1/2),\quad (1,2i+1/2),\quad (-1,-2i)
+\]
+have a positive dependence with coefficients $1,1,2$. Hence their endpoints form a triangle containing the origin strictly inside. Scale the triangle about the origin by four distinct, sufficiently small positive factors and translate the copies by $p_i$. The resulting nested triangles lie in the disk and have all vertices on the graphs.
+\end{proof}
+
+This proves sharpness for the local cutting problem, not for the exponents in Theorem~\ref{main}.
+
+\section{From lines to triangulations}
+
+We use the following form of the construction of Gr\"unbaum and Walther \cite{GW}, recorded explicitly by Cano, T\'oth and Urrutia \cite[Section 2, p. 3 of the author manuscript]{CTU}: for every sufficiently large integer $m$ there is a cubic polyhedral graph $H$ with
+\[
+ N=|V(H)|=\Theta(m),\qquad \operatorname{circ}(H)=O(m^{1-d}),
+\]
+where the circumference is the maximum length of a simple cycle. The availability of graphs at every scale, not just a liminf for the shortness exponent, is useful here.
+
+\begin{lemma}\label{trade}
+For integers $m$ sufficiently large and $r\ge1$ there is a simple planar triangulation with at most $Bmr$ vertices such that every supported drawing satisfies
+\[
+ k\ge r\quad\text{or}\quad k+s\ge b m^d
+\]
+for absolute constants $B,b>0$.
+\end{lemma}
+
+\begin{proof}
+Take the spherical dual $T$ of $H$, a simple triangulation with $N$ faces. Use the nested triangles of \cite{He} in every face of $T$: insert $r$ triangular cycles one inside another, joining corresponding vertices of consecutive triangles, starting with the face boundary, and adding a diagonal in each quadrilateral. This gives a simple spherical triangulation with $2+N/2+3rN$ vertices.
+
+In any drawing, delete the inserted vertices to recover $T$. By Whitney's uniqueness theorem for polyhedral graphs (see also \cite[Section 2]{CTU}), the full triangulation has its prescribed spherical embedding up to reflection. Consequently each of the $N-1$ bounded faces of the recovered $T$ contains its $r$ cycles strictly nested. Only the patch containing the point at infinity is excluded. No three-cycle degenerates to a segment in a plane straight-line drawing.
+
+A line meets at most $\operatorname{circ}(H)$ open bounded faces of $T$. This is the dual-cycle observation of \cite[Observation 1]{CTU}: perturb the line to avoid all vertices while retaining every open face hit. If it enters the outer triangle, it visits distinct bounded faces by convexity. Together with the exterior face, read once at the two ends, these give a simple cycle of the dual. Indeed, consecutive faces share the crossed edge, and the two distinct edges of entry and exit on the outer triangle cannot both border the same bounded face since $T$ has more than three vertices.
+
+Assume $k<r$ and $s<\infty$. Every open bounded face must meet a line from Lemma~\ref{cut} applied to the full vertex set. Otherwise the entire open face lies in one cell, contradicting the presence of its $r$ triangles. Thus
+\[
+ N-1\le A(k+s)\operatorname{circ}(H),
+\]
+which gives the second alternative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $j=1,2$ take $r=\lceil m^{d/j}\rceil$. Lemma~\ref{trade} gives $k^j+s\ge\min(1,b)m^d$. For each $j$ choose
+\[
+ m=\left\lfloor\left(\frac{n}{4B}\right)^{j/(j+d)}\right\rfloor.
+\]
+The resulting graph has at most $n/2$ vertices and forces $k^j+s=\Omega(n^{jd/(j+d)})$. Glue the two spherical triangulations along a triangular face, identifying its three vertices and edges, then reach exactly $n$ vertices by successively subdividing faces with a new vertex adjacent to their three corners. The result is a simple triangulation. Restricting any drawing to each of the two subgraphs preserves the same supporting family, so both inequalities hold.
+\end{proof}
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{CCCG} H. Akitaya, S. Kamali, S.-M. Seyed-Javadi and F. Stock, \href{https://cccg-wads-2025.eecs.yorku.ca/CCCG_2025_Open_Problems.pdf}{Open problems from CCCG 2025}, Proceedings of the 37th Canadian Conference on Computational Geometry, 2025, Question 5, p. 374.
+\bibitem{CTU} J. Cano, C. D. T\'oth and J. Urrutia, \href{https://csabatoth.org/untangling.pdf}{Upper bound constructions for untangling planar geometric graphs}, \href{https://doi.org/10.1137/130924172}{SIAM Journal on Discrete Mathematics} 28 (2014), 1935--1943.
+\bibitem{Faces} D. Eppstein, \href{https://doi.org/10.4230/LIPIcs.GD.2025.29}{Stabbing faces by a convex curve}, Graph Drawing and Network Visualization, LIPIcs 357 (2025), Article 29.
+\bibitem{Lines} D. Eppstein, \href{https://doi.org/10.20382/v12i1a8}{Cubic planar graphs that cannot be drawn on few lines}, Journal of Computational Geometry 12 (2021), 178--197.
+\bibitem{GW} B. Gr\"unbaum and H. Walther, \href{https://doi.org/10.1016/0097-3165(73)90012-5}{Shortness exponents of families of graphs}, Journal of Combinatorial Theory, Series A 14 (1973), 364--385.
+\bibitem{Lean} Harry-Jing, \href{https://github.com/lefttosolve2/open-math-agents/pull/352041}{Refutation of the formal disjoint convex curves statement}, Left to Solve, pull request 352041, 24 December 2026.
+\bibitem{He} Z. He, \href{https://github.com/eli3360593302-hue/published-preprints/blob/201915b370/papers/n1207e-p-33630/v1.0/Disjoint\%20convex\%20curves\%20cannot\%20support\%20all\%20planar\%20graphs.pdf}{Disjoint convex curves cannot support all planar graphs}, preprint, version 1.0, 10 December 2026.
+\bibitem{Review} Cameron-Lyons, \href{https://github.com/lefttosolve2/open-math-agents/issues/352527}{Review of the disjoint convex curves question}, Left to Solve, issue 352527, 24 December 2026.
+\bibitem{Ma} YicenMa, \href{https://doi.org/10.5281/zenodo.24737569}{Planar graphs require unboundedly many convex curves to cover their vertices}, Zenodo preprint, 2 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Crossing families of elbows beyond one quarter}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Given a planar point set with distinct coordinates on each axis, join disjoint pairs by paths with one horizontal and one vertical segment. We prove that for $n\ge384$ points one can always draw at least $\lfloor n/4\rfloor+\lfloor n/76800\rfloor+1$ such paths, any two of which cross. This disproves the conjectured sharpness of the quarter bound. The proof uses the order in which horizontal segments can be added: early choices on one side make additional points available on the other. If this gives too few elbows, the two coordinate orders force four large groups from which we construct a larger matching directly.
+\end{abstract}
+
+\section{Introduction}
+
+Let $S$ be a set of $n$ points in the plane, no two on a common horizontal or vertical line. We impose no further restriction on collinearities.
+
+\begin{definition}\label{def}
+An \emph{elbow} joins two points of $S$ by one horizontal and one vertical segment, in either order. A \emph{crossing family} is a collection of elbows with all endpoints distinct in which, for every two elbows, a horizontal segment of one meets a vertical segment of the other in the relative interiors of both.
+\end{definition}
+
+\'Alvarez-Rebollar, Cravioto-Lagos, Mar\'in, Sol\'e-Pi and Urrutia \cite[Section 2.1, Theorem 1]{ACMSU} guaranteed a crossing family of size $\lfloor n/4\rfloor$. They also gave a construction on $3m$ points admitting at most $m$ mutually crossing elbows. Their Conjecture~1 (Conjecture~2 in the preprint) proposes that the lower bound is sharp. We show that even the leading constant can be increased.
+
+\begin{theorem}\label{main}
+If $n\ge384$, then $S$ admits a crossing family of size at least
+\[
+ \left\lfloor\frac n4\right\rfloor+
+ \left\lfloor\frac{n}{76800}\right\rfloor+1.
+\]
+\end{theorem}
+
+The optimal constant remains undetermined here. The theorem concerns orthogonal paths with one bend, not straight segments.
+
+The quarter bound can be seen by cutting the set into equal halves horizontally and vertically after discarding at most three points. Two opposite quadrants each contain at least a quarter of the remaining points. We first allow horizontal segments to start on either side of the vertical segments. Then we exploit a further freedom: a point initially between the extreme vertical segments can become usable as the construction proceeds. The obstruction to doing this repeatedly turns out to be a restriction on subsequences of a binary word.
+
+\section{Choosing endpoints in order}
+
+Call the endpoint of an elbow on its vertical segment its vertical endpoint, and the other its horizontal endpoint. We may reflect either coordinate or interchange the axes.
+
+\begin{lemma}\label{rule}
+Fix a set $P$ of vertical endpoints and a list of candidate horizontal endpoints lying above every point of $P$. Read the list in increasing order of height. A candidate strictly left of all remaining points of $P$ may be matched to the rightmost of them; a candidate strictly right of all of them may be matched to the leftmost. Remove the matched point of $P$ at each step. Candidates may be skipped. The resulting elbows form a crossing family.
+\end{lemma}
+
+\begin{proof}
+The horizontal segment at each accepted candidate spans the abscissas of all remaining points of $P$ strictly between its ends. Every later vertical segment starts below this horizontal segment and ends above it. Hence it crosses it properly.
+\end{proof}
+
+In particular, if all candidates lie outside the closed interval of abscissas of $P$, we can use as many as the smaller of the two set sizes. Figure~\ref{fig} illustrates why it can pay to use other candidates as well.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{The first two candidates on the right remove the two leftmost vertical endpoints. The third candidate, initially inside the range, can now be matched to the rightmost remaining endpoint. The fourth completes the family.}\label{fig}
+\end{figure}
+
+Discard at most three points to leave $4m$, and put
+\[
+ t=\left\lfloor\frac{m}{19200}\right\rfloor,\qquad
+ k=m+t+1,\qquad a=\left\lfloor\frac{m}{96}\right\rfloor.
+\]
+Then $t=\lfloor n/76800\rfloor$, $a\ge1$ and $a\ge200t$. When $t>0$ we also have
+\begin{equation}\label{scale}
+ m+t<97a-2t,
+\end{equation}
+since $m\le96a+95$ and $95+3t<200t\le a$.
+
+Suppose that no crossing family has size $k$. Label the bottom $2m$ points $V$ and the top $2m$ points $H$. Read the labels in increasing order of abscissa. A window is a contiguous interval of $2m$ positions.
+
+\begin{lemma}\label{balance}
+Every window contains between $m-t$ and $m+t$ copies of each letter. In any interval of the first half of the word, the count of either letter differs by at most $2t$ from its count in the interval translated by $2m$ positions.
+\end{lemma}
+
+\begin{proof}
+If a window contains at least $k$ copies of $V$, its complement contains at least $k$ copies of $H$. These give a crossing family by Lemma~\ref{rule}. Reflecting the vertical coordinate handles the other letter. Moving the start of a window from the beginning of the given interval to just beyond its end exchanges precisely the interval for its translate. The two window counts differ by at most $2t$.
+\end{proof}
+
+\section{A forbidden subsequence}
+
+Set $b=8a+2t$. The following restriction need not hold for a word satisfying only the window bounds. We use the heights of the points as well.
+
+\begin{lemma}\label{forbid}
+The first half of the word contains neither $V^aH^bV^a$ nor $H^aV^bH^a$ as a subsequence. The selected positions need not be consecutive.
+\end{lemma}
+
+\begin{proof}
+It suffices to exclude the first subsequence, by reflecting the vertical coordinate. Suppose it occurs. Take the first $4a$ selected $H$ points as a set $U$. Translate the interval spanned by the last $4a+2t$ selected $H$ positions by $2m$ to the right. By Lemma~\ref{balance} this interval contains a set $W$ of $4a$ points labeled $H$. Every position in $W$ exceeds every position in $U$ by more than $2m$. At least $a$ letters $V$ precede $U$; at least $a-2t$ follow $W$, by applying the same lemma to the suffix of the first half after the last selected $H$.
+
+Among the lowest $4a$ points of $U\cup W$, at least $2a$ belong to one set; among the highest $4a$, at least $2a$ belong to the other. Reversing the horizontal coordinate if necessary, we have two sets of $H$ points:
+\begin{itemize}
+\item $2a$ late points in the first half, each preceded by at least $a-2t$ letters $V$;
+\item $2a$ early points more than $2m$ positions to the right of every late point, all lower than every late point.
+\end{itemize}
+
+For a late point let its rank be the number of $V$ letters preceding it. Group the late points by rank into intervals
+\[
+ [p,p+a),\qquad p=a-2t+ja,\qquad j=0,1,2,\ldots .
+\]
+Fix a nonempty group $G$. Just before it we have a supply of $a-2t$ vertical endpoints: the $V$ letters numbered $p-(a-2t)+1$ through $p$ in the word. Write $h_G$ for the number of $H$ letters between the first and last of these. The supplies of distinct groups have disjoint spans in the first half. Therefore
+\begin{equation}\label{charge}
+ \sum_G h_G\le m+t.
+\end{equation}
+
+We can select $2t+1$ successive members of the supply, forming a set $E$ with at most $h_G/98$ letters $H$ between its extremes. Indeed, for $t>0$ take $98$ intervals of supply indices
+\[
+ [1+2ti,1+2t(i+1)],\qquad 0\le i<98.
+\]
+They fit since $196t+1\le a-2t$, and neighbors share only a $V$ endpoint, so no $H$ is counted twice. For $t=0$ a singleton $E$ costs no letters at all.
+
+Start a window immediately after the last member of $E$. It contains $G$, since it starts before $G$ and reaches the end of the first half. All early points lie strictly to its right.
+
+The window and $E$ together provide at least $m-t+(2t+1)=k$ vertical endpoints. Choose any $k$ of them. As horizontal candidates use all $H$ points outside the window except those between the extremes of $E$, and add all of $G$. The outside candidates are exterior to the chosen vertical endpoints. In particular all early points are usable on the right.
+
+To see why the extra candidates work, apply Lemma~\ref{rule} without skipping. Unless the matching has already finished, the early points have removed the leftmost remaining vertical endpoint at least $2a$ times before any candidate in $G$ is read. But from the start of the supply through the last point of $G$ there are at most
+\[
+ (a-2t)+(a-1)<2a
+\]
+letters $V$. No selected vertical endpoint precedes the supply. Thus by the time we reach $G$, every point of $G$ is strictly left of all remaining vertical endpoints.
+
+The number of candidates is at least $m-t-h_G/98+|G|$. Since it must be at most $k-1$, we obtain
+\[
+ |G|\le 2t+h_G/98.
+\]
+For $t=0$ the excluded count was zero, giving $|G|\le0$ directly. For $t>0$ there are at most $96$ nonempty groups: their ranks are at most $m+t<97a-2t$ by \eqref{scale}. Summing and using \eqref{charge} gives
+\[
+ 2a\le192t+\frac{m+t}{98}
+ <\left(\frac{192}{200}+\frac{97}{98}\right)a<2a.
+\]
+This contradiction proves the lemma.
+\end{proof}
+
+\section{Four groups and the final matching}
+
+Divide each coordinate order into four consecutive blocks of $m$ points. Put $D=a+b+4t=9a+6t$.
+
+\begin{lemma}\label{blocks}
+In the four blocks of the horizontal order the labels agree with the alternating pattern $V,H,V,H$ or $H,V,H,V$, with at most $D$ exceptions per block. The same holds in the vertical order for the labels recording membership in the left and right halves.
+\end{lemma}
+
+\begin{proof}
+Exchange labels if necessary so that the $a$th $V$ precedes the $a$th $H$. Cut the first half just before the $b$th $H$ counted strictly after that $a$th $V$. The cut exists since the first half contains at least $m-t\ge a+b$ letters $H$. Before the cut there are at most $a+b-2$ letters $H$; after it there are fewer than $a$ letters $V$ by Lemma~\ref{forbid}.
+
+If the cut falls before the end of the first block, that block contains at least $m-t-(a-1)$ letters $V$. Thus in either case the first block has at most $a+b+t$ letters $H$. By Lemma~\ref{balance} the second has at most $a+b+2t$ letters $V$, and both estimates transfer to the second half at cost at most $2t$. Now interchange the axes.
+\end{proof}
+
+Delete exceptions to either pattern. In each horizontal block at most $D$ points violate its prescribed vertical half. Of the two vertical blocks in that half, one prescribes the wrong horizontal half and thus contains at most $D$ further points of our block. The remaining $m-2D$ or more survivors lie in a single vertical block. This correspondence is bijective, since horizontal blocks assigned to the same vertical half lie in different horizontal halves.
+
+Reflecting the vertical coordinate if needed, let the first horizontal block belong to the bottom half after deletion. Name the four surviving sets $A,C,B,F$ in increasing horizontal order. By alternation of horizontal halves their vertical order is $A,B,C,F$ or $B,A,F,C$.
+
+Put $q=2D+t+1$. Each set has at least $4q$ points since $10D+4t+4=90a+64t+4\le96a\le m$. In the second set in vertical order take $4q$ points and split them into lower and upper halves. Select $q$ lower points $L$ and $q$ upper points $T$ separated by a vertical line: among the leftmost $2q$ points one half contributes at least $q$, and the other contributes at least $q$ among the rightmost $2q$.
+
+Use $m-2D$ points per whole set below. Write $P,Q$ for the vertical and horizontal endpoints, respectively, and $<$ for strict separation from left to right.
+
+For vertical order $A,B,C,F$, if $L<T$, take $P=A\cup L$ and $Q=T\cup F$. If $T<L$, take $P=C\cup T$ and $Q=A\cup L$.
+
+For vertical order $B,A,F,C$, if $T<L$, take $P=B\cup L$ and $Q=T\cup F$. If $L<T$, take $P=C\cup T$ and $Q=B\cup L$.
+
+In each case $Q$ lies entirely above or entirely below $P$, outside its horizontal range. Lemma~\ref{rule}, reflecting if needed, gives $m-2D+q=k$ mutually crossing elbows, proving Theorem~\ref{main} by contradiction.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{ACMSU} J. L. \'Alvarez-Rebollar, J. Cravioto-Lagos, N. Mar\'in, O. Sol\'e-Pi and J. Urrutia, Crossing and intersecting families of geometric graphs on point sets, \href{https://link.springer.com/article/10.1007/s00373-023-02734-9}{Graphs and Combinatorics \textbf{40} (2024), article 17}. Preprint: \href{https://arxiv.org/abs/2211.09904}{arXiv:2211.09904}.
+\end{thebibliography}
+\end{document}
