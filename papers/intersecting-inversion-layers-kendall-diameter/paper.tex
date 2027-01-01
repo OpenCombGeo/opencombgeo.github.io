@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\inv}{\operatorname{Inv}}
+\title{Intersecting inversion layers and the diameter problem for Kendall distance}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\hypersetup{pdftitle={Intersecting inversion layers and the diameter problem for Kendall distance},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Among permutations of $n+1$ letters with exactly $k$ inversions, suppose every two share an inversion. For $1\le k\le n/32$ we show that the largest such families consist of all permutations in the layer inverting a fixed pair of consecutive values. This proves a low-rank case of a conjecture of Fishel, Hurlbert, Kamat and Meagher under a weaker intersection hypothesis. For $n\ge32(r+1)$ we also classify the largest families of Kendall diameter at most $2r$ or $2r+1$. They are respectively balls of radius $r$ and unions of two such balls with adjacent centers. The intersection theorem controls the extra layer in the odd case. For both parities we bound all higher layers by counting the missing permutations with $r$ inversions.
+\end{abstract}
+\noindent\textbf{Keywords:} inversion sets, weak Bruhat order, Erd\H os--Ko--Rado theorem, Kendall distance, anticodes.
+
+\section{Introduction}
+
+Write a permutation $w$ of $[n+1]=\{1,\ldots,n+1\}$ as a word. We record inversions by \emph{values}: $(b,a)\in\inv(w)$ if $b>a$ and $b$ precedes $a$. Write $\ell(w)=|\inv(w)|$ and $L_k=\{w:\ell(w)=k\}$. How many members of $L_k$ can we choose so that any two share an inversion?
+
+\begin{definition}
+A family in $L_k$ is \emph{inversion-intersecting} if every two distinct members share an inversion. An \emph{adjacent star} is the family
+\[
+ H_i(k)=\{w\in L_k:(i+1,i)\in\inv(w)\},\qquad 1\le i\le n.
+\]
+Here adjacency refers to the values, not their positions.
+\end{definition}
+
+\begin{theorem}\label{layer}
+For $1\le k\le n/32$, the largest inversion-intersecting families in $L_k$ are exactly the adjacent stars. Their size is
+\[
+ S_k=[z^{k-1}]\frac{P_n(z)}{1+z},\qquad
+ P_n(z)=\prod_{i=1}^{n}(1+z+\cdots+z^i).
+\]
+\end{theorem}
+
+Fishel, Hurlbert, Kamat and Meagher~\cite[Theorem~5.8]{FHKM} proved the Erd\H os--Ko--Rado property of each fixed rank of the weak Bruhat lattice for sufficiently many letters. They conjectured it up to the middle rank~\cite[Conjecture~5.9]{FHKM}. Their condition is that each pair have nonidentity meet. Indeed, order the words by successive swaps of adjacent positions increasing the inversion number. A pair has a nonidentity common lower bound exactly when it lies above a common atom, equivalently when it shares an inverse descent $(i+1,i)$. To see the equivalence, a sequence of increasing swaps preserves inversions, and a word containing $(i+1,i)$ can be sorted toward the atom by correcting adjacent disagreements with the atom. Each correction removes an inversion other than $(i+1,i)$. In contrast, $231$ and $312$ share $(3,1)$ but no inverse descent. Thus Theorem~\ref{layer} gives the conjectured conclusion in a linear range of low ranks even if the shared inversion need not be an inverse descent.
+
+\begin{definition}
+The \emph{Kendall distance} $d(u,v)$ is the least number of swaps of adjacent positions taking $u$ to $v$. An \emph{anticode} of budget $D$ is a family of diameter at most $D$. Write $B_r(c)=\{w:d(w,c)\le r\}$. A \emph{double ball} is $B_r(c)\cup B_r(c')$ with $d(c,c')=1$.
+\end{definition}
+
+Each swap reverses one comparison. Sorting toward the target by adjacent disagreements proves
+\begin{equation}\label{dist}
+ d(u,v)=|\inv(u)\mathbin{\triangle}\inv(v)|.
+\end{equation}
+In particular every relabeling of values is an isometry. Put $b_r=\sum_{j=0}^r[z^j]P_n(z)$.
+
+\begin{theorem}\label{dia}
+Let $r\ge1$ and $n\ge32(r+1)$ be integers. For budget $2r$ the maximum anticode size is $b_r$, attained only by radius-$r$ balls. For budget $2r+1$ the maximum is $b_r+S_{r+1}$, attained only by radius-$r$ double balls. All these families attain their respective diameter budgets.
+\end{theorem}
+
+This answers Questions~3 and~4 of Buzaglo and Etzion~\cite[Section~VI]{BE} in the indicated range, not for all radii. They treated diameters two and three in~\cite[Theorems~7 and~8]{BE}. Two earlier results in the OpenCombGeo collection concern Coxeter groups more generally. The exact theorem in~\cite{maximal} requires $n\ge1024r^2$ and includes containment results for smaller families. The convex-order method in~\cite{chambers} gives asymptotic optimality when $r=o(n)$ for finite groups. We use the special insertion coordinates of permutations to obtain exact optimality at radii up to a constant fraction of the rank. We do not obtain the general Coxeter result or the containment conclusions in this larger range.
+
+For the odd budget, two words in $L_{r+1}$ must share an inversion by~\eqref{dist}. This explains the role of Theorem~\ref{layer}. Its proof first finds a frequent insertion coordinate and then shows that including even a few words outside the corresponding star costs more words inside it. The rest of the diameter argument uses reflections to obtain a family closed under decreasing insertion coordinates. We then compare the supports of the higher layers with those missing in $L_r$. A separate argument recovers the equality cases before reflection.
+
+\section{Insertion coordinates and two counting facts}
+
+\begin{definition}
+The \emph{code} of $w$ is $x=(x_1,\ldots,x_n)$, where $x_i$ counts the letters smaller than $i+1$ to its right. Put $|x|=\sum_i x_i$, $\supp x=\{i:x_i>0\}$ and $x_0=0$.
+\end{definition}
+
+Starting with $1$, insert $i+1$ with $x_i$ letters to its right. This gives a bijection with the integer box $0\le x_i\le i$, and $|x|=\ell(w)$. Hence $P_n$ enumerates all words by length. Exchanging the values $i,i+1$ pairs words not inverting them with words inverting them, increasing length by one: every other value is smaller than both or larger than both. This proves the formula for $S_k$.
+
+A nonnegative vector of sum $u$ on $m$ coordinates is a weak composition. There are $\binom{m+u-1}{u}$ such vectors. For a uniform one the probability of at least $j$ units in a given coordinate is
+\begin{equation}\label{weak}
+ \frac{(u)_j}{(m+u-1)_j}\le\left(\frac{u}{m+u-1}\right)^j
+ \qquad(1\le j\le u),
+\end{equation}
+where $(a)_j$ denotes the falling factorial. This follows by removing the required units.
+
+\begin{lemma}\label{cap}
+On a prescribed support of $u-h$ indices from $[n]$, there are $w_u(h)=\binom{u-1}{h}$ positive compositions of $u\ge1$. If $0\le h\le\lfloor u/3\rfloor$, at least one third satisfy $x_i\le i$ at every index.
+\end{lemma}
+\begin{proof}
+Place one unit at each index, then distribute the remaining $h$ units. A violation at $i$ requires at least $i$ further units. For $h=0$ none occurs. For $u=3,h=1$ only index one can fail, with probability at most $1/2$. For $u\ge4$ we have $h/(u-1)\le2/5$ (check $4,5$ separately). By~\eqref{weak} the sum of the failure probabilities is at most $\sum_{i\ge1}(2/5)^i=2/3$.
+\end{proof}
+
+\begin{lemma}\label{spec}
+On the uniform $k$-subsets of $[N]$, $N>2k$, let $K$ average a function over the sets disjoint from its argument. On centered linear functions of the membership indicators $K$ acts by $-\rho$, where $\rho=k/(N-k)$. On the orthogonal complement of constants and linear functions its norm is at most $\rho^2$. Consequently an intersecting family has density at most $k/N$. If every member of one family meets every member of a second and their densities are $\beta,\gamma$, then
+\begin{equation}\label{cross}
+ \beta\gamma\le\rho^2(1-\beta)(1-\gamma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We recall the Kneser graph calculation of Lov\'asz~\cite[proof of Theorem~13]{Lovasz}. Let $V_j$ be spanned by the indicators of containing a specified $j$-set. These spaces are nested by summing over one-point extensions, and $V_k$ is the whole space. The average of each such indicator is $(k)_j/(N-k)_j$ times the indicator of avoiding the specified set. By inclusion-exclusion and self-adjointness, on $V_j\ominus V_{j-1}$ the eigenvalue is $(-1)^j(k)_j/(N-k)_j$ for $j\ge1$. This gives the norm bounds. For the two family indicators $f,g$ we have $\langle f,Kg\rangle=0$. Subtract their means and apply Cauchy--Schwarz to obtain
+$\beta\gamma\le\rho\sqrt{\beta(1-\beta)\gamma(1-\gamma)}$.
+This proves~\eqref{cross}, and taking identical families gives the density bound.
+\end{proof}
+
+\section{Intersecting inversion layers}
+
+The case $k=1$ is immediate. Suppose $2\le k\le n/32$ and let $\F\subseteq L_k$ be inversion-intersecting with $|\F|\ge S_k$. Set
+\[
+ N=n+k-1,\qquad B=\binom Nk,\qquad p=k/N\le1/32.
+\]
+Here $B$ counts all weak compositions, before imposing the caps. For $H_1(k)$ we fix $x_1=1$. The remaining $k-1$ units have $T_1=\binom{n+k-3}{k-1}$ distributions with no caps. Since $T_1/(pB)=(n-1)/(n+k-2)\ge1-p$ and $(k-1)/(n+k-3)\le p$, formula~\eqref{weak} gives
+\begin{equation}\label{star}
+ S_k\ge T_1\left(1-\frac{p^2}{1-p}\right)\ge0.95pB.
+\end{equation}
+
+\subsection{Finding a frequent coordinate}
+
+Use the support-preserving bijection of Meagher and Purdy~\cite[proof of Theorem~1.2]{MP}. Adjoin $k-1$ auxiliary points to $[n]$. A vector of support size $s$ is encoded by that support together with $k-s$ auxiliary points recording its positive composition, using any fixed bijection since $w_k(k-s)=\binom{k-1}{k-s}$. The resulting $k$-sets for $\F$ intersect already on $[n]$: a common inversion gives a common larger letter.
+
+Let $f$ be their indicator under uniform measure on the $k$-sets of $[N]$, $\alpha=\E f$, and $f_1$ its orthogonal projection onto centered linear functions. By~\eqref{star} and Lemma~\ref{spec}, $0.95p\le\alpha\le p$. Since $\langle f,Kf\rangle=0$, with $\rho=p/(1-p)$ we get
+\[
+ \alpha^2\le\rho\E f_1^2+\rho^2\alpha,\qquad
+ \E f_1^2\ge\bigl(0.95^2(1-p)-p/(1-p)\bigr)p\ge0.84p.
+\]
+Write $f_1=\sum_i b_i X_i$ with $X_i$ the membership indicators and $\sum_i b_i=0$. Put $M_j=\sum_i b_i^j$. The second moment is $p(1-p)NM_2/(N-1)\le\alpha$, so $M_2\le32/31$. With $q_j=(k)_j/(N)_j$, expanding the fourth power gives
+\[
+ \E f_1^4=(q_1-7q_2+12q_3-6q_4)M_4+3(q_2-2q_3+q_4)M_2^2.
+\]
+Indeed the contributions with exactly two and three distinct indices, before their probability factors, are $3M_2^2-7M_4$ and $12M_4-6M_2^2$, respectively; all four contributions sum to zero before weighting. Since $q_{j+1}\le p q_j$, H\"older's inequality gives
+\[
+ 0.84^4p\le\frac{(\E f f_1)^4}{\alpha^3}\le\E f_1^4\le pM_4+4p^2,
+\]
+where $\E f f_1=\E f_1^2$. Thus $M_4>0.36$ and $\max_i |b_i|\ge\sqrt{M_4/M_2}>0.58$. For such an index,
+\[
+ \E[f\mid X_i=1]=\alpha+\frac{(1-p)N}{N-1}b_i
+\]
+by orthogonality. Nonnegativity rules out a negative coefficient, so this conditional density exceeds $0.55$.
+
+The index cannot be auxiliary. Given inclusion of an auxiliary point and given the size $s$ of the real support, the real support is a uniform $s$-set. Those occurring in $\F$ form an intersecting family, of proportion at most $s/n$ by Lemma~\ref{spec}. Consequently some $i\in[n]$ satisfies
+\[
+ |\{x\in\F:x_i>0\}|>0.55pB.
+\]
+
+\subsection{Comparing the two sides of a star}
+
+Retain in this last family only the words with $x_i=1$ and $x_{i-1}=0$, calling the result $\F_0$. Either exception, $x_i\ge2$ or $x_i,x_{i-1}>0$, costs at most $p^2B$ by removing two prescribed units. Hence $|\F_0|\ge0.48pB$. At the insertion of $i+1$ the last letter is $i$, so the only inversion with larger value $i+1$ in a retained word is $(i+1,i)$. There is none with larger value $i$.
+
+Put $H=H_i(k)$ and $\G=\F\setminus H$. Delete indices $i$ and $i-1$ when present, leaving $m=n-1$ or $n-2$ indices. The projected supports from $\F_0$ and $\G$ are cross-intersecting: the common inversion must have larger value outside $\{i,i+1\}$. Take all $k$-sets on these $m$ indices containing a projected support of the respective family. The resulting two families are still cross-intersecting; denote their densities by $\beta,\gamma$, respectively.
+
+For each $s\le k$ the proportion of occurring $s$-supports is at most the corresponding density: choose a uniform $k$-set and a uniform $s$-subset of it. Conditioning uniform weak compositions on support size, and for $\G$ first fixing the deleted counts, therefore gives
+\[
+ |\F_0|\le\beta T,\qquad |\G|\le\gamma B,\qquad
+ T=\binom{m+k-2}{k-1}.
+\]
+Here $0.9pB\le T\le pB$ since $T/T_1$ is one or $(n-2)/(n+k-3)\ge0.95$. Thus $\beta\ge0.48$. As $k/(m-k)\le1.2p$, inequality~\eqref{cross} yields
+\begin{equation}\label{out}
+ |\G|\le3p^2B(1-\beta).
+\end{equation}
+
+To count the missing words of $H$, fix the same deleted coordinates as in $\F_0$. For a uniform weak composition of $u=k-1$ into $m$ parts, the expected difference between $u$ and the support size is $u(u-1)/(m+u-1)$ by~\eqref{weak} with $j=1$ (the one-unit probability is exact). This is at most $u/32$, so by Markov's inequality at least three quarters of these compositions have support size $s\ge u-\lfloor u/3\rfloor$. For each such size, at least a fraction $1-\beta$ of the supports are absent from $\F_0$. On each absent support at least one third of the positive compositions respect all caps by Lemma~\ref{cap}. They give members of $H$ outside $\F$. Consequently
+\[
+ |H\setminus\F|\ge(1-\beta)T/4\ge0.9pB(1-\beta)/4.
+\]
+This exceeds~\eqref{out} if $\beta<1$, contrary to $|\F|\ge|H|$. Thus $\beta=1$, $\G$ is empty and $\F=H$. This proves Theorem~\ref{layer}.
+
+\section{From permutations to a box}
+
+For the rest of the paper fix the parameters of Theorem~\ref{dia}, put $D=2r+e$ with $e\in\{0,1\}$, and let $\A$ be an anticode of budget $D$.
+
+\begin{definition}
+For a transposition $t$ of values $a<b$, the \emph{reflection compression} replaces $w\in\A$ by $tw$ if $b$ precedes $a$ in $w$ and $tw\notin\A$. All replacements for this $t$ are simultaneous.
+\end{definition}
+
+\begin{lemma}\label{compress}
+Successive reflection compressions preserve size and do not increase diameter. They can be used to obtain a family whose set of codes is closed under coordinatewise decrease. In that family any two codes satisfy
+\begin{equation}\label{join}
+ \sum_i\max(x_i,y_i)\le D.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is the comparison behind the reflection argument of~\cite{chambers}. If $a$ precedes $b$ in both $u$ and $v$, then $d(u,v)<d(u,tv)$. Indeed for a third letter the two bits recording whether $a$ and $b$ precede it are nonincreasing in each word. Reversing the bits in just one word cannot decrease their Hamming distance, and the pair $a,b$ now disagrees. Thus moving a word against a stationary word on the preferred side does not increase distance. If the stationary word is on the other side, its mate was already present and gives the same distance before compression. Two moved words keep their distance by isometry. Each two-element orbit retains its size of intersection with the family.
+
+Taking $u$ to be the identity shows that every change decreases total length. Continue until no change is possible. Decreasing a positive $x_i$ by one then keeps the word in the family: at insertion this interchanges $i+1$ with its smaller right neighbor. Subsequent insertions leave this a transposition of the same two values, still correcting an inversion of the original word.
+
+Now retain $x_i$ and set $y_i$ to zero where $x_i\ge y_i$, and do the reverse elsewhere. Both new codes are present and their supports are disjoint. They can have no common inversion because the larger letters would have to coincide. By~\eqref{dist} their distance is the left side of~\eqref{join}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\linewidth]{figure-1.pdf}
+\caption{Splitting two codes as in Lemma~\ref{compress}. At each index keep only the larger entry, breaking the tie at index five in favor of the upper word. The new words have distance seven, the sum of the coordinatewise maxima of the original codes.}
+\end{figure}
+
+For codes put $I(x,y)=\sum_i\min(x_i,y_i)$. Thus~\eqref{join} says that $I(x,y)\ge |x|+|y|-D$. To use a set intersection theorem we need bounds on common supports instead.
+
+\begin{lemma}\label{kernel}
+Suppose two code families $\F,\G$ of weights $k,r$ respectively, with $r<k\le D$, satisfy
+\[
+ I(x,y)\ge t\quad(x,y\in\F),\qquad
+ I(x,z)\ge v\quad(x\in\F,\ z\in\G).
+\]
+There are families in the same box of the same respective weights and cardinalities satisfying both bounds with $I$ replaced by the size of the support intersection.
+\end{lemma}
+\begin{proof}
+We adapt the multiset kernel reduction of F\"uredi, Gerbner and Vizer~\cite[Definition~2.5 and Lemmas~2.6--2.7, pp.~231--232]{FGV}; see Wang and Hou~\cite[Lemmas~4.1--4.2]{WH} for uncapped cross-intersecting families in a common layer. We need unequal weights, two simultaneous bounds and the coordinate caps.
+
+Maintain the bounds for $I_c(x,y)=\sum_i\min(x_i,y_i,c_i)$, initially with $c_i=\min(i,k)$. Fix $i$ with $c_i=s\ge2$. For each $j\ne i$ with $j\ge k$, in turn, perform the following move in both families. For a word with $x_i\ge s$ and $x_j=0$, replace
+\[
+ (x_i,0)\longmapsto (s-1,x_i-s+1)
+\]
+if the image is absent from its own family before this step. This map on eligible words is injective and respects the caps.
+
+For two moved words one lost unit at $i$ is recovered at $j$, as $c_j\ge1$. For a moved word and a stationary word a net loss is possible only if the latter has at least $s$ at $i$ and zero at $j$. Its image was then present. Comparing the original moving word to that image gives exactly the new truncated intersection. Thus both bounds persist, including self-comparisons in $\F$.
+
+After the sweep we may lower $c_i$ to $s-1$. Indeed, consider a relevant pair still having at least $s$ at $i$ on both sides. Neither word moved in this sweep. Some eligible $j$ is absent from both supports since their union has size at most $2k$ and $n-k>2k$. At that step the image of the first word was present. Its comparison with the second gave precisely the desired bound with the lowered truncation. Repeating until all truncations equal one proves the assertion.
+\end{proof}
+
+\section{The cost of higher layers}
+
+We use the following consequence of Katona's intersection shadow theorem~\cite[Theorem~2]{Katona}. Let $\mathcal U$ be a nonempty family of $s$-sets of $[n]$ meeting pairwise in at least $t$ elements, with $0\le t\le s\le n/2$. For $s-t\le l\le n-s$, the number of $l$-sets disjoint from some member is at least
+\begin{equation}\label{shadow}
+ |\mathcal U|\frac{\binom{n-s}{l}}{\binom{n-s}{s-t}}.
+\end{equation}
+Indeed, complements have size $d=n-s$ and intersect in at least $b=n-2s+t$ points. At least $|\mathcal U|$ distinct $(d-b)$-sets lie in them. For completeness, on the family of complements the functions
+\[
+ X\longmapsto\prod_{j=b}^{d-1}(|A\cap X|-j)
+\]
+indexed by complements $A$ are independent, since each is nonzero only at $A$. Each is a polynomial of degree at most $d-b$ in membership indicators. On $d$-sets each lower-degree squarefree monomial is a constant multiple of the sum of all its degree-$(d-b)$ squarefree extensions. Nonzero monomials of this degree correspond to subsets lying in some complement, proving the count. For each such $(s-t)$-set choose one complement containing it. Within this complement it has $\binom{n-s-(s-t)}{l-(s-t)}$ extensions of size $l$. Each extension is counted at most $\binom{l}{s-t}$ times, giving~\eqref{shadow}. The full theorem of Katona even permits $n-t$ in place of $n-s$ in that ratio.
+
+\begin{lemma}\label{higher}
+In the compressed family let $L$ be the number of missing words of $L_r$. The total number of members of length greater than $r+e$ is at most $L/2$.
+\end{lemma}
+\begin{proof}
+Every length is at most $D$ by~\eqref{join}. Fix $k=r+a$ with $e+1\le a\le r+e$. Apply Lemma~\ref{kernel} to the layers of lengths $k$ and $r$, with
+\[
+ t=2k-D=2a-e,\qquad v=k+r-D=a-e\ge1.
+\]
+These bounds hold by~\eqref{join}. Work in the resulting families for this $k$ only. The number of missing words at weight $r$ remains $L$. Let $L_j$ count those with support size $r-j$.
+
+Group the weight-$k$ words by support size $s=k-h$, and let $A_h$ be their number at this size. When $A_h>0$, their distinct supports form a family $\mathcal U$ as in~\eqref{shadow}, with $s\ge t$ by self-comparison and $A_h\le w_k(h)|\mathcal U|$. Put
+\[
+ H=\lfloor r/3\rfloor,\qquad j=\min(h,H),\qquad l=r-j.
+\]
+Then $l-(s-t)=a-e+h-j\ge1$ and $l\le n-s$. Each $l$-set counted in~\eqref{shadow} is absent from the $r$-layer supports since $v\ge1$. By Lemma~\ref{cap} this excludes at least $w_r(j)/3$ valid words per support. Thus
+\[
+ A_h\le3L_j\frac{w_k(h)}{w_r(j)}
+ \frac{\binom{n-s}{s-t}}{\binom{n-s}{l}}
+ \le3L_j\frac{w_k(h)}{w_r(j)}q^{a-e+h-j},
+ \qquad q=\frac r{n-3r-1}\le\frac1{29}.
+\]
+In the last step each consecutive downward binomial ratio is at most $r/(n-s-r+1)$ since $l\le r$ and $s\le2r+1$.
+
+For $j\le H$ we have
+\[
+ \frac{w_k(j)}{w_r(j)}
+ =\prod_{b=0}^{a-1}\frac{r+b}{r-j+b}\le(3/2)^a.
+\]
+Above $H$, each ratio $w_k(h)/w_k(h-1)=(k-h)/h$ is at most $k/(H+1)\le9$. Sum first over $h\le H$, where the $L_h$ count disjoint classes, then over $h>H$, where the same $L_H$ is used with a geometric factor $(9q)^{h-H}$. The result at weight $k$ is at most
+\[
+ 3L(3/2)^a q^{a-e}/(1-9q).
+\]
+Although $L_j$ can depend on $k$, this bound uses only $L$. Summing over $a\ge e+1$ gives at most
+\[
+ L\,\frac{3(3/2)^{1+e}q}{(1-3q/2)(1-9q)}\le L/2.\qedhere
+\]
+\end{proof}
+
+There are at most $b_r-L$ members of length at most $r$. For $e=1$, Theorem~\ref{layer} bounds the additional layer $L_{r+1}$ by $S_{r+1}$. Thus the total size is at most $b_r+eS_{r+1}-L/2$. For equality with $b_r+eS_{r+1}$ we must have all layers through $r$, no words above $r+e$, and, if $e=1$, a full adjacent star in $L_{r+1}$. By~\eqref{dist}, adjoining $H_i(r+1)$ to the ball about the identity is exactly taking its union with the radius-$r$ ball about the word obtained by swapping $i,i+1$ in the identity.
+
+All the stated balls and double balls satisfy the diameter bounds by the triangle inequality and have the asserted sizes by relabeling. They attain diameter $2r+e$: choose $2r$ vertex-disjoint adjacent pairs in one center, avoiding both letters of the center swap if $e=1$. Apply $r$ swaps at that center and the other $r$ at the other center (the same center if $e=0$). The two words disagree on precisely those $2r$ pairs and the center pair when present.
+
+\section{Undoing the compressions}
+
+It remains to show that compression cannot hide other maximizers.
+
+\begin{lemma}\label{undo}
+Suppose one reflection compression by $t$ sends a family of diameter at most $2r+e$ to $U=\bigcup_{c\in C} B_r(c)$, where $C$ consists of one center for $e=0$ and two adjacent centers for $e=1$. The original family is $U$ or $tU$.
+\end{lemma}
+\begin{proof}
+If $tU=U$, each orbit is full or empty and there was no change. Otherwise $tC\cap C=\varnothing$: no word is fixed by $t$, and exchanging the two centers would preserve $U$.
+
+Only the orbits represented by $X=\{x\in U:tx\notin U\}$ admit a choice of orientation before compression. Join two distinct $x,y\in X$ when $d(tx,y)>2r+e$. This is symmetric since $t$ is an involutory isometry. Endpoints must have been chosen with the same orientation: either both representatives or both reflected words. We prove that this graph is connected.
+
+Take $x,x'\in X$. Choose $c,c'\in C$ farthest from $tx,tx'$, respectively. Since the distances from a word to adjacent centers differ by one,
+\[
+ d(tx,c),\ d(tx',c')\ge r+1+e.
+\]
+Also $d(x,c),d(x',c')\le r+e$. Exclude the two values exchanged by $t$, the two letters of the center swap if present, and every letter in a disagreement of $x$ with $c$ or $x'$ with $c'$. This excludes at most $4r+8$ letters. A fixed matching of $\lfloor(n+1)/2\rfloor$ adjacent pairs in one center retains at least $2r$ pairs after these exclusions. They remain adjacent in every center.
+
+Take $r$ retained pairs and swap them in $c$ to form $y$. Only those comparisons change. On them $tx$ agrees with $c$, since $t$ fixes their letters and $x$ agrees there with $c$. Hence
+\[
+ d(tx,y)=d(tx,c)+r>2r+e.
+\]
+Also for every $c_0\in C$,
+\[
+ d(ty,c_0)=d(tc,c_0)+r>r,
+\]
+since $tc$ agrees with every center on the retained pairs and $tc\notin C$. Thus $y\in X$ and it is joined to $x$ unless they coincide. If $c=c'$, this same $y$ works for $x'$.
+
+Otherwise $e=1$. Use $r$ further retained pairs vertex-disjoint from the first $r$ to obtain $y'$ from $c'$, with the analogous properties for $x'$. Then
+\[
+ d(ty,y')=2r+d(tc,c')\ge2r+2.
+\]
+Indeed all $2r$ pairs were agreements, and $tc$ and $c'$ are distinct words of the same parity since each differs from $c$ by a transposition. This connects $x$ to $x'$ through $y,y'$, omitting repetitions. All choices of orientation must therefore agree.
+\end{proof}
+
+Apply Lemma~\ref{undo} in reverse order to the compressions of a maximum family. Relabeling preserves balls and adjacent center pairs, so this completes the proof of Theorem~\ref{dia}.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{0pt}
+\bibitem{BE} S. Buzaglo and T. Etzion, \href{https://arxiv.org/abs/1408.4963v3}{Bounds on the size of permutation codes with the Kendall tau-metric}, IEEE Trans. Inform. Theory \textbf{61} (2015), 3241--3250. Numbering follows the preprint.
+\bibitem{FHKM} S. Fishel, G. Hurlbert, V. Kamat and K. Meagher, Erd\H os--Ko--Rado theorems on the weak Bruhat lattice, \href{https://arxiv.org/abs/1904.01436}{arXiv:1904.01436} (2019).
+\bibitem{FGV} Z. F\"uredi, D. Gerbner and M. Vizer, \href{https://users.renyi.hu/~furedi/PUBS3/furedi_230_gerbner_vizer_EKR-thm-for-multisets.pdf}{A discrete isodiametric result: The Erd\H os--Ko--Rado theorem for multisets}, European J. Combin. \textbf{48} (2015), 224--233.
+\bibitem{Katona} G. Katona, \href{https://real.mtak.hu/21124/1/paper_1.pdf}{Intersection theorems for systems of finite sets}, Acta Math. Acad. Sci. Hungar. \textbf{15} (1964), 329--337.
+\bibitem{Lovasz} L. Lov\'asz, \href{https://doi.org/10.1109/TIT.1979.1055985}{On the Shannon capacity of a graph}, IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
+\bibitem{MP} K. Meagher and A. Purdy, An Erd\H os--Ko--Rado theorem for multisets, \href{https://arxiv.org/abs/1111.4493}{arXiv:1111.4493} (2011).
+\bibitem{chambers} A. Tolmachev, \href{https://opencombgeo.github.io/reading/convex-order-coxeter-chambers/}{Convex order and diameter bounds for Coxeter chambers}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry} (2027).
+\bibitem{maximal} A. Tolmachev, \href{https://opencombgeo.github.io/reading/bounded-degree-coxeter-diametric-theorem-v2/}{Maximal Hamming subballs and a diametric theorem for Coxeter groups}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, v2 (2027).
+\bibitem{WH} H. Wang and X. Hou, The maximal sum of sizes of cross intersecting families for multisets, \href{https://arxiv.org/abs/2411.02960}{arXiv:2411.02960} (2024).
+\end{thebibliography}
+\end{document}

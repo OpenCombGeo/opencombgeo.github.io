@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2027-01-01"><title>Perimeter and width of small polygons: simultaneous optimization</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,34rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+mtable.slices mtd:nth-child(3),mtable.slices mtd:nth-child(6),mtable.palettes mtd:not(:last-child){border-right:1px solid currentColor}
+mtable.palettes mtr:first-child mtd{border-bottom:1px solid currentColor}
+mtable.palettes mtd:nth-child(2){text-align:left}
+main.article-reader-body math, body.article-reader main math {font-family:"OpenCombGeo Math","STIX Two Math","Cambria Math","Latin Modern Math","DejaVu Math TeX Gyre","Noto Sans Math",math,serif}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/small-polygons-simultaneous-perimeter-width/">Result overview</a><a href="../../preprints/small-polygons-simultaneous-perimeter-width.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Perimeter and width of small polygons: simultaneous optimization</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">1 January 2027</p><div class="abstract"><p class="abstract-title">Abstract</p><p>A convex polygon of diameter one can maximize both perimeter and
+minimum width among polygons of the same order if and only if the order
+is not a power of two greater than four. For dyadic orders
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+we compare the attainable pairs of deficits from the two classical
+ceilings with a single linear closure problem having a quadratic cost
+and a one-sided maximum cost. In either direction both costs can be
+matched or improved up to a common relative error smaller than any fixed
+inverse power of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+The least perimeter deficit is comparable to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>
+times the square of the least width deficit. Every perimeter maximizer
+has width deficit at most a constant times the least possible one. The
+key estimate is a uniform lower bound on the planar covariance of the
+linearized closure columns for nearly closing sign words.</p>
+</div></header><div class="article-reader-body reading-body"><p><strong>Keywords:</strong> small polygons, diameter, minimum width,
+perimeter, simultaneous optimization.</p>
+<h2 id="two-extremal-problems">1. Two extremal problems</h2>
+<p>Let a small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-gon
+be a convex polygon in the plane with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math>
+extreme vertices and diameter one. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{width}(P)</annotation></semantics></math>
+for the minimum distance between parallel supporting lines of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>π</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">t=\pi/n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(g)=2\sin(g/2)</annotation></semantics></math>
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>W</mi><mi>n</mi></msub><mo>=</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>U</mi><mi>n</mi></msub><mo>−</mo><mo>per</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>W</mi><mi>n</mi></msub><mo>−</mo><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">U_n=n f(t),\qquad W_n=\cos(t/2),\qquad
+ p(P)=U_n-\operatorname{per}(P),\qquad w(P)=W_n-\operatorname{width}(P).</annotation></semantics></math>
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>n</mi></msub><mo>,</mo><msub><mi>W</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">U_n,W_n</annotation></semantics></math>
+denote <em>upper bounds</em>, not necessarily attainable values. The
+perimeter problem goes back to Reinhardt [<a href="#ref-Reinhardt">1</a>]; for width see Bezdek and Fodor [<a href="#ref-BF">2</a>]. The two problems have often been studied
+together, notably by Bingane [<a href="#ref-Bingane">3</a>; <a href="#ref-Bingane2">5</a>]. Xue, Lian, Wang and Zhang [<a href="#ref-XLWZ">4, Theorem 1.1</a>] used a restricted sign minimum to
+construct a single polygon with both deficits smaller than any fixed
+inverse power of the dyadic order. Their estimates are upper bounds for
+the deficits, not a comparison of the two optimal deficits. The
+odd-factor case and the common maximizer at order four are classical;
+see the discussion of Reinhardt, Tamvakis, Bezdek and Fodor in [<a href="#ref-Bingane">3, preprint, pp. 1–4</a>]. Bingane also points out
+on p. 4 that the longest octagon is not widest. We ask whether one
+polygon can solve both, and how closely one can approach both optima at
+once.</p>
+<span id="main-theorem-anchor"></span><div id="both" class="theorem">
+<p><strong>Theorem 1</strong>. <em>There is a common maximizer of
+perimeter and width if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+has an odd divisor greater than one or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=4</annotation></semantics></math>.</em></p>
+</div>
+<p>For the asymptotic comparison we take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+through powers of two. Identify
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\mathbb R^2</annotation></semantics></math>
+with the complex plane, with its real Euclidean inner product. Unless
+otherwise specified, sums over indices run from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>.</p>
+<div class="definition">
+<p><strong>Definition 2</strong>. For a sign word
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">s_j\in\{-1,1\}</annotation></semantics></math>,
+extended by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>j</mi><mo>+</mo><mi>n</mi></mrow></msub><mo>=</mo><mi>−</mi><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">s_{j+n}=-s_j</annotation></semantics></math>,
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>u</mi><mi>j</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mi mathvariant="normal">i</mi><mi>j</mi><mi>t</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mi>s</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ε</mi><mi>n</mi></msub><mo>=</mo><munder><mo>min</mo><mi>s</mi></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">c_j=(s_{j-1}-s_j)/2,\qquad u_j=e^{\mathrm ijt},\qquad
+ A_s=\sum_j c_j u_j,\qquad \varepsilon_n=\min_s|A_s|.</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x\in\mathbb R^n</annotation></semantics></math>
+of sum zero set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub><mi>x</mi><mo>=</mo><mi mathvariant="normal">i</mi><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub><munder><mo>∑</mo><mrow><mi>k</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>x</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L_s x=\mathrm i\sum_j c_j u_j\sum_{k&lt;j}x_k .</annotation></semantics></math>
+A linear competitor is a pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(s,x)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_jx_j=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>s</mi></msub><mo>+</mo><msub><mi>L</mi><mi>s</mi></msub><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_s+L_s x=0</annotation></semantics></math>.
+Its costs are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>4</mn></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi>x</mi><mi>j</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><munder><mo>max</mo><mi>j</mi></munder><msub><mi>x</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">p'(x)=\frac{\sin(t/2)}4\sum_j x_j^2,\qquad
+ w'(x)=\frac{\sin(t/2)}2\max_j x_j .</annotation></semantics></math></p>
+</div>
+<div id="joint" class="theorem">
+<p><strong>Theorem 3</strong>. <em>For all sufficiently large dyadic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+the following statements hold with one absolute constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.</em></p>
+<ol>
+<li><p><em>For every small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-gon
+there is a linear competitor with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>C</mi><mi>n</mi><msub><mi>ε</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>C</mi><mi>n</mi><msub><mi>ε</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p'(x)\le(1+Cn\varepsilon_n)p(P),\qquad
+ w'(x)\le(1+Cn\varepsilon_n)w(P).</annotation></semantics></math></em></p></li>
+<li><p><em>For every linear competitor there is a small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-gon
+with the two inequalities reversed in the sense that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>C</mi><mi>n</mi><msub><mi>ε</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>C</mi><mi>n</mi><msub><mi>ε</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>w</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p(P)\le(1+Cn\varepsilon_n)p'(x),\qquad
+ w(P)\le(1+Cn\varepsilon_n)w'(x).</annotation></semantics></math></em></p></li>
+</ol>
+<p><em>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mi>n</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon_n&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>k</mi></msup><msub><mi>ε</mi><mi>n</mi></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n^k\varepsilon_n\to0</annotation></semantics></math>
+for every fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.</em></p>
+</div>
+<p>This is a simultaneous comparison, not two comparisons with
+separately chosen polygons. For example, it applies uniformly to
+minimizing any nonnegative weighted sum of the two deficits, even for
+weights depending on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+It does not assert a bijection of optimal shapes.</p>
+<div id="scale" class="theorem">
+<p><strong>Theorem 4</strong>. <em>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>n</mi></msub><annotation encoding="application/x-tex">p_n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>n</mi></msub><annotation encoding="application/x-tex">w_n</annotation></semantics></math>
+for the least perimeter and width deficits, respectively. As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+tends to infinity through powers of two,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>n</mi></msub><mo>≍</mo><mfrac><msubsup><mi>ε</mi><mi>n</mi><mn>2</mn></msubsup><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>≍</mo><msup><mi>n</mi><mn>2</mn></msup><msubsup><mi>w</mi><mi>n</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>n</mi></msub><mo>≍</mo><mfrac><msub><mi>ε</mi><mi>n</mi></msub><msup><mi>n</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">p_n\asymp \frac{\varepsilon_n^2}{n^2}
+ \asymp n^2 w_n^2,\qquad w_n\asymp\frac{\varepsilon_n}{n^2}.</annotation></semantics></math>
+Moreover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w(P)=O(w_n)</annotation></semantics></math>
+for every perimeter maximizer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.</em></p>
+</div>
+<p>The sign representation is classical in this problem; see Mulansky
+and Potschka [<a href="#ref-MP">6</a>] and Guo and Luo [<a href="#ref-GL">7</a>]. We use the saturation theorem that at a maximum
+of perimeter all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>
+vertices of the difference polygon are on the unit circle [<a href="#ref-OCG">8</a>; <a href="#ref-EP">9</a>]. Eriksson [<a href="#ref-EP">9, Theorem 1.3</a>] already gave a sharp formula for the
+perimeter deficit in terms of a minimum least-squares correction, with
+higher-order refinements. His width papers [<a href="#ref-EW">10</a>; <a href="#ref-E64">12</a>] give a reduction for dyadic orders and solve the
+cases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">16,32,64</annotation></semantics></math>.
+In particular, we use his existence of a width maximizer with all
+difference vertices on the unit circle. We make no new claim for these
+single-objective results. The problem of minimizing perimeter at
+prescribed width [<a href="#ref-ER">11</a>] is also distinct from the
+present one, in which the diameter is fixed and both objectives are
+maximized. Our comparison uses the same angles for both costs and
+controls the largest positive angle change as well as the sum of
+squares. This requires distributing a closure correction over the whole
+word, rather than choosing a small number of coordinates.</p>
+<h2 id="edges-and-their-opposite-vertices">2. Edges and their opposite
+vertices</h2>
+<p>The difference polygon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>P</mi><mo>−</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">Z=P-P</annotation></semantics></math>
+lies in the closed unit disk, its centered inradius is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{width}(P)</annotation></semantics></math>,
+and its perimeter is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>per</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\operatorname{per}(P)</annotation></semantics></math>.
+The last identity follows by merging the directed edge lists of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">-P</annotation></semantics></math>
+in angle order, adding parallel edges of the same direction. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">2m</annotation></semantics></math>
+vertices, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m\le n</annotation></semantics></math>.
+Every angular gap between consecutive vertex rays is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>arccos</mo><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\arccos\operatorname{width}(P)</annotation></semantics></math>:
+the two endpoints have projections at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{width}(P)</annotation></semantics></math>
+on the outward normal. Summing gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>W</mi><mi>m</mi></msub><mo>≤</mo><msub><mi>W</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{width}(P)\le W_m\le W_n</annotation></semantics></math>.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m=n</annotation></semantics></math>
+no merge occurred. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>j</mi><mo>+</mo><mi>n</mi></mrow></msub><mo>=</mo><mi>−</mi><msub><mi>z</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">z_{j+n}=-z_j</annotation></semantics></math>
+for the vertices in order. Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_j=1</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>z</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">z_{j+1}-z_j</annotation></semantics></math>
+comes from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+otherwise. Selecting one edge of each antipodal pair gives the closure
+condition
+<span id="closure" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>s</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub><msub><mi>z</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{closure}
+ 0=\tfrac12\sum_j s_j(z_{j+1}-z_j)=\sum_j c_j z_j .</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+Conversely, given such a centered
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>-gon
+with genuine vertices satisfying <a href="#closure" data-reference-type="eqref" data-reference="closure">(1)</a>,
+concatenate the selected edges in direction order. They are nonparallel
+and sum to zero. Consecutive directions turn through less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>,
+since otherwise all lie in a closed half-plane, impossible by closure.
+They form a convex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-gon:
+for each edge the projections of the subsequent steps onto its inward
+normal are first positive and then negative, returning to the supporting
+line only at the end. Merging with the negatives recovers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+up to translation, fixed by its center. The diameter is one if the
+largest radius is one.</p>
+<p>Call a difference polygon <em>saturated</em> when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m=n</annotation></semantics></math>
+and all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|z_j|=1</annotation></semantics></math>.
+In this case let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>j</mi></msub><annotation encoding="application/x-tex">g_j</annotation></semantics></math>
+be its consecutive angular gaps over a half-turn, of sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.
+Then
+<span id="saturated" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>per</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>cos</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><munder><mo>max</mo><mi>j</mi></munder><msub><mi>g</mi><mi>j</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{saturated}
+ \operatorname{per}(P)=\sum_j f(g_j),\qquad \operatorname{width}(P)=\cos\bigl(\tfrac12\max_j g_j\bigr).</annotation></semantics></math><span class="equation-tag">(2)</span></span></p>
+<p>We recall the fixed vertices in Eriksson [<a href="#ref-EW">10,
+Section 6.2</a>]. When an edge of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+is traversed as the difference of two points of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+one point moves on a side and the other stays at a vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>j</mi></msub><annotation encoding="application/x-tex">H_j</annotation></semantics></math>.
+We have
+<span id="fixed" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>j</mi><mo>+</mo><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mi>j</mi></msub><mo>−</mo><msub><mi>H</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mi>j</mi></msub><msub><mi>z</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{fixed}
+ H_{j+n}=H_j,\qquad H_j-H_{j-1}=c_j z_j.</annotation></semantics></math><span class="equation-tag">(3)</span></span>
+Indeed, when the moving point switches at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p-q</annotation></semantics></math>
+the fixed point changes from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+or conversely. A run consists of consecutive edges between switches,
+read cyclically modulo the half-turn with the antiperiodic sign
+convention. Different runs have different fixed vertices. To see this,
+the directions exposing a specified vertex as the first point form an
+open arc shorter than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.
+Edge normals of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+within it record exactly the events when that vertex stays fixed as
+first point, since no edge normal of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is inside the arc. Events with that vertex fixed as second point form
+the antipodal list. Thus its events are consecutive modulo a half-turn.
+The distinct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>j</mi></msub><annotation encoding="application/x-tex">H_j</annotation></semantics></math>
+are extreme points of their convex hull since they are extreme in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.</p>
+<p>The number of runs is odd, and one switch alone contradicts <a href="#closure" data-reference-type="eqref" data-reference="closure">(1)</a>. On sum-zero variations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+of the angular gaps of a saturated polygon, fixing the initial angle,
+the differential of closure is
+<span id="actual" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">i</mi><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub><msub><mi>z</mi><mi>j</mi></msub><munder><mo>∑</mo><mrow><mi>k</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>−</mi><mi mathvariant="normal">i</mi><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>H</mi><mi>k</mi></msub><msub><mi>x</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{actual}
+ \mathrm i\sum_j c_j z_j\sum_{k&lt;j}x_k=-\mathrm i\sum_k H_k x_k.</annotation></semantics></math><span class="equation-tag">(4)</span></span>
+This follows by summing <a href="#fixed" data-reference-type="eqref" data-reference="fixed">(3)</a> over a tail. The map is onto the
+plane since at least three distinct extreme points occur.</p>
+<div id="lagrange" class="lemma">
+<p><strong>Lemma 5</strong>. <em>At a saturated local perimeter maximum
+there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">a\in\mathbb R</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">b\in\mathbb R^2</annotation></semantics></math>
+with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>j</mi></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>⋅</mo><msub><mi>H</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\cos(g_j/2)=a+b\cdot H_j.</annotation></semantics></math>
+At a saturated width maximum the gaps strictly smaller than the largest
+gap occur in at most two runs.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For perimeter use <a href="#actual" data-reference-type="eqref" data-reference="actual">(4)</a>, <a href="#saturated" data-reference-type="eqref" data-reference="saturated">(2)</a> and Lagrange multipliers.
+Nearby positive gaps with the same signs and closure give nearby
+admissible polygons by the reconstruction above. For width write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub><mo>=</mo><mo>max</mo><msub><mi>g</mi><mi>i</mi></msub><mo>−</mo><msub><mi>g</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">q_j=\max g_i-g_j</annotation></semantics></math>
+and vary the nonnegative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>j</mi></msub><annotation encoding="application/x-tex">q_j</annotation></semantics></math>
+using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo>+</mo><mo>∑</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi><mo>−</mo><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">g_j=(\pi+\sum q_i)/n-q_j</annotation></semantics></math>.
+If three positive coordinates belong to distinct runs, variations of sum
+zero among them give the full plane in <a href="#actual" data-reference-type="eqref" data-reference="actual">(4)</a>.
+Decrease their sum slightly and correct closure by the implicit function
+theorem using two independent zero-sum variations among them. All three
+remain positive; the maximum gap decreases. This is the saturated form
+of the support argument of [<a href="#ref-EW">10, Lemma 9</a>]. ◻</p>
+</div>
+<h3 id="proof-of-theorem-both">2.1. Proof of Theorem <a href="#both" data-reference-type="ref" data-reference="both">1</a></h3>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>m</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">n=mk</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m&gt;1</annotation></semantics></math>
+odd, use the regular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>-gon
+on the unit circle and signs alternating in blocks of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+The switches give an alternating sum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+equally spaced directions over a half-turn, zero by the geometric
+series. Both ceilings follow from <a href="#saturated" data-reference-type="eqref" data-reference="saturated">(2)</a>.
+The perimeter bound for arbitrary polygons is also recalled below.</p>
+<p>For a power of two, all gaps in a saturated polygon cannot be equal:
+by <a href="#closure" data-reference-type="eqref" data-reference="closure">(1)</a> the sign polynomial of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+would vanish at a primitive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>th
+root of unity, of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+Thus in Lemma <a href="#lagrange" data-reference-type="ref" data-reference="lagrange">5</a> the multiplier
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+is nonzero. The largest gaps occur at fixed vertices minimizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>⋅</mo><msub><mi>H</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">b\cdot H_j</annotation></semantics></math>,
+hence in at most two runs. A common maximizer is saturated by [<a href="#ref-OCG">8</a>; <a href="#ref-EP">9</a>], so by the second
+assertion of the lemma it has at most four runs, and therefore exactly
+three.</p>
+<p>Three runs mean the successive nonzero steps in <a href="#fixed" data-reference-type="eqref" data-reference="fixed">(3)</a> form a
+unit equilateral triangle. The angle turned from one switch ray to the
+next equals the interior angle of this triangle at the intervening fixed
+vertex, since the nonzero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>j</mi></msub><annotation encoding="application/x-tex">c_j</annotation></semantics></math>
+alternate. Thus each run spans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pi/3</annotation></semantics></math>.
+The shortest run has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor n/3\rfloor</annotation></semantics></math>
+gaps, giving
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mrow><mn>6</mn><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{width}(P)\le\cos\left(\frac{\pi}{6\lfloor n/3\rfloor}\right).</annotation></semantics></math>
+For every dyadic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">n\ge8</annotation></semantics></math>,
+Bingane’s polygon [<a href="#ref-Bingane">3, preprint, Theorem 1</a>]
+has width
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>arcsin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\cos\left(t-\tfrac12\arcsin\left(\tfrac12\sin(2t)\right)\right)
+ &gt;\cos\left(\frac{\pi}{2(n-1)}\right).</annotation></semantics></math>
+Indeed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>arcsin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>t</mi><mo>−</mo><mn>2</mn><msup><mi>t</mi><mn>3</mn></msup><mi>/</mi><mn>3</mn><mo>&gt;</mo><mi>t</mi><mo>−</mo><mi>t</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\arcsin(\tfrac12\sin(2t))\ge t-2t^3/3&gt;t-t/(n-1)</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>π</mi><mn>2</mn></msup><mi>/</mi><mn>3</mn><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">2\pi^2/3&lt;n</annotation></semantics></math>.
+As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo><mo>≤</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3\lfloor n/3\rfloor\le n-1</annotation></semantics></math>,
+this rules out three runs.</p>
+<p>It remains to check
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=4</annotation></semantics></math>.
+A perimeter maximizer is saturated with three runs of lengths
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,1,2</annotation></semantics></math>,
+hence has width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos(\pi/6)</annotation></semantics></math>
+by the preceding geometry. If a quadrilateral had larger width, the
+angular bound would force eight difference vertices, and again three
+runs. This time the triangle of fixed vertices need not be equilateral.
+The interior angles at the two single runs are the corresponding gaps
+and are less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pi/3</annotation></semantics></math>.
+In either single run the side of the difference polygon is a translate,
+up to sign, of the opposite side of the triangle, with the fixed vertex
+translated to zero. Its supporting line thus has distance from zero
+equal to the corresponding altitude. If these altitudes both exceeded
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt3/2</annotation></semantics></math>,
+all three angles of the triangle would exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pi/3</annotation></semantics></math>:
+each altitude is an adjacent side length times the sine of the angle at
+its other endpoint, and every side length is at most one. This is
+impossible.</p>
+<figure>
+<img src="figure-1.png" alt="A convex quadrilateral and its inscribed difference octagon, with two successive edges highlighted.">
+<figcaption>Figure 1. A common optimizer at order four and its difference polygon.
+The triangle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>C</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">ACD</annotation></semantics></math>
+is equilateral, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+bisects the short unit arc about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+The highlighted edges correspond to the two steps from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+fixed.</figcaption>
+</figure>
+<h2 id="uniform-conditioning-of-the-regular-closure-equation">3. Uniform
+conditioning of the regular closure equation</h2>
+<p>The following bound strengthens the two-column conditioning used for
+the perimeter problem in [<a href="#ref-EP">9, Lemma 4.1</a>] in the
+direction needed to control the maximum change of a gap. All operator
+estimates below use the ordinary unnormalized vector norms.</p>
+<div id="inverse" class="lemma">
+<p><strong>Lemma 6</strong>. <em>For every sign word and every sum-zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>L</mi><mi>s</mi></msub><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>5</mn><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">|L_s x|\le5\|x\|_1</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">|A_s|\le1/100</annotation></semantics></math>,
+there is a linear right inverse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>s</mi></msub><annotation encoding="application/x-tex">J_s</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>s</mi></msub><annotation encoding="application/x-tex">L_s</annotation></semantics></math>
+with values in the sum-zero space such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>J</mi><mi>s</mi></msub><mi>y</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>≤</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\|J_s y\|_\infty\le C|y|/n</annotation></semantics></math>
+for an absolute constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Make
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">s(\theta)=s_j</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>j</mi><mi>t</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[jt,(j+1)t)</annotation></semantics></math>
+and continue antiperiodically. The vector
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><mi>θ</mi></msubsup><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi mathvariant="normal">i</mi><msup><mi>e</mi><mrow><mi mathvariant="normal">i</mi><mi>v</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mo>−</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi mathvariant="normal">i</mi><mi>θ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(\theta)=\tfrac12\left(\int_0^\theta s(v)\mathrm ie^{\mathrm iv}\,dv-s(\theta)e^{\mathrm i\theta}\right)</annotation></semantics></math>
+is constant on each of these intervals, jumps by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_j u_j</annotation></semantics></math>
+and satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>+</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>A</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">H(\theta+\pi)=H(\theta)+A_s</annotation></semantics></math>
+by <a href="#closure" data-reference-type="eqref" data-reference="closure">(1)</a>’s summation identity. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>j</mi></msub><annotation encoding="application/x-tex">H_j</annotation></semantics></math>
+denote these regular interval values; unlike <a href="#fixed" data-reference-type="eqref" data-reference="fixed">(3)</a>, they
+need not come from a closed polygon. Their centered values have norm at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>+</mo><mn>1</mn><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\pi+1&lt;5</annotation></semantics></math>.
+The tail summation in <a href="#actual" data-reference-type="eqref" data-reference="actual">(4)</a> still applies because the common
+term vanishes on the sum-zero space. This proves the first
+assertion.</p>
+<p>We claim that the covariance of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>j</mi></msub><annotation encoding="application/x-tex">H_j</annotation></semantics></math>
+with equal weights is bounded below by an absolute positive multiple of
+the identity. Fix a unit projection, denoted by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>,
+and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>2</mn><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h=2\ell(H)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><msup><mi>π</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><mi>h</mi></mrow><annotation encoding="application/x-tex">k=\pi^{-1}\int_0^\pi h</annotation></semantics></math>.
+Changing the sign of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+if necessary, take the maximum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi mathvariant="normal">i</mi><mi>θ</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(\theta)=\ell(e^{\mathrm i\theta})</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_0\in[0,\pi)</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+for the interval of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pi/3</annotation></semantics></math>
+about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\theta_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mo>∫</mo><mi>I</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">B=\int_I|h-k|</annotation></semantics></math>.
+By translating any overhanging part by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≤</mo><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mn>2</mn><mi>π</mi><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">B\le\int_0^\pi |h-k|+2\pi |A_s|.</annotation></semantics></math>
+On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+the function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>s</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">M=h+sv</annotation></semantics></math>
+is absolutely continuous,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>′</mi><mo>=</mo><mi>s</mi><mi>v</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">M'=sv'</annotation></semantics></math>
+almost everywhere, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">v\ge1/2</annotation></semantics></math>.
+Consequently
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi><mi>′</mi><mi>/</mi><msup><mi>v</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">((M-k)/v)'=-(h-k)v'/v^2.</annotation></semantics></math>
+The oscillation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">(M-k)/v</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>B</mi></mrow><annotation encoding="application/x-tex">4B</annotation></semantics></math>.
+Its distance from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>1</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L^1(I)</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>B</mi></mrow><annotation encoding="application/x-tex">2B</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>1</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L^1(I)</annotation></semantics></math>
+distance at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>I</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">(2+4|I|)B</annotation></semantics></math>
+from a constant and at most twice that from one of the two signs, by
+choosing a nearest sign.</p>
+<p>But
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>∫</mo><mi>s</mi><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\left|\int s v\right|\le 2|A_s|</annotation></semantics></math>
+over the whole half-turn centered at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\theta_0</annotation></semantics></math>,
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi mathvariant="normal">i</mi><mi>θ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">s(\theta)e^{\mathrm i\theta}</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>-periodic
+and its integral is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>A</mi><mi>s</mi></msub><mi>/</mi><mi mathvariant="normal">i</mi></mrow><annotation encoding="application/x-tex">2A_s/\mathrm i</annotation></semantics></math>.
+The integral of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt3</annotation></semantics></math>,
+and on the rest of the half-turn it is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">2-\sqrt3</annotation></semantics></math>.
+Hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>I</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi><mo>≥</mo><mn>2</mn><msqrt><mn>3</mn></msqrt><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2(2+4|I|)B\ge2\sqrt3-2-2|A_s|.</annotation></semantics></math>
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">|A_s|\le1/100</annotation></semantics></math>
+this lower bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">2\pi/100</annotation></semantics></math>
+by a fixed positive constant. Cauchy–Schwarz gives the covariance claim.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>j</mi></msub><mo>=</mo><mi>−</mi><mi mathvariant="normal">i</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>j</mi></msub><mo>−</mo><mover><mi>H</mi><mo accent="true">¯</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_j=-\mathrm i(H_j-\overline H)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>H</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline H</annotation></semantics></math>
+the arithmetic mean, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub><msubsup><mi>D</mi><mi>j</mi><mi>𝖳</mi></msubsup></mrow><annotation encoding="application/x-tex">S=n^{-1}\sum_j D_jD_j^{\mathsf T}</annotation></semantics></math>
+has bounded inverse. Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>J</mi><mi>s</mi></msub><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msub><mo>=</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msubsup><mi>D</mi><mi>j</mi><mi>𝖳</mi></msubsup><msup><mi>S</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">(J_sy)_j=n^{-1}D_j^{\mathsf T}S^{-1}y</annotation></semantics></math>
+proves the lemma. ◻</p>
+</div>
+<div id="repair" class="lemma">
+<p><strong>Lemma 7</strong>. <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Φ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi_s(x)</annotation></semantics></math>
+be the unit-radius closure sum with angles
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>t</mi><mo>+</mo><msub><mo>∑</mo><mrow><mi>k</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">jt+\sum_{k&lt;j}x_k</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+of sum zero,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Φ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>A</mi><mi>s</mi></msub><mo>+</mo><msub><mi>L</mi><mi>s</mi></msub><mi>x</mi><mo>+</mo><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\Phi_s(x)=A_s+L_s x+R_s(x).</annotation></semantics></math>
+On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|x\|_1\le r\le1</annotation></semantics></math>
+the remainder has Lipschitz constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(r)</annotation></semantics></math>
+for the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
+norm, uniformly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">s,n</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">|A_s|\le1/100</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\|x\|_1</annotation></semantics></math>
+is sufficiently small, a linear competitor can be corrected to exact
+closure with a gap change of maximum norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>1</mn><mn>2</mn></msubsup><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\|x\|_1^2/n)</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The change in the derivative column indexed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">i</mi><annotation encoding="application/x-tex">\mathrm i</annotation></semantics></math>
+times
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>&gt;</mo><mi>k</mi></mrow></munder><msub><mi>c</mi><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi mathvariant="normal">i</mi><munder><mo>∑</mo><mrow><mi>l</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>x</mi><mi>l</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{j&gt;k} c_j u_j\left(\exp\left(\mathrm i\sum_{l&lt;j}x_l\right)-1\right).</annotation></semantics></math>
+The factors following
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>j</mi></msub><annotation encoding="application/x-tex">c_j</annotation></semantics></math>
+have supremum at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+and total variation at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>r</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\pi r+r</annotation></semantics></math>.
+The nonzero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>j</mi></msub><annotation encoding="application/x-tex">c_j</annotation></semantics></math>
+alternate, so the sum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(r)</annotation></semantics></math>
+by summation by parts. Integrate along a segment. In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>1</mn><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_s(x)=O(\|x\|_1^2)</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>s</mi></msub><mo>+</mo><msub><mi>L</mi><mi>s</mi></msub><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_s+L_s x=0</annotation></semantics></math>,
+the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>↦</mo><mi>−</mi><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><msub><mi>J</mi><mi>s</mi></msub><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y\mapsto-R_s(x+J_s y)</annotation></semantics></math>
+takes a disk of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>1</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">C_1\|x\|_1^2</annotation></semantics></math>
+into itself and contracts there, by Lemma <a href="#inverse" data-reference-type="ref" data-reference="inverse">6</a> and a
+sufficiently large fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>1</mn></msub><annotation encoding="application/x-tex">C_1</annotation></semantics></math>
+followed by sufficiently small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\|x\|_1</annotation></semantics></math>.
+Its fixed point supplies the correction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>s</mi></msub><mi>y</mi></mrow><annotation encoding="application/x-tex">J_s y</annotation></semantics></math>. ◻</p>
+</div>
+<h2 id="comparison-of-both-deficits">4. Comparison of both deficits</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><msub><mi>ε</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\varepsilon=\varepsilon_n</annotation></semantics></math>
+in this section. Positivity follows by the cyclotomic argument above.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">n=2^m</annotation></semantics></math>
+the sign polynomial
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∏</mo><mrow><mi>l</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><msup><mn>2</mn><mi>l</mi></msup></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\prod_{l=0}^{m-1}(1-z^{2^l})</annotation></semantics></math>
+has every coefficient equal to a sign through degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>e</mi><mrow><mi mathvariant="normal">i</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">z=e^{\mathrm it}</annotation></semantics></math>
+its modulus is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>l</mi></msub><msup><mn>2</mn><mi>l</mi></msup><mi>t</mi></mrow><annotation encoding="application/x-tex">\prod_l 2^l t</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|A_s|</annotation></semantics></math>
+is the sign polynomial modulus times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sin(t/2)</annotation></semantics></math>,
+this proves the stated decay. This doubling construction is also used
+in [<a href="#ref-EW">10, Lemma 7</a>].</p>
+<p>Every linear competitor satisfies
+<span id="lower" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>≥</mo><mi>ε</mi><mi>/</mi><mn>5</mn><mo>,</mo><mspace width="2.0em"></mspace><mo>max</mo><msub><mi>x</mi><mi>j</mi></msub><mo>≥</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mo>≥</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mi>/</mi><msqrt><mi>n</mi></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{lower}
+ \|x\|_1\ge\varepsilon/5,\qquad
+ \max x_j\ge\|x\|_1/(2n),\qquad
+ \|x\|_2\ge\|x\|_1/\sqrt n.</annotation></semantics></math><span class="equation-tag">(5)</span></span> For a word
+minimizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|A_s|</annotation></semantics></math>
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><msub><mi>J</mi><mi>s</mi></msub><msub><mi>A</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">x=-J_s A_s</annotation></semantics></math>.
+It has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x\|_\infty=O(\varepsilon/n)</annotation></semantics></math>,
+so simultaneously
+<span id="bench" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>/</mi><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mi>/</mi><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{bench}
+ p'(x)=O(\varepsilon^2/n^2),\qquad w'(x)=O(\varepsilon/n^2).</annotation></semantics></math><span class="equation-tag">(6)</span></span></p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x\|_1=O(\varepsilon)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>=</mo><mi>t</mi><mo>+</mo><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">g_j=t+x_j</annotation></semantics></math>,
+Taylor expansion gives
+<span id="tayp" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>n</mi></msub><mo>−</mo><munder><mo>∑</mo><mi>j</mi></munder><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>p</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">U_n-\sum_j f(g_j)=p'(x)(1+O(n\varepsilon)),\label{tayp}</annotation></semantics></math><span class="equation-tag">(7)</span></span>
+<span id="tayw" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>n</mi></msub><mo>−</mo><mo>cos</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><munder><mo>max</mo><mi>j</mi></munder><msub><mi>g</mi><mi>j</mi></msub><mi>/</mi><mn>2</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><mi>w</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">W_n-\cos\bigl(\max_j g_j/2\bigr)=w'(x)(1+O(n\varepsilon)).\label{tayw}</annotation></semantics></math><span class="equation-tag">(8)</span></span>
+Indeed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mi>‴</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|f'''|</annotation></semantics></math>
+is bounded,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≍</mo><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">-f''(t)=\sin(t/2)/2\asymp1/n</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>3</mn></msup><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>∑</mo><msubsup><mi>x</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sum|x_j|^3\le\|x\|_\infty\sum x_j^2</annotation></semantics></math>.
+The width expansion uses the same comparison of the leading derivative
+with the bounded second derivative.</p>
+<h3 id="from-linear-competitors-to-polygons">4.1. From linear competitors to
+polygons</h3>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x\|_1=O(\varepsilon)</annotation></semantics></math>
+use Lemma <a href="#repair" data-reference-type="ref" data-reference="repair">7</a>. The change has maximum norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\varepsilon^2/n)</annotation></semantics></math>
+and Euclidean norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>/</mi><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\varepsilon^2/\sqrt n)</annotation></semantics></math>.
+By <a href="#lower" data-reference-type="eqref" data-reference="lower">(5)</a>, both linear costs change by relative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\varepsilon)</annotation></semantics></math>.
+The corrected gaps are positive and yield a saturated difference polygon
+by <a href="#closure" data-reference-type="eqref" data-reference="closure">(1)</a>. Equations <a href="#tayp" data-reference-type="eqref" data-reference="tayp">(7)</a>–<a href="#tayw" data-reference-type="eqref" data-reference="tayw">(8)</a> give the asserted cost inequalities. In
+particular the competitor in <a href="#bench" data-reference-type="eqref" data-reference="bench">(6)</a> supplies
+a polygon with both estimates in <a href="#bench" data-reference-type="eqref" data-reference="bench">(6)</a>. For any
+other linear competitor, either both costs exceed the corresponding
+costs of that polygon, or at least one cost is bounded by the
+corresponding order in <a href="#bench" data-reference-type="eqref" data-reference="bench">(6)</a>. In the latter case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x\|_1=O(\varepsilon)</annotation></semantics></math>
+by <a href="#lower" data-reference-type="eqref" data-reference="lower">(5)</a>. This proves the second part of
+Theorem <a href="#joint" data-reference-type="ref" data-reference="joint">3</a>.</p>
+<h3 id="from-polygons-to-linear-competitors">4.2. From polygons to linear
+competitors</h3>
+<p>We may likewise suppose at least one polygon cost satisfies its bound
+in <a href="#bench" data-reference-type="eqref" data-reference="bench">(6)</a>; otherwise the linear benchmark
+suffices. We detail the resulting localization, using the normal-cone
+estimates of [<a href="#ref-GL">7</a>; <a href="#ref-OCG">8</a>; <a href="#ref-EP">9</a>].</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mi>/</mi><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w(P)=O(\varepsilon/n^2)</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>arccos</mo><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>t</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">2\arccos\operatorname{width}(P)\le t+O(\varepsilon/n),</annotation></semantics></math>
+since the absolute derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>arccos</mo><annotation encoding="application/x-tex">\arccos</annotation></semantics></math>
+up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>n</mi></msub><annotation encoding="application/x-tex">W_n</annotation></semantics></math>
+on this positive interval is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>.
+This forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>
+difference vertices: with fewer we would need a gap at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi/(n-1)</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>=</mo><mi>t</mi><mo>+</mo><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">g_j=t+x_j</annotation></semantics></math>
+for the gaps. The positive deviations sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\varepsilon)</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x\|_1=O(\varepsilon)</annotation></semantics></math>.
+Each radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>j</mi></msub><annotation encoding="application/x-tex">r_j</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>cos</mo><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r_j\cos b_j=\operatorname{width}(P)</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>a</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">b_j\in[0,a/2]</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mo>arccos</mo><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a=2\arccos\operatorname{width}(P)</annotation></semantics></math>.
+We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>b</mi><mi>j</mi></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">g_j\le b_j+b_{j+1}</annotation></semantics></math>
+from the common side normal, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><mn>2</mn><mo>−</mo><msub><mi>b</mi><mi>j</mi></msub><mo>≤</mo><mi>a</mi><mo>−</mo><msub><mi>g</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a/2-b_j\le a-g_j</annotation></semantics></math>.
+The derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>width</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>sec</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\operatorname{width}(P)\sec b</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tan(a/2)</annotation></semantics></math>
+there. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1-r_j=O(\varepsilon/n)</annotation></semantics></math>.</p>
+<p>If instead
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>/</mi><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(P)=O(\varepsilon^2/n^2)</annotation></semantics></math>,
+use the normal cones at the difference vertices. Over a half-turn their
+lengths
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ω</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\omega_j</annotation></semantics></math>
+sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>;
+denote the signed difference between a vertex ray and its cone midpoint
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>j</mi></msub><mo>∈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>π</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_j\in(-\pi/2,\pi/2)</annotation></semantics></math>.
+Integrating the support function over these cones gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>per</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>r</mi><mi>j</mi></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><msub><mi>δ</mi><mi>j</mi></msub><mo>≤</mo><mi>m</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>/</mi><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>U</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{per}(P)=\sum_{j=0}^{m-1}r_j f(\omega_j)\cos\delta_j\le m f(\pi/m)\le U_n .</annotation></semantics></math>
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+is the number of opposite vertex pairs. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>n</mi></msub><mo>−</mo><msub><mi>U</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≍</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">U_n-U_{n-1}\asymp n^{-3}</annotation></semantics></math>
+by differentiation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m=n</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>v</mi><mo>≤</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">0\le v\le\pi</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>c</mi><mi>t</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(t)+f'(t)(v-t)-f(v)\ge c t(v-t)^2</annotation></semantics></math>
+with absolute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>:
+integrate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≥</mo><mi>z</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-f''(z)=\sin(z/2)/2\ge z/(2\pi)</annotation></semantics></math>
+on the segment with the Taylor weight. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mi>j</mi></msub><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_j(\omega_j-t)^2=O(\varepsilon^2/n)</annotation></semantics></math>;
+in particular each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>j</mi></msub><mo>∼</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\omega_j\sim t</annotation></semantics></math>.
+It follows that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>j</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo>+</mo><msubsup><mi>δ</mi><mi>j</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\sum_j(1-r_j+\delta_j^2)=O(\varepsilon^2/n),</annotation></semantics></math>
+using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≍</mo><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">f(\omega_j)\asymp1/n</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r_j\to1</annotation></semantics></math>
+uniformly by the radius term and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo>cos</mo><msub><mi>δ</mi><mi>j</mi></msub><mo>≫</mo><msubsup><mi>δ</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">1-\cos\delta_j\gg\delta_j^2</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mi>j</mi></msub><mo>+</mo><msub><mi>ω</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>+</mo><msub><mi>δ</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>δ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">g_j=(\omega_j+\omega_{j+1})/2+\delta_{j+1}-\delta_j</annotation></semantics></math>
+with the indicated orientation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x\|_1=O(\varepsilon)</annotation></semantics></math>
+again.</p>
+<p>In either case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>=</mo><mi>t</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_j=t+O(\varepsilon)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1-r_j=o(n^{-2})</annotation></semantics></math>.
+At fixed gaps the lengths of the chords increase with either endpoint
+radius, with derivative at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">c_1/n</annotation></semantics></math>
+all the way to unit radii. Indeed the derivative for radii
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>r</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">r,r'</annotation></semantics></math>
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>r</mi><mo>−</mo><mi>r</mi><mi>′</mi><mo>cos</mo><msub><mi>g</mi><mi>j</mi></msub></mrow><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>r</mi><msup><mi>′</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>r</mi><mi>r</mi><mi>′</mi><mo>cos</mo><msub><mi>g</mi><mi>j</mi></msub></mrow></msqrt></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{r-r'\cos g_j}{\sqrt{r^2+r'^2-2rr'\cos g_j}},</annotation></semantics></math>
+with numerator comparable to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">n^{-2}</annotation></semantics></math>
+and denominator comparable to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">n^{-1}</annotation></semantics></math>.
+Thus
+<span id="radial" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>U</mi><mi>n</mi></msub><mo>−</mo><munder><mo>∑</mo><mi>j</mi></munder><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mn>1</mn></msub><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><munder><mo>∑</mo><mi>j</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>W</mi><mi>n</mi></msub><mo>−</mo><mo>cos</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><munder><mo>max</mo><mi>j</mi></munder><msub><mi>g</mi><mi>j</mi></msub><mi>/</mi><mn>2</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{radial}
+ p(P)\ge U_n-\sum_j f(g_j)+(c_1/n)\sum_j(1-r_j),\qquad
+ w(P)\ge W_n-\cos\bigl(\max_j g_j/2\bigr).</annotation></semantics></math><span class="equation-tag">(9)</span></span></p>
+<p>For a polygon localized by width the radial term need not yet be
+sufficiently small. Take a saturated width maximizer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mo>*</mo></msub><annotation encoding="application/x-tex">P_*</annotation></semantics></math>,
+which exists by [<a href="#ref-EW">10, Theorem 6</a>]. Its width deficit
+is no greater than that of the given polygon. In this case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mo>*</mo></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x_*\|_1=O(\varepsilon)</annotation></semantics></math>
+by the width argument, hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(P_*)=O(\varepsilon^2/n)</annotation></semantics></math>
+by <a href="#tayp" data-reference-type="eqref" data-reference="tayp">(7)</a>. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(P)&gt;p(P_*)</annotation></semantics></math>,
+replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mo>*</mo></msub><annotation encoding="application/x-tex">P_*</annotation></semantics></math>;
+this improves both costs weakly. Otherwise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(P)=O(\varepsilon^2/n)</annotation></semantics></math>
+already. For a polygon localized by perimeter this bound holds without
+replacement.</p>
+<p>In all cases we now have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_j(1-r_j)=O(\varepsilon^2)</annotation></semantics></math>
+by <a href="#radial" data-reference-type="eqref" data-reference="radial">(9)</a> and concavity. Rotate the first
+vertex to the positive real axis. Closure and Lemma <a href="#repair" data-reference-type="ref" data-reference="repair">7</a> give
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Φ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo>+</mo><msub><mi>L</mi><mi>s</mi></msub><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">|\Phi_s(x)|=O(\varepsilon^2),\qquad |A_s+L_s x|=O(\varepsilon^2).</annotation></semantics></math>
+It follows that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|A_s|=O(\varepsilon)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>≥</mo><msub><mi>c</mi><mn>2</mn></msub><mi>ε</mi></mrow><annotation encoding="application/x-tex">\|x\|_1\ge c_2\varepsilon</annotation></semantics></math>
+by minimality of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+and Lemma <a href="#inverse" data-reference-type="ref" data-reference="inverse">6</a>. Correct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>J</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>s</mi></msub><mo>+</mo><msub><mi>L</mi><mi>s</mi></msub><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-J_s(A_s+L_s x)</annotation></semantics></math>
+to obtain a linear competitor. As in the forward comparison, both costs
+change by relative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\varepsilon)</annotation></semantics></math>
+from their values at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Using <a href="#radial" data-reference-type="eqref" data-reference="radial">(9)</a> and <a href="#tayp" data-reference-type="eqref" data-reference="tayp">(7)</a>–<a href="#tayw" data-reference-type="eqref" data-reference="tayw">(8)</a> proves the first part of Theorem <a href="#joint" data-reference-type="ref" data-reference="joint">3</a>.</p>
+<h2 id="width-of-a-longest-polygon">5. Width of a longest polygon</h2>
+<p>The order estimates of Theorem <a href="#scale" data-reference-type="ref" data-reference="scale">4</a> follow from <a href="#lower" data-reference-type="eqref" data-reference="lower">(5)</a>, <a href="#bench" data-reference-type="eqref" data-reference="bench">(6)</a> and
+Theorem <a href="#joint" data-reference-type="ref" data-reference="joint">3</a>. To prove its last assertion take any
+perimeter maximizer. It is saturated, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x\|_1=O(\varepsilon)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mi>/</mi><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\|x\|_2=O(\varepsilon/\sqrt n)</annotation></semantics></math>
+by the preceding perimeter estimates and <a href="#tayp" data-reference-type="eqref" data-reference="tayp">(7)</a>. After
+fixing the initial ray, the centered fixed vertices in <a href="#actual" data-reference-type="eqref" data-reference="actual">(4)</a> differ
+from the centered regular interval values in Lemma <a href="#inverse" data-reference-type="ref" data-reference="inverse">6</a> by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\varepsilon)</annotation></semantics></math>
+uniformly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>:
+sum the differences of their jumps from index one up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
+using the same variation estimate as in Lemma <a href="#repair" data-reference-type="ref" data-reference="repair">7</a>, then subtract
+the mean. Thus the covariance lower bound persists for the actual fixed
+vertices.</p>
+<p>The standard deviation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>j</mi></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos(g_j/2)</annotation></semantics></math>
+for uniform
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>ε</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(t\varepsilon/n)</annotation></semantics></math>
+by the mean value theorem and the Euclidean norm estimate on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Lemma <a href="#lagrange" data-reference-type="ref" data-reference="lagrange">5</a> and the covariance bound imply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>ε</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|b|=O(t\varepsilon/n)</annotation></semantics></math>.
+Since the fixed vertices have diameter at most one, the range of these
+cosines is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>ε</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(t\varepsilon/n)</annotation></semantics></math>.
+The absolute derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos(g/2)</annotation></semantics></math>
+is comparable to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+throughout the gap interval, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>max</mo><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max_j x_j=O(\varepsilon/n)</annotation></semantics></math>,
+as the deviations sum to zero. This proves the width assertion. Thus the
+two maximization problems have no common solution at these orders, even
+though a longest polygon is within a constant factor of optimal in width
+deficit.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-Reinhardt"><p>K. Reinhardt, Extremale Polygone gegebenen Durchmessers, <a
+href="https://gdz.sub.uni-goettingen.de/id/PPN37721857X_0031">Jahresber.
+Dtsch. Math.-Ver. <strong>31</strong> (1922), 251–270</a>.</p>
+</li><li id="ref-BF"><p>A. Bezdek and F. Fodor, On convex polygons of maximal width, <a
+href="https://doi.org/10.1007/PL00000413">Arch. Math.
+<strong>74</strong> (2000), 75–80</a>.</p>
+</li><li id="ref-Bingane"><p>C. Bingane, Tight bounds on the maximal perimeter and the maximal
+width of convex small polygons, <a
+href="https://doi.org/10.1007/s10898-022-01181-9">J. Global Optim.
+<strong>84</strong> (2022), 1033–1051</a>; <a
+href="https://arxiv.org/abs/2010.02490">arXiv:2010.02490</a>.</p>
+</li><li id="ref-XLWZ"><p>F. Xue, Y. Lian, J. Wang and Y. Zhang, A note on the maximal
+perimeter and maximal width of a convex small polygon, <a
+href="https://arxiv.org/abs/2108.13284">arXiv:2108.13284</a> (2021).</p>
+</li><li id="ref-Bingane2"><p>C. Bingane, Maximal perimeter and maximal width of a convex small
+polygon, <a
+href="https://arxiv.org/abs/2106.11831">arXiv:2106.11831v2</a>
+(2023).</p>
+</li><li id="ref-MP"><p>B. Mulansky and A. Potschka, A zonogon approach for computing small
+convex polygons of maximum perimeter, <a
+href="https://doi.org/10.1007/s10107-025-02244-x">Math. Program.
+<strong>218</strong> (2026), 563–589</a>; <a
+href="https://doi.org/10.1007/s10107-025-02257-6">correction</a>.</p>
+</li><li id="ref-GL"><p>J. Guo and Y. Luo, Reinhardt’s maximum-perimeter polygon problem for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n=16,32,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>64</mn><annotation encoding="application/x-tex">64</annotation></semantics></math>,
+<a href="https://arxiv.org/abs/2608.08001v3">arXiv:2608.08001v3</a>
+(2026).</p>
+</li><li id="ref-OCG"><p>A. Tolmachev, <a
+href="https://opencombgeo.github.io/reading/reinhardt-diameter-contacts/">Diameter
+contacts in polygons of maximum perimeter</a>, <a
+href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted
+Mathematical Research in Combinatorial Geometry</a> (2026).</p>
+</li><li id="ref-EP"><p>L. Eriksson, Diameter saturation and a sharp deficit formula in
+Reinhardt’s maximum perimeter problem, <a
+href="https://airr.science/papers/ARR-2026-4R24AFV7988KGRRT/versions/v1/">AIRR.SCIENCE
+ARR-2026-4R24AFV7988KGRRT, v1</a> (2026).</p>
+</li><li id="ref-EW"><p>L. Eriksson, The widest small 16-gons and 32-gons, and a reduction
+for every dyadic order, <a
+href="https://airr.science/papers/ARR-2026-0YF39P5JHY8XE8TP/versions/v1/">AIRR.SCIENCE
+ARR-2026-0YF39P5JHY8XE8TP, v1</a> (2026).</p>
+</li><li id="ref-ER"><p>L. Eriksson, The sharp perimeter-to-width ratio for polygons with 8,
+16, 32 and 64 sides, <a
+href="https://airr.science/papers/ARR-2026-1QFKHPJJQG9X7VBS/versions/v1/">AIRR.SCIENCE
+ARR-2026-1QFKHPJJQG9X7VBS, v1</a> (2026).</p>
+</li><li id="ref-E64"><p>L. Eriksson, The widest polygons of diameter one with 16, 32 and 64
+sides, <a
+href="https://airr.science/papers/ARR-2026-482KW9RP0Q90EAKA/versions/v1/">AIRR.SCIENCE
+ARR-2026-482KW9RP0Q90EAKA, v1</a> (2026).</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Perimeter and width of small polygons: simultaneous optimization, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, January 1, 2027. <a href="https://opencombgeo.github.io/preprints/small-polygons-simultaneous-perimeter-width.pdf">https://opencombgeo.github.io/preprints/small-polygons-simultaneous-perimeter-width.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2027smallpolygonsjoint,
+ author = {Alexander Tolmachev},
+ title = {Perimeter and width of small polygons: simultaneous optimization},
+ year = {2027},
+ howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+ url = {https://opencombgeo.github.io/preprints/small-polygons-simultaneous-perimeter-width.pdf}
+}
+</pre></details></div></main></body></html>

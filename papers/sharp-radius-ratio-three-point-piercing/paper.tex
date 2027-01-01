@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\DD}{\mathcal D}
+\title{The sharp radius ratio for piercing pairwise intersecting disks by three points}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\hypersetup{pdftitle={The sharp radius ratio for piercing pairwise intersecting disks by three points},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Every finite family of pairwise intersecting disks in the plane with largest-to-smallest radius ratio at most $3+2\sqrt3$ can be pierced by three points. This extends the ratio three of Keil and Mondal and matches the obstruction implicit in Danzer's ten-disk construction. When there is no common point, the construction uses three disks tangent to a smallest disk meeting the family and takes linear time. If the largest member radius is $M$, all three points can be placed within distance $M/(3+2\sqrt3)$ of the minimax center. We also give counterexamples above the threshold in which all but one disk have the same radius.
+\end{abstract}
+\noindent\textbf{Keywords:} disk piercing, geometric transversals, pairwise intersection, disk graphs.
+
+\section{Introduction}
+
+A set of points \emph{pierces} a family of sets if each member contains at least one of the points. We consider finite nonempty families of closed Euclidean disks of positive radii in the plane. For pairwise intersecting disks, four points always suffice~\cite{Danzer,CKM}. With equal radii, three suffice; see Biniaz, Bose and Wang~\cite{BBW} for linear-time constructions. Keil and Mondal~\cite[Theorem~4.8]{KM} proved that three still suffice when the radii lie in $[1,3]$ and suggested extending this range~\cite[Section~5]{KM}. We determine the endpoint.
+
+Write $B(x,s)$ for the closed disk with center $x$ and radius $s$, and set
+\[
+ R=3+2\sqrt3=6.46410\ldots .
+\]
+For a family $\DD$ let $m$ and $M$ denote its least and greatest radii. Let $B(O,q)$ be a smallest disk meeting every member of $\DD$, allowing $q=0$.
+
+\begin{theorem}\label{main}
+If $\DD$ is pairwise intersecting and $M/m\le R$, three points in $B(O,M/R)$ suffice to pierce $\DD$. They can be found in deterministic linear time in the real-RAM model. The distance bound $M/R$ is best possible for every prescribed $m,M$ in this range.
+\end{theorem}
+
+\begin{theorem}\label{counter}
+For each $S>R$ there are fifteen pairwise intersecting disks of radii in $[1,S]$ that cannot be pierced by any three points. One disk has radius one. The other fourteen have a common radius, which may be chosen arbitrarily close to $R$ from above.
+\end{theorem}
+
+The negative side of the radius threshold is already implicit in Danzer's work. His Satz~2(b)~\cite[p.~114]{Danzer} states the range $[1,6.5]$. His construction in Section~7, equation~(24), starts with a unit disk and three mutually tangent disks of radius $R$ touching it. The copies in Definition~5 there can be taken arbitrarily close to their models, and the intervening enlargement can be arbitrarily small. Thus the ten-disk construction has radius ratio arbitrarily close to $R$. Har-Peled et al.~\cite[Section~5]{HP} also use the four tangent disks in their thirteen-member construction, which includes halfplanes before inversion. For a different question, the minimum number of members, see also the nine-homothet result and integer example in~\cite{OCG}. Biniaz, Bose and Wang~\cite[Theorem~3]{BBW} use six auxiliary disks along arcs of a Reuleaux triangle to give nine equal disks requiring three points. In Theorem~\ref{counter} we use successive displacements along those arcs to obtain a four-point obstruction with just two sizes, not a smaller family.
+
+Our positive proof uses the disk $B(O,q)$ as in earlier piercing algorithms. Rather than fix an equilateral triangle, we put the three points in directions determined by the gaps between the antipodes of three contacts. We then reduce the inequality for an arbitrary disk to its two endpoint radii.
+
+\section{Three contact directions}
+
+By scaling lengths by $R/M$, we may assume that $M=R$ and all radii lie in $[1,R]$. Take $O$ as the origin. If $q=0$, the origin pierces the family. Otherwise
+\[
+ q=\min_{x\in\R^2}\max_{B(y,s)\in\DD} (|x-y|-s)>0.
+\]
+Call a disk active if its center has length $s+q$.
+
+\begin{lemma}\label{active}
+There are three active disks whose unit center directions $e_1,e_2,e_3$ strictly surround the origin. Put
+\[
+ h=\arcsin\frac{R}{R+q},\qquad c=\cos h .
+\]
+Every circular gap between these three directions is at most $2h$, and
+\[
+ \pi/3\le h<\pi/2,\qquad 0<c\le1/2,\qquad 0<q\le1 .
+\]
+\end{lemma}
+\begin{proof}
+The convex hull of all active directions contains zero: otherwise moving the origin slightly along a strictly separating direction decreases all the active distances, and the other inequalities retain slack. No two active directions are opposite, as the corresponding centers would be farther apart than the sum of their radii. Carath\'eodory's theorem gives the desired triple, with zero in the interior of its triangle. In particular every gap is less than $\pi$.
+
+Enlarge each of the three active disks to $B((R+q)e_i,R)$. Its center moves by exactly the increase in radius, so it contains the old disk. Pairwise intersection gives the gap bound by the chord formula. Some gap is at least $2\pi/3$, so $h\ge\pi/3$ and $q\le R(2/\sqrt3-1)=1$.
+\end{proof}
+
+Mark the antipodes $-e_i$. For each of their three gaps take the unit direction $v$ bisecting the gap and put a piercing point at
+\begin{equation}\label{recipe}
+ tv,\qquad t=2c .
+\end{equation}
+All these points have distance at most one from the origin.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.90\linewidth]{figure-1.pdf}
+\caption{Left: the three active directions and their antipodes. Right: one gap between antipodes. The point lies on its bisector $v$; the tested center direction $u$ makes angles $\theta$ with $v$ and $\beta$ with the nearer endpoint.}
+\end{figure}
+
+\section{The covering inequality}
+
+Fix $B(y,s)\in\DD$, let $d=|y|$ and first assume $d>0$. Choose a closed gap containing $u=y/d$. Let $\theta$ be the angle from its bisector $v$ to $u$ in absolute value, and $\beta$ the angular distance from $u$ to the nearer endpoint. Then $\theta+\beta\le h$. The condition $tv\in B(y,s)$ is
+\begin{equation}\label{test}
+ F_s(d):=\frac{d^2+4c^2-s^2}{4cd}\le\cos\theta .
+\end{equation}
+If $d\le s$, the function $F_s$ is increasing since $2c\le s$. Hence $F_s(d)\le F_s(s)=c/s\le c\le\cos\theta$. If $d=0$ all three points work.
+
+It remains to consider $d=s+z$ with $0<z\le q$. Define
+\[
+ B_s=\sqrt{\frac{q(s+R+q)}{(s+q)(R+q)}}.
+\]
+The enlarged active disk opposite the nearer endpoint meets $B(y,s)$. The angle between the two centers as seen from zero is $\pi-\beta$. The cosine law gives
+\[
+ \sin^2(\beta/2)\ge
+ \frac{(z+q)(2(s+R)+z+q)}{4(s+z)(R+q)}
+ \ge \frac zq B_s^2 .
+\]
+Indeed, replace $s+z$ in the denominator by $s+q$ and note that the numerator exceeds or equals $4z(s+R+q)$ by $(q-z)(2(s+R)+q-z)$. As $\pi/6\le h-\beta/2\le\pi/2$,
+\begin{equation}\label{angle}
+ \cos\theta\ge\cos(h-\beta)
+ =c+2\sin(h-\beta/2)\sin(\beta/2)
+ \ge c+\sqrt{z/q}\,B_s .
+\end{equation}
+
+\begin{lemma}\label{endpoint}
+For $1\le s\le R$ we have $F_s(s+q)-c\le B_s$.
+\end{lemma}
+\begin{proof}
+In the variable $a=1/(s+q)$ the two sides are
+\[
+ \frac{q}{2c}-c+\frac{4c^2-q^2}{4c}a,\qquad
+ \sqrt{\frac{q(1+Ra)}{R+q}},
+\]
+respectively. The first is affine and the second concave, so it suffices to check $s=R$ and $s=1$.
+
+At $s=R$ put $L=R+q$. Since $c^2=1-R^2/L^2$,
+\[
+ B_R=c,\qquad F_R(L)-c=\frac{c(L-2)^2}{4L}\le c .
+\]
+The last inequality follows from $R\le L\le 4+2\sqrt3$, the upper root of $L^2-8L+4=0$.
+
+At $s=1$ it suffices to bound $q(2+q)/(4c(1+q))$ by $B_1$, since the omitted term in $F_1(1+q)-c$ is $-cq/(1+q)$. Squaring and using $c^2=q(2R+q)/(R+q)^2$ gives the equivalent inequality
+\[
+ P(q):=16(1+q)(2R+q)(1+R+q)-(2+q)^2(R+q)^3\ge0 .
+\]
+The coefficients of $q^2,q^3,q^4,q^5$ are respectively
+\[
+ -247-150\sqrt3,\quad -87-60\sqrt3,\quad -13-6\sqrt3,\quad -1 .
+\]
+Thus $P$ is concave on $[0,1]$. Its endpoint values are $228+136\sqrt3$ and $16+8\sqrt3$, both positive.
+\end{proof}
+
+To interpolate in $z$, multiply by the center distance first. The quadratic
+\[
+ (s+z)(F_s(s+z)-c)
+ =\frac{2sz+z^2+4c^2-4c^2(s+z)}{4c}
+\]
+is convex in $z$ and nonpositive at zero. By Lemma~\ref{endpoint},
+\[
+ F_s(s+z)-c\le\frac{z(s+q)}{q(s+z)}\,B_s
+ \le\sqrt{z/q}\,B_s .
+\]
+For the last inequality put $x=\sqrt{z/q}$ and use $(1-x)(s-qx)\ge0$. This proves~\eqref{test} by~\eqref{angle}.
+
+\subsection{Localization and construction time}
+
+To see that the distance bound in Theorem~\ref{main} cannot be decreased, put $a=M/R$. Take three radius-$M$ disks with centers $(M+a)e_i$ in directions separated by $2\pi/3$ and add $B(0,m)$, where $a\le m\le M$. The three outer disks are pairwise tangent and meet the central one. Their smallest intersecting disk is $B(0,a)$: for any nonzero displacement $x$ some $x\cdot e_i\le0$, and then $|x-(M+a)e_i|>M+a$. The same minimizer works for all four disks. Every point hitting even one outer disk has distance at least $a$ from the origin.
+
+The smallest intersecting disk can be found in deterministic linear time by the fixed-dimensional optimization used in~\cite[Section~4.3]{CKM} and~\cite[Section~2.1]{BBW}. We use exact real arithmetic with square roots and comparisons. When $q>0$ the active directions are found in one scan. Choose any one and then the closest active direction on either side of its antipode in circular order. These exist since all active gaps are less than $\pi$, and the three selected directions strictly surround the origin. Bisectors of gaps shorter than $\pi$ are normalized sums of their endpoint vectors; $c$ is obtained by a square root. No sorting or inverse trigonometric evaluation is required. This completes the proof of Theorem~\ref{main}.
+
+\section{Sharpness with two radii}
+
+We prove Theorem~\ref{counter}. The central disk and the three large tangent disks come from Danzer~\cite[Section~7]{Danzer}. For the auxiliary disks we use the Reuleaux triangle as in Biniaz, Bose and Wang~\cite[Theorem~3]{BBW}. The order in which the auxiliary centers approach its corners will matter.
+
+Let $e_1,e_2,e_3$ be unit vectors at angles $2\pi/3$ from each other. Put
+\[
+ C=B(0,1),\qquad a_i=(1+R)e_i,\qquad A_i=B(a_i,R).
+\]
+Since $\sqrt3(1+R)=2R$, the outer disks $A_i$ are tangent in pairs at $P_{ij}=(a_i+a_j)/2$ and have no common point. Each touches $C$ at $e_i$.
+
+For distinct $i,j,k$, start at $a_j$ and move through an angle $t\in(0,\pi/6)$ along the shorter arc about $a_i$ toward $a_k$. Denote the new center by $b_{ji}(t)$ and the radius-$R$ disk about it by $D_{ji}(t)$. We call this a disk of group $j$. It touches $A_i$ at a point other than $P_{ij}$. It also meets $C$ strictly: indeed
+\[
+ a_i\cdot(b_{ji}(t)-a_i)=-2R(1+R)\cos(\pi/6-t)
+\]
+decreases from its initial value, so $|b_{ji}(t)|<1+R$.
+
+All such disks meet one another and the outer disks. Their centers lie on the boundary of the Reuleaux triangle $\bigcap_i B(a_i,2R)$ of diameter $2R$. To see this directly, each arc stays in the three disks defining the triangle by the chord formula. For a point $x$ of the triangle other than $a_i$, the vector $x-a_i$ makes angles at most $\pi/2$ with both edges from $a_i$, by the other two disk constraints. Thus the distance from $x$ to a moving point of the arc about $a_i$ is greatest at an endpoint, by the cosine law. The case $x=a_i$ is immediate.
+
+\paragraph{Choosing eight auxiliary disks.}
+For all sufficiently small positive parameters, the following exclusions hold simultaneously for all distinct $i,j,k$:
+\begin{enumerate}
+\item No point of $C$ belongs to auxiliary disks of two different groups.
+\item The point $P_{ij}$ is in neither $A_k$ nor any group-$k$ auxiliary disk. It is also outside every $D_{ji}(t)$ and $D_{ij}(t)$.
+\item $A_k\cap D_{ji}(t)\cap D_{ij}(u)=\varnothing$.
+\end{enumerate}
+Except for the distinct tangencies in the second assertion, these follow by taking the parameters to zero. Indeed an empty intersection of finitely many closed bounded disks persists under sufficiently small changes of their centers and radii: otherwise a convergent subsequence of common points contradicts emptiness.
+
+For each ordered pair $(j,i)$ we designate one auxiliary disk as primary. We also require a witness for it: if the primary is $D_{ji}(t)$, there must be a selected $D_{kj}(u)$ such that
+\begin{equation}\label{witness}
+ A_k\cap D_{ji}(t)\cap D_{kj}(u)=\varnothing .
+\end{equation}
+For fixed positive $u$ this holds for all sufficiently small $t>0$. In the limit the first two disks meet only at $P_{jk}$, which the third misses by its distinct tangency with $A_j$.
+
+The map $(j,i)\mapsto(k,j)$ consists of two cycles of length three. In each cycle write the pairs in successor order as $a,b,c$, using these letters as subscripts on $D$. Select, in this order,
+\[
+ D_c(t_0),\quad D_b(t_1),\quad D_a(t_2),\quad D_c(t_3).
+\]
+Choose $t_0$ small enough for the three exclusions above, then each $t_r$ positive and sufficiently smaller than its predecessor so that the preceding disk is a witness for the new disk. The last three disks in the list are primary. This supplies one primary for each pair and eight auxiliary disks in total.
+
+\paragraph{Separating the contacts.}
+Move all auxiliary centers toward zero by a common small contraction. Their mutual distances decrease strictly, and their distances to every $a_i$ become strictly less than $2R$ by convexity, since $|a_i|<2R$. Next increase the radius of every noncentral disk to the same $S'$ with $R<S'<S$ sufficiently close to $R$, putting the outer centers at $(1+S')e_i$. The outer disks now meet strictly in pairs since $\sqrt3(1+S')<2S'$. Finally make a second copy of each outer disk by rotating its center about zero through a common sufficiently small positive angle. All six outer disks touch $C$ at distinct points. All other pairwise intersections are strict.
+
+At every step preserve the three exclusions and~\eqref{witness}. In the second exclusion replace $P_{ij}$ by the entire intersection of any two outer disks from groups $i$ and $j$, respectively. This is possible by the same compactness argument, since each exclusion concerns finitely many empty intersections, and at zero rotation the two copies coincide.
+
+\paragraph{Why three points fail.}
+Suppose $X,Y,Z$ pierce the fifteen disks, with $X\in C$. Then $X$ meets at most one outer disk. Of the two other points, one, say $Y$, meets at least three outer disks, hence outer disks from two groups $i,j$. By the second exclusion, $Y$ misses group $k$ entirely, so $Z$ must meet at least one group-$k$ outer disk. Also $Y$ misses the primaries with indices $(j,i)$ and $(i,j)$. By the third exclusion $Z$ cannot meet both. Hence $X$ meets one, say the primary of group $i$. It misses the other and every group-$k$ auxiliary disk by the first exclusion. Thus $Z$ must meet the group-$j$ primary with index $(j,i)$ and its group-$k$ witness, contrary to~\eqref{witness}.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\clearpage
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{0pt}
+\bibitem{Danzer} L. Danzer, Zur L\"osung des Gallaischen Problems \"uber Kreisscheiben in der euklidischen Ebene, \href{https://real-j.mtak.hu/5463/1/StudScientMath_21.pdf\#page=136}{Studia Sci. Math. Hungar. \textbf{21} (1986), 111--134}.
+\bibitem{CKM} P. Carmi, M. J. Katz and P. Morin, Stabbing pairwise intersecting disks by four points, \href{https://arxiv.org/abs/1812.06907}{arXiv:1812.06907}.
+\bibitem{BBW} A. Biniaz, P. Bose and Y. Wang, Simple linear time algorithms for piercing pairwise intersecting disks, \href{https://cglab.ca/~biniaz/papers/Piercing%20Unit%20Disks.pdf}{author version}.
+\bibitem{KM} J. M. Keil and D. Mondal, Finding cliques in geometric intersection graphs with grounded or stabbed constraints, \href{https://arxiv.org/abs/2512.18223}{arXiv:2512.18223} (2025).
+\bibitem{HP} S. Har-Peled, H. Kaplan, W. Mulzer, L. Roditty, P. Seiferth, M. Sharir and M. Willert, Stabbing pairwise intersecting disks by five points, \href{https://arxiv.org/abs/1801.03158}{arXiv:1801.03158v3} (2021).
+\bibitem{OCG} A. Tolmachev, \href{https://opencombgeo.github.io/reading/nine-homothet-piercing/}{Piercing nine homothets of a planar convex body}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry} (2026).
+\end{thebibliography}
+\end{document}
