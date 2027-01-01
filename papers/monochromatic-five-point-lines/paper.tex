@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\title{Five Equally Spaced Points in Two-Colored Euclidean Space}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Every red-blue coloring of a sufficiently high-dimensional Euclidean space contains five monochromatic collinear points with consecutive distances one. Six points cannot be forced in any dimension, by a theorem of Erd\H{o}s et al. We also force either three red points or sixteen blue points, and either four red points or nine blue points, with the same spacing. The proof uses a finite coloring problem on squared distances. For the asymmetric pair of lengths three and sixteen we obtain an exact arithmetic criterion: on the grid $d^{-1}\mathbb Z$, every coloring contains a red quadratic list of length three or a blue one of length sixteen with second difference two if and only if $323$ divides $d$. For five points, 130 integer labels suffice: in every two-coloring some five terms with constant second difference 20 have the same color. We verify the finite assertions by exhaustive search and use a result on coloring concentric spheres to pass from labels to points.
+\end{abstract}
+
+\section{Introduction}
+
+How long a monochromatic arithmetic progression with a prescribed step length can one force by increasing the dimension? The length of the step matters: if it were free, even on a line van der Waerden's theorem would give arbitrarily long progressions. We fix the length to be one and allow any direction.
+
+\begin{definition}
+Write $\ell_m=\{0,1,\ldots,m-1\}\subset\mathbb R$. The relation $\mathbb R^n\to(\ell_k,\ell_l)$ means that every red-blue coloring of $\mathbb R^n$ contains a red congruent copy of $\ell_k$ or a blue congruent copy of $\ell_l$. No regularity is imposed on the color classes.
+\end{definition}
+
+Erd\H{o}s, Graham, Montgomery, Rothschild, Spencer and Straus \cite[Theorems 8 and 12]{E} proved that three points can be forced in dimension three but six cannot be forced in any dimension. Currier, Moore and Yip \cite{CMY} obtained three points already in the plane. Hoff, Hu and Liu \cite[Theorem 6]{HHL} proved that four can be forced in dimension four. We determine the maximum length when the dimension is unrestricted.
+
+\begin{theorem}\label{main}
+There is a finite $n$ such that $\mathbb R^n\to(\ell_5,\ell_5)$. Consequently, five is the largest $m$ for which $\mathbb R^n\to(\ell_m,\ell_m)$ holds in some dimension.
+\end{theorem}
+
+For unequal lengths, Hoff, Hu and Liu \cite[Theorems 3--5]{HHL} established the pairs $(3,4)$, $(3,5)$ and $(3,6)$ in dimensions three, four and seven, respectively. In the opposite direction Currier, Moore and Yip \cite[Theorem 1.1]{avoid} constructed colorings avoiding the pairs $(3,20)$, $(4,14)$ and $(5,8)$ in every dimension. A finite coloring argument gives two further positive results, with the longer asymmetric progression obtained by a rigidity and lifting argument.
+
+\begin{theorem}\label{asym}
+For all sufficiently large $n$,
+\[
+ \mathbb R^n\to(\ell_3,\ell_{16})
+ \qquad\text{and}\qquad
+ \mathbb R^n\to(\ell_4,\ell_9).
+\]
+\end{theorem}
+
+These statements leave the least dimensions open. The pairs $(3,17)$ through $(3,19)$, $(4,10)$ through $(4,13)$, and $(5,6)$ and $(5,7)$ are not resolved here. The number of colors is essential: the classical four-color construction in \cite[Theorem 12]{E} avoids even a monochromatic $\ell_3$ in every dimension.
+
+The negative result for six points uses a coloring by squared norm. Along a unit progression the squared norms have second difference two. We use this observation in reverse: we first force a monochromatic list of numbers with this second difference, then realize the list geometrically. The second step uses the earlier result on concentric sets in \cite[Section 2]{radial}. The new part is the obstruction to coloring the numbers, including an exact characterization of the admissible meshes for the pair $(3,16)$.
+
+\section{The finite coloring problem}
+
+\begin{definition}
+For positive integers $N,d$, a list of length $m$ on the labels $V=\{0,\ldots,N-1\}$ is admissible if all its entries are in $V$ and
+\begin{equation}\label{rec}
+ t_{i+2}-2t_{i+1}+t_i=2d\qquad(0\le i\le m-3).
+\end{equation}
+The support of a list is the set of its distinct entries.
+\end{definition}
+
+Repetitions are useful. For example, with $d=10$ the list $(40,10,0,10,40)$ has only three labels, so prohibiting this monochromatic list constrains the colors of just three labels, even though its realization has five distinct points. More generally, the first two labels $a,b$ give
+\begin{equation}\label{poly}
+ t_i=a+i(b-a)+di(i-1).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{figure-1.pdf}
+\caption{Examples of admissible lists for $d=10$. The symmetric list $(40,10,0,10,40)$ and the list $(0,0,20,60,120)$ have the same second difference. The vertical axis records the label $t_i$, not distance along the geometric progression.}
+\label{fig}
+\end{figure}
+
+\begin{lemma}\label{finite}
+For each row of the table, every red-blue coloring of $V$ has an admissible red list of length $k$ or an admissible blue list of length $l$. The columns $E_k,E_l$ count distinct supports of the two lengths. The last column gives the number of recursive calls in the verification.
+\[
+\begin{array}{cc|rr|rr|r}
+ k&l&N&d&E_k&E_l&\text{Calls}\\ \hline
+ 5&5&130&10&1658&1658&155079\\
+ 3&14&80&1&1639&117&1631\\
+ 4&9&120&3&2439&579&801
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+We give the exhaustive computation and its correctness argument. For each of the two lengths, generate the list from every ordered pair in $V^2$ by \eqref{rec}. Discard lists leaving $V$ and keep each remaining support once. For each support of a list of length $k$ forbid all its labels to be red; for length $l$ forbid all its labels to be blue. When $k=l$ keep both prohibitions.
+
+Start with all labels uncolored. At each assignment of color $c$ to a label $x$, put $x$ on a stack. On removing $x$ inspect each support containing $x$ on which color $c$ is forbidden. If the opposite color occurs, or at least two labels are uncolored, go on to the next support. Otherwise reject the branch if no label is uncolored, and assign the opposite color to the sole remaining label if there is one. Process the stack until empty. Every such assignment is necessary for avoiding the prohibited lists. No violated prohibition can escape detection, since its last assigned label is put on the stack.
+
+If all labels are colored, the branch has succeeded. Otherwise choose an uncolored label and try both colors in separate recursive calls. This partitions the remaining possibilities, and every call below the root has strictly fewer uncolored labels than its parent. The supplied verifier finds no successful branch in any row.
+
+For reproducibility, a prohibition is active if the opposite color has not yet occurred on its support. For an uncolored $x$, let $w_c(x)$ be the sum of $2^{\max(0,12-3s)}$ over active prohibitions of color $c$ containing $x$, where $s$ counts the uncolored labels on that support. Branch on the least label maximizing $(1+w_{\mathrm{red}}(x))(1+w_{\mathrm{blue}}(x))$. This rule only affects the size of the search. All arithmetic is integral.
+\end{proof}
+
+
+\section{Rigidity of the asymmetric coloring}
+
+The finite test of Lemma~\ref{finite} gives a short certificate for the pair $(3,14)$. To increase the blue length by two, it is useful to study the structure of avoiding colorings on the integer lattice before working on a finer grid.
+
+\begin{definition}
+For a positive integer $d$, put $G_d=d^{-1}\mathbb Z$. A quadratic list in $G_d$ is a list of the form
+\begin{equation}\label{grid}
+ x+iy+i(i-1),\quad 0\le i<m,\qquad x,y\in G_d.
+\end{equation}
+An avoiding coloring of $G_d$ has neither a red quadratic list of length three nor a blue quadratic list of length sixteen.
+\end{definition}
+
+\begin{theorem}\label{mesh}
+There is no avoiding coloring of $G_d$ if and only if $323$ divides $d$.
+\end{theorem}
+
+Two residue constructions are needed in the negative direction. Modular seeds for these quadratic lists have been studied in the AFTD collection: the residue set $\{0,4,8,12\}$ modulo $17$ occurs in the investigation of length seventeen \cite{AFTD34}, and an avoiding set $\{0,3,7,11\}$ modulo $19$ for length sixteen is given in \cite{AFTD19}. For lengths three and seventeen, divisibility descent for integer quadratic colorings and the passage from rational avoidance to Euclidean avoidance are treated in \cite{AFTDdiv,AFTDrat}. Here the new assertion is the necessity of the two prime obstructions: once both primes divide the denominator, no avoiding coloring of any kind remains.
+
+If $p=17$ or $19$ does not divide $d$, reduction $a/d\mapsto ad^{-1}\pmod p$ is defined and fixes integer constants. Color red the residues
+\[
+ R_{17}=\{0,4,8,12\},\qquad
+ R_{19}=\{0,4,8,12,16\}.
+\]
+All other residues are blue. A direct test for each pair of residues $x,y$ in \eqref{grid} verifies avoidance (the second set can alternatively be replaced by a translate of the seed in \cite{AFTD19}). This test is included in our verification program. It remains to rule out an avoiding coloring of $G_{323}$, which suffices since this grid is contained in $G_d$ whenever $323\mid d$.
+
+\begin{definition}
+A coloring of an integer interval matches a template of type $17$ if, for some residue $a$ modulo $17$, its red positions are exactly $a+R_{17}$ modulo $17$. It matches a template of type $19$ if, for some residue $a$ modulo $19$, the positions in $a+\{0,8,16\}$ are red, the positions in $a+\{4,12\}$ have unspecified color, and every other position is blue, all modulo $19$.
+\end{definition}
+
+The colors left unspecified in type $19$ are not required to be periodic.
+
+\begin{lemma}\label{rigid}
+On any coset of $\mathbb Z$ in $G_{323}$, an avoiding coloring must match one unique template on the entire coset, after identifying it with $\mathbb Z$. In type $19$, at least one of the positions with unspecified color must be red.
+\end{lemma}
+
+\begin{proof}
+Consider first the integer labels $0,\ldots,169$. Every coloring avoiding the two lists on these labels matches one of the $17+19$ templates on the central twenty positions $75,\ldots,94$. To verify this, use the recursion of Lemma~\ref{finite} with $d=1$, lengths three and sixteen, and one additional rejection rule: reject a partial coloring if all prescribed positions of some template on the central window have already received their prescribed colors. This rule discards only colorings that cannot be counterexamples to the proposed statement. Positions still uncolored do not count as matches. There are $7309$ and $745$ distinct supports, respectively, and the search terminates after $20267$ recursive calls without finding a counterexample.
+
+The program also checks that any two distinct templates disagree at some position prescribed in both, already among the first nineteen consecutive positions. Translation permutes the templates, so the same incompatibility holds on any nineteen consecutive positions. On an integer coset, the local result applies to every window of length $170$, translating the list by the start of the window. Consecutive central windows overlap in nineteen positions, hence their templates coincide when expressed in a common coordinate on the coset. This proves the claimed rigidity on the entire coset. In type $19$ the list $2+4i+i(i-1)$, $0\le i<16$, translated by the template shift, never meets the three compulsory red residues modulo $19$. Avoidance of an all-blue list therefore requires an unspecified position of that coset to be red.
+\end{proof}
+
+\begin{proof}[Proof of the positive direction of Theorem~\ref{mesh}]
+Suppose $G_{323}$ has an avoiding coloring. We first show that the type in Lemma~\ref{rigid} is common to all cosets. If two cosets had different types, take their representatives as the first two terms $x,x+y$ of \eqref{grid}, so that the third coset is fixed. Vary $x$ and $y$ by independent integers. Make each of the three positions hit one of the compulsory red residues of its own coset. Modulo either prime this imposes at most two affine linear constraints on the two integer adjustments. The rows have the form $(1,i)$ for distinct $i\in\{0,1,2\}$, and any two such rows are independent modulo either prime. The two systems are thus solvable simultaneously by the Chinese remainder theorem, producing a red triple.
+
+Write $p$ for the common type and put $u=4$ when $p=17$ and $u=5$ when $p=19$. We may restrict the coloring to $G_p$. At the point $t/p+j$, $t,j\in\mathbb Z$, introduce the normalized residue $uj+F(t)\pmod p$. The phase $F(t)\in\mathbb Z/p\mathbb Z$ is chosen uniquely so that the red residue set in type $17$ becomes $\{0,1,2,3\}$, whereas in type $19$ the compulsory red residues become $\{0,2,4\}$ and the unspecified ones become $\{1,3\}$. This normalization is possible since multiplication by $4$ sends a step of four to $-1$ modulo $17$, and multiplication by $5$ sends it to one modulo $19$. Since $t/p+j=(t+p)/p+j-1$, uniqueness of the phase implies
+\begin{equation}\label{twist}
+ F(t+p)=F(t)+u\pmod p.
+\end{equation}
+For $x=t/p+a$ and $y=h/p+b$ with integer $t,h,a,b$, the normalized residues of \eqref{grid} are
+\begin{equation}\label{phases}
+ X+iB+F(t+ih)+ui(i-1)\pmod p,
+\end{equation}
+where $X=ua$ and $B=ub$ can range freely modulo $p$.
+
+Put
+\[
+ w=F(t+2h)-2F(t+h)+F(t)+2u\pmod p.
+\]
+This is the second difference of the first three normalized residues in \eqref{phases}. In type $17$, any $w$ in $\{-6,-5,\ldots,6\}$ would give a red triple, since each such integer is a second difference of three residues in $\{0,1,2,3\}$ and the first two residues can be chosen freely through $X,B$. Hence
+\begin{equation}\label{allow17}
+ w\in\{7,8,9,10\}\pmod {17}.
+\end{equation}
+
+In type $19$, the second differences of the compulsory red residues exclude all even integers between $-8$ and $8$. Moreover, Lemma~\ref{rigid} supplies an actual red point in the first coset at one of the unspecified residues, say $e\in\{1,3\}$. Fix $a$ to choose that point. By varying $b$ one can still make the middle residue any element of $S=\{0,2,4\}$, and one obtains a red triple if $w\in e+S-2S$. Both possible sets $e+S-2S$ contain every odd integer from $-5$ to $5$. In particular no assumption about periodicity of the unspecified colors is needed. We obtain
+\begin{equation}\label{allow19}
+ w\in\{7,9,10,12\}\pmod {19}.
+\end{equation}
+
+Subtracting an affine function of $t$ modulo $p$ from $F$ preserves \eqref{twist} and all second differences. For any fixed $t,h$ it also merely reindexes the choices of $X,B$ in \eqref{phases}. We therefore normalize $F(0)=F(1)=0$ and enumerate $F(2),\ldots,F(p-1)$ in order. When assigning $F(n)$, try each residue modulo $p$ and reject any assignment that violates \eqref{allow17} or \eqref{allow19} on a triple of indices $n-2h,n-h,n$ with $1\le 2h\le n$. For each full prefix, use \eqref{twist} to extend the phase and check the same condition for $0\le t<p$ and $1\le h<p$. The numbers of candidates before and after the latter test are
+\[
+ \begin{array}{c|rr}
+ p&\text{Full prefixes}&\text{After extension}\\ \hline
+ 17&5272&17\\
+ 19&106&0
+ \end{array}
+\]
+For each surviving prefix for $p=17$, the program checks \eqref{phases} for these same choices of $t,h$ and all residues $X,B$, with $0\le i<16$. Every surviving prefix has a choice for which all sixteen normalized residues lie outside $\{0,1,2,3\}$. This would yield a blue list, contrary to avoidance. Thus neither type can occur, proving the positive direction and completing the proof of Theorem~\ref{mesh}.
+\end{proof}
+
+\section{From labels to points}
+
+We recall the geometric ingredient, including its proof to make the dimension dependence clear. A finite set is Ramsey if for each finite palette some finite-dimensional Euclidean space forces a monochromatic congruent copy.
+
+\begin{lemma}[{\cite[Section 2]{radial}}]\label{shell}
+Let $F\subset\mathbb R^m$ be finite with real algebraic coordinates. In sufficiently high dimension every red-blue coloring contains an isometric image of $F$ in which points of equal original norm have equal colors.
+\end{lemma}
+
+\begin{proof}
+We use two results. A finite spherical set with real algebraic coordinates is Ramsey, by the algebraic case \cite{alg} of the classification \cite{O}. By P\'alv\"olgyi's radius theorem \cite[Theorem 1.1]{P}, every Ramsey set of circumradius $r$ can be forced on a sphere of any prescribed radius greater than $r$ in sufficiently high dimension.
+
+Partition $F$ into shells of equal squared norm. Induct on the number of shells containing at least two points; with none there is nothing to prove. Choose such a shell of squared norm $a>0$ and augment it by the points $\pm\sqrt a\,e_j$, $1\le j\le m$, to obtain a set $B$ affinely spanning $\mathbb R^m$. Its circumradius is $\sqrt a$. The two results give a sphere of squared radius $a+1$, centered at the origin of a space $E$, on which every two-coloring has a monochromatic copy of $B$.
+
+Finitely many such copies suffice: their monochromaticity events form an open cover of the compact product space of colorings. We may choose this finite family with algebraic coordinates. Indeed, assign one vector variable to each distinct vertex in the union, require different vertices to be distinct, prescribe their squared norms and all within-copy squared distances, and apply real closed field transfer \cite{T}. These conditions preserve the incidence pattern, hence the coloring property.
+
+Each selected copy determines an affine isometry $T(x)=Ux+v$ of $\mathbb R^m$ into $E$ with algebraic coefficients, by using an affine basis in $B$. For $x\in B$ the equality $\|Ux+v\|^2=a+1$ makes $\langle Ux,v\rangle$ constant. Since the differences span, $v$ is perpendicular to the image of $U$, and $\|v\|^2=1$. Thus every squared norm increases by one under every such $T$.
+
+For each remaining nonsingleton shell take the union of its images under the selected isometries. These unions lie on distinct shells. By induction their combined set admits an embedding making each union monochromatic. Extend the embedding to an affine isometry of $E$ into the ambient space, increasing that dimension in advance if necessary. Pull the coloring back to $E$ and choose a monochromatic copy of $B$ from the family. Composing its map $T$ with the embedding gives the assertion for all of $F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{asym}]
+For each row of Lemma~\ref{finite}, the lists $t_i/d$ give a finite family of quadratic lists of the form \eqref{grid} forcing the corresponding color pattern. Theorem~\ref{mesh} gives the same conclusion for lengths three and sixteen on $G_{323}$: indeed the cylinder events specifying a red triple or a blue list of length sixteen cover the compact product space of red-blue colorings of this grid. They have a finite subcover, giving a finite family of forcing lists.
+
+For every list in the relevant finite family, with first term $x$ and parameter $y$ as in \eqref{grid}, define
+\[
+ v=\frac{y-1}{2},\qquad
+ p_i=\left(i+v,\sqrt{M+x-v^2}\right),
+\]
+where $M$ is an integer sufficiently large that $M+x-v^2>0$ for every list. The coordinates are real algebraic. The points form a unit progression with
+\[
+ \|p_i\|^2=M+x+iy+i(i-1).
+\]
+Apply Lemma~\ref{shell} to the finite union of these planar progressions. In the resulting copy assign each label the common color of its occurrences, coloring unused labels arbitrarily. The forcing family gives a monochromatic list of the required length and color. The corresponding points remain distinct even if some labels repeat. This proves all positive assertions.
+
+For six points, Erd\H{o}s et al.\ \cite[Theorem 12, p.~348]{E} used the parity of $\lfloor\|x\|^2/6\rfloor$. We include a short variant for completeness; compare the more general modular avoidance criteria of Leung and Yip \cite[Section 2]{LY}. Use the parity of $\lfloor\|x\|^2/4\rfloor$. Thus color by whether $\|x\|^2$ modulo eight lies in $[0,4)$ or $[4,8)$. On a monochromatic unit progression of length six subtract the common left endpoint from these residues, obtaining $y_0,\ldots,y_5\in[0,4)$. As the squared norms have second difference two,
+\[
+ y_0+y_4\equiv 2y_2,\qquad y_1+y_5\equiv 2y_3\pmod 8.
+\]
+These are equalities since both sides lie in $[0,8)$. Hence $y_0+y_5$ and $y_1+y_4$ have average $y_2+y_3$. But each differs from that average by four modulo eight, by evaluating the quadratic at the indicated indices. One sum must therefore be at least eight larger than the other, impossible in $[0,8)$. This completes the proof.
+\end{proof}
+
+Combining the diagonal conclusion with earlier results gives the following classification.
+
+\begin{corollary}
+For each fixed $m\ge3$, the least number of colors needed to avoid a monochromatic $\ell_m$ in $\mathbb R^n$ is, for all sufficiently large $n$, four for $m=3$, three for $m=4,5$, and two for $m\ge6$.
+\end{corollary}
+\begin{proof}
+The three-point case is proved in \cite{radial}. A three-coloring avoiding $\ell_4$ and a two-coloring avoiding $\ell_6$ are supplied by \cite[Theorem 12]{E}. Each avoids every longer progression as well. Theorem~\ref{main} supplies the matching lower bound for $m=4,5$, and one color cannot avoid any length.
+\end{proof}
+
+\section*{Reproducibility}
+The \href{https://opencombgeo.github.io/verification/monochromatic-five-point-lines.zip}{verification archive} contains \texttt{verify.cpp}. Compile with \texttt{c++ -std=c++17 -O3 verify.cpp -o verify} and run \texttt{./verify}. Each output row lists $k,l,N,d,E_k,E_l$, the recursive call count and the verdict. The archive also contains \texttt{ramsey113verify.cpp} for Theorem~\ref{mesh}. Compile with
+\begin{center}
+\texttt{c++ -std=c++17 -O3 ramsey113verify.cpp -o checkmesh}
+\end{center}
+and run \texttt{./checkmesh}. The program checks the residue constructions and template incompatibility, verifies Lemma~\ref{rigid}, and performs the phase search. It prints the support counts, recursive call count, and the numbers of phase prefixes before and after extension; successful termination has exit status zero. Both programs use only the C++ standard library. No geometric approximation or external satisfiability solver is used.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{CMY} G. Currier, K. Moore and C. H. Yip, \href{https://doi.org/10.1007/s00493-024-00122-2}{Any two-coloring of the plane contains monochromatic 3-term arithmetic progressions}, \emph{Combinatorica} \textbf{44} (2024), 1367--1380.
+\bibitem{avoid} G. Currier, K. Moore and C. H. Yip, \href{https://doi.org/10.1016/j.jcta.2025.106080}{Avoiding short progressions in Euclidean Ramsey theory}, \emph{J. Combin. Theory Ser. A} \textbf{217} (2026), 106080.
+\bibitem{E} P. Erd\H{o}s, R. L. Graham, P. Montgomery, B. L. Rothschild, J. Spencer and E. G. Straus, \href{https://doi.org/10.1016/0097-3165(73)90011-3}{Euclidean Ramsey theorems. I}, \emph{J. Combin. Theory Ser. A} \textbf{14} (1973), 341--363.
+\bibitem{HHL} R. Hoff, G. Hu and Y. Liu, \href{https://arxiv.org/abs/2611.14131}{Euclidean Ramsey theory for lines and finite configurations}, arXiv:2611.14131, 2026.
+\bibitem{LY} H. C. Leung and C. H. Yip, \href{https://arxiv.org/abs/2611.12360}{Avoiding short progressions in Euclidean Ramsey theory II}, arXiv:2611.12360, 2026.
+\bibitem{O} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/A-classification-of-finite-Euclidean-Ramsey-configurations-September-23-2026}{A classification of finite Euclidean Ramsey configurations}, preprint and formal proof, 2026.
+\bibitem{P} D. P\'alv\"olgyi, \href{https://hexagonmath.org/pdf/2611.00890v1}{Transitive sets and Graham's radius conjecture}, Hexagon 2611.00890, 2026.
+\bibitem{alg} W. Strinz, \href{https://github.com/wstrinz/spherical-ramsey}{spherical-ramsey}, repository, Theorem A, 2026. See also the \href{https://github.com/wstrinz/mobius-ramsey}{accompanying formalization} and its account of prior work by JD-Jones-ASES, Rogerhu12 and atimics.
+\bibitem{T} A. Tarski, \emph{A Decision Method for Elementary Algebra and Geometry}, second ed., University of California Press, Berkeley, 1951.
+\bibitem{AFTD19} AFTD, \href{https://rainwangphy.github.io/aftd-platform/d/quadratic_mod19_residue_certificate/}{Quadratic mod-19 residue certificate}, OP-1482, 17 November 2026.
+\bibitem{AFTD34} AFTD, \href{https://rainwangphy.github.io/aftd-platform/d/quadratic_mod34_no_seed_witness/}{Quadratic mod-34 no-seed witness}, 13 November 2026.
+\bibitem{AFTDdiv} AFTD, \href{https://rainwangphy.github.io/aftd-platform/d/integer_quadratic_coloring_divisor/}{Integer quadratic coloring divisor}, 13 November 2026.
+\bibitem{AFTDrat} AFTD, \href{https://rainwangphy.github.io/aftd-platform/d/rational_quadratic_coloring_implies_euclidean_avoidance/}{Rational quadratic coloring implies Euclidean avoidance}, 13 November 2026.
+\bibitem{radial} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/fixed-palette-radial-transfer.pdf}{Radial colorings and fixed-palette Euclidean Ramsey thresholds}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 27 December 2026.
+\end{thebibliography}
+\end{document}

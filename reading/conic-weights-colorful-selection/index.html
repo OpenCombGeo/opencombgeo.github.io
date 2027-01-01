@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2027-01-01"><title>Conic Weights and Quantitative Colorful Selection</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+mtable.slices mtd:nth-child(3),mtable.slices mtd:nth-child(6),mtable.palettes mtd:not(:last-child){border-right:1px solid currentColor}
+mtable.palettes mtr:first-child mtd{border-bottom:1px solid currentColor}
+mtable.palettes mtd:nth-child(2){text-align:left}
+main.article-reader-body math, body.article-reader main math {font-family:"OpenCombGeo Math","STIX Two Math","Cambria Math","Latin Modern Math","DejaVu Math TeX Gyre","Noto Sans Math",math,serif}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/conic-weights-colorful-selection/">Result overview</a><a href="../../preprints/conic-weights-colorful-selection.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Conic Weights and Quantitative Colorful Selection</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">1 January 2027</p><div class="abstract"><p class="abstract-title">Abstract</p><p>Suppose that the convex hull of each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>
+point sets contains the Euclidean unit ball. We select one point per set
+so that their convex hull contains the concentric ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>d</mi><mn>2</mn></msup><mo>⋅</mo><msup><mn>8.3</mn><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c/(d^2\cdot 8.3^d)</annotation></semantics></math>.
+If just
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+of the sets lie in the ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+about the origin, we also obtain radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>d</mi><mn>4</mn></msup><msqrt><mi>R</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c/(d^4\sqrt R)</annotation></semantics></math>.
+We prove corresponding colorful Helly theorems for diameter, without a
+common center. For volume and for selection with different ellipsoidal
+shapes, the loss is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(Cd^2)</annotation></semantics></math>.
+The proof compares the total determinant weight of rainbow bases with
+the weight of those whose positive cones cover a given direction. By
+normalizing the columns and integrating a tilted product density on a
+positive orthant, we bound their ratio by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>8.3</mn><mi>d</mi></msup><annotation encoding="application/x-tex">8.3^d</annotation></semantics></math>.
+A second estimate uses the Hessians of convex functions associated with
+individual colors to control Gaussian mass near cone boundaries.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="introduction">1. Introduction</h2>
+<p>How much of a ball survives if one may use only one point from each
+of several convex representations? A dual question asks how small an
+intersection one can obtain by retaining one constraint from each of
+several descriptions of sets of small diameter. For both questions the
+natural number of colors is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>:
+take identical copies of the vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><msqrt><mi>d</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\pm\sqrt d\,e_i</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">1\le i\le d</annotation></semantics></math>,
+or of the inequalities defining a cube of diameter one. Omitting any one
+direction precludes an interior ball at the origin in the first example
+and leaves an unbounded intersection in the second.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+for the closed Euclidean unit ball in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\ge2</annotation></semantics></math>.
+A rainbow choice takes one member of each color class. Constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c,C&gt;0</annotation></semantics></math>
+are absolute and may change between occurrences.</p>
+<span id="main-theorem-anchor"></span><div id="ste" class="theorem">
+<p><strong>Theorem 1</strong> (Colorful Steinitz). <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>⊂</mo><mo>conv</mo><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">B\subset\operatorname{conv}X_i</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>
+sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>⊂</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">X_i\subset\mathbb R^d</annotation></semantics></math>.
+There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i\in X_i</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>c</mi><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>⋅</mo><msup><mn>8.3</mn><mi>d</mi></msup></mrow></mfrac><mi>B</mi><mo>⊂</mo><mo>conv</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mrow><mn>2</mn><mi>d</mi></mrow></msub><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{c}{d^2\cdot 8.3^d}B\subset\operatorname{conv}\{x_1,\ldots,x_{2d}\}.</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>⊂</mo><mi>R</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">X_i\subset RB</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">1\le i\le d</annotation></semantics></math>,
+the radius can also be taken to be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>d</mi><mn>4</mn></msup><msqrt><mi>R</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c/(d^4\sqrt R)</annotation></semantics></math>.</em></p>
+</div>
+<div id="diam" class="theorem">
+<p><strong>Theorem 2</strong> (Colorful diameter). <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℱ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ℱ</mi><mrow><mn>2</mn><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal F_1,\ldots,\mathcal F_{2d}</annotation></semantics></math>
+be finite nonempty families of convex sets in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>.
+Suppose that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>i</mi></msub><mo>=</mo><msub><mo>⋂</mo><mrow><mi>F</mi><mo>∈</mo><msub><mi>ℱ</mi><mi>i</mi></msub></mrow></msub><mi>F</mi></mrow><annotation encoding="application/x-tex">K_i=\bigcap_{F\in\mathcal F_i}F</annotation></semantics></math>
+has diameter at most one for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+with empty sets assigned diameter zero. Some rainbow intersection has
+diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>d</mi><mn>2</mn></msup><mo>⋅</mo><msup><mn>8.3</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">Cd^2\cdot 8.3^d</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>i</mi></msub><annotation encoding="application/x-tex">K_i</annotation></semantics></math>
+contains a ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho&gt;0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">1\le i\le d</annotation></semantics></math>,
+we also have the bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>d</mi><mn>4</mn></msup><mi>/</mi><msqrt><mi>ρ</mi></msqrt></mrow><annotation encoding="application/x-tex">Cd^4/\sqrt\rho</annotation></semantics></math>.
+The centers may differ.</em></p>
+</div>
+<p>De Loera, La Haye, Rolnick and Soberón [<a href="#ref-DLLRS">1, Lemma
+2.6</a>] established the common-center colorful Steinitz theorem, with
+radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>/</mi><msup><mi>e</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>d</mi><mrow><mi>−</mi><mn>2</mn><mi>d</mi><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(\pi/e^2)d^{-2d-2}</annotation></semantics></math>
+in their <a href="https://arxiv.org/pdf/1603.05523">preprint</a>. For
+comparison, Ivanov [<a href="#ref-centers">4, Proposition 1.3</a>]
+records radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mrow><mi>−</mi><mn>2</mn><mi>d</mi><mo>−</mo><mn>2</mn></mrow></msup><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">d^{-2d-2}/3</annotation></semantics></math>;
+his Theorem 1.1 treats the distinct problem of balls with different
+centers and a freely placed output ball. Theorem <a href="#ste" data-reference-type="ref" data-reference="ste">1</a> concerns only the
+common-center problem. We allow different input shapes in Theorem <a href="#volume" data-reference-type="ref" data-reference="volume">10</a>.</p>
+<p>In the normalization where every rainbow intersection has diameter at
+least one, Ivanov and Naszódi [<a href="#ref-IN">6, Theorem 1</a>]
+guarantee a monochromatic intersection of diameter at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>2</mn><mi>d</mi><mo>−</mo><mn>5</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2(2d)^{-2d-5/2}</annotation></semantics></math>.
+The statement in their preprint [<a href="#ref-INpre">7, Theorem 1</a>]
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><msup><mi>d</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>2</mn><mi>d</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">1/[2d^2(2d)^{2d}]</annotation></semantics></math>,
+numerically larger by a factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>2</mn><mi>d</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{2d}</annotation></semantics></math>.
+Theorem <a href="#diam" data-reference-type="ref" data-reference="diam">2</a> gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>d</mi><mn>2</mn></msup><mo>⋅</mo><msup><mn>8.3</mn><mi>d</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">c/[d^2\cdot 8.3^d]</annotation></semantics></math>
+in this normalization: apply it after dividing lengths by any positive
+number larger than the maximum monochromatic diameter and pass to the
+limit. In both problems the logarithm of the unrestricted loss thus
+drops from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi><mo>log</mo><mi>d</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2d\log d+O(d)</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(d)</annotation></semantics></math>.
+A polynomial bound without further hypotheses remains open.</p>
+<p>The opposite-support argument of [<a href="#ref-opp">8</a>] gives
+stronger diameter bounds for compact full-dimensional monochromatic
+intersections each having central symmetry or unique supporting
+hyperplanes at all boundary points. Here neither property is required.
+Instead we use Ivanov’s balanced conic covering, interpolation of
+heights and opposing groups of colors [<a href="#ref-Iv">5, Lemmas 4.2
+and 6.5</a>]. The main issue is to select a covering cone in which the
+prescribed vector is sufficiently far from the boundary. We give two
+ways of doing this, one by counting determinant weight and one by
+estimating weighted surface area directly.</p>
+<h2 id="the-functions-of-a-single-color">2. The functions of a single
+color</h2>
+<div class="definition">
+<p><strong>Definition 1</strong>. A finite law on indexed vectors is
+balanced if its mean is zero. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+independent balanced laws let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+have their samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\ldots,x_d</annotation></semantics></math>
+as columns. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><mi>A</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">D=|\det A|</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo>=</mo><mi>A</mi><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">C_A=A[0,\infty)^d</annotation></semantics></math>.
+We say the laws are in rainbow general position if every possible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is invertible.</p>
+</div>
+<p>Assume this position throughout the next two sections, retaining only
+atoms of positive probability. Generic vectors avoid the finitely many
+hyperplanes spanned by facets of the cones. For generic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><mspace width="0.167em"></mspace><msub><mn>𝟏</mn><msub><mi>C</mi><mi>A</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>T</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><mspace width="0.167em"></mspace><msub><mn>𝟏</mn><msub><mi>C</mi><mi>A</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>b</mi><mi>T</mi></msup><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">S(u)=\mathbb E[D\,\mathbf{1}_{C_A}(u)],\qquad
+ T_b(u)=\mathbb E[D\,\mathbf{1}_{C_A}(u)\, b^T A^{-1}u],</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>j</mi></msub><annotation encoding="application/x-tex">b_j</annotation></semantics></math>
+is a real height attached to the sampled atom of color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
+For constant heights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">b=e_i</annotation></semantics></math>
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>i</mi></msub><mo>=</mo><msub><mi>T</mi><msub><mi>e</mi><mi>i</mi></msub></msub></mrow><annotation encoding="application/x-tex">H_i=T_{e_i}</annotation></semantics></math>.</p>
+<div id="wall" class="lemma">
+<p><strong>Lemma 3</strong>. <em>The value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S(u)=S&gt;0</annotation></semantics></math>
+is constant. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>j</mi></msub><mo>=</mo><mi>𝔼</mi><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\beta_j=\mathbb E b_j</annotation></semantics></math>
+there is a vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>⋅</mo><mi>u</mi><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>β</mi><mi>j</mi></msub><msub><mi>H</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">T_b(u)=a\cdot u+\sum_j\beta_j H_j(u).</annotation></semantics></math>
+Each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>i</mi></msub><annotation encoding="application/x-tex">H_i</annotation></semantics></math>
+extends continuously to a nonnegative convex positively homogeneous
+function. Its distributional Hessian is
+<span id="hess" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo>=</mo><msub><mi>𝔼</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><msub><mi>V</mi><mi>i</mi></msub><msub><mi>n</mi><mi>i</mi></msub><msubsup><mi>n</mi><mi>i</mi><mi>T</mi></msubsup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>A</mi><msub><mi>F</mi><mi>i</mi></msub></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\label{hess}
+ M_i=\mathbb E_{-i}\big[V_i n_i n_i^T\,dA_{F_i}\big],</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+where the expectation omits color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>i</mi></msub><annotation encoding="application/x-tex">F_i</annotation></semantics></math>
+is the positive cone of the remaining columns,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>i</mi></msub><annotation encoding="application/x-tex">V_i</annotation></semantics></math>
+their parallelotope volume,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>i</mi></msub><annotation encoding="application/x-tex">n_i</annotation></semantics></math>
+either unit normal to their span, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>A</mi><msub><mi>F</mi><mi>i</mi></msub></msub></mrow><annotation encoding="application/x-tex">dA_{F_i}</annotation></semantics></math>
+hyperplane area restricted to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>i</mi></msub><annotation encoding="application/x-tex">F_i</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We detail the weighted wall calculation of [<a href="#ref-Iv">5</a>]. Cross a wall at a relative interior point of a
+facet, away from lower-dimensional faces and other distinct hyperplanes.
+Group changing bases by the indexed columns of their facet, missing
+color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
+Orient the normal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+towards the new side. A completion
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+contributes on the side of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">n\cdot y</annotation></semantics></math>,
+with determinant weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>n</mi><mo>⋅</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">V_j|n\cdot y|</annotation></semantics></math>.
+Thus the jump in the covering sum for this group, apart from the
+probability of the fixed columns, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>j</mi></msub><mi>n</mi><mo>⋅</mo><mi>𝔼</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V_j n\cdot\mathbb E y=0</annotation></semantics></math>.
+Add all groups even for coincident walls. Generic segments connect
+chambers through such crossings, and the interior of any one cone gives
+positivity.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+in the wall interpolate the fixed heights, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>⋅</mo><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><msub><mi>b</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">p\cdot x_k=b_k</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">k\ne j</annotation></semantics></math>.
+The gradient of the interpolating form after completion is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>n</mi><mspace width="0.167em"></mspace><mfrac><mrow><msub><mi>b</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>p</mi><mo>⋅</mo><mi>y</mi></mrow><mrow><mi>n</mi><mo>⋅</mo><mi>y</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">p+n\,\frac{b_j(y)-p\cdot y}{n\cdot y}.</annotation></semantics></math>
+Multiplying by the signed weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>⋅</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_j(n\cdot y)</annotation></semantics></math>
+and averaging gives gradient jump
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>j</mi></msub><msub><mi>β</mi><mi>j</mi></msub><mi>n</mi></mrow><annotation encoding="application/x-tex">V_j\beta_j n</annotation></semantics></math>.
+Hence the linear pieces agree on each wall and centered heights give one
+global linear form. The pieces extend continuously even at lower strata:
+along generic segments their differences are bounded by the maximum
+gradient norm times length, and arbitrary endpoints can be approached by
+such segments. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>i</mi></msub><annotation encoding="application/x-tex">H_i</annotation></semantics></math>
+only groups missing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+contribute, with nonnegative normal jumps. Slopes along generic segments
+therefore increase, proving convexity by continuity. Nonnegativity and
+homogeneity follow from the defining sum. Integration by parts on the
+chambers gives <a href="#hess" data-reference-type="eqref" data-reference="hess">(1)</a>: each interface contributes the
+gradient jump times the normal transpose, and lower strata have zero
+interface area. ◻</p>
+</div>
+<div id="freeze" class="lemma">
+<p><strong>Lemma 4</strong>. <em>Fix an atom
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+of color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and evaluate the covering sum with this column frozen, calling it
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_x(u)</annotation></semantics></math>.
+Then
+<span id="froz" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>∇</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>x</mi><mo>+</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{froz}
+ S_x(u)=\nabla H_i(u)\cdot x+H_i(-x),\qquad
+ \mathbb E H_i(-x_i)=S .</annotation></semantics></math><span class="equation-tag">(2)</span></span> Moreover,
+<span id="width" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{width}
+ \mathbb E[H_i(x_i)+H_i(-x_i)]\le(d+1)S.</annotation></semantics></math><span class="equation-tag">(3)</span></span>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>m</mi><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\mathbb E|v\cdot x_i|\ge m\|v\|</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m&gt;0</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><mi>S</mi><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">H_i(u)\le 2S\|u\|/m</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> In the frozen sum, groups missing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">j\ne i</annotation></semantics></math>
+still cancel. The jump for a group missing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>i</mi></msub><mi>n</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">V_i n\cdot x</annotation></semantics></math>
+times the facet probability, exactly the jump of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><msub><mi>H</mi><mi>i</mi></msub><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\nabla H_i\cdot x</annotation></semantics></math>.
+Their difference is constant. No cone with column
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math>,
+by independence of its columns. Near
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math>
+the frozen sum therefore vanishes. As generic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+tends to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math>,
+the finite set of gradients and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>u</mi><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nabla H_i(u)\cdot u=H_i(u)</annotation></semantics></math>
+give the claimed constant. Averaging proves the second identity.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>i</mi></msub><annotation encoding="application/x-tex">H_i</annotation></semantics></math>
+as the support function of the convex hull
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+of its chamber gradients: convexity makes each linear piece a global
+minorant and equality holds on its closed chamber. There is a translate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>L</mi><mo>⊂</mo><mi>d</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">-L\subset dL</annotation></semantics></math>.
+Indeed in relative dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>
+take a maximum-volume inscribed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-simplex
+with centroid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+Every point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">z\in K</annotation></semantics></math>
+has barycentric coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda_k\le1</annotation></semantics></math>
+by replacing vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+and comparing volumes. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">a-(z-a)/r</annotation></semantics></math>
+has coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>λ</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>r</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(1-\lambda_k)/r\ge0</annotation></semantics></math>.
+Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>K</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">L=K-a</annotation></semantics></math>;
+the singleton case is immediate. Translation does not change either
+expected support value by balance, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>d</mi><mi>𝔼</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb E H_i(x_i)\le d\mathbb E H_i(-x_i)</annotation></semantics></math>.
+Finally for any gradient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>≥</mo><mi>𝔼</mi><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mi>h</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">S\ge\mathbb E\max(0,-h\cdot x_i)=\mathbb E|h\cdot x_i|/2</annotation></semantics></math>,
+proving the last assertion. ◻</p>
+</div>
+<div id="factor" class="theorem">
+<p><strong>Theorem 5</strong>. <em>For balanced laws in rainbow general
+position,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>D</mi><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mspace width="0.167em"></mspace><mi>S</mi></mrow><annotation encoding="application/x-tex">\mathbb E D\le(d+1)!\,S</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> In dimension one the two half-lines carry equal
+absolute first moments. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\ge2</annotation></semantics></math>
+freeze column
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and project the other columns orthogonally to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mo>⊥</mo></msup><annotation encoding="application/x-tex">x^\perp</annotation></semantics></math>.
+They remain balanced and in rainbow general position, since adjoining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+before projection gives a basis. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>S</mi><mi>x</mi></msup><annotation encoding="application/x-tex">S^x</annotation></semantics></math>
+for their covering constant. We claim
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo stretchy="false" form="postfix">∥</mo><msup><mi>S</mi><mi>x</mi></msup><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\|x\| S^x=H_i(x)+H_i(-x).</annotation></semantics></math>
+Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>t</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">u=x+tv</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><msup><mi>x</mi><mo>⊥</mo></msup></mrow><annotation encoding="application/x-tex">v\in x^\perp</annotation></semantics></math>
+generic for the projected cones and avoiding the intersections with the
+original walls through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+For small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>
+the coefficients on the other columns are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+times the projected coefficients of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+while the coefficient on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+tends to one, uniformly over the finitely many bases. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo stretchy="false" form="postfix">∥</mo><msup><mi>S</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">S_x(u)=\|x\|S^x</annotation></semantics></math>
+by factoring the determinant. Now use <a href="#froz" data-reference-type="eqref" data-reference="froz">(2)</a> and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+decrease to zero as in Lemma <a href="#freeze" data-reference-type="ref" data-reference="freeze">4</a>. Applying induction to the projected
+determinant and then <a href="#width" data-reference-type="eqref" data-reference="width">(3)</a> gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>D</mi><mo>≤</mo><mi>d</mi><mi>!</mi><mspace width="0.167em"></mspace><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><msup><mi>S</mi><msub><mi>x</mi><mi>i</mi></msub></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mspace width="0.167em"></mspace><mi>S</mi></mrow><annotation encoding="application/x-tex">\mathbb E D\le d!\,\mathbb E[\|x_i\|S^{x_i}]\le(d+1)!\,S</annotation></semantics></math>. ◻</p>
+</div>
+<figure id="tri">
+<img src="figure-1.png" alt="Two opposite regular triangles give six nonsingular rainbow pairs spanning equal sectors.">
+<figcaption>Figure 1. Opposite regular triangles. The six nonsingular rainbow
+pairs give six sectors of angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pi/3</annotation></semantics></math>.
+The three antipodal pairs have determinant zero.</figcaption>
+</figure>
+<p>The factor six in the plane cannot be reduced. Take uniform laws on
+the vertices of a regular triangle on the unit circle centered at zero
+and its negative (Figure <a href="#tri" data-reference-type="ref" data-reference="tri">1</a>). Each nonsingular pair has determinant
+magnitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt3/2</annotation></semantics></math>
+and exactly one covers a fixed generic direction. To meet general
+position rotate the second triangle through a small nonzero angle. The
+six nonzero contributions to the total weight converge to their original
+values, their coverage of the fixed direction is eventually unchanged,
+and the remaining three weights tend to zero. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>D</mi><mi>/</mi><mi>S</mi><mo>→</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\mathbb E D/S\to6</annotation></semantics></math>.</p>
+<h2 id="an-exponential-comparison">3. An exponential comparison</h2>
+<p>The factorial in Theorem <a href="#factor" data-reference-type="ref" data-reference="factor">5</a> is useful for small dimensions. To improve
+its order of growth, we integrate in the positive orthant instead of
+successively projecting out columns.</p>
+<div id="expcomp" class="theorem">
+<p><strong>Theorem 6</strong>. <em>For the same balanced laws,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>D</mi><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mn>8</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow></msqrt><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mn>21</mn><mi>/</mi><mn>20</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi></msup><mi>S</mi><mo>&lt;</mo><msup><mn>8.3</mn><mi>d</mi></msup><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E D\le (\sqrt{8\pi/3}\,e^{21/20})^d S&lt;8.3^d S .</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <em>Normalization.</em> As in the common-position
+strategy of [<a href="#ref-Iv">5, Sections 3 and 4</a>], we normalize
+all colors together. Here we reweight individual atoms by length so that
+the resulting columns have unit norm, while preserving the ratio in
+question. First suppose the support of each law spans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>.
+Minimize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>i</mi></msub><mi>𝔼</mi><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\prod_i\mathbb E\|T x_i\|</annotation></semantics></math>
+over matrices with determinant one. Each factor is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msub><msub><mo>min</mo><mrow><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mn>1</mn></mrow></msub><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\|T\|_{\mathrm{op}}\min_{\|v\|=1}\mathbb E|v\cdot x_i|</annotation></semantics></math>,
+by taking a top right singular vector. Each minimum is positive, so a
+minimizer exists. Replace each column atom
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+of color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>x</mi><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><mi>x</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">Tx/\|Tx\|</annotation></semantics></math>
+and multiply its probability by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><mi>x</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mi>𝔼</mi><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|Tx\|/\mathbb E\|Tx_i\|</annotation></semantics></math>.
+Balance is preserved. The expected determinant magnitude and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+are divided by the same product, since a generic test vector transforms
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</p>
+<p>Denote the new columns again by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>.
+They have unit norm. Differentiating the logarithm of the objective
+along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>s</mi><mi>H</mi></mrow></msup><mi>T</mi></mrow><annotation encoding="application/x-tex">e^{sH}T</annotation></semantics></math>
+at zero, for each symmetric traceless
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>H</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_i\mathbb E(x_i^T Hx_i)=0</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mi>𝔼</mi><msub><mi>x</mi><mi>i</mi></msub><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup></mrow><annotation encoding="application/x-tex">A_i=\mathbb E x_ix_i^T</annotation></semantics></math>
+have trace one and sum to the identity. Following Ivanov [<a href="#ref-Iv">5, Propositions 4.1 and 4.2</a>], we apply Gurvits’s
+mixed discriminant theorem [<a href="#ref-Gurvits">3, Theorem 4.1</a>]
+to obtain
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mi>D</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>z</mi><mn>1</mn></msub><mi>⋯</mi><msub><mi>z</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>det</mo><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>z</mi><mi>i</mi></msub><msub><mi>A</mi><mi>i</mi></msub><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>d</mi><mi>!</mi><mi>/</mi><msup><mi>d</mi><mi>d</mi></msup><mo>≥</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>d</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E D^2=[z_1\cdots z_d]\det\Big(\sum_i z_i A_i\Big)
+       \ge d!/d^d\ge e^{-d}.</annotation></semantics></math> The
+coefficient identity follows by multilinearity in the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>i</mi></msub><annotation encoding="application/x-tex">A_i</annotation></semantics></math>
+and evaluation on rank-one matrices. In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>D</mi><mo>≥</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbb E D\ge e^{-d}</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D\le1</annotation></semantics></math>.</p>
+<p><em>Positive orthant integrals.</em> For a fixed matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=[x_1,\ldots,x_d]</annotation></semantics></math>
+of our unit columns, define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>d</mi></msup></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mi>s</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mi>G</mi></msub><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>i</mi></munder><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">I(A)=\int_{[0,\infty)^d}e^{-\|As\|^2/2}\,ds,\qquad
+ Q(A)=\mathbb E_G\exp\left(\sum_i\psi(G\cdot x_i)\right),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is an independent standard Gaussian and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><mn>2</mn><mo>+</mo><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><mn>4</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\psi(a)=\log\left(a/2+\sqrt{1+a^2/4}\right).</annotation></semantics></math>
+We will show that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>d</mi><mi>/</mi><mn>20</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I(A)Q(A)\ge e^{-d/20}</annotation></semantics></math>.
+The first factor measures the size of the cone in its own coordinates.
+The second will have a controlled average because the columns are
+balanced.</p>
+<p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>s</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>−</mo><mi>a</mi><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">H(a)=\int_0^\infty e^{-s^2/2-as}\,ds</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m(a)</annotation></semantics></math>
+be the mean under this density divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(a)</annotation></semantics></math>.
+Integrating the derivatives of the integrand and of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+times the integrand gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>+</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>𝔼</mi><mi>a</mi></msub><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mi>a</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">1/H(a)=a+m(a),\qquad \mathbb E_a s^2=1-a m(a).</annotation></semantics></math>
+The nonnegativity of the variance implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m(a)^2+a m(a)\le1</annotation></semantics></math>.
+Thus we have the elementary Mills ratio bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msup><mi>e</mi><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">1/H(a)\le e^{\psi(a)}</annotation></semantics></math>.
+For nonnegative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+this is Birnbaum’s lower estimate on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+as recorded in [<a href="#ref-GU">2, Eq. (32)</a>].</p>
+<p>Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">u\in\mathbb R^d</annotation></semantics></math>
+minimizing
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><mo>log</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\|u\|^2/2+\sum_i \log H(u\cdot x_i).</annotation></semantics></math>
+A minimum exists since integration on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><mo stretchy="false" form="postfix">∥</mo></mrow></msup></mrow><annotation encoding="application/x-tex">H(u\cdot x_i)\ge e^{-1/2-\|u\|}</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mi>u</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i=u\cdot x_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m_i=m(a_i)</annotation></semantics></math>.
+Differentiation under the integral, justified locally by Gaussian decay,
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>m</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u=\sum_i m_i x_i</annotation></semantics></math>.
+Take independent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math>
+with the corresponding tilted densities. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mi>s</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb E_s\|As\|^2=\|u\|^2+\sum_i\operatorname{Var}(s_i)</annotation></semantics></math>.
+In this product law Jensen’s inequality gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mo>log</mo><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left"><mo>≥</mo><munder><mo>∑</mo><mi>i</mi></munder><mo>log</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>𝔼</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mi>s</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup><mi>/</mi><mn>2</mn><mo>+</mo><msub><mi>a</mi><mi>i</mi></msub><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo>log</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>m</mi><mi>i</mi><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mo>≥</mo><mi>−</mi><munder><mo>∑</mo><mi>i</mi></munder><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+ \log I(A)&amp;\ge\sum_i\log H(a_i)
+  +\mathbb E_s\left[-\|As\|^2/2+\sum_i(s_i^2/2+a_i s_i)\right]\\
+ &amp;=\sum_i\log H(a_i)+\|u\|^2/2+\sum_i m_i^2/2\\
+ &amp;\ge-\sum_i\psi(a_i)+\|u\|^2/2.
+\end{aligned}</annotation></semantics></math> On the other hand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>a</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>≥</mo><mi>−</mi><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><msqrt><mn>3</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">\psi''(a)=-a/(4+a^2)^{3/2}\ge-1/(6\sqrt3)&gt;-1/10</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mi>G</mi></msub><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mi>G</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mi>/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">\mathbb E_G\psi(a_i+G\cdot x_i)\ge\psi(a_i)-1/20</annotation></semantics></math>.
+Translating the Gaussian integral by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and applying Jensen once more gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>𝔼</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><munder><mo>∑</mo><mi>i</mi></munder><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>+</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>G</mi><mo>⋅</mo><mi>u</mi><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>≥</mo><munder><mo>∑</mo><mi>i</mi></munder><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>d</mi><mi>/</mi><mn>20</mn><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\log Q(A)\ge\mathbb E_G\left[\sum_i\psi((G+u)\cdot x_i)-G\cdot u-\|u\|^2/2\right]
+ \ge \sum_i\psi(a_i)-d/20-\|u\|^2/2 .</annotation></semantics></math>
+Addition proves the asserted product bound.</p>
+<p><em>Averaging.</em> Conditional on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+balance cancels the linear term in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">e^{\psi(G\cdot x_i)}</annotation></semantics></math>.
+By independence, concavity of the square root and the
+arithmetic–geometric mean inequality,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mi>𝔼</mi><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left"><mo>≤</mo><msub><mi>𝔼</mi><mi>G</mi></msub><munder><mo>∏</mo><mi>i</mi></munder><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>G</mi><mi>T</mi></msup><msub><mi>A</mi><mi>i</mi></msub><mi>G</mi><mi>/</mi><mn>4</mn></mrow></msqrt><mo>≤</mo><msub><mi>𝔼</mi><mi>G</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>d</mi><mi>/</mi><mn>2</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mo>≤</mo><msub><mi>𝔼</mi><mi>G</mi></msub><msup><mi>e</mi><mrow><mo stretchy="false" form="postfix">∥</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>d</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+ \mathbb E Q(A)
+ &amp;\le\mathbb E_G\prod_i\sqrt{1+G^TA_iG/4}
+ \le\mathbb E_G(1+\|G\|^2/(4d))^{d/2}\\
+ &amp;\le\mathbb E_G e^{\|G\|^2/8}=(4/3)^{d/2}.
+\end{aligned}</annotation></semantics></math> Average the covering
+identity at a standard Gaussian direction and change variables by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+in each cone. Using Cauchy–Schwarz on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>/</mi><msqrt><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">D/\sqrt{Q(A)}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{Q(A)}</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mi>d</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>D</mi><mn>2</mn></msup><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mi>d</mi><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>d</mi><mi>/</mi><mn>20</mn></mrow></msup><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝔼</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mi>𝔼</mi><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mn>8</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow></msqrt><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mn>21</mn><mi>/</mi><mn>20</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mi>d</mi></mrow></msup><mi>𝔼</mi><mi>D</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S=(2\pi)^{-d/2}\mathbb E[D^2 I(A)]
+ \ge (2\pi)^{-d/2} e^{-d/20}\frac{(\mathbb E D)^2}{\mathbb E Q(A)}
+ \ge \left(\sqrt{8\pi/3}\,e^{21/20}\right)^{-d}\mathbb E D.</annotation></semantics></math>
+The base is less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.3</mn><annotation encoding="application/x-tex">8.3</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>&lt;</mo><mn>22</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">\pi&lt;22/7</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mn>21</mn><mi>/</mi><mn>20</mn></mrow></msup><mo>&lt;</mo><mn>2.86</mn></mrow><annotation encoding="application/x-tex">e^{21/20}&lt;2.86</annotation></semantics></math>.
+This proves the claim for spanning laws. In the remaining case mix each
+law with an arbitrarily light balanced law on generic opposite pairs
+spanning the space. The new vectors can be chosen successively outside
+the finitely many spans of fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+vectors of distinct other colors, and outside the previous span within
+the color until that span is full. Thus rainbow general position
+persists. Let the added probabilities tend to zero and use a single
+generic test vector for this fixed finite arrangement. ◻</p>
+</div>
+<p>A polynomial bound for this determinant ratio itself is impossible.
+On each coordinate axis take the two signed unit vectors with equal
+probability. Every basis has determinant magnitude one and only one of
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+choices covers a given generic vector. This is not a lower bound for
+either selection problem, since the argument below needs only control
+near the cone boundaries.</p>
+<h2 id="an-interior-margin-for-a-random-cone">4. An interior margin for a
+random cone</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+have standard Gaussian density
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>.
+Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">G=u</annotation></semantics></math>,
+choose a basis according to its original product probability multiplied
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mn>𝟏</mn><msub><mi>C</mi><mi>A</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">D\mathbf{1}_{C_A}(u)/S</annotation></semantics></math>.
+This is a probability law by Lemma <a href="#wall" data-reference-type="ref" data-reference="wall">3</a>. Denote
+probabilities under this sampling by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℙ</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\mathbb P_*</annotation></semantics></math>;
+expectations in the surface integrals below still use the original
+product law.</p>
+<div id="margin" class="lemma">
+<p><strong>Lemma 7</strong>. <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math>
+the probability under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℙ</mi><mo>*</mo></msub><annotation encoding="application/x-tex">\mathbb P_*</annotation></semantics></math>
+that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>+</mo><mi>ε</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">G+\varepsilon B</annotation></semantics></math>
+is not contained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>A</mi></msub><annotation encoding="application/x-tex">C_A</annotation></semantics></math>
+is at most
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>⋅</mo><msup><mn>8.3</mn><mi>d</mi></msup><mi>/</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\varepsilon\cdot 8.3^d/\sqrt{2\pi}.</annotation></semantics></math>
+If also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">\|x_i\|\le R</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><msqrt><mrow><mn>3</mn><mi>d</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\mathbb E|v\cdot x_i|\ge\|v\|/\sqrt{3d}</annotation></semantics></math>
+for every color of this basis and every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+it is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>ε</mi><msup><mi>d</mi><mn>2</mn></msup><msqrt><mi>R</mi></msqrt></mrow><annotation encoding="application/x-tex">C\varepsilon d^2\sqrt R</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+an interior point at distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+from the nearest facet hyperplane projects onto the facet itself: the
+closed ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+stays in all defining halfspaces. The Gaussian density at normal
+displacement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+from a facet point is its density there times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{-t^2/2}</annotation></semantics></math>.
+Integrating the inward prisms up to height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+therefore bounds the probability in question by
+<span id="prism" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>ε</mi><mi>S</mi></mfrac><mspace width="0.167em"></mspace><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mo>∫</mo><msub><mi>F</mi><mi>i</mi></msub></msub><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>A</mi><msub><mi>F</mi><mi>i</mi></msub></msub><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{prism}
+ \frac{\varepsilon}{S}\,\mathbb E\left[D\sum_i\int_{F_i}\phi\,dA_{F_i}\right].</annotation></semantics></math><span class="equation-tag">(4)</span></span></p>
+<p>For each fixed cone the sum of surface integrals is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{2\pi}</annotation></semantics></math>.
+Indeed write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ω</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\omega_i</annotation></semantics></math>
+for the spherical fraction occupied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>i</mi></msub><annotation encoding="application/x-tex">F_i</annotation></semantics></math>
+in its span, so its integral is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>i</mi></msub><mi>/</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_i/\sqrt{2\pi}</annotation></semantics></math>
+by radial symmetry. A uniformly rotated two-plane meets each facet
+hyperplane almost surely in a line uniform in that hyperplane. This line
+meets the relative interior of the facet away from zero with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>ω</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">2\omega_i</annotation></semantics></math>,
+since the cone is pointed. Almost surely the plane avoids all lower
+faces away from zero. Each hit gives a distinct boundary ray of the
+pointed planar section, which has at most two such rays. This also
+applies for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d=2</annotation></semantics></math>,
+with the entire plane and counting measure on the two unit directions in
+each line. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>ω</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_i\omega_i\le1</annotation></semantics></math>.
+The first bound follows from Theorem <a href="#expcomp" data-reference-type="ref" data-reference="expcomp">6</a>.</p>
+<p>For the other bound denote the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>th
+expected summand in <a href="#prism" data-reference-type="eqref" data-reference="prism">(4)</a>, before multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">\varepsilon/S</annotation></semantics></math>,
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>i</mi></msub><annotation encoding="application/x-tex">J_i</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>V</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>n</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">D=V_i|n_i\cdot x_i|</annotation></semantics></math>,
+Cauchy–Schwarz with measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>i</mi></msub><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>A</mi><msub><mi>F</mi><mi>i</mi></msub></msub></mrow><annotation encoding="application/x-tex">V_i\phi\,dA_{F_i}</annotation></semantics></math>
+times the product probabilities gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>J</mi><mi>i</mi><mn>2</mn></msubsup><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>∫</mo><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><mo>tr</mo><msub><mi>M</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝔼</mi><msub><mi>x</mi><mi>i</mi></msub></msub><mo>∫</mo><mi>ϕ</mi><mspace width="0.167em"></mspace><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>d</mi><msub><mi>M</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">J_i^2\le
+ \left(\int\phi\,d\operatorname{tr}M_i\right)
+ \left(\mathbb E_{x_i}\int\phi\, x_i^T dM_i\,x_i\right).</annotation></semantics></math>
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>i</mi></msub><annotation encoding="application/x-tex">M_i</annotation></semantics></math>
+already averages all columns other than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+Gaussian integration by parts and homogeneity give
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><mo>tr</mo><msub><mi>M</mi><mi>i</mi></msub><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>G</mi><mo>⋅</mo><mi>∇</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>𝔼</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><msqrt><mn>3</mn></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">\int\phi\,d\operatorname{tr}M_i
+ =\mathbb E[G\cdot\nabla H_i(G)]
+ =\mathbb E H_i(G)\le 2\sqrt3\,d S</annotation></semantics></math> by
+Lemma <a href="#freeze" data-reference-type="ref" data-reference="freeze">4</a> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="postfix">∥</mo><mi>G</mi><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><msqrt><mi>d</mi></msqrt></mrow><annotation encoding="application/x-tex">\mathbb E\|G\|\le\sqrt d</annotation></semantics></math>.
+For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+the same argument gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>ϕ</mi><mspace width="0.167em"></mspace><msup><mi>x</mi><mi>T</mi></msup><mi>d</mi><msub><mi>M</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mi>x</mi><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>⋅</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>⋅</mo><mi>∇</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo stretchy="false" form="postfix">∥</mo></mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\int\phi\, x^T dM_i\,x
+ =\mathbb E[(x\cdot G)(x\cdot\nabla H_i(G))]
+ \le\frac{\|x\|}{\sqrt{2\pi}}\big(H_i(x)+H_i(-x)\big).</annotation></semantics></math>
+Indeed the directional derivative lies between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-H_i(-x)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_i(x)</annotation></semantics></math>,
+and each sign part of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⋅</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">x\cdot G</annotation></semantics></math>
+has absolute first moment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\|x\|/\sqrt{2\pi}</annotation></semantics></math>
+without conditioning. Both integrations by parts follow by cutting off
+the density on expanding balls; bounded gradients and Gaussian decay
+make the cutoff errors vanish. Averaging the last display and using <a href="#width" data-reference-type="eqref" data-reference="width">(3)</a> bounds the second factor by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>S</mi><mi>/</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">R(d+1)S/\sqrt{2\pi}</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>i</mi></msub><mo>≤</mo><mi>C</mi><mi>d</mi><msqrt><mi>R</mi></msqrt><mspace width="0.167em"></mspace><mi>S</mi></mrow><annotation encoding="application/x-tex">J_i\le Cd\sqrt R\,S</annotation></semantics></math>.
+Summation proves the result. ◻</p>
+</div>
+<h2 id="selection-with-affine-heights">5. Selection with affine
+heights</h2>
+<div id="aff" class="theorem">
+<p><strong>Theorem 8</strong>. <em>For each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>
+colors let a finite law on inequalities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>z</mi><mo>≤</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i\cdot z\le b_i</annotation></semantics></math>
+satisfy
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><msqrt><mrow><mn>3</mn><mi>d</mi></mrow></msqrt><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><msub><mi>b</mi><mi>i</mi></msub><mo>≤</mo><mi>L</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E x_i=0,\qquad
+ \mathbb E|v\cdot x_i|\ge\|v\|/\sqrt{3d}\quad(v\in\mathbb R^d),\qquad
+ \mathbb E b_i\le L,</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L&gt;0</annotation></semantics></math>.
+Suppose every rainbow system is feasible. Some rainbow system has
+solution set of diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>L</mi><msup><mi>d</mi><mn>2</mn></msup><mo>⋅</mo><msup><mn>8.3</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">CLd^2\cdot 8.3^d</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">\|x_i\|\le R</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">i\le d</annotation></semantics></math>,
+we also obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>L</mi><msup><mi>d</mi><mn>4</mn></msup><msqrt><mi>R</mi></msqrt></mrow><annotation encoding="application/x-tex">CLd^4\sqrt R</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> First suppose the two successive groups of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+colors are each in rainbow general position. Sample covering bases for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">-G</annotation></semantics></math>
+respectively, independently given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+as in Lemma <a href="#margin" data-reference-type="ref" data-reference="margin">7</a>. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math>
+be the resulting nonnegative coordinates in their respective bases. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_i\alpha_i x_i=0</annotation></semantics></math>.
+Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>W</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>b</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">U=\sum_i\alpha_i,\qquad W=\sum_i\alpha_i b_i.</annotation></semantics></math>
+At every feasible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W=\sum_i\alpha_i(b_i-x_i\cdot z)\ge0</annotation></semantics></math>.
+For a group covering
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+its conditional expected contributions to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U,W</annotation></semantics></math>
+are respectively
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">\sum_i H_i(u)/S</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">T_b(u)/S</annotation></semantics></math>
+with that group’s notation. The linear part of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>b</mi></msub><annotation encoding="application/x-tex">T_b</annotation></semantics></math>
+integrates to zero for both signs of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+Lemmas <a href="#wall" data-reference-type="ref" data-reference="wall">3</a> and <a href="#freeze" data-reference-type="ref" data-reference="freeze">4</a> therefore yield
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mo>*</mo></msub><mi>U</mi><mo>≤</mo><mn>4</mn><msqrt><mn>3</mn></msqrt><mspace width="0.167em"></mspace><msup><mi>d</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>𝔼</mi><mo>*</mo></msub><mi>W</mi><mo>≤</mo><mn>4</mn><msqrt><mn>3</mn></msqrt><mspace width="0.167em"></mspace><mi>L</mi><msup><mi>d</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E_* U\le4\sqrt3\,d^2,\qquad
+ \mathbb E_* W\le4\sqrt3\,Ld^2.</annotation></semantics></math> By
+Markov’s inequality both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>≤</mo><mn>32</mn><msqrt><mn>3</mn></msqrt><mspace width="0.167em"></mspace><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">U\le 32\sqrt3\,d^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≤</mo><mn>32</mn><msqrt><mn>3</mn></msqrt><mspace width="0.167em"></mspace><mi>L</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">W\le32\sqrt3\,Ld^2</annotation></semantics></math>
+hold except on a set of probability at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>.
+Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mi>c</mi><mi>/</mi><msup><mn>8.3</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\varepsilon=c/8.3^d</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mi>c</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>d</mi><mn>2</mn></msup><msqrt><mi>R</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varepsilon=c/(d^2\sqrt R)</annotation></semantics></math>
+under the extra assumption. For small enough absolute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
+Lemma <a href="#margin" data-reference-type="ref" data-reference="margin">7</a> gives a simultaneous outcome with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>+</mo><mi>ε</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">G+\varepsilon B</annotation></semantics></math>
+in the first cone. No margin is required in the second.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>h</mi><mi>j</mi><mi>T</mi></msubsup><annotation encoding="application/x-tex">h_j^T</annotation></semantics></math>
+for row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+of the first inverse matrix. The margin gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>h</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><msub><mi>h</mi><mi>j</mi></msub><mo>⋅</mo><mi>G</mi><mo>=</mo><msub><mi>α</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\varepsilon\|h_j\|\le h_j\cdot G=\alpha_j</annotation></semantics></math>.
+For feasible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>,</mo><mi>z</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">z,z'</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo>−</mo><mi>z</mi><mi>′</mi><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mo stretchy="false" form="postfix">∥</mo><msub><mi>h</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>x</mi><mi>j</mi></msub><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>−</mo><mi>z</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mfrac><mrow><mn>2</mn><mi>W</mi></mrow><mi>ε</mi></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">\|z-z'\|\le\sum_{j=1}^d\|h_j\|\,|x_j\cdot(z-z')|
+ \le\frac{2W}{\varepsilon},</annotation></semantics></math> by expanding
+in the dual basis and bounding the absolute difference of two slacks by
+their sum.</p>
+<p>For general laws choose one witness for each rainbow system and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+bound all witness norms. Split each indexed atom into two equal parts
+with normals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>±</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">x_i\pm w</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>w</mi><mo stretchy="false" form="postfix">∥</mo><mo>&lt;</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\|w\|&lt;\delta</annotation></semantics></math>,
+and increase both heights by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">\delta M</annotation></semantics></math>.
+Balance persists, absolute moments do not decrease by convexity, and the
+witnesses remain feasible. The perturbations can be chosen in general
+position: for each choice of atoms and signs the determinant is a
+nonzero polynomial in independently variable perturbation vectors, and
+there are only finitely many choices. Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>+</mo><mi>δ</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">L+\delta M</annotation></semantics></math>
+and, when needed,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math>
+for small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>.</p>
+<p>Along a sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta\downarrow0</annotation></semantics></math>
+retain a fixed underlying selected tuple by finiteness. For any two
+points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>,</mo><mi>z</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">z,z'</annotation></semantics></math>
+feasible for that original tuple, increase the perturbed heights further
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo><mo>,</mo><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mi>′</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta\max(\|z\|,\|z'\|)</annotation></semantics></math>
+to make both feasible. The preceding dual-basis inequality then holds
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+increased by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>U</mi><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo><mo>,</mo><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mi>′</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta U\max(\|z\|,\|z'\|)</annotation></semantics></math>,
+which tends to zero by the simultaneous bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+The margin scale is independent of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>.
+Passing to the limit proves the assertion for every such pair. ◻</p>
+</div>
+<h2 id="from-laws-to-convex-sets">6. From laws to convex sets</h2>
+<div id="cube" class="lemma">
+<p><strong>Lemma 9</strong>. <em>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>⊂</mo><mo>conv</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">B\subset\operatorname{conv}X</annotation></semantics></math>,
+a finite balanced law on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo>⋅</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><msqrt><mrow><mn>3</mn><mi>d</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\mathbb E|v\cdot x|\ge\|v\|/\sqrt{3d}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For each sign vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+choose a finite convex representation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>/</mi><msqrt><mi>d</mi></msqrt></mrow><annotation encoding="application/x-tex">\sigma/\sqrt d</annotation></semantics></math>,
+and mix these laws uniformly. Their mean is zero. For unit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>σ</mi><mo>⋅</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">Y=\sigma\cdot v</annotation></semantics></math>.
+Independence gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathbb E Y^2=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mi>Y</mi><mn>4</mn></msup><mo>=</mo><mn>3</mn><mo>−</mo><mn>2</mn><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>v</mi><mi>j</mi><mn>4</mn></msubsup><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\mathbb E Y^4=3-2\sum_j v_j^4\le3</annotation></semantics></math>.
+By Hölder,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝔼</mi><msup><mi>Y</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1\le(\mathbb E|Y|)^{2/3}(\mathbb E Y^4)^{1/3}</annotation></semantics></math>.
+Conditional Jensen now gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo>⋅</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><msqrt><mi>d</mi></msqrt></mrow><annotation encoding="application/x-tex">\mathbb E|v\cdot x|\ge\mathbb E|Y|/\sqrt d</annotation></semantics></math>. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#ste" data-reference-type="ref" data-reference="ste">1</a>.</em> Use Lemma <a href="#cube" data-reference-type="ref" data-reference="cube">9</a> in each color with
+heights one. Every system contains zero. If its diameter is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_0&gt;0</annotation></semantics></math>,
+then for each unit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+some selected normal satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>v</mi><mo>≥</mo><mn>1</mn><mi>/</mi><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_i\cdot v\ge1/D_0</annotation></semantics></math>,
+since otherwise a point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">tv</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">t&gt;D_0</annotation></semantics></math>
+would be feasible. Separation gives the desired containment by
+Theorem <a href="#aff" data-reference-type="ref" data-reference="aff">8</a>. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#diam" data-reference-type="ref" data-reference="diam">2</a>.</em> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math>
+be the bound in Theorem <a href="#aff" data-reference-type="ref" data-reference="aff">8</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">L=4</annotation></semantics></math>,
+using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>2</mn><mi>/</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">R=2/\rho</annotation></semantics></math>
+in the conditional case. Suppose every rainbow intersection has diameter
+greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math>.
+Fix two points more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math>
+apart in each. Replace every member by the convex hull of all its
+assigned witness points. This compact subset of the member retains the
+witnesses and can only shrink the monochromatic intersection. In the
+conditional case include also the prescribed closed ball in forming each
+hull of the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+colors. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+for a resulting compact member and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+for a single color’s new intersection.</p>
+<p>We will assign each inequality to one member
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+that it contains. Thus any rainbow choice of inequalities retains both
+witnesses of the corresponding tuple. We construct laws satisfying
+Theorem <a href="#aff" data-reference-type="ref" data-reference="aff">8</a> separately for each color.</p>
+<p><em>Nonempty intersection.</em> Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">a\in K</annotation></semantics></math>.
+Enlarge every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>η</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">P+\eta B</annotation></semantics></math>
+for a sufficiently small common
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta&gt;0</annotation></semantics></math>.
+The enlarged intersection lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mn>2</mn><mi>B</mi></mrow><annotation encoding="application/x-tex">a+2B</annotation></semantics></math>:
+otherwise compactness inside any one
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">P+B</annotation></semantics></math>
+would give a limit point of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+at distance at least two from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+contradicting the diameter bound. Every enlarged member contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>η</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">a+\eta B</annotation></semantics></math>.
+In the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+colors of the conditional case use instead the original compact
+replacements without enlargement, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+the prescribed ball center; then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><mi>a</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">K\subset a+B</annotation></semantics></math>.</p>
+<p>In either case take all supporting halfspaces of the bodies just
+specified, written
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y\cdot(z-a)\le1</annotation></semantics></math>
+using their interior point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+In the enlarged case each unit direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+has some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>⋅</mo><mi>v</mi><mo>&gt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">y\cdot v&gt;1/4</annotation></semantics></math>,
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mn>4</mn><mi>v</mi></mrow><annotation encoding="application/x-tex">a+4v</annotation></semantics></math>
+is outside the intersection and separation supplies such a support.
+Finitely many suffice by compactness of the sphere. Multiply both sides
+by four; the resulting normals have convex hull containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+by separation. In the prescribed-ball case use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mn>2</mn><mi>v</mi></mrow><annotation encoding="application/x-tex">a+2v</annotation></semantics></math>
+and multiplier two instead, giving norms at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">2/\rho</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\|y\|\le1</annotation></semantics></math>.
+In global coordinates heights are the multiplier plus the new normal
+dotted with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+Lemma <a href="#cube" data-reference-type="ref" data-reference="cube">9</a> gives the required law, whose mean height
+equals the multiplier.</p>
+<p><em>Empty intersection.</em> First take supporting inequalities in
+the signed coordinate directions of one member to bound a box. At every
+point of the box some member is missed, hence some supporting inequality
+is strictly violated. A finite subcover by these open violation sets,
+together with the box constraints, gives an inconsistent finite system
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>z</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Az\le b</annotation></semantics></math>.
+By Farkas’ alternative there are nonnegative weights of sum one giving
+mean normal zero and strictly negative mean height. Indeed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+lies outside the closed polyhedral cone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>im</mo><mi>A</mi><mo>+</mo><msubsup><mi>ℝ</mi><mo>+</mo><mrow><mspace width="0.167em"></mspace><mo>dim</mo><mi>b</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\operatorname{im}A+\mathbb R_+^{\,\dim b}</annotation></semantics></math>;
+a separating functional is nonnegative, annihilates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>im</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\operatorname{im}A</annotation></semantics></math>
+and is negative on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+so can be normalized as asserted.</p>
+<p>Mix in a sufficiently small positive proportion of the uniform law on
+the signed coordinate inequalities of the box. Balance and negative mean
+height persist, and the absolute first moment in every unit direction is
+now at least the mixing proportion divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.
+Multiplying all normals and heights by the same sufficiently large
+positive factor gives the required moment bound without changing
+feasibility. This case never occurs among the colors subject to the norm
+restriction.</p>
+<p>Theorem <a href="#aff" data-reference-type="ref" data-reference="aff">8</a> now contradicts the retained witness
+distances, proving both conclusions. ◻</p>
+</div>
+<h2 id="different-shapes-and-volume">7. Different shapes and volume</h2>
+<p>For an ellipsoid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">L B</annotation></semantics></math>
+centered at the origin we call
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><mi>L</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|\det L|</annotation></semantics></math>
+its volume ratio, relative to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+Here the input ellipsoids may have different shapes. Ivanov [<a href="#ref-Iv">5, Theorems 1.1 and 1.2</a>] proved the corresponding
+results with factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">d^{O(d^2)}</annotation></semantics></math>.
+We use his two-group construction but replace the loss from counting
+bases by the exponential comparison.</p>
+<div id="volume" class="theorem">
+<p><strong>Theorem 10</strong>. <em>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>
+colors the following statements hold.</em></p>
+<ol>
+<li><p><em>If each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>conv</mo><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{conv}X_i</annotation></semantics></math>
+contains an origin-centered ellipsoid of volume ratio one, some rainbow
+hull contains an origin-centered ellipsoid of volume ratio at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>C</mi><msup><mi>d</mi><mn>2</mn></msup></mrow></msup><annotation encoding="application/x-tex">e^{-Cd^2}</annotation></semantics></math>.</em></p></li>
+<li><p><em>If each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>
+finite nonempty families of convex sets has intersection of volume at
+most one, some rainbow intersection has volume at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>C</mi><msup><mi>d</mi><mn>2</mn></msup></mrow></msup><annotation encoding="application/x-tex">e^{Cd^2}</annotation></semantics></math>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <em>The affine estimate.</em> Use the setting of
+Theorem <a href="#aff" data-reference-type="ref" data-reference="aff">8</a>, replacing the moment condition by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo>⋅</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>m</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>L</mi><mi>i</mi></msub><mi>v</mi><mo stretchy="false" form="postfix">∥</mo><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E|v\cdot x_i|\ge m\|L_i v\|,\qquad |\det L_i|\ge1,</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m&gt;0</annotation></semantics></math>.
+Assume all normals are nonzero. We claim that after a common
+volume-preserving linear transformation some rainbow solution set has
+diameter at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>C</mi><mi>d</mi></mrow></msup><mi>L</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">e^{Cd}L/m</annotation></semantics></math>.</p>
+<p>Initially suppose every choice from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+different colors is independent. As in Theorem <a href="#expcomp" data-reference-type="ref" data-reference="expcomp">6</a>, minimize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>d</mi></mrow></msubsup><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\prod_{i=1}^{2d} r_i</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">r_i=\mathbb E\|T x_i\|</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\det T=1</annotation></semantics></math>.
+The moment condition gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>≥</mo><mi>m</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>L</mi><mi>i</mi></msub><msup><mi>T</mi><mi>T</mi></msup><msub><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msub><mo>≥</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">r_i\ge m\|L_iT^T\|_{\mathrm{op}}\ge m</annotation></semantics></math>.
+Use unit columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>T</mi><msub><mi>x</mi><mi>i</mi></msub><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">y_i=T x_i/\|T x_i\|</annotation></semantics></math>
+with probabilities multiplied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\|T x_i\|/r_i</annotation></semantics></math>.
+Their new second moments sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">2I</annotation></semantics></math>
+by differentiation, and the transformed heights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">b_i/\|T x_i\|</annotation></semantics></math>
+have means at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">L/m</annotation></semantics></math>.
+The new variable is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mrow><mi>−</mi><mi>T</mi></mrow></msup><mi>z</mi></mrow><annotation encoding="application/x-tex">T^{-T}z</annotation></semantics></math>.</p>
+<p>Lift each column
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>
+independently to either
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y_i,0)</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,y_i)</annotation></semantics></math>
+in dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>
+with equal probabilities, as in [<a href="#ref-Iv">5, Lemma 4.4</a>].
+The lifted second moments sum to the identity and each has trace one.
+Hence the expected squared determinant is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">e^{-2d}</annotation></semantics></math>
+by Gurvits’s inequality. Only splits with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+columns in each group contribute. For some fixed split the two group
+determinants satisfy
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msubsup><mi>D</mi><mn>1</mn><mn>2</mn></msubsup><mspace width="0.167em"></mspace><mi>𝔼</mi><msubsup><mi>D</mi><mn>2</mn><mn>2</mn></msubsup><mo>≥</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>d</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E D_1^2\,\mathbb E D_2^2\ge e^{-2d}.</annotation></semantics></math>
+Both are at most one in absolute value, so each group has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>≥</mo><msup><mn>8.3</mn><mrow><mi>−</mi><mi>d</mi></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">S\ge 8.3^{-d}e^{-2d}</annotation></semantics></math>
+by Theorem <a href="#expcomp" data-reference-type="ref" data-reference="expcomp">6</a>.</p>
+<p>For each group
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">H_i(u)\le\|u\|</annotation></semantics></math>
+by Cramer’s rule and the unit column lengths. Use opposing Gaussian
+directions as in Theorem <a href="#aff" data-reference-type="ref" data-reference="aff">8</a>. In the transformed system the expected sum
+of the coefficients is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>C</mi><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">e^{Cd}</annotation></semantics></math>
+and the expected weighted slack at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>C</mi><mi>d</mi></mrow></msup><mi>L</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">e^{Cd}L/m</annotation></semantics></math>,
+since the linear height terms integrate to zero. Markov’s inequality and
+the first assertion of Lemma <a href="#margin" data-reference-type="ref" data-reference="margin">7</a> again give simultaneous bounds of these
+orders and an interior margin
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><msup><mn>8.3</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">c/8.3^d</annotation></semantics></math>
+in the first cone. The same inverse-row estimate proves the claim.</p>
+<p>The perturbation in Theorem <a href="#aff" data-reference-type="ref" data-reference="aff">8</a> also proves it without general position. In
+fact the minimizing matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+are uniformly bounded for the fixed input: the product at the identity
+stays bounded and each factor is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>L</mi><mi>i</mi></msub><msup><mi>T</mi><mi>T</mi></msup><msub><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">m\|L_i T^T\|_{\mathrm{op}}</annotation></semantics></math>,
+unchanged as a lower bound under the mean-preserving perturbation. Take
+a convergent subsequence, with determinant-one limit, on which the
+selected tuple is fixed. For any two original feasible points the
+further height increases needed after perturbation are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\delta)</annotation></semantics></math>
+before normalization. Here we use the assumption that all original
+normals are nonzero. Then all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>T</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|T x_i\|</annotation></semantics></math>
+for perturbed atoms are bounded below uniformly, so the transformed
+weighted error tends to zero by the bound on the coefficient sum. This
+proves the claimed estimate for these lists.</p>
+<p><em>Ellipsoids.</em> Writing the input ellipsoids as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>L</mi><mi>i</mi><mi>T</mi></msubsup><mi>B</mi></mrow><annotation encoding="application/x-tex">L_i^T B</annotation></semantics></math>,
+apply Lemma <a href="#cube" data-reference-type="ref" data-reference="cube">9</a> in their respective coordinates and return
+to the original coordinates. This gives the required moment with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn><mi>/</mi><msqrt><mrow><mn>3</mn><mi>d</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">m=1/\sqrt{3d}</annotation></semantics></math>.
+Any zero point can first be omitted: a convex hull containing a
+neighborhood of zero contains zero even after deleting it, by
+representing two opposite nonzero points and dropping zero terms with
+renormalization. Use heights one. The selected solution set contains
+zero, so in the transformed coordinates its polar contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>C</mi><mi>d</mi></mrow></msup><mi>B</mi></mrow><annotation encoding="application/x-tex">e^{-Cd}B</annotation></semantics></math>
+after adjusting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+Taking polars and undoing the determinant-one map proves the first
+assertion.</p>
+<p><em>Volume.</em> It suffices to treat compact convex members for
+which each monochromatic intersection has interior and volume at most
+two. Indeed if all rainbow volumes exceed a proposed bound, retain a
+compact convex witness of volume greater than that bound from each
+rainbow intersection, by inner approximation and convexity. Replace each
+member by the convex hull of its assigned witnesses. If the intersection
+in a color is empty, enlarge all its members by adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\eta B</annotation></semantics></math>
+up to the first nonempty intersection. Such a first value exists by
+compactness, and its intersection has empty interior: an interior ball
+could be eroded by a smaller positive amount and would still have its
+center in every correspondingly reduced member, by support functions.
+Now enlarge all members slightly to give interior. Volumes of the
+decreasing compact intersections converge to the original volumes,
+proving the reduction.</p>
+<p>For one such monochromatic intersection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>M</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">a+M B</annotation></semantics></math>
+be a John ellipsoid. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><mi>a</mi><mo>+</mo><mi>d</mi><mi>M</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">K\subset a+dM B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|\det M|\le2/|B|</annotation></semantics></math>.
+The polar of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">K-a</annotation></semantics></math>
+contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>M</mi><mrow><mi>−</mi><mi>T</mi></mrow></msup><mi>B</mi></mrow><annotation encoding="application/x-tex">d^{-1}M^{-T}B</annotation></semantics></math>,
+whose matrix has absolute determinant at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>d</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|B|/(2d^d)</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><msqrt><mi>d</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">|B|\ge(2/\sqrt d)^d</annotation></semantics></math>,
+this polar contains an ellipsoid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><msubsup><mi>L</mi><mi>i</mi><mi>T</mi></msubsup><mi>B</mi></mrow><annotation encoding="application/x-tex">d^{-3/2}L_i^T B</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\det L_i|=1</annotation></semantics></math>.
+The polar is the convex hull of the polars of the individual translated
+members, by compactness of these polars and bipolarity. Use finite
+representations of the transformed sign vectors as before, omitting
+zero, to obtain a law on valid inequalities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>z</mi><mo>≤</mo><mn>1</mn><mo>+</mo><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x_i\cdot z\le1+x_i\cdot a</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msup><mi>d</mi><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>/</mi><msqrt><mrow><mn>3</mn><mi>d</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">m=d^{-3/2}/\sqrt{3d}</annotation></semantics></math>
+and mean height one. Each inequality contains its own original compact
+member. If a rainbow intersection is empty we are done; otherwise every
+selected system is feasible. The affine estimate places a transformed
+rainbow intersection inside a ball of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>C</mi><mi>d</mi></mrow></msup><annotation encoding="application/x-tex">e^{Cd}</annotation></semantics></math>,
+which gives the second assertion. ◻</p>
+</div>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-DLLRS"><p>J. A. De Loera, R. N. La Haye, D. Rolnick and P. Soberón, <a
+href="https://doi.org/10.1007/s00454-016-9857-4">Quantitative
+combinatorial geometry for continuous parameters</a>, Discrete &amp;
+Computational Geometry 57 (2017), 318–334.</p>
+</li><li id="ref-GU"><p>A. Gasull and F. Utzet, <a
+href="https://arxiv.org/pdf/1307.3433">Approximating Mills ratio</a>,
+arXiv:1307.3433, 2013.</p>
+</li><li id="ref-Gurvits"><p>L. Gurvits, <a href="https://arxiv.org/abs/math/0406420">Van der
+Waerden conjecture for mixed discriminants</a>, Advances in Mathematics
+200 (2006), 435–454.</p>
+</li><li id="ref-centers"><p>G. Ivanov, <a href="https://arxiv.org/pdf/2609.21927">A colorful
+Steinitz theorem with different centers</a>, arXiv:2609.21927, 2026.</p>
+</li><li id="ref-Iv"><p>G. Ivanov, <a href="https://arxiv.org/pdf/2609.25671">A colorful
+quantitative Helly theorem for volume</a>, arXiv:2609.25671, 2026.</p>
+</li><li id="ref-IN"><p>G. Ivanov and M. Naszódi, <a
+href="https://doi.org/10.1016/j.jcta.2026.106160">Helly numbers for
+quantitative Helly-type results</a>, Journal of Combinatorial Theory,
+Series A 220 (2026), 106160.</p>
+</li><li id="ref-INpre"><p>G. Ivanov and M. Naszódi, <a
+href="https://arxiv.org/pdf/2409.15048">Helly numbers for quantitative
+Helly-type results</a>, arXiv:2409.15048, preprint version.</p>
+</li><li id="ref-opp"><p>A. Tolmachev, <a
+href="https://opencombgeo.github.io/preprints/opposite-supports-colorful-helly.pdf">Opposite
+Supports in Colorful Quantitative Helly Theorems</a>, <a
+href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted
+Mathematical Research in Combinatorial Geometry</a>, 2027.</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Conic Weights and Quantitative Colorful Selection, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, January 1, 2027. <a href="https://opencombgeo.github.io/preprints/conic-weights-colorful-selection.pdf">https://opencombgeo.github.io/preprints/conic-weights-colorful-selection.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2027conicweights,
+ author = {Alexander Tolmachev},
+ title = {Conic Weights and Quantitative Colorful Selection},
+ year = {2027},
+ howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+ url = {https://opencombgeo.github.io/preprints/conic-weights-colorful-selection.pdf}
+}
+</pre></details></div></main></body></html>

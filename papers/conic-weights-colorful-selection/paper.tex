@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\title{Conic Weights and Quantitative Colorful Selection}
+\author{Alexander Tolmachev}
+\date{1 January 2027}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Suppose that the convex hull of each of $2d$ point sets contains the Euclidean unit ball. We select one point per set so that their convex hull contains the concentric ball of radius $c/(d^2\cdot 8.3^d)$. If just $d$ of the sets lie in the ball of radius $R$ about the origin, we also obtain radius $c/(d^4\sqrt R)$. We prove corresponding colorful Helly theorems for diameter, without a common center. For volume and for selection with different ellipsoidal shapes, the loss is at most $\exp(Cd^2)$. The proof compares the total determinant weight of rainbow bases with the weight of those whose positive cones cover a given direction. By normalizing the columns and integrating a tilted product density on a positive orthant, we bound their ratio by $8.3^d$. A second estimate uses the Hessians of convex functions associated with individual colors to control Gaussian mass near cone boundaries.
+\end{abstract}
+
+\section{Introduction}
+
+How much of a ball survives if one may use only one point from each of several convex representations? A dual question asks how small an intersection one can obtain by retaining one constraint from each of several descriptions of sets of small diameter. For both questions the natural number of colors is $2d$: take identical copies of the vectors $\pm\sqrt d\,e_i$ for $1\le i\le d$, or of the inequalities defining a cube of diameter one. Omitting any one direction precludes an interior ball at the origin in the first example and leaves an unbounded intersection in the second.
+
+Write $B$ for the closed Euclidean unit ball in $\mathbb R^d$, $d\ge2$. A rainbow choice takes one member of each color class. Constants $c,C>0$ are absolute and may change between occurrences.
+
+\begin{theorem}[Colorful Steinitz]\label{ste}
+Let $B\subset\operatorname{conv}X_i$ for $2d$ sets $X_i\subset\mathbb R^d$. There are $x_i\in X_i$ such that
+\[
+ \frac{c}{d^2\cdot 8.3^d}B\subset\operatorname{conv}\{x_1,\ldots,x_{2d}\}.
+\]
+If $X_i\subset RB$ for $1\le i\le d$, the radius can also be taken to be $c/(d^4\sqrt R)$.
+\end{theorem}
+
+\begin{theorem}[Colorful diameter]\label{diam}
+Let $\mathcal F_1,\ldots,\mathcal F_{2d}$ be finite nonempty families of convex sets in $\mathbb R^d$. Suppose that $K_i=\bigcap_{F\in\mathcal F_i}F$ has diameter at most one for every $i$, with empty sets assigned diameter zero. Some rainbow intersection has diameter at most $Cd^2\cdot 8.3^d$. If $K_i$ contains a ball of radius $\rho>0$ for $1\le i\le d$, we also have the bound $Cd^4/\sqrt\rho$. The centers may differ.
+\end{theorem}
+
+De Loera, La Haye, Rolnick and Sober\'on \cite[Lemma 2.6]{DLLRS} established the common-center colorful Steinitz theorem, with radius $(\pi/e^2)d^{-2d-2}$ in their \href{https://arxiv.org/pdf/1603.05523}{preprint}. For comparison, Ivanov \cite[Proposition 1.3]{centers} records radius $d^{-2d-2}/3$; his Theorem 1.1 treats the distinct problem of balls with different centers and a freely placed output ball. Theorem~\ref{ste} concerns only the common-center problem. We allow different input shapes in Theorem~\ref{volume}.
+
+In the normalization where every rainbow intersection has diameter at least one, Ivanov and Nasz\'odi \cite[Theorem 1]{IN} guarantee a monochromatic intersection of diameter at least
+$2(2d)^{-2d-5/2}$. The statement in their preprint \cite[Theorem 1]{INpre} gives $1/[2d^2(2d)^{2d}]$, numerically larger by a factor $\sqrt{2d}$. Theorem~\ref{diam} gives $c/[d^2\cdot 8.3^d]$ in this normalization: apply it after dividing lengths by any positive number larger than the maximum monochromatic diameter and pass to the limit. In both problems the logarithm of the unrestricted loss thus drops from $2d\log d+O(d)$ to $O(d)$. A polynomial bound without further hypotheses remains open.
+
+The opposite-support argument of \cite{opp} gives stronger diameter bounds for compact full-dimensional monochromatic intersections each having central symmetry or unique supporting hyperplanes at all boundary points. Here neither property is required. Instead we use Ivanov's balanced conic covering, interpolation of heights and opposing groups of colors \cite[Lemmas 4.2 and 6.5]{Iv}. The main issue is to select a covering cone in which the prescribed vector is sufficiently far from the boundary. We give two ways of doing this, one by counting determinant weight and one by estimating weighted surface area directly.
+
+\section{The functions of a single color}
+
+\begin{definition}
+A finite law on indexed vectors is balanced if its mean is zero. For $d$ independent balanced laws let $A$ have their samples $x_1,\ldots,x_d$ as columns. Write $D=|\det A|$ and $C_A=A[0,\infty)^d$. We say the laws are in rainbow general position if every possible $A$ is invertible.
+\end{definition}
+
+Assume this position throughout the next two sections, retaining only atoms of positive probability. Generic vectors avoid the finitely many hyperplanes spanned by facets of the cones. For generic $u$ write
+\[
+ S(u)=\mathbb E[D\,\mathbf{1}_{C_A}(u)],\qquad
+ T_b(u)=\mathbb E[D\,\mathbf{1}_{C_A}(u)\, b^T A^{-1}u],
+\]
+where $b_j$ is a real height attached to the sampled atom of color $j$. For constant heights $b=e_i$ put $H_i=T_{e_i}$.
+
+\begin{lemma}\label{wall}
+The value $S(u)=S>0$ is constant. With $\beta_j=\mathbb E b_j$ there is a vector $a$ such that
+\[
+ T_b(u)=a\cdot u+\sum_j\beta_j H_j(u).
+\]
+Each $H_i$ extends continuously to a nonnegative convex positively homogeneous function. Its distributional Hessian is
+\begin{equation}\label{hess}
+ M_i=\mathbb E_{-i}\big[V_i n_i n_i^T\,dA_{F_i}\big],
+\end{equation}
+where the expectation omits color $i$, $F_i$ is the positive cone of the remaining columns, $V_i$ their parallelotope volume, $n_i$ either unit normal to their span, and $dA_{F_i}$ hyperplane area restricted to $F_i$.
+\end{lemma}
+
+\begin{proof}
+We detail the weighted wall calculation of \cite{Iv}. Cross a wall at a relative interior point of a facet, away from lower-dimensional faces and other distinct hyperplanes. Group changing bases by the indexed columns of their facet, missing color $j$. Orient the normal $n$ towards the new side. A completion $y$ contributes on the side of $n\cdot y$, with determinant weight $V_j|n\cdot y|$. Thus the jump in the covering sum for this group, apart from the probability of the fixed columns, is $V_j n\cdot\mathbb E y=0$. Add all groups even for coincident walls. Generic segments connect chambers through such crossings, and the interior of any one cone gives positivity.
+
+Let $p$ in the wall interpolate the fixed heights, so $p\cdot x_k=b_k$ for $k\ne j$. The gradient of the interpolating form after completion is
+\[
+ p+n\,\frac{b_j(y)-p\cdot y}{n\cdot y}.
+\]
+Multiplying by the signed weight $V_j(n\cdot y)$ and averaging gives gradient jump $V_j\beta_j n$. Hence the linear pieces agree on each wall and centered heights give one global linear form. The pieces extend continuously even at lower strata: along generic segments their differences are bounded by the maximum gradient norm times length, and arbitrary endpoints can be approached by such segments. For $H_i$ only groups missing $i$ contribute, with nonnegative normal jumps. Slopes along generic segments therefore increase, proving convexity by continuity. Nonnegativity and homogeneity follow from the defining sum. Integration by parts on the chambers gives \eqref{hess}: each interface contributes the gradient jump times the normal transpose, and lower strata have zero interface area.
+\end{proof}
+
+\begin{lemma}\label{freeze}
+Fix an atom $x$ of color $i$ and evaluate the covering sum with this column frozen, calling it $S_x(u)$. Then
+\begin{equation}\label{froz}
+ S_x(u)=\nabla H_i(u)\cdot x+H_i(-x),\qquad
+ \mathbb E H_i(-x_i)=S .
+\end{equation}
+Moreover,
+\begin{equation}\label{width}
+ \mathbb E[H_i(x_i)+H_i(-x_i)]\le(d+1)S.
+\end{equation}
+If $\mathbb E|v\cdot x_i|\ge m\|v\|$ for all $v$, $m>0$, then $H_i(u)\le 2S\|u\|/m$.
+\end{lemma}
+
+\begin{proof}
+In the frozen sum, groups missing $j\ne i$ still cancel. The jump for a group missing $i$ is $V_i n\cdot x$ times the facet probability, exactly the jump of $\nabla H_i\cdot x$. Their difference is constant. No cone with column $x$ contains $-x$, by independence of its columns. Near $-x$ the frozen sum therefore vanishes. As generic $u$ tends to $-x$, the finite set of gradients and $\nabla H_i(u)\cdot u=H_i(u)$ give the claimed constant. Averaging proves the second identity.
+
+Write $H_i$ as the support function of the convex hull $K$ of its chamber gradients: convexity makes each linear piece a global minorant and equality holds on its closed chamber. There is a translate $L$ of $K$ with $-L\subset dL$. Indeed in relative dimension $r>0$ take a maximum-volume inscribed $r$-simplex with centroid $a$. Every point $z\in K$ has barycentric coordinates $\lambda_k\le1$ by replacing vertex $k$ by $z$ and comparing volumes. Thus $a-(z-a)/r$ has coordinates $(1-\lambda_k)/r\ge0$. Take $L=K-a$; the singleton case is immediate. Translation does not change either expected support value by balance, so $\mathbb E H_i(x_i)\le d\mathbb E H_i(-x_i)$. Finally for any gradient $h$,
+$S\ge\mathbb E\max(0,-h\cdot x_i)=\mathbb E|h\cdot x_i|/2$, proving the last assertion.
+\end{proof}
+
+\begin{theorem}\label{factor}
+For balanced laws in rainbow general position, $\mathbb E D\le(d+1)!\,S$.
+\end{theorem}
+
+\begin{proof}
+In dimension one the two half-lines carry equal absolute first moments. For $d\ge2$ freeze column $i$ at $x$ and project the other columns orthogonally to $x^\perp$. They remain balanced and in rainbow general position, since adjoining $x$ before projection gives a basis. Write $S^x$ for their covering constant. We claim
+\[
+ \|x\| S^x=H_i(x)+H_i(-x).
+\]
+Take $u=x+tv$ with $v\in x^\perp$ generic for the projected cones and avoiding the intersections with the original walls through $x$. For small $t>0$ the coefficients on the other columns are $t$ times the projected coefficients of $v$, while the coefficient on $x$ tends to one, uniformly over the finitely many bases. Thus $S_x(u)=\|x\|S^x$ by factoring the determinant. Now use \eqref{froz} and let $t$ decrease to zero as in Lemma~\ref{freeze}. Applying induction to the projected determinant and then \eqref{width} gives
+$\mathbb E D\le d!\,\mathbb E[\|x_i\|S^{x_i}]\le(d+1)!\,S$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\linewidth]{figure-1.pdf}
+\caption{Opposite regular triangles. The six nonsingular rainbow pairs give six sectors of angle $\pi/3$. The three antipodal pairs have determinant zero.}
+\label{tri}
+\end{figure}
+
+The factor six in the plane cannot be reduced. Take uniform laws on the vertices of a regular triangle on the unit circle centered at zero and its negative (Figure~\ref{tri}). Each nonsingular pair has determinant magnitude $\sqrt3/2$ and exactly one covers a fixed generic direction. To meet general position rotate the second triangle through a small nonzero angle. The six nonzero contributions to the total weight converge to their original values, their coverage of the fixed direction is eventually unchanged, and the remaining three weights tend to zero. Thus $\mathbb E D/S\to6$.
+
+\section{An exponential comparison}
+
+The factorial in Theorem~\ref{factor} is useful for small dimensions. To improve its order of growth, we integrate in the positive orthant instead of successively projecting out columns.
+
+\begin{theorem}\label{expcomp}
+For the same balanced laws,
+\[
+ \mathbb E D\le (\sqrt{8\pi/3}\,e^{21/20})^d S<8.3^d S .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Normalization.} As in the common-position strategy of \cite[Sections~3 and 4]{Iv}, we normalize all colors together. Here we reweight individual atoms by length so that the resulting columns have unit norm, while preserving the ratio in question.
+First suppose the support of each law spans $\mathbb R^d$. Minimize $\prod_i\mathbb E\|T x_i\|$ over matrices with determinant one. Each factor is at least $\|T\|_{\mathrm{op}}\min_{\|v\|=1}\mathbb E|v\cdot x_i|$, by taking a top right singular vector. Each minimum is positive, so a minimizer exists. Replace each column atom $x$ of color $i$ by $Tx/\|Tx\|$ and multiply its probability by $\|Tx\|/\mathbb E\|Tx_i\|$. Balance is preserved. The expected determinant magnitude and $S$ are divided by the same product, since a generic test vector transforms by $T$.
+
+Denote the new columns again by $x_i$. They have unit norm. Differentiating the logarithm of the objective along $e^{sH}T$ at zero, for each symmetric traceless $H$, gives $\sum_i\mathbb E(x_i^T Hx_i)=0$. Thus $A_i=\mathbb E x_ix_i^T$ have trace one and sum to the identity. Following Ivanov \cite[Propositions 4.1 and 4.2]{Iv}, we apply Gurvits's mixed discriminant theorem \cite[Theorem 4.1]{Gurvits} to obtain
+\[
+ \mathbb E D^2=[z_1\cdots z_d]\det\Big(\sum_i z_i A_i\Big)
+       \ge d!/d^d\ge e^{-d}.
+\]
+The coefficient identity follows by multilinearity in the $A_i$ and evaluation on rank-one matrices. In particular $\mathbb E D\ge e^{-d}$ since $D\le1$.
+
+\emph{Positive orthant integrals.}
+For a fixed matrix $A=[x_1,\ldots,x_d]$ of our unit columns, define
+\[
+ I(A)=\int_{[0,\infty)^d}e^{-\|As\|^2/2}\,ds,\qquad
+ Q(A)=\mathbb E_G\exp\left(\sum_i\psi(G\cdot x_i)\right),
+\]
+where $G$ is an independent standard Gaussian and
+\[
+ \psi(a)=\log\left(a/2+\sqrt{1+a^2/4}\right).
+\]
+We will show that $I(A)Q(A)\ge e^{-d/20}$. The first factor measures the size of the cone in its own coordinates. The second will have a controlled average because the columns are balanced.
+
+Put $H(a)=\int_0^\infty e^{-s^2/2-as}\,ds$, and let $m(a)$ be the mean under this density divided by $H(a)$. Integrating the derivatives of the integrand and of $s$ times the integrand gives
+\[
+ 1/H(a)=a+m(a),\qquad \mathbb E_a s^2=1-a m(a).
+\]
+The nonnegativity of the variance implies $m(a)^2+a m(a)\le1$. Thus we have the elementary Mills ratio bound $1/H(a)\le e^{\psi(a)}$. For nonnegative $a$ this is Birnbaum's lower estimate on $H$, as recorded in \cite[Eq.~(32)]{GU}.
+
+Choose $u\in\mathbb R^d$ minimizing
+\[
+ \|u\|^2/2+\sum_i \log H(u\cdot x_i).
+\]
+A minimum exists since integration on $[0,1]$ gives $H(u\cdot x_i)\ge e^{-1/2-\|u\|}$. Put $a_i=u\cdot x_i$ and $m_i=m(a_i)$. Differentiation under the integral, justified locally by Gaussian decay, gives $u=\sum_i m_i x_i$. Take independent $s_i$ with the corresponding tilted densities. Then $\mathbb E_s\|As\|^2=\|u\|^2+\sum_i\operatorname{Var}(s_i)$. In this product law Jensen's inequality gives
+\[\begin{aligned}
+ \log I(A)&\ge\sum_i\log H(a_i)
+  +\mathbb E_s\left[-\|As\|^2/2+\sum_i(s_i^2/2+a_i s_i)\right]\\
+ &=\sum_i\log H(a_i)+\|u\|^2/2+\sum_i m_i^2/2\\
+ &\ge-\sum_i\psi(a_i)+\|u\|^2/2.
+\end{aligned}\]
+On the other hand $\psi''(a)=-a/(4+a^2)^{3/2}\ge-1/(6\sqrt3)>-1/10$, so $\mathbb E_G\psi(a_i+G\cdot x_i)\ge\psi(a_i)-1/20$. Translating the Gaussian integral by $u$ and applying Jensen once more gives
+\[
+ \log Q(A)\ge\mathbb E_G\left[\sum_i\psi((G+u)\cdot x_i)-G\cdot u-\|u\|^2/2\right]
+ \ge \sum_i\psi(a_i)-d/20-\|u\|^2/2 .
+\]
+Addition proves the asserted product bound.
+
+\emph{Averaging.}
+Conditional on $G$, balance cancels the linear term in $e^{\psi(G\cdot x_i)}$. By independence, concavity of the square root and the arithmetic--geometric mean inequality,
+\[\begin{aligned}
+ \mathbb E Q(A)
+ &\le\mathbb E_G\prod_i\sqrt{1+G^TA_iG/4}
+ \le\mathbb E_G(1+\|G\|^2/(4d))^{d/2}\\
+ &\le\mathbb E_G e^{\|G\|^2/8}=(4/3)^{d/2}.
+\end{aligned}\]
+Average the covering identity at a standard Gaussian direction and change variables by $A$ in each cone. Using Cauchy--Schwarz on $D/\sqrt{Q(A)}$ and $\sqrt{Q(A)}$ gives
+\[
+ S=(2\pi)^{-d/2}\mathbb E[D^2 I(A)]
+ \ge (2\pi)^{-d/2} e^{-d/20}\frac{(\mathbb E D)^2}{\mathbb E Q(A)}
+ \ge \left(\sqrt{8\pi/3}\,e^{21/20}\right)^{-d}\mathbb E D.
+\]
+The base is less than $8.3$ since $\pi<22/7$ and $e^{21/20}<2.86$. This proves the claim for spanning laws. In the remaining case mix each law with an arbitrarily light balanced law on generic opposite pairs spanning the space. The new vectors can be chosen successively outside the finitely many spans of fewer than $d$ vectors of distinct other colors, and outside the previous span within the color until that span is full. Thus rainbow general position persists. Let the added probabilities tend to zero and use a single generic test vector for this fixed finite arrangement.
+\end{proof}
+
+A polynomial bound for this determinant ratio itself is impossible. On each coordinate axis take the two signed unit vectors with equal probability. Every basis has determinant magnitude one and only one of the $2^d$ choices covers a given generic vector. This is not a lower bound for either selection problem, since the argument below needs only control near the cone boundaries.
+
+
+\section{An interior margin for a random cone}
+
+Let $G$ have standard Gaussian density $\phi$ on $\mathbb R^d$. Given $G=u$, choose a basis according to its original product probability multiplied by $D\mathbf{1}_{C_A}(u)/S$. This is a probability law by Lemma~\ref{wall}. Denote probabilities under this sampling by $\mathbb P_*$; expectations in the surface integrals below still use the original product law.
+
+\begin{lemma}\label{margin}
+For $\varepsilon>0$ the probability under $\mathbb P_*$ that $G+\varepsilon B$ is not contained in $C_A$ is at most
+\[
+ \varepsilon\cdot 8.3^d/\sqrt{2\pi}.
+\]
+If also $\|x_i\|\le R$ and $\mathbb E|v\cdot x_i|\ge\|v\|/\sqrt{3d}$ for every color of this basis and every $v$, it is at most $C\varepsilon d^2\sqrt R$.
+\end{lemma}
+
+\begin{proof}
+For fixed $A$, an interior point at distance $t$ from the nearest facet hyperplane projects onto the facet itself: the closed ball of radius $t$ stays in all defining halfspaces. The Gaussian density at normal displacement $t$ from a facet point is its density there times $e^{-t^2/2}$. Integrating the inward prisms up to height $\varepsilon$ therefore bounds the probability in question by
+\begin{equation}\label{prism}
+ \frac{\varepsilon}{S}\,\mathbb E\left[D\sum_i\int_{F_i}\phi\,dA_{F_i}\right].
+\end{equation}
+
+For each fixed cone the sum of surface integrals is at most $1/\sqrt{2\pi}$. Indeed write $\omega_i$ for the spherical fraction occupied by $F_i$ in its span, so its integral is $\omega_i/\sqrt{2\pi}$ by radial symmetry. A uniformly rotated two-plane meets each facet hyperplane almost surely in a line uniform in that hyperplane. This line meets the relative interior of the facet away from zero with probability $2\omega_i$, since the cone is pointed. Almost surely the plane avoids all lower faces away from zero. Each hit gives a distinct boundary ray of the pointed planar section, which has at most two such rays. This also applies for $d=2$, with the entire plane and counting measure on the two unit directions in each line. Thus $\sum_i\omega_i\le1$. The first bound follows from Theorem~\ref{expcomp}.
+
+For the other bound denote the $i$th expected summand in \eqref{prism}, before multiplication by $\varepsilon/S$, by $J_i$. Since $D=V_i|n_i\cdot x_i|$, Cauchy--Schwarz with measure $V_i\phi\,dA_{F_i}$ times the product probabilities gives
+\[
+ J_i^2\le
+ \left(\int\phi\,d\operatorname{tr}M_i\right)
+ \left(\mathbb E_{x_i}\int\phi\, x_i^T dM_i\,x_i\right).
+\]
+Here $M_i$ already averages all columns other than $i$. Gaussian integration by parts and homogeneity give
+\[
+ \int\phi\,d\operatorname{tr}M_i
+ =\mathbb E[G\cdot\nabla H_i(G)]
+ =\mathbb E H_i(G)\le 2\sqrt3\,d S
+\]
+by Lemma~\ref{freeze} and $\mathbb E\|G\|\le\sqrt d$. For fixed $x$, the same argument gives
+\[
+ \int\phi\, x^T dM_i\,x
+ =\mathbb E[(x\cdot G)(x\cdot\nabla H_i(G))]
+ \le\frac{\|x\|}{\sqrt{2\pi}}\big(H_i(x)+H_i(-x)\big).
+\]
+Indeed the directional derivative lies between $-H_i(-x)$ and $H_i(x)$, and each sign part of $x\cdot G$ has absolute first moment $\|x\|/\sqrt{2\pi}$ without conditioning. Both integrations by parts follow by cutting off the density on expanding balls; bounded gradients and Gaussian decay make the cutoff errors vanish. Averaging the last display and using \eqref{width} bounds the second factor by $R(d+1)S/\sqrt{2\pi}$. Hence $J_i\le Cd\sqrt R\,S$. Summation proves the result.
+\end{proof}
+
+\section{Selection with affine heights}
+
+\begin{theorem}\label{aff}
+For each of $2d$ colors let a finite law on inequalities $x_i\cdot z\le b_i$ satisfy
+\[
+ \mathbb E x_i=0,\qquad
+ \mathbb E|v\cdot x_i|\ge\|v\|/\sqrt{3d}\quad(v\in\mathbb R^d),\qquad
+ \mathbb E b_i\le L,
+\]
+where $L>0$. Suppose every rainbow system is feasible. Some rainbow system has solution set of diameter at most $CLd^2\cdot 8.3^d$. If $\|x_i\|\le R$ for $i\le d$, we also obtain $CLd^4\sqrt R$.
+\end{theorem}
+
+\begin{proof}
+First suppose the two successive groups of $d$ colors are each in rainbow general position. Sample covering bases for $G$ and $-G$ respectively, independently given $G$, as in Lemma~\ref{margin}. Let $\alpha_i$ be the resulting nonnegative coordinates in their respective bases. Then $\sum_i\alpha_i x_i=0$. Define
+\[
+ U=\sum_i\alpha_i,\qquad W=\sum_i\alpha_i b_i.
+\]
+At every feasible $z$, $W=\sum_i\alpha_i(b_i-x_i\cdot z)\ge0$. For a group covering $u$, its conditional expected contributions to $U,W$ are respectively $\sum_i H_i(u)/S$ and $T_b(u)/S$ with that group's notation. The linear part of $T_b$ integrates to zero for both signs of $G$. Lemmas~\ref{wall} and~\ref{freeze} therefore yield
+\[
+ \mathbb E_* U\le4\sqrt3\,d^2,\qquad
+ \mathbb E_* W\le4\sqrt3\,Ld^2.
+\]
+By Markov's inequality both $U\le 32\sqrt3\,d^2$ and $W\le32\sqrt3\,Ld^2$ hold except on a set of probability at most $1/4$. Choose $\varepsilon=c/8.3^d$, or $\varepsilon=c/(d^2\sqrt R)$ under the extra assumption. For small enough absolute $c$, Lemma~\ref{margin} gives a simultaneous outcome with $G+\varepsilon B$ in the first cone. No margin is required in the second.
+
+Write $h_j^T$ for row $j$ of the first inverse matrix. The margin gives $\varepsilon\|h_j\|\le h_j\cdot G=\alpha_j$. For feasible $z,z'$ we have
+\[
+ \|z-z'\|\le\sum_{j=1}^d\|h_j\|\,|x_j\cdot(z-z')|
+ \le\frac{2W}{\varepsilon},
+\]
+by expanding in the dual basis and bounding the absolute difference of two slacks by their sum.
+
+For general laws choose one witness for each rainbow system and let $M$ bound all witness norms. Split each indexed atom into two equal parts with normals $x_i\pm w$, $\|w\|<\delta$, and increase both heights by $\delta M$. Balance persists, absolute moments do not decrease by convexity, and the witnesses remain feasible. The perturbations can be chosen in general position: for each choice of atoms and signs the determinant is a nonzero polynomial in independently variable perturbation vectors, and there are only finitely many choices. Use $L+\delta M$ and, when needed, $2R$ for small $\delta$.
+
+Along a sequence $\delta\downarrow0$ retain a fixed underlying selected tuple by finiteness. For any two points $z,z'$ feasible for that original tuple, increase the perturbed heights further by $\delta\max(\|z\|,\|z'\|)$ to make both feasible. The preceding dual-basis inequality then holds with $W$ increased by $\delta U\max(\|z\|,\|z'\|)$, which tends to zero by the simultaneous bound on $U$. The margin scale is independent of $\delta$. Passing to the limit proves the assertion for every such pair.
+\end{proof}
+
+\section{From laws to convex sets}
+
+\begin{lemma}\label{cube}
+If $B\subset\operatorname{conv}X$, a finite balanced law on $X$ satisfies $\mathbb E|v\cdot x|\ge\|v\|/\sqrt{3d}$ for all $v$.
+\end{lemma}
+\begin{proof}
+For each sign vector $\sigma$ choose a finite convex representation of $\sigma/\sqrt d$, and mix these laws uniformly. Their mean is zero. For unit $v$ write $Y=\sigma\cdot v$. Independence gives $\mathbb E Y^2=1$ and $\mathbb E Y^4=3-2\sum_j v_j^4\le3$. By H\"older,
+$1\le(\mathbb E|Y|)^{2/3}(\mathbb E Y^4)^{1/3}$.
+Conditional Jensen now gives $\mathbb E|v\cdot x|\ge\mathbb E|Y|/\sqrt d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ste}]
+Use Lemma~\ref{cube} in each color with heights one. Every system contains zero. If its diameter is at most $D_0>0$, then for each unit $v$ some selected normal satisfies $x_i\cdot v\ge1/D_0$, since otherwise a point $tv$ with $t>D_0$ would be feasible. Separation gives the desired containment by Theorem~\ref{aff}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{diam}]
+Let $D_0$ be the bound in Theorem~\ref{aff} with $L=4$, using $R=2/\rho$ in the conditional case. Suppose every rainbow intersection has diameter greater than $D_0$. Fix two points more than $D_0$ apart in each. Replace every member by the convex hull of all its assigned witness points. This compact subset of the member retains the witnesses and can only shrink the monochromatic intersection. In the conditional case include also the prescribed closed ball in forming each hull of the first $d$ colors. Write $P$ for a resulting compact member and $K$ for a single color's new intersection.
+
+We will assign each inequality to one member $P$ that it contains. Thus any rainbow choice of inequalities retains both witnesses of the corresponding tuple. We construct laws satisfying Theorem~\ref{aff} separately for each color.
+
+\smallskip\noindent\emph{Nonempty intersection.}
+Take $a\in K$. Enlarge every $P$ to $P+\eta B$ for a sufficiently small common $\eta>0$. The enlarged intersection lies in $a+2B$: otherwise compactness inside any one $P+B$ would give a limit point of $K$ at distance at least two from $a$, contradicting the diameter bound. Every enlarged member contains $a+\eta B$. In the first $d$ colors of the conditional case use instead the original compact replacements without enlargement, with $a$ the prescribed ball center; then $K\subset a+B$.
+
+In either case take all supporting halfspaces of the bodies just specified, written $y\cdot(z-a)\le1$ using their interior point $a$. In the enlarged case each unit direction $v$ has some $y$ with $y\cdot v>1/4$, since $a+4v$ is outside the intersection and separation supplies such a support. Finitely many suffice by compactness of the sphere. Multiply both sides by four; the resulting normals have convex hull containing $B$ by separation. In the prescribed-ball case use $a+2v$ and multiplier two instead, giving norms at most $2/\rho$ since $\rho\|y\|\le1$. In global coordinates heights are the multiplier plus the new normal dotted with $a$. Lemma~\ref{cube} gives the required law, whose mean height equals the multiplier.
+
+\smallskip\noindent\emph{Empty intersection.}
+First take supporting inequalities in the signed coordinate directions of one member to bound a box. At every point of the box some member is missed, hence some supporting inequality is strictly violated. A finite subcover by these open violation sets, together with the box constraints, gives an inconsistent finite system $Az\le b$. By Farkas' alternative there are nonnegative weights of sum one giving mean normal zero and strictly negative mean height. Indeed $b$ lies outside the closed polyhedral cone $\operatorname{im}A+\mathbb R_+^{\,\dim b}$; a separating functional is nonnegative, annihilates $\operatorname{im}A$ and is negative on $b$, so can be normalized as asserted.
+
+Mix in a sufficiently small positive proportion of the uniform law on the signed coordinate inequalities of the box. Balance and negative mean height persist, and the absolute first moment in every unit direction is now at least the mixing proportion divided by $d$. Multiplying all normals and heights by the same sufficiently large positive factor gives the required moment bound without changing feasibility. This case never occurs among the colors subject to the norm restriction.
+
+Theorem~\ref{aff} now contradicts the retained witness distances, proving both conclusions.
+\end{proof}
+
+\section{Different shapes and volume}
+
+For an ellipsoid $L B$ centered at the origin we call $|\det L|$ its volume ratio, relative to $B$. Here the input ellipsoids may have different shapes. Ivanov \cite[Theorems 1.1 and 1.2]{Iv} proved the corresponding results with factors $d^{O(d^2)}$. We use his two-group construction but replace the loss from counting bases by the exponential comparison.
+
+\begin{theorem}\label{volume}
+For $2d$ colors the following statements hold.
+\begin{enumerate}
+\item If each $\operatorname{conv}X_i$ contains an origin-centered ellipsoid of volume ratio one, some rainbow hull contains an origin-centered ellipsoid of volume ratio at least $e^{-Cd^2}$.
+\item If each of $2d$ finite nonempty families of convex sets has intersection of volume at most one, some rainbow intersection has volume at most $e^{Cd^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{The affine estimate.}
+Use the setting of Theorem~\ref{aff}, replacing the moment condition by
+\[
+ \mathbb E|v\cdot x_i|\ge m\|L_i v\|,\qquad |\det L_i|\ge1,
+\]
+with $m>0$. Assume all normals are nonzero. We claim that after a common volume-preserving linear transformation some rainbow solution set has diameter at most $e^{Cd}L/m$.
+
+Initially suppose every choice from $d$ different colors is independent. As in Theorem~\ref{expcomp}, minimize $\prod_{i=1}^{2d} r_i$, where $r_i=\mathbb E\|T x_i\|$ and $\det T=1$. The moment condition gives $r_i\ge m\|L_iT^T\|_{\mathrm{op}}\ge m$. Use unit columns $y_i=T x_i/\|T x_i\|$ with probabilities multiplied by $\|T x_i\|/r_i$. Their new second moments sum to $2I$ by differentiation, and the transformed heights $b_i/\|T x_i\|$ have means at most $L/m$. The new variable is $T^{-T}z$.
+
+Lift each column $y_i$ independently to either $(y_i,0)$ or $(0,y_i)$ in dimension $2d$ with equal probabilities, as in \cite[Lemma 4.4]{Iv}. The lifted second moments sum to the identity and each has trace one. Hence the expected squared determinant is at least $e^{-2d}$ by Gurvits's inequality. Only splits with $d$ columns in each group contribute. For some fixed split the two group determinants satisfy
+\[
+ \mathbb E D_1^2\,\mathbb E D_2^2\ge e^{-2d}.
+\]
+Both are at most one in absolute value, so each group has $S\ge 8.3^{-d}e^{-2d}$ by Theorem~\ref{expcomp}.
+
+For each group $H_i(u)\le\|u\|$ by Cramer's rule and the unit column lengths. Use opposing Gaussian directions as in Theorem~\ref{aff}. In the transformed system the expected sum of the coefficients is at most $e^{Cd}$ and the expected weighted slack at most $e^{Cd}L/m$, since the linear height terms integrate to zero. Markov's inequality and the first assertion of Lemma~\ref{margin} again give simultaneous bounds of these orders and an interior margin $c/8.3^d$ in the first cone. The same inverse-row estimate proves the claim.
+
+The perturbation in Theorem~\ref{aff} also proves it without general position. In fact the minimizing matrices $T$ are uniformly bounded for the fixed input: the product at the identity stays bounded and each factor is at least $m\|L_i T^T\|_{\mathrm{op}}$, unchanged as a lower bound under the mean-preserving perturbation. Take a convergent subsequence, with determinant-one limit, on which the selected tuple is fixed. For any two original feasible points the further height increases needed after perturbation are $O(\delta)$ before normalization. Here we use the assumption that all original normals are nonzero. Then all $\|T x_i\|$ for perturbed atoms are bounded below uniformly, so the transformed weighted error tends to zero by the bound on the coefficient sum. This proves the claimed estimate for these lists.
+
+\emph{Ellipsoids.}
+Writing the input ellipsoids as $L_i^T B$, apply Lemma~\ref{cube} in their respective coordinates and return to the original coordinates. This gives the required moment with $m=1/\sqrt{3d}$. Any zero point can first be omitted: a convex hull containing a neighborhood of zero contains zero even after deleting it, by representing two opposite nonzero points and dropping zero terms with renormalization. Use heights one. The selected solution set contains zero, so in the transformed coordinates its polar contains $e^{-Cd}B$ after adjusting $C$. Taking polars and undoing the determinant-one map proves the first assertion.
+
+\emph{Volume.}
+It suffices to treat compact convex members for which each monochromatic intersection has interior and volume at most two. Indeed if all rainbow volumes exceed a proposed bound, retain a compact convex witness of volume greater than that bound from each rainbow intersection, by inner approximation and convexity. Replace each member by the convex hull of its assigned witnesses. If the intersection in a color is empty, enlarge all its members by adding $\eta B$ up to the first nonempty intersection. Such a first value exists by compactness, and its intersection has empty interior: an interior ball could be eroded by a smaller positive amount and would still have its center in every correspondingly reduced member, by support functions. Now enlarge all members slightly to give interior. Volumes of the decreasing compact intersections converge to the original volumes, proving the reduction.
+
+For one such monochromatic intersection $K$, let $a+M B$ be a John ellipsoid. Then $K\subset a+dM B$ and $|\det M|\le2/|B|$. The polar of $K-a$ contains $d^{-1}M^{-T}B$, whose matrix has absolute determinant at least $|B|/(2d^d)$. Since $|B|\ge(2/\sqrt d)^d$, this polar contains an ellipsoid $d^{-3/2}L_i^T B$ with $|\det L_i|=1$. The polar is the convex hull of the polars of the individual translated members, by compactness of these polars and bipolarity. Use finite representations of the transformed sign vectors as before, omitting zero, to obtain a law on valid inequalities $x_i\cdot z\le1+x_i\cdot a$ with $m=d^{-3/2}/\sqrt{3d}$ and mean height one. Each inequality contains its own original compact member. If a rainbow intersection is empty we are done; otherwise every selected system is feasible. The affine estimate places a transformed rainbow intersection inside a ball of radius $e^{Cd}$, which gives the second assertion.
+\end{proof}
+
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{DLLRS} J. A. De Loera, R. N. La Haye, D. Rolnick and P. Sober\'on, \href{https://doi.org/10.1007/s00454-016-9857-4}{Quantitative combinatorial geometry for continuous parameters}, Discrete \& Computational Geometry 57 (2017), 318--334.
+\bibitem{GU} A. Gasull and F. Utzet, \href{https://arxiv.org/pdf/1307.3433}{Approximating Mills ratio}, arXiv:1307.3433, 2013.
+\bibitem{Gurvits} L. Gurvits, \href{https://arxiv.org/abs/math/0406420}{Van der Waerden conjecture for mixed discriminants}, Advances in Mathematics 200 (2006), 435--454.
+\bibitem{centers} G. Ivanov, \href{https://arxiv.org/pdf/2609.21927}{A colorful Steinitz theorem with different centers}, arXiv:2609.21927, 2026.
+\bibitem{Iv} G. Ivanov, \href{https://arxiv.org/pdf/2609.25671}{A colorful quantitative Helly theorem for volume}, arXiv:2609.25671, 2026.
+\bibitem{IN} G. Ivanov and M. Nasz\'odi, \href{https://doi.org/10.1016/j.jcta.2026.106160}{Helly numbers for quantitative Helly-type results}, Journal of Combinatorial Theory, Series A 220 (2026), 106160.
+\bibitem{INpre} G. Ivanov and M. Nasz\'odi, \href{https://arxiv.org/pdf/2409.15048}{Helly numbers for quantitative Helly-type results}, arXiv:2409.15048, preprint version.
+\bibitem{opp} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/opposite-supports-colorful-helly.pdf}{Opposite Supports in Colorful Quantitative Helly Theorems}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 2027.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1787 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Sharp Laplace Bounds on Johnson Graphs and Diameter Partitions of Their Products}
+\author{Alexander Tolmachev}
+\date{1 January 2027 $\cdot$ v2}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let each member of a family choose $k$ elements from each of $n$ disjoint blocks of size $N$. We determine the exponential rate of the largest such family with prescribed minimum pairwise intersection, and the corresponding diameter partition rate, at every budget when $N=2k$, when $k\le4$, when $k\le cN$ for an absolute $c>0$, and also for all sufficiently large $N$ when $N-2k\ge N^{99/100}$. We also determine the rate to a uniform additive $O(N^{-1/6})$ per block for all remaining ranks and budgets. On middle layers, balls of half the diameter give the correct exponential scale. The proof uses a sharp symmetrized Laplace inequality on every Johnson graph, with all extremizers identified, and an exact two-law transport formula. Outside middle layers we compare two constrained potentials to counts of marked elements. Analytic matrices determine the exact end regimes, weighted reflection and Gaussian bridge comparison control the approximation uniformly, and disjoint-defect couplings give exact formulas at large exponential parameters. Entropy rigidity, a quantitative stability estimate for the tilted cube, and conditional couplings of defect counts extend exactness to a shrinking gap from the symmetric parameter. Finite estimates also hold for products of different layers.
+\end{abstract}
+
+\section{Introduction}
+
+Partition a ground set into blocks of sizes $2m_1,\ldots,2m_n$ and select exactly half of each block. How large can a family of such selections be if every two have at least $t$ elements in common? Write $M=\sum_i m_i$. Fixing one selection and allowing at most $(M-t)/2$ exchanges gives an example. We show that its size is within a factor polynomial in $M$ of the optimum, for all block sizes and all $0\le t\le M$. Theorem~\ref{finite} below sharpens the comparison with the exponential estimate for the largest family. The polynomial comparison with balls persists if exchanges are charged arbitrary positive costs depending on the block.
+
+For a single block the complete intersection theorem of Ahlswede and Khachatrian \cite{AK} gives an exact answer. For products one must distinguish the requirement that some block meet its own intersection threshold \cite{AAK} from a lower bound on the \emph{sum} of the intersections. For the latter, Yao, Lv and Wang \cite{YLW} and Yao, Cao and Wang \cite{YCW} give exact results under large part-size hypotheses. Immediately after Theorem~1.1 on p.~2 of \cite{YCW}, the authors raise the problem of a complete intersection theorem in the direct-product setting. Here we prescribe a single vector of selection sizes. We seek the exponential scale as the number of blocks grows, not the exact finite optimum or the sharp threshold for a full star.
+
+The distinction between half and less than half is geometric. Selecting the other half of every block reverses the distance ordering: a bound on the diameter becomes a separation condition between a family and its image. If fewer elements are selected, the complement leaves the space. The second edition treats this obstruction by optimizing pairs of functions constrained by intersection size. In the regimes of Theorems~\ref{sparse-envelope}, \ref{exact-linear} and \ref{near-middle-exact}, both functions may be chosen as $X\mapsto |X\cap A|-|A|/2$ for the same set of marks $A$, up to opposing additive constants. This gives a matching construction for a single family. In particular it works for every intersection budget when three elements are selected from each block of seven. The small-rank cases use an exhaustive integer calculation on ground sets of size at most eight.
+
+For the other nonmiddle layers we give an analytic argument. A prescribed minimum intersection becomes a zero of a matrix coefficient whose order grows with the number of blocks. A norm bound on the unit circle then gives the desired exponent for large diameters. In the small-diameter regime the corresponding control comes from invertibility of a distance matrix. Some intermediate parameters remain outside our exact results. Theorem~\ref{exact-linear} replaces the quadratic ground-size condition by an absolute linear one for complete rate profiles; Theorem~\ref{uniform-envelope} extends the approximation to every rank and exponential parameter, including parameters approaching either endpoint as the ground size grows. Theorem~\ref{near-middle-exact} then gives the full rate profile at all sufficiently large ground sizes with $N-2k\ge N^{99/100}$. These estimates use a common cut in the shifted walks, a Gaussian comparison close to symmetry, and couplings of disjoint defect sets. The extension to the shrinking gap uses an entropy argument for the localized cube and converts its approximate rigidity into exactness by comparing conditional binomial masses. For related stability results see \cite{LST,WF}, and for product bounds and equality cases see \cite{CLL}. The estimates here concern two real-valued potentials simultaneously. Theorem~\ref{uniform-product} gives the corresponding finite diameter and partition bounds. In particular the rate problem has a uniform vanishing-error solution in the iterated limit of many blocks and then large ground size, not an exact finite solution of the original direct-product intersection problem.
+
+\begin{definition}
+The Johnson graph $J(N,k)$ consists of the $k$-subsets of $[N]=\{1,\ldots,N\}$, adjacent when they differ by one exchange. Its distance is $\rho(X,Y)=k-|X\cap Y|$. We use uniform probability throughout unless another law is specified. A set of labels is balanced if its size is $\lfloor N/2\rfloor$ or $\lceil N/2\rceil$. Write $H_A(X)=|X\cap A|$ and $H=H_{[d]}$, where $d=\lceil N/2\rceil$.
+\end{definition}
+
+The starting point for the middle-layer argument is a sharp inequality on a single graph, not necessarily a middle layer. Call $f$ admissible if it is real and $1$-Lipschitz. For $s\ge0$ put
+\[
+ P_s(f)=\mathbb E e^{sf}\,\mathbb E e^{-sf}.
+\]
+
+\begin{theorem}\label{main}
+On every $J(N,k)$, $1\le k<N$, each admissible $f$ satisfies
+\[
+ P_s(f)\le P_s(H),\qquad s\ge0.
+\]
+At any $s>0$, equality holds precisely for $f=c+H_A$ with $A$ balanced.
+\end{theorem}
+
+Meng \cite[Theorem~1]{Meng} proved that exactly these functions maximize the variance. Sugawara \cite[Theorem~1]{Sug} obtained a sharp stability estimate for the variance when $N=8$ or $N\ge10$. Expanding Theorem~\ref{main} at zero recovers the variance bound, since $P_s(f)=1+s^2\operatorname{Var}(f)+O(s^4)$. A variance comparison alone does not give the positive-parameter inequality. Nor is the latter a claim about a single centered transform, as in the subgaussian problem of Bobkov, Houdr\'e and Tetali \cite{BHT}. The product compares the Laplace transforms of differences of independent copies.
+
+Eriksson \cite[Theorems~1 and 2]{Erik} determines the optimal centered subgaussian variance proxy on the slice for all sufficiently large $N$ and approximates the one-sided Laplace envelope on the scale $|s|=O(N^{-1/2})$. Theorem~\ref{main} concerns a different objective: it is exact at each parameter, but combines both signs for the same function. Aquila \cite[Theorems~1, 2 and 5]{Aquila} studies vertex isoperimetry on a single growing Johnson graph, including stability at fixed interior density. Our estimates for two separated families concern the product or the minimum of their masses, not the minimum boundary at prescribed mass.
+
+Our proof uses Meng's sorting procedure and his argument for undoing the sorting. Instead of estimating the spectral components of $f$, we find a label whose inclusion odds change little between the two tilted laws. Conditioning on that label leaves the same extremal comparison on both smaller slices. The resulting formula gives an exact two-law transport bound, and then a separation bound for two families. In a middle layer, complementation turns separation into a diameter constraint without changing the size of the family.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{figure-1.pdf}
+\caption{The four distance layers around a fixed triple in $J(6,3)$. Complementation exchanges paired layers. The two colored balls of radius one have diameter at most two and are at distance one.}
+\end{figure}
+
+\section{A coordinate for both tilts}
+
+We prove Theorem~\ref{main}. Fix $s>0$. Following Meng \cite[Section~2]{Meng}, for $i<j$ and every $(k-1)$-set $T$ avoiding $i,j$, place the larger of the two values at $T+i,T+j$ on $T+i$, where $T+i=T\cup\{i\}$. Do this simultaneously for all $T$ at a chosen pair of labels. It preserves admissibility: on a given side of the comparisons the maxima, or the minima, at neighboring inputs differ by at most one. Neighbors on opposite sides are partners. A neighbor containing both labels or neither is adjacent to both partners. Every nontrivial step strictly decreases
+\[
+ \sum_X f(X)\sum_{i\in X}i.
+\]
+Only finitely many assignments are possible. We thus obtain, with unchanged distribution, a function satisfying
+\[
+ 0\le f(T+i)-f(T+j)\le1\qquad(i<j).
+\]
+Call this function sorted.
+
+\begin{definition}
+For a probability law $\mu$ and a function $F$ on its finite space, the tilt by $F$ has mass proportional to $e^F\mu$. Write $p_i^+$ and $p_i^-$ for the probabilities of including $i$ under the tilts by $sf$ and $-sf$. Let $u^+$ and $u^-$ be the inclusion probabilities of a marked label under the tilts by $sH$ and $-sH$, respectively, with $[d]$ marked. Put $\ell(p)=\log(p/(1-p))$ for $0<p<1$.
+\end{definition}
+
+\begin{lemma}\label{median}
+For a sorted $f$, there is an $i\in\{d,N+1-d\}$ with
+\[
+ |\ell(p_i^+)-\ell(p_i^-)|\le \ell(u^+)-\ell(u^-).
+\]
+Equality for the label chosen in the proof forces $f$ to be a balanced count plus a constant.
+\end{lemma}
+
+\begin{proof}
+Pairing the weights at $T+i,T+j$ shows that $p_i^+$ is nonincreasing in $i$ and $p_i^-$ is nondecreasing. To bound the averages over the first $d$ labels, couple the uniform sets at consecutive feasible levels $H=r$ and $H=r+1$. Remove a uniformly chosen unmarked member and insert a uniformly chosen absent mark. The output is uniform by symmetry. Thus
+\[
+ r\longmapsto e^{-sr}\mathbb E[e^{sf}\mid H=r]
+\]
+is nonincreasing. Up to normalization this is the ratio of the level probabilities under the tilt by $sf$ to those under the tilt by $sH$. The covariance of a variable and a nonincreasing function of it is nonpositive, by taking independent copies and multiplying the two differences. Hence the mean of $H$ under the former law is at most its mean under the latter. With negative tilts the inequality reverses. Taking averages now gives
+\[
+ p_d^+\le d^{-1}\sum_{j\le d}p_j^+\le u^+,\qquad
+ p_d^-\ge d^{-1}\sum_{j\le d}p_j^-\ge u^-.
+\]
+In particular $i=d$ works if $p_d^+\ge p_d^-$. Otherwise $p_i^+<p_i^-$ at $i=N+1-d\ge d$. Reverse the label order and negate $f$; the new function is sorted and we are back in the first case.
+
+In that case equality forces $p_d^+=u^+$ and $p_d^-=u^-$. Consequently the covariance for the positive tilt vanishes. All feasible levels have positive mass, so the ratio above is constant. Every exchange into the marks increases $f$ by one, as each occurs with positive probability in a coupling with equality. Thus $f-H$ is invariant under every cross-class transposition. These generate all permutations, since a transposition within a class factors through a label in the other class. This proves constancy. Reversing the order and negating preserves the class of balanced counts up to constants, since $-H_A=H_{A^c}-k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Induct on $N$, allowing the one-point slices $k=0,N$ as trivial cases. For a sorted function choose $i$ by Lemma~\ref{median}. Write $p=k/N$ and condition on the indicator $j$ of $i\in X$. Put
+\[
+ Z_j^\pm=\mathbb E[e^{\pm sf}\mid j],\qquad
+ a_j=\sqrt{Z_j^+Z_j^-},\qquad
+ \theta_j=\tfrac12\log(Z_j^+/Z_j^-).
+\]
+Bayes' rule gives $2(\theta_1-\theta_0)=\ell(p_i^+)-\ell(p_i^-)$, since the original odds cancel. Multiplication gives
+\[
+ P_s(f)=p^2a_1^2+(1-p)^2a_0^2+2p(1-p)a_1a_0\cosh(\theta_1-\theta_0).
+\]
+Compare with $H_A$ for any $d$-set $A$ containing $i$. On both conditional slices this count has $d-1$ remaining marks, a balanced number among $N-1$ labels. Either balanced size gives the same product, by complementation of the marks. Induction therefore bounds both $a_j$ by their counterparts for $H_A$, and Lemma~\ref{median} bounds the hyperbolic cosine by its counterpart for the very same count. This proves the inequality. Equality requires equality in the lemma.
+
+To recover the original assignment, use the argument of Meng \cite[Section~4]{Meng}. If a nontrivial sorting step produced a balanced count plus a constant, the favored label is marked and its partner unmarked. Before the step the two values at each $T$ differed by one. Opposite orders at two $T$'s differing by a cross-class exchange force a difference of two at adjacent inputs after adjoining the same label. The remaining cross-class exchanges connect all $T$'s when $1<k<N-1$, since both classes remain nonempty. Otherwise there is just one $T$. Thus undoing the step only exchanges the two labels in the marked set. Every claimed extremizer indeed attains equality. At $s=0$ the product is one.
+\end{proof}
+
+\section{Products and the exact transport profile}
+
+\begin{definition}
+Let $X=\prod_{i=1}^n J(N_i,k_i)$ with $1\le k_i<N_i$, uniform law $\mu$ and distance $\rho=\sum_i w_i\rho_i$, where $w_i>0$ and $\rho_i$ is the exchange distance. Write
+\[
+ b_i=\min(k_i,N_i-k_i),\quad M=\sum_i b_i,\quad R=\sum_i w_i b_i.
+\]
+Thus $R$ is the diameter. Choose balanced sets $A_i$ and put
+\[
+ G(x)=\sum_i w_i H_{A_i}(x_i),\qquad
+ \psi(s)=\log P_s(G)=\sum_i\log P_{sw_i}(H_{A_i}),
+\]
+\[
+ J(r)=\sup_{s\ge0}\{sr-\psi(s)\},\quad 0\le r\le R.
+\]
+Here $J(r)$ with one argument denotes a real function, not a graph. The choices of balanced sizes do not affect $\psi$ or $J$.
+\end{definition}
+
+Every factor can equivalently be viewed as $J(N_i,b_i)$ by complementing the sample when necessary. This changes a balanced count into another balanced count plus a constant. In this representation each count has range from zero to $b_i$.
+
+\begin{theorem}\label{tensor}
+For $s>0$ the maximum of $\log P_s(f)$ over admissible functions on $X$ is $\psi(s)$. The maximizers are precisely the functions $G$ above plus constants.
+\end{theorem}
+\begin{proof}
+Split the variables into $x$ in the first factor and $y$ in the rest. Set
+\[
+ Z^\pm(x)=\mathbb E_y e^{\pm sf(x,y)},\quad
+ a(x)=\sqrt{Z^+(x)Z^-(x)},\quad
+ h(x)=\frac{1}{2s}\log\frac{Z^+(x)}{Z^-(x)} .
+\]
+Each $\log Z^\pm$ is $s$-Lipschitz in the weighted distance, so $h$ is admissible. By induction $a(x)$ is bounded by the square root of the optimal product on the remaining factors. In the two expectations of $a(x)e^{\pm sh(x)}$ replace $a(x)$ by this constant, multiply, and apply Theorem~\ref{main} to $h/w_1$. This proves the bound, attained by independence.
+
+At equality $h$ is a weighted balanced count plus a constant. Across each cross-class exchange its change is $\pm w_1$. Thus both log expectations have their extreme changes in opposite directions. Since all summands have positive weight, $f(x,y)$ changes by exactly the change of $h(x)$ for every $y$. Connectivity by these exchanges gives $f(x,y)=h(x)+g(y)$. The remaining function must also attain equality, proving the assertion.
+\end{proof}
+
+\begin{definition}
+For laws $\nu,\eta$ on $X$ let $W_1(\nu,\eta)$ be the minimum expected distance over their couplings. Put
+\[
+ D(\nu\Vert\mu)=\sum_{x:\nu(x)>0}\nu(x)\log\frac{\nu(x)}{\mu(x)} .
+\]
+All logarithms are natural.
+\end{definition}
+
+Samson \cite[Theorem~1.4(a)]{Samson} gives, on one unweighted slice, the bound
+\[
+ \frac{2W_1(\nu,\eta)^2}{\min(k,N-k)}
+ \le \left(\sqrt{D(\nu\Vert\mu)}+\sqrt{D(\eta\Vert\mu)}\right)^2 .
+\]
+We optimize the sum of the two entropies, not the expression with square roots. The duality between exponential bounds and transport inequalities is classical; see, for example, \cite{BHT}. Here it yields the entire profile.
+
+\begin{theorem}\label{transport}
+For every $0\le r\le R$,
+\[
+ \min_{W_1(\nu,\eta)\ge r}
+ \bigl(D(\nu\Vert\mu)+D(\eta\Vert\mu)\bigr)=J(r).
+\]
+For $0<r<R$ all minimizing pairs are the tilts by $sG$ and $-sG$, respectively, for the unique $s>0$ satisfying $\psi'(s)=r$, allowing all choices of balanced sets.
+\end{theorem}
+\begin{proof}
+Finite transport duality gives $W_1=\max_f(\mathbb E_\nu f-\mathbb E_\eta f)$ over admissible $f$. Indeed the linear programming dual has potentials $a(x)+b(y)\le\rho(x,y)$; replacing them by $f,-f$ for $f(x)=\min_y(\rho(x,y)-b(y))$ preserves feasibility and cannot decrease the objective, since $f\ge a$ and $-f\ge b$. For a maximizing $f$, nonnegativity of relative entropy against the two tilts gives
+\[
+ D(\nu\Vert\mu)+D(\eta\Vert\mu)
+ \ge sW_1(\nu,\eta)-\log P_s(f)\ge sW_1(\nu,\eta)-\psi(s).
+\]
+The function $\psi'$ starts at zero and increases strictly to $R$: its derivative is a sum of two positive tilted variances, and the difference of the extreme values of $G$ is $R$. For the stated tilts, the difference of the means of $G$ is $\psi'(s)=r$, so $W_1\ge r$. Their entropy sum equals $sr-\psi(s)$, forcing $W_1=r$ and optimality. Conversely equality in both inequalities forces the indicated form by Theorem~\ref{tensor} and vanishing of the relative entropies against the tilts.
+
+At zero take both laws equal to $\mu$. At $R$ take the limits of the tilts, uniform on the maximum and minimum levels. Their distance is $R$ and their entropy sum is the limit of $sR-\psi(s)$, as follows by factoring the largest exponential out of each sum.
+\end{proof}
+
+\section{Separated families}
+
+Call nonempty $A,B\subseteq X$ separated by $r$ if every distance between them is at least $r$. Let $U(r)$ and $V(r)$ be the respective maxima of $\sqrt{\mu(A)\mu(B)}$ and $\min(\mu(A),\mu(B))$ over such pairs. Yu \cite[Theorem~1 and equations (14)--(17)]{Yu} gives general variational formulas for product concentration exponents, including the two-family objective for strict separation in homogeneous powers. We obtain an explicit one-parameter formula with a uniform remainder, including the endpoints and nonidentical factors.
+
+\begin{theorem}\label{sep}
+For every product as above and $0\le r\le R$,
+\[
+ J(r)/2\le -\log U(r)\le -\log V(r)
+ \le J(r)/2+O(\log(2M)).
+\]
+The implied constant is absolute, independent even of the ground-set sizes and the weights.
+\end{theorem}
+
+The lower bound follows from Theorem~\ref{transport} by taking the laws uniform on $A,B$. For the other direction we need to pass from probability laws to actual sets. Two issues arise. The alphabets can be very large compared with $M$, and the two optimal tilted laws need not have equal entropies. We handle these separately.
+
+\subsection{Counting near a tilted mean}
+
+\begin{lemma}\label{count}
+Let $\nu$ be the tilt by $sG$ for $s\ge0$, also allowing the limiting tilt at infinity. Then
+\[
+ -\log\mu\{G\ge\mathbb E_\nu G\}\le D(\nu\Vert\mu)+O(\log(2M)).
+\]
+The same assertion holds with $-G$ throughout.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat $G$, since negating it complements all marked sets up to an additive constant. Use the representation $k_i=b_i$. For one block suppress the index and write $k=b_i$, $a=|A_i|$, $c=N-a$, so $k\le\min(a,c)$ and $|a-c|\le1$. The probabilities of the count are
+\[
+ p_j=\binom aj\binom c{k-j}\bigg/\binom Nk,\qquad 0\le j\le k .
+\]
+We use the classical representation by independent Bernoulli variables \cite[equation (2.6)]{GW}. To see it directly, the generating polynomial, up to a positive constant, is the derivative of order $N-k$ in $t$ of $(t+z)^a(t+1)^c$ evaluated at $t=0$. For $\operatorname{Im} z>0$, all zeros in $t$ of this derivative lie on the segment from $-z$ to $-1$ by the Gauss--Lucas theorem, so zero is not among them. By reality of the coefficients and positivity for $z\ge0$, all roots in $z$ are real negative. Normalizing at one gives a product of $k$ factors $1-q_j+q_j z$ with $0<q_j<1$. Moreover
+\[
+ \sum_j\frac{q_j}{1-q_j}=\frac{p_1}{p_0}=\frac{ka}{c-k+1}\le k(k+1),\qquad
+ \sum_j\frac{1-q_j}{q_j}=\frac{p_{k-1}}{p_k}=\frac{kc}{a-k+1}\le k(k+1).
+\]
+Thus both outcome probabilities of every bit are at least $1/(1+M(M+1))$.
+
+The law of $G$ is consequently that of a weighted sum $S$ of $M$ independent bits with product law $P$, up to a constant. Its tilt corresponds to a product law $Q$ on the bits, since the exponent is additive. We have $D(Q\Vert P)=D(\nu\Vert\mu)$ because both likelihood ratios depend only on the sum, with identical distributions. This also holds at the maximum level.
+
+We apply the weighted counting estimate of \cite{Tree}, in the form of \cite[Lemma~7]{Two}: on $M$ finite alphabets of size at most $L$, given independent laws of total entropy $h$, the logarithm of the number of words with additive cost at most its expectation under these laws is at least $h-O(\log(2ML))$, for arbitrary real letter costs. To use it here, round each success probability of $P$ to the nearest multiple of $1/L$, with $L=8(M+1)^3$. Denote the rounded product by $P'$. Each log probability changes by $O(1/M)$ per bit by the lower bound above. Thus all word probabilities change by at most a constant factor and $D(Q\Vert P')=D(Q\Vert P)+O(1)$.
+
+Realize each rounded bit as a partition of $L$ equiprobable letters into two classes. Lift $Q$ by choosing uniformly within the indicated classes, independently. The lifted entropy is $M\log L-D(Q\Vert P')$, by expanding the sum over the classes. Use cost $-S$ in the counting estimate and divide the resulting count by $L^M$. This bounds $P'\{S\ge\mathbb E_Q S\}$ from below by $\exp(-D(Q\Vert P')-O(\log(2M)))$. Returning to $P$ proves the claim.
+\end{proof}
+
+\subsection{Balancing the two costs}
+
+\begin{lemma}\label{balance}
+At a given $s\in[0,\infty]$, the balanced marked sets can be chosen so that the relative entropies of the two opposite tilts differ by $O(\log(2M))$.
+\end{lemma}
+
+\begin{proof}
+Complementing the marks in a single factor swaps its two costs, since constants do not affect a tilt. It therefore suffices to bound the absolute difference in each factor by $O(\log(2M))$: choose the signs successively to oppose the current partial sum of the differences. Its absolute value never exceeds the largest individual bound.
+
+Again put $k=b_i$ and $u=sw_i$. For even $N$ the difference is zero by symmetry. For $N=2d-1$, compare the two \emph{positive} tilts at $u$ of the counts with $d$ and $d-1$ marks. Before tilting let their masses be $p_j$ and $q_j$, $0\le j\le k\le d-1$. Direct cancellation gives
+\[
+ \frac{p_j}{q_j}=\frac{d-k+j}{d-j},\qquad
+ \frac{p_{j+1}}{q_j}=\frac{k-j}{j+1}\quad(0\le j<k).
+\]
+The first ratio increases and lies in $[1/(k+1),k+1]$. Thus the log normalizers differ by at most $\log(k+1)$, and the tilted mean for $p$ is at least that for $q$. The second ratio decreases, so the former mean exceeds the latter by at most one. Indeed after shifting the first tilted variable down by one, its masses on $0,\ldots,k$ divided by those of the second decrease to zero, with the remaining mass at $-1$. Conditioning away this last mass can only increase its mean; the covariance comparison of Lemma~\ref{median} then applies.
+
+Also the shortfall of the second tilted mean from $k$ is at most $k(k+1)e^{-u}$, since the failure-to-success odds in its Bernoulli representation are multiplied by $e^{-u}$ and their original sum is at most $k(k+1)$. The entropy cost of each tilt is $u$ times its mean minus its log normalizer. Hence the absolute cost difference is at most
+\[
+ \log(k+1)+u\min\{1,k(k+1)e^{-u}\}=O(\log(2k)),
+\]
+by splitting at $u=2\log(k+1)$. Passing to the limit proves the assertion also at infinity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sep}, completion]
+Choose the tilt parameter from Theorem~\ref{transport}, with the endpoint conventions there, and balance the signs by Lemma~\ref{balance}. Denote the two tilted laws by $\nu,\eta$. Their individual costs are at most $J(r)/2+O(\log(2M))$. The sets
+\[
+ A=\{G\ge\mathbb E_\nu G\},\qquad B=\{G\le\mathbb E_\eta G\}
+\]
+are separated by $r$ since the thresholds differ by $r$ and $G$ is admissible. Lemma~\ref{count} gives the required lower bound on both masses.
+\end{proof}
+
+\section{Diameter and covering in middle layers}
+
+Suppose now that $N_i=2m_i$ and $k_i=m_i$ for all $i$. For $0\le D\le R$ let $a(D)$ be the largest uniform mass of a set of diameter at most $D$, and let $b(D)$ be the mass of a closed ball of radius $D/2$. This does not depend on the center. Denote by $P(D)$ the minimum number of parts of diameter at most $D$ in a partition, and by $C(D)$ the minimum number of such balls centered in $X$ needed to cover $X$. Set
+\[
+ I(D)=\sup_{s\ge0}\left\{-\frac{sD}{2}
+ -\sum_i\log\left(\frac{\sum_{j=0}^{m_i}\binom{m_i}{j}^2 e^{-sw_i j}}
+ {\binom{2m_i}{m_i}}\right)\right\}.
+\]
+
+\begin{theorem}\label{diam}
+Uniformly over the factors, positive weights and diameter budget,
+\[
+ I(D)\le -\log a(D)\le -\log b(D)\le I(D)+O(\log(2M)),
+\]
+\[
+ I(D)\le\log P(D)\le\log C(D)\le I(D)+O(\log(2M)).
+\]
+The same first estimate holds with $a(D)$ replaced by the largest geometric mean of the masses of two sets with all cross distances at most $D$.
+\end{theorem}
+
+\begin{proof}
+Write $y^*$ for blockwise complementation. Then $\rho(x,y^*)=R-\rho(x,y)$, so complementation of the second set converts the cross constraint to separation by $R-D$. The largest geometric mean is $U(R-D)$, at least $a(D)$. Moreover $G$ has the law of distance to a fixed point: take the complements of the marked sets as center. Its law is symmetric about $R/2$, whence
+\[
+ \psi(s)=sR+2\log\mathbb E e^{-sG},\qquad
+ J(R-D)/2=I(D).
+\]
+Theorem~\ref{sep} gives the first lower bound. For the tilt parameter at $r=R-D$, symmetry gives the negative tilt mean $D/2$ and both costs equal $I(D)$. Thus Lemma~\ref{count} applied to $-G$ gives the ball estimate, including the endpoints. Every such ball has diameter at most $D$.
+
+Finally $P(D)\ge1/a(D)$ and disjointifying a ball cover gives $P(D)\le C(D)$. Choose $\lceil (1+\log |X|)/b(D)\rceil$ independent uniform centers. The expected number of uncovered points is less than one, so some choice covers. Since $|X|\le4^M$, this costs only $O(\log(2M))$ in the logarithm.
+\end{proof}
+
+For the original intersection problem take all $w_i=1$ and $D=M-t$. In the homogeneous case $m_i=m$, for every $0\le\delta\le m$ we obtain, in particular,
+\[
+ \lim_{n\to\infty}\frac{\log P(n\delta)}{n}
+ =\sup_{s\ge0}\left\{-\frac{s\delta}{2}
+ -\log\left(\frac{\sum_{j=0}^{m}\binom mj^2 e^{-sj}}{\binom{2m}{m}}\right)\right\}.
+\]
+Thus balls give the correct exponential scale throughout. This is a geometric statement also for products of incidence vectors: multiplying block $i$ by $\sqrt{w_i}$ makes the squared Euclidean distance exactly $2\rho$. The radius $D/2$ in the sum metric then translates to Euclidean radius $\sqrt D$, not half the Euclidean diameter bound $\sqrt{2D}$.
+
+For $m=1$ the unweighted problem is binary and Kleitman's theorem \cite{K} is exact. For $m=2$, $J(4,2)$ is the complete tripartite graph with two vertices per class, already covered by \cite{Two}. The many-factor result \cite{Long} gives exact sizes and extremizers with a length condition depending on the diameter, rather than a uniform bound at linear diameter. For a fixed $q$-point alphabet with center-independent distance distribution and minimum nonzero distance one, \cite{Finite} gives equality of the two rates at radius per factor at most $1/q$. Here $q=\binom{2m}{m}$, and Theorem~\ref{diam} extends the comparison through radius $m/2$ per unweighted factor. A single growing permutation orbit \cite{Orbit} imposes a global empirical distribution, unlike the separate restrictions in every block here. For general nonmiddle layers the separation theorem still applies, but complementation no longer preserves the slice. We turn to this distinction after the following finite estimate.
+
+\section{A finite bound for ordinary intersections}
+
+In this section all blocks are middle layers and $w_i=1$. Put $q=|X|$ and
+\[
+ B(z)=\prod_i\sum_{j=0}^{m_i}\binom{m_i}{j}^2z^j
+ =\sum_{r=0}^M B_r z^r,\qquad
+ \Phi(x)=\inf_{0<z\le1}B(z)z^{-x}.
+\]
+Thus $B_r$ is the size of the distance-$r$ layer about a fixed point and $\Phi(D/2)=q e^{-I(D)}$. Write $A(D)=q a(D)$.
+
+\begin{theorem}\label{finite}
+For every integer $0\le D\le M$,
+\[
+ \frac{\Phi(D/2)}{3\sqrt M}\le A(D)\le \Phi(D/2),\qquad
+ \frac q{\Phi(D/2)}\le P(D)\le
+ \left\lceil\frac{3\sqrt M(1+\log q)q}{\Phi(D/2)}\right\rceil .
+\]
+The order $\sqrt M$ of the uniform loss in the cardinality estimate cannot be reduced.
+\end{theorem}
+
+\begin{proof}
+The upper bound for $A(D)$ follows from Theorem~\ref{diam}. Given the cardinality estimates, the partition bounds follow by volume and random translates of an optimal family, just as for balls: independent uniform permutations of the labels in each block act transitively. At $D=M$ we have $A(D)=q=\Phi(D/2)$, by the theorem and $z=1$. Suppose $D<M$ and put $h=\lfloor D/2\rfloor$.
+
+As shown in Lemma~\ref{count}, $B$ has only real negative roots. Newton's inequalities say that $B_r/\binom Mr$ is log-concave. Thus $B_r$ is log-concave and
+\[
+ u_r=(r+1)B_{r+1}/B_r\qquad(0\le r<M)
+\]
+is nonincreasing: it is $M-r$ times a successive ratio of the normalized sequence. By symmetry $z=B_h/B_{h+1}\le1$. The probabilities $\pi_r=B_r z^r/B(z)$ satisfy $\pi_{h+1}=\pi_h$. Their successive ratios $zu_r/(r+1)$ are at least $(h+1)/(r+1)$ for $r<h$ and at most that quantity for $r>h$. For a Poisson variable of mean $l=h+1$, these latter ratios are exact. Multiplying forward or backward from $h$ therefore bounds every $\pi_r/\pi_h$ by the corresponding ratio of Poisson masses. Summing and taking reciprocals gives
+\[
+ \pi_h\ge e^{-l}l^l/l!\ge 1/(3\sqrt l).
+\]
+Indeed concavity of $\log x$ gives $\log(l!)\le\int_1^l\log x\,dx+\frac12\log l$ by the trapezoidal rule. Evaluating at our chosen $z$ yields
+\[
+ \Phi(h)\le3\sqrt{h+1}\,B_h,\qquad
+ \Phi(h+1/2)\le3\sqrt{h+1}\sqrt{B_hB_{h+1}}.
+\]
+A radius-$h$ ball shows $B_h\le A(D)$, proving the even case.
+
+For odd $D=2h+1$, use also the exceptional-coordinate cliques from the Johnson case of \cite{Long}. Fix all blocks except $i$, and in that block take all $m_i$-sets containing a fixed $(m_i-1)$-set. This clique has diameter one, so its closed $h$-neighborhood has diameter at most $D$. Let $C_i$ be the size of its layer at distance exactly $h$. To compute $C_i$, take the coefficient of $z^h$ in $B(z)$ after replacing the coefficient of $z^j$ in factor $i$ by
+\[
+ \binom{m_i-1}{j}\binom{m_i+1}{j+1}
+ =\binom{m_i}{j}^2\frac{(m_i+1)(m_i-j)}{m_i(j+1)}.
+\]
+Indeed the local distance to the clique is the number of missing elements of its fixed core. In the derivative of factor $i$, the coefficient of $z^j$ is
+\[
+ (j+1)\binom{m_i}{j+1}^2
+ =\binom{m_i}{j}^2\frac{(m_i-j)^2}{j+1},
+\]
+at most $m_i$ times the replacement coefficient. Hence the product rule gives
+\[
+ (h+1)B_{h+1}\le\sum_i m_i C_i\le M A(D).
+\]
+Together with $B_h\le A(D)$ this proves the required half-integer bound.
+
+Finally, when all $m_i=1$ and $D=1$, the binary cube has $A(1)=2$: two distinct neighbors of one vertex have distance two. Here $B(z)=(1+z)^M$ and the minimum at $z=1/(2M-1)$ gives $\Phi(1/2)$ of order $\sqrt M$. This establishes the uniform order, not an optimal constant or a corresponding necessity for linear budgets.
+\end{proof}
+
+\section{An intersection inequality on one nonmiddle slice}
+
+When $N>2k$, a $k$-set has many disjoint partners. Instead of choosing one to play the role of its complement, we impose an inequality for every pair of $k$-sets. The extremal count need no longer mark half the labels. Indeed, the number of marks will depend on the exponential parameter.
+
+\begin{definition}
+On $\Omega=J(N,k)$, $1\le k<N/2$, put $f_A(x)=|x\cap A|-|A|/2$. For $z\ge1$ and $0\le a\le k$ define
+\[
+ H_a(z)=\sum_{x\in\Omega}z^{f_{[a]}(x)}
+ =z^{-a/2}\sum_{j=0}^a\binom aj\binom{N-a}{k-j}z^j,
+ \qquad B(z)=\max_{0\le a\le k}H_a(z),
+\]
+where $[0]=\varnothing$. Call $a$ active at $z$ if $H_a(z)=B(z)$. Here the subscript $a$ on $H_a(z)$ indexes a sum, as distinct from the count $H_A(x)$ indexed by a set.
+\end{definition}
+
+\begin{theorem}\label{sparse-envelope}
+Suppose $N>2k$ and either $k\le4$ or $N\ge k+12k^2$. For every $z\ge1$,
+\[
+ \max_{u,v}\left(\sum_{x\in\Omega}z^{u(x)}\right)
+             \left(\sum_{y\in\Omega}z^{v(y)}\right)=B(z)^2,
+ \qquad u(x)+v(y)\le |x\cap y|\quad(x,y\in\Omega),
+\]
+where $u,v$ are real functions on $\Omega$. The same function can be used on both sides.
+\end{theorem}
+
+Indeed $u=v=f_A$ is feasible by inclusion-exclusion and attains the claimed value for any active size. The proof of the upper bound is analytic for $N\ge k+12k^2$. For the remaining cases with $k\le4$ it includes a finite integer computation.
+
+\subsection{Sorting two functions}
+
+Fix $z>1$, the case $z=1$ being immediate. Given a feasible pair, replace $u$ by $Tv$ and then $v$ by $Tu$, where
+\[
+ (Tg)(x)=\min_y\{|x\cap y|-g(y)\}.
+\]
+Neither function decreases, and each argument on each side now occurs in a tight constraint: the second replacement cannot destroy a tight constraint of the first. Both functions are $1$-Lipschitz. Since each $y$ has a disjoint partner, $\min Tg=-\max g$. Adding opposite constants to arrange $\min u=0$ gives $\max v=0$ and $\min v=-\max u\ge-k$. Thus a maximum exists by compactness, and at every maximum $u=Tv$, $v=Tu$ by strict monotonicity.
+
+We use the sorting and tight-edge arguments of Meng \cite[Section~2 and p.~3]{Meng}, now with two copies of the slice. At a maximum the bipartite graph of tight pairs is connected. Otherwise add $\varepsilon$ to the first-side values and subtract it from the second-side values in one component. Both signs are feasible for sufficiently small $|\varepsilon|$. The objective is a sum of exponentials over all pairs, strictly convex in $\varepsilon$ because of pairs between components. This contradicts maximality. Starting at a vertex of value zero and propagating along tight edges gives integral values.
+
+For $p<q$ simultaneously sort both functions in favor of $p$ as in the proof of Theorem~\ref{main}. If both inputs select just one of $p,q$, the right side is their residual intersection plus one for equal choices and just the residual intersection for opposite choices. Every new opposed sum is bounded by an old opposed sum: retain the larger entry of one function and use the minimum of the other. The sum of both maxima satisfies the larger bound regardless of their original positions. When one input selects both labels or neither, the intersection is invariant under the other swap. Thus feasibility and the objective are preserved. Adding the sorting quantities for the two functions as in Theorem~\ref{main} gives termination. The resulting maximum is still tight on both sides.
+
+Write $d=\max u$, $U=u$, $V=v+d$. Both $U,V$ have minimum zero and maximum $d\le k$. We must bound
+\[
+ z^{-d}\left(\sum_x z^{U(x)}\right)\left(\sum_y z^{V(y)}\right),
+ \qquad U(x)+V(y)\le d+|x\cap y|.
+\]
+If $d=0$ the product is $H_0^2$.
+
+\subsection{Reflection of pairs of witnesses}
+
+\begin{definition}
+For $0\le i\le d$, an $i$-witness for $U$ is a set $A\subseteq[N]$ of size at most $k$ satisfying
+\[
+ |A\cap y|\ge i+V(y)-d \qquad(y\in\Omega).
+\]
+Define witnesses for $V$ by interchanging $U,V$. A witness is minimal if no proper subset is a witness at the same level.
+\end{definition}
+
+Every such $A$ has size at least $i$ by testing a maximizer of $V$. A $k$-set $x$ is an $i$-witness precisely when $U(x)\ge i$, by tightness. If $B'$ is a $j$-witness for $V$, then
+\[
+ |A\cap B'|\ge t,\qquad t=\max(0,i+j-d).
+\]
+In fact one can extend $B'$ to a $k$-set avoiding $A\setminus B'$, since $N\ge2k$, and test $A$ on this extension.
+
+All witnesses at a fixed level and size form a shifted family: replacing $q\in A$ by an absent $p<q$ preserves the property. A failing test would have to contain $q$ but not $p$; shifting that test from $q$ to $p$ weakly increases $V$ and contradicts the original property. Also, each minimal witness lies in $[2k]$. If $q>2k$ belongs to a minimal $A$, choose a test $y$ failing for $A\setminus\{q\}$. Then $q\in y$ and $|A\cup y|\le2k-1$. Moving $q$ in $y$ to a smaller label outside $A\cup y$ contradicts the property of $A$.
+
+Fix minimal witnesses $A,B'$ of sizes $h=i+s$ and $l=j+r$, respectively. By the prefix criterion of Frankl, Lee, Siggers and Tokushige \cite[Lemma~2.11(i)]{FLST}, some $m\le2k$ satisfies
+\[
+ |A\cap[m]|+|B'\cap[m]|-m\ge t.
+\]
+We apply the criterion to \emph{all} witnesses of the specified sizes and levels restricted to $[2k]$, not to the minimal ones alone. To see the criterion directly for $t>0$, process the increasing members $b_u$ of $B'$ in order, assigning distinct labels at most $b_u$ and choosing outside $A$ whenever possible. A label is always available since $b_u\ge u$. The resulting increasing tuple is componentwise at most the original one, hence obtainable by left shifts. It still meets $A$ at least $t$ times. At the $t$-th forced choice from $A$, all $b_u-|A\cap[b_u]|$ outside labels up to $b_u$ have been used, so $m=b_u$ works. For $t=0$ take $m=0$.
+
+At the first prefix reaching $t$, replace each pair of membership bits $(x,y)$ in that prefix by $(1-y,1-x)$. This negates the prefix walk up to its first hit of $t$, so the first hit of $-t$ recovers the cut. Each size decreases by $t$. With $\alpha=d-i$ and $\beta=d-j$, the number of pairs of minimal witnesses at these indices is therefore at most
+\[
+ \binom{2k}{h-t}\binom{2k}{l-t}
+ \le\frac{(2k)^{\alpha+\beta+r+s}}{(\beta+s)!(\alpha+r)!}.
+\]
+Indeed $h-t\le\beta+s$, $l-t\le\alpha+r$, and $(2k)^u/u!$ is nondecreasing for integers $0\le u\le2k$.
+
+Suppose now that $N\ge k+12k^2$ and $z\ge z_0=((N-k)/k)^2$. Each pair $U(x)=i$, $V(y)=j$ contains a pair of minimal witnesses. Each such pair of sizes $h,l$ has at most $\binom{N-h}{k-h}\binom{N-l}{k-l}$ extensions. Using
+\[
+ H_i(z)\ge z^{i/2}\binom{N-i}{k-i},\qquad
+ \frac{\binom{N-h}{k-h}}{\binom{N-i}{k-i}}\le(k/N)^s
+\]
+and the analogous inequalities for $j,l$, we can bound the contribution at fixed $\alpha,\beta,r,s$, including the factor $z^{i+j-d}$, divided by $B(z)^2\ge H_i(z)H_j(z)$, by
+\[
+ \frac{(2k)^{\alpha+\beta+r+s}z^{-(\alpha+\beta)/2}(k/N)^{r+s}}
+ {(\beta+s)!(\alpha+r)!}
+ \le\frac{\lambda^{\alpha+\beta+r+s}}{(\beta+s)!(\alpha+r)!},
+ \qquad \lambda=\frac{2k^2}{N-k}\le\frac16 .
+\]
+If the all-zero quadruple occurs, both witnesses have size $d$ and meet in at least $d$ points. They coincide, and their two defining inequalities give $U(x),V(x)\le |x\cap A|$. This bounds the product by $H_d(z)^2$. Otherwise summing over all nonzero quadruples of nonnegative integers gives at most
+\[
+ \left(\sum_{m\ge0}(m+1)\lambda^m/m!\right)^2-1
+ =(1+\lambda)^2e^{2\lambda}-1<1,
+\]
+using $e^{1/3}<7/5$ by the exponential series.
+
+For later use, for every $N>2k$ and $1\le z\le z_0$ we have
+\[
+ \frac{H_a(z)}{H_0(z)}
+ \le \left(\frac{1+(z-1)k/N}{\sqrt z}\right)^a\le1 .
+\]
+Expand the product of $1+(z-1)\mathbf 1_{\{i\in x\}}$ over the marks under uniform sampling: the probability of including $j$ specified elements is at most $(k/N)^j$. The second inequality follows by factoring the quadratic in $\sqrt z$; it is strict for $a>0$ and $1<z<z_0$. For $N\ge k+12k^2$ the objective of each feasible pair is bounded by $H_0^2$ at $1$ and $z_0$, hence throughout by convexity in $\log z$. This completes the large-ground-set proof.
+
+\subsection{Reduction to a fixed middle layer and finite verification}
+
+For any sorted $1$-Lipschitz $g$, let $F(y)$ be the set of the first $k$ labels outside $y$. Then
+\[
+ (Tg)(y)=-g(F(y)).
+\]
+Indeed any $x$ can be made disjoint from $y$ by $|x\cap y|$ exchanges, decreasing $g$ by at most that amount. Moving the result left to $F(y)$ cannot decrease $g$, and $F(y)$ itself is a disjoint test. Thus $u(x)=u(F^2(x))$. Since $F(x)\subseteq[2k]$, we have $F^2(x)=[2k]\setminus F(x)$.
+
+Put $b=N-2k$ and let $S$ range over the $k$-subsets of $[2k]$, with complements taken in $[2k]$. If $t_S$ is the length of the terminal run of labels of $S$ ending at $2k$ (zero if $2k\notin S$), then
+\[
+ W(S)=|\{x:F^2(x)=S\}|=\binom{b+t_S}{t_S}.
+\]
+In fact membership up to and including $\max S^c=2k-t_S$ is prescribed, leaving $t_S$ more members to choose from $b+t_S$ labels. Translate $u,v$ by opposite constants so that $u([k])=0$, and put $a(S)=-u(S)$. The range of $a$ has endpoints $0,d$ since $F^2$ fixes the middle layer and $u$ is sorted. Our product is
+\[
+ \left(\sum_S W(S)z^{-a(S)}\right)
+ \left(\sum_S W(S)z^{a(S^c)}\right).
+\]
+
+Meng \cite[p.~3]{Meng} reports an enumeration of $94\,377$ sorted integer functions with one value fixed over the slices $2\le N\le8$, $1\le k\le N/2$, for the variance problem. Here we need only the middle layers $N=2k$ for the enumeration. The multiplicities and the pairing with $S^c$ then allow one computation on these layers to cover arbitrarily large $N$ in conjunction with the reflection bound.
+
+For reproducibility, the following is the complete test implemented by \texttt{verify.py} in the supplementary verification archive. Order the increasing tuples $S$ lexicographically, set $a([k])=0$, and recurse in this order. With $P(S)$ the earlier neighbors of $S$, try every integer in
+\[
+ \left[\max_{T\in P(S)}a(T),\ 1+\min_{T\in P(S)}a(T)\right].
+\]
+Each noninitial tuple has an earlier neighbor, and each earlier neighbor exchanges a larger label for a smaller one. Thus these are exactly the edge constraints with the previous tuples. At a leaf $d$ is the value at the last tuple.
+
+Put $z=1+w$ and multiply by $z^d$. Compare the three polynomials
+\[
+ \begin{aligned}
+ C(w)&=\left(\sum_S W(S)z^{d-a(S)}\right)
+        \left(\sum_S W(S)z^{a(S^c)}\right),\\
+ C_0(w)&=\binom Nk^2 z^d,\qquad
+ C_d(w)=\left(\sum_{j=0}^d\binom dj\binom{N-j}{k-j}w^j\right)^2 .
+ \end{aligned}
+\]
+The last polynomial is $z^d H_d(z)^2$ by expanding over subsets of the $d$ marks. For each of the two factors in $C$, record the table whose entry $(j,t)$ sums $\binom ej$ over terms with $t_S=t$, where $e$ is the displayed exponent of $z$. These tables give the coefficients in $w$ after weighting column $t$ by $\binom{b+t}{t}$ and summing. The width $d$ and the unordered pair of tables define a profile; identical profiles need be tested only once per $b$.
+
+For each positive-width profile and each $b$ in the indicated range start with $[0,1]$. For $0\le j\le2d$ put $q_j=[w^j](C-C_0)$ and $r_j=[w^j](C_d-C_0)$. Intersect the interval with $\theta\ge q_j/r_j$ if $r_j>0$, or $\theta\le q_j/r_j$ if $r_j<0$; for $r_j=0$ require $q_j\le0$. Use integer cross multiplication with positive denominators. In every case the interval remains nonempty. Hence $C\le(1-\theta)C_0+\theta C_d$ coefficientwise for some common $\theta$, proving the desired bound for every $w\ge0$.
+
+In order $k=1,2,3,4$ the enumeration gives $2,8,130,79\,712$ assignments and $2,6,68,16\,872$ profiles, respectively, including one constant profile per $k$. For $k=4$ the positive widths $1,2,3,4$ contribute $1\,074,13\,350,2\,446,1$ profiles. The necessary range is $1\le b\le12k^2-k-1$, with upper endpoints $10,45,104,187$. The verifier includes the slightly larger range through $\max(4k^3,13k^2)-k-1$, with endpoints $11,49,113,251$, for $4\,242\,448$ positive-width profile and ground-size pairs in total. This completes the proof of Theorem~\ref{sparse-envelope}.
+
+\section{Diameter in products of nonmiddle layers}
+
+Return to $X=\prod_{i=1}^n J(N_i,k_i)$ with $n\ge1$. In this section assume in each block
+\[
+ 1\le k_i<N_i/2,\qquad k_i\le4\quad\text{or}\quad N_i\ge k_i+12k_i^2 .
+\]
+Thus $M=\sum_i k_i$, $R=\sum_i w_i k_i$. Write $q=|X|$ and denote the preceding sums and maxima in block $i$ by $H^{(i)}_a,B_i$. Put
+\[
+ \Phi_w(t)=\inf_{z\ge1} z^{-t/2}\prod_i B_i(z^{w_i}),
+ \qquad 0\le t\le R .
+\]
+As before, $A(D)$ is the largest cardinality at diameter at most $D$ and $P(D)$ the corresponding partition number. Let $A_\times(D)$ be the largest geometric mean of two cardinalities when all cross distances are at most $D$. This last constraint for $D=R-t$ means that the weighted sum of the intersections is at least $t$ for each cross pair.
+
+\begin{theorem}\label{sparse-product}
+For unit weights and every integer $0\le t\le M$, writing $\Phi_1$ for the unit-weight expression, we have
+\[
+ \frac{\Phi_1(t)}{200\sqrt n}\le A(M-t)\le A_\times(M-t)\le\Phi_1(t),
+\]
+\[
+ \frac q{\Phi_1(t)}\le P(M-t)\le
+ \left\lceil\frac{200\sqrt n(1+\log q)q}{\Phi_1(t)}\right\rceil .
+\]
+The order $\sqrt n$ in the cardinality estimate is necessary even for powers of a fixed block.
+\end{theorem}
+
+For one prescribed selection vector, Yao, Cao and Wang \cite[Theorem~1.1]{YCW} give the exact full-star conclusion for $t\ge1$ under $N_i\ge3ntk_i$; their theorem also treats unions of layers. Here the block condition is independent of both $n$ and $t$, at the cost of a factor in the cardinality bound. We do not determine the sharp star threshold or the exact finite optimum. For powers with $k=1$ the latter is known from the Hamming diametric theorem of Ahlswede and Khachatrian \cite{AKH}. The construction below counts words with a prescribed total number of missed marks. In general it is not a ball about a word.
+
+\begin{theorem}\label{sparse-weighted}
+For arbitrary positive weights and every real $0\le t\le R$, put $N_*=\max_i N_i$. Then
+\[
+ 0\le\log\frac{\Phi_w(t)}{A_\times(R-t)}
+ \le\log\frac{\Phi_w(t)}{A(R-t)}=O(\log(2MN_*)),
+\]
+\[
+ 0\le\log P(R-t)-\log\frac q{\Phi_w(t)}=O(\log(2MN_*)).
+\]
+The constants are absolute.
+\end{theorem}
+
+The distinction between two families and one is essential. For a fixed finite alphabet the general concentration theory of Yu \cite{Yu} applies to the cross problem with the complementary cost, as discussed in \cite[Section~1]{Two}. The induction below is the same transfer from a two-function inequality as in \cite{Two}. What makes the bound useful for one family here is the common choice $f_A$ in Theorem~\ref{sparse-envelope}.
+
+Even $J(N,2)$ with $N>4$ falls outside the rectangle criterion of \cite[equation~(1)]{Two}. In the graph joining disjoint pairs, the family of pairs through a fixed label has no internal edges. Using it on both sides, with $Q=\binom N2$ vertices and degree $l=\binom{N-2}2$, the criterion would require
+\[
+ (l-1)(N-1)^2\le Q(Q-2(N-1)),
+\]
+or $2(N-1)(N-4)\le N(N-4)$, which is false. Nor is the graph bipartite: the pairs $12,34,15,23,45$ form a cycle in that order. The first three form an induced path, so the far graph is not a union of cliques either.
+
+\subsection{The upper bound and the active choices}
+
+Fix $z>1$. We first bound the geometric mean for two families by $z^{-t/2}\prod_i B_i(z^{w_i})$ for any real threshold $t$, including negative thresholds in the induction. With no blocks the bound holds since nonempty families require $t\le0$. Write $\mathcal E_x,\mathcal F_y$ for the fibers at first letters $x,y$ and $L=\prod_{i>1} B_i(z^{w_i})$. Induction with threshold $t-w_1|x\cap y|$ gives
+\[
+ |\mathcal E_x||\mathcal F_y|\le L^2z^{-t+w_1|x\cap y|}.
+\]
+Consequently the functions
+\[
+ u(x)=\log_{z^{w_1}}\frac{|\mathcal E_x|}{Lz^{-t/2}},\qquad
+ v(y)=\log_{z^{w_1}}\frac{|\mathcal F_y|}{Lz^{-t/2}}
+\]
+are feasible in Theorem~\ref{sparse-envelope} on the nonempty fibers. For empty fibers use sufficiently negative values and pass to the limit. The theorem bounds the product of the sums of the normalized sizes by $B_1(z^{w_1})^2$, proving the induction. Continuity at one and minimization give the upper bound.
+
+At $t=0$ the full space attains $\Phi_w(0)=q$. At $t=R$ a singleton attains $\Phi_w(R)=1$, since $B_i(Z)/Z^{k_i/2}\to1$ as $Z\to\infty$ by the leading term for $a=k_i$. For $0<t<R$ there is a minimizing $z$ with $1<z<\infty$: each $B_i$ is constant just to the right of one by the bound up to $z_0$ above, and the full-mark terms force divergence at infinity. Fix such a minimizer.
+
+In one block suppress the index, write $Z=z^{w_i}$, and for $a$ marks use the law proportional to $Z^{f_{[a]}(x)}$. Denote the number of misses by $J_a=a-|x\cap[a]|$ and its tilted mean by $\mu_a$. The following properties apply whether or not $a$ is active.
+
+First, the tilted number of hits, and hence of misses, is a sum in law of $a$ independent Bernoulli variables with probabilities strictly between zero and one. Indeed the derivative argument of Lemma~\ref{count} applies to $(T+v)^a(T+1)^{N-a}$ differentiated $N-k$ times in $T$ at zero. The resulting polynomial in $v$ generates hit counts up to a constant; it has degree $a$, nonzero constant term and only real negative roots. Scaling $v$ by $Z$ gives the tilted count. Thus independent blocks have a total miss count with contiguous log-concave masses by Newton's inequalities and variance at most its mean.
+
+Second, for $0\le a<k$,
+\[
+ 0\le\mu_{a+1}-\mu_a\le1 .
+\]
+For the lower bound, compare the unnormalized masses $\binom aj\binom{N-a}{k-a+j}Z^{-j}$ of $j$ misses. The ratio for $a+1$ to that for $a$ is
+\[
+ \frac{a+1}{a+1-j}\frac{k-a+j}{N-a}\qquad(0\le j\le a).
+\]
+It increases, and any extra mass is at $a+1$, so the mean cannot decrease by the covariance argument of Lemma~\ref{median}. For hits use the weights $\binom aj\binom{N-a}{k-j}Z^j$. The ratio has $N-a-k+j$ in place of $k-a+j$ and again increases. The mean number of hits cannot decrease either, proving the upper bound.
+
+Third, adding or removing a mark gives, respectively,
+\[
+ R_a=\frac{H_{a+1}(Z)}{H_a(Z)}
+ =Z^{-1/2}\left(1+(Z-1)\frac{k-a+\mu_a}{N-a}\right)
+ \quad(a<k),
+\]
+\[
+ \frac{H_{a-1}(Z)}{H_a(Z)}
+ =\sqrt Z\left(\frac1Z+\left(1-\frac1Z\right)\frac{\mu_a}{a}\right)
+ \quad(a>0).
+\]
+Here the probabilities of including an unmarked label and missing a marked one follow by symmetry. The ratios $R_a$ strictly decrease with $a$. Indeed under the tilt for $a\le k-2$ marks, two further unmarked labels have strictly negative covariance of inclusion indicators. The four unnormalized joint masses are $e_k,e_{k-1},e_{k-1},e_{k-2}$, where $e_j$ are the elementary symmetric sums in the other $N-2$ label weights, each either $Z$ or one. Newton's inequalities give $e_ke_{k-2}<e_{k-1}^2$, strictly by the binomial normalization. Tilting one of the two labels by the extra factor $Z$ therefore lowers the other's inclusion probability, proving $R_{a+1}<R_a$.
+
+For $Z>1$ it follows that there is one active size or two consecutive ones. For a positive active size the removal ratio is at most one, and $Z\ge((N-k)/k)^2$ by the strict bound below $z_0$. Hence every active size satisfies
+\[
+ \mu_a\le\frac{a}{1+\sqrt Z}\le\frac{k^2}{N}\le2 ,
+\]
+where the last step uses $k\le4$ or $N\ge k+12k^2$.
+
+Call a vector $\mathbf a=(a_i)$ active if each $a_i$ is active at $z^{w_i}$ in its own block. For such a vector define
+\[
+ \Delta(\mathbf a)=\sum_i w_i(a_i/2-\mu_{a_i}^{(i)})-t/2 .
+\]
+This is the derivative in $\log z$ of the logarithm of the expression being minimized with the indicated sizes held fixed. The minimum and maximum of these derivatives bracket zero: they are the left and right derivatives of a finite maximum of smooth functions at its minimum. All active vectors are connected by steps changing a single tied size by one. A step in block $i$ changes $\Delta$ in absolute value by at most $w_i/2$ by the successive mean bounds. If there are multiple active vectors, two neighbors therefore bracket zero weakly: follow a path between opposite signs, or use a zero and any neighbor. With a unique active vector its derivative is zero.
+
+\subsection{An integer layer close to the mean}
+
+\begin{lemma}\label{sparse-local}
+Let $p$ be a log-concave probability mass on a finite interval of integers, positive throughout that interval, of mean $m\ge0$ and variance at most $m$. If $h$ is an integer with $|h-m|\le1/2$, then
+\[
+ p_h\ge\frac{1}{8e\sqrt{1+m}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $b=\sqrt{1+m}$ and interpolate $\log p$ linearly between successive integers. Concavity gives $\log p(m)\ge\sum_j p_j\log p_j$. Compare $p$ by relative entropy with masses proportional to $e^{-|j-m|/b}$. Their normalizer is at most $2/(1-e^{-1/b})\le4b$ and $\sum_j p_j|j-m|\le b$, whence $p(m)\ge1/(4eb)$.
+
+Suppose $h<m$ and $r=p_h/p_{h+1}<1$. Log-concavity bounds $p_{h+1-i}\le p_{h+1}r^i$ for $i\ge1$, taking masses outside the support as zero. Thus
+\[
+ 1/2\le h+1-m\le\sum_{i\ge1}i r^i=r/(1-r)^2,
+\]
+which implies $r\ge1/4$. Interpolation gives $p_h\ge p(m)/2$, also immediate for $r\ge1$. For $h>m$ use the same argument to the right of $h-1$, and for $h=m$ no comparison is needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sparse-product}, completion]
+Use unit weights and $0<t<M$. Write $L=\sum_i a_i$ and $\mu=\sum_i\mu_{a_i}^{(i)}$. We seek a total of $h=(L-t)/2$ misses, so $\Delta=h-\mu$. With multiple active vectors take the neighboring pair bracketing zero and choose the member with $L\equiv t\pmod 2$. Then $h$ is integral and $|h-\mu|\le1/2$. With a unique active vector of the right parity we even have $h=\mu$.
+
+For a unique vector of the wrong parity, $\mu=(L-t)/2\ge1/2$. Remove one mark. Then $h'=(L-1-t)/2$ is integral and the new mean $\mu'$ lies in $[\mu-1,\mu]$, so $|h'-\mu'|\le1/2$. We choose where to remove the mark to control the loss in the product of the sums.
+
+If some active size satisfies $0<a<k$, remove there. Since $\mu_{a-1}\le\mu_a$ and $k-a\ge1$,
+\[
+ \frac{k-a+1+\mu_{a-1}}{N-a+1}\le
+ 2\frac{k-a+\mu_a}{N-a}.
+\]
+Thus $H_a/H_{a-1}=R_{a-1}\le2R_a\le2$. Otherwise every size is zero or full. Choose a full block with $\mu_k\ge\mu/n$. The addition ratio and $\mu_{k-1}\le\mu_k\le2$ give
+\[
+ \frac{H_k}{H_{k-1}}\le1+\frac{3\sqrt z}{N-k},
+ \qquad \mu_k\le\frac{k(N-k)}z .
+\]
+For the second inequality the masses are proportional to $v_j=\binom kj\binom{N-k}j z^{-j}$ and $jv_j\le k(N-k)v_{j-1}/z$ for $j\ge1$. Consequently
+\[
+ \sqrt{\mu_k}\,\frac{H_k}{H_{k-1}}
+ \le\sqrt{\mu_k}+3\sqrt{\frac{k}{N-k}}<5,
+ \qquad \frac{H_{k-1}}{H_k}\ge\frac15\sqrt{\frac{\mu}{n}} .
+\]
+
+Denote the final sizes by $c_i$, their total by $L'$, and the final mean by $m\le\mu\le2n$. Take exactly $h'=(L'-t)/2$ misses in total, also using this notation if no removal was needed. This is a feasible integer since $|h'-m|\le1/2$ and $0\le m\le L'$. Any two words in the layer share at least $L'-2h'=t$ marks. All words in it have the same weight under the product tilt, so its cardinality is
+\[
+ z^{-t/2}\prod_i H^{(i)}_{c_i}(z)\ p_{h'},
+\]
+where $p_{h'}$ is the tilted probability of this miss count. By Lemma~\ref{sparse-local}, without a removal from a full block the total loss factor is at most $16e\sqrt{1+2n}$. With such a removal it is at most
+\[
+ 40e\sqrt{n(1+\mu)/\mu}\le40e\sqrt{3n}<200\sqrt n .
+\]
+This proves the cardinality estimate. As for Theorem~\ref{finite}, the partition estimates follow by volume and random translates.
+
+For sharpness of the order take $n$ identical blocks and $t=nk-1$. Any family of diameter one varies in at most one block: two words differing from a reference word in distinct single blocks would have distance two. Its size is therefore bounded for fixed $N,k$, whereas the terms for zero and one miss in the full-mark sum give
+\[
+ \Phi_1(nk-1)\ge\inf_{z\ge1}\sqrt z\,(1+k(N-k)/z)^n
+ \ge 2\sqrt{nk(N-k)}.
+\]
+\end{proof}
+
+\subsection{Weighted thresholds}
+
+\begin{proof}[Proof of Theorem~\ref{sparse-weighted}, completion]
+For $0<t<R$ choose an active vector of derivative zero if possible; otherwise use the positive endpoint of the neighboring pair found above. Put $s=\log z$. Then
+\[
+ 0\le s\Delta(\mathbf a)\le\log N_* .
+\]
+Indeed in the second case let $a,a+1$ be the tied sizes in the changed block and $Z=z^{w_i}$. The equality $R_a=1$ gives
+\[
+ \frac1{1+\sqrt Z}=\frac{k-a+\mu_a}{N-a}\ge\frac1N,
+\]
+so $s\Delta(\mathbf a)\le sw_i/2\le\log N$.
+
+Set $G_0(x)=\sum_i w_i f_{[a_i]}(x_i)$ and tilt the uniform law $\mu$ by $sG_0$ to obtain $\nu$. Then $\mathbb E_\nu G_0=t/2+\Delta(\mathbf a)$, and
+\[
+ \log q-D(\nu\Vert\mu)=\log\Phi_w(t)-s\Delta(\mathbf a).
+\]
+Any two words with $G_0\ge\mathbb E_\nu G_0$ have weighted intersection at least $t$.
+
+We detail the change to Lemma~\ref{count} needed to count these words. For $a>0$, write $p_j$ for the untilted hit probabilities and $q_l$ for the Bernoulli probabilities in their independent representation. Then
+\[
+ \sum_l\frac{q_l}{1-q_l}=\frac{p_1}{p_0}=\frac{ak}{N-a-k+1},
+ \qquad
+ \sum_l\frac{1-q_l}{q_l}=\frac{p_{a-1}}{p_a}=\frac{a(N-k)}{k-a+1}.
+\]
+Both are at most $MN_*$, so every bit outcome has probability at least $1/(1+MN_*)$. There are at most $M$ bits; zero-mark blocks require none. Let $P,Q$ be their original and tilted product laws. The weighted sum of the bits, with the same additive shift, has the law of $G_0$, and $D(Q\Vert P)=D(\nu\Vert\mu)$ since both likelihood ratios are functions of this sum.
+
+Round each original bit probability to the nearest multiple of $1/L$, with $L=8M(1+MN_*)$, giving a product $P'$. Each log probability changes by $O(1/M)$, hence all log word probabilities and the divergence from $Q$ change by $O(1)$. Lift $Q$ within the two classes of $L$ letters realizing each rounded bit as in Lemma~\ref{count}. For $b$ bits the lifted entropy is $b\log L-D(Q\Vert P')$. Apply the weighted counting estimate \cite[Lemma~7]{Two} with cost the negative shifted sum, divide by $L^b$, and return from $P'$ to $P$. This gives
+\[
+ \log|\{x:G_0(x)\ge\mathbb E_\nu G_0\}|
+ \ge\log q-D(\nu\Vert\mu)-O(\log(2MN_*)).
+\]
+The estimate is immediate if there are no bits. Together with the derivative bound this proves the cardinality assertion. Random translates cost a further $O(\log(2MN_*))$ in the logarithm since $\log q\le M\log N_*$, proving the partition assertion.
+\end{proof}
+
+Dependence on the ground size cannot simply be dropped for arbitrary weighted thresholds. For one block with $k=1$, $w_1=2$ and $t=1$ the largest family has size one, whereas
+\[
+ \Phi_w(1)=\inf_{z\ge1} z^{-1/2}\max\{N,z+(N-1)/z\}\ge\sqrt N .
+\]
+In contrast, for powers of any fixed block covered by Theorem~\ref{sparse-product}, with unit weights and integers $t_n/n\to\tau\in[0,k]$ in the feasible range, the cardinality rate is
+\[
+ \lim_{n\to\infty}\frac{\log A(nk-t_n)}n
+ =\inf_{z\ge1}\{\log B(z)-(\tau/2)\log z\}.
+\]
+The partition rate is $\log\binom Nk$ minus this value. Indeed the displayed infimum is finite and concave in $\tau$, hence continuous in the interior. At zero use the chord joining its endpoint values and the upper bound at $z=1$; at $k$ use nonnegativity and then a fixed arbitrarily large $z$. The finite bounds now give both limits.
+
+\section{Large diameters without a sparsity assumption}
+
+We now treat the two ends of the diameter range for arbitrary fixed slices. At the large-diameter end a single label, required sufficiently often in a suitable fraction of the coordinates, gives the optimal exponent. The upper bound works even for two different selection sizes.
+
+\begin{definition}
+Write $\Omega_j=\binom{[N]}j$. For $a,b\ge1$ with $a+b<N$ put
+\[
+ p=\frac aN,\qquad q=\frac bN,\qquad
+ \Delta=\sqrt{\frac{(1-p)(1-q)}{pq}},\qquad \tau_0=1-p-q .
+\]
+Let $W_n(\tau)$ be the largest geometric mean of the uniform masses of $E\subseteq\Omega_a^n$, $F\subseteq\Omega_b^n$ satisfying
+\[
+ \sum_{i=1}^n |X_i\cap Y_i|\ge n\tau\qquad(X\in E,\ Y\in F).
+\]
+\end{definition}
+
+\begin{theorem}\label{analytic-large}
+For every $0\le\tau\le\min(a,b)$ we have $W_n(\tau)\le\Delta^{-\lceil n\tau\rceil}$. For $0\le\tau\le\tau_0$,
+\[
+ -\log W_n(\tau)=n\tau\log\Delta+O_{N}(\log(n+1)).
+\]
+When $a=b=k$, the last formula holds also for the largest mass of one family of diameter at most $n(k-\tau)$, with the same minus sign on the logarithm, and for $\log P(n(k-\tau))$. Moreover, in this case there is a $\tau_1>\tau_0$ such that, for $\tau_0\le\tau\le\tau_1$, all three logarithmic costs equal
+\[
+ n D_{\mathrm{bin}}\left(\frac{1+\tau}{2}\,\Vert\,p\right)+O_N(\log(n+1)),
+\]
+where
+\[
+ D_{\mathrm{bin}}(x\Vert p)=x\log\frac{x}{p}+(1-x)\log\frac{1-x}{1-p}.
+\]
+\end{theorem}
+
+For independent bits of bias $p<1/2$, the corresponding factor $(p/(1-p))^t$ for cross $t$-intersection follows from the walk bounds of Frankl, Lee, Siggers and Tokushige \cite[Lemmas~2.2(i) and 2.11(ii), p.~220]{FLST}. For two possibly different independent-bit biases $p,q<1/2$, Shimizu and Tokushige \cite[Theorem~2]{ST} give the corresponding geometric-mean bound $\Delta^{-t}$ by taking two families. Conditioning independently on a fixed sample size in every block would incur an exponential loss. Instead we interpolate between averaging and disjointness on the slices themselves.
+
+\subsection{An analytic bound}
+
+Use uniform $L^2$ norms on both the input and the output alphabet. Matrices act by ordinary row summation. The averaging matrix $\Pi$ sends a function to its uniform mean, regarded as a constant on the output alphabet.
+
+\begin{lemma}\label{analytic-disk}
+Let $c(x,y)$ be integral, possibly negative. Suppose $T(\zeta)$ is a matrix analytic on a neighborhood of the closed unit disk except possibly for poles at zero, with
+\[
+ \|T(\zeta)\|\le L\quad (|\zeta|=1),\qquad
+ T(1/t)=\Pi,\qquad T_{xy}(\zeta)=O(\zeta^{c(x,y)})\quad(\zeta\to0)
+\]
+for some $t>1$. If every pair in $E\times F$ has total cost at least $h$ in $n$ coordinates, then
+\[
+ \sqrt{\mu(E)\nu(F)}\le L^n t^{-\lceil h\rceil},
+\]
+where $\mu,\nu$ are the respective uniform product laws. Also, for real $f,g$ on the two alphabets with $f(x)+g(y)\le c(x,y)$,
+\[
+ \big(\mathbb E t^{2f}\,\mathbb E t^{2g}\big)^{1/2}\le L.
+\]
+\end{lemma}
+
+\begin{proof}
+For nonempty families take the matrix coefficient of $T(\zeta)^{\otimes n}$ between their unit-normalized indicators. Its modulus on the circle is at most $L^n$, by multiplicativity of operator norms. Every contributing entry has order at least $\lceil h\rceil$ at zero. Divide by $\zeta^{\lceil h\rceil}$ and apply the maximum principle at $1/t$. This is the higher-order Schwarz bound when $h$ is positive.
+
+For integral $f,g$ put $u_f(\zeta)_x=(t/\zeta)^{f(x)}$ and define $u_g$ similarly. The scalar function
+\[
+ \frac{\mathbb E_x\left[u_f(\zeta)_x(T(\zeta)u_g(\zeta))_x\right]}
+ {(\mathbb E t^{2f}\,\mathbb E t^{2g})^{1/2}}
+\]
+is analytic at zero by feasibility, bounded by $L$ on the circle by Cauchy--Schwarz, and equal to the desired left side at $1/t$. For real potentials round to $\lfloor f+U\rfloor,\lceil g-U\rceil$ with the same uniform $U$ on $[0,1]$. The sum still satisfies the integral bound, and both means over $U$ are unchanged. Apply convexity to $t^{2(f(x)+g(y))}$ and average.
+\end{proof}
+
+\subsection{Interpolation by factorial moments}
+
+We record the slice decomposition used below to keep track of the norms when the two sizes differ. For background on these spaces and intersection matrices see \cite{Filmus,GGM}. Write $(s)_j=s(s-1)\cdots(s-j+1)$, with $(s)_0=1$. On $\Omega_s$ take the span at level $j$ of
+\[
+ h(X)=\prod_{\ell=1}^j
+ \big(\mathbf 1_{\{x_\ell\in X\}}-\mathbf 1_{\{y_\ell\in X\}}\big),
+\]
+using $2j$ distinct labels. The levels $0\le j\le\min(s,N-s)$ are orthogonal: a monomial of lower degree misses a pair, whose transposition changes the sign.
+
+Here are details of completeness and normalization. On $\Omega_j$ choose $x_1<\cdots<x_j$ with $x_i\ge2i$, and successively choose distinct $y_i<x_i$ outside the tuple. The leading set $\{x_1,\ldots,x_j\}$ has strictly larger label sum than all other sets in the support. Thus these functions are independent. There are $\binom Nj-\binom N{j-1}$ choices for the tuple, by reflecting the membership word up to the first excess of members over nonmembers in a bad tuple. For $j=0$ use just the constant. Summation over the $s$-subsets of an $(s+1)$-set sends $h_s$ to $(s+1-j)h_{s+1}$, where subscripts denote restrictions. The reverse summation sends $h_{s+1}$ to $(N-s-j)h_s$: on a set not separating every pair, contributions cancel or vanish. The two maps are adjoints for counting measure. Hence any fixed linear combination $H$ of these products satisfies
+\[
+ \frac{\|H_{s+1}\|_2^2}{\|H_s\|_2^2}
+ =\frac{(s+1)(N-s-j)}{(N-s)(s+1-j)}
+ \qquad (j\le s<N-j)
+\]
+in uniform norms when nonzero. Independence persists, and the dimensions telescope to $\binom Ns$. In particular the squared norms of a given combination are proportional to $(s)_j(N-s)_j$.
+
+For $|w|\le1$ put $u=1+\Delta w$. Define a matrix $A(w)$ from $\Omega_b$ to $\Omega_a$ whose entries depend only on $I=|X\cap Y|$. Prescribe the row sums $P_i$ over each shell $I=i$ by
+\[
+ \sum_i P_i\binom i\ell
+ =\frac{\binom a\ell\binom b\ell}{\binom N\ell}u^\ell
+ \qquad(0\le\ell\le\min(a,b)).
+\]
+All shells are nonempty. Binomial inversion gives polynomials $P_i$ divisible by $u^i$. At $w=0$ these are the moments of uniform sampling, by counting $\ell$-subsets of $X$, so $A(0)=\Pi$.
+
+\begin{lemma}\label{analytic-norm}
+For $|w|\le1$ the matrix $A(w)$ is a contraction. Its restriction to the sum of levels $j\ge2$ has norm strictly less than one.
+\end{lemma}
+
+\begin{proof}
+By pair transpositions and permutation invariance, $A(w)h_b=\lambda_j h_a$ for each level-$j$ product, with zero image if the output cannot separate the pairs. Constants have multiplier one. For $1\le j\le\min(a,b)$ evaluate at $X$ containing every $x_\ell$ and no $y_\ell$. Conditional on $I$, the choices inside and outside $X$ are uniform and independent. Writing $\mathbb E_P$ for summation with the possibly complex masses $P_i$, we get
+\[
+ \lambda_j=\sum_{r=0}^j(-1)^{j-r}\binom jr
+ \frac{\mathbb E_P[(I)_r(b-I)_{j-r}]}{(a)_r(N-a)_{j-r}} .
+\]
+Inclusion-exclusion on the last $j-r$ positions gives
+\[
+ (I)_r(b-I)_{j-r}=\sum_{d=r}^j(-1)^{d-r}
+ \binom{j-r}{d-r}(I)_d(b-d)_{j-d}.
+\]
+Insert $\mathbb E_P(I)_d=(a)_d(b)_d u^d/(N)_d$ and collect terms, using
+\[
+ \sum_{r=0}^d\binom dr (a-r)_{d-r}(N-a-j+r)_r=(N-j+1)_d
+\]
+by Vandermonde's identity for rising factorials starting at $a-d+1$ and $N-a-j+1$. Thus
+\[
+ \lambda_j=\frac{(-1)^j(b)_j}{(N-a)_j}
+ \sum_{d=0}^j\binom jd(-u)^d\frac{(N-j+1)_d}{(N)_d}
+ =\frac{(-1)^j(b)_j}{(N-a)_j}\mathbb E(-\Delta w)^Z,
+\]
+where $Z$ counts the marked labels among $j$ draws without replacement from $N$ labels, $N-j+1$ marked. The last equality expands $(1-u)^Z$. By the norm ratio above the level norm is at most
+\[
+ \sqrt{\frac{(a)_j(b)_j}{(N-a)_j(N-b)_j}}\ \Delta^j\le1 .
+\]
+Indeed $a<N-b$ and $b<N-a$, so the bound is strict for $j\ge2$.
+\end{proof}
+
+Set
+\[
+ T(\zeta)=A\left(\frac{\Delta\zeta-1}{\Delta-\zeta}\right).
+\]
+The argument maps the disk to itself and vanishes at $1/\Delta$. At zero the factor $u$ has a simple zero. Thus Lemma~\ref{analytic-disk} applies with $t=\Delta$, $L=1$ and $c=I$, proving the finite bound of Theorem~\ref{analytic-large}.
+
+\subsection{Equality and the first curved interval}
+
+Take $a=b=k$ and write $v=\binom Nk$, $m=N-k$. The parameter in the earlier sums $H_a(z)$ is now $z=t^2$. We claim that for some $t_1>\Delta=m/k$ and all $\Delta\le t\le t_1$,
+\[
+ \max_{f(X)+g(Y)\le |X\cap Y|}
+ \big(\mathbb E t^{2f}\,\mathbb E t^{2g}\big)^{1/2}
+ =pt+(1-p)/t.
+\]
+The right side is $H_1(t^2)/v$. It comes from $f(X)=\mathbf 1_{\{i\in X\}}$, $g(Y)=\mathbf 1_{\{i\in Y\}}-1$ and equals one at $\Delta$.
+
+As in the sorting argument above, at a maximum each function is the pointwise minimum of the bounds imposed by the other. Both are $1$-Lipschitz and, after normalization to $\min f=0$, both are integral with $\max g=0$ and $\min g=-\max f$. These facts used only $N>2k$, not sparsity. There are finitely many such pairs.
+
+At equality for $t=\Delta$ the scalar function in Lemma~\ref{analytic-disk} is identically one. On the unit circle the strict norm gap in Lemma~\ref{analytic-norm} forces both vectors $u_f,u_g$ to be supported on levels zero and one: the matrix preserves the levels, and equality holds in Cauchy--Schwarz. Taking Fourier coefficients shows this for each level-set indicator of $f$ as well.
+
+Suppose $k\ge2$. A nonconstant indicator in these two levels is a single-label indicator or its complement. Indeed it is $c+\sum_{i\in X}d_i$, and exchanges give $d_i-d_j\in\{0,1,-1\}$. Up to a constant this counts a set of $l$ marks, with range length $\min(l,N-l,k,N-k)=1$. No two distinct nontrivial indicators of these forms have properly nested supports, since any two labels can occur together, separately or both be absent. Applying this to the upper-level indicators of $f$ shows $\max f\le1$. For $k=1$ this follows from Lipschitzness.
+
+If $f$ is a complemented label indicator, every $Y$ admits a disjoint $X$ with $f(X)=1$ since $N>2k$. This forces $g=-1$, contradicting tightness of $f$. For $k=1$ the same argument excludes two or more maximizing singletons. The only remaining nonconstant choice is the stated single label, with $g$ forced by tightness. Constants give the normalized pair $(0,0)$.
+
+All other normalized pairs remain below one on some right neighborhood by finiteness. Explicitly, at $\Delta$ the squared objective has denominator dividing $v^2(km)^{2k}$, and for $t\ge\Delta$ grows by at most a factor $(t/\Delta)^{2k}$. Hence one may take
+\[
+ t_1=\Delta\left(1-\frac{1}{v^2(km)^{2k}}\right)^{-1/(2k)},
+\]
+since the single-label value is increasing there.
+
+\begin{proof}[Proof of Theorem~\ref{analytic-large}, completion]
+For $0<\tau\le\tau_0$ use $l=\lceil n\tau/\tau_0\rceil$ coordinates. In them require the same fixed label at least $\lceil l(1-q)\rceil$ times on the first side and $\lceil l(1-p)\rceil$ times on the second. There are at least $l\tau_0$ common occurrences. The binomial masses at those two counts give the asserted rate, since
+\[
+ \tfrac12\big(D_{\mathrm{bin}}(1-q\Vert p)+D_{\mathrm{bin}}(1-p\Vert q)\big)
+ =\tau_0\log\Delta.
+\]
+Indeed Stirling's formula and rounding cost $O_N(\log(l+1))$ in the logarithm. At zero take both full spaces.
+
+For $a=b=k$ the two families coincide. Put $x(t)=pt^2/(1-p+pt^2)$ and $\tau_1=2x(t_1)-1$. For $\tau=2x(t)-1$ with $\Delta\le t\le t_1$, apply the potential bound successively to fibers to get
+\[
+ W_n(\tau)\le \big[t^{-\tau}(pt+(1-p)/t)\big]^n
+ =\exp\{-nD_{\mathrm{bin}}(x(t)\Vert p)\}.
+\]
+Indeed the induction for threshold $h$ bounds the product of the two fiber masses by $t^{2(I-h)}(pt+(1-p)/t)^{2n-2}$; taking logarithms to base $t^2$ and subtracting the common normalization gives feasible potentials. Empty fibers follow by a limit, and the empty product starts the induction for every real threshold. Requiring at least $\lceil nx(t)\rceil$ occurrences on both sides gives the matching binomial estimate. Finally volume and random translates of one family give the partition estimate as in Theorem~\ref{finite}.
+\end{proof}
+
+\section{Small diameters and the roots of a distance polynomial}
+
+At the other end of the range the expected extremizer is a ball. We construct a different matrix for Lemma~\ref{analytic-disk}, allowing a pole of order at most the distance in each entry. Exponential distance matrices and their behavior under Cartesian products are classical; see, for example, Butler et al.\ \cite[Theorem~2.4]{BCLLS}. Here the matrix used in the estimate is a quotient of two such matrices.
+
+\begin{definition}
+Let $(S,d)$ be a finite metric space of size $v\ge2$ with integral distances and minimum positive distance one. Suppose that the matrices $(\mathbf 1_{\{d(x,y)=j\}})_{x,y\in S}$ commute pairwise. Since each commutes with their sum, the all-ones matrix, the following row sum is independent of $x$:
+\[
+ G(u)_{xy}=u^{d(x,y)},\qquad V(u)=\sum_y G(u)_{xy}.
+\]
+Put
+\[
+ u_*=\min\{|u|:\det G(u)=0\},\qquad
+ r(u)=\frac{uV'(u)}{V(u)}\quad (u\ge0),\qquad r_*=r(u_*^2).
+\]
+Here $0<u_*\le1$ since $G(0)$ is the identity and $G(1)$ has rank one.
+\end{definition}
+
+\begin{theorem}\label{analytic-small}
+In $S^n$ use the sum metric. For $0\le r\le r_*$ put
+\[
+ F(r)=\inf_{0<u\le1}\{\log V(u)-r\log u\}.
+\]
+If all distances between $E,F'\subseteq S^n$ are at most $2nr$, then
+\[
+ \sqrt{|E||F'|}\le \exp(nF(r)).
+\]
+Every ball of radius $nr$ has log cardinality $nF(r)+O_S(\log(n+1))$. Consequently
+\[
+ \log Q
+ =n(\log v-F(r))+O_S(\log(n+1))\qquad (Q\in\{P(2nr),C(2nr)\}),
+\]
+where the two counts refer to partitions of diameter at most $2nr$ and covers by balls of radius $nr$, respectively. We have $r_*\ge1/v$, strictly if not all nonzero distances coincide.
+\end{theorem}
+
+\begin{proof}
+Take $t>1/u_*$ and put
+\[
+ L=\frac{V(t^{-2})}{v},\qquad
+ T(\zeta)=L G(1/(t\zeta))G(\zeta/t)^{-1}.
+\]
+The inverse is analytic near the closed disk. On the circle the two distance matrices are simultaneously diagonal in a real orthonormal basis, with conjugate nonzero diagonal entries. Thus the quotient is unitary. Also $T(1/t)=\Pi$ by the common row sum. Near zero the $(x,y)$ entry of the inverse is $O(\zeta^{d(x,y)})$: expand in powers of the identity minus $G(\zeta/t)$, and use the triangle inequality along every path. Multiplication by the first matrix gives $T_{xy}(\zeta)=O(\zeta^{-d(x,y)})$, again by the triangle inequality. Lemma~\ref{analytic-disk} with $c=-d$ yields
+\[
+ \sqrt{|E||F'|}\le V(t^{-2})^n t^{2nr}.
+\]
+The bound extends to $t=1/u_*$ by continuity.
+
+For $r>0$ the infimum is attained where $r(u)=r$, hence at $u\le u_*^2$. Indeed $r(u)$ is the mean distance from a fixed center under probabilities proportional to $u^{d(x,y)}$, and its derivative in $\log u$ is the strictly positive variance. For a constant center word, prescribe letter counts by rounding down $n$ times each of these probabilities except at the center letter, which receives the remainder. The resulting words belong to the ball. Their log count is $nF(r)+O_S(\log(n+1))$ by the multinomial formula: the original entropy is $F(r)$, and moving each probability by $O_S(1/n)$ changes entropy by $O_S(\log(n+1)/n)$ by the modulus of continuity of $-x\log x$. All centers give equal volumes by the common distance distribution. The cross bound applies to each ball against itself. At $r=0$ take $u$ tending to zero and use a singleton. Uniform random centers cover within a factor $1+n\log v$ of the volume bound, up to rounding, as in Theorem~\ref{diam}. This proves both estimates for the counts.
+
+Finally let $V(s)=2$, $0<s\le1$. Strict diagonal dominance for $|u|<s$ gives $u_*\ge s$. The $v-1$ off-diagonal entries of a row of $G(s)$ sum to one, so
+\[
+ V(s^2)-1\ge\frac1{v-1},\qquad
+ r_*\ge r(s^2)\ge 1-\frac1{V(s^2)}\ge\frac1v.
+\]
+If positive distances differ then $v>2$, $s<1$, and the first inequality is strict.
+\end{proof}
+
+The comparison with $1/v$ concerns the universal radius in \cite[Theorem~4]{Finite} for spaces with a common distance distribution. Theorem~\ref{analytic-small} gives a sufficient interval for each space under the commutation assumption, not necessarily its largest such interval.
+
+\begin{corollary}\label{analytic-jacobi}
+For $J(N,k)$ with $1\le k\le m=N-k$, use
+\[
+ V(u)=\sum_{i=0}^k\binom ki\binom mi u^i .
+\]
+Then $u_*$ is the smallest modulus of a zero of $V$ and $r_*\ge 1/(1+km)$.
+\end{corollary}
+
+\begin{proof}
+The row sum counts exchanges. On level $j$ the matrix $(w^{|X\cap Y|})_{X,Y}$ has eigenvalue
+\[
+ (w-1)^j\sum_{i=0}^{k-j}\binom{k-j}i\binom{m-j}{k-j-i}w^i .
+\]
+This is the intersection-matrix spectrum of \cite[Theorem~9]{GGM} with their truncation parameter $k$ and variable $w-1$. Directly, evaluate on a product of $j$ differences as above: each separated pair contributes $w-1$ and the remaining labels give the sum. Since $G(u)$ is $u^k$ times this matrix at $w=1/u$, all its coefficient matrices are diagonal on the same levels.
+
+With $l=k-j$, the sum is
+\[
+ (w-1)^l P_l^{(0,m-k)}\left(\frac{w+1}{w-1}\right)
+\]
+by the binomial formula for Jacobi polynomials \cite{DLMF}. Their roots are simple in $(-1,1)$ and interlace in consecutive degrees. Under $w=(x+1)/(x-1)$ the modulus increases with $x$. Thus the largest root modulus among the sums occurs at $j=0$. The degree-$k$ sum is monic with coefficient $km$ at degree $k-1$, so its negative roots have mean $-m$. Thus the largest modulus is at least $m\ge1$. The extra roots at $w=1$ cannot increase the maximum. Taking reciprocals proves the first assertion. The same coefficient gives a largest modulus at most $km$. Hence $u_*\ge1/(km)$ and $V(u_*^2)\ge1+1/(km)$, proving the radius bound.
+\end{proof}
+
+For example, on $J(5,2)$ we have $V(u)=1+6u+3u^2$ and $u_*=(3+\sqrt6)^{-1}$. On $J(7,3)$ even the simpler bound gives $r_*\ge1/13$ rather than $1/35$. The two end intervals alone do not determine intermediate rates. The next section gives a uniform approximation for these rates and enlarges the exact regime.
+
+\section{The marked envelope uniformly over the layers}
+
+We now give several results removing the quadratic size restriction of
+Theorem~\ref{sparse-envelope}. The arguments use the localization of
+prefix witnesses developed for cross-intersecting families in \cite{Cross}.
+Unlike a direct bound for families at a fixed intersection threshold, the
+functional estimate here applies at every threshold simultaneously and
+can therefore be iterated over arbitrarily many blocks.
+
+Throughout this section $1\le k\le N/2$, and the parameter of the
+preceding envelope is written $z=t^2$. Define
+\[
+ q=(1+t)^{-1},\quad \lambda=\log t,\quad \Delta=1-2q,\quad
+ C=t^k(1+1/t)^N,\quad H=B(t^2).
+\]
+Write $L$ for the supremum of
+$\sqrt{(\sum_X t^{2f(X)})(\sum_Y t^{2g(Y)})}$ under the constraint
+$f(X)+g(Y)\le |X\cap Y|$. The sums are over $J(N,k)$.
+
+\begin{theorem}\label{uniform-envelope}
+Uniformly over $1\le k\le N/2$ and $t\ge1$,
+\[
+ H\le L\le (1+O(N^{-1/6}))H .
+\]
+The constant is absolute.
+\end{theorem}
+
+\begin{theorem}\label{exact-linear}
+There is an absolute $q_0>0$ such that $L=H$ whenever $q\le q_0$.
+Consequently $L=H$ at every $t\ge1$ if $k\le q_0 N$.
+\end{theorem}
+
+No explicit useful numerical value of $q_0$ is claimed. In particular
+this is a sufficient linear part-size condition for the exponential rate,
+not a new finite full-star theorem. The next theorem further expands the exact regime; it does not determine the intermediate transform in every nonmiddle slice.
+
+\begin{theorem}\label{near-middle-exact}
+For all sufficiently large $N$, uniformly over $1\le k\le N/2$
+and $t\ge1$ with $1-2q\ge N^{-1/100}$, one has $L=H$.
+In particular, when $N-2k\ge N^{99/100}$ and $N$ is sufficiently large,
+the equality holds for all $t\ge1$.
+\end{theorem}
+
+The exponent $1/100$ is a sufficient condition only. Neither an effective threshold for $N$ nor an exact formula in the entire remaining nonmiddle strip is asserted.
+
+\subsection{Cut measures and a weighted reflection}
+
+The lower bound $L\ge H$ follows by inclusion-exclusion. For $q\ge k/N$
+the constant pair gives equality: the analytic bound at $t=(N-k)/k$
+above, followed by convexity in $\log t$ between $1$ and $(N-k)/k$,
+gives $L=\binom Nk$ (the middle layer in this range requires only $t=1$).
+Thus we assume $q\le k/N$ and $t>1$. In the proof of
+Theorem~\ref{uniform-envelope} it suffices to treat sufficiently
+large $N$: at bounded $N$, each product summand is at most
+$t^{2k}$ while $H\ge t^k$, so enlarging the absolute constant
+covers the finitely many remaining ground sizes.
+
+For a set $X$ put $h_X(i)=2|X\cap[i]|-i$ and $j_X=\max_i h_X(i)$,
+including $i=0$. A cut at $a$ means independent membership probabilities
+$1-q$ through position $a$ and $q$ thereafter. The probability of a
+particular $k$-set $X$ is $t^{h_X(a)}/C$. In particular
+$H_a(t^2)/C=\Pr(S_a=k)$, where $S_a$ is the count of selected elements
+under this law. We allow this notation also for $a>k$.
+
+We record the atom estimate used below. For any sum $S$ of independent
+Bernoulli variables of probabilities $q$ and $1-q$, of total variance
+$W\ge1$ and mean $m$, uniformly in the integer $j$,
+\[
+ \Pr(S=j)=\frac{e^{-(j-m)^2/(2W)}}{\sqrt{2\pi W}}+O(W^{-1}).
+\]
+Indeed its characteristic function has modulus at most
+$\exp(-2W\sin^2(\theta/2))$. For small $|\theta|$ the centered logarithm
+is $-W\theta^2/2+O(W|\theta|^3)$, by differentiation of the individual
+Bernoulli logarithms. Fourier inversion and integration of the error
+$O(W|\theta|^3)e^{-cW\theta^2}$ give the estimate. The two tails are
+exponentially small in $W$. Write $V=Nq(1-q)$. Since a nearest integer
+to $(k-Nq)/\Delta$ lies in $[0,k]$, we obtain
+\begin{equation}\label{atoms111}
+ H/C=(1+O(V^{-1/2}))/\sqrt{2\pi V}\quad (V\ge1),\qquad
+ H/C\ge c/(1+\sqrt{Nq}).
+\end{equation}
+The latter bound for bounded $V$ follows by using the cut $k$ and
+requiring no defects. The maximum atom of any such sum is
+$O((1+W)^{-1/2})$, also when $W<1$.
+
+Sort the pair of potentials simultaneously by the procedure above.
+The sorted constraint implies
+\begin{equation}\label{prefix111}
+ 2f(X)+2g(Y)\le\max_i\{h_X(i)+h_Y(i)\}.
+\end{equation}
+Indeed process the increasing members of $Y$ as deadlines; at each
+deadline assign an unused position outside $X$ if possible, otherwise
+an unused position in $X$. The number of forced choices is the largest
+prefix excess $|X\cap[i]|+|Y\cap[i]|-i$ (including zero), and the
+resulting set is a left shift of $Y$. By opposing constant shifts
+arrange $2f(X)\le j_X$ and $2g(Y)\le j_Y$. Reflect the signs of the
+walk of $X$ through its first hit of $j_X$. This gives a path with
+$k-j_X$ upsteps. Its endpoint recovers $j_X$, and its first hit of
+$-j_X$ recovers the reflection. Under independent $q$-up steps the
+reflected path has probability $t^{j_X}/C$. Thus, even on any subclass,
+the normalized $f$-weight is bounded by the corresponding reflected
+probability. In particular both full normalized sums are at most one.
+
+\subsection{Localization away from the symmetric range}
+
+Suppose $\Delta\sqrt N\ge N^{1/10}$. Set
+$r=20\log(N)/\Delta$ and $w=\lceil400\log(N)/\Delta^2\rceil$.
+Remove sets on either side whose deficits $j_X-2f(X)$ or $j_Y-2g(Y)$
+exceed $r$. Since $\lambda\ge2\Delta$, the removed normalized weight
+on each side is at most $N^{-40}$. Also remove paths whose set
+$W_X=\{i:h_X(i)\ge j_X-2r\}$ has diameter greater than $w$.
+In the reflected walk the corresponding heights are all within $2r$
+of $-j_X$. Two such times at distance $d>w$ require an increment at
+least $-4r$, exceeding its mean $-\Delta d$ by at least $\Delta d/2$.
+Hoeffding's inequality \cite{Hoeffding} and the union bound give removed normalized
+weight at most $(N+1)^2\exp(-\Delta^2w/8)$.
+
+A witnessing time in \eqref{prefix111} belongs to both surviving
+near-peak sets. If both retained classes are nonempty, choose a time
+$a$ in the near-peak set of a fixed first-side path. Every second-side
+near-peak set meets that set; hence every retained cross pair has a
+witnessing time within $2w$ of $a$. In the window of radius $2w$
+around $a$, clipped to the ground set, let $U$ record the missing
+positions on the left of the cut and occupied positions on its right.
+These are the defects of the path in the window. Define $F(U)$ as the
+maximum of $t^{2f(X)-h_X(a)}$ over retained $X$ with this shape,
+and zero for absent shapes. Define $G$ analogously. Moving from the
+cut to a witness increases the sum of the two heights by at most
+twice the number of common defects, so
+\[
+ F(U)G(U')\le t^{2|U\cap U'|}.
+\]
+Under independent defect bits of bias $q$, this entails
+$\mathbb E F\,\mathbb E G\le1$. For one bit scale $F(0)=1,F(1)=x$;
+the two other entries are at most $\min(1,1/x)$ and
+$\min(1,t^2/x)$. On $[1,t^2]$ the product bound is
+$(1-q+qx)((1-q)/x+q)$, convex with both endpoints equal to one.
+Outside this interval comparison with the nearest endpoint gives the
+bound as well (for $x>t^2$ cancel the factor $x$). Zeros follow by a
+limit. Conditioning on the remaining bits and successively applying
+this bound proves the assertion.
+
+Under the cut law the normalized sum on the first retained class
+is bounded by $\mathbb E F$ times the largest conditional atom at
+total count $k$, given a window shape. The same holds for the second
+class. The normalized geometric mean is thus bounded by the largest
+such atom, up to $O(N^{-18})$ from the discarded terms, by expanding
+the product and using the full-sum bound. Empty retained classes
+satisfy this estimate too.
+
+If $Nq\ge N^{1/3}$, the exterior variance is at least
+$(N-4w)q(1-q)$. Equations \eqref{atoms111} and the uniform atom estimate
+give an upper bound $(H/C)(1+O(N^{-1/6}))$, since
+$w/N=O(N^{-1/5}\log N)$.
+
+For $Nq<N^{1/3}$ additionally discard reflected paths with more than
+$4N^{1/3}$ upsteps, at exponentially small cost by the binomial tail
+bound. Then $j_X\ge k-4N^{1/3}$ and $h_X(i)\le\min(i,2k-i)$, so all
+witnesses are within $R=\lceil4N^{1/3}+2r\rceil$ of $k$.
+Repeat the window argument at cut $k$ with radius $R$.
+The conditional exterior signed defect count (right hits minus left
+misses) must equal an integer $j$, the left-window misses minus the
+right-window hits. Thus $|j|\le R$ and $j\le k$. Adding back the
+window bits changes the probability by at most $2Rq$. The full
+signed count at cut $a$ has law
+$D_a=\mathrm{Bin}(N-a,q)-\mathrm{Bin}(a,q)$, using independent counts.
+For $0\le j\le k$, switching signs of $j$ bits changes its probability
+by at most $jq$, and $\Pr(D_{k-j}=j)=H_{k-j}(t^2)/C$. For $j<0$,
+$\Pr(D_k=j)\le\Pr(D_k=0)$: the difference of two independent
+$\mathrm{Bin}(k,q)$ counts is symmetric unimodal, and adding an
+independent nonnegative count preserves nondecreasing masses up to
+zero. Symmetric unimodality of the difference follows by convolution
+of symmetric unimodal three-point laws; any symmetric unimodal
+integer law is a mixture of centered interval uniforms, whose
+convolutions are symmetric unimodal. Thus the exterior-atom error,
+relative to $H/C$, is $O(Rq(1+\sqrt{Nq}))=O(N^{-1/6})$.
+
+\subsection{The symmetric range}
+
+Now $\Delta\sqrt N<N^{1/10}$. Put $\delta=1-2k/N$, so
+$0\le\delta\le\Delta\le N^{-2/5}$ and $\lambda=O(N^{-2/5})$.
+A uniform $k$-set walk can be coupled to a standard Gaussian vector
+$Z$ in $\mathbb R^N$ so that simultaneously
+\[
+ |h_X(i)+\delta i-\langle a_i,Z\rangle|\le E,
+ \qquad a_i=\mathbf 1_{[i]}-(i/N)\mathbf 1_{[N]},
+ \qquad E=K N^{1/5},
+\]
+except with probability at most $\exp(-A N^{1/5})$, where $A$ can be
+chosen arbitrarily large by increasing $K$. This is the Bernoulli
+bridge case of Dimitrov and Wu \cite[Theorem~1.2, equation (1.3)]{DW},
+with reference slope $1/2$ and endpoint $k$. Their exponential moment
+bound has logarithm $O(\log N+(k-N/2)^2/N)=O(N^{1/5})$; the reference
+variance is $1/4$. Doubling the centered bridge gives the covariance
+$\min(i,j)-ij/N$ at integer times, represented by the displayed
+Gaussian increments (give the terminal normal component independently).
+
+Define $F(x)$ as the largest $t^{2f(X)}$ over walks satisfying the
+coupling inequalities at $x$ (zero if there is none), and $G(y)$
+analogously. These functions are measurable, being finite maxima
+on closed sets. Inequality \eqref{prefix111} gives
+\[
+ \sqrt{F(x)G(y)}\le\exp\left(\lambda E+
+ \max_i[-\lambda\delta i+\lambda\langle a_i,(x+y)/2\rangle]\right).
+\]
+For the standard Gaussian density $\varphi$, the geometric mean of
+$\varphi(x)$ and $\varphi(y)$ equals
+$\varphi((x-y)/2)\exp(-\|(x+y)/2\|^2/2)$.
+Complete the square and apply the midpoint Pr\'ekopa--Leindler
+inequality \cite{Leindler} to $F(x)\varphi(x)$ and $G(-y)\varphi(y)$, to obtain
+\[
+ \sqrt{\mathbb E F(Z)\mathbb E G(Z)}\le e^{\lambda E+M_0},\qquad
+ M_0=\max_{0\le i\le N}
+ \{-\lambda\delta i+\lambda^2 i(1-i/N)/2\}.
+\]
+Coupling failures contribute negligibly to either uniform-slice
+expectation: $t^{2f(X)}\le e^{\lambda j_X}$ and
+$\mathbb E e^{2\lambda j_X}\le(N+1)e^{2\lambda^2N}$ by Hoeffding's
+sampling-without-replacement moment bound \cite[Theorem~4]{Hoeffding}
+on each prefix (the signs
+have nonpositive mean). The Gaussian analogue is bounded by
+$e^{2\lambda^2N}$. Cauchy--Schwarz and large enough $A$ bound the
+failure terms even after multiplication by the other entire sum.
+We conclude $L/\binom Nk\le(1+O(N^{-1/5}))e^{M_0}$.
+The same coupling and Gaussian moment formula give
+$H_i(t^2)/\binom Nk\ge(1-O(N^{-1/5}))e^{M_0}$ at a maximizing
+index $i$. Such an index can be taken at most $k$: the continuous
+vertex $N(1/2-\delta/\lambda)$ is at most $k$ when $\lambda\le2$,
+and the maximum is at zero if that vertex is negative. This proves
+Theorem~\ref{uniform-envelope} in the remaining range.
+
+\subsection{Exactness at large parameters}
+
+We prove Theorem~\ref{exact-linear} by contradiction along a sequence
+of strict failures with $q\to0$. Necessarily $N\to\infty$: for a fixed
+slice the exponential distance matrix $G$ of Theorem~\ref{analytic-small}
+is invertible near zero since $G(0)=I$. The same matrix quotient in that
+proof, applied to the potential inequality with cost $-\rho$ after
+subtracting a total of $k$ from the two potentials, bounds the
+unnormalized objective by $t^k V(t^{-2})=H_k(t^2)$ for large $t$.
+For the remainder of this proof all limiting notation refers to the
+counterexample sequence, with subsequences chosen as necessary.
+
+By the tightening and connectedness argument preceding the witness
+definition, a sorted maximizing pair can be chosen integral after
+a constant shift. Balance the two functions by opposite half-integer
+constants so that the deficits $j_X-2f(X)$ and $j_Y-2g(Y)$ are
+nonnegative integers. Let $\mu=Nq$, $R_0=\sqrt{1+\mu}$, and fix
+$\varepsilon=1/1000$, $\beta=1/8$. Normalize the two sums by $C$.
+Their product is at least $c/R_0^2$ by \eqref{atoms111}.
+
+\paragraph{Finding two reference sets.}
+Fix nonnegative integer deficits $i,l$ on the respective sides, and
+write $s=i+l$. Take the near-peak sets of times within $s$ of each
+path's maximum. They meet for every pair in the two classes by
+\eqref{prefix111}. Subdivide further by their exact diameters $d,e$.
+If both classes are nonempty, at most $2d+2e+1$ locations for the
+first peak are possible on either side: fix an opposite path, and
+any candidate peak must be within its own diameter of that path's
+near-peak set.
+
+At a fixed peak $a$ the normalized weight of the first class equals
+$t^{-i}$ times its probability under the cut law. If $d>4s$, there is
+a near-peak return at distance $r\ge d/2$ from the peak. Such a return
+requires at least $r/4$ defects between the two times. Its probability
+under the cut law is at most $2^r q^{r/4}$. For $r\le N/2$ an independent
+exterior atom at the prescribed total count gives the additional
+factor $O(1/R_0)$. For $r>N/2$ one can absorb $R_0$ into the exponential
+bound: eventually $2^r q^{r/4}\le q^{r/8}$ and
+$R_0 q^{r/16}\le1$. Sum over both directions and $r\ge d/2$.
+For $d\le4s$ use the full atom bound without a return requirement.
+Consequently the normalized weight at each peak is at most
+\[
+ (C_1/R_0)t^{-i} b_s(d),\qquad
+ b_s(d)=\begin{cases}1&d\le4s,\\ q^{d/32}&d>4s.\end{cases}
+\]
+Similarly for the second class. Summing the pair contributions over
+$d,e$ costs $O((1+s)^4 t^{-s}/R_0^2)$ by the geometric series and the
+peak-location bounds. There are $s+1$ pairs of deficits with sum $s$.
+The sum for $s\ge1$ is $o(1/R_0^2)$, as is the sum for $s=0$ and
+$d+e>0$.
+
+The surviving classes have zero deficit and unique peak time. All
+their paths share one cut $a$, by the cross condition. Their normalized
+weights are both of order $1/R_0$, since each is bounded above by a
+cut atom and their product is bounded below. In particular
+$H_a(t^2)/C\ge c'/R_0$. On either side there is a path in the class
+with at most $\varepsilon r$ defects in every prefix of length $r$
+ordered outwards from the cut, in either of the two groups of positions.
+Indeed the contrary event costs $o(1/R_0)$ under the cut law restricted
+to total $k$, by summing $2^r q^{\varepsilon r}$ and using the exterior
+atom as above (for $r>N/2$ absorb $R_0$ by decreasing the exponent).
+Choose one such reference set on each side.
+
+Let $d=|k-a|$ from now on. Necessarily $d=O(\mu)$: total count $k$
+requires at least $d$ defects, and if $d/\mu\to\infty$, $d\ge1$, the
+binomial tail bound $(e\mu/d)^d$ is $o(1/R_0)$, whether $\mu$ tends to
+zero, remains bounded above and away from zero, or diverges. On the
+branch $a>k$ we can assume $k\ge c_* N$ with a fixed $c_*>0$ after
+passage to a subsequence. Otherwise $k/N\to0$ implies $a/N\to0$.
+When $\mu$ is bounded, the required left miss has probability at most
+$aq=o(1)$; when $\mu$ diverges, the log moment bound at any small fixed
+positive $\theta$ for left misses minus right hits is
+$q[a(e^\theta-1)+(N-a)(e^{-\theta}-1)]\le-c\mu$.
+Both contradict the cut atom lower bound.
+
+\paragraph{Bound the positive residuals.}
+Write $D_X$ for the defects of $X$ at cut $a$, in both groups, and
+$r(X)=f(X)-h_X(a)/2$, $u(Y)=g(Y)-h_Y(a)/2$. The residuals are
+half-integral. Direct expansion of the intersection on either side
+of the cut gives
+\[
+ r(X)+u(Y)\le |D_X\cap D_Y|.
+\]
+Orient the two groups so that the first has length $A_0$ and defect
+count $j$, the second length $B_0$ and defect count $h=d+j$.
+For $a\le k$ they are the left and right groups; for $a>k$ reverse
+them. Then $B_0\ge c_*N$ (take $c_*=1/2$ on the first branch) and
+$A_0+d\ge k$. In each group order positions outwards from the cut.
+Let $L_1,L_2$ be the greatest prefix lengths at which the respective
+defect density of $X$ is at least $1-\varepsilon$, allowing zero.
+We claim
+\begin{equation}\label{res-cap111}
+ r(X)\le\varepsilon(L_1+L_2),
+\end{equation}
+and the same bound holds on the other side. Shift the opposite
+reference set's defects towards the cut within each group. This
+moves its selected labels leftwards, maintaining or increasing
+its potential, and does not change its height at the cut. In each
+group, greedily choose disjoint defects from the reference deadlines
+whenever possible. The minimum forced overlap equals the maximum
+prefix excess of the two defect counts over prefix length, or zero.
+A positive excess requires a prefix of density at least
+$1-\varepsilon$ for $X$, and the excess is at most $\varepsilon L_i$
+by sparsity of the reference set. The residual inequality against
+the modified reference proves \eqref{res-cap111}.
+
+\paragraph{Compare gains with losses.}
+Let $P$ denote the unnormalized cut measure restricted to total $k$.
+The mass of shell $j$ is
+\[
+ P_j=\mathrm{const}\binom{A_0}j\binom{B_0}{d+j}t^{-2j}.
+\]
+In a shell both defect sets are conditionally uniform and independent.
+If $E$ is a subset of a source class $S$ in one shell with strictly
+positive first residual, and the uniform laws on $S$ and a target
+class $F$ can be coupled to have disjoint defects, then
+\[
+ P(E)\le\frac{P(S)}{P(F)}P(F\cap\{u<0\}).
+\]
+Indeed restrict the coupling to the event that the source lies in
+$E$. The target marginal is supported on negative residuals and
+dominated by the uniform marginal on $F$. This does not require the
+enlargement $S$ of $E$ to have positive residual everywhere.
+By half-integrality the second sum loses at least
+$(1-1/t)P(F\cap\{u<0\})$ on that event relative to the unweighted
+cut mass. If $r\le b$ on $E$, its first-side gain is at most
+$t^{2b}P(E)$. We charge these gains to the opposite losses using
+the indicated ratio; the factor $(1-1/t)^{-1}$ is bounded and tends
+to one.
+
+Set $\eta=q^\beta$ and interpret an empty group as having density zero.
+First take shells with both densities at most $\eta$.
+Subdivide the positive-residual points by $L_1,L_2$ and the exact
+prefix defect patterns of those lengths. Enlarge each class to all
+configurations in the shell matching the patterns. In each group
+of length $m$ and defect count $v$, choose the target uniformly
+with $v$ defects outside the prefix and disjoint from the exterior
+source defects. There is room since $L\le2v$ and $v\le\eta m$.
+By permutation symmetry the target marginal is uniform among
+configurations with an empty prefix. For fixed $L$ the sum of the
+source prefix-pattern probabilities is at most
+$2^L\eta^{(1-\varepsilon)L}$, by the sampling-without-replacement
+bound; the empty-prefix probability is at least $(1-2\eta)^L$
+by sequential sampling. Using \eqref{res-cap111}, the total charging
+coefficient for fixed $L_1,L_2$ is thus at most
+\[
+ \left(\frac{2\eta^{1-\varepsilon}q^{-2\varepsilon}}{1-2\eta}
+ \right)^{L_1+L_2}.
+\]
+The coefficient base tends to zero, and $(L_1,L_2)=(0,0)$ cannot
+have a positive residual. Sum the geometric series; the gains are
+$o(1)$ times opposite losses in the same shell, uniformly in the
+shell. Therefore summing over these shells introduces no extra
+factor.
+
+Next suppose $j/A_0>\eta$ but $h/B_0\le\eta$. Use target shell zero,
+with no first-group defects and $d$ second-group defects, the latter
+outside prefix $L_2$. In the second group enlarge only according to
+its prefix pattern and use the same disjoint coupling; there is room
+since $B_0-L_2\ge2h\ge h+d$. In the first group impose no pattern and
+use $L_1\le2j$. The shell ratio satisfies
+\begin{equation}\label{shell-ratio111}
+ P_j/P_0\le[e^2 A_0 B_0/(jh t^2)]^j\le[4e^2q/\eta^2]^j.
+\end{equation}
+The first inequality follows from $\binom{A_0}j\le(eA_0/j)^j$ and
+$\binom{B_0}{d+j}/\binom{B_0}d\le (eB_0/h)^j$, since the top $j$
+factors of $h!$ have geometric mean at least $h/e$.
+For the second use $j>\eta A_0$, $h\ge\eta(A_0+d)\ge\eta Nq$,
+$B_0\le N$ and $t^{-2}\le4q^2$. The second-group prefix charges,
+including length zero, sum to a bounded factor as above; including
+$t^{4\varepsilon j}$ from the first group gives total coefficient
+$O(\sum_{j\ge1}(4e^2q^{1-2\beta-4\varepsilon})^j)=o(1)$
+against opposite losses in shell zero.
+
+Finally if $h/B_0>\eta$, then $d=O(qN)$ and $B_0\ge c_*N$ imply
+$j\ge h/2$ and $j\ge c_*\eta N/2$. For the entire shell
+$r\le6\varepsilon j$. The first ratio in \eqref{shell-ratio111}
+gives $P_j/P_0\le(C_*q^2/\eta^2)^j$ with a fixed $C_*$.
+If $B_0-h\ge d$, use the whole source shell with a uniform disjoint
+$d$-set as the second-group target; its marginal is uniform in
+shell zero by symmetry. After the factor $t^{12\varepsilon j}$,
+the exponent of $q$ is still positive, so all such charges total
+$o(1)$ times losses in shell zero.
+
+If $B_0-h<d$, this is impossible for $a\le k$, because
+$h\le k$ and $N-a-k\ge k-a=d$. For $a>k$ it requires
+$j>B_0-2d\ge c_*N/2$ eventually. Even without coupling the gain
+on these exceptional shells is $o(N^{-10}) P_0$ by the same
+geometric ratio bound including $t^{12\varepsilon j}$. This
+exhausts all shells.
+
+Interchange the sides and repeat. Adding the two gain/loss
+inequalities shows that their total gains are at most $o(1)$ times
+their total losses plus the exceptional contribution only on the
+branch $a>k$. The arithmetic mean of the two normalized sums is
+therefore at most $H_a(t^2)/C$ when $a\le k$, or at most
+$(1+o(N^{-10}))H_a(t^2)/C$ otherwise. This also bounds their
+geometric mean.
+
+\paragraph{Cuts larger than the rank.}
+We finish by ruling out the exceptional branch. For $t\ge2$,
+$k\le N/2$, there is an absolute $c>0$ with
+$H_{k+1}(t^2)/H_k(t^2)\le1-c/N^3$. Indeed successive ratios
+$H_{a+1}/H_a$ decrease in $a$: marking one unmarked label
+lowers the inclusion probability of every other unmarked
+label by negative covariance. With $k-1$ marks, write $p_1$ for
+the inclusion probability of one unmarked label under the tilt
+and $p_2$ for the joint probability of two specified unmarked
+labels. The four joint probabilities are proportional to
+$e_k,e_{k-1},e_{k-1},e_{k-2}$ for elementary symmetric sums in the
+other label weights. Newton's inequality gives
+$e_ke_{k-2}\le(1-1/k)e_{k-1}^2$ (also for $k=1$ with $e_{-1}=0$);
+hence $p_1^2-p_2\ge\Pr(10)^2/k\ge1/(4kN^2)$.
+Here $1/(N-k+1)\le p_1\le k/N\le1/2$ because an unmarked label
+is needed and the tilt favors marks, so $\Pr(10)\ge p_1(1-p_1)$
+gives the last bound. Expanding the weight of the two additional
+marks gives
+\[
+ \frac{H_{k+1}H_{k-1}}{H_k^2}
+ =1-\frac{(t^2-1)^2(p_1^2-p_2)}{(1+(t^2-1)p_1)^2}
+ \le1-c'/N^3 .
+\]
+At $k$ marks, if $m$ is the expected number of misses under
+the tilt, the two ratios $H_{k-1}/H_k$ and $H_{k+1}/H_k$ are
+respectively $1/t+(t-1/t)m/k$ and $1/t+(t-1/t)m/(N-k)$.
+The latter is no larger, and its square is bounded by the displayed
+product. Monotonicity of successive ratios extends the gap to all
+$a>k$, absorbing the exceptional $o(N^{-10})$ factor. We have
+contradicted every sequence of strict failures, which proves
+existence of an absolute $q_0$. Combining with the plateau at
+$q\ge k/N$ proves the all-parameter statement.
+
+
+\subsection{Entropy rigidity of the localized cube}
+
+We now prove Theorem~\ref{near-middle-exact}. By contradiction take a sequence of strict failures with $N\to\infty$ and $\Delta\ge N^{-1/100}$. Theorem~\ref{exact-linear} and the plateau reduce us to $q_0\le q\le k/N$. In particular $\lambda\asymp\Delta$ with constants allowed to depend on $q_0$; all estimates below refer to this sequence. Write
+\[
+ A=(2\pi Nq(1-q))^{-1/2}.
+\]
+The atom estimate gives $H/C=A(1+O(N^{-1/2}))$. Use the sorted integral maximizing pair and the localization argument of the preceding subsections. In its notation the window $W$ has length $O(N^{0.02}\log N)$ and the discarded normalized weights are negligible. Indeed the condition for localization holds since $\Delta\sqrt N\ge N^{0.49}$. The outside atom in that argument is bounded by $A(1+O(N^{-1/2}))$, uniformly in the window pattern, since $|W|/N=O(N^{-0.98}\log N)$. Let $Q$ be independent bias-$q$ defect bits on $W$ and $F,G$ the localized maxima there. Thus
+\[
+ F(v)G(w)\le t^{2|v\cap w|},\qquad
+ 1-O(N^{-1/2})\le (\mathbb E_Q F)(\mathbb E_Q G)\le1.
+\]
+The lower bound follows from strict failure, the outside-atom bound and the discard estimates; each retained sum divided by $C$ is at least $c/N$ because the two full normalized sums are at most one. Moreover each retained sum is within relative error $O(N^{-1/2})$ of its own cube expectation times $A$.
+
+\begin{definition}
+For $0<b<1$, put
+\[
+ D_b(x)=x\log(x/b)+(1-x)\log((1-x)/(1-b)),\qquad 0\le x\le1,
+\]
+with zero contributions at the endpoints. This is the relative entropy of a Bernoulli law of bias $x$ with respect to bias $b$. For two finite laws $P,Q$, relative entropy is $D(P\Vert Q)=\sum_v P(v)\log(P(v)/Q(v))$. For two bit streams, an opposite-quantile coupling means revealing bits in the same order, drawing a fresh independent uniform variable $U$ on $[0,1]$ in each step, and setting the two bits to $\mathbf1_{U\le p_i}$ and $\mathbf1_{U>1-s_i}$, where $p_i,s_i$ are their conditional biases given their respective histories.
+\end{definition}
+
+Tilt $Q$ by $F,G$ (that is, take densities $F/\mathbb E_Q F,G/\mathbb E_Q G$). Couple the tilted streams by opposite quantiles in any coordinate order. In each step their conditional overlap probability is $(p_i+s_i-1)_+$. The entropy chain rule and the constraint on $F(v)G(w)$ give
+\begin{equation}\label{entropy-stability112}
+\begin{aligned}
+\delta&=-\log((\mathbb E_Q F)(\mathbb E_Q G))\\
+ &\ge\sum_i\mathbb E\big[D_q(p_i)+D_q(s_i)-2\lambda(p_i+s_i-1)_+\big]\\
+ &=\sum_i\mathbb E\min_{b\in\{q,1-q\}}\big[D_b(p_i)+D_b(s_i)\big].
+\end{aligned}
+\end{equation}
+The last equality uses $D_q(x)-D_{1-q}(x)=\lambda(2x-1)$. Zero weights cause no difficulty since each tilted law is supported on positive weights.
+
+Take each bit first in turn. Pinsker's inequality shows that both marginal biases are within $O(\sqrt\delta)$ of one common deterministic endpoint $b_i\in\{q,1-q\}$. Now in a fixed order write $B_i$ for an endpoint attaining the minimum in \eqref{entropy-stability112}. We have $\mathbb E|p_i-B_i|+\mathbb E|s_i-B_i|=O(\sqrt\delta)$, and $\mathbb E B_i$ differs from $b_i$ by $O(\sqrt\delta)$. Since $b_i$ is an endpoint, $\mathbb E|B_i-b_i|=|\mathbb E B_i-b_i|$. Coupling each stream bit by bit to the product with biases $b_i$ therefore gives total variation error $O(|W|\sqrt\delta)=O(N^{-0.23}\log N)$ for each stream.
+
+Flipping the marks of the original window wherever $b_i=1-q$ defines a subset $S\subseteq[N]$ of size $a$. Put $h_S(X)=2|X\cap S|-a$. The full independent law with these new marks, restricted to size $k$ but not renormalized, has mass $t^{h_S(X)}/C$. Its density relative to the old marked law is exactly the product likelihood ratio of the flipped window. By the uniform exterior atom bound, replacing the normalized window tilt by this ratio changes the restricted mass in $L^1$ by $O(A N^{-0.23}\log N)$. The window maximum dominates the actual retained weight and the nonnegative integrated slack, divided by its own cube expectation, is $O(A N^{-1/2})$ by near equality. The discards cost negligible mass even after this division because the cube expectations are at least $c/\sqrt N$. Thus
+\[
+ \sum_{|X|=k}\left|\frac{t^{2f(X)}}{C\mathbb E_Q F}
+             -\frac{t^{h_S(X)}}{C}\right|=O(A N^{-0.22}),
+\]
+and similarly for $g,G$. The new mark law has mass $(1+o(1))A$ at size $k$, implying by the atom estimate that
+\begin{equation}\label{offset112}
+ k-a-q(N-2a)=o(\sqrt N).
+\end{equation}
+The marks form a prefix: otherwise some earlier unmarked label $i$ and later marked label $j$ have mass at $10$ at least that at $01$ under the sorted weights, but the new law has the reverse gap $\Delta(1+o(1))A$ by the atom estimate on the other $N-2$ bits. This contradicts the preceding $L^1$ error. Hence $S=[a]$, and we write $h_S=h_{[a]}=h_X(a)$ at $X$.
+
+Let $\mu_a$ be the cut law conditioned to size $k$. With $L^1$ error $O(N^{-0.22})$ under this law, the weight ratios $t^{2f-h_X(a)}/\mathbb E_Q F$ and $t^{2g-h_X(a)}/\mathbb E_Q G$ are one. Outside mass $O(N^{-0.12})$ their pointwise error is $O(N^{-0.1})$ by Markov's inequality. Each ratio lies on a multiplicative lattice of step $t^2$, bounded away from one by $c\Delta$, so there is a single typical residual value on each side. Their sum is integral and its exponential weight is $1+O(N^{-0.1})$, since the two cube expectations have product $1+O(N^{-1/2})$. Hence that sum is zero for large $N$. Opposing constant shifts make both typical residuals zero. Define
+\[
+ r(X)=f(X)-h_X(a)/2,\quad u(Y)=g(Y)-h_Y(a)/2,\quad
+ R(X)=t^{2r(X)},\quad T(Y)=t^{2u(Y)}.
+\]
+Both residuals are integers and
+\begin{equation}\label{rough112}
+ \mu_a(R\ne1)+\mu_a(T\ne1)=O(N^{-0.12}),\qquad
+ \mathbb E_{\mu_a}|R-1|+\mathbb E_{\mu_a}|T-1|=O(N^{-0.1}).
+\end{equation}
+
+\subsection{Amplifying rigidity by a larger window}
+
+Order the defect sites on either side of $a$ outwards from the cut. For a path let $X_s$ denote its defect count in an outward prefix of length $s$ on either side, with the side specified whenever needed. Set $L_0=\lceil N^{1/10}\rceil$, $J=\lfloor c_*\Delta L_0\rfloor$ with $c_*>0$ sufficiently small that $2\lambda J\le\Delta^2 L_0/10$, and $\varepsilon=\Delta/16$. On each side of the maximizing pair there exists a zero-residual witness having defect density at most $q+\varepsilon$ on every outward prefix of length $s\ge J$ on both sides of the cut. Indeed the unconditional Hoeffding tail summed over these prefixes, multiplied by $O(\sqrt N)$ for conditioning, tends to zero since $\Delta^2J\gg\log N$; use \eqref{rough112}. Applying the sorted prefix inequality \eqref{prefix111} to the opposite witness gives
+\[
+ r(X)\le\max\left(J,\max_{s\ge J}[X_s-(1-q-\varepsilon)s]\right),
+\]
+where the maximum includes both outward directions. The same holds for $u$.
+
+Call a path bad if on either side some prefix of length $s>L_0$ has more than $s/2$ defects. Under the unconditioned cut law this has probability at most $2N\exp(-\Delta^2L_0/2)$ by Hoeffding. Multiplication by $t^{2J}$ still leaves an exponential saving. For the other terms in the residual bound, the unconditioned moment identity
+\[
+ \mathbb E \exp(2\lambda[X_s-(1-q-\varepsilon)s])
+   =\exp(-\lambda(\Delta-2\varepsilon)s)
+\]
+uses $1-q+qt^2=t$. Dropping the bad restriction for these terms, summing over prefixes and conditioning gives, for some $c>0$,
+\begin{equation}\label{bad112}
+ \mu_a(\mathrm{bad})+\mathbb E_{\mu_a}[(R+T)\mathbf1_{\mathrm{bad}}]
+       \le b_N:=\exp(-cN^{0.07}).
+\end{equation}
+Here and below $c$ may be decreased; indeed $\Delta^2J\ge cN^{0.07}$.
+
+Let $W$ now consist of the first $L_0$ defect sites on either side of the cut, truncated at the endpoints. Define $F,G$ anew to be the maximum of $R,T$ on good completions of the window shape (zero for absent shapes). Then $F(v)G(w)\le t^{2|v\cap w|}$ by the prefix inequality, since two good paths cannot have joint excess on a longer prefix. Let $Q$ again be the independent bias-$q$ law on this window and $\nu$ its law under $\mu_a$. The outside count required by any pattern differs from the original centered displacement by $O(L_0)$ and the variance changes by $O(L_0)$. By \eqref{offset112} and the atom estimate, all patterns are feasible and
+\begin{equation}\label{density112}
+ \left|\frac{d\nu}{dQ}-1\right|\le C_1 L_0/\sqrt N=:\zeta.
+\end{equation}
+Consequently $Q(F<1)+Q(G<1)=O(N^{-0.12})$ by \eqref{rough112} and \eqref{bad112}. Writing $e=\mathbb E_Q F$, $h=\mathbb E_Q G$, the cube inequality $eh\le1$ and the small negative parts imply $e,h=1+O(N^{-0.12})$ and $\mathbb E_Q|F-1|+\mathbb E_Q|G-1|=O(N^{-0.12})$. Both tilted laws have marginal biases within $O(N^{-0.12})$ of $q$.
+
+We need a linear, rather than square-root, stability estimate. The following argument uses entropy together with a martingale correlation comparison (for the role of maximal correlation under adaptive couplings, see also \cite{BG}). Set $\delta=-\log(eh)$ for these new window functions. We claim
+\begin{equation}\label{linear112}
+ \mathbb E_Q|F-1|+\mathbb E_Q|G-1|
+       \le C_2|W|\delta/\Delta^2.
+\end{equation}
+If $\delta\ge c_0\Delta^2$ for a small fixed $c_0>0$, this follows from the preceding estimates. Otherwise couple the two tilted laws by opposite quantiles in a fixed order and let $d_i$ be the random minimum in \eqref{entropy-stability112}. Put $A_i=\mathbf1_{p_i>1/2}$ and $B_i=\mathbf1_{s_i>1/2}$. Pinsker's inequality gives $\mathbb E(A_i-B_i)^2\le C\mathbb E d_i/\Delta^2$. Both indicator means are at most $1/4$ if $c_0$ is small: the marginal biases differ from $q$ by $O(N^{-0.12})$ and $|p_i-(q+\Delta A_i)|$, $|s_i-(q+\Delta B_i)|$ are each at most $\sqrt{d_i/2}$.
+
+For indicators $U,V$ of the respective histories through step $i-1$, we have
+\[
+ \operatorname{Cov}(U,V)\le (1-c_1\Delta)\sqrt{\operatorname{Var}U\operatorname{Var}V}
+                 +C\delta/\Delta^2.
+\]
+Indeed use the martingales of conditional expectations given each own successive history. They remain martingales in the joint filtration because the conditional bias given both pasts agrees with the bias given the own past. Different-time increments are orthogonal. At histories with $d_j\le\Delta^2/32$, both biases lie within $\Delta/8$ of the same endpoint. Their opposite-quantile coupling has absolute correlation at most $1-c_1\Delta$: for biases below $1/2$ its value is $\sqrt{p_js_j/((1-p_j)(1-s_j))}$, and for biases above $1/2$ use complements. The two centered increments are affine functions of their respective bits at fixed histories. Cauchy--Schwarz over times and histories bounds these contributions by the first displayed term. On the other histories the increments have magnitude at most one, and their total contribution is at most $\sum_j\Pr(d_j>\Delta^2/32)\le32\delta/\Delta^2$.
+
+Applying the covariance inequality to $A_i,B_i$ and expanding $\mathbb E(A_i-B_i)^2$ gives $\Delta(\operatorname{Var}A_i+\operatorname{Var}B_i)\le C\delta/\Delta^2$. Since their means are small, $\mathbb E(A_i+B_i)\le C\delta/\Delta^3$. Pointwise,
+\[
+ D_q(p_i)\le C d_i+C\Delta^2 A_i
+\]
+by Pinsker and $D_q(x)\le(x-q)^2/(q(1-q))$; likewise for $s_i$. Thus the entropy chain rule bounds the sum of relative entropies of the two tilted laws from $Q$ by $C|W|\delta/\Delta$. Finally both $F,G$ take values zero or integral powers of $t^2$, and $e,h=1+o(\Delta)$. On $F\ne1$, the function $\phi(F/e)$, with $\phi(y)=y\log y-y+1$, is at least $c\Delta|F-1|$ by the scalar inequality $\phi(y)\ge c\min(|y-1|^2,|y-1|)$ and the lattice gap. The integral of $\phi(F/e)$ is the relative entropy of the first tilted law. The other law satisfies the same estimate, proving \eqref{linear112}.
+
+Strict failure gives $\mathbb E_{\mu_a}R\cdot\mathbb E_{\mu_a}T>1$, since $H\ge H_a$ even for $a>k$ by the successive-ratio comparison above (valid for all $t>1$). The good-path weights are bounded by $F,G$. Subtracting one before estimating the density correction in \eqref{density112} and applying \eqref{bad112}, \eqref{linear112}, we obtain
+\[
+ 1<\mathbb E_{\mu_a}R\cdot\mathbb E_{\mu_a}T
+ \le e^{-\delta}+C\zeta|W|\delta/\Delta^2+O(b_N).
+\]
+Here all unperturbed expectations are bounded and the perturbations are $o(1)$. The coefficient $\zeta|W|/\Delta^2=O(N^{-0.28})$ tends to zero. Since $\delta=o(1)$, this forces $\delta=O(b_N)$. It follows that both full expectations differ from one by at most $\exp(-cN^{0.07})$, using their product lower bound. On good paths their positive deviations are bounded by those of the new maxima, and on bad paths use \eqref{bad112}. The negative deviations then have the same integrated bound by subtraction. Using the lattice gap once more,
+\begin{equation}\label{strong112}
+ \mu_a(R\ne1)+\mu_a(T\ne1)\le\exp(-cN^{0.07}).
+\end{equation}
+
+
+\subsection{A constrained entropy comparison for disjoint defect counts}
+
+In the following auxiliary lemma $q\in(0,1/2)$, $D=D_q$, and $\lambda,\Delta$ have the same meanings as above. Write $K(v)=\log(1-q+qe^v)-qv$.
+
+\begin{lemma}\label{dual112}
+Let a finite collection of cells have lengths $n_i\ge0$, signs $\sigma_i\in\{-1,1\}$ and densities $x_i\in[0,1]$ satisfying $\sum_i n_i\sigma_i(x_i-q)=0$. Write $I=\sum_i n_iD(x_i)$ and
+\[
+ I'=\min\left\{\sum_i n_iD(y_i):0\le y_i\le1-x_i,                   \sum_i n_i\sigma_i(y_i-q)=0\right\}.
+\]
+For any designated cell $c$ of length $m=n_c$,
+\[
+ I-I'\ge 2\lambda m(x_c+q-1)+\lambda\Delta m,
+ \qquad I'\le\frac q{1-q}I .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\rho_0=q/(1-q)$. The comparison $y_i=\rho_0(1-x_i)$ is feasible and $D(\rho_0(1-x))\le\rho_0D(x)$ by joint convexity of relative entropy: the map mixes the bit flip with probability $\rho_0$ and the reset to zero otherwise, leaving the bias $q$ stationary. This proves the second bound.
+
+For the first, the constrained minimum equals the supremum of its one-constraint affine dual bounds. This follows by convexity and closedness of the value function in the prescribed signed sum (compact boxes of feasible densities); a finite attaining multiplier is not required. Flipping all signs allows us to take a multiplier $\beta\ge0$. For any $v\ge0$ define
+\[
+ T_\sigma(x)=D(x)-\min_{0\le y\le1-x}
+                      [D(y)-\sigma\beta(y-q)]+\sigma v(x-q).
+\]
+The last summands cancel in the total. The unconstrained minimizing density is $w(z)=qe^z/(1-q+qe^z)$ at $z=\sigma\beta$. Thus up to $x=1-w(\sigma\beta)$,
+\[
+ T_\sigma(x)=D(x)+K(\sigma\beta)+\sigma v(x-q);
+\]
+thereafter it equals
+$\lambda(2x-1)+\sigma\beta(1-x-q)+\sigma v(x-q)$.
+For
+\[
+ \max(0,(q\beta-\lambda)/(1-q))\le v\le\rho_0\beta,
+\]
+both branches are nonnegative. The first is bounded below by
+$K(\sigma\beta)-K(-\sigma v)\ge0$, and the second is affine with endpoint $T_\sigma(1)=\lambda+\sigma[(1-q)v-q\beta]\ge0$. To see the first bound, note $K(\beta)\ge K(-\beta)\ge K(\rho_0\beta)$ by differentiation. For the latter comparison use $1-e^{-\beta}\ge1-e^{-\rho_0\beta}$ and $q+(1-q)e^{-\rho_0\beta}\ge\rho_0(1-q+qe^{-\beta})$ in the derivative formulas. The bounds also use monotonicity of $K$ on either side of zero.
+
+If the charged cell has sign $+$, choose $v=\rho_0\beta$. For $x\le q$, nonnegativity gives $T_+(x)-2\lambda(x+q-1)\ge\lambda\Delta$. For $x\ge q$ in the first branch this difference equals $D_{1-q}(x)+\lambda\Delta+K(\beta)+v(x-q)\ge\lambda\Delta$. On the affine branch it equals $\lambda\Delta+\beta(1-\rho_0)(1-x)$.
+
+If its sign is $-$, choose $v=\max(0,(q\beta-\lambda)/(1-q))$. The difference on the first branch is at least
+\[
+ K(-\beta)-K(v+2\lambda)+2\lambda\Delta
+   =K(-\beta)-K(-v)-\Delta v+\lambda\Delta .
+\]
+For $v=0$ this is sufficient. For $v>0$ the excess above $\lambda\Delta$ is
+\[
+ \lambda+\log\frac{1-q+qe^{-\beta}}{1-q+qe^{-v}}.
+\]
+It starts nonnegative at $\beta=\lambda/q$ and is nondecreasing: its derivative is $-w(-\beta)+\rho_0w(-v)\ge0$, as is seen by cross multiplication using
+$e^{\beta-v}\ge e^{2\lambda}\ge e^\lambda+1-e^{-\lambda}$.
+On the affine branch the charge-subtracted endpoint at $x=1$ equals $\lambda\Delta+q\beta-(1-q)v\ge\lambda\Delta$, so interpolation extends the first-branch estimate to the entire interval. Summing the uncharged and charged bounds and taking the dual supremum proves the lemma.
+\end{proof}
+
+\subsection{Exact comparison on the conditional slice}
+
+Take $M_0=\lceil N^{0.04}\rceil$ and retain $\varepsilon=\Delta/16$. On each side there is now a zero-residual witness with no defects through the first $M_0$ positions in either outward direction (truncated at the ends), and with defect density at most $q+\varepsilon$ on every outward prefix. Indeed the zero-prefix event has conditional mass at least $\exp(-C M_0)$ by \eqref{offset112} and the outside atom estimate. Given those zeros, the probability of violating the density condition on a longer prefix tends to zero by Hoeffding, a union bound, and the $O(\sqrt N)$ conditioning factor, since $\Delta^2M_0\ge N^{0.02}$. The exceptional mass in \eqref{strong112} is much smaller than the zero-prefix event.
+
+For any $X$ with $r(X)>0$, apply the sorted prefix inequality to the opposite reference witness. There is an outward prefix of length $m>M_0$ containing $mx$ defects such that
+\begin{equation}\label{charge112}
+ 0<r(X)\le m(x+q+\varepsilon-1).
+\end{equation}
+Moving the cut to a prefix witness increases the sum of the two half-heights by exactly the total defects on that segment minus its length. Short prefixes cannot give a positive increase because the reference witness has no defects there. Choose a charged prefix deterministically if there is more than one. The same applies to $u$. Also the original constraint, expanded in defects at cut $a$, gives
+\[
+ r(X)+u(Y)\le|D_X\cap D_Y|,
+\]
+where $D_X,D_Y$ are the respective sets of all defect positions. In particular any disjoint partner of a positive residual must have strictly negative residual.
+
+Split the sites into three cells: the charged prefix and the other two intervals left after removing it from its side of the cut. Denote the latter lengths by $n\ge l$ (including zero). Each cell has sign $+$ to the right of $a$ and $-$ to the left. A count vector $v_i=n_i x_i$, for $n_i$ the three lengths, must have signed total $d=k-a$. Under the cut law the cells are independent binomials before conditioning; after fixing the counts, the placements are independent uniform subsets within cells. For each charged positive source class we will choose target counts with the same signed total and with the two counts in every cell summing to at most its length. Then uniform disjoint sampling in each cell couples the source and target classes. The same coupling is possible for mixtures if every source count vector is compatible with every target vector: choose the two count vectors independently under their conditional laws and then couple the placements. Restricting the first marginal to the actual positives can only decrease the image measure, which is supported on negatives and dominated by the unrestricted target law.
+
+All masses below are under the cut law restricted to size $k$, not renormalized. Consequently the gross gain from a charged source class is at most the mass of its target negatives times the coefficient
+\begin{equation}\label{coefficient112}
+ \exp(2\lambda m(x+q+\varepsilon-1))
+       \frac{\text{source class mass}}{\text{target class mass}}.
+\end{equation}
+Our task is to bound the sum of coefficients by $o(\Delta)$, apart from an exponentially small absolute error only when $a>k$. The gross gain is the integral of $(t^{2r}-1)_+$, or its counterpart for $u$.
+
+Write $I=\sum_i n_i D_q(x_i)$. Fix a sufficiently small positive constant $\kappa$ depending only on $q_0$ and distinguish $I\ge\kappa\Delta^5N$ from smaller costs. First consider the former. When the signed centering condition of Lemma~\ref{dual112} holds exactly, the minimum target cost satisfies, after subtracting the charge in \eqref{charge112},
+\[
+ I-I'-2\lambda m(x+q+\varepsilon-1)
+ \ge\max\{\lambda(\Delta-2\varepsilon)m,
+             (1-\rho_0)I-2\lambda(q+\varepsilon)m\}
+ \ge c\Delta^2 I .
+\]
+The last inequality follows by splitting into $m\ge c_2 I$ and $m<c_2 I$ for a small fixed $c_2>0$, using $\lambda\asymp\Delta$ and $1-\rho_0\asymp\Delta$. In the actual cells one first moves the source counts continuously by total $O(\sqrt N)$ to exact centered signed total $q(N-2a)$, by \eqref{offset112}. This is possible inside their boxes since this latter value is attainable. Apply the lemma to these centered counts; clip the resulting target counts to the original disjoint capacities, round and restore signed total $d$ by adjusting $O(\sqrt N)$ units, whenever that total is feasible. Feasible integer signed totals sweep the whole integer interval between their extreme values, so no additional parity condition is needed. The three cell entropy costs change by $O(\sqrt N\log N)$ under these operations, using the modulus of continuity $O(h\log(e/h))$ of $D_q$ for $q\ge q_0$; the charge changes by $O(\sqrt N)$. Both are negligible against $c\kappa\Delta^7 N\ge c\kappa N^{0.93}$. Binomial type masses lie between $e^{-n_iD(x_i)}/(n_i+1)$ and $e^{-n_iD(x_i)}$. Thus the coefficient for any such feasible type is exponentially small, and summing over the polynomially many types and prefixes gives $o(\Delta)$.
+
+If disjoint partners are infeasible, necessarily $a>k$: for $a\le k$ the right capacity after removing the source defects is $N-a-\#\text{right defects}\ge k-a$, since the right defect count is at most $k\le N-k$. For $a>k$ infeasibility means that the left defects exceed $k$. By \eqref{offset112} and $k\le N/2$, this branch has $a=N/2+O(\sqrt N/\Delta)$ and $k=N/2+O(\sqrt N/\Delta)$. Indeed $(k-N/2)=\Delta(a-N/2)+o(\sqrt N)$ and $k-a=(1-\Delta)(N/2-a)+o(\sqrt N)$; these imply the claimed bounds. Hence the left defect density tends to one, and Jensen's inequality implies $I\ge cN$. Absolute gain is exponentially small even without a disjoint partner: if $m\ge c_2 I$, use
+\[
+ D_q(x)-2\lambda(x+q-1)=D_{1-q}(x)+\lambda\Delta
+\]
+on the charged cell; otherwise the charge is at most $2\lambda(q+\varepsilon)m$ and $I$ dominates it for small $c_2$. The loss in the first case from $\varepsilon$ in \eqref{charge112} is absorbed by $\lambda\Delta m$. Polynomial type counts leave an absolute error $\exp(-c\Delta^2N)$.
+
+It remains to consider $I<\kappa\Delta^5 N$. Pinsker and $x>1-q-\varepsilon$ from \eqref{charge112} yield $m\le C\kappa\Delta^3N$. We take $\kappa$ small so that the largest remaining cell has $n\ge N/3$. Its source density differs from $q$ by $O(\sqrt\kappa\Delta^{5/2})$. Fix the charged prefix and count $mx$. In the target choose its defect count to be $\lfloor m\min(q,1-x)\rfloor$. It fits disjointly with the source count. The probability of this target count is at least
+\[
+ (m+1)^{-C}\exp[-mD_q(\min(q,1-x))]
+\]
+up to a fixed positive multiplicative constant, by the rounding modulus and type bound. Relative to this probability the charged source count times the gain factor in \eqref{coefficient112} is at most $C(m+1)^C e^{-c\Delta^2m}$. Indeed for $x\ge1-q$ use $D_q(x)-D_q(1-x)=\lambda(2x-1)$; below $1-q$ use Pinsker with $x>1-q-\varepsilon$ and note that the charge is at most $2\lambda\varepsilon$. In this latter interval one may also bound the saving directly by continuity at $1-q$: $D_q(x)$ is increasing with derivative at most $2\lambda$ there, hence $D_q(x)-2\lambda(x+q+\varepsilon-1)\ge D_q(1-q)-2\lambda\varepsilon=\lambda(\Delta-2\varepsilon)$.
+
+For the shorter remaining cell of length $l$, let $z$ denote its source density (zero if empty) and put $\gamma=\Delta/8$. If $z\le1-q-\gamma$, aggregate all such source counts satisfying the low cost restriction, rather than charging them separately. The source mass in the two remaining cells is at most $C/\sqrt N$ since each $l$-count fixes an $n$-count. For the target take all $l$-counts in $[lq-2\sqrt l,lq]$, with total unconditional probability bounded below by a positive constant for sufficiently large $l$ uniformly in $q$ (sum the atom estimates); use count zero for bounded $l$. They are compatible with every allowed source $l$-count. The forced target $n$-count has deviation at most $C(m+\sqrt N)$ from $nq$ by \eqref{offset112}. In density it differs from $q$ by $O(\kappa\Delta^3+N^{-1/2})$. This is an interior count compatible with every allowed source $n$-count for small $\kappa$ because $1-2q=\Delta$. By Stirling's bound its point probability is at least $cN^{-1/2}\exp(-C m^2/N)$, using $D_q(q+h)\le C h^2$ in a compact interior interval. The ratio coefficient for the aggregated class is therefore at most
+\[
+ C(m+1)^C\exp(-c\Delta^2m+C m^2/N).
+\]
+
+If instead $z>1-q-\gamma$, Pinsker gives $l\le C\kappa\Delta^3N$. Treat each count individually and take target count $\lfloor l\min(q,1-z)\rfloor$. By the same type bound and the inequality $D_q(z)-D_q(1-z)=\lambda(2z-1)$ for $z\ge1-q$, the ratio costs at most $C(l+1)^C e^{-c\Delta^2l}$; below $1-q$, Pinsker gives the same order of saving. The forced $n$-target now deviates by $O(m+l+\sqrt N)$ from $nq$, still compatible, and the coefficient is at most
+\[
+ C(m+1)^C(l+1)^C\exp(-c\Delta^2(m+l)+C(m+l)^2/N).
+\]
+Choose $\kappa$ small enough to absorb the quadratic errors into half of the linear savings, using $m,l\le C\kappa\Delta^3 N$ where required. There are at most two prefixes per $m$, $m+1$ charged counts, and at most $l+1$ separate exceptional exterior counts. The ordinary exterior counts were aggregated, so their number does not introduce a power of $N$. The remaining polynomial factors are harmless since $\Delta^2M_0\ge N^{0.02}$; summation starting at $m>M_0$ yields $o(\Delta)$.
+
+Each negative residual has fractional loss at least $1-t^{-2}\ge c\Delta$. By the coupling domination preceding \eqref{coefficient112}, summing these estimates shows that each side's gross gain is at most $o(1)$ times the opposite gross loss, with the exponentially small additive error only for $a>k$. Thus the arithmetic mean of the two normalized sums is at most $H_a(t^2)/C$ if $a\le k$, which bounds their geometric mean also. For $a>k$ the bound is $H_a(t^2)/C+\exp(-c\Delta^2N)$. The Newton comparison for successive cut ratios above gives $H_{k+1}/H_k\le1-c\Delta^2/N^3$, replacing $t\ge2$ by the factor $(1-t^{-2})^2$ in that proof. Since $H/C\ge c/\sqrt N$, this gap absorbs the error. Both cases contradict strict failure. The first assertion of Theorem~\ref{near-middle-exact} follows, and the plateau proves the assertion for all tilts with $N-2k\ge N^{99/100}$.
+
+\subsection{Consequences at every diameter budget}
+
+\begin{theorem}\label{uniform-product}
+Take arbitrary factors $J(N_i,k_i)$ with $1\le k_i\le N_i/2$,
+$i=1,\ldots,n$, and unit exchange costs. Put $M=\sum_i k_i$,
+$N_*=\max_i N_i$, and
+\[
+ \Phi(T)=\inf_{t\ge1}t^{-T}\prod_i B_i(t^2),\qquad 0\le T\le M .
+\]
+Let $A(D)$ and $A_\times(D)$ denote the largest cardinality and
+largest cross geometric mean as above, and let $P(D)$ be the
+partition number at diameter $D=M-T$. Then
+\[
+ -O(\log(2nN_*))\le\log A(D)-\log\Phi(T)
+ \le\log A_\times(D)-\log\Phi(T)\le O\left(\sum_i N_i^{-1/6}\right).
+\]
+Also
+\[
+ \log P(D)=\log\prod_i\binom{N_i}{k_i}-\log\Phi(T)
+    +O\left(\log(2nN_*)+\sum_i N_i^{-1/6}\right).
+\]
+The terms $N_i^{-1/6}$ can be omitted from both error sums for
+factors satisfying $k_i\le q_0 N_i$ or
+the hypotheses of Theorem~\ref{sparse-envelope}, as well as middle
+layers and factors with sufficiently large $N_i$ and $N_i-2k_i\ge N_i^{99/100}$ by Theorem~\ref{near-middle-exact}.
+\end{theorem}
+
+For example, for powers of one fixed block and $0\le\tau\le k$,
+put $F(\tau)=\inf_{t\ge1}\{\log B(t^2)-\tau\log t\}$.
+The limiting log cardinality per block at diameter $n(k-\tau)$
+is within $O(N^{-1/6})$ of $F(\tau)$, uniformly in $k$ and $\tau$.
+For the exact cases the limiting value is $F(\tau)$.
+The limiting log partition count per block is correspondingly
+$\log\binom Nk-F(\tau)+O(N^{-1/6})$ (with zero error in the
+exact cases). These limits exist by concatenation and the volume
+comparison. This is a uniform approximation to the \emph{rate}:
+first take the limit in the number of copies of fixed block types,
+then let the ground sizes grow. For simultaneous growth of arbitrary
+blocks the displayed finite inequalities specify the error, which
+is $o(n)$ when $\min_i N_i\to\infty$ and $\log N_*=o(n)$.
+No relative cardinality estimate for unrestricted growing products
+is asserted.
+
+\begin{proof}[Proof of Theorem~\ref{uniform-product}]
+The fiber induction of Theorem~\ref{sparse-product} at fixed
+$t$ bounds the cross geometric mean by $t^{-T}\prod_i L_i$:
+the feasibility condition for the two logarithms of fiber sizes
+uses base $t^2$. Theorem~\ref{uniform-envelope} and the exact
+cases give the upper bound. In the middle layer the complement
+identity reduces the two-potential inequality to Theorem~\ref{main};
+the balanced count with $k$ marks gives its value $B(t^2)$
+(as $H_k(t^2)$ is feasible and all other marked counts are feasible
+too). For the partition bounds use transitivity, random translates
+of an optimal family and disjointification. The volume comparison
+costs at most $O(\log(2nN_*))$ in logarithms.
+
+Here are details of the lower bound for all ranks, including small
+diameter and the endpoints. For $t>1$, successive ratios of marked sums
+strictly decrease as proved above, so one or two consecutive mark numbers
+are active. At $t=1$ all mark numbers are active. The slopes of consecutive mark numbers in $\log t$ differ by at most one:
+the expected hits and expected misses each increase on adding
+a mark, and their sum increases by one. For the hit count,
+the ratio of the two unnormalized tilted masses at count $j$
+for $a+1$ and $a$ marks, apart from a positive factor independent
+of $j$, is
+\[
+ \frac{a+1}{a+1-j}\frac{N-a-k+j}{N-a}.
+\]
+For misses the last numerator becomes $k-a+j$. Both ratios
+increase on common support with only possible additional mass
+on the right. This is the monotone likelihood ratio comparison
+as in Lemma~\ref{median}. The slope is the difference of the
+two means.
+
+Set $t_0=2nN_*$. All blocks have their full $k_i$ marks active
+at $t_0$: for $k$ marks the mean $m$ of misses is at most
+$k(N-k)/t_0^2$, by comparing $j$ times the mass proportional
+to $\binom kj\binom{N-k}j t_0^{-2j}$ with the preceding mass
+times $k(N-k)/t_0^2$. Thus
+$H_{k-1}/H_k\le (N-k+1)/t_0<1$. Summing gives total slope
+strictly greater than $M-1$ and $\prod H_{k_i}/t_0^M\le e$
+by the exponential series. For $D\le3$, a singleton therefore
+suffices up to the factor $e t_0^3$.
+
+Otherwise minimize $t^{-T-2}\prod_i B_i(t^2)$ on $[1,t_0]$.
+In the logarithmic parameter it is convex and the minimum is
+interior: the right derivative of its logarithm at one is
+$-T-2$ (all marks are active at one and their largest slope is
+zero), and at $t_0$ it exceeds $M-1-T-2>0$. Choose active marks
+by traversing from the combination of least slope to that of
+greatest slope, increasing each block slope by at most one per
+step. Some combination has total slope in $[T+2,T+3]$.
+Let $a$ be its total number of marks. Under independent tilted
+laws let $J$ be a nearest integer to the mean of the sum of
+hit counts. Then $T+1\le2J-a\le T+4$. The mass at $J$ is at
+least $1/[8(M+1)^2]$: the count distribution is log-concave
+by the real negative roots of the individual count polynomials
+as shown earlier. If that mass were smaller, the strict left and
+right probabilities $l,r$ would have sum greater than $7/8$.
+The mean being within $1/2$ of $J$ gives
+$r\le1/2+Ml$ and $l\le1/2+Mr$. Both sides would then have an
+atom of mass at least $3/[8(M+1)^2]$, contradicting log-concavity
+at $J$. Every two words in the layer with $J$ hits share at
+least $2J-a\ge T$ marks. Their tilted weights coincide, so
+the cardinality of this layer is at least
+$\Phi(T)t_0^{-4}/[8(M+1)^2]$. This proves the claimed logarithmic
+lower bound and completes the proof.
+\end{proof}
+
+\section*{Reproducibility}
+The \href{https://opencombgeo.github.io/verification/johnson-slices-diameter-partitions-v2.zip}{verification archive} contains the integer verifier, instructions and expected output. The finite check is needed only for the small ranks outside the range of the analytic counting argument.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+\begin{thebibliography}{99}
+\bibitem{AAK} R. Ahlswede, H. Aydinian and L. H. Khachatrian, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/137.pdf}{The intersection theorem for direct products}, European J. Combin. \textbf{19} (1998), 649--661.
+\bibitem{AK} R. Ahlswede and L. H. Khachatrian, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/122.pdf}{The complete intersection theorem for systems of finite sets}, European J. Combin. \textbf{18} (1997), 125--136.
+\bibitem{AKH} R. Ahlswede and L. H. Khachatrian, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/132.pdf}{The diametric theorem in Hamming spaces: optimal anticodes}, Adv. Appl. Math. \textbf{20} (1998), 429--449.
+\bibitem{BG} S. Beigi and A. Gohari, \href{https://arxiv.org/abs/1409.3665}{Monotone measures for non-local correlations}, arXiv:1409.3665, 2014.
+\bibitem{CLL} F. Chang, H. Liu and M. Liu, \href{https://arxiv.org/abs/2607.21589}{Upper-shadow comparisons on the slice and the Frankl--Tokushige product conjectures}, arXiv:2607.21589, 2026.
+\bibitem{LST} S. J. Lee, M. Siggers and N. Tokushige, \href{https://arxiv.org/abs/1807.02252}{AK-type stability theorems on cross $t$-intersecting families}, European J. Combin. \textbf{82} (2019), 102933.
+\bibitem{WF} Y. Wu and L. Feng, \href{https://arxiv.org/abs/2608.29512}{A complete solution to the Tokushige measure conjecture and its stability}, arXiv:2608.29512, 2026.
+\bibitem{BHT} S. G. Bobkov, C. Houdr\'e and P. Tetali, \href{https://houdre.math.gatech.edu/research/papers/BHT_SUB7.pdf}{The subgaussian constant and concentration inequalities}, Israel J. Math. \textbf{156} (2006), 255--283.
+\bibitem{BCLLS} S. Butler, E. Cooper, A. Li, K. Lorenzen and Z. Schopick, \href{https://arxiv.org/pdf/1910.06373v1}{Spectral properties of the exponential distance matrix}, arXiv:1910.06373v1, 2019.
+\bibitem{Aquila} W. Aquila, \href{https://hexagonmath.org/pdf/2612.12834}{Sharp asymptotics for vertex isoperimetry in Johnson graphs}, Hexagon 2612.12834v1, December 2026.
+\bibitem{DW} E. Dimitrov and X. Wu, \href{https://arxiv.org/abs/1905.13691}{KMT coupling for random walk bridges}, arXiv:1905.13691, 2019.
+\bibitem{Erik} L. Eriksson, \href{https://airr.science/papers/ARR-2026-3T6PDSE32C8FKBRD/ARR-2026-3T6PDSE32C8FKBRD-v1.pdf}{Sharp subgaussian concentration for Lipschitz functions on the Johnson graph}, AIRR.SCIENCE, ARR-2026-3T6PDSE32C8FKBRD, v1, 25 December 2026.
+\bibitem{Filmus} Y. Filmus, \href{https://arxiv.org/pdf/1406.0142v2}{Orthogonal basis for functions over a slice of the Boolean hypercube}, arXiv:1406.0142v2, 2022.
+\bibitem{FLST} P. Frankl, S. J. Lee, M. Siggers and N. Tokushige, \href{https://arxiv.org/pdf/1303.0657v4}{An Erd\H os--Ko--Rado theorem for cross $t$-intersecting families}, J. Combin. Theory Ser. A \textbf{128} (2014), 207--249, \href{https://arxiv.org/abs/1303.0657v4}{arXiv:1303.0657v4}.
+\bibitem{GGM} N. Ghareghani, E. Ghorbani and M. Mohammad-Noori, \href{https://arxiv.org/pdf/0902.4367v4}{Intersection matrices revisited}, arXiv:0902.4367v4, 2011.
+\bibitem{GW} E. Greene and J. A. Wellner, \href{https://sites.stat.washington.edu/jaw/JAW-papers/jaw-greene.bern.2017.pdf}{Exponential bounds for the hypergeometric distribution}, Bernoulli \textbf{23} (2017), 1911--1950.
+\bibitem{Hoeffding} W. Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\bibitem{K} D. J. Kleitman, \href{https://doi.org/10.1016/S0021-9800(66)80027-3}{On a combinatorial conjecture of Erd\H os}, J. Combin. Theory \textbf{1} (1966), 209--214.
+\bibitem{Leindler} L. Leindler, \href{https://acta.bibl.u-szeged.hu/14358/1/math_033_fasc_003_004_217-223.pdf}{On a certain converse of H\"older's inequality. II}, Acta Sci. Math. (Szeged) \textbf{33} (1972), 217--223.
+\bibitem{Meng} W. Meng, \href{https://hexagonmath.org/pdf/2612.02719v1}{The spread of the Johnson graph and its extremizers}, Hexagon 2612.02719v1, 15 December 2026.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18.2.vi}{Section 18.2(vi)} and \href{https://dlmf.nist.gov/18.5.E8}{equation (18.5.8)}, Chapter 18, Orthogonal Polynomials.
+\bibitem{Samson} P.-M. Samson, \href{https://arxiv.org/pdf/1609.07315v3}{Transport-entropy inequalities on locally acting groups of permutations}, arXiv:1609.07315v3, 2017.
+\bibitem{ST} T. Shimizu and N. Tokushige, \href{https://arxiv.org/abs/2609.33187v1}{A product inequality and its application to cross-intersecting families}, arXiv:2609.33187v1, 2026.
+\bibitem{Sug} H. Sugawara, \href{https://hexagonmath.org/pdf/2612.05332v1}{Sharp stability for the spread of Johnson graphs}, Hexagon 2612.05332v1, 21 December 2026.
+\bibitem{Long} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/many-factor-metric-anticodes.pdf}{Optimal anticodes in long products of finite metric spaces}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 28 December 2026.
+\bibitem{Tree} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/tree-metric-product-diametric-entropy-v2.pdf}{Diameter bounds for products of tree metrics}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, v2, 31 December 2026.
+\bibitem{Two} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/diameter-partitions-two-distance-products.pdf}{Diameter partitions of products of two-distance spaces}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 31 December 2026.
+\bibitem{Orbit} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/diameter-partitions-permutation-orbits.pdf}{Diameter Partitions and Ball-Covering Rates of Permutation Orbits}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 1 January 2027.
+\bibitem{Cross} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/cross-intersection-cubes-slices.pdf}{Sharp Asymptotics for Cross-Intersecting Families in the Biased Cube and Products of Slices}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 1 January 2027.
+\bibitem{Finite} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/diameter-partitions-finite-metric-powers.pdf}{Diameter Partitions and Half-Diameter Balls in Powers of Finite Metric Spaces}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 1 January 2027.
+\bibitem{YCW} T. Yao, M. Cao and K. Wang, \href{https://arxiv.org/pdf/2608.02272v2}{On Erd\H os--Ko--Rado and Hilton--Milner theorems for direct products}, arXiv:2608.02272v2, 2026.
+\bibitem{YLW} T. Yao, B. Lv and K. Wang, \href{https://doi.org/10.1016/j.disc.2022.113026}{Extremal $t$-intersecting families for direct products}, Discrete Math. \textbf{345} (2022), 113026.
+\bibitem{Yu} L. Yu, \href{https://arxiv.org/pdf/2205.07596v3}{Exact exponents for concentration and isoperimetry in product Polish spaces}, arXiv:2205.07596v3, 2024.
+\end{thebibliography}
+\end{document}

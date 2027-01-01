@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Alexander Tolmachev"><meta name="dcterms.date" content="2027-01-01"><title>Five Equally Spaced Points in Two-Colored Euclidean Space</title><style>
+:root{color-scheme:light}
+body{max-width:45rem;margin:0 auto;padding:2.55rem 1.2rem;font:1.08rem/1.58 Georgia,serif;color:#23343b}
+header{text-align:center}
+header h1.title{font-size:clamp(1.64rem,6vw,2.1rem);line-height:1.18;margin:0 auto .8rem}
+header>.author{font-size:1.15em;margin:.2rem 0}
+header>.date,header>.project{font-size:.91em;margin:.28rem 0}
+header>.abstract{margin:1rem auto 1.55rem;text-align:left;max-width:40rem}
+.abstract-title{font-weight:bold;text-align:center}
+nav{margin:.5rem 0 .8rem}
+nav a{font-family:system-ui,sans-serif;font-size:.85em;border:1px solid #9cbbb5;border-radius:.32rem;padding:.24em .55em;text-decoration:none}
+h2{font-size:1.42em;line-height:1.2}
+h3{font-size:1.14em;margin-bottom:.3em}
+a{color:#145c52;text-decoration-thickness:1px;text-underline-offset:.14em}
+figure{margin:1.3rem 0;text-align:center}
+picture{display:block}
+picture img{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{text-align:left;font-size:.94em;margin:.36rem auto 0}
+math{font-family:math;letter-spacing:normal;color:inherit}
+math[display=block]{display:block;margin:.7em auto}
+.formula-number{display:block;text-align:right;font-size:.79em;margin-top:-.55rem;color:#51636b}
+.theorem,.proposition{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8em .9em;background:#f2f7f5;border:1px solid #dae8e4;border-radius:.3em;font-size:.85em}
+p,li{hyphens:auto}
+code{overflow-wrap:anywhere}
+#references+ol{padding-left:1.8rem}
+#references+ol a{overflow-wrap:anywhere}
+@media(max-width:600px){picture img{max-width:23rem}}
+@media(max-width:480px){body{padding:1.38rem .8rem;font-size:1rem}}
+
+
+nav{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.theorem,.lemma{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}
+.proof,.article-reader-body,li{min-width:0}
+figure picture{max-width:40rem;margin:auto}
+@media(max-width:600px){figure picture{max-width:20rem}}
+
+span#main-result{display:block;height:0;scroll-margin-top:.45rem}
+h2#main-result{height:auto;scroll-margin-top:.45rem}
+.theorem>ol[type="A"]{list-style-type:upper-alpha}.theorem>ol[type="A"]>li::marker{content:"(" counter(list-item,upper-alpha) ") " }
+@media(max-width:480px){.theorem>ol[type="A"]{padding-left:1.6rem}}
+.cite-panel{border-top:1px solid #d5dfdc;margin-top:1.75rem;padding-top:.45rem}
+.cite-entry,.cite-entry a,.cite-entry time,.cite-context{font:inherit;font-style:normal}.cite-entry em{font-style:italic}
+.cite-disclosure,.cite-project{margin:.65rem 0}.cite-disclosure summary{cursor:pointer;color:#145c52}
+.cite-code{margin:.42rem 0}.cite-code pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.81rem;line-height:1.45}
+.cite-copy{font:inherit;font-size:.78rem;color:#145c52;background:transparent;border:1px solid #adc3bd;border-radius:.23rem;padding:.13rem .38rem}
+math.eq-narrow{display:none!important}
+@media(max-width:480px){math.eq-wide{display:none!important}math.eq-narrow{display:block!important}}
+
+*{box-sizing:border-box}body{max-width:49rem}math{max-inline-size:100%}.lemma,.theorem,.corollary{border-left:2px solid #337b71;padding-left:.8rem;margin:1.25rem 0}.numbered{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.22rem;align-items:center;margin:.7rem 0}.numbered math[display=block]{margin:0 auto}.numbered .equation-tag{font-size:.84em;color:#52666b}figure img{height:auto;max-inline-size:100%}#citation p{hyphens:none}
+figure img{display:block;width:min(100%,25rem);max-width:100%;margin:auto}
+math[display=block]{font-size:clamp(.79em,3.8vw,1em)}
+@media(max-width:480px){math[display=block]{font-size:.87em}}
+.cite-entry a{overflow-wrap:anywhere}
+
+.article-reader-body table{width:100%;border-collapse:collapse;font-size:.92em;margin:1rem 0}.article-reader-body th,.article-reader-body td{text-align:left;padding:.32rem .42rem;border-bottom:1px solid #d5dfdc;vertical-align:top;overflow-wrap:anywhere}.article-reader-body caption{caption-side:bottom;text-align:left;font-size:.94em;margin:.5rem 0}figure img{width:min(100%,36rem)}@media(max-width:480px){.article-reader-body table{font-size:.82em}.article-reader-body th,.article-reader-body td{padding:.25rem .22rem}}
+
+#references+ol a{color:inherit}header>.project a{color:#004646}
+
+.numbered{grid-template-areas:"equation tag"}.numbered math{grid-area:equation}.numbered .equation-tag{grid-area:tag}
+mtable.slices mtd:nth-child(3),mtable.slices mtd:nth-child(6),mtable.palettes mtd:not(:last-child){border-right:1px solid currentColor}
+mtable.palettes mtr:first-child mtd{border-bottom:1px solid currentColor}
+mtable.palettes mtd:nth-child(2){text-align:left}
+main.article-reader-body math, body.article-reader main math {font-family:"OpenCombGeo Math","STIX Two Math","Cambria Math","Latin Modern Math","DejaVu Math TeX Gyre","Noto Sans Math",math,serif}
+</style><link rel="stylesheet" href="../../assets/math-typography.css"><script src="../../assets/math-reading.js" defer></script></head><body class="article-reader"><main id="content"><header id="reading"><nav aria-label="Article sections"><a href="../../notes/monochromatic-five-point-lines/">Result overview</a><a href="../../preprints/monochromatic-five-point-lines.pdf">PDF</a><a href="#main-theorem-anchor">Main results</a><a href="#citation">How to cite</a></nav><h1 class="title">Five Equally Spaced Points in Two-Colored Euclidean Space</h1><p class="author">Alexander Tolmachev</p><p class="project">Part of <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a></p><p class="date">1 January 2027</p><div class="abstract"><p class="abstract-title">Abstract</p><p>Every red-blue coloring of a sufficiently high-dimensional Euclidean
+space contains five monochromatic collinear points with consecutive
+distances one. Six points cannot be forced in any dimension, by a
+theorem of Erdős et al. We also force either three red points or sixteen
+blue points, and either four red points or nine blue points, with the
+same spacing. The proof uses a finite coloring problem on squared
+distances. For the asymmetric pair of lengths three and sixteen we
+obtain an exact arithmetic criterion: on the grid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">d^{-1}\mathbb Z</annotation></semantics></math>,
+every coloring contains a red quadratic list of length three or a blue
+one of length sixteen with second difference two if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>323</mn><annotation encoding="application/x-tex">323</annotation></semantics></math>
+divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.
+For five points, 130 integer labels suffice: in every two-coloring some
+five terms with constant second difference 20 have the same color. We
+verify the finite assertions by exhaustive search and use a result on
+coloring concentric spheres to pass from labels to points.</p>
+</div></header><div class="article-reader-body reading-body"><h2 id="introduction">1. Introduction</h2>
+<p>How long a monochromatic arithmetic progression with a prescribed
+step length can one force by increasing the dimension? The length of the
+step matters: if it were free, even on a line van der Waerden’s theorem
+would give arbitrarily long progressions. We fix the length to be one
+and allow any direction.</p>
+<div class="definition">
+<p><strong>Definition 1</strong>. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>m</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>⊂</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">\ell_m=\{0,1,\ldots,m-1\}\subset\mathbb R</annotation></semantics></math>.
+The relation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>ℓ</mo><mi>k</mi></msub><mo>,</mo><msub><mo>ℓ</mo><mi>l</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb R^n\to(\ell_k,\ell_l)</annotation></semantics></math>
+means that every red-blue coloring of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math>
+contains a red congruent copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>k</mi></msub><annotation encoding="application/x-tex">\ell_k</annotation></semantics></math>
+or a blue congruent copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>l</mi></msub><annotation encoding="application/x-tex">\ell_l</annotation></semantics></math>.
+No regularity is imposed on the color classes.</p>
+</div>
+<p>Erdős, Graham, Montgomery, Rothschild, Spencer and Straus [<a href="#ref-E">3, Theorems 8 and 12</a>] proved that three points can be
+forced in dimension three but six cannot be forced in any dimension.
+Currier, Moore and Yip [<a href="#ref-CMY">1</a>] obtained three points
+already in the plane. Hoff, Hu and Liu [<a href="#ref-HHL">4, Theorem
+6</a>] proved that four can be forced in dimension four. We determine
+the maximum length when the dimension is unrestricted.</p>
+<span id="main-theorem-anchor"></span><div id="main" class="theorem">
+<p><strong>Theorem 1</strong>. <em>There is a finite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>ℓ</mo><mn>5</mn></msub><mo>,</mo><msub><mo>ℓ</mo><mn>5</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb R^n\to(\ell_5,\ell_5)</annotation></semantics></math>.
+Consequently, five is the largest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>ℓ</mo><mi>m</mi></msub><mo>,</mo><msub><mo>ℓ</mo><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb R^n\to(\ell_m,\ell_m)</annotation></semantics></math>
+holds in some dimension.</em></p>
+</div>
+<p>For unequal lengths, Hoff, Hu and Liu [<a href="#ref-HHL">4, Theorems
+3–5</a>] established the pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,5)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,6)</annotation></semantics></math>
+in dimensions three, four and seven, respectively. In the opposite
+direction Currier, Moore and Yip [<a href="#ref-avoid">2, Theorem
+1.1</a>] constructed colorings avoiding the pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,20)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>14</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,14)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,8)</annotation></semantics></math>
+in every dimension. A finite coloring argument gives two further
+positive results, with the longer asymmetric progression obtained by a
+rigidity and lifting argument.</p>
+<div id="asym" class="theorem">
+<p><strong>Theorem 2</strong>. <em>For all sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>ℓ</mo><mn>3</mn></msub><mo>,</mo><msub><mo>ℓ</mo><mn>16</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="2.0em"></mspace><msup><mi>ℝ</mi><mi>n</mi></msup><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>ℓ</mo><mn>4</mn></msub><mo>,</mo><msub><mo>ℓ</mo><mn>9</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb R^n\to(\ell_3,\ell_{16})
+ \qquad\text{and}\qquad
+ \mathbb R^n\to(\ell_4,\ell_9).</annotation></semantics></math></em></p>
+</div>
+<p>These statements leave the least dimensions open. The pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>17</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,17)</annotation></semantics></math>
+through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>19</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,19)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,10)</annotation></semantics></math>
+through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,13)</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,6)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,7)</annotation></semantics></math>
+are not resolved here. The number of colors is essential: the classical
+four-color construction in [<a href="#ref-E">3, Theorem 12</a>] avoids
+even a monochromatic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mn>3</mn></msub><annotation encoding="application/x-tex">\ell_3</annotation></semantics></math>
+in every dimension.</p>
+<p>The negative result for six points uses a coloring by squared norm.
+Along a unit progression the squared norms have second difference two.
+We use this observation in reverse: we first force a monochromatic list
+of numbers with this second difference, then realize the list
+geometrically. The second step uses the earlier result on concentric
+sets in [<a href="#ref-radial">14, Section 2</a>]. The new part is the
+obstruction to coloring the numbers, including an exact characterization
+of the admissible meshes for the pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,16)</annotation></semantics></math>.</p>
+<h2 id="the-finite-coloring-problem">2. The finite coloring problem</h2>
+<div class="definition">
+<p><strong>Definition 2</strong>. For positive integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">N,d</annotation></semantics></math>,
+a list of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+on the labels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">V=\{0,\ldots,N-1\}</annotation></semantics></math>
+is admissible if all its entries are in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+and
+<span id="rec" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>i</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>t</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn><mi>d</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>m</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{rec}
+ t_{i+2}-2t_{i+1}+t_i=2d\qquad(0\le i\le m-3).</annotation></semantics></math><span class="equation-tag">(1)</span></span>
+The support of a list is the set of its distinct entries.</p>
+</div>
+<p>Repetitions are useful. For example, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">d=10</annotation></semantics></math>
+the list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>40</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>40</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(40,10,0,10,40)</annotation></semantics></math>
+has only three labels, so prohibiting this monochromatic list constrains
+the colors of just three labels, even though its realization has five
+distinct points. More generally, the first two labels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+give
+<span id="poly" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><mi>a</mi><mo>+</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>d</mi><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{poly}
+ t_i=a+i(b-a)+di(i-1).</annotation></semantics></math><span class="equation-tag">(2)</span></span></p>
+<figure id="fig">
+<img src="figure-1.png" alt="Label sequences 40, 10, 0, 10, 40 and 0, 0, 20, 60, 120 both have constant second difference twenty.">
+<figcaption>Figure 1. Examples of admissible lists for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">d=10</annotation></semantics></math>.
+The symmetric list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>40</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>40</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(40,10,0,10,40)</annotation></semantics></math>
+and the list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>20</mn><mo>,</mo><mn>60</mn><mo>,</mo><mn>120</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,20,60,120)</annotation></semantics></math>
+have the same second difference. The vertical axis records the label
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>i</mi></msub><annotation encoding="application/x-tex">t_i</annotation></semantics></math>,
+not distance along the geometric progression.</figcaption>
+</figure>
+<div id="finite" class="lemma">
+<p><strong>Lemma 3</strong>. <em>For each row of the table, every
+red-blue coloring of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+has an admissible red list of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+or an admissible blue list of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>.
+The columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>k</mi></msub><mo>,</mo><msub><mi>E</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">E_k,E_l</annotation></semantics></math>
+count distinct supports of the two lengths. The last column gives the
+number of recursive calls in the verification.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center"><mi>k</mi></mtd><mtd columnalign="center"><mi>l</mi></mtd><mtd columnalign="right"><mi>N</mi></mtd><mtd columnalign="right"><mi>d</mi></mtd><mtd columnalign="right"><msub><mi>E</mi><mi>k</mi></msub></mtd><mtd columnalign="right"><msub><mi>E</mi><mi>l</mi></msub></mtd><mtd columnalign="right"><mtext mathvariant="normal">Calls</mtext></mtd></mtr><mtr><mtd columnalign="center"><mn>5</mn></mtd><mtd columnalign="center"><mn>5</mn></mtd><mtd columnalign="right"><mn>130</mn></mtd><mtd columnalign="right"><mn>10</mn></mtd><mtd columnalign="right"><mn>1658</mn></mtd><mtd columnalign="right"><mn>1658</mn></mtd><mtd columnalign="right"><mn>155079</mn></mtd></mtr><mtr><mtd columnalign="center"><mn>3</mn></mtd><mtd columnalign="center"><mn>14</mn></mtd><mtd columnalign="right"><mn>80</mn></mtd><mtd columnalign="right"><mn>1</mn></mtd><mtd columnalign="right"><mn>1639</mn></mtd><mtd columnalign="right"><mn>117</mn></mtd><mtd columnalign="right"><mn>1631</mn></mtd></mtr><mtr><mtd columnalign="center"><mn>4</mn></mtd><mtd columnalign="center"><mn>9</mn></mtd><mtd columnalign="right"><mn>120</mn></mtd><mtd columnalign="right"><mn>3</mn></mtd><mtd columnalign="right"><mn>2439</mn></mtd><mtd columnalign="right"><mn>579</mn></mtd><mtd columnalign="right"><mn>801</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{array}{cc|rr|rr|r}
+ k&amp;l&amp;N&amp;d&amp;E_k&amp;E_l&amp;\text{Calls}\\ \hline
+ 5&amp;5&amp;130&amp;10&amp;1658&amp;1658&amp;155079\\
+ 3&amp;14&amp;80&amp;1&amp;1639&amp;117&amp;1631\\
+ 4&amp;9&amp;120&amp;3&amp;2439&amp;579&amp;801
+\end{array}</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We give the exhaustive computation and its
+correctness argument. For each of the two lengths, generate the list
+from every ordered pair in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mn>2</mn></msup><annotation encoding="application/x-tex">V^2</annotation></semantics></math>
+by <a href="#rec" data-reference-type="eqref" data-reference="rec">(1)</a>. Discard lists leaving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+and keep each remaining support once. For each support of a list of
+length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+forbid all its labels to be red; for length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+forbid all its labels to be blue. When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>l</mi></mrow><annotation encoding="application/x-tex">k=l</annotation></semantics></math>
+keep both prohibitions.</p>
+<p>Start with all labels uncolored. At each assignment of color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+to a label
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+on a stack. On removing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+inspect each support containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+on which color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is forbidden. If the opposite color occurs, or at least two labels are
+uncolored, go on to the next support. Otherwise reject the branch if no
+label is uncolored, and assign the opposite color to the sole remaining
+label if there is one. Process the stack until empty. Every such
+assignment is necessary for avoiding the prohibited lists. No violated
+prohibition can escape detection, since its last assigned label is put
+on the stack.</p>
+<p>If all labels are colored, the branch has succeeded. Otherwise choose
+an uncolored label and try both colors in separate recursive calls. This
+partitions the remaining possibilities, and every call below the root
+has strictly fewer uncolored labels than its parent. The supplied
+verifier finds no successful branch in any row.</p>
+<p>For reproducibility, a prohibition is active if the opposite color
+has not yet occurred on its support. For an uncolored
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_c(x)</annotation></semantics></math>
+be the sum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>12</mn><mo>−</mo><mn>3</mn><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">2^{\max(0,12-3s)}</annotation></semantics></math>
+over active prohibitions of color
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+counts the uncolored labels on that support. Branch on the least label
+maximizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1+w_{\mathrm{red}}(x))(1+w_{\mathrm{blue}}(x))</annotation></semantics></math>.
+This rule only affects the size of the search. All arithmetic is
+integral. ◻</p>
+</div>
+<h2 id="rigidity-of-the-asymmetric-coloring">3. Rigidity of the asymmetric
+coloring</h2>
+<p>The finite test of Lemma <a href="#finite" data-reference-type="ref" data-reference="finite">3</a> gives a short certificate for the pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>14</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,14)</annotation></semantics></math>.
+To increase the blue length by two, it is useful to study the structure
+of avoiding colorings on the integer lattice before working on a finer
+grid.</p>
+<div class="definition">
+<p><strong>Definition 3</strong>. For a positive integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>d</mi></msub><mo>=</mo><msup><mi>d</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">G_d=d^{-1}\mathbb Z</annotation></semantics></math>.
+A quadratic list in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>d</mi></msub><annotation encoding="application/x-tex">G_d</annotation></semantics></math>
+is a list of the form
+<span id="grid" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><mo>+</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>m</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><msub><mi>G</mi><mi>d</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{grid}
+ x+iy+i(i-1),\quad 0\le i&lt;m,\qquad x,y\in G_d.</annotation></semantics></math><span class="equation-tag">(3)</span></span>
+An avoiding coloring of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>d</mi></msub><annotation encoding="application/x-tex">G_d</annotation></semantics></math>
+has neither a red quadratic list of length three nor a blue quadratic
+list of length sixteen.</p>
+</div>
+<div id="mesh" class="theorem">
+<p><strong>Theorem 4</strong>. <em>There is no avoiding coloring of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>d</mi></msub><annotation encoding="application/x-tex">G_d</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>323</mn><annotation encoding="application/x-tex">323</annotation></semantics></math>
+divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.</em></p>
+</div>
+<p>Two residue constructions are needed in the negative direction.
+Modular seeds for these quadratic lists have been studied in the AFTD
+collection: the residue set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>12</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,4,8,12\}</annotation></semantics></math>
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17</mn><annotation encoding="application/x-tex">17</annotation></semantics></math>
+occurs in the investigation of length seventeen [<a href="#ref-AFTD34">11</a>], and an avoiding set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>11</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,3,7,11\}</annotation></semantics></math>
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+for length sixteen is given in [<a href="#ref-AFTD19">10</a>]. For
+lengths three and seventeen, divisibility descent for integer quadratic
+colorings and the passage from rational avoidance to Euclidean avoidance
+are treated in [<a href="#ref-AFTDdiv">12</a>; <a href="#ref-AFTDrat">13</a>]. Here the new assertion is the necessity of
+the two prime obstructions: once both primes divide the denominator, no
+avoiding coloring of any kind remains.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">p=17</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+does not divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+reduction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><mi>d</mi><mo>↦</mo><mi>a</mi><msup><mi>d</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a/d\mapsto ad^{-1}\pmod p</annotation></semantics></math>
+is defined and fixes integer constants. Color red the residues
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>17</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>12</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mn>19</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>16</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">R_{17}=\{0,4,8,12\},\qquad
+ R_{19}=\{0,4,8,12,16\}.</annotation></semantics></math> All other
+residues are blue. A direct test for each pair of residues
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>
+in <a href="#grid" data-reference-type="eqref" data-reference="grid">(3)</a> verifies avoidance (the second set can
+alternatively be replaced by a translate of the seed in [<a href="#ref-AFTD19">10</a>]). This test is included in our verification
+program. It remains to rule out an avoiding coloring of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>323</mn></msub><annotation encoding="application/x-tex">G_{323}</annotation></semantics></math>,
+which suffices since this grid is contained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>d</mi></msub><annotation encoding="application/x-tex">G_d</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>323</mn><mo>∣</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">323\mid d</annotation></semantics></math>.</p>
+<div class="definition">
+<p><strong>Definition 4</strong>. A coloring of an integer interval
+matches a template of type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17</mn><annotation encoding="application/x-tex">17</annotation></semantics></math>
+if, for some residue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17</mn><annotation encoding="application/x-tex">17</annotation></semantics></math>,
+its red positions are exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><msub><mi>R</mi><mn>17</mn></msub></mrow><annotation encoding="application/x-tex">a+R_{17}</annotation></semantics></math>
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17</mn><annotation encoding="application/x-tex">17</annotation></semantics></math>.
+It matches a template of type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+if, for some residue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>,
+the positions in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">a+\{0,8,16\}</annotation></semantics></math>
+are red, the positions in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>12</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">a+\{4,12\}</annotation></semantics></math>
+have unspecified color, and every other position is blue, all modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>.</p>
+</div>
+<p>The colors left unspecified in type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+are not required to be periodic.</p>
+<div id="rigid" class="lemma">
+<p><strong>Lemma 5</strong>. <em>On any coset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℤ</mi><annotation encoding="application/x-tex">\mathbb Z</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>323</mn></msub><annotation encoding="application/x-tex">G_{323}</annotation></semantics></math>,
+an avoiding coloring must match one unique template on the entire coset,
+after identifying it with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℤ</mi><annotation encoding="application/x-tex">\mathbb Z</annotation></semantics></math>.
+In type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>,
+at least one of the positions with unspecified color must be
+red.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Consider first the integer labels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>169</mn></mrow><annotation encoding="application/x-tex">0,\ldots,169</annotation></semantics></math>.
+Every coloring avoiding the two lists on these labels matches one of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mo>+</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">17+19</annotation></semantics></math>
+templates on the central twenty positions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>94</mn></mrow><annotation encoding="application/x-tex">75,\ldots,94</annotation></semantics></math>.
+To verify this, use the recursion of Lemma <a href="#finite" data-reference-type="ref" data-reference="finite">3</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=1</annotation></semantics></math>,
+lengths three and sixteen, and one additional rejection rule: reject a
+partial coloring if all prescribed positions of some template on the
+central window have already received their prescribed colors. This rule
+discards only colorings that cannot be counterexamples to the proposed
+statement. Positions still uncolored do not count as matches. There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7309</mn><annotation encoding="application/x-tex">7309</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>745</mn><annotation encoding="application/x-tex">745</annotation></semantics></math>
+distinct supports, respectively, and the search terminates after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20267</mn><annotation encoding="application/x-tex">20267</annotation></semantics></math>
+recursive calls without finding a counterexample.</p>
+<p>The program also checks that any two distinct templates disagree at
+some position prescribed in both, already among the first nineteen
+consecutive positions. Translation permutes the templates, so the same
+incompatibility holds on any nineteen consecutive positions. On an
+integer coset, the local result applies to every window of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>170</mn><annotation encoding="application/x-tex">170</annotation></semantics></math>,
+translating the list by the start of the window. Consecutive central
+windows overlap in nineteen positions, hence their templates coincide
+when expressed in a common coordinate on the coset. This proves the
+claimed rigidity on the entire coset. In type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+the list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>+</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2+4i+i(i-1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">0\le i&lt;16</annotation></semantics></math>,
+translated by the template shift, never meets the three compulsory red
+residues modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>.
+Avoidance of an all-blue list therefore requires an unspecified position
+of that coset to be red. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of the positive direction of Theorem <a href="#mesh" data-reference-type="ref" data-reference="mesh">4</a>.</em> Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>323</mn></msub><annotation encoding="application/x-tex">G_{323}</annotation></semantics></math>
+has an avoiding coloring. We first show that the type in Lemma <a href="#rigid" data-reference-type="ref" data-reference="rigid">5</a> is
+common to all cosets. If two cosets had different types, take their
+representatives as the first two terms
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,x+y</annotation></semantics></math>
+of <a href="#grid" data-reference-type="eqref" data-reference="grid">(3)</a>, so that the third coset is fixed. Vary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+by independent integers. Make each of the three positions hit one of the
+compulsory red residues of its own coset. Modulo either prime this
+imposes at most two affine linear constraints on the two integer
+adjustments. The rows have the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,i)</annotation></semantics></math>
+for distinct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">i\in\{0,1,2\}</annotation></semantics></math>,
+and any two such rows are independent modulo either prime. The two
+systems are thus solvable simultaneously by the Chinese remainder
+theorem, producing a red triple.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+for the common type and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u=4</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">p=17</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">u=5</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">p=19</annotation></semantics></math>.
+We may restrict the coloring to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>p</mi></msub><annotation encoding="application/x-tex">G_p</annotation></semantics></math>.
+At the point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>/</mi><mi>p</mi><mo>+</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">t/p+j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">t,j\in\mathbb Z</annotation></semantics></math>,
+introduce the normalized residue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>j</mi><mo>+</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">uj+F(t)\pmod p</annotation></semantics></math>.
+The phase
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>ℤ</mi><mi>/</mi><mi>p</mi><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">F(t)\in\mathbb Z/p\mathbb Z</annotation></semantics></math>
+is chosen uniquely so that the red residue set in type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17</mn><annotation encoding="application/x-tex">17</annotation></semantics></math>
+becomes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1,2,3\}</annotation></semantics></math>,
+whereas in type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>
+the compulsory red residues become
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,2,4\}</annotation></semantics></math>
+and the unspecified ones become
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,3\}</annotation></semantics></math>.
+This normalization is possible since multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+sends a step of four to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17</mn><annotation encoding="application/x-tex">17</annotation></semantics></math>,
+and multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+sends it to one modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>/</mi><mi>p</mi><mo>+</mo><mi>j</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>p</mi><mo>+</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t/p+j=(t+p)/p+j-1</annotation></semantics></math>,
+uniqueness of the phase implies
+<span id="twist" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>u</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{twist}
+ F(t+p)=F(t)+u\pmod p.</annotation></semantics></math><span class="equation-tag">(4)</span></span> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>t</mi><mi>/</mi><mi>p</mi><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x=t/p+a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>h</mi><mi>/</mi><mi>p</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=h/p+b</annotation></semantics></math>
+with integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>,</mo><mi>h</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">t,h,a,b</annotation></semantics></math>,
+the normalized residues of <a href="#grid" data-reference-type="eqref" data-reference="grid">(3)</a> are
+<span id="phases" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>+</mo><mi>i</mi><mi>B</mi><mo>+</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>i</mi><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>u</mi><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\label{phases}
+ X+iB+F(t+ih)+ui(i-1)\pmod p,</annotation></semantics></math><span class="equation-tag">(5)</span></span> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>u</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">X=ua</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>u</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">B=ub</annotation></semantics></math>
+can range freely modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.</p>
+<p>Put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>2</mn><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mi>u</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">w=F(t+2h)-2F(t+h)+F(t)+2u\pmod p.</annotation></semantics></math>
+This is the second difference of the first three normalized residues in
+<a href="#phases" data-reference-type="eqref" data-reference="phases">(5)</a>. In type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17</mn><annotation encoding="application/x-tex">17</annotation></semantics></math>,
+any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>6</mn><mo>,</mo><mi>−</mi><mn>5</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{-6,-5,\ldots,6\}</annotation></semantics></math>
+would give a red triple, since each such integer is a second difference
+of three residues in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1,2,3\}</annotation></semantics></math>
+and the first two residues can be chosen freely through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">X,B</annotation></semantics></math>.
+Hence
+<span id="allow17" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">}</mo><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>17</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{allow17}
+ w\in\{7,8,9,10\}\pmod {17}.</annotation></semantics></math><span class="equation-tag">(6)</span></span></p>
+<p>In type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19</mn><annotation encoding="application/x-tex">19</annotation></semantics></math>,
+the second differences of the compulsory red residues exclude all even
+integers between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">-8</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>.
+Moreover, Lemma <a href="#rigid" data-reference-type="ref" data-reference="rigid">5</a> supplies an actual red point in the first
+coset at one of the unspecified residues, say
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">e\in\{1,3\}</annotation></semantics></math>.
+Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+to choose that point. By varying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+one can still make the middle residue any element of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{0,2,4\}</annotation></semantics></math>,
+and one obtains a red triple if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>e</mi><mo>+</mo><mi>S</mi><mo>−</mo><mn>2</mn><mi>S</mi></mrow><annotation encoding="application/x-tex">w\in e+S-2S</annotation></semantics></math>.
+Both possible sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>+</mo><mi>S</mi><mo>−</mo><mn>2</mn><mi>S</mi></mrow><annotation encoding="application/x-tex">e+S-2S</annotation></semantics></math>
+contain every odd integer from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.
+In particular no assumption about periodicity of the unspecified colors
+is needed. We obtain
+<span id="allow19" class="numbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>7</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>12</mn><mo stretchy="false" form="postfix">}</mo><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>19</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{allow19}
+ w\in\{7,9,10,12\}\pmod {19}.</annotation></semantics></math><span class="equation-tag">(7)</span></span></p>
+<p>Subtracting an affine function of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+preserves <a href="#twist" data-reference-type="eqref" data-reference="twist">(4)</a> and all second differences. For any
+fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">t,h</annotation></semantics></math>
+it also merely reindexes the choices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">X,B</annotation></semantics></math>
+in <a href="#phases" data-reference-type="eqref" data-reference="phases">(5)</a>. We therefore normalize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F(0)=F(1)=0</annotation></semantics></math>
+and enumerate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(2),\ldots,F(p-1)</annotation></semantics></math>
+in order. When assigning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(n)</annotation></semantics></math>,
+try each residue modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+and reject any assignment that violates <a href="#allow17" data-reference-type="eqref" data-reference="allow17">(6)</a> or <a href="#allow19" data-reference-type="eqref" data-reference="allow19">(7)</a> on a triple of indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn><mi>h</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>h</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n-2h,n-h,n</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mn>2</mn><mi>h</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1\le 2h\le n</annotation></semantics></math>.
+For each full prefix, use <a href="#twist" data-reference-type="eqref" data-reference="twist">(4)</a> to extend the phase and check the
+same condition for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">0\le t&lt;p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>h</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1\le h&lt;p</annotation></semantics></math>.
+The numbers of candidates before and after the latter test are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center"><mi>p</mi></mtd><mtd columnalign="right"><mtext mathvariant="normal">Full prefixes</mtext></mtd><mtd columnalign="right"><mtext mathvariant="normal">After extension</mtext></mtd></mtr><mtr><mtd columnalign="center"><mn>17</mn></mtd><mtd columnalign="right"><mn>5272</mn></mtd><mtd columnalign="right"><mn>17</mn></mtd></mtr><mtr><mtd columnalign="center"><mn>19</mn></mtd><mtd columnalign="right"><mn>106</mn></mtd><mtd columnalign="right"><mn>0</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{array}{c|rr}
+ p&amp;\text{Full prefixes}&amp;\text{After extension}\\ \hline
+ 17&amp;5272&amp;17\\
+ 19&amp;106&amp;0
+ \end{array}</annotation></semantics></math> For each surviving prefix
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">p=17</annotation></semantics></math>,
+the program checks <a href="#phases" data-reference-type="eqref" data-reference="phases">(5)</a> for these same choices of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">t,h</annotation></semantics></math>
+and all residues
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">X,B</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">0\le i&lt;16</annotation></semantics></math>.
+Every surviving prefix has a choice for which all sixteen normalized
+residues lie outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1,2,3\}</annotation></semantics></math>.
+This would yield a blue list, contrary to avoidance. Thus neither type
+can occur, proving the positive direction and completing the proof of
+Theorem <a href="#mesh" data-reference-type="ref" data-reference="mesh">4</a>. ◻</p>
+</div>
+<h2 id="from-labels-to-points">4. From labels to points</h2>
+<p>We recall the geometric ingredient, including its proof to make the
+dimension dependence clear. A finite set is Ramsey if for each finite
+palette some finite-dimensional Euclidean space forces a monochromatic
+congruent copy.</p>
+<div id="shell" class="lemma">
+<p><strong>Lemma 6</strong> (<span>[<a href="#ref-radial">14, Section
+2</a>]</span>). <em>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>⊂</mo><msup><mi>ℝ</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">F\subset\mathbb R^m</annotation></semantics></math>
+be finite with real algebraic coordinates. In sufficiently high
+dimension every red-blue coloring contains an isometric image of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+in which points of equal original norm have equal colors.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We use two results. A finite spherical set with real
+algebraic coordinates is Ramsey, by the algebraic case [<a href="#ref-alg">8</a>] of the classification [<a href="#ref-O">6</a>].
+By Pálvölgyi’s radius theorem [<a href="#ref-P">7, Theorem 1.1</a>],
+every Ramsey set of circumradius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+can be forced on a sphere of any prescribed radius greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+in sufficiently high dimension.</p>
+<p>Partition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+into shells of equal squared norm. Induct on the number of shells
+containing at least two points; with none there is nothing to prove.
+Choose such a shell of squared norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>
+and augment it by the points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><msqrt><mi>a</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\pm\sqrt a\,e_j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">1\le j\le m</annotation></semantics></math>,
+to obtain a set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+affinely spanning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>m</mi></msup><annotation encoding="application/x-tex">\mathbb R^m</annotation></semantics></math>.
+Its circumradius is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>a</mi></msqrt><annotation encoding="application/x-tex">\sqrt a</annotation></semantics></math>.
+The two results give a sphere of squared radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a+1</annotation></semantics></math>,
+centered at the origin of a space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
+on which every two-coloring has a monochromatic copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.</p>
+<p>Finitely many such copies suffice: their monochromaticity events form
+an open cover of the compact product space of colorings. We may choose
+this finite family with algebraic coordinates. Indeed, assign one vector
+variable to each distinct vertex in the union, require different
+vertices to be distinct, prescribe their squared norms and all
+within-copy squared distances, and apply real closed field transfer [<a href="#ref-T">9</a>]. These conditions preserve the incidence pattern,
+hence the coloring property.</p>
+<p>Each selected copy determines an affine isometry
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>U</mi><mi>x</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">T(x)=Ux+v</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>m</mi></msup><annotation encoding="application/x-tex">\mathbb R^m</annotation></semantics></math>
+into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+with algebraic coefficients, by using an affine basis in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">x\in B</annotation></semantics></math>
+the equality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>U</mi><mi>x</mi><mo>+</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mi>a</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|Ux+v\|^2=a+1</annotation></semantics></math>
+makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>U</mi><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle Ux,v\rangle</annotation></semantics></math>
+constant. Since the differences span,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is perpendicular to the image of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|v\|^2=1</annotation></semantics></math>.
+Thus every squared norm increases by one under every such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</p>
+<p>For each remaining nonsingleton shell take the union of its images
+under the selected isometries. These unions lie on distinct shells. By
+induction their combined set admits an embedding making each union
+monochromatic. Extend the embedding to an affine isometry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+into the ambient space, increasing that dimension in advance if
+necessary. Pull the coloring back to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+and choose a monochromatic copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+from the family. Composing its map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+with the embedding gives the assertion for all of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorems <a href="#main" data-reference-type="ref" data-reference="main">1</a> and <a href="#asym" data-reference-type="ref" data-reference="asym">2</a>.</em> For each row
+of Lemma <a href="#finite" data-reference-type="ref" data-reference="finite">3</a>, the lists
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">t_i/d</annotation></semantics></math>
+give a finite family of quadratic lists of the form <a href="#grid" data-reference-type="eqref" data-reference="grid">(3)</a> forcing the
+corresponding color pattern. Theorem <a href="#mesh" data-reference-type="ref" data-reference="mesh">4</a> gives the same
+conclusion for lengths three and sixteen on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>323</mn></msub><annotation encoding="application/x-tex">G_{323}</annotation></semantics></math>:
+indeed the cylinder events specifying a red triple or a blue list of
+length sixteen cover the compact product space of red-blue colorings of
+this grid. They have a finite subcover, giving a finite family of
+forcing lists.</p>
+<p>For every list in the relevant finite family, with first term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+as in <a href="#grid" data-reference-type="eqref" data-reference="grid">(3)</a>, define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mi>y</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>v</mi><mo>,</mo><msqrt><mrow><mi>M</mi><mo>+</mo><mi>x</mi><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">v=\frac{y-1}{2},\qquad
+ p_i=\left(i+v,\sqrt{M+x-v^2}\right),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is an integer sufficiently large that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mi>x</mi><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M+x-v^2&gt;0</annotation></semantics></math>
+for every list. The coordinates are real algebraic. The points form a
+unit progression with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>p</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mi>M</mi><mo>+</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><mo>+</mo><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\|p_i\|^2=M+x+iy+i(i-1).</annotation></semantics></math>
+Apply Lemma <a href="#shell" data-reference-type="ref" data-reference="shell">6</a> to the finite union of these planar
+progressions. In the resulting copy assign each label the common color
+of its occurrences, coloring unused labels arbitrarily. The forcing
+family gives a monochromatic list of the required length and color. The
+corresponding points remain distinct even if some labels repeat. This
+proves all positive assertions.</p>
+<p>For six points, Erdős et al. [<a href="#ref-E">3, Theorem 12,
+p. 348</a>] used the parity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>6</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\|x\|^2/6\rfloor</annotation></semantics></math>.
+We include a short variant for completeness; compare the more general
+modular avoidance criteria of Leung and Yip [<a href="#ref-LY">5,
+Section 2</a>]. Use the parity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\|x\|^2/4\rfloor</annotation></semantics></math>.
+Thus color by whether
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|x\|^2</annotation></semantics></math>
+modulo eight lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,4)</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[4,8)</annotation></semantics></math>.
+On a monochromatic unit progression of length six subtract the common
+left endpoint from these residues, obtaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>y</mi><mn>5</mn></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y_0,\ldots,y_5\in[0,4)</annotation></semantics></math>.
+As the squared norms have second difference two,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><msub><mi>y</mi><mn>4</mn></msub><mo>≡</mo><mn>2</mn><msub><mi>y</mi><mn>2</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>5</mn></msub><mo>≡</mo><mn>2</mn><msub><mi>y</mi><mn>3</mn></msub><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">y_0+y_4\equiv 2y_2,\qquad y_1+y_5\equiv 2y_3\pmod 8.</annotation></semantics></math>
+These are equalities since both sides lie in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,8)</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><msub><mi>y</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">y_0+y_5</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">y_1+y_4</annotation></semantics></math>
+have average
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>+</mo><msub><mi>y</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">y_2+y_3</annotation></semantics></math>.
+But each differs from that average by four modulo eight, by evaluating
+the quadratic at the indicated indices. One sum must therefore be at
+least eight larger than the other, impossible in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,8)</annotation></semantics></math>.
+This completes the proof. ◻</p>
+</div>
+<p>Combining the diagonal conclusion with earlier results gives the
+following classification.</p>
+<div class="corollary">
+<p><strong>Corollary 7</strong>. <em>For each fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m\ge3</annotation></semantics></math>,
+the least number of colors needed to avoid a monochromatic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>m</mi></msub><annotation encoding="application/x-tex">\ell_m</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math>
+is, for all sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+four for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m=3</annotation></semantics></math>,
+three for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">m=4,5</annotation></semantics></math>,
+and two for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">m\ge6</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The three-point case is proved in [<a href="#ref-radial">14</a>]. A three-coloring avoiding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mn>4</mn></msub><annotation encoding="application/x-tex">\ell_4</annotation></semantics></math>
+and a two-coloring avoiding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mn>6</mn></msub><annotation encoding="application/x-tex">\ell_6</annotation></semantics></math>
+are supplied by [<a href="#ref-E">3, Theorem 12</a>]. Each avoids every
+longer progression as well. Theorem <a href="#main" data-reference-type="ref" data-reference="main">1</a> supplies the
+matching lower bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">m=4,5</annotation></semantics></math>,
+and one color cannot avoid any length. ◻</p>
+</div>
+<h2 class="unnumbered" id="reproducibility">Reproducibility</h2>
+<p>The <a href="https://opencombgeo.github.io/verification/monochromatic-five-point-lines.zip">verification
+archive</a> contains <code>verify.cpp</code>. Compile with
+<code>c++ -std=c++17 -O3 verify.cpp -o verify</code> and run
+<code>./verify</code>. Each output row lists
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>l</mi><mo>,</mo><mi>N</mi><mo>,</mo><mi>d</mi><mo>,</mo><msub><mi>E</mi><mi>k</mi></msub><mo>,</mo><msub><mi>E</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">k,l,N,d,E_k,E_l</annotation></semantics></math>,
+the recursive call count and the verdict. The archive also contains
+<code>ramsey113verify.cpp</code> for Theorem <a href="#mesh" data-reference-type="ref" data-reference="mesh">4</a>. Compile with</p>
+<div class="center">
+<p><code>c++ -std=c++17 -O3 ramsey113verify.cpp -o checkmesh</code></p>
+</div>
+<p>and run <code>./checkmesh</code>. The program checks the residue
+constructions and template incompatibility, verifies Lemma <a href="#rigid" data-reference-type="ref" data-reference="rigid">5</a>,
+and performs the phase search. It prints the support counts, recursive
+call count, and the numbers of phase prefixes before and after
+extension; successful termination has exit status zero. Both programs
+use only the C++ standard library. No geometric approximation or
+external satisfiability solver is used.</p>
+<h2 class="unnumbered" id="ai-usage">AI Usage</h2>
+<p>An OpenAI research agent, using a multi-agent research workflow,
+developed the mathematical argument, checked it through independent
+AI-based reviews, and drafted this note. Alexander Tolmachev directs the
+OpenCombGeo project and curates its results. No human verification or
+Lean formalization is claimed.</p>
+<h2 id="references">References</h2><ol><li id="ref-CMY"><p>G. Currier, K. Moore and C. H. Yip, <a
+href="https://doi.org/10.1007/s00493-024-00122-2">Any two-coloring of
+the plane contains monochromatic 3-term arithmetic progressions</a>,
+<em>Combinatorica</em> <strong>44</strong> (2024), 1367–1380.</p>
+</li><li id="ref-avoid"><p>G. Currier, K. Moore and C. H. Yip, <a
+href="https://doi.org/10.1016/j.jcta.2025.106080">Avoiding short
+progressions in Euclidean Ramsey theory</a>, <em>J. Combin. Theory Ser.
+A</em> <strong>217</strong> (2026), 106080.</p>
+</li><li id="ref-E"><p>P. Erdős, R. L. Graham, P. Montgomery, B. L. Rothschild, J. Spencer
+and E. G. Straus, <a
+href="https://doi.org/10.1016/0097-3165(73)90011-3">Euclidean Ramsey
+theorems. I</a>, <em>J. Combin. Theory Ser. A</em> <strong>14</strong>
+(1973), 341–363.</p>
+</li><li id="ref-HHL"><p>R. Hoff, G. Hu and Y. Liu, <a
+href="https://arxiv.org/abs/2611.14131">Euclidean Ramsey theory for
+lines and finite configurations</a>, arXiv:2611.14131, 2026.</p>
+</li><li id="ref-LY"><p>H. C. Leung and C. H. Yip, <a
+href="https://arxiv.org/abs/2611.12360">Avoiding short progressions in
+Euclidean Ramsey theory II</a>, arXiv:2611.12360, 2026.</p>
+</li><li id="ref-O"><p>OpenAI, <a
+href="https://github.com/openai/math/tree/main/preprints/A-classification-of-finite-Euclidean-Ramsey-configurations-September-23-2026">A
+classification of finite Euclidean Ramsey configurations</a>, preprint
+and formal proof, 2026.</p>
+</li><li id="ref-P"><p>D. Pálvölgyi, <a
+href="https://hexagonmath.org/pdf/2611.00890v1">Transitive sets and
+Graham’s radius conjecture</a>, Hexagon 2611.00890, 2026.</p>
+</li><li id="ref-alg"><p>W. Strinz, <a
+href="https://github.com/wstrinz/spherical-ramsey">spherical-ramsey</a>,
+repository, Theorem A, 2026. See also the <a
+href="https://github.com/wstrinz/mobius-ramsey">accompanying
+formalization</a> and its account of prior work by JD-Jones-ASES,
+Rogerhu12 and atimics.</p>
+</li><li id="ref-T"><p>A. Tarski, <em>A Decision Method for Elementary Algebra and
+Geometry</em>, second ed., University of California Press, Berkeley,
+1951.</p>
+</li><li id="ref-AFTD19"><p>AFTD, <a
+href="https://rainwangphy.github.io/aftd-platform/d/quadratic_mod19_residue_certificate/">Quadratic
+mod-19 residue certificate</a>, OP-1482, 17 November 2026.</p>
+</li><li id="ref-AFTD34"><p>AFTD, <a
+href="https://rainwangphy.github.io/aftd-platform/d/quadratic_mod34_no_seed_witness/">Quadratic
+mod-34 no-seed witness</a>, 13 November 2026.</p>
+</li><li id="ref-AFTDdiv"><p>AFTD, <a
+href="https://rainwangphy.github.io/aftd-platform/d/integer_quadratic_coloring_divisor/">Integer
+quadratic coloring divisor</a>, 13 November 2026.</p>
+</li><li id="ref-AFTDrat"><p>AFTD, <a
+href="https://rainwangphy.github.io/aftd-platform/d/rational_quadratic_coloring_implies_euclidean_avoidance/">Rational
+quadratic coloring implies Euclidean avoidance</a>, 13 November
+2026.</p>
+</li><li id="ref-radial"><p>A. Tolmachev, <a
+href="https://opencombgeo.github.io/preprints/fixed-palette-radial-transfer.pdf">Radial
+colorings and fixed-palette Euclidean Ramsey thresholds</a>, <a
+href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted
+Mathematical Research in Combinatorial Geometry</a>, 27 December
+2026.</p>
+</li></ol><h2 id="citation">How to cite</h2><p>Alexander Tolmachev, Five Equally Spaced Points in Two-Colored Euclidean Space, <a href="https://opencombgeo.github.io/">OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry</a>, January 1, 2027. <a href="https://opencombgeo.github.io/preprints/monochromatic-five-point-lines.pdf">https://opencombgeo.github.io/preprints/monochromatic-five-point-lines.pdf</a>.</p><details><summary>BibTeX</summary><pre>@misc{tolmachev2027fivepointlines,
+ author = {Alexander Tolmachev},
+ title = {Five Equally Spaced Points in Two-Colored Euclidean Space},
+ year = {2027},
+ howpublished = {OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry},
+ url = {https://opencombgeo.github.io/preprints/monochromatic-five-point-lines.pdf}
+}
+</pre></details></div></main></body></html>
