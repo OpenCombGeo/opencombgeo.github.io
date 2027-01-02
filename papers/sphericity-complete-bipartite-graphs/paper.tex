@@ -1,0 +1,837 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sph}{\operatorname{sph}}
+\newcommand{\cdim}{\operatorname{cd}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The maximum sphericity of a graph and Maehara's conjecture}
+\author{Alexander Tolmachev}
+\date{2 January 2027}
+\hypersetup{pdftitle={The maximum sphericity of a graph and Maehara's conjecture},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For every \(N\ge3\), the balanced complete bipartite graph maximizes Euclidean sphericity among all graphs on \(N\) vertices. The maximum equals \(N-\lfloor(N+1)/4\rfloor-1\) for every such order. For all sufficiently large \(N\) the maximizer is unique up to isomorphism exactly when \(N\) is one or two modulo four. The corresponding dimension on a sphere is the same except at orders five and six, where it is one less. The upper bound comes from assigning pairs of vertices to common coordinate axes and perturbing them in two successive orders. For the lower bound we prove Maehara's conjecture that every complete bipartite graph has sphericity equal to its contact dimension. We extract a spherical code from a signed squared-distance matrix and prove that among \(2d+1\) unit vectors in dimension \(d\) some two have inner product at least \(1/(2d+1)\), using a weighted cut and a compression of two pairs. We also locate the first drop below the orthoplex bound for odd larger parts near the ratio \(2:1\).
+\end{abstract}
+
+\section{Introduction}
+
+How many Euclidean coordinates suffice to represent any graph on \(N\) vertices by intersections of equal balls? We show that one can save about a quarter of the coordinates compared with perturbing a regular simplex, and that in general one cannot save more.
+
+\begin{definition}
+The \emph{sphericity} \(\sph G\) of a finite graph is the least \(d\) for which its vertices can be placed at distinct points of \(\R^d\), with adjacent pairs at distance at most one and nonadjacent pairs at distance greater than one. The \emph{contact dimension} \(\cdim G\) requires distance exactly one for every adjacent pair.
+\end{definition}
+
+Throughout, graphs are finite, simple and undirected. By finiteness one may shrink a representation slightly to make every edge strictly shorter than one while keeping all nonedges longer than one. In particular, sphericity is also the least dimension in which every edge can be made shorter than every nonedge, with no prescribed ordering within either class.
+
+\begin{definition}
+The \emph{pandichotomic Euclidean dimension} of a graph \(H\) is the least dimension in which, for every labeling of its edges as short or long, there is a placement of its vertices at distinct points with each short edge shorter than each long edge.
+\end{definition}
+
+For the complete host \(K_N\), taking the short edges as the edges of a graph \(G\) identifies this dimension with
+\[
+ M(N)=\max_{|V(G)|=N}\sph G .
+\]
+This is a two-class condition, not the realization of an arbitrary strict order of the distances. Angelini et al.~\cite[Corollary~20 of the full version]{angelini} bounded the dimension for this host up to a constant factor, with upper bound \(N-1\) for \(N\ge3\). For individual noncomplete graphs Maehara \cite[Theorem~2]{m84} proved \(\sph G\le N-\omega(G)\), where \(\omega(G)\) is the clique number. This estimate gives little saving for bipartite graphs.
+
+The \href{https://arxiv.org/src/2503.07361v1}{arXiv source archive} of \cite{angelini} contains further notes in \texttt{main.tex} after the end of the typeset document. In the section on the sphericity of \(K_{m,m}\) these notes conjecture that the complete bipartite graph with parts as equal as possible attains \(M(N)\). The section on complete graphs tabulates the values through \(N=8\) and gives a logarithmic saving over the simplex bound via Ramsey's theorem. Our first theorem proves the conjectured extremality and determines the value for every order \(N\ge3\).
+
+\begin{theorem}\label{maximum}
+Let \(N\ge3\), \(a=\lceil N/2\rceil\), \(b=\lfloor N/2\rfloor\). Then
+\[
+ M(N)=\sph K_{a,b}=D(N):=N-\left\lfloor\frac{N+1}{4}\right\rfloor-1
+ =b-1+\lceil a/2\rceil .
+\]
+The maximizer is unique up to isomorphism for \(N\equiv1\pmod4\) with \(N\ge25\) and for \(N\equiv2\pmod4\) with \(N\ge14\). For all sufficiently large \(N\equiv0,3\pmod4\) there is also an unbalanced complete bipartite maximizer.
+\end{theorem}
+
+Two features of complete bipartite graphs explain their role here. First, they are precisely the graphs in which every triple spans an even number of edges, if one allows an empty part. An odd triple gives some freedom when two of its vertices share a coordinate axis. We use a packing of these triples to construct the upper bound. Second, requiring that intersecting balls merely touch does not increase the dimension for complete bipartite graphs. This lets us use spherical codes for the lower bound.
+
+By definition, \(\sph G\le\cdim G\) for any graph \(G\). In a contact representation of \(K_{a,b}\), subtracting the squared distances from two vertices of one part to two of the other shows that every difference within the first part is orthogonal to every difference within the second. Maehara \cite[Section~4]{m85} expressed the contact dimension in terms of dispersed points on a sphere; see also Frankl and Maehara \cite[pp.~90, 92]{fm}.
+
+\begin{definition}
+For positive integers \(m,\ell\), let \(k(m,\ell)\) be the least \(k\ge1\) for which there are \(m\) unit vectors in \(\R^k\) with
+\[
+ \langle u_i,u_j\rangle<\frac{1}{\ell+1}\qquad(i\ne j).
+\]
+Equivalently, on the sphere of radius \(s(\ell)=\sqrt{(\ell+1)/(2\ell)}\) in \(\R^k\) there must be \(m\) points at mutual distances greater than one.
+\end{definition}
+
+The equivalence follows by multiplying the vectors by \(s(\ell)\). In Maehara's notation \cite{m91}, the latter condition reads \(N(k,\ell)\ge m\). In particular, \(k(m,\ell)\le\lceil m/2\rceil\) by using vertices of the orthoplex \(\{\pm e_i\}\).
+
+\begin{theorem}\label{main}
+For all integers \(a\ge b\ge1\),
+\[
+ \sph K_{a,b}=\cdim K_{a,b}=b-1+k(a,b).
+\]
+\end{theorem}
+
+The contact formula is Maehara's \cite[Theorems~6--7 and Corollary~3]{m85}. The new assertion is the reverse inequality for sphericity, conjectured in \cite[p.~58, after Corollary~1]{m91}. Maehara proved equality for \(b\le3\) and for infinitely many \(a\) at each fixed \(b>1\) \cite[Corollary~3 and Theorem~4]{m91}. He also proved \(\sph K_{n,n}>n\) for \(n\ge3\) \cite[Theorem~2]{m91}. The Euclidean setting with equal radii matters here; for variable radii and hyperbolic representations see \cite{balls}.
+
+For comparison, the upper bound \cite[Theorem~1]{m91} has a direct geometric proof. Start with the \(a\) points on the sphere of radius \(s(b)\). If \(b\ge2\), decrease this radius slightly by a homothety, preserving all strict separations. In an orthogonal \((b-1)\)-space place a centered regular simplex with \(b\) vertices and squared radius complementary to the new squared radius, so the two squared radii sum to one. Its edge length exceeds one since the squared radius of a unit-edge simplex is \((b-1)/(2b)=1-s(b)^2\). All cross distances equal one. For \(b=1\) use the origin and the original unit sphere.
+
+The two placements of \(K_{3,2}\) in Figure~\ref{fig:example} illustrate the distinction. In both, the first part is a centered equilateral triangle of circumradius \(r\) in the horizontal plane, and the second consists of the points \(\pm(t,0,h)\). On the left \((r,t,h)=(0.8,0,0.6)\). On the right \((r,t,h)=(0.69,0.11,0.54)\), so all cross distances are at most \(\sqrt{0.8^2+0.54^2}<1\), although the line through the second part is not perpendicular to the triangle. In both cases each within-part distance exceeds one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{figure-1.pdf}
+\caption{Two oblique views of \(K_{3,2}\) in three dimensions. Solid segments are edges; dashed segments join vertices in the same part.}
+\label{fig:example}
+\end{figure}
+
+The difficulty with the lower bound is that the two affine spans need not have orthogonal directions, and neither part need lie on a sphere. We recover orthogonal directions in a different representation. The relevant matrix has nonpositive off-diagonal entries but need only be positive semidefinite on a hyperplane. After eliminating one part, a rank-one correction makes the remaining form positive semidefinite. The signs of its coefficients determine which coordinates to replace.
+
+\section{Extracting a spherical code}
+
+Write \(\one\) for a column of ones of the indicated size. Inequalities between vectors are entrywise. We use \(\succeq0\) for positive semidefiniteness.
+
+\begin{lemma}\label{extract}
+Let \(M\) be a real symmetric matrix with diagonal one, nonpositive off-diagonal entries and the following block form with two nonempty parts
+\[
+ M=\begin{pmatrix}A&-C\\-C^T&D\end{pmatrix},
+ \qquad 0<C_{ij}<1,
+ \qquad L(x,y)=\one^Tx-\one^Ty .
+\]
+Suppose \(M\) is indefinite but its form is nonnegative on \(\ker L\). Write \(r=\dim\ker M\). In some ordering of the two parts, with sizes \(m,\ell\) respectively,
+\[
+ k(m,\ell)\le m-r-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Choosing the part to eliminate.}
+The nonnegative matrix \(I-M\) is irreducible since its cross block is positive. By Perron--Frobenius, \(M\) has an eigenvector \(p>0\) for its least eigenvalue \(\lambda<0\). As \(L(p)\ne0\), interchange the parts if necessary to have \(L(p)>0\), using the displayed block notation in this order. Then
+\begin{equation}\label{energy}
+ z\ge0,\quad L(z)<0 \quad\Longrightarrow\quad z^TMz>0 .
+\end{equation}
+Indeed, for \(h=-L(z)/L(p)>0\) the vector \(z+hp\) is balanced, that is, it belongs to \(\ker L\). Its energy differs from \(z^TMz\) by \(\lambda(2hp^Tz+h^2\|p\|^2)<0\).
+
+Apply \eqref{energy} to \((0,y)\), where \(y\) is a nonnegative eigenvector for the least eigenvalue of \(D\), obtained from \(I-D\) by Perron--Frobenius. Thus \(D\) is positive definite. The spectral radius of \(I-D\) is less than one, so
+\[
+ D^{-1}=\sum_{j\ge0}(I-D)^j\ge I
+ \quad\text{entrywise}.
+\]
+
+\emph{Eliminating the second part.}
+Put
+\[
+ K=A-CD^{-1}C^T,\qquad t=\one-CD^{-1}\one .
+\]
+At \(y=D^{-1}C^Tx+u\) the energy is \(x^TKx+u^TDu\) and the imbalance \(L(x,y)\) is \(t^Tx-\one^Tu\). Consequently \(K\) has nullity \(r\) and one negative eigenvalue, since \(M\) is nonnegative on a hyperplane and indefinite. Taking \(u=(t^Tx)\one/\ell\) gives a balanced vector. As \(\one^TD\one\le\ell\), we have
+\begin{equation}\label{correction}
+ K+\ell^{-1}tt^T\succeq0.
+\end{equation}
+In contrast, taking \(u=0\) gives a linear lift of \(x\) preserving the uncorrected energy \(x^TKx\) and the imbalance \(t^Tx\). This lift sends nonnegative vectors to nonnegative vectors.
+
+\emph{Removing negative coefficients.}
+Whenever the current imbalance has a negative coefficient, put that coordinate first and write the current uncorrected matrix and coefficient vector as
+\[
+ \begin{pmatrix}h&-f^T\\-f&E\end{pmatrix},\qquad
+ \binom{c}{t_0},\quad c<0 .
+\]
+Initially the matrix is \(K\), whose off-diagonal entries are nonpositive. We maintain this sign property, so \(f\ge0\). The lifted first coordinate vector is nonnegative with imbalance \(c\); by \eqref{energy} its energy \(h\) is positive. Substitute \((f^Tx/h,x)\) for the current coordinates. This gives
+\[
+ E-ff^T/h,\qquad t_0+cf/h .
+\]
+The substitution preserves nonnegativity and hence composes with the previous lift. Off-diagonal entries remain nonpositive and the remaining coefficients can only decrease. Restriction preserves \eqref{correction} with the new matrix and coefficients. Completing the square in the removed coordinate shows that the uncorrected form loses one positive direction, while its nullity and the number of negative eigenvalues remain unchanged.
+
+After \(U\) steps let \(V\) be the surviving indices. The final matrix \(S\) and coefficients \(t'\) satisfy
+\begin{equation}\label{final}
+ S=K_{VV}-BB^T,\qquad 0\le t'\le t_V,\qquad
+ S+\ell^{-1}t't'^T\succeq0 .
+\end{equation}
+Here the \(U\) columns of \(B\) are the successive vectors \(f/\sqrt h\) restricted to \(V\), so \(B\) is entrywise nonnegative. At least one index survives because the negative eigenvalue persists.
+
+\emph{Restoring the number of points.}
+For a surviving index \(i\), denote the corresponding row of \(C\) by \(C_i\) and put \(v_i=D^{-1}C_i^T\). Then \(v_i\ge C_i^T>0\) and \(\one^Tv_i=1-t_i\le1\). Since each entry of \(C_i\) is less than one,
+\[
+ K_{ii}=1-C_iv_i>1-\one^Tv_i=t_i\ge (t'_i)^2 .
+\]
+The last step uses \(0\le t'_i\le t_i<1\). With \(F=\operatorname{diag}(K_{ii}^{-1/2}:i\in V)\), define
+\[
+ H=\begin{pmatrix}I_U&-B^TF\\-FB&FK_{VV}F\end{pmatrix},
+ \qquad w=\binom{0_U}{Ft'} .
+\]
+This replaces the eliminated coordinates by an identity block. The matrix \(H\) has diagonal one and nonpositive off-diagonal entries, and \(0\le w_i<1\). Its Schur complement at \(I_U\) is \(FSF\), so \(H\) has nullity \(r\) and one negative eigenvalue. The same calculation with \eqref{final} yields \(H+\ell^{-1}ww^T\succeq0\). When \(U=0\) the identity block is absent.
+
+\emph{Saving the last dimension.}
+Choose the smallest \(\alpha\in[0,1/\ell]\) such that \(G=H+\alpha ww^T\succeq0\). It exists by closedness and is positive. We have \(w\perp\ker H\): otherwise, adding a kernel vector to a vector of negative energy could make the latter orthogonal to \(w\) without changing its energy, contradicting \(G\succeq0\). Thus \(G\) vanishes on \(\ker H\). It is singular also on \((\ker H)^\perp\), since positive definiteness there would allow a smaller \(\alpha\). Hence \(\rank G\le m-r-1\).
+
+Normalize the Gram vectors of \(G\) to unit length. For distinct indices their inner products are at most
+\[
+ \frac{\alpha w_iw_j}{\sqrt{1+\alpha w_i^2}\sqrt{1+\alpha w_j^2}}
+ <\frac{\alpha}{1+\alpha}\le\frac{1}{\ell+1},
+\]
+by monotonicity of \(u/\sqrt{1+\alpha u^2}\) on \([0,1]\). This proves the lemma.
+\end{proof}
+
+\section{The complete bipartite lower bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The upper bound was proved in the introduction. For \(a=b=1\) injectivity gives the matching lower bound. Assume \(a\ge2\). Consider distinct points \(x_i\) in \(\R^d\) with cross distances strictly below one and distances within parts at least one. This convention is equivalent for sphericity: by finiteness we may shrink a representation slightly to make the cross inequalities strict, or expand the present one slightly to make the internal inequalities strict.
+
+Let \(\sigma_i\) equal \(1\) on the first part and \(-1\) on the second. Put
+\[
+ M_{ij}=\sigma_i\sigma_j(1-\|x_i-x_j\|^2),\qquad L(z)=\sigma^Tz .
+\]
+This gives the signs in Lemma~\ref{extract}; the strict upper bound on the entries of \(C\) follows from injectivity. Expanding the squares gives
+\[
+ z^TMz=2\Big\|\sum_i\sigma_i z_i x_i\Big\|^2
+ \qquad (L(z)=0).
+\]
+The restricted form therefore has rank at most \(d\). Extending a basis of the hyperplane by one vector adds a row and a column, so
+\begin{equation}\label{rank}
+ a+b-r=\rank M\le d+2,\qquad r=\dim\ker M .
+\end{equation}
+
+If \(M\succeq0\), then \(r\le1\) by simplicity of the largest eigenvalue of \(I-M\). Restricting a positive semidefinite form to a hyperplane decreases rank by at most one, as seen by restricting a Gram factor. Hence \(d\ge a+b-2\), which suffices since \(k(a,b)\le a-1\) by a regular simplex.
+
+Otherwise \eqref{rank} and Lemma~\ref{extract} give
+\[
+ d\ge m+\ell-r-2\ge\ell-1+k(m,\ell).
+\]
+If \(m=a\) we are done. If \(m=b\), then \(k(a,b)\le k(b,a)+a-b\): keep the \(b\) vectors at the weaker threshold and add \(a-b\) new mutually orthogonal unit vectors perpendicular to their span. This proves the required bound in both orders.
+\end{proof}
+
+The rank calculation also records a cost of prescribing a common sphere. The following statement uses the distances as given, without rescaling.
+
+\begin{corollary}\label{sphere}
+Suppose \(a\ge b\ge1\) and two disjoint sets of \(a,b\) points lie on a common sphere of radius \(R>1/\sqrt2\) in \(\R^d\). If the distances within each set are at least one and all cross distances are strictly less than one, then
+\[
+ d\ge 1+\sph K_{a,b}.
+\]
+\end{corollary}
+\begin{proof}
+For \(a=b=1\), the two distinct points of a sphere in \(\R\) are at distance \(2R>1\). Otherwise center the sphere at the origin and let \(X\) have columns \(\sigma_i x_i\). Then
+\[
+ 2X^TX=M+(2R^2-1)\sigma\sigma^T .
+\]
+Thus \(\rank M\le d+1\), saving one dimension in \eqref{rank}. If \(M\succeq0\), the positive coefficient also gives \(d\ge\rank M\ge a+b-1\). The two cases now follow as above.
+\end{proof}
+
+\section{A finite bound for spherical codes}\label{cutsection}
+
+To use Theorem~\ref{main} at balanced part sizes, we must rule out codes in dimension \(\lceil a/2\rceil-1\). The following estimate does this in three residue classes without an asymptotic argument.
+
+\begin{lemma}\label{cut}
+Let \(r\ge2\) be an integer. Among \(n>rd\) unit vectors in \(\R^d\), some two have inner product at least
+\[
+ \frac{r-1}{n+r-1}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose all off-diagonal entries of the Gram matrix \(G\) are strictly below this threshold. For \(0<\tau<(r-1)/n\) sufficiently close to the right endpoint, the matrix
+\[
+ P=I-(1+\tau)G+\tau\one\one^T
+\]
+has zero diagonal and strictly positive off-diagonal entries. Its largest eigenvalue \(\lambda\) satisfies \(\lambda\le1+n\tau<r\), since \(G\succeq0\). Let \(p>0\) be a corresponding Perron vector.
+
+Give each unordered pair \(i,j\) weight \(P_{ij}p_ip_j\). Among partitions into \(r\) labeled classes, possibly empty, minimize the total weight of pairs in the same class. Moving a single vertex cannot decrease this weight. Thus the weight from each vertex to its own class is at most the weight to any other class, hence at most \(1/r\) of its total incident weight. Dividing by \(p_i\) gives, on each nonempty class \(S\),
+\[
+ P_{SS}p_S\le(\lambda/r)p_S.
+\]
+Conjugating \(P_{SS}\) by the diagonal matrix with diagonal \(p_S\) gives a nonnegative matrix with row sums less than one. Therefore \(I-P_{SS}\) is positive definite, and so is
+\[
+ (1+\tau)G_{SS}=I-P_{SS}+\tau\one\one^T .
+\]
+Each class consists of at most \(d\) vectors, contrary to \(n>rd\).
+\end{proof}
+
+For \(n=2d+1\) the preceding lemma gives \(1/(2d+2)\). The next theorem improves the denominator by one. The point of this small improvement is that it settles the last residue class of the maximum problem. For sufficiently large \(d\), He \cite[Theorem~1.1]{he} determines the optimal inner product exactly. Eriksson \cite[Theorem~2]{eriksson} gives an explicit stronger lower bound of \(3/(2n)\) for \(n=2d+1\ge2^{47}\), by taking excess one and parameter \(1/32\). His proof also studies fourth moments and pair differences. Here we need a bound for every dimension. We use only two pairs and control the diagonal correction needed to apply a second cut.
+
+\begin{theorem}\label{odd}
+Among \(n=2d+1\) unit vectors in \(\R^d\), some two have inner product at least \(1/n\).
+\end{theorem}
+
+\begin{proof}
+Suppose all mutual inner products are strictly smaller than \(1/n\). Let \(G\) be the Gram matrix and put
+\[
+ t=\frac1{2d},\quad J=\one\one^T,\quad
+ P=I-(1+t)G+tJ,\quad M=1+2t.
+\]
+We use \(J\) and \(\one\) in the size indicated by the context. The matrix \(P\) has zero diagonal and off-diagonal entries in \((0,M]\). Its largest eigenvalue \(L\) satisfies \(L\le1+nt=2+t\). If \(L<2\), the cut argument in Lemma~\ref{cut} applies directly with two classes, giving a contradiction. Hence \(2\le L\le2+t\). We will find two disjoint pairs with large entries of \(P\), remove two independent directions by projecting away their differences, and apply the cut argument to the remaining \(2d-3\) vectors in dimension at most \(d-2\).
+
+\emph{Spectral moments.}
+The eigenvalues of \(P\) are \(L\), \(d\) copies of one, and \(-y_1,\ldots,-y_d\) with \(-1\le y_i\le L\). Indeed, \(P\) acts as the identity on \(\ker G\cap\one^\perp\), all but its largest eigenvalue are at most one by restriction to \(\one^\perp\), and its spectral radius is \(L\). The mean of the \(y_i\) is \(x=1+L/d\) by the zero trace. Put
+\[
+ A=d+L^2+dx^2,\quad T=d+L^4+dx^4,\quad
+ E=d+L^3-dx^3,\quad V=\sum_i(y_i-x)^2 .
+\]
+Expanding about the mean and using \(\tr P^3\ge0\), we have
+\begin{align*}
+ \tr P^2&=A+V,\\
+ \sum_i(y_i-x)^2(y_i+2x)&\le E,\\
+ \tr P^4&=T+\sum_i(y_i-x)^2(y_i^2+2xy_i+3x^2).
+\end{align*}
+In particular \(E\ge0\). For \(d=1\) the mean \(x\) exceeds \(L\), which is impossible. For \(2\le d\le5\), \(E\) is nondecreasing in \(L\ge2\) since its derivative is \(3(L^2-x^2)\). At \(L=2+t\) we have
+\[
+ E/L=1-\frac4d-\frac{21}{4d^2}-\frac2{d^3}-\frac1{4d^4}<0 .
+\]
+Hence \(d\ge6\).
+
+\emph{Finding two pairs.}
+Set \(g=\min(d,11)\). Use the following rational constants \(c\); the last two rows will be used later.
+\begin{equation}\label{constants}
+\begin{array}{c|rrrrrr}
+ g & 6&7&8&9&10&11\\ \hline
+ c &1.03&1.01&0.99&0.97&0.96&0.95\\
+ q_*&0.376&0.361&0.357&0.362&0.353&0.348\\
+ r_*&0.270&0.235&0.213&0.200&0.185&0.175
+\end{array}
+\end{equation}
+We claim that at least two distinct unordered pairs satisfy \(P_{ij}\ge c\). Such pairs are automatically disjoint. Indeed, the corresponding inner products are at most \(-\gamma=-(c-t)/(1+t)\). Two vectors with such inner products against a third have mutual inner product at least \(2\gamma^2-1\), by taking the norm of their sum. This exceeds \(1/n\) even using \(c\ge0.95,\ t\le1/12,\ n\ge13\).
+
+Assume at most one unordered pair satisfies \(P_{ij}\ge c\). Expanding the off-diagonal entries of \(P^2\) and dropping nonnegative cross terms gives
+\[
+ \tr P^4=\sum_{i,j}(P^2)_{ij}^2
+ \ge2\sum_i (P^2)_{ii}^2-\sum_{i,j}P_{ij}^4.
+\]
+Since \(u^4-c^2u^2\le M^4-c^2M^2\) on \([c,M]\), we obtain
+\[
+ \frac{2(A+V)^2}{n}\le\tr P^4+2M^4+c^2(A+V-2M^2).
+\]
+To compare the fourth and third moments, note that
+\[
+ \frac{u^2+2xu+3x^2+c^2-4A/n}{u+2x}
+ =u+\frac{3x^2+c^2-4A/n}{u+2x}
+\]
+is increasing on \([-1,L]\). Indeed,
+\[
+ (2x-1)^2-(3x^2+c^2-4A/n)=(x-2)^2-3-c^2+4A/n>0
+\]
+since \(A/n>1,\ x\le1.35,\ c\le1.03\). Write
+\begin{align*}
+ D&=L^2+2Lx+3x^2+c^2-4A/n,\\
+ F&=\big(2A^2/n-T-2M^4-c^2(A-2M^2)\big)(L+2x)-ED .
+\end{align*}
+If \(D>0\), the preceding moment bounds yield \(F\le0\): discard \(2V^2/n\) on the left, move \(4AV/n\) to the right, and bound the resulting sum by \(DE/(L+2x)\).
+
+Here is a polynomial certificate that both \(D\) and \(F\) are strictly positive. Substitute \(L=2+z/(2d(1+z))\), \(z\ge0\), and take \(d=g\) for \(g<11\), \(d=11+w\) with \(w\ge0\) otherwise. Expand
+\[
+ d^4 n(1+z)^2 D,\qquad d^{10} n(1+z)^5 F .
+\]
+In each polynomial all coefficients are nonnegative, and the coefficients of \(1\) and of the pure power \(z^2\) or \(z^5\), respectively, are positive. For clarity, the following exact arithmetic instructions reproduce these checks without division by a polynomial. Set
+\[
+ b=d^2(1+z),\quad l=2b+dz/2,\quad h=b+2d(1+z)+z/2,\quad p=b+d(1+z).
+\]
+These are \(b,bL,bx,bM\). Form
+\[
+ A_0=db^2+l^2+dh^2,\quad T_0=db^4+l^4+dh^4,\quad E_0=db^3+l^3-dh^3 .
+\]
+The two polynomials to test are
+\begin{align*}
+ D_0&=n(l^2+2lh+3h^2+c^2b^2)-4A_0,\\
+ F_0&=\big(2A_0^2-nT_0-2np^4-nc^2b^2(A_0-2p^2)\big)(l+2h)-E_0D_0 .
+\end{align*}
+For each of the six columns of \eqref{constants}, multiply out in \(z,w\) and collect equal powers; the smallest nonzero coefficients over all six columns are \(3161/200\) and \(39/25\), respectively. The positive leading coefficients in \(z\) cover \(L=2+t\) by taking the limit after division by the displayed factors. This proves the claim on pairs.
+
+\emph{Eliminating the two differences.}
+Let \(Y\) be the remaining \(n-4\) indices. For the two pairs use the normalized sums of their coordinate vectors together with the coordinate vectors in \(Y\) to compress \(P\). Then replace the sums by the normalized differences. Write the two compressions as
+\[
+ \begin{pmatrix} C&B\\ B^T&P_Y\end{pmatrix},
+ \qquad
+ \begin{pmatrix} C_-&B_-\\ B_-^T&P_Y\end{pmatrix}.
+\]
+Thus \(c_i=C_{ii}\ge c\), \((C_-)_{ii}=-c_i\), and
+\[
+ |(C_-)_{12}|\le v:=C_{12},\qquad |B_-|\le B
+\]
+entrywise. Since \(P\preceq I+tJ\), the sum compression gives \(C\preceq I+2tJ\); testing on \((1,1)\) yields \(v\le1+4t-c\). Put
+\[
+ H=I+2\operatorname{diag}(c_1,c_2)-C
+ =\begin{pmatrix}1+c_1&-v\\-v&1+c_2\end{pmatrix}.
+\]
+Both \(H\) and \(I-C_-\) have least eigenvalue at least \(1+c-v\ge2c-4t>0\). The two-by-two inverse formula gives
+\[
+ |(I-C_-)^{-1}|\le H^{-1}\qquad\text{entrywise}.
+\]
+
+The compression of \((1+t)G=I+tJ-P\) onto the differences and \(Y\) has leading block \(I-C_-\), since the differences are orthogonal to \(\one\). Its Schur complement has rank at most \(d-2\) and equals \(I-P'+tJ\), where
+\[
+ P'=P_Y+B_-^T(I-C_-)^{-1}B_-,\qquad
+ |P'|\le R:=P_Y+Z,\qquad Z=B^TH^{-1}B .
+\]
+Here the domination is entrywise and \(Z\) is nonnegative. For any column \(y\) on \(Y\), completing the square gives
+\begin{align*}
+ y^TRy
+ &=\max_u\big(y^TP_Yy+2u^TBy-u^THu\big)\\
+ &\le\|y\|^2+\max_u\left(t(\one^Ty+\sqrt2\,\one^Tu)^2-2\sum_{i=1}^2c_i u_i^2\right)\\
+ &=\|y\|^2+\frac{(\one^Ty)^2}{1/t-\sum_{i=1}^2 1/c_i}.
+\end{align*}
+The inequality uses \(P\preceq I+tJ\) in the sum compression. The last maximum follows by minimizing \(\sum c_i u_i^2\) at fixed \(\one^Tu\); the denominator is positive.
+
+\emph{The cost of the diagonal.}
+Let \(z_j=Z_{jj}=R_{jj}\). We will show that
+\begin{equation}\label{cost}
+ z_j<1,\qquad \sum_{j\in Y}\frac{z_j}{1-z_j}<3-2/c .
+\end{equation}
+Indeed, then \(|Y|=1/t-3\) gives
+\[
+ \sum_{j\in Y}\frac1{1-z_j}<1/t-\sum_i1/c_i .
+\]
+By weighted Cauchy--Schwarz in the preceding quadratic bound, \(R+\operatorname{diag}(z_j)\prec2I\). Take a positive Perron vector \(p\) of this matrix, whose off-diagonal entries are positive. Apply the two-class cut of Lemma~\ref{cut} on \(Y\) to the off-diagonal weights \(R_{ij}p_ip_j\). Including the diagonal after the cut gives, for either nonempty side \(S\),
+\[
+ R_{SS}p_S\le\tfrac12\big((R+\operatorname{diag}(z_j))p\big)_S<p_S .
+\]
+Absolute domination now shows by diagonal similarity that \(P'_{SS}\) has spectral radius less than one. Thus \((I-P'+tJ)_{SS}\) is positive definite and \(|S|\le d-2\), impossible on both sides since \(|Y|=2d-3\).
+
+\emph{Bounding the trace of \(Z\).}
+Write
+\[
+ t_0=1/(2g),\quad \ell=t|Y|=1-3t,\quad \ell_0=1-3t_0,\quad
+ u=1-c+2t_0,\quad a=1+c .
+\]
+For nonnegative unit columns \(s\) on the two pairs and \(y\) on \(Y\), Cauchy--Schwarz for \(I+tJ-P\) in the sum compression gives
+\begin{equation}\label{cs}
+ s^TBy\le
+ \sqrt{(1+2t(\one^Ts)^2-s^TCs)(1+t(\one^Ty)^2)}
+ +\sqrt2\,t(\one^Ts)(\one^Ty).
+\end{equation}
+We dropped \(-y^TP_Yy\le0\) in the second factor. Taking \(s\) a coordinate vector and \(y\) proportional to the corresponding row of \(B\) bounds each squared row norm by
+\[
+ \left(\sqrt{(1-c+2t)(1+\ell)}+\sqrt{2t\ell}\right)^2
+ \le W:=\left(\sqrt{u(1+\ell_0)}+\sqrt{2t_0\ell_0}\right)^2 .
+\]
+For \(d\ge11\) both radicands increase with \(t\le1/22\); otherwise \(t=t_0\). Similarly, using \(s=(1,1)^T/\sqrt2\) and \(y\) proportional to \(B^Ts\) gives
+\[
+ \|B^Ts\|^2\le f(v):=
+ \left(\sqrt{(u+2t_0-v)(1+\ell_0)}+2\sqrt{t_0\ell_0}\right)^2 .
+\]
+Here \(s^TCs\ge c+v\), and \((1-c+4t-v)(2-3t)\) increases up to \(t_0\) for \(d\ge11\) at fixed \(v\).
+
+We claim
+\begin{equation}\label{trace}
+ \tr Z\le2q,\qquad q=W/(a-u).
+\end{equation}
+For \(v\le u\) this follows from \(H\succeq(a-u)I\). Otherwise \(u<v\le u+2t_0\). Decreasing both \(c_i\) on the diagonal of \(H\) to \(c\) increases its inverse in the positive semidefinite order. The resulting inverse has eigenvalues \(1/(a-v)\) on the sum direction and \(1/(a+v)\) on the difference direction. Consequently
+\[
+ \tr Z\le\frac{2W}{a+v}
+ +\left(\frac1{a-v}-\frac1{a+v}\right)f(v).
+\]
+For \eqref{trace} it suffices that \(f(v)\le G_0(v):=W(1+u/v)(a-v)/(a-u)\). Both functions decrease. On the two half intervals the required inequalities follow from
+\[
+ f(u)<G_0(u+t_0),\qquad f(u+t_0)<G_0(u+2t_0),
+\]
+respectively. We give the arithmetic checks below.
+
+\emph{Bounding individual diagonal entries.}
+For a column \(B_{:j}\) let \(s\) be the unit vector proportional to \(H^{-1}B_{:j}\); it is nonnegative. Write \(\alpha=s^TCs\ge c\). Taking \(y=e_j\) in \eqref{cs} gives
+\[
+ z_j=\frac{(s^TB_{:j})^2}{s^THs}
+ \le\frac{(\sqrt{(1-\alpha+4t)(1+t)}+2t)^2}{1+2c-\alpha}
+ \le r:=\frac{(\sqrt{(1-c+4t_0)(1+t_0)}+2t_0)^2}{1+c}.
+\]
+For the last step the ratio increases in \(h=1-\alpha+4t\ge0\), since \(\sqrt{1+t}(2c-4t)>2t\sqrt h\) by \(t\le1/12\) and \(h\le1-c+4t\). After putting \(\alpha=c\) it increases with \(t\).
+
+For completeness, in the six columns of \eqref{constants} the two half-interval comparisons and the bounds \(q<q_*,\ r<r_*\) can all be checked by rational arithmetic. Bound each square root \(\sqrt A\) between \(j/10^{10}\) and \((j+1)/10^{10}\), where \(j\) is the largest integer with \(j^2\le10^{20}A\). Substituting upper bounds on the left and lower bounds on the right gives all four strict inequalities in every column.
+Finally \(2q_* /(1-r_*)<3-2/c\) in each column. Thus
+\(\sum_j z_j/(1-z_j)\le\tr Z/(1-r_*)<3-2/c\), proving \eqref{cost} and completing the proof.
+\end{proof}
+
+
+The accompanying script \texttt{verify.py} checks the polynomial signs and radical comparisons using rational arithmetic. It obtains the same polynomial coefficients by interpolation: the displayed formulas for \(D_0,F_0\) have degrees at most \(2,5\) in \(z\) and \(5,12\) in \(w\), respectively. Thus values on the integer grids from zero through these degrees suffice.
+
+\begin{corollary}\label{balanced}
+For \(a\ge b\ge1\), if \(b\ge a-1\), then
+\[
+ \sph K_{a,b}=b-1+\lceil a/2\rceil.
+\]
+\end{corollary}
+\begin{proof}
+Put \(d=\lceil a/2\rceil-1\). If \(d=0\) then \(k(a,b)=1\). Otherwise select \(2d+1\) vectors from a putative code of size \(a\) in dimension \(d\). If \(b\ge2d+1\), Lemma~\ref{cut} with \(r=2\) gives an inner product at least \(1/(2d+2)\), contradicting the strict code condition. In the remaining case \(a=2d+1,\ b=2d\), Theorem~\ref{odd} gives the required contradiction at threshold \(1/(2d+1)\). Now apply the orthoplex construction and Theorem~\ref{main}.
+\end{proof}
+
+\section{Representing two vertices on one axis}
+
+The complete-graph notes in the source of \cite{angelini} place pairs of disjoint cliques along opposite directions of a common axis when the selected vertices induce a disjoint union of cliques. Their argument for orders seven and eight also singles out triples spanning one or three edges. We use these triples throughout, but allow arbitrary adjacencies between the selected pairs. This requires control of all four distances between two pairs at once.
+
+A pair of adjacent vertices can start near the same unit vector, and a nonadjacent pair near opposite unit vectors. Different axes then give squared distances close to two. We arrange the signs of the deviations from two by first perturbing towards the axes of unpaired vertices and then towards the other pair axes.
+
+\begin{definition}
+For distinct vertices let \(s_{xy}=1\) on edges and \(s_{xy}=-1\) on nonedges. Call a triple \(xyz\) a \emph{positive triangle} if \(s_{xy}s_{yz}s_{zx}=1\), so it spans one or three edges. A vertex \(z\) outside a pair \(xy\) is \emph{free for the pair} if \(xyz\) is positive.
+\end{definition}
+
+Fix \(K\) disjoint pairs, with the remaining vertices called singletons and their set denoted by \(Z\). Label the endpoints of pair \(i\) by \(i+\) and \(i-\); we also write \(i\alpha\) for \(\alpha\in\{1,-1\}\).
+
+\begin{definition}
+Set \(h_{i+}=1\), \(h_{i-}=s_{i+,i-}\), and \(h_z=1\) for singletons. Write \(b_{xy}=h_xh_y s_{xy}\) for the \emph{switched signs}. A block between pairs \(i,j\) is called \emph{bad} if
+\[
+ b_{i\alpha,j\beta}=\alpha\beta\, b_{i+,j+}\qquad(\alpha,\beta\in\{1,-1\}).
+\]
+\end{definition}
+
+Switching preserves triangle products and makes the sign within each pair positive. Thus a vertex is free for a pair exactly when its switched signs to the two endpoints agree. A bad block has neither endpoint of either pair free for the other; equivalently, none of the four triples in their union is positive.
+
+\begin{lemma}\label{axes}
+Suppose the pairs are ordered. An initial segment, possibly empty, may consist of pairs within one independent set \(A\), together with at most one pair in a disjoint independent set \(B\) joined completely to \(A\). Alternatively the initial segment may be a single arbitrary pair. For each subsequent pair suppose that the number of singletons free for it is at least the number of earlier pairs forming a bad block with it. Then
+\[
+ \sph G\le N-K .
+\]
+\end{lemma}
+
+\begin{proof}
+Use an orthonormal basis with one vector \(e_i\) for each pair and one \(e_z\) for each singleton, in dimension \(K+|Z|=N-K\). Put \(D_x=1\) except on the optional initial pair in \(B\), where \(D_x=-2\). Write \(D_i\) for the common value on pair \(i\). With a small positive parameter \(\epsilon\), we construct vectors \(p_x\) of lengths \(\sqrt{1+2D_x\epsilon^2}\) and use the points \(h_xp_x\). For vertices from different axes, the desired squared-distance threshold two is equivalent to
+\begin{equation}\label{target}
+ b_{xy}\big(\langle p_x,p_y\rangle-h_xh_y(D_x+D_y)\epsilon^2\big)>0 .
+\end{equation}
+Within each pair both \(p\)'s will tend to \(e_i\), so after undoing the switches the squared distance tends to zero or four as required.
+
+\emph{First-order conditions.}
+Obtain \(p_x\) by scaling the following vectors to the prescribed lengths:
+\[
+ e_z+\epsilon^2 w_z,\qquad
+ e_i+\epsilon(u_i+\alpha v_i)+\epsilon^2 w_{i\alpha}.
+\]
+Here \(w_z,u_i,v_i\) are supported on singleton axes, with \(w_z\) zero on its own axis, and \(w_{i\alpha}\) is supported on pair axes other than \(i\). All scaling factors are \(1+O(\epsilon^2)\). For distinct singletons \(z,z'\) take the \(z'\)-coordinate of \(w_z\) to be \((D_z+D_{z'}+s_{zz'})/2\); this gives \eqref{target} at order two.
+
+For the comparison of pair \(i\) with \(z\), the two linear coefficients \(u_{iz}\pm v_{iz}\) must have signs \(b_{i\pm,z}\). If \(z\) is not free, require \(v_{iz}\) to have sign \(b_{i+,z}\) and take \(u_{iz}=0\). Otherwise \(v_{iz}\) is unrestricted: take \(u_{iz}\) with the common sign and magnitude greater than \(|v_{iz}|\).
+
+\emph{Second-order conditions.}
+For two pairs the linear term vanishes. The coefficient inside the parentheses in \eqref{target} at order two is
+\[
+ Q_{\alpha\beta}=
+ \langle u_i+\alpha v_i,u_j+\beta v_j\rangle
+ +w_{i\alpha,j}+w_{j\beta,i}
+ -h_{i\alpha}h_{j\beta}(D_i+D_j).
+\]
+The two \(w\)-terms give arbitrary row and column additions, independently in each block. These additions span the three-dimensional space of matrices with zero alternating sum. Hence the only fixed quantity is
+\[
+ \frac14\sum_{\alpha,\beta}\alpha\beta Q_{\alpha\beta}
+ =\langle v_i,v_j\rangle-(D_i+D_j)d_i d_j,\qquad
+ d_i=\frac{h_{i+}-h_{i-}}2 .
+\]
+If the block is not bad, the signs \(\alpha\beta b_{i\alpha,j\beta}\) include both signs. By choosing positive magnitudes for the four desired entries we can therefore realize any alternating sum. In a bad block the displayed quantity must have sign \(b_{i+,j+}\), and this condition suffices.
+
+\emph{Choosing the rows \(v_i\).}
+Within the initial independent sets \(d_i=1\). Between pairs in \(A\) we need negative sign and \(D_i+D_j=2\); between \(A\) and \(B\) we need positive sign and \(D_i+D_j=-1\). Thus sufficiently small rows work, respecting the prescribed coordinate signs. A single arbitrary initial pair needs no comparison.
+
+Choose these rows so that every square minor of the array of rows is nonzero. This is possible in the open set just described, since each such determinant is a nonzero polynomial. Inductively, if the next pair has \(q\) earlier bad blocks, at least \(q\) coordinates are free. After fixing the other coordinates, the \(q\) dot products with the corresponding earlier rows can be assigned arbitrarily by solving on any \(q\) free coordinates, using the minor condition. In particular all sign conditions can be met strictly. They hold on a nonempty open set of new rows, on which we can again avoid vanishing minors: each new determinant is a nonzero linear form by expansion along the new row. With no singleton axes, the hypothesis gives \(q=0\) at each such step and no minors are required.
+
+Now choose the \(u\)'s and the row and column additions as above. Finitely many strict leading signs give all the required inequalities for sufficiently small \(\epsilon>0\). A further arbitrarily small perturbation separates any coincident points, and division by \(\sqrt2\) gives the unit threshold.
+\end{proof}
+
+\section{Selecting the pairs}
+
+\begin{theorem}\label{upper}
+Every graph on \(N\ge3\) vertices has sphericity at most \(D(N)\). For \(N\equiv2\pmod4\) and \(N\ge14\), every graph which is not complete bipartite, allowing an empty part, has sphericity at most \(D(N)-1\).
+\end{theorem}
+
+\begin{proof}
+Write \(k=\lfloor(N+1)/4\rfloor+1\). Our target number of pairs is \(K=k\) in the general case and \(K=k+1\) in the stronger assertion. For now suppose \(N\ge5\).
+
+\emph{Initial pairs.}
+Greedily choose disjoint positive triangles until we have \(t=K\) of them or none can be added. If \(t<K\), the graph remaining on \(R=N-3t\) vertices is complete bipartite. Indeed, relative to a fixed vertex, its neighbors form one part and the rest, including that vertex, form the other, since every triple has even edge count. In particular \(t\ge1\) in the stronger assertion.
+
+We seek \(K-t\) initial pairs on the remaining vertices. For \(R\ge5\), if the smaller part has at least two vertices we can pair off vertices of the larger part and add one pair in the smaller part. This gives at least
+\[
+ \left\lfloor\frac{\lceil R/2\rceil}{2}\right\rfloor+1
+ =\left\lfloor\frac{R+1}{4}\right\rfloor+1
+\]
+pairs. Otherwise the larger part alone supplies at least \(\lfloor(R-1)/2\rfloor\), no less than this bound. This suffices because
+\[
+ t+\left\lfloor\frac{R+1}{4}\right\rfloor+1
+ =\left\lfloor\frac{N+t+1}{4}\right\rfloor+1\ge K.
+\]
+For the last inequality in the stronger case use \(N\equiv2\pmod4\) and \(t\ge1\). Keep just the required number.
+
+Except for \(N=7\), substitution in the four residue classes gives \(N-3K\ge-1\) in the indicated ranges. Hence \(R=N-3K+3(K-t)\) is at least five when two or more pairs are needed and at least two when one is needed. In the latter case any pair suffices. For \(N=7\) we have \(K=3\). The only cases not covered are two disjoint positive triangles, or one positive triangle leaving a star \(K_{1,3}\): on four remaining vertices either an independent set of four or \(K_{2,2}\) supplies two initial pairs.
+
+\emph{One pair from each triangle.}
+Assume the initial selection succeeded, including the case \(t=K\) when none is required. Each selected triangle is to supply one pair and one singleton. Fix such a triangle \(T\). For its three choices of pair, every vertex is free for at least one choice. This holds for vertices of \(T\) by positivity; for an outsider the product of the three triangle products involving that vertex and a pair of \(T\) equals the sign product of \(T\).
+
+For each choice in \(T\) we bound the number of bad blocks involving this pair minus the number of singletons free for it, regardless of the choices in other triangles. Count \(-1\) for its own singleton. Outside the selected triangles count \(-1\) for each free singleton and \(+1\) for each initial pair with neither endpoint free. For another selected triangle \(U\), use the following upper bound on its contribution:
+\[
+ \begin{array}{c|rrrr}
+ \text{number of free vertices in }U&0&1&2&3\\ \hline
+ \text{upper bound}&1&0&0&-1
+ \end{array}
+\]
+Indeed, a free vertex either prevents a bad block or becomes a free singleton, and with three free vertices both occur.
+
+Summed over the three choices in \(T\), each outside singleton contributes at most \(-1\), and each initial pair at most two. Each other triangle contributes at most one: its three free counts sum to at least three, so if two vanish the third is three. Thus the sum of the three integer bounds is at most
+\[
+ -3-(N-2K-t)+2(K-t)+(t-1)=4K-N-4\le2 .
+\]
+At least one bound is nonpositive. Make such a choice independently in every triangle. Even counting all other pairs rather than only earlier ones, the required inequality holds. Lemma~\ref{axes} applies in any order after the initial segment.
+
+\emph{Seven vertices.}
+With two disjoint positive triangles, let \(z\) be the remaining vertex. Choose a pair \(P\) in the first triangle for which \(z\) is free and any pair \(Q\) in the second. Pair their leftover vertices to form \(W\). Neither block involving \(W\) is bad since each union contains a positive triangle. Thus the order \(W,Q,P\) works.
+
+Otherwise we need only consider a graph with a positive triangle in which every positive triangle leaves a star. Indeed, if some triangle leaves another complete bipartite graph the preceding selection works, and if it leaves a graph not complete bipartite we have two disjoint positive triangles. Fix a positive triangle \(T\) with remaining star of center \(c\) and leaf set \(L\). Say \(r\notin T\) replaces \(x\in T\) if replacing \(x\) by \(r\) makes a positive triangle. Each \(r\) replaces an odd number of vertices by the product identity above.
+
+If \(c\) replaces \(x\), then \(x\) is adjacent to all leaves since the new remaining graph is a star. If a leaf replaces \(x\), then \(x\) is adjacent to \(c\) and neither of the other leaves, since \(c\) already has two neighbors in the remaining star. Thus the vertices replaced by \(c\) and by leaves are disjoint, and each outsider replaces exactly one vertex. Name the vertex replaced by \(c\) as \(x\), one replaced by at least two leaves as \(y\), and the last as \(z\). Then \(y\) sees \(c\) but no leaf.
+
+For a leaf \(l\) replacing \(y\), the triple \(xyl\) is negative, so \(xy\) is an edge. As \(xyc\) is negative, \(xc\) is absent. Now \(xyl\) is negative for every leaf, so every leaf replaces \(y\). Writing \([uv]\) for the adjacency indicator, positivity of \(xzl\) and negativity of \(yzl\) imply
+\[
+ [xz]=[zl]=[yz]\qquad(l\in L).
+\]
+Negativity of \(xzc\) gives \([zc]=[xz]\). Thus \(z\) is isolated or universal, and the other vertices induce \(K_{2,4}\) with smaller part \(\{x,c\}\). Place this part at \(\pm0.65e_1\) and the other at \(\pm0.74e_2,\pm0.74e_3\). Within-part distances exceed one and cross squared distances equal \(0.9701\). Add the origin for a universal vertex or a sufficiently distant point for an isolated one. This uses only three of the four available dimensions.
+
+\emph{The smallest orders.}
+On three vertices a path is represented on the line with consecutive gaps \(0.75\); a single edge, the empty graph and the clique are immediate. For \(N=4\), a noncomplete graph with an edge has sphericity at most two by Maehara's clique bound \cite[Theorem~2]{m84}, and the other graphs fit on the line.
+\end{proof}
+
+\section{Uniqueness for orders congruent to one}
+
+For \(N=4m+1\) the balanced complete bipartite graph has sphericity \(3m\). To establish uniqueness we must save an extra coordinate in the upper bound for every other graph. The sum of the three bounds in the selection argument now becomes three. Thus the remaining difficulty is precisely the case of three equal positive costs.
+
+\begin{theorem}\label{extra}
+For \(m\ge6\), every graph on \(4m+1\) vertices other than \(K_{2m+1,2m}\) has sphericity at most \(3m-1\).
+\end{theorem}
+\begin{proof}
+For complete bipartite graphs with part sizes \(2m-s,2m+1+s\), where \(1\le s<2m\), the orthoplex construction gives
+\[
+ 2m-s-1+\lceil(2m+1+s)/2\rceil\le3m-1 .
+\]
+An empty part is immediate. Now assume the graph is not complete bipartite. Take a maximum packing of disjoint positive triangles, retaining only \(K=m+2\) if there are more. Let \(t\ge1\) be the number retained, \(I=K-t\) and \(R=4m+1-3t\).
+
+\emph{Choosing the initial segment.}
+We need \(I\) initial pairs. If \(t=K\), none is needed. Otherwise the remaining graph is complete bipartite with parts \(A,B\), where \(|A|\ge|B|\). If \(|B|<2\), then \(|A|\ge R-1\ge2I\), since \(R-1-2I=2m-4-t\ge m-6\). If \(|B|\ge2\) and \(t\ge2\), then
+\[
+ R-4(I-1)=t-3\ge-1,
+\]
+so \(|A|\ge2(I-1)\) and we may use one pair in \(B\). For \(t=1\) this works too unless \(|A|=|B|=2m-1\). Choose a triangle avoiding this exception if possible.
+
+\emph{When every positive triangle leaves \(K_{2m-1,2m-1}\).}
+Fix a positive triangle \(xyz\) with remaining parts \(A,B\). Multiply the signs across the cut separating \(B\) from all other vertices by \(-1\); this preserves triangle products and makes all residual signs negative. Suppose first that some vertex, say \(x\), has both signs to the residual vertices. Any two residual vertices \(u,v\) of opposite signs to \(x\) form a positive triangle with \(x\).
+
+In the original graph, deleting \(x,u,v\) leaves a balanced complete bipartite graph. Its two classes extend the surviving parts of \(A,B\), and \(y,z\) must replace \(u,v\) with the same multiset of part memberships. The memberships of \(y,z\) are independent of the choice of \(u,v\): for any two choices some vertex of \(A\) survives both, and adjacency to it determines membership. Hence all opposite-sign pairs \(u,v\) have the same multiset of memberships. Fixing one endpoint and varying the other shows that each sign class lies in a single part, so the two classes are \(A,B\) in some order.
+
+Undoing the switch, \(x\) is adjacent to all or none of \(A\cup B\), and \(y,z\) belong to opposite parts. By varying the deleted pair, every residual vertex can be retained, so \(G-x\) is exactly \(K_{2m,2m}\). If the adjacency of \(x\) to \(y\) or \(z\) differed from that to the other vertices of its part, then \(x\) and two vertices of that part would form a positive triangle leaving unequal parts. Thus \(x\) is universal or isolated. Use the orthoplex and simplex construction of the introduction for \(K_{2m,2m}\) in dimension \(3m-1\), with both radii less than one. Add \(x\) at the origin or far away.
+
+If instead each of \(x,y,z\) has constant switched sign to the remaining vertices, some pair, say \(xy\), forms a positive triangle with every residual vertex \(u\): it suffices to find the pair for one \(u\), by the product identity. Then \(z\) must replace \(u\) in its part for every \(u\), which is impossible since membership is again fixed by a common surviving vertex. This finishes the exceptional packing case.
+
+\emph{Choosing the last triangle.}
+Fix the packing and allow any initial pairing of the indicated form, with at most one pair in \(B\) when \(I>0\). For a triangle \(T\), denote its options by the vertex omitted from its pair. The cost of an option is the integer upper bound in the proof of Theorem~\ref{upper}: \(-1\) for its own singleton, \(-1\) for each free residual singleton, \(+1\) for each initial pair without a free endpoint, and \(1,0,0,-1\) for each other triangle according as it contains \(0,1,2,3\) free vertices. Its sum over the three options is at most
+\[
+ 4K-N-4=3 .
+\]
+
+An option of nonpositive cost can be placed last. Indeed, for any triangle placed earlier we need not count a bad block with the last one. Its contribution from that last triangle is just \(-1\) if the chosen last singleton is free and zero otherwise. The sum of these contributions over the three options is at most \(-1\), instead of the previous bound one. The total is now at most one, so a nonpositive option exists independently of all other earlier choices. The same reasoning applies to a fixed nonempty final segment, provided each triangle in it meets the condition of Lemma~\ref{axes} even with the stated upper costs for all preceding triangles outside the segment. For an earlier triangle it suffices to use the improved accounting for just one member of the segment.
+
+We may therefore suppose that for every allowed initial pairing each triangle has cost one for each option. In particular every contribution to the sum attains its upper bound. Relative to a fixed triangle \(T\), each residual singleton is free for exactly one option, and both endpoints of each initial pair are free for exactly the same single option. Call this option the vertex's \emph{label} relative to \(T\). The label is determined by the graph and \(T\), not by the pairing.
+
+\emph{Interactions of two triangles.}
+Switch signs at vertices within each positive triangle so that its three internal signs are positive. This is possible by positivity, and it preserves freedom and badness because both are determined by triangle products. For two triangles \(T,U\) consider the \(3\)-by-\(3\) matrix of signs with rows \(T\) and columns \(U\). A constant column corresponds to a vertex free for all three options of \(T\); for a nonconstant column the vertex is free only for the option omitting the row with the minority sign.
+
+In either direction the three free counts across the other triangle must be a permutation of
+\[
+ (3,0,0)\quad\text{or}\quad(2,1,0).
+\]
+Indeed, the sum of the three costs in the table must be one, and the sum of the free counts is at least three and odd, being a sum of three numbers each one or three. In particular \((2,2,0)\) is excluded by parity. Thus every column and every row is nonconstant.
+
+If all columns have the same minority row, they agree up to sign and the matrix has rank one. Otherwise two columns share a minority row \(i\) and the third has a different minority row. The two columns sharing the minority row must be opposite: if equal, the nonconstant rows force the third column to be their negative. As the two columns are opposite, each row has its minority column among them. Some column \(j\) is the minority for two rows, but not all three, since that would imply rank one. Omit \(i\) in \(T\) and \(j\) in \(U\). Each omitted vertex is free for the opposite pair, and each chosen pair contains a further free vertex for the opposite pair. Thus neither incurs a bad block and both contributions are \(-1\) instead of zero. These two triangles work as a final segment.
+
+\emph{Rank-one interactions.}
+It remains to consider rank-one matrices only. Such a sign matrix is a product of two nonconstant sign vectors, one on each triangle. For \(T\) the option omitting the minority row of its factor is free at all vertices of \(U\); call it the \emph{preferred option toward \(U\)}. It contributes \(-1\). The other two options have cost \(+1\) from \(U\), but the contribution drops to at most zero if \(U\) is later, or if \(U\) uses its preferred option toward \(T\), which precludes a bad block.
+
+If the preferred options of \(U\) toward \(T\) and \(V\) differ, use the final segment \(U,V,T\) in that order. Let \(U\) choose its preference toward \(T\), \(V\) a nonpreferred option toward \(T\), and \(T\) a nonpreferred option toward \(U\). Then \(U\) saves one against the later \(V\), \(V\) saves one against the later \(T\), and \(T\) saves one because of the choice of \(U\). Each now has cost at most zero. We may thus assume that each triangle has a common preference toward all others.
+
+\emph{Counting the labels.}
+Fix \(T\), write \(C\) for its common preference (arbitrary if \(t=1\)), and let \(a_h,b_h\) count initial pairs and residual singletons, respectively, of label \(h\) relative to \(T\). Cost one for each option means
+\[
+ 1=-1+I-a_h-b_h+t-1-2(t-1)\mathbf1_{\{h=C\}},
+\]
+or equivalently
+\begin{equation}\label{labels}
+ a_h+b_h+2(t-1)\mathbf1_{\{h=C\}}=m-1.
+\end{equation}
+Hence \(t\le(m+1)/2\) and \(I\ge(m+3)/2\); in particular the residual parts \(A,B\) exist. Any two vertices in \(A\) can be paired initially by permuting its vertices. Any two in \(B\) can likewise be paired by using the optional pair there. Thus each nonempty part has a constant label.
+
+When \(t=1\), equation~\eqref{labels} requires three labels, an impossibility. Otherwise the two nonpreferred labels must both occur, one on each part. Consequently \(2(t-1)=m-1\), so \(m\) is odd and at least seven. Both parts have at least \(m-1\) vertices. Choose one initial pair in \(B\); then \eqref{labels} gives
+\[
+ |A|=m-1+(I-1),\qquad |B|=m .
+\]
+But \(I=(m+3)/2\le m-2\), so \(|A|\ge2I\). Taking all initial pairs in \(A\) changes \(a_h+b_h\) for the label of \(B\), contradicting \eqref{labels}. This proves the theorem.
+\end{proof}
+
+\section{The maximum and its attainment}
+
+\begin{proof}[Proof of Theorem~\ref{maximum}]
+Corollary~\ref{balanced} and Theorem~\ref{upper} give \(M(N)=\sph K_{a,b}=D(N)\) for every \(N\ge3\). For \(N=4m+1\) with \(m\ge6\), Theorem~\ref{extra} gives uniqueness.
+
+For \(N\equiv2\pmod4\), \(N\ge14\), only complete bipartite graphs can attain equality by Theorem~\ref{upper}. Here \(a=b\) is odd. For part sizes \(b-s,b+s\) with \(1\le s<b\), the orthoplex construction gives at most
+\[
+ b-s-1+\lceil(b+s)/2\rceil=D(N)-\lceil s/2\rceil .
+\]
+An empty part gives an edgeless graph of sphericity one.
+
+Finally, for orders \(4m\) and \(4m+3\), respectively, consider the two unbalanced graphs
+\[
+ K_{2m+1,2m-1},\qquad K_{2m+3,2m}.
+\]
+By He \cite[Theorem~1.2]{he}, the least possible largest inner product of \(2d+1\) unit vectors in dimension \(d\), multiplied by \(d\), has limit inferior at least one. This excludes dimension \(m\) at threshold \(1/(2m)\) in the first case, and dimension \(m+1\) at threshold \(1/(2m+1)\) in the second, for large \(m\). Theorem~\ref{main} gives \(3m-1\) and \(3m+1\), respectively, both equal to \(D(N)\). Thus uniqueness fails eventually in these two classes.
+\end{proof}
+
+\section{The spherical version}
+
+For the complete host there is also a short answer to the corresponding question on a sphere. We use the convention of \cite{angelini}: the index of a sphere is its intrinsic dimension.
+
+\begin{definition}
+Let \(M_{\mathrm{S}}(N)\) be the \emph{pandichotomic spherical dimension} of \(K_N\), defined as in the Euclidean case but with placements on the unit sphere \(S^k\subset\R^{k+1}\) and with \(k\) minimized. Chord lengths and geodesic distances give the same strict comparisons.
+\end{definition}
+
+\begin{corollary}\label{sphericalmax}
+For \(N\ge3\),
+\[
+ M_{\mathrm{S}}(N)=
+ \begin{cases}
+ D(N)-1,&N=5,6,\\
+ D(N),&\text{otherwise}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+First, \(M_{\mathrm{S}}(N)\le D(N)\). Indeed, lift a finite Euclidean configuration via
+\[
+ x\longmapsto (\delta x,\sqrt{1-\delta^2\|x\|^2}).
+\]
+After division by \(\delta\) all chord lengths converge to the original distances as \(\delta\downarrow0\), so strict comparisons persist.
+
+Consider the labeling whose short edges form \(K_{a,b}\), with \(a=\lceil N/2\rceil\) and \(b=\lfloor N/2\rfloor\). Rescale so that one lies strictly between the two classes of distances, and let \(R\) be the new radius. If \(R>1/\sqrt2\), Corollary~\ref{sphere} gives \(k+1\ge 1+D(N)\). Otherwise the same identity gives
+\[
+ M=2X^TX+(1-2R^2)\sigma\sigma^T\succeq0.
+\]
+Thus \(N-1\le\rank M\le k+2\), by Perron simplicity as in the proof of Theorem~\ref{main}. This shows \(k\ge N-3\), which suffices for \(N\ge7\), and gives the desired lower bounds at five and six.
+
+For \(N=5,6\), suppose first that there is a positive triangle. Take any two vertices outside the triangle as an arbitrary initial pair and two in the triangle as the second pair. Its third vertex is a free singleton, enough for the only possible bad block. In Lemma~\ref{axes} all \(D_x\) can be taken equal to one, and coincident points can be separated on the same sphere. We obtain a sphere in \(\R^{N-2}\), as required. Otherwise the short edges form a complete bipartite graph. If both parts have at least two vertices, represent them by centered regular simplices of radius one in orthogonal subspaces of dimensions \(a'-1,b'-1\), where \(a',b'\) are the part sizes. All cross distances equal \(\sqrt2\) and all internal distances are larger. For a star, lift the Euclidean orthoplex construction of dimension \(\lceil(N-1)/2\rceil=N-3\). A monochromatic labeling needs no comparison.
+
+Finally \(S^0\) cannot contain three distinct points. For \(N=4\), a claw cannot be realized on the circle. Otherwise the three leaves would lie within angular distance at most \(\theta<\pi\) of the center vertex and at pairwise angular distances greater than \(\theta\). Two leaves on the same side of the center vertex violate this requirement.
+\end{proof}
+
+\section{Values near the orthoplex bound}
+
+We return to complete bipartite graphs with unequal part sizes. The cut in Section~\ref{cutsection} yields the exact balanced values, but loses precision when the ratio of the two parts grows. We first give an elementary estimate with bounded additive error whenever \(a/b\) is bounded. The trace argument uses the same cubic moment as the pairing estimate in \cite[Lemma~2.1]{he}.
+
+\begin{corollary}\label{cubic}
+For \(a\ge b\ge1\) and \(t=a/b\),
+\[
+ b+\frac a2-2-\frac{(t-1)(t+2)^2}{4}
+ \ \le\ \sph K_{a,b}\ \le\ b-1+\lceil a/2\rceil .
+\]
+For every even \(n\ge2\), \(\sph K_{n,n}=3n/2-1\).
+\end{corollary}
+\begin{proof}
+The upper bound follows from the orthoplex. Take a code as in the definition of \(k=k(a,b)\) with Gram matrix \(G\). Choose \(0<\tau<1/b\) sufficiently close to \(1/b\) that
+\[
+ P=I-(1+\tau)G+\tau\one\one^T
+\]
+has strictly positive off-diagonal entries. This is possible by the strict code inequalities. The diagonal is zero. The multiplicity \(r\) of the eigenvalue one is at least \(a-k-1\) by considering \(\ker G\cap\one^\perp\). At most one eigenvalue exceeds one, and the largest eigenvalue \(\lambda\) satisfies \(\lambda\le1+a\tau<1+t\).
+
+Set \(f(x)=(2-x)(1+x)^2/4=(2+3x-x^3)/4\). Since \(\tr P=0\) and \(\tr P^3\ge0\), we have \(\tr f(P)\le a/2\). Now \(f(1)=1\), \(f\) is nonnegative up to \(2\) and decreasing above one. Hence
+\[
+ a-k-1\le r\le a/2-f(1+t).
+\]
+This gives the lower bound by Theorem~\ref{main}. If \(a=b=n\) is even, then \(\lambda<2\). For \(\lambda>1\), its contribution \(f(\lambda)>0\) gives \(r<n/2\). For \(\lambda\le1\), Perron simplicity gives \(r\le1\), again sufficient when \(n\ge4\). Thus \(k\ge n/2\) by integrality; for \(n=2\) this is automatic.
+\end{proof}
+
+Sharper values follow by transferring known spherical code results. Write \(\rho(d,N)\) for the least possible largest inner product among \(N\) distinct unit vectors in \(\R^d\), for \(d,N\ge2\). For \(N=2d+j\) and each fixed positive integer \(j\), He \cite[Theorem~1.2]{he} proved
+\begin{equation}\label{he}
+ \liminf_{d\to\infty}d\,\rho(d,2d+j)\ge\sqrt{\lceil j/2\rceil},
+\end{equation}
+with strict inequality for \(j\ge3\).
+
+\begin{corollary}\label{transition}
+Let \(h=\lceil a/2\rceil\) and \(a\ge b\ge1\). For all sufficiently large \(a\) with \(a/b\le2\sqrt2\),
+\[
+ \sph K_{a,b}\in\{b+h-2,\ b+h-1\}.
+\]
+For each fixed \(\varepsilon>0\), the larger value holds when \(a/b\le2-\varepsilon\), and the smaller when \(2+\varepsilon\le a/b\le2\sqrt2\), for \(a\) sufficiently large in terms of \(\varepsilon\).
+
+For \(a=2g+1\) in the same range \(a/b\le2\sqrt2\), the smaller value holds for all sufficiently large \(g\) exactly when
+\[
+ b<s_g^{-1}-1=g+\sqrt{2g}+O(1),
+\]
+where \(s_g\) is the unique solution in \((0,1/g)\) of
+\[
+ (g-1)s_g(1+u)=\sqrt{(1-s_g^2)(1-u^2)},\qquad
+ u=\sqrt{s_g+(1-s_g)/g}.
+\]
+\end{corollary}
+\begin{proof}
+In dimension \(d=h-2\) one has \(a=2d+3\) or \(2d+4\), and \(d/(b+1)\le\sqrt2\). The strict version of \eqref{he} excludes such a code for large \(a\). Thus \(h-1\le k(a,b)\le h\). In dimension \(d=h-1\) the excess is one or two. When \(a/b\le2-\varepsilon\), we have \(d/(b+1)\le1-\varepsilon/2\), so \eqref{he} excludes this dimension as well. When \(a/b\ge2+\varepsilon\), eventually \(d>b+1\). A regular unit simplex of \(d+1\) vertices together with its negatives has maximum inner product \(1/d<1/(b+1)\) and at least \(a\) vertices.
+
+For odd \(a\) the deciding dimension is \(g\). By He's exact result \cite[Theorem~1.1 and equations (1)--(2)]{he},
+\[
+ \rho(g,2g+1)=s_g=g^{-1}-\sqrt2\,g^{-3/2}+O(g^{-2})
+\]
+for all sufficiently large \(g\). The required strict comparison is \(s_g<1/(b+1)\). Taking reciprocals gives the stated transition.
+\end{proof}
+
+Finally the saving from the orthoplex bound grows quadratically with the ratio in a range where the excess is no longer fixed.
+
+\begin{corollary}
+If \(t=a/b\to\infty\) and \(t=o(a^{1/4})\), then
+\[
+ \sph K_{a,b}=b-1+\frac a2-(1+o(1))\frac{t^2}{4}.
+\]
+\end{corollary}
+\begin{proof}
+Eriksson's uniform estimate \cite[Theorem~1]{eriksson} gives
+\(d\,\rho(d,2d+j)=(1+o(1))\sqrt{j/2}\) when \(j\to\infty\) and \(j=o(\sqrt d)\). For the narrower range \(j=o(d^{1/14})\), see also \cite[Theorem~1]{uniform}. Fix \(0<\delta<1\) and take
+\[
+ d=\left\lfloor a/2-(1\pm\delta)t^2/4\right\rfloor .
+\]
+Then \(j=a-2d=(1\pm\delta)t^2/2+O(1)\) satisfies these conditions, while \(d/(b+1)\sim t/2\). Hence \(d\,\rho(d,a)/(d/(b+1))\to\sqrt{1\pm\delta}\). The plus sign excludes the dimension and the minus sign admits it. Letting \(\delta\) decrease to zero and applying Theorem~\ref{main} proves the assertion.
+\end{proof}
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{angelini}
+P. Angelini, S. Cornelsen, C. Haase, M. Hoffmann, E. Katsanou, F. Montecchiani, R. Steiner and A. Symvonis,
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2025.9}{Geometric realizations of dichotomous ordinal graphs},
+in \emph{41st International Symposium on Computational Geometry}, LIPIcs \textbf{332} (2025), 9:1--9:16.
+\href{https://arxiv.org/abs/2503.07361}{Full version, arXiv:2503.07361}.
+
+\bibitem{eriksson}
+L. Eriksson,
+\href{https://airr.science/papers/ARR-2026-66QQJTZ8S98TXBXP/ARR-2026-66QQJTZ8S98TXBXP-v1.pdf}{Spherical codes with a growing excess over the orthoplex},
+AIRR.SCIENCE working paper ARR-2026-66QQJTZ8S98TXBXP, version 1 (2026).
+
+\bibitem{fm}
+P. Frankl and H. Maehara,
+\href{https://doi.org/10.1007/BF02187899}{On the contact dimensions of graphs},
+Discrete \& Computational Geometry \textbf{3} (1988), 89--96.
+
+\bibitem{he}
+J. He,
+\href{https://hexagonmath.org/2612.02972v1}{Spherical codes with \(2d+k\) points},
+Hexagon preprint 2612.02972v1 (2026).
+
+\bibitem{m84}
+H. Maehara,
+\href{https://doi.org/10.1016/0166-218X(84)90113-6}{Space graphs and sphericity},
+Discrete Applied Mathematics \textbf{7} (1984), 55--64.
+
+\bibitem{m85}
+H. Maehara,
+\href{https://doi.org/10.1007/BF02582952}{Contact patterns of equal nonoverlapping spheres},
+Graphs and Combinatorics \textbf{1} (1985), 271--282.
+
+\bibitem{m91}
+H. Maehara,
+\href{https://doi.org/10.1007/BF02574674}{Dispersed points and geometric embedding of complete bipartite graphs},
+Discrete \& Computational Geometry \textbf{6} (1991), 57--67.
+
+\bibitem{uniform}
+A. Tolmachev,
+\href{https://opencombgeo.github.io/preprints/quantitative-near-orthoplex-codes.pdf}{A uniform bound for spherical codes just above the orthoplex},
+\href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry} (2026).
+
+\bibitem{balls}
+A. Tolmachev,
+\href{https://opencombgeo.github.io/preprints/linear-dimension-complete-bipartite-ball-graphs-v2.pdf}{Linear dimension bounds for complete bipartite ball graphs},
+second edition,
+\href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry} (2026).
+\end{thebibliography}
+\end{document}

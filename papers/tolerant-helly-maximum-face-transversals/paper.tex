@@ -1,0 +1,639 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bin}{\operatorname{Bin}}
+\title{Helly numbers with tolerance and transversals of maximum faces}
+\author{Alexander Tolmachev}
+\date{2 January 2027}
+\hypersetup{pdftitle={Helly numbers with tolerance and transversals of maximum faces},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For each fixed \(d\ge3\), the Helly number with tolerance \(t\) for convex sets in \(\R^d\) has order \((t+1)^{d-1}\). The upper bound uses two opposite linear objectives to save one constraint in a sampling argument. We also study how many members are needed to cover all points of maximum depth. Even when the depth is \(n-o(n)\), this number can have order \(\log\log n\), and this order suffices at any fixed positive depth fraction. For \(d\)-Leray complexes, \(d\ge2\), we determine the least deficit from \(n\) that allows the maximum faces to have no transversal of size \(a\): for fixed positive integer \(a\) it has order \(n^{1-((d-1)/d)^a}\). At deficit \(o(n)\) we also obtain the sharp leading coefficient in the double logarithmic bound for this class. The matching abstract examples are \(d\)-collapsible; we do not assert that they are nerves of convex families in \(\R^d\).
+\end{abstract}
+
+\section{Introduction}
+
+How many constraints must one inspect to certify that a system of convex constraints is infeasible even after a prescribed number of exceptions? A minimal such system has a useful property: for each constraint there is an optimal solution violating it. We first bound the size of systems with this property, then ask what changes if \emph{every} choice of several constraints must be violated simultaneously by some optimal solution.
+
+\begin{definition}
+For a finite indexed family of \(n\) convex sets in \(\R^d\), the depth of a point is the number of members containing it. Write \(\omega\) for the maximum depth and \(s=n-\omega\) for the \emph{deficit}. The family has a common point with tolerance \(t\), a nonnegative integer, if \(s\le t\). Let \(h_d(t)\) be the least integer \(h\) such that this holds whenever it holds for every subfamily of size at most \(h\).
+\end{definition}
+
+Members may repeat and need not be closed or bounded. The tolerant Helly theorem of Eckhoff \cite[Section~6]{eck} and, independently, Montejano and Oliveros \cite[Theorem~3.1]{mo} (see also \cite[Theorem~1.1]{kl}) bounds \(h_d(t)\) by the maximum order of a \((d+1)\)-uniform edge-critical hypergraph of transversal number \(t+1\) without isolated vertices. Here edge-critical means that deleting any edge decreases the transversal number. Tuza's bound \cite{tuza} gives \(O_d((t+1)^d)\) by this route. We obtain a saving of one power for convex families.
+
+\begin{theorem}\label{main}
+For every fixed \(d\ge3\),
+\[
+ h_d(t)=\Theta_d((t+1)^{d-1}).
+\]
+In fact, for \(t=dm+r\), \(m\ge1\), \(0\le r<d\),
+\[
+ h_d(t)\ge\binom{m+d-1}{d-1}+d(m+1)+r .
+\]
+\end{theorem}
+
+\begin{definition}
+In a finite simplicial complex on a ground set \(V\) of size \(n\), let \(\omega>0\) be the largest size of a face, \(s=n-\omega\), and \(\eta\) the least cardinality of a set meeting all faces of size \(\omega\). We call these \emph{maximum faces}, distinguishing them from the inclusion-maximal faces, or facets. Ground elements not appearing in any face are allowed.
+\end{definition}
+
+The nerve of a family consists of the index sets of subfamilies with nonempty intersection, including the empty index set. Its maximum faces are exactly the incidence lists of points of maximum depth. Thus \(\eta\) counts members whose union covers the maximum-depth locus, not points piercing the given family. If \(\omega\ge d+1\), Helly's theorem also identifies the maximum faces with the maximum cliques of the \((d+1)\)-uniform intersection hypergraph, whose edges are the intersecting \((d+1)\)-tuples.
+
+Removing one member decreases the deficit by one precisely when some maximum-depth point misses that member; otherwise it preserves the deficit. Thus a family of positive maximum depth is inclusion-minimal failing tolerance \(t\) exactly when \(s=t+1\) and \(\eta>1\). Here we use that feasibility with tolerance is hereditary. A minimal failure of depth zero has just \(t+1\) members.
+
+Jobson, K\'ezdy, Lehel, Pervenecki and T\'oth \cite[Sections 5--6]{job} consider \(n^*(\omega,a;d)\), the least order of a geometric example of prescribed maximum clique size \(\omega\) with \(\eta>a\). For \(a=2\) no pair of members covers the maximum-depth locus. Their Section 6.1 asks whether \(n^*(\omega,2;2)\ge(1+\varepsilon)\omega-O(1)\) for some \(\varepsilon>0\). The earlier OpenCombGeo paper \cite{plane} gives \(n=O(s\log(s+1))\) for planar families with \(\eta>1\); this is stronger in the plane than the fixed-\(a\) abstract bounds below, but does not give the requested linear gap.
+
+A related question recorded by Holmsen, Jung, Keszegh, Simon and Tardos \cite[Question 1]{hj} asks whether for each \(d\) some \(c_d<1\) makes \(\omega\ge c_dn\) sufficient for \(\eta=1\) in the geometric setting. We refer to version 1 for the question; the preprint was withdrawn because of earlier work on the abstract hypergraph problem, notably that of Szemer\'edi and Petruska \cite{sp} and K\'ezdy and Lehel \cite{kez}. The abstract constructions do not by themselves establish geometric realizability. The next theorem answers the geometric question negatively in every dimension at least three, even if one allows any constant number of members. It does not answer the planar question.
+
+\begin{theorem}\label{geom}
+Fix \(d\ge3\) and put \(D=d-1\).
+\begin{enumerate}
+\item \(n^*(\omega,1;d)=\omega+\Theta_d(\omega^{1/D})\) as \(\omega\to\infty\).
+\item For every fixed positive integer \(a\) and all sufficiently large \(n\), there are \(n\) convex bodies with \(\eta>a\) and \(s=O_a(n^{1-2^{-a}})\). For \(2\le a\le D\) one may alternatively take
+\[
+ s=O_{a,d}\bigl(n^{a/D-(a-1)/D^2}\bigr).
+\]
+\item For every sufficiently large \(n\), with \(L=\log_2\log_2 n\), there are \(n\) convex bodies with
+\[
+ s=O(n/L^2),\qquad \eta\ge L-\log_2\log_2 L-O(1).
+\]
+\end{enumerate}
+All the constructions here and in Theorem~\ref{main} can use distinct full-dimensional compact convex sets.
+\end{theorem}
+
+\begin{definition}
+A complex is \(d\)-Leray over a field if all its induced subcomplexes have vanishing reduced homology in dimensions at least \(d\) over that field. It is \(d\)-collapsible if it can be reduced to the void complex by deleting intervals \([\sigma,\tau]\), where \(|\sigma|\le d\) and \(\tau\) is the unique current facet containing \(\sigma\). The last step may use \(\sigma=\varnothing\).
+\end{definition}
+
+Nerves in \(\R^d\) of convex sets are \(d\)-collapsible, hence \(d\)-Leray \cite{weg,kl}. For the second implication restrict a collapse to each induced complex. Each surviving interval has relative chain complex the shifted augmented simplex complex on \(\tau\setminus\sigma\) for its restricted endpoints, hence is acyclic unless the endpoints coincide, when it is concentrated in dimension at most \(d-1\). The long exact sequences give the assertion. Empty members may simply be treated as unused ground elements.
+
+\begin{theorem}\label{abstract}
+Let \(d\ge2\) be fixed, \(q=d/(d-1)\) and \(\rho=1/q\). For \(d\)-Leray complexes over any field the following hold.
+\begin{enumerate}
+\item For each fixed positive integer \(a\), the minimum \(s\) among examples of order \(n\) with \(\eta>a\) is
+\[
+ \Theta_{a,d}(n^{1-\rho^a}).
+\]
+\item For fixed \(0<\delta\le1\), if \(\omega\ge\delta n\), then
+\[
+ \eta\le(\delta^{-1}+o(1))\log_q\log n.
+\]
+In particular, for \(s=o(n)\) the coefficient can be taken to be \(1+o(1)\). There are examples with \(s=o(n)\) and \(\eta\ge(1-o(1))\log_q\log n\).
+\end{enumerate}
+The examples in both parts can be taken \(d\)-collapsible for all sufficiently large \(n\).
+\end{theorem}
+
+Unless a base is specified, logarithms are natural. In particular, Theorems~\ref{geom} and~\ref{abstract} give order \(\log\log n\) for the largest geometric \(\eta\) when \(\omega\ge\delta n\), \(0<\delta<1\), \(d\ge3\). Neither the leading constant nor the fixed-\(a\) powers for \(a>1\) are asserted to match for convex families.
+
+For comparison, counting maximum faces via Kalai's upper bound \cite{kal} yields the deficit exponent \(a/(a+d)\): every \(a\)-set must lie in some complement of a maximum face, and there are at most \(\binom{s+d}{d}\) such complements. Compare \cite[Theorem 19 and Corollary 20]{hj}. The exponent \(1-\rho^a\) is larger, since \(q^a>1+a/d\). For \(a=1\) the exponent \(1/d\) already follows from critical hypergraph theory. Indeed the minimal nonfaces have size at most \(d+1\), since a larger one would induce a simplex boundary of dimension at least \(d\). Their minimum transversals are the complements of maximum faces. When \(\eta>1\) these cover \(V\), so an edge-minimal subhypergraph preserving the transversal number \(s\) has no isolated vertices: every original minimum transversal is still minimum. Padding each short edge with fresh private elements preserves the transversal number, also after any edge deletion, since any padding element used can be replaced by an original endpoint. Tuza's bound applies. Our invariant concerns transversals of maximum faces, not the Leray numbers of tolerance complexes studied in \cite{kl}.
+
+We prove the geometric bound first. For the abstract upper estimates we use a common pair of face-counting inequalities in two different ways. At fixed \(a\) we control successive families of exceptional subsets; for growing \(a\) we instead approximate maximum faces at a sequence of resolutions. The lower examples in both settings use nested choices, but enforcing those choices by convex sets costs additional constraints.
+
+\section{Saving one constraint in the geometric upper bound}\label{upper}
+
+We use sampling in the spirit of Clarkson and Shor \cite{cs} and the insertion analysis of G\"artner and Welzl \cite{gw}. All polytopes may have smaller affine dimension than the ambient space. At a point \(v\) of a polytope \(P\), write \(N_P(v)\) for the cone of linear objectives maximized there. It is generated by the active halfspace normals: otherwise separation from their finitely generated closed cone gives an improving direction feasible for a small step. One may use opposite inequalities for equations. Concatenating descriptions therefore gives the sum rule for normal cones of intersecting polytopes at any common point.
+
+\begin{lemma}\label{save}
+Let \(P\) be a nonempty polytope in \(\R^d\), and let \(C_j\) be finitely many indexed polytopes, possibly empty. Count vertices \(v\) of \(P\) missed by at most \(b\ge0\) members for which some subfamily intersects \(P\) in precisely \(\{v\}\). Their number is at most \(2e(1+b)^{d-1}\).
+\end{lemma}
+\begin{proof}
+Fix a nonzero vector \(u\). Each counted vertex is the unique maximizer of one of \(u,-u\) on \(P\) subject to at most \(d-1\) of the constraints. To see this, suppose \(P\) is not a singleton and choose \(w\) strictly exposing \(v\) as a maximizer on \(P\). For an isolating subfamily the cones \(N_{P\cap C_j}(v)\) sum to \(\R^d\). By conic Carath\'eodory write
+\[
+ -w=\sum_{i=1}^{l}\beta_i n_i
+\]
+with independent normals from their union and \(\beta_i>0\). If \(l<d\), the corresponding constraints already isolate \(v\), since \(-w\) is strictly larger at every other point of \(P\). If \(l=d\), expand \(\pm u=\sum_i\alpha_i n_i\), choosing the sign so some coefficient is negative. Then \(\lambda=\max_i(-\alpha_i/\beta_i)>0\) gives
+\[
+ \pm u=\lambda w+\sum_i(\alpha_i+\lambda\beta_i)n_i .
+\]
+All coefficients in the sum are nonnegative and at least one vanishes. Strict exposure by \(w\) proves uniqueness. For a singleton no constraints are needed.
+
+Retain each constraint independently with probability \(z=1/(1+b)\). For a counted vertex, retaining the chosen certificate and omitting every constraint missing it has probability at least \(z^{d-1}/e\), since \((1+1/b)^b\le e\) for \(b>0\); for \(b=0\) retain all. At most two vertices succeed, one per sign. Taking expectations proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{avoid}
+Suppose finitely many polytopes have a common point, but each point of a nonempty polytope \(Q\) misses at least \(a>0\) of them. A sample with independent retention probability \(0<p\le1\) has a common point in \(Q\) with probability at most \(d(1-p)/(pa)\).
+\end{lemma}
+\begin{proof}
+Choose an objective with a unique maximizer on every nonempty intersection in \(Q\), avoiding finitely many ties between vertices. For a feasible sample \(S\), each omitted constraint missing its maximizer becomes essential on insertion: removing it from the enlarged sample restores feasibility or increases the optimal value. Any enlarged sample has at most \(d\) such essential constraints. In the feasible case its value is fixed by \(Q\) and at most \(d\) constraints by the normal cone formula and conic Carath\'eodory. In the infeasible case Helly gives a certificate of size at most \(d+1\) including \(Q\), since all the other constraints meet jointly.
+
+For \(p<1\) the probability of \(S\) is \((1-p)/p\) times that of each enlargement. Summing over insertions bounds the expected number of omitted violators, counted as zero for infeasible samples, by \(d(1-p)/p\). On feasibility this number is at least \(a\). The case \(p=1\) is immediate.
+\end{proof}
+
+\begin{definition}
+Relative to a list of distinct maximum-depth points \(x_1,\ldots,x_m\), a member is \emph{private at \(i\)} if it misses \(x_i\) and contains every other listed point. Write \(a_i\) for the number of these members.
+\end{definition}
+
+\begin{lemma}\label{tail}
+For a list in convex position and integers \(1\le a\le s\),
+\[
+ |\{i:a_i\ge a\}|\le A_d(s/a)^{d-1}
+\]
+for a constant \(A_d\) depending only on \(d\).
+\end{lemma}
+\begin{proof}
+Assume \(m\ge2\). Shrink each member to the convex hull of its listed points, allowing empty hulls. This preserves the incidences and cannot increase depth elsewhere. Put \(P=\conv\{x_i\}\), \(Q_i=\conv\{x_j:j\ne i\}\), and let \(I_i\) be the indices containing \(x_i\). Every point of \(Q_i\) lies in all \(a_i\) private members, so it must miss at least \(a_i\) members of \(I_i\).
+
+Take one sample of the whole family with \(p=\min(1,4d/a)\). Let \(K_i\) be \(P\) intersected with the sampled members of \(I_i\); it contains \(x_i\). For \(a_i\ge a\), Lemma~\ref{avoid} gives probability at least \(3/4\) that \(K_i\cap Q_i=\varnothing\). With probability at least \(3/4\) at most \(4ps\) sampled members miss \(x_i\), by Markov's inequality. Call a target index good if both tests hold. At least half the target count is good in expectation.
+
+Fix the sample. If there are good indices, choose \(y_i\in K_i\) for each of them to minimize the integral over the unit sphere of the support function \(u\mapsto\max_{y\in R}u\cdot y\) of their hull \(R\). Compactness and continuity give a minimum. This functional strictly increases under proper inclusion of compact convex sets, by strict separation in an open set of directions.
+
+For any vertex \(v\) of \(R\), let \(J_v=\{i:y_i=v\}\). Then
+\[
+ R\cap\bigcap_{i\in J_v}K_i=\{v\},
+\]
+since moving all these representatives to a different point of the intersection would strictly shrink the hull. As \(R\subset P\), the sampled incident constraints used in these \(K_i\) isolate \(v\) in \(R\). At most \(4ps\) sampled constraints miss \(v\), by any \(i\in J_v\). We now apply Lemma~\ref{save} with \(R\) fixed and the sampled family as input. It gives at most \(2e(1+4ps)^{d-1}\) vertices.
+
+Each good \(i\) has \(y_i\notin Q_i\), so some vertex of \(R\) lies outside \(Q_i\). A vertex can lie outside at most \(d+1\) such hulls: express it using at most \(d+1\) original sites by Carath\'eodory. Taking expectations proves the bound, for example with \(A_d=4e(d+1)(1+16d)^{d-1}\), which also covers \(m\le1\).
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{main}]
+Let \(\omega>0\), \(\eta>1\). As in the planar argument \cite{plane}, take a minimal collection of maximum incidence lists with empty intersection and choose one point per list. Minimality supplies a private member for each, so convexity puts the points in convex position. Every member misses some chosen point. Lemma~\ref{tail} gives \(m\le A_ds^D\), where \(D=d-1>1\).
+
+On any subset of \(l\) points the same lemma applies to privacy within the subset, with unchanged \(s\). The total private count is at most
+\[
+ \sum_{a\ge1}\min\{l,A_d(s/a)^D\}
+ \le \frac{D}{D-1}A_d^{1/D}s\,l^{1-1/D},
+\]
+by integrating the decreasing summand from zero to infinity. Use zero for the empty subset.
+
+For each power of two \(r\le m\), consider members missing \(k\in[r,2r)\) chosen points. Retain the points independently with probability \(1/(2r)\). Such a member becomes private with probability
+\[
+ \frac{k}{2r}\left(1-\frac1{2r}\right)^{k-1}\ge\frac1{2e}.
+\]
+By concavity the number of these members is \(O_d(s(m/r)^{1-1/D})\). Summing the geometric series gives \(n=O_d(s^D)\). The minimal failure characterization in the introduction proves the upper bound.
+\end{proof}
+
+\section{Convex constructions}\label{construct}
+
+\subsection{One scale: the sharp order for tolerance}
+
+We use the deletion hulls of Montejano and Oliveros \cite[proof of Theorem 3.2]{mo}. The point here is to make the depth of only \(O_d(m)\) auxiliary sets attain its maximum precisely on \(\Theta_d(m^{d-1})\) exposed sites. The quadratic perturbation also reflects the use of exposed sites in \cite{weak}; no projection theorem is needed.
+
+For \(m\ge1\) set
+\[
+ G_m=\{i\in\mathbb Z_{\ge0}^d:\textstyle\sum_k i_k=m\},\quad
+ f(x)=x+\xi x^2,\quad F(z)=(f(z_k))_{k=1}^d,
+ \qquad \xi=\frac1{2m^2}.
+\]
+For vectors of the same coordinate sum and nonnegative entries,
+\begin{equation}\label{expose}
+ \sum_k\frac{f(z'_k)-f(z_k)}{1+2\xi z_k}
+ =\xi\sum_k\frac{(z'_k-z_k)^2}{1+2\xi z_k}.
+\end{equation}
+Thus every point of \(X=F(G_m)\) is exposed. For each coordinate \(k\) and each \(0\le j\le m\) take the hull of the sites with \(i_k=j\). A point belongs to at most one such level per coordinate. Equality in the depth bound \(d\) requires a point \(F(j)\in\conv X\) with all \(j_k\) integers between zero and \(m\). Its coordinate sum lies in \([m,m+1/2]\). If \(\sum j_k\le m-1\), the sum is at most \(m-1+\xi(m-1)^2<m\); if \(\sum j_k>m\), it exceeds the band. Hence the points of depth \(d\) are precisely the sites.
+
+Add the hull of \(X\setminus\{x\}\) for each \(x\in X\). With \(N=|X|=\binom{m+d-1}{d-1}\), each site has depth \(N+d-1\); no other point has greater depth. Every member misses some site. Thus \(n=N+d(m+1)\), \(s=dm+1\), and \(\eta>1\). Adding \(r\) distinct isolated singletons outside the hull increases the deficit by \(r\) and preserves the maximum faces. This proves the lower bound in Theorem~\ref{main}.
+
+Figure~\ref{fig:levels} illustrates the case \(d=3\), \(m=6\). The \(28\) sites and \(21\) coordinate levels give \(49\) sets with maximum depth \(30\). Thus every proper subfamily tolerates \(18\) deletions, but the whole family does not.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{figure-1.pdf}
+\caption{The index triples \((i,j,k)\) with \(i+j+k=6\), before applying \(F\). Left: the three coordinate levels through one triple. Right: the indices used in the deletion hull for that triple. Both types of hull are taken only after applying \(F\).}
+\label{fig:levels}
+\end{figure}
+
+For any sufficiently large prescribed \(\omega\), take the least \(m\) with \(|G_m|\ge\omega-d+1\), and keep exactly \(\omega-d+1\) sites including the \(d\) corners \(F(me_k)\), where \(e_k\) are the coordinate unit vectors. Intersect each coordinate hyperplane \(y_k=f(j)\) with the hull of the retained sites, and use deletion hulls on those sites. The same proof applies: the full-depth points among the levels are original sites in the retained hull, hence retained by exposure, and the corners prevent any level from containing all sites. Replace any empty level by an isolated singleton. This gives depth \(\omega\) and deficit \(dm+1=O_d(\omega^{1/D})\). The reverse bound follows from Section~\ref{upper}, proving part 1 of Theorem~\ref{geom}.
+
+\subsection{Several scales: a common construction}
+
+To miss multiple selected members, a site will have a sequence of choices. After any initial segment of the choices, a whole small box must avoid the hulls built from sites outside that segment. We give the geometric details once for both remaining parts of Theorem~\ref{geom}.
+
+Choose \(b\ge1\) levels, positive integers \(m_1,\ldots,m_b\), and digits \(i_l\in G_{m_l}\). A prefix \(P=(i_1,\ldots,i_l)\) has length \(l\); a full prefix is a path. Put \(B=\max_l m_l\), now use \(\xi=1/(1000d(B+1)^2)\) in \(f,F\), and set
+\[
+ z(P)=\sum_{r\le l}\lambda_r i_r,\qquad c(P)=\sum_k f(z(P)_k).
+\]
+Start with \(\lambda_1=1\). Given all length-\(l\) values of \(c\), let \(\Delta_l\) be the smallest positive gap between distinct values, or 1 if none. For \(l<b\) choose
+\[
+ 0<\lambda_{l+1}<\lambda_l/4,\qquad
+ 1000d B\lambda_{l+1}<\min\{\xi\lambda_l^2,\Delta_l\}.
+\]
+Set \(\lambda_{b+1}=0\). The sites \(X\) are the \(F(z(P))\) for full paths. Write
+\[
+ R_l=2B\lambda_{l+1},\qquad
+ Q_P=\prod_{k=1}^d[f(z(P)_k),f(z(P)_k+R_l)].
+\]
+These boxes can also be formed from independently chosen coordinate digits in \(\{0,\ldots,m_r\}\) without imposing their sum. They nest under extension, since \(B\lambda_{l+1}+R_{l+1}\le R_l\). Distinct digit strings of equal length on one axis give disjoint intervals: at their first differing digit \(r\), the raw gap between the left endpoints of their length-\(r\) prefixes is at least \(\lambda_r>2R_r\). All raw coordinates and endpoints are in \([0,2B]\), where \(1\le f'\le2\).
+
+For every valid prefix \(P\) of length \(l\), the box \(Q_P\) is disjoint from the hull of all sites not descending from \(P\). Indeed, fix a descendant with raw vector \(z\). All full raw vectors have the same coordinate sum. For a non-descendant some coordinate differs by at least \(\lambda_l/2\), so the linear functional in \eqref{expose} increases by at least \(\xi\lambda_l^2/8\). Its variation on the box is at most \(2dR_l<\xi\lambda_l^2/8\). This proves the assertion and also exposes each individual site.
+
+Choose \(N\) labels and positive integers \(W_l\), writing \(C_l=\sum_{r=l}^b W_r\), \(C_{b+1}=0\), with \(C_1<N/2\). At every nonempty prefix of length \(l\) assign a group of \(W_l\) labels disjoint from all groups at its strict ancestors. For each label take the hull of all sites whose path avoids it. Call these the \(N\) label sets.
+
+The auxiliary sets at level \(l\) are as follows; truncate them by a common closed box containing \(X\).
+\begin{itemize}
+\item On each axis take \(C_l\) copies of the strip defined by each length-\(l\) coordinate interval, using all coordinate strings independently.
+\item For \(l\ge2\) take \(C_l\) copies of one slab per \emph{distinct} length-\((l-1)\) value \(c(P)\):
+\[
+ c(P)+\lambda_l m_l\le\sum_k y_k\le c(P)+\lambda_l m_l+\lambda_l/4 .
+\]
+\end{itemize}
+Let \(H\) be their total count. Their depth is at most
+\[
+ h_*=dC_1+(d+1)\sum_{l=2}^b C_l
+\]
+by disjointness on each axis and between distinct slabs of one level.
+
+\begin{lemma}\label{prefix}
+Every site attains auxiliary depth \(h_*\). The whole family has maximum depth \(N+h_*-C_1\), attained at all sites.
+\end{lemma}
+\begin{proof}
+For a valid prefix \(P\) of length \(l-1\), suppose \(y\) lies in a box obtained by adding arbitrary digits \(j_k\) at level \(l\). Use \(z=0\), \(c=0\) for the empty prefix. Expanding \(f\) gives
+\[
+ \sum_k y_k=c(P)+\lambda_l\sum_k j_k+E,\qquad
+ 0\le E\le5d\xi\lambda_l B^2+2dR_l<\lambda_l/4.
+\]
+Thus every site meets all the required slabs, and \(\conv X\) lies in the sum band \([m_1,m_1+1/4]\).
+
+Say a level is complete at \(y\) if its auxiliary depth bound is attained there. For \(y\in\conv X\), completeness through level \(l\) forces membership in a valid length-\(l\) box. Indeed, the axis strings must extend the preceding ones by nesting and disjointness. At the first step use the sum band just proved. At later steps the only possible slab has index \(c(P)\): the sum differs from this value by at most \(2dB\lambda_l\), each slab lies within \(2B\lambda_l\) of its own index, and distinct indices have gap greater than \(1000dB\lambda_l\). In either case integrality gives \(\sum_k j_k=m_l\). Induction proves the claim; completeness at all levels forces a site.
+
+A site misses precisely \(C_1\) label sets by exposure. If the first incomplete level is \(l\), at least \(C_l\) auxiliary incidences are lost. By box separation the point also misses all the \(C_1-C_l\) labels assigned on the preceding prefix. Outside \(\conv X\) every label set is absent. This proves the bound.
+\end{proof}
+
+Empty label hulls can be replaced by distinct isolated singletons outside the truncation box, since \(N-C_1>1\). Padding by further isolated singletons is harmless for the same reason.
+
+\subsection{One digit per selected label}
+
+Use dimension three, \(b=a\), \(m_l=6u_l\), \(W_l=\lceil N/u_l^2\rceil\), with \(u_1\ge a+1\). At each parent make the union of the child groups cover the remaining labels. There are at least \(u_l^2\) children, by choosing the first two coordinates below \(u_l\). Split the remaining labels into batches of size at most \(W_l\), enlarge short batches and fill unused children from the available labels.
+
+Given \(a\) selected label sets, assign one remaining requested label per step whenever needed. The resulting site misses all of them. If some auxiliary sets are selected, there are at most \(a-1\) requested labels. For the first digit consider
+\[
+ (j,j,m_1-2j),\qquad 0\le j\le a .
+\]
+Every coordinate varies strictly, and the squared norms decrease strictly since \(m_1\ge6(a+1)\). Each selected strip meets descendants of at most one candidate. The same holds for any selected slab: the first \(c\)-values differ by at least \(\xi\), the descendant sums vary from them by at most \(6R_1\), and the slab width is at most \(\lambda_2/4\). Thus some first digit avoids every selected auxiliary set, leaving \(a-1\) steps for the labels. Isolated singletons miss every site. This proves \(\eta>a\).
+
+As \(m_l+1\le7u_l\) and \(|G_{m_l}|\le(m_l+1)^2\),
+\begin{equation}\label{high}
+ H\le\sum_{l=1}^a C_l\left(3\cdot7^l\prod_{r\le l}u_r+
+ {\bf1}_{l\ge2}49^{l-1}\prod_{r<l}u_r^2\right).
+\end{equation}
+In both choices below the \(u_l\) are nondecreasing and at most \(2\sqrt N\), so \(C_l\le5aN/u_l^2\).
+
+For fixed \(a\), take \(N=t^{2^a}\) and \(u_l=t^{2^{l-1}}\). As \(t\to\infty\), \(C_1<N/2\) and \(H=O_a(N/t)\), since the two products in \eqref{high} divided by \(u_l^2\) are \(t^{-1}\) and \(t^{-2}\). For prescribed large \(n\), set \(t=\lfloor n^{1/2^a}\rfloor-K_a\) with a sufficiently large fixed integer \(K_a\). By the binomial expansion \(H\le n-N=O_a(n^{1-2^{-a}})\). Pad to \(n\); then \(s\le n-N+C_1\) has the desired order as an upper bound.
+
+For growing \(a\), take \(L=\log_2\log_2 n\) and
+\[
+ a=\lfloor L-\log_2\log_2 L-5\rfloor,\quad
+ N=\lfloor(1-a^{-2})n\rfloor,\quad
+ T=N^{1/(2(2^a-1))},\quad u_l=\lceil T^{2^l-1}\rceil .
+\]
+Since \(\log_2 N\ge(\log_2 n)/2\) and \(2^a\le(\log_2 n)/(32\log_2 L)\), we have \(T\ge L^8\) for large \(n\). Also \(u_a=\lceil\sqrt N\rceil\), and \(C_1/N\le5a/T^2\). After division by \(u_l^2\), the products in \eqref{high} are at most \(2^l T^{-l}\) and \(4^{l-1}T^{-2l}\), respectively, by summing \(2^r-1\). Hence
+\[
+ H/N\le5a\sum_{l\ge1}\bigl(3(14/T)^l+(196/T^2)^l\bigr)
+ =O(a/T)=o(a^{-2}).
+\]
+Padding to \(n\) gives \(s=O(n/a^2)\). These three-dimensional families embed in all higher dimensions.
+
+\subsection{Two scales with several requests at the last digit}
+
+Suppose \(2\le a\le D=d-1\). Use the same construction in \(\R^d\), with \(b=2\) and
+\[
+ W_1=W=\lceil N^{(a-1)/D}\rceil,\quad W_2=a-1,\quad
+ u=\lceil(N/W)^{1/D}\rceil,\quad
+ m_1=2D(a+1)u,\quad m_2=DW.
+\]
+Here \(C_1<N/2\) for large \(N\). Cover the labels by at most \(u^D\) groups of size \(W\), extending a final short group if needed. Index them by distinct vectors \(v\in\{0,\ldots,u-1\}^D\). Assign each group to \(a+1\) first digits with first \(D\) coordinates \(v_k+ju\), \(0\le j\le a\), completing the last coordinate to sum \(m_1\). The digits are distinct across groups and copies. Their last coordinate exceeds every other one; thus along each group the squared norm strictly decreases, as seen by differentiating in the common shift. As before each auxiliary set meets descendants of at most one copy of a given group. Fill unused first digits arbitrarily with groups of size \(W\).
+
+At each parent assign every possible \((a-1)\)-subset outside its group to some child, filling extra children arbitrarily. This is possible since \(|G_{m_2}|\ge W^D\ge N^{a-1}\). For any selection of \(a\) members choose a group containing one selected label if there is one, otherwise any group. Choose a copy avoiding the selected auxiliary sets. At most \(a-1\) requested labels remain outside the group, so some child excludes all of them. Thus \(\eta>a\).
+
+The number of first \(c\)-values is at most \(m_1^2+1\), since each equals \(m_1+\xi\sum i_k^2\). Hence, using \(u=O(W)\),
+\[
+ H=O_{a,d}(m_1 W+m_1m_2+m_1^2)
+ =O_{a,d}(uW)=O_{a,d}(N^\beta),\qquad
+ \beta=\frac aD-\frac{a-1}{D^2}<1 .
+\]
+Take \(N=\lfloor n-Kn^\beta\rfloor\) for a sufficiently large constant \(K\), and pad to \(n\). Then \(s\le n-N+C_1=O_{a,d}(n^\beta)\).
+
+Finally, in all the constructions sufficiently small positive closed Euclidean thickenings preserve the whole nerve. Otherwise some fixed empty intersection would become nonempty for thicknesses tending to zero, contradicting compactness by passage to a subsequence. Choose radii successively to avoid coincidences, since the support value in a fixed direction strictly increases with radius. This proves Theorem~\ref{geom}.
+
+\section{Two counting inequalities for Leray complexes}
+
+We turn to Theorem~\ref{abstract}. In a restriction to \(N\) elements, codimension means \(N\) minus face size. We need to count facets of different sizes because restricting a maximum face to a sample need not give a maximum face of the restriction.
+
+\begin{lemma}\label{count}
+Let \(Y\) be \(d\)-Leray over a field with minimum facet codimension \(u\). At most \(\binom{t+d}{d}\) facets have codimension at most \(t\), for each integer \(t\ge0\). Also, for a set \(S\) sampled by retaining elements independently at rate \(p\),
+\[
+ \Pr(S\in Y)\le\Pr(\Bin(u+d,p)\le d),
+\]
+where \(\Bin(m,p)\) denotes a binomial variable.
+\end{lemma}
+
+The second statement is a sampling form of the upper bound theorem of Kalai; for convex families see also Eckhoff \cite{eckub}. We give a joint proof via Alexander duality; compare the discussion following Theorem 13 of Alon, Kalai, Matou\v{s}ek and Meshulam \cite{akmm}.
+
+\begin{proof}
+Both assertions are clear for a simplex, so let \(u>0\). Extend the field to an infinite one if necessary; scalar extension preserves homology vanishing. In the polynomial ring \(A\) in \(N\) variables indexed by the ground set \(V\), let \(I\) be generated by the squarefree monomials on complements of facets. These are precisely its minimal generators. This is the Stanley--Reisner ideal of \(Y^*=\{W:V\setminus W\notin Y\}\).
+
+The projective dimension of \(A/I\) is at most \(d+1\). Indeed, links are \(d\)-Leray: on each restriction Mayer--Vietoris for the union of a vertex deletion and its closed star gives vanishing in degrees at least \(d\) for the intersection, the link. Iterate for larger faces. By Hochster's formula \cite[Theorem 1.3]{km}, for \(i\ge1\) and \(j\ge1\) the graded Betti number \(\beta_{i,j}(A/I)=\beta_{i-1,j}(I)\) is the sum over \(|W|=j\) of the dimensions of the reduced homology of \(Y^*[W]\) in degree \(j-i-1\). If \(V\setminus W\) is a nonface this restriction is a simplex. Otherwise it is the Alexander dual on \(W\) of the link of \(V\setminus W\) in \(Y\). Combinatorial Alexander duality \cite{bt} gives the reduced cohomology dimension of that link in degree \(i-2\). Hence \(i\ge d+2\) gives zero.
+
+By Auslander--Buchsbaum \cite{stacks} the depth at the homogeneous maximal ideal is at least \(N-d-1\). Take \(\max(0,N-d-1)\) independent linear forms regular on \(A/I\), at each step avoiding the finitely many associated primes, none of which contains all linear forms while depth is positive. Mod out by the forms, adjoining unused variables if necessary, to obtain a polynomial ring \(R\) on \(d+1\) variables. Let \(J\) be the resulting image ideal extended to \(R\). A minimal graded resolution stays exact because the Koszul complex of the forms computes zero higher Tor by regularity, and stays minimal because positive-degree entries cannot become units. Polynomial extension is flat. Generator counts in each degree are therefore preserved. Comparing Hilbert series via the resolutions and subtracting quotient series from ring series gives
+\[
+ (1-z)^N H_I(z)=(1-z)^{d+1}H_J(z).
+\]
+In degree \(j\ge1\) the minimal generator count of \(J\) is
+\(\dim J_j-\dim R_1J_{j-1}\le\dim J_j-\dim J_{j-1}\) by multiplication by one variable in \(R\). Summing through \(t\) bounds the count by \(\dim R_t=\binom{t+d}{d}\).
+
+For \(0<p<1\) choose independent monomial exponents with probabilities \(p(1-p)^h\) for \(h=0,1,\ldots\). Their zero set has the law of \(S\) and is a face exactly when the monomial belongs to \(I\). Since \(J\) starts in degree \(u\),
+\[
+ \Pr(S\in Y)=p^NH_I(1-p)=p^{d+1}H_J(1-p)
+ \le p^{d+1}\sum_{j\ge u}\binom{j+d}{d}(1-p)^j .
+\]
+This counts at least \(u\) failures before the \((d+1)\)st success, equivalently at most \(d\) successes in the first \(u+d\) trials. Continuity covers both endpoints.
+\end{proof}
+
+\section{A fixed number of transversal elements}
+
+Write \(F\) for a maximum face, \(M=V\setminus F\). We will mark small subsets so that each \(a\)-subset of any such \(M\) contains a marked set. The first step is to distinguish a sampled face from earlier faces whenever its complement still contains sufficiently many well-distributed unmarked subsets.
+
+\begin{lemma}\label{weight}
+Give \(M\) nonnegative weights \(w_v\) summing to one with \(w_v\le B/t\), \(t\ge1\). Sample \(V\) independently at rate \(p=\min(1,C/t)\), giving restrictions \(F',M'\). For fixed \(B>0\), \(0<\varepsilon,\gamma<1\), and all sufficiently large \(C=C(d,B,\varepsilon,\gamma)\), with probability at least \(1-\gamma\) every face containing \(F'\) has weight less than \(\varepsilon p\) in \(M'\).
+\end{lemma}
+\begin{proof}
+For \(p=1\) use maximality. Otherwise fix \(\theta>0\) with \(e^{-\theta}\le\varepsilon/4\), then a large \(L\), and finally \(C\) so large that \(LB/C\le\varepsilon/8\). The total sampled weight \(W\) has mean \(p\) and variance at most \(pB/t\); thus \(W\le(1+\varepsilon/4)p\) except with probability at most \(\gamma/2\) for large \(C\).
+
+Keep \(F'\) and thin the sampled elements of \(M'\) independently at rates \(Lw_v/p\). If the bound on \(W\) holds but a face containing \(F'\) has sampled weight at least \(\varepsilon p\), fix such a face before thinning. The conditional probability that the resulting set is a face is at least
+\[
+ \prod_{v\in M'\text{ outside this face}}(1-Lw_v/p)
+ \ge \exp(-(1-\varepsilon/2)L),
+\]
+since the outside weight is at most \((1-3\varepsilon/4)p\) and \(\log(1-x)\ge-(1+\varepsilon/4)x\) for \(0\le x\le\varepsilon/8\).
+
+Equivalently, preselect \(U\subset M\) at independent rates \(Lw_v/p\), then sample \(F\cup U\) at rate \(p\). This restriction has minimum facet codimension \(|U|\), since \(F\) is maximum. By Lemma~\ref{count} and the negative exponential moment of the binomial variable, the conditional face probability is at most
+\(e^{d\theta}(1-(1-e^{-\theta})p)^{|U|}\).
+Averaging this power exactly gives the upper bound
+\[
+ e^{d\theta}\prod_{v\in M}(1-(1-e^{-\theta})Lw_v)
+ \le \exp(d\theta-(1-\varepsilon/4)L).
+\]
+Comparison bounds the exceptional probability by \(\gamma/2+\exp(d\theta-\varepsilon L/4)\le\gamma\) for large \(L\).
+\end{proof}
+
+\begin{lemma}\label{partite}
+Let \(\mathcal H\) be a nonempty family of \(e\) distinct \(j\)-subsets of \(M\), \(j\ge1\). Suppose every \(l\)-subset, \(1\le l\le j\), is in at most \(e/t^l\) edges, \(t\ge1\). Sample at \(p=\min(1,C/t)\) for sufficiently large \(C=C(d,j)\). With probability at least \(3/4\), no face containing \(F'\) meets every fully sampled edge.
+\end{lemma}
+\begin{proof}
+Order each edge arbitrarily. Color the vertices independently and uniformly with \(j\) colors, keeping edges whose \(i\)th vertex has color \(i\) for every \(i\). Fix a coloring retaining \(e_0\ge e/j^j\) edges, possible by averaging. Their \(l\)-subset counts are at most \(Ae_0/t^l\) with \(A=j^j\). It suffices to prove the claim for these retained edges. Assume \(p<1\), since otherwise maximality suffices.
+
+Let \(Z\) count fully sampled retained edges. Then
+\[
+ \E Z=p^je_0,\qquad
+ \operatorname{Var} Z\le p^{2j}e_0^2 A\sum_{l=1}^j\binom jl C^{-l}.
+\]
+Indeed for each edge at most \(\binom jl Ae_0/t^l\) edges overlap it in exactly \(l\) vertices, and the joint survival probability is \(p^{2j-l}\). Disjoint pairs are independent. Thus \(Z\ge p^je_0/2\) except with probability at most \(1/16\) for large \(C\).
+
+Fix a color \(i\). Reveal the samples in all other colors but not in \(F\) or color \(i\). For each vertex \(v\) of color \(i\), let \(b_v\) be the number of retained edges through it with all other vertices sampled, divided by \(p^{j-1}e_0\). Then
+\[
+ \E\sum_v b_v=1,\qquad
+ \E\sum_v b_v^2\le\frac A t\sum_{l=1}^j\binom{j-1}{l-1} C^{-(l-1)}
+ \le A2^{j-1}/t .
+\]
+For the latter count, a pair sharing \(l\) vertices including its color-\(i\) vertex requires \(2j-l-1\) other vertices sampled.
+
+Choose large \(D_0,B_0\) and small \(\kappa>0\) depending only on \(j\), before choosing \(C\). We allow four errors, each of probability at most \(1/(32j)\).
+\begin{enumerate}
+\item The total \(b\)-weight exceeds \(D_0\), controlled by Markov's inequality.
+\item Discard weights greater than \(B_0/t\). Their expected sampled mass is at most \(pA2^{j-1}/B_0\) by the second moment and independence. Thus the probability it reaches \(p/(8j)\) is small enough.
+\item If the undiscarded total is below \(\kappa\), the conditional probability its sampled mass reaches \(p/(8j)\) is at most \(8j\kappa\).
+\item For an undiscarded total in \([\kappa,D_0]\), normalize by this total. Each normalized weight is at most \(B_0/(\kappa t)\). Lemma~\ref{weight} with \(\varepsilon=1/(8jD_0)\), \(\gamma=1/(32j)\) bounds the probability that any face containing \(F'\) receives sampled undiscarded mass at least \(p/(8j)\). This holds conditionally on the other colors, since their weights in this application are zero and the remaining samples are independent.
+\end{enumerate}
+Outside these errors each such face receives sampled \(b\)-mass less than \(p/(4j)\) in color \(i\). Taking the union bound over colors and including the estimate for \(Z\), the failure probability is at most \(1/8+1/16\). On success, each such face meets fewer than \(j(p/(4j))p^{j-1}e_0=p^je_0/4\) fully sampled retained edges, since each hit contributes at least once. This is less than \(Z\).
+\end{proof}
+
+\begin{corollary}\label{greedy}
+Let \(M_1,\ldots,M_m\) be complements of maximum faces, each carrying a family \(\mathcal H_i\) as in Lemma~\ref{partite} with common \(j,t\), \(1\le t\le s\). If no edge of \(\mathcal H_i\) is contained in any earlier \(M_h\), then \(m=O_{d,j}((s/t)^d)\).
+\end{corollary}
+\begin{proof}
+Take one sample as in the lemma. For each \(i\) with probability at least \(1/2\) the lemma succeeds and \(|M_i'|\le4ps\), by Markov's inequality. Fix a sample with at least \(m/2\) such indices. Extend each good sampled face to a facet of the restriction. These facets are distinct: a common extension for \(h<i\) would contain the sampled part of \(V\setminus M_h\), meeting every fully sampled edge of \(\mathcal H_i\). Apply Lemma~\ref{count} with codimension at most \(4ps\) and use \(ps\le Cs/t\).
+\end{proof}
+
+\begin{proof}[Lower bound on the deficit in Theorem~\ref{abstract}, part 1]
+Assume \(\eta>a\). Then \(s\ge1\). Let
+\[
+ T=s^{1/(q^a-1)},\qquad r_j=sT^{-(q^j-1)}\quad(0\le j\le a),
+ \qquad R_j=\prod_{i=1}^j r_i .
+\]
+Thus \(r_0=s\), \(r_a=1\), \(R_0=1\), and the \(r_j\) are nonincreasing.
+
+At each stage \(j=1,\ldots,a\) we mark a family \(\mathcal E_j\) of exceptional \(j\)-sets. A set is uncovered if it contains no marked set. At the end of stage \(j\) every complement \(M\) will contain at most \(R_j\) uncovered \(j\)-sets; at the last stage we reduce this number to zero.
+
+Start \(\mathcal E_j\) empty. An operation chooses a complement \(M\) and marks all its currently uncovered \(j\)-sets. These sets form a hypergraph with \(l\)-subset counts at most \(R_{j-l}\): deleting the specified \(l\) elements leaves an uncovered set controlled at a previous stage, or the empty set. No edge lies in any previously processed complement at this stage. When the edge count exceeds \(tR_{j-1}\) with \(1\le t\le r_{j-1}\), the hypothesis of Lemma~\ref{partite} holds since \(R_{j-1}/R_{j-l}\ge t^{l-1}\).
+
+First operate as long as some complement has more than \(r_{j-1}R_{j-1}\) uncovered \(j\)-sets. By Corollary~\ref{greedy} and the one-element degree bound, these operations mark at most
+\[
+ O_{d,j}((s/r_{j-1})^d\,sR_{j-1})
+\]
+sets. Next lower the threshold \(tR_{j-1}\) by halving \(t\) from \(r_{j-1}\) until reaching \(r_j\), stopping at \(r_j\) rather than overshooting. At each new threshold, operate while any complement exceeds it. Each operation marks at most \(2tR_{j-1}\) sets by the preceding threshold. Summing the corollary's bounds geometrically over these steps costs
+\[
+ O_{d,j}(s^d R_{j-1} r_j^{1-d}).
+\]
+This covers the first cost as well since
+\((s/r_{j-1})(r_j/r_{j-1})^{d-1}=T^{-1}\).
+At \(j=a\) the threshold alone does not ensure full coverage. Process all remaining nonempty families with \(t=1\), for which the codegree condition is automatic. This costs \(O_{d,a}(s^dR_{a-1})\), already within the displayed bound.
+
+The identity
+\[
+ (d-1)(q^j-1)-\sum_{i=1}^{j-1}(q^i-1)=j
+\]
+gives \(|\mathcal E_j|=O_{d,j}((sT)^j)\). Since every \(a\)-set misses some maximum face, it lies in a complement and must contain a marked set. A uniform random \(a\)-subset thus gives
+\[
+ 1\le\sum_{j=1}^a |\mathcal E_j|\binom aj\big/\binom nj .
+\]
+Consequently \(n=O_{a,d}(sT)=O_{a,d}(s^{q^a/(q^a-1)})\), proving the claim.
+\end{proof}
+
+\section{Transversals of growing size}
+
+The constants in the preceding proof depend on \(a\). To control growing \(a\), we organize complements by their distance \(|M\triangle M'|\) and count the levels at which random elements first appear. Assume \(1\le s<n\); at \(s=0\) a single element suffices.
+
+\begin{lemma}\label{pack}
+For \(0<r\le s\), the number of maximum-face complements in any collection with pairwise distances greater than \(r\) is at most
+\[
+ O_d\bigl((s/r)^d\log^d(2s/r)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let \(m\ge1\) be the number in the collection. Sample the ground set independently at rate \(p=\min(1,C_d\log(2m)/r)\) with \(C_d\) sufficiently large. The union of two corresponding maximum faces has minimum facet codimension in its restriction equal to half their distance, say \(u>r/2\). The probability that the sampled part of this union is a face is zero if \(p=1\), and otherwise at most
+\(\exp(d-(1-e^{-1})pu)\le1/(8m^2)\)
+by Lemma~\ref{count} and the negative exponential moment.
+
+With probability at least \(7/8\) no pair has such a collision. Also, with probability at least \(1/2\), at least half the faces have sampled codimension at most \(4ps\), by Markov's inequality first for each face and then for the number of failures. Fix a sample with both properties. Extend these restricted faces to facets in the sample. No two extensions coincide, so
+\[
+ m/2\le\binom{\lfloor4ps\rfloor+d}{d}
+ \le O_d((s/r)^d\log^d(2m)).
+\]
+To invert this inequality put \(x=m^{1/d}\), \(y=s/r\). Then \(x\le C y\log(2x)\); at \(x=A y\log(2y)\) the reverse strict inequality holds for sufficiently large \(A=A(C)\), and \(x/\log(2x)\) increases thereafter.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{abstract}, part 2]
+Fix a real \(D'>d\) and put \(Q=D'/(D'-1)\). For \(k=0,\ldots,K=\lfloor\log_2 s\rfloor+1\) take a maximal collection as in Lemma~\ref{pack} at radius \(s2^{-k}\). Its size is at most \(C2^{D'k}\), absorbing the polynomial in \(k\) into the exponential. The last collection contains every complement. Regard the collections as levels of a tree, attaching each node to a node within the preceding radius at the preceding level by maximality, and level zero to an empty root. Label a node by the elements of its complement not in its parent's complement. A level-\(k\) label has size at most \(2s2^{-k}\). Each last-level complement is covered by the labels along its path, even if elements disappear and reappear.
+
+Take \(a\) independent uniform draws from \(V\) with replacement, where \(a\to\infty\). They give a transversal unless some last-level complement contains all of them. Set
+\[
+ k_0=\lceil3\log_2 a\rceil,\qquad
+ h=\left\lceil as/n+3\sqrt{a(D'+2)\log a}\right\rceil .
+\]
+Except with probability \(o(1)\), every node at level \(\min(k_0,K)\) contains at most \(h\) draws in its complement. Indeed Hoeffding's inequality \cite{hoeff} gives failure probability at most \(a^{-18(D'+2)}\) per node and there are \(O(a^{3D'})\) nodes there. For \(\omega\ge\delta n\) we have \(h\le(1-\delta+o(1))a\). If \(K\le k_0\) this already suffices.
+
+Otherwise restart each path at level \(k_0\) by using the entire complement there as its initial label, leaving subsequent labels unchanged. If a last-level complement contains all draws, ignore \(h\) positions including all draws in the restart label. On the concentration event this is possible. Order the remaining positions by first appearance in the later labels, breaking ties arbitrarily. Set aside the earliest \(m=\lceil2D'\rceil\) of these positions and write \(k_1\le\cdots\le k_b\) for the appearance levels of the last \(b=a-h-m>0\).
+
+Put
+\[
+ B_0=\frac C{1-2^{-(D'-1)}},\quad c=\log_2(8\max(1,B_0)),\quad
+ L=\log_2\frac{n}{4as},\quad U=L+k_0-c .
+\]
+Since \(L\ge-\log_2(4a)\), we have \(U>0\) eventually. Set \(t_j=k_0+U(Q^j-1)\). We bound the probability of any path and choice of positions with \(k_i>t_i\) for \(i<j\) but \(k_j\le t_j\).
+
+Fix the node of the \(j\)th appearance at depth \(k\le t_j\). Its ancestors are determined. The \(j\)th draw lies in its label, of size at most \(2s2^{-k}\). Each earlier draw \(i\) lies in the union of ancestral labels at levels \(l>t_i\) through the current node inclusive. This union has size at most \(4s2^{-t_i}\) by geometric summation. The same bound with \(k_0\) in place of \(t_i\) applies to each of the \(m\) set-aside draws. There are at most \(a^{j+m}\) choices of these ordered distinct positions, with no need to specify ignored positions. Independence and summation over \(k\) bound the probability by
+\[
+ B_0\,2^{-(j+m)L+(D'-1)t_j-\sum_{i=1}^{j-1}t_i-mk_0}
+ =B_0\,2^{D'k_0-m(k_0+L)-cj}.
+\]
+Here \((D'-1)(Q^j-1)-\sum_{i=1}^{j-1}(Q^i-1)=j\). Since \(m\ge2D'\) and \(k_0\ge3\log_2 a\), the exponent is at most \(-cj\) for large \(a\). Summing gives less than \(1/4\). If \(t_b\ge K\), some such first failure of \(k_j>t_j\) is necessary on every offending path. Including the concentration exception, the probability of any offending path is therefore less than one.
+
+For fixed \(\varepsilon>0\) take \(a=\lceil(1+\varepsilon)\delta^{-1}\log_Q\log n\rceil\). Then \(b\ge(\delta-o(1))a\), so \(Q^b\ge(\log n)^{1+\varepsilon/2}\) eventually and \(t_b\ge K\). We obtain \(\eta\le a\). Take the upper limit as \(n\to\infty\), then let \(\varepsilon\downarrow0\) and \(D'\downarrow d\). For \(s=o(n)\) we may finally let \(\delta\uparrow1\).
+\end{proof}
+
+\section{Matching examples in the collapsible class}
+
+We replace the geometric coordinate tests of Section~\ref{construct} by an abstract face rule. This allows all digits on all \(d\) axes to vary independently.
+
+Use \(N\) ordinary vertices and \(a\) levels, with digit alphabet \(\{1,\ldots,u_l\}\) at level \(l\) on each axis. Assume \(u_1>a\). Set
+\[
+ W_l=\lceil N/u_l^d\rceil,\qquad C_l=\sum_{j=l}^a W_j,\qquad
+ C_{a+1}=0,\qquad C_1<N/2 .
+\]
+For each axis and each nonempty digit string through level \(l\) create \(C_l\) distinct auxiliary vertices, called its copies. At every simultaneous prefix (one equal-length string per axis) of positive length \(l\), assign \(W_l\) ordinary vertices disjoint from all assignments at strict ancestors. Under each parent cover all still available ordinary vertices by the child assignments. This is possible since there are \(u_l^d\) children and \(u_l^d W_l\ge N\); complete short batches and fill unused children from the available vertices.
+
+A face may take auxiliary vertices forming a chain of prefixes on each axis, copies unrestricted. Its state is the tuple of longest selected strings, empty on unused axes. Let \(l\) be the minimum length in the state. The face may take any ordinary vertices except those assigned at its simultaneous prefixes of lengths \(1,\ldots,l\). This rule is hereditary. A full state with all lengths \(a\) allows a face of size
+\[
+ \omega=N-C_1+d\sum_{j=1}^a C_j .
+\]
+If \(l<a\), ordinary availability increases by \(C_{l+1}\) but at least one axis loses at least \(C_{l+1}\) auxiliary vertices. Thus \(\omega\) is the maximum. To avoid any \(a\) ordinary vertices, exclude one remaining request per level. If any auxiliary vertices are selected among the \(a\), avoid all of them by choosing the first digit on each axis different from their first digits there. The remaining \(a-1\) levels suffice for the ordinary requests. Taking all permitted vertices of the resulting full state gives \(\eta>a\).
+
+To collapse, process states by decreasing sum of lengths, ties arbitrary. Within a state, order the copies at the longest string on each used axis and partition faces by the tuple of first selected copy indices there. Process tuples in increasing lexicographic order. For each tuple take \(\sigma\) consisting of these designated copies, at most \(d\) in all. A remaining face containing \(\sigma\) must be in this state, since every strict coordinatewise extension has been processed. Its tuple is coordinatewise at most the designated tuple, hence equal by the order. The faces of this state and tuple form a single interval from \(\sigma\) to the face containing all permitted ordinary vertices, all copies at shorter nonempty prefixes and all copies at the longest strings from the designated indices onward. This is a valid collapse; the empty state removes the last simplex.
+
+Take
+\[
+ T=N^{1/q^a},\qquad u_l=\left\lceil T^{q^{l-1}/(d-1)}\right\rceil .
+\]
+For \(T\ge2\) the product of the \(u_j\) through \(l\) is at most \(A_d T^{q^l-1}\), since the rounding factor is at most
+\(\exp(\sum_{j\ge1}2^{-q^{j-1}/(d-1)})=:A_d\).
+Also \(W_l\le2NT^{-q^l}\) since \(q^l\le q^a\). Thus \(C_l\le2aNT^{-q^l}\), and the number of auxiliary vertices is
+\[
+ H=d\sum_{l=1}^a C_l\prod_{j=1}^l u_j\le2dA_d a^2 N/T.
+\]
+For fixed \(a\) take \(N=\lfloor n-K n^{1-\rho^a}\rfloor\) with \(K>2dA_da^2+1\). For growing \(a\) instead take
+\[
+ N=\lfloor(1-1/\sqrt{\log n})n\rfloor,\qquad
+ a=\lfloor\log_q\log N-\log_q\log\log N\rfloor .
+\]
+Then \(\log T\ge\log\log N\), so \(a^2/T=o(1/\sqrt{\log n})\). In both cases \(u_1>a\), \(C_1<N/2\) and \(N+H\le n\) eventually. Add isolated vertices to reach \(n\); they can be collapsed first and do not affect maximum faces. The deficit is at most \(n-N+C_1\), giving \(O_{a,d}(n^{1-\rho^a})\) in the first case and \(o(n)\) with \(a=(1-o(1))\log_q\log n\) in the second. This completes Theorem~\ref{abstract}.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{akmm}
+N. Alon, G. Kalai, J. Matou\v{s}ek and R. Meshulam,
+\href{https://doi.org/10.1016/S0196-8858(02)00003-9}{Transversal numbers for hypergraphs arising in geometry},
+Advances in Applied Mathematics \textbf{29} (2002), 79--101.
+
+\bibitem{bt}
+A. Bj\"orner and M. Tancer,
+\href{https://arxiv.org/abs/0710.1172}{Combinatorial Alexander duality: a short and elementary proof},
+Discrete \& Computational Geometry \textbf{42} (2009), 586--593.
+
+\bibitem{cs}
+K. L. Clarkson and P. W. Shor,
+\href{https://page.math.tu-berlin.de/~felsner/Lehre/SemProbMeth/10e-clarkson-shor.pdf}{Applications of random sampling in computational geometry, II},
+Discrete \& Computational Geometry \textbf{4} (1989), 387--421.
+
+\bibitem{eckub}
+J. Eckhoff, An upper-bound theorem for families of convex sets,
+Geometriae Dedicata \textbf{19} (1985), 217--227.
+
+\bibitem{eck}
+J. Eckhoff,
+\href{https://doi.org/10.1007/978-3-642-55566-4_16}{A survey of the Hadwiger--Debrunner \((p,q)\)-problem},
+in \emph{Discrete and Computational Geometry: The Goodman--Pollack Festschrift}, Springer, 2003, 347--377.
+
+\bibitem{gw}
+B. G\"artner and E. Welzl,
+\href{https://people.inf.ethz.ch/gaertner/subdir/texts/own_work/sampling.pdf}{A simple sampling lemma: analysis and applications in geometric optimization},
+manuscript, 2001.
+
+\bibitem{hoeff}
+W. Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables},
+Journal of the American Statistical Association \textbf{58} (1963), 13--30.
+
+\bibitem{hj}
+A. Holmsen, A. Jung, B. Keszegh, D. G. Simon and G. Tardos,
+\href{https://arxiv.org/abs/2604.21588v1}{Piercing all maximum cliques in hypergraphs},
+arXiv:2604.21588v1 (2026), \href{https://arxiv.org/abs/2604.21588v2}{withdrawn in version 2}.
+
+\bibitem{job}
+A. S. Jobson, A. E. K\'ezdy, J. Lehel, T. J. Pervenecki and G. T\'oth,
+\href{https://arxiv.org/abs/1912.08080}{Petruska's question on planar convex sets},
+arXiv:1912.08080 (2019).
+
+\bibitem{kal}
+G. Kalai,
+\href{https://doi.org/10.1007/BF02761162}{Intersection patterns of convex sets},
+Israel Journal of Mathematics \textbf{48} (1984), 161--174.
+
+\bibitem{km}
+G. Kalai and R. Meshulam,
+\href{https://arxiv.org/abs/math/0601745}{Intersections of Leray complexes and regularity of monomial ideals},
+arXiv:math/0601745 (2006).
+
+\bibitem{kez}
+A. E. K\'ezdy and J. Lehel,
+\href{https://arxiv.org/abs/2208.11573}{An asymptotic resolution of a conjecture of Szemer\'edi and Petruska},
+Discrete Mathematics \textbf{346} (2023), 113469.
+
+\bibitem{kl}
+M. Kim and A. Lew,
+\href{https://doi.org/10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006.
+
+\bibitem{mo}
+L. Montejano and D. Oliveros,
+\href{https://doi.org/10.1007/s00454-010-9296-6}{Tolerance in Helly-type theorems},
+Discrete \& Computational Geometry \textbf{45} (2011), 348--357.
+
+\bibitem{stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/090U}{Auslander--Buchsbaum} and
+\href{https://stacks.math.columbia.edu/tag/062D}{Koszul regular sequences}.
+
+\bibitem{sp}
+E. Szemer\'edi and G. Petruska, On a combinatorial problem I,
+Studia Scientiarum Mathematicarum Hungarica \textbf{7} (1972), 363--374.
+
+\bibitem{plane}
+A. Tolmachev,
+\href{https://opencombgeo.github.io/preprints/planar-tolerant-helly-near-linear.pdf}{A near-linear bound for Helly's theorem with tolerance in the plane},
+\href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry} (2026).
+
+\bibitem{weak}
+A. Tolmachev,
+\href{https://opencombgeo.github.io/preprints/weak-nets-generic-projections.pdf}{Weak epsilon-nets under generic projections},
+\href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry} (2027).
+
+\bibitem{tuza}
+Z. Tuza,
+\href{https://www.sciencedirect.com/science/article/pii/0095895685900437}{Critical hypergraphs and intersecting set-pair systems},
+Journal of Combinatorial Theory, Series B \textbf{39} (1985), 134--145.
+
+\bibitem{weg}
+G. Wegner, \(d\)-collapsing and nerves of families of convex sets,
+Archiv der Mathematik \textbf{26} (1975), 317--321.
+\end{thebibliography}
+\end{document}

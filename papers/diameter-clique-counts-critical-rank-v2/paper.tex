@@ -1,0 +1,578 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Clique counts in Euclidean diameter graphs}
+\author{Alexander Tolmachev}
+\date{2 January 2027 · v2 (first published 28 December 2026)}
+\hypersetup{pdftitle={Clique counts in Euclidean diameter graphs},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $X$ be a set of $n$ points of diameter one in $\R^d$. We prove that the number of $k$-cliques in its diameter graph is $O_d(n^{d-k+1})$, with the stronger bound $O_d(n^{k-1})$ when $d=2k-1$. This proves the upper bounds conjectured by Frankl and Kupavskii. We also determine exactly when these bounds are sharp in order of magnitude; in particular, the conjectured cubic bound for four vertices in dimension six can be reduced to $O_\varepsilon(n^{2+\varepsilon})$ for every $\varepsilon>0$. In fact we determine the logarithmic growth exponent of the maximum clique count for every dimension and rank. On a sphere of radius at least $1/\sqrt2$ in $\R^d$ we obtain $O_d(n^{d-k})$ uniformly in the radius. The proof combines a dimension bound for disjoint simplices with a dual analysis of the diameter-cutting recurrence. At the limiting dimensions we compare simultaneous variations at two different scales and use a deletion argument on their supports. At radius $1/\sqrt2$ we also use the incidence graph of a three-dimensional polytope.
+\end{abstract}
+\noindent\textbf{Keywords:} diameter graph, regular simplex, clique, cutting, incidence bound.
+
+\section{Introduction}
+
+How many copies of a unit regular simplex can an $n$-point set of diameter one contain? We write $k$ for the number of vertices, not the dimension of the simplex. Following Frankl and Kupavskii~\cite{fk}, let $\mathrm{DIAM}(d,k,n)$ denote the maximum number of such copies in $\R^d$. They are the $k$-cliques of the graph joining pairs at distance one. For $k\ge2$ we may allow sets of diameter at most one without changing the maximum.
+
+We use the following partite notation throughout. Given $P_1,\ldots,P_k\subset\R^d$ with $|P_i|\le n$ and $\diam(\bigcup_i P_i)\le1$, let $F(P_1,\ldots,P_k)$ count ordered tuples $x$ with $x_i\in P_i$ and $|x_i-x_j|=1$ for every $i\ne j$. We call these \emph{unit tuples}. The parts may overlap. Taking every part equal to $X$ counts each clique $k!$ times.
+
+\begin{theorem}\label{main}
+For $d\ge2$ and $2\le k\le d+1$,
+\[
+ F(P_1,\ldots,P_k)=O_d\bigl(\min\{n^k,n^{d-k+1}\}\bigr).
+\]
+If $d=2k-1$, then $F(P_1,\ldots,P_k)=O_d(n^{k-1})$.
+\end{theorem}
+
+In particular this proves Conjecture~2 of Frankl and Kupavskii~\cite[p.~3]{fk}, which asks for the upper bounds on $\mathrm{DIAM}(d,k,n)$ for $k\le d$. The accompanying assertion of sharpness, however, fails: for $t=d-k+1$ and $t<k<2t-1$ we obtain a power saving over $n^t$ (Theorem~\ref{sharp}). Their Theorem~2 gives $O_{d,\varepsilon}(n^{d/2+\varepsilon})$. For $k=d$, the theorem of Kupavskii and Polyanskii~\cite[Theorem~5]{schur} on Schur's conjecture gives the more precise bound $n$. The count of regular simplices without a diameter restriction is a different problem; see, for instance, Clemen, Dumitrescu and Liu~\cite{cdl}.
+
+The first rank at which the conjecture improves on $n^k$ is $k=\lfloor d/2\rfloor+1$. In dimensions two and three the relevant linear bounds on diameter edges are due to Hopf and Pannwitz, and to Gr\"unbaum, Heppes and Straszewicz, respectively (see~\cite[Section~1]{swan}). The triangle cases in dimensions four and five follow from Kupavskii~\cite[Theorem~5(2)]{kup} and Frankl and Kupavskii~\cite[Theorem~9]{fk}. The first edition of this paper~\cite{first} treated this first rank in every dimension. The present extension to higher ranks uses a simultaneous estimate on spheres. Put $\rho=1/\sqrt2$.
+
+\begin{theorem}\label{sphere}
+Suppose all parts lie on a common sphere of radius $R$ in $\R^d$.
+\begin{enumerate}
+\item If $R\ge\rho$ and $2\le k\le d$, then $F(P_1,\ldots,P_k)=O_d(n^{d-k})$.
+\item If $R>0$, $R\ne\rho$, $d\ge5$ and $k=\lfloor(d-1)/2\rfloor+1$, then $F(P_1,\ldots,P_k)=O_d(n^{k-1})$.
+\end{enumerate}
+Both bounds are uniform in $R$.
+\end{theorem}
+
+Part~2 is the spherical result of~\cite{first}. It also covers small radii. One cannot simply include $R=\rho$ in that statement: on $k$ mutually orthogonal circles of radius $\rho$ centered at the origin in $\R^{2k}$, one short arc per circle gives $n^k$ unit tuples. On the other hand, this same radius must be included in part~1 because it is preserved when a vertex is fixed.
+
+\paragraph{Outline.}
+Write $t=d-k+1$ in space and $t=d-k$ on a sphere of radius at least $\rho$. Our main task is the bound $O_d(n^t)$. If there are few disjoint tuples we fix one vertex and argue by induction. Otherwise the matching obstruction of~\cite{match} bounds the dimensions left after imposing complete unit adjacencies. We turn these bounds into a strict saving in the cutting program of Frankl and Kupavskii~\cite[Section~4.3]{fk}. The key step assigns the excess of dual variables above $1/2$ to deficits at neighboring variables. Equality forces $k=2t$ and a restricted pattern of dimensions. Two ingredients rule out the remaining patterns: a Ramsey argument when $(k,t)=(4,2)$ and a simultaneous subdivision of pairs of parts at radius $\rho$. We then give the critical-rank argument of~\cite{first} for the additional bounds. Finally, a simultaneous near-and-far variation argument for small spheres and a strengthened dimension inequality give the logarithmic exponent in every rank.
+
+\section{Disjoint tuples and the four-vertex case}
+
+In this section and in the proof of the $n^t$ estimate, the spherical case always assumes $R\ge\rho$ and the sphere is centered at the origin. A matching is a collection of unit tuples whose sets of vertices are pairwise disjoint.
+
+\begin{lemma}\label{matching}
+For ambient dimensions at most $d$ there is a constant $M_d$ with the following property. If a matching has more than $M_d$ tuples on $s$ labels in $\R^p$, then $p\ge3s/2-1$. If they lie on a common sphere of radius at least $\rho$ in $\R^p$, then $p\ge3s/2$.
+\end{lemma}
+
+\begin{proof}
+We recall the displacement argument of~\cite{match}, including the uniformity needed below. For unit tuples $x,y$ write $\delta_i=y_i-x_i$, $\eta=\max_i|\delta_i|$. For $i\ne j$ put $A_{ij}=1-|y_i-x_j|^2$. Expansion gives
+\begin{equation}\label{deficits}
+ A_{ij}\ge0,\qquad A_{ij}+A_{ji}=-2\delta_i\cdot\delta_j,\qquad
+ 2\delta_i\cdot(x_i-x_j)=-A_{ij}-|\delta_i|^2.
+\end{equation}
+For each nonzero displacement its unit direction has inner product at most $3\eta/2$ in absolute value with every $x_i-x_j$. The Gram matrix of these $s-1$ differences for fixed $i$ is $(I+\mathbf1\mathbf1^{\mathsf T})/2$. Thus the projection of the direction onto the direction space of the simplex has norm $O_d(\eta)$. On a sphere we have instead
+\[
+ 2\delta_i\cdot x_j=A_{ij}\quad(j\ne i),\qquad
+ 2\delta_i\cdot x_i=-|\delta_i|^2.
+\]
+The Gram matrix of the $x_j$ is $I/2+(R^2-1/2)\mathbf1\mathbf1^{\mathsf T}$, so the same projection estimate holds for their linear span uniformly in $R$.
+
+If arbitrarily large matchings existed for fixed $p,s$ violating a bound, we could choose two tuples with $\eta\to0$: after translation the union fits in a unit ball and a bounded number of sets of any prescribed positive diameter cover its $s$-fold product. Translation here is only for the covering argument. Every displacement is nonzero. Rotate the relevant orthogonal complement to a fixed space of dimension $q=p-s+1$ or $p-s$, respectively. Passing to limits yields $s$ unit vectors there with pairwise nonpositive inner products by~\eqref{deficits}. Their Gram matrix $Q$ satisfies
+\[
+ \operatorname{tr}(Q^2)\le s-\sum_{i\ne j}Q_{ij}\le 2s,
+ \qquad s^2\le q\operatorname{tr}(Q^2),
+\]
+since $\mathbf1^{\mathsf T}Q\mathbf1\ge0$. This gives $s\le2q$. There are only finitely many possible $p,s$, as a simplex requires $s-1\le p$.
+\end{proof}
+
+\begin{lemma}\label{four}
+If $k=4$ and $t=2$, then $F(P_1,\ldots,P_4)=O_d(n^2)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that the ratio to $n^2$ is unbounded. For $\eta,\varepsilon>0$, partition the tuples into a bounded number of classes of diameter at most $\eta$ in the maximum coordinate metric, as in Lemma~\ref{matching}. In each class fix two labels and their points. In this fiber call a tuple $x$ good if there are two other tuples $y,z$ in the fiber with
+\[
+ \{i:y_i\ne x_i\}=\{i:z_i\ne x_i\}=D\ne\varnothing
+\]
+such that for each $i\in D$ the two unit displacement directions from $x_i$ have sum of norm at most $\varepsilon$.
+
+Only boundedly many tuples in each fiber fail this test. Indeed, order the failing tuples and color each forward pair by the changed labels and the cells containing its forward unit directions in a fixed finite partition of the unit sphere of mesh $\varepsilon$. By the finite Ramsey theorem a sufficiently large set contains a monochromatic triple. Its middle tuple passes the test using its predecessor and successor. Summing over the six choices and at most $n^2$ fibers per choice in each class, we may therefore choose an instance and a tuple good for all six choices simultaneously.
+
+Let both parameters tend to zero. Index each test by the pair of labels free to change. Pass to a subsequence on which the six nonempty sets $D$ are fixed. By the projection estimates above and a common rotation for each instance, the finitely many directions converge along a further subsequence to unit vectors in a fixed plane. Each changed label in a test gives both signs of a line. If $i\in D\setminus E$ and $j\in E\setminus D$ for two tests, the corresponding lines are perpendicular. Indeed, changing $i$ in the first test or $j$ in the second preserves the edge $ij$ separately. For any two of the respective displacements $u,v$,
+\[
+ 1\ge |x_i+u-x_j-v|^2=1-2u\cdot v.
+\]
+Normalize and use both limiting signs.
+
+If one test changes only label $i$, all tests on pairs among the remaining three labels use just the perpendicular line. A second singleton among those tests leaves no direction for the pair avoiding both singletons. Otherwise each of the three tests changes both labels, and comparing the exclusive labels of two pairs requires perpendicular lines within one line. If there are no singletons, complementary pairs have orthogonal nonzero spans, so each pair uses one line. Three pairs through one label now give three mutually perpendicular lines in the plane. Both alternatives are impossible.
+\end{proof}
+\section{A cutting recurrence}
+
+We give the finite cutting lemma used in both arguments. The exponents and the method of successive cuts are due to Frankl and Kupavskii~\cite[Theorems~11 and~23, Section~4.3]{fk}; see also Agarwal and Sharir~\cite[Section~5]{as}. We include details to handle unequal lists, rounding and intersections with nonsimple faces.
+
+\begin{lemma}\label{cut}
+Let $P$ be a nonempty finite set in $\R^d$ contained in all the closed unit balls with centers in at most $k$ finite lists. Put $a=d+1$, or take $a$ equal to the dimension of an affine space in which $P$ lies on a sphere. Write $w=\lfloor a/2\rfloor$. For $u\ge2$ and $\varepsilon>0$ one may partition $P$ into $O_{d,k,\varepsilon}(u^{w+\varepsilon})$ blocks of size at most $\lceil |P|/u^w\rceil$. For each block, at most a fraction $1/u$ of each nonempty list has unit spheres containing some but not all points of the block.
+\end{lemma}
+
+\begin{proof}
+The ball conditions are affine inequalities in $a$ coordinates: lift $x$ to $(x,|x|^2)$ in the first case, or use coordinates about the given sphere center in the second. Take a box enclosing the points strictly. Intersect it with the halfspaces of $r=\lceil C u\log(2u)\rceil$ independent uniform samples with replacement from each nonempty list. Denote the resulting polytope by $K$.
+
+We justify that a triangulation using only vertices of $K$ has $O_{d,k}(r^w)$ simplices if constructed by recursive coning. Work in its affine hull of dimension $p\le a$, with $m\le kr+2a$ facets. The case $p=0$ is immediate. The number of complete face flags is $O_p(m^{\lfloor p/2\rfloor})$, as follows. For a simple polytope, orient edges by a generic linear functional. At each vertex at least $\lceil p/2\rceil$ edges point up or at least that many point down. Any such subset of $\lceil p/2\rceil$ edges spans a face of this dimension with that vertex its unique minimum or maximum. These faces are specified by $\lfloor p/2\rfloor$ facets, so there are at most $2\binom m{\lfloor p/2\rfloor}$ vertices, each in $p!$ flags.
+
+For a general polytope perturb the facet offsets generically outward by sufficiently small amounts to obtain a simple polytope. Every set of facets active together after perturbation had a common point before it: otherwise take a converging subsequence of such points as the perturbations vanish, using boundedness of the polytopes for small perturbations and finiteness of the subsets. Thus each new normal cone, generated by its active outward normals, lies in an old normal cone. The new normal fan subdivides the old one. Every full flag of old cones lifts to a full flag of new cones: in each successive old cone extend the previously selected subcone to a full-dimensional member of its subdivision relative to that cone. This is possible by approaching a relative interior point of the subcone from the interior of the old cone and using finiteness. The smallest old cones containing the selected cones recover the flag. By the face--normal cone correspondence the flag bound follows. Now order the vertices and, on each face, cone from its first vertex to the recursively triangulated facets missing it. The induced triangulations agree on shared faces by the same ordering; each top simplex is generated by a flag and has boundedly many faces.
+
+Consider all relatively open simplices of this triangulation. No sampled boundary hyperplane meets such a simplex without containing it, since the entire simplex is on one closed side. Every simplex is specified by at most $a+1$ vertices, each determined in the original coordinates by $a$ independent active equations from sample slots or box facets. This holds also when $K$ has lower dimension, since at a vertex the active normals span the whole space. For each specification condition only on the indicated slots, ignoring singular choices. If more than a fraction $1/u$ of a list meets the specified open simplex without containing it, all remaining slots of that list must avoid this fraction for the simplex to occur. The probability of any such failure is at most
+\[
+ O_{d,k}\bigl((r+1)^{a(a+1)}\bigr)\exp\bigl(-(r-a(a+1))/u\bigr)<1
+\]
+for sufficiently large $C=C(d,k)$. Constant inequalities never cross. Choose a successful sample and assign each point to the relative interior containing it. Further subdivision into the required sizes adds at most $u^w$ blocks. A sphere meeting but not containing a block crosses the corresponding open simplex. Absorbing the logarithms proves the lemma.
+\end{proof}
+
+\begin{definition}
+A graph $H$ on the labels $[k]$ prescribes complete unit adjacency between $P_i,P_j$ for each nonedge $ij$. We call such families admissible for $H$. An edge permits, but does not require, an exception to complete adjacency. Write $N(i)$ for the neighbors in $H$ and $N[J]$ for the union of a set $J$ and its neighbors.
+\end{definition}
+
+We will bound the supremum $\Phi_H(n)$ of $F$ for admissible families in a fixed geometric setting. We induct on $|E(H)|$, so we may count families with an additional complete adjacency separately. The following formulation permits two modifications of the usual cutting program.
+
+\begin{lemma}\label{rec}
+Fix a target exponent $\alpha>0$. Suppose the estimate $O(n^\alpha)$ is known for graphs obtained by deleting at least one edge of $H$. After setting aside $O(n^\alpha)$ tuples, suppose the remaining tuples have the following description:
+\begin{enumerate}
+\item Each part has a fixed support as in Lemma~\ref{cut} with weight $w_i\ge1$.
+\item A set $I$ of labels is retained. For any subcollection of remaining tuples, the largest coordinate projection has size at most $C$ times the largest projection on a single retained label.
+\item There is a collection $\mathcal P$ of disjoint pairs of labels, possibly empty, such that each pair has at most $Cn$ distinct ordered pairs of points in the remaining tuples.
+\end{enumerate}
+Assume $I\ne\varnothing$ and that the following program in nonnegative variables has value strictly below $\alpha$:
+\begin{equation}\label{primal}
+\begin{aligned}
+ &\text{minimize}\quad \sum_i w_i x_i+\sum_{e\in\mathcal P}z_e,\\
+ & w_i x_i+\sum_{j\in N(i)}x_j+\sum_{e\in\mathcal P:\,i\in e}z_e\ge1
+ \qquad(i\in I).
+\end{aligned}
+\end{equation}
+If these hypotheses hold uniformly whenever the count has not already been bounded by $O(n^\alpha)$, then $\Phi_H(n)=O(n^\alpha)$.
+\end{lemma}
+
+\begin{proof}
+There are finitely many possible programs for fixed $d,k$. Choose one feasible vector per program with cost at most $\alpha-\gamma$ for some common $\gamma>0$, then take $\varepsilon>0$ with $\varepsilon\sum_i x_i\le\gamma/2$ for all choices.
+
+Fix a large $T$. First split each pair list into batches of at most $\lceil n/T^{z_e}\rceil$ pairs, giving $O(T^{z_e})$ choices. Keep only the tuples in the chosen batches. Both endpoint projections shrink to the indicated bound, since the pairs of labels are disjoint. Next, in each round $i$ with $x_i>0$ use Lemma~\ref{cut} with $u_i=\lceil T^{x_i}\rceil$, cutting the current $i$-th part with lists centered at the current parts $j\in N(i)$. Keep the original supports throughout. For each block, count separately for every such $j$ the tuples using a center whose sphere contains the entire block. Restricting to that block and those centers gives a family admissible for $H-ij$, so this costs $O(n^\alpha)$ per choice by hypothesis. All other tuples use crossing centers in each neighbor list. Continue with these tuples only, discarding empty branches. Each such neighbor size decreases by a factor at least $u_i$, and the cut size decreases by $u_i^{w_i}$ up to rounding.
+
+There are at most $A T^{\alpha-\gamma/2}$ continuing branches, with $A$ independent of $T$, by multiplication of the block bounds. The total set-aside cost is at most $B(T)n^\alpha$ since the number of choices depends only on the fixed parameters. Each retained projection has size at most $n/T+k+1$ by~\eqref{primal}, each ceiling contributing at most one. Taking actual tuple projections at the end, we obtain for $n$ sufficiently large in terms of $T$
+\[
+ \Phi_H(n)\le A T^{\alpha-\gamma/2}\Phi_H(\lceil 2Cn/T\rceil)+B(T)n^\alpha,
+\]
+enlarging $C\ge1$ and $B(T)$ if necessary. Choose $T>3C$ with $A(3C)^\alpha T^{-\gamma/2}<1/2$. Strong induction on $n$ now proves the estimate with a constant at least $2B(T)$ and large enough for the finitely many small values of $n$.
+\end{proof}
+
+\section{Geometric reductions}
+
+We prove $F=O_d(n^t)$ simultaneously in both settings by induction on $k$ in all dimensions up to a fixed bound, then on $|E(H)|$. Negative $t$ precludes a tuple by affine independence or the spherical Gram matrix. For $k=1$ the only nontrivial case is $t=0$, with at most two points. If $t\ge k$ there is nothing to prove.
+
+Fixing a point in one part leaves an ambient tuple on the unit sphere about it. On a sphere of radius $R$ the remaining points lie in a hyperplane on a sphere of radius $\sqrt{1-1/(4R^2)}\ge\rho$, by their common inner product $R^2-1/2$ with the fixed point. Thus $t$ is unchanged in either link. If the matching number is at most $M_d$, the vertices of a maximal matching meet every tuple. We can fix one of these boundedly many points and its label and use induction. The same applies to a part of bounded size. Otherwise a matching larger than $M_d$ projects to such a matching on every nonempty subset of labels. By Lemma~\ref{matching}, $k\le2t$. This handles $t=0$; for $k=2,t=1$ use the linear diameter-edge bounds in dimensions two and three on the union of the parts. Lemma~\ref{four} handles $(4,2)$. We may henceforth assume
+\[
+ 3\le k,\qquad k/2\le t<k,\qquad (k,t)\ne(4,2).
+\]
+
+\subsection{Orthogonal components}
+
+If $H$ has more than one component, all parts in different components are completely adjacent. At $R=\rho$ their linear spans by component are mutually orthogonal. Apply spherical induction in each span and multiply: the exponents sum to at most $d-k$.
+
+In the other cases let $A_C$ be the affine hull of the points of component $C$, with dimension $a_C$ and direction space $U_C$. Four-term subtraction of squared cross distances gives $U_C\perp U_D$ for distinct components. The projection of any outside point onto $A_C$ is a center $c_C$ equidistant from all the points of $C$. It is unique in $A_C$, since the points span $A_C$. Write $r_C$ for the radius. As projection is affine, the whole of $A_D$ projects to $c_C$. Thus $c_C-c_D$ is orthogonal to every component direction space, including those of third components, and
+\begin{equation}\label{centers}
+ |c_C-c_D|^2=u_C+u_D,\qquad u_C=1/2-r_C^2.
+\end{equation}
+For $u_C>0$ use ambient induction in $A_C$, otherwise spherical induction there. The exponent for component $C$ is $a_C-|C|+\mathbf1_{\{u_C>0\}}$.
+
+Let $m$ count the positive $u_C$. Their centers have the mutual distances of $\sqrt{u_C}e_C$ on distinct coordinate axes, so for $m>0$ they span affine dimension $m-1$. Thus $\sum_C a_C+m\le d+1$. On a common sphere with $R>\rho$ the centers are the projections of zero, perpendicular to all $U_D$, and their Gram matrix on these $m$ indices is
+\begin{equation}\label{centergram}
+ \operatorname{diag}(u_C)+(R^2-1/2)\mathbf1\mathbf1^{\mathsf T}.
+\end{equation}
+It is positive definite, so $\sum_C a_C+m\le d$. Multiplication gives the required exponent in either case.
+
+\subsection{Supports and pairs}
+
+Now $H$ is connected. At the exceptional radius $R=\rho$, inner products of all points are nonnegative. For each part form the cone generated by its points. The sum of the part's vectors has strictly positive inner product with each of them, so cutting the cone by setting this linear functional equal to one gives a compact polytope. Its vertices correspond to the extreme rays. If $p$ lies on a nonextreme ray, it is a positive combination of other points including at least two linearly independent ones. Every other point of a unit tuple through $p$ annihilates both, since it is orthogonal to $p$ and all summands have nonnegative inner products with it. For each of at most $n$ choices of $p$ use spherical induction in dimension $d-2$, with exponent $t-1$. This costs $O_d(n^t)$ in total per label. Delete all such points. The remaining rays stay extreme under further restriction.
+
+Recheck the bounded matching and bounded part cases, so all parts have more than three points and the matching is still large. We may also assume no edge of $H$ is already completely adjacent, by the induction on edges.
+
+\begin{definition}
+For a cospherical part put $a_i=\dim\operatorname{aff}P_i$; otherwise put $a_i=d+1$. Set
+\[
+ w_i=\lfloor a_i/2\rfloor,\qquad
+ b_i=\begin{cases}
+ \dim\operatorname{span}P_i & \text{on the common sphere of radius }\rho,\\
+ a_i & \text{otherwise}.
+ \end{cases}
+\]
+Retain in $I$ the labels with $b_i\ge3$ in the ordinary cases and $b_i\ge4$ at the exceptional radius. At that radius put in $\mathcal P$ every pair whose two linear spans coincide and have dimension four. Otherwise $\mathcal P=\varnothing$.
+\end{definition}
+
+Projecting a sphere center into the affine hull supplies the support for Lemma~\ref{cut}. In particular $b_i\ge2w_i$ and $w_i\ge1$. At radius $\rho$ the polytope section has dimension $b_i-1$ and more than three vertices, so $b_i\ge3$. When $b_i=3$, any partner point not orthogonal to the entire part annihilates at most two points, since its zero set on the polygon is a proper face or empty. In the ordinary cases a nonretained part is on a circle, which any unit sphere not containing it meets in at most two points.
+
+Freeze these data. For each nonretained $i$ and $j\in N(i)$ set aside tuples whose $j$-th point is fully adjacent to $P_i$. The induction for $H-ij$ bounds their number. Thereafter for each such incidence a fixed $j$-th point allows at most two choices at $i$. If $I$ is empty, choose a root point and extend along a spanning tree of $H$, giving at most $2^{k-1}n$ tuples. Otherwise follow a shortest path from a nonretained vertex to $I$. For every subcollection the size of its projection on the starting label is at most $2^{k-1}$ times that on the terminal label. This verifies the projection hypothesis of Lemma~\ref{rec}.
+
+Three labels cannot share a four-dimensional linear span at radius $\rho$, by Lemma~\ref{matching} on those labels. Hence $\mathcal P$ consists of disjoint pairs. For $ij\in\mathcal P$ the section for $i$ is a three-dimensional polytope. Each point of $P_j$ defines a nonnegative functional on it, not identically zero because the spans agree. Its zero face contains at most two vertices unless it is a facet. A facet determines the point uniquely: its rays span a hyperplane in the common four-space, and the supporting side and norm determine the normal. The sum of the facet sizes is twice the number of edges, which is $O(|P_i|)$ by Euler's formula. Thus the number of orthogonal pairs is $O(|P_i|+|P_j|)$ as required.
+
+\subsection{A dimension inequality}
+
+Put $\Delta=t-k/2\ge0$. Every nonempty independent set $J$ of $H$ satisfies
+\begin{equation}\label{budget}
+ \sum_{i\in J}b_i\le \tfrac32|N[J]|+\Delta .
+\end{equation}
+Indeed, put $B=[k]\setminus N[J]$. At radius $\rho$ the spans for $J$ are mutually orthogonal and perpendicular to the points of $B$. The latter require at least $3|B|/2$ dimensions by Lemma~\ref{matching}, giving~\eqref{budget}.
+
+In the ordinary cases, if $B\ne\varnothing$, every member of $J$ has a fully adjacent point and hence is cospherical. Their affine directions are mutually orthogonal. All points of $B$ lie in a translate of the common perpendicular space by subtraction of distance equations. On a sphere with $R>\rho$ there is one more independent constraint: these points are perpendicular to the directions themselves, and have inner product $R^2-1/2\ne0$ with the projection of zero onto the affine hull of any member of $J$. This projection lies in the common perpendicular space, by constant cross inner products. Consequently the available affine dimension is at most
+\begin{equation}\label{remaining}
+ k+t-1-\sum_{i\in J}b_i.
+\end{equation}
+It must be at least $3|B|/2-1$ by ambient matching, proving~\eqref{budget}. If $B$ is empty and $|J|\ge2$, the same orthogonality (including a nonzero projection in the spherical case, witnessed by another member of $J$) gives $\sum_{i\in J}b_i\le k+t-1$. For a singleton the definition gives $b_i\le k+t$, which suffices.
+\section{The dual inequality}
+
+By Lemma~\ref{rec} it remains to show that~\eqref{primal} has value less than $t$. Its dual maximizes $\sum_i y_i$ subject to
+\begin{equation}\label{dual}
+ \begin{aligned}
+ &y_i\ge0,\quad y_i=0\quad(i\notin I),\\
+ &w_i y_i+\sum_{j\in N(i)}y_j\le w_i\quad(i\in[k]),\\
+ &y_i+y_j\le1\quad(ij\in\mathcal P).
+ \end{aligned}
+\end{equation}
+All $y_i$ are at most one. The primal is feasible and the dual feasible set compact, so it suffices to exclude a dual solution of value at least $t$.
+
+\subsection{Assigning the excess}
+
+Call labels with $y_i>1/2$ high and the others low. Among the remaining high labels choose one of largest value, say $i$, and remove it and all its remaining high neighbors as a block $D_i$. Repeat until no high label remains. Call the chosen labels centers, and write $J$ for their set. They are independent in $H$. For each center write
+\[
+ h_i=|D_i|,\quad E_i=\sum_{v\in D_i}(y_v-1/2),\quad G_i=b_i-\tfrac32 h_i.
+\]
+Let $Y_i$ be the sum of neighboring low values, $Z_i$ the sum on neighboring high labels removed earlier, and $S_i=Y_i+Z_i$. Suppressing subscripts, the center constraint gives
+\begin{equation}\label{local}
+ S<\frac{w-h+1}{2},\qquad h\le w,\qquad
+ E\le\frac{h(w-S)}{w+h-1}-\frac h2.
+\end{equation}
+Indeed, every block value exceeds $1/2$ and the center is at least the block average. In particular $G\ge2w-3h/2>0$.
+
+For each center $i$ we assign mass $2G_i/3$ to the following recipients:
+\begin{itemize}
+\item adjacent low labels, each with capacity one shared by all centers and value $y_j$;
+\item one private recipient of capacity one and value $1/2$ per earlier removed high neighbor of $i$;
+\item a common recipient of capacity $2\Delta/3$ and value zero.
+\end{itemize}
+To check existence let $J'\subseteq J$ be nonempty. Its closed neighborhood lies in the union of the blocks of $J'$, the adjacent low labels, and the earlier removed high neighbors of its members. Subtracting $\sum_{i\in J'}h_i$ from~\eqref{budget} multiplied by $2/3$ bounds the total demand of $J'$ by its available capacity. This is the fractional Hall condition: send demand from a source to the centers, join each center to its allowed recipients with unlimited capacity and send each recipient's capacity to a sink. The indicated inequalities bound every finite cut from below by the total demand, proving existence by max-flow min-cut.
+
+Write $f_{ij}$ for the assigned amounts, using $y_j$ also for recipient values. For each center we claim
+\begin{equation}\label{allocate}
+ E_i+\sum_j f_{ij}y_j\le G_i/3,
+ \qquad\text{equivalently}\qquad
+ E_i\le\sum_j f_{ij}(1/2-y_j).
+\end{equation}
+The weighted sum on the left is at most $S_i$ even with the private recipients, since each earlier high neighbor has value greater than $1/2$. We check the small weights separately.
+
+\paragraph{Weight at least three.}
+Using $b\ge2w$ and~\eqref{local}, the strict inequality $3(E+S)<G$ follows from
+\[
+ w(2w-2-h)>3(w-1)S.
+\]
+At $S=(w-h+1)/2$ the difference is $(w-3)(w+h-1)/2\ge0$, and the actual $S$ is smaller.
+
+\paragraph{Weight two and block size two.}
+Here $S<1/2$ so $Z=0$, and $3E\le1-2Y$. For $b=4$ we have $G=1$ and the total mass is $2/3$, giving $\sum_j f_{ij}y_j\le2Y/3$. For $b\ge5$ we have $G\ge2$ and $E+Y\le(1+Y)/3<1/2$.
+
+\paragraph{Weight two and block size one.}
+Now $S<1$ and $E\le(1-S)/2$. For $b\ge5$ we have $G\ge7/2$ and $E+S<1$. For $b=4$ the total mass is $5/3$. Omitting the common zero recipient and writing $f_j=f_{ij}$, we have
+\[
+ \sum_j f_jy_j-S/2\le\sum_j\max\{f_j-1/2,0\}y_j<1/3.
+\]
+Indeed, one positive coefficient contributes at most $1/4$. For two or more, the sum of coefficients is at most $5/3-1=2/3$, and equality in the weighted bound would require two values $1/2$, contrary to $S<1$. This gives strict inequality in~\eqref{allocate} since $G/3=5/6$.
+
+\paragraph{Weight one.}
+We have $h=1$, $S<1/2$, $Z=0$, and $E+Y\le1/2$. A center is retained, so $b\ge3$ and $G/3\ge1/2$, with equality possible only for $b=3$.
+
+Summing~\eqref{allocate}, each real low label contributes at most its deficit below $1/2$, private recipients contribute zero, and the common recipient contributes at most $\Delta/3$. We obtain
+\begin{equation}\label{sumdual}
+ \sum_i y_i\le k/2+\Delta/3.
+\end{equation}
+Thus a value at least $t=k/2+\Delta$ requires $\Delta=0$ and equality at every step of the summation.
+
+\subsection{Structure at equality}
+
+Suppose there is equality with $\Delta=0$. Every center has $(b,w,h)=(3,1,1)$ or $(4,2,2)$. In both cases $S<1/2$, so no center has an earlier high neighbor or a neighbor of value $1/2$. Every label with $y_i<1/2$ must receive its full unit of mass. It follows that
+\[
+ B=[k]\setminus N[J]=\{i:y_i=1/2\},\qquad
+ \sum_{i\in J}b_i=\tfrac32 |N[J]|.
+\]
+Indeed, there are no private recipients and no common capacity, so $\sum_{i\in J}2G_i/3$ equals the number of labels below half. These conclusions also hold for $J=\varnothing$.
+
+For $v\in B$ write $l_v$ for its degree in $H[B]$. Applying~\eqref{budget} to $J\cup\{v\}$ and~\eqref{dual} at $v$ gives
+\[
+ \max\{3,2w_v\}\le b_v\le\tfrac32(1+l_v),\qquad l_v\le w_v.
+\]
+The only possibilities for $(b_v,w_v,l_v)$ are $(3,1,1),(4,2,2),(6,3,3)$. In each the slack in the upper bound on $b_v$ is at most $1/2$. If two vertices in $B$ were at graph distance two in $H[B]$, adding both to $J$ would lose at least $3/2$ in the neighborhood bound because of a common neighbor. This exceeds their combined slack. Thus $H[B]$ is a union of cliques of sizes two, three and four. If $J$ is empty, connectedness and even $k=2t$ give $k=2$ or $4$, both already treated.
+
+\paragraph{Space and spheres of radius greater than $\rho$.}
+Let $J\ne\varnothing$. If $B$ is empty then $\sum_{i\in J} b_i=k+t$. This contradicts the strict dimension bound for $|J|\ge2$; a singleton would have $b_i\le4<3k/2$. Otherwise~\eqref{remaining} places $B$ in an affine space of dimension at most $3|B|/2-1$. Projecting any point of a center part onto this space shows that all points of $B$ lie on a common sphere there. Its radius $r$ must be below $\rho$ by Lemma~\ref{matching}. Translate its center to zero and append to every point the coordinate $\sqrt{1/2-r^2}$. The lifted vectors have norm $\rho$, so different components of $H[B]$ have orthogonal linear spans. Each component of size $s=2,3,4$ requires at least $4,5,7$ dimensions, respectively: a member part is cospherical by complete adjacency to a center part, has affine dimension $b_v$, and the positive last coordinate adds one to this dimension for the linear span. Each requirement exceeds $3s/2$, contradicting the available $3|B|/2$ dimensions.
+
+\paragraph{The exceptional sphere.}
+Only $(4,2,2)$ centers remain since $b=3$ was not retained. If a low label has $0<y_j<1/2$, then every adjacent center must assign it exactly $2/3$ by equality in the estimate $\sum_j f_{ij}y_j\le2Y_i/3$. Such contributions cannot sum to one. Hence $Y_i=0$ for every center. Equality in the block average bound~\eqref{local} forces both values in each block to be $2/3$ (the center carries weight two). Every high label can therefore be chosen first. Repeating the equality argument with that choice shows that each high label has $b=4$, exactly one high neighbor, and no neighbor in $B$.
+
+The mutually orthogonal center spaces have total dimension $3|N[J]|/2$. The span for $B$ is perpendicular to them and requires at least $3|B|/2$ dimensions by Lemma~\ref{matching}. Together these exhaust $d=3k/2$ dimensions. The mate of any center is orthogonal to every other center space and to the span for $B$. Its four-space therefore coincides with that of its center. Their pair belongs to $\mathcal P$, contradicting $2/3+2/3>1$ in~\eqref{dual}.
+
+We have proved strict slack for every remaining program. Lemma~\ref{rec} with $\alpha=t$ completes the induction (an edgeless $H$ is disconnected for $k\ge2$). This proves Theorem~\ref{sphere}(1) and the first estimate in Theorem~\ref{main}.
+\section{The critical rank}
+
+For completeness we give the critical-rank proof from~\cite{first}, in the notation of the common recurrence. Take $D=d$ in space, or $D=d-1$ on a common sphere with $0<R\ne\rho$. Put $m=\lfloor D/2\rfloor$ and $k=m+1$. We prove $F=O_d(n^m)$ for ambient $D\ge2$ and spherical $D\ge4$. For ambient $D=2,3$ use the linear edge bounds. For $D\ge4$ a part of size at most three contributes at most $3n^m$ tuples.
+
+Suppose a part lies on a circle. A partner not fully adjacent to that circle permits at most two choices on it, costing at most $2(k-1)n^m$ tuples in total. In the rest all other coordinates lie in the perpendicular affine space through the circle center of dimension $d-2$, by subtracting squared distance equations. In the spherical case there is one more equation: writing the circle plane as $c+U$ with $c\perp U$ after centering the sphere at zero, each partner $q$ satisfies
+\[
+ q\perp U,\qquad q\cdot c=R^2-1/2\ne0.
+\]
+Thus in either case the remaining coordinates lie in dimension at most $D-2$. Apply the ambient critical bound there to $k-1$ labels, then multiply by $n$. This is an induction in steps of two for the ambient statement, followed by the spherical statement.
+
+It remains to consider $a_i\ge3$ throughout. Use Lemma~\ref{rec} with all labels retained and no pairs. Write $G$ for the complement of $H$, so that edges of $G$ prescribe complete adjacency. Put $w_*=\lfloor(D+1)/2\rfloor$, an upper bound on all weights. For each clique $K$ of $G$ of size at least two,
+\begin{equation}\label{oldbudget}
+ \sum_{i\in K}a_i\le D,\qquad W(K)=\sum_{i\in K}w_i\le m.
+\end{equation}
+Indeed, the parts are cospherical individually and have perpendicular direction spaces. In the spherical setting the projections of zero onto their affine hulls are perpendicular to all those spaces and have pairwise inner products $R^2-1/2\ne0$, reserving at least one dimension.
+
+We use the replacement-class construction of Frankl and Kupavskii~\cite[Theorem~12]{fk}.
+Suppose first that $G$ has an edge. Choose a clique $K$ of maximum cardinality and, among such cliques, of maximum weight $W=W(K)$. If $W<m$, the vector with $x_i=1$ on $K$ and $x_i=0$ elsewhere is feasible and has cost $W<m$. Indeed every outside vertex has a nonneighbor in $K$.
+
+If $W=m$, there is some $i\in K$ with $w_i\ge2$. Otherwise, all $a_i=3$, because $a_i\ge3$, and $|K|=W=m$. This would contradict~\eqref{oldbudget}, since $3m>D$ for $m\ge2$. Fix such an $i$ and use the replacement class of Frankl and Kupavskii,
+\[
+ L=\{j\notin K:\,j\text{ is adjacent to every vertex of }K\setminus\{i\}\},
+ \qquad \ell=|L|.
+\]
+Every $j\in L$ is nonadjacent to $i$. Also $L$ is independent, since replacing $i$ by two adjacent vertices of $L$ would increase $|K|$. Finally $w_j\le w_i$ for each $j\in L$ by maximality of the weight among maximum-cardinality cliques. We adapt the construction in their Theorem 12 to this one replacement class, rescaling from equal weights in the class by their Lemma 3:
+\begin{equation}\label{eq:vector}
+ \begin{aligned}
+ x_i&=\tfrac12, & x_j&=1 &&(j\in K\setminus\{i\}),\\
+ x_j&=\frac{w_i}{2w_j(w_i+\ell-1)} && &&(j\in L),\\
+ x_j&=0 && &&(j\notin K\cup L).
+ \end{aligned}
+\end{equation}
+Since $w_i\ge2$, the denominators are positive, including when $L$ is empty.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.90\textwidth]{figure-1.pdf}
+ \caption{Schematic of the replacement class $L$ for a maximum-cardinality, maximum-weight clique $K$. Solid edges denote adjacency required by the definition, dashed edges denote forced nonadjacency. The graph outside $K\cup L$ is not prescribed, but each of its vertices has a nonneighbor in $K\setminus\{i\}$.}
+ \label{fig:replacement}
+\end{figure}
+
+For $i$ and the other vertices of $K$, feasibility follows from $w_i/2\ge1$ and $w_j\ge1$, respectively. For each $j\in L$, its nonneighbors include $i$ and the other $\ell-1$ elements of $L$. Since their weights are at most $w_i$, the left side of~\eqref{primal} is at least
+\[
+ \frac12+\frac{w_i}{2(w_i+\ell-1)}+
+ \frac{\ell-1}{2(w_i+\ell-1)}=1.
+\]
+Every other outside vertex misses a vertex of $K\setminus\{i\}$, where the variable is one. The cost is
+\begin{equation}\label{eq:strict}
+ W-\frac{w_i}{2}+\frac{\ell w_i}{2(w_i+\ell-1)}
+ =m-\frac{w_i(w_i-1)}{2(w_i+\ell-1)}<m.
+\end{equation}
+This is the strict improvement; it is valid also for $\ell=0$.
+
+If $G$ has no edges, put
+\[
+ x_i=\frac{w_*}{w_i(w_*+k-1)}\qquad (i\in[k]).
+\]
+Then $w_ix_i=w_* /(w_*+k-1)$ and each $x_j\ge1/(w_*+k-1)$, proving feasibility. The cost equals $kw_* /(w_*+k-1)$. For $D=2m$ this is $(m+1)/2<m$; for $D=2m+1$ it is $(m+1)^2/(2m+1)<m$. Both inequalities hold for $m\ge2$.
+
+The program therefore has cost below $m$ in every remaining case. Induction on the number of edges of $H$ using Lemma~\ref{rec} proves the assertion. This completes the proof of both theorems.
+
+\section{When is the conjectured bound sharp?}\label{sharpsection}
+
+The assertion of sharpness following Conjecture~2 in~\cite[p.~3]{fk} is separate from the upper bounds themselves. We show that it fails in an intermediate range. The first example is $(d,k)=(6,4)$: here $t=3$ but the count is $O_\varepsilon(n^{2+\varepsilon})$ for every $\varepsilon>0$.
+
+\begin{theorem}\label{sharp}
+Let $2\le k\le d$ and $t=d-k+1$. Then
+\[
+ \mathrm{DIAM}(d,k,n)=
+ \begin{cases}
+ \Theta_d(n^k)&k<t,\\
+ \Theta_d(n^{t-1})& k=t\text{ or }t< k\le 2t-3,\\
+ \Theta_d(n^t)&k>t,\ k\ge2t-1.
+ \end{cases}
+\]
+For $k=2t-2>t$ and every $\varepsilon>0$ we have
+\[
+ n^{t-1}\ll_d \mathrm{DIAM}(d,k,n)\ll_{d,\varepsilon} n^{t-1+\varepsilon}.
+\]
+\end{theorem}
+
+\subsection{Small spheres: simultaneous variations}
+
+\begin{lemma}\label{smallfour}
+Let $t=d-k+1$ and $1\le k<2t$. If all the parts lie on a common sphere of radius $0<R<\rho$, then $F=O_d(n^{t-1})$, uniformly in $R$.
+\end{lemma}
+
+\begin{proof}
+Center the sphere at zero. For $k=t=1$ the sphere contains only two points. Suppose the ratio to $n^{t-1}$ is unbounded; we need only consider $k\ge t$.
+
+\paragraph{Extraction.}
+Fix $0<\epsilon<1/2$. Group tuples by the cells containing their vertices in a finite partition of the unit ball of mesh $\epsilon$. Also partition unit directions into cells of mesh $\epsilon$. At a tuple $x$ call a nonempty support $E\subseteq[k]$ available if there are four witnesses in the same group, all changing precisely the labels $E$. Two, called near witnesses, give opposite unit directions within error $\epsilon$ at each changed label. The other two, called extreme witnesses, give directions within $\epsilon$ of the corresponding near directions, with the same ordering of signs. Write $L_i(E)$ for the larger extreme displacement length at $i$, and require both near lengths at $i$ to be at most $\epsilon L_i(E)$.
+
+Fix $t-1$ labels and values in one group. Only boundedly many tuples in this fiber can fail to have an available support avoiding the fixed labels. Otherwise the ordered-pair coloring of Lemma~\ref{four} yields a homogeneous Ramsey chain of length greater than $32k/\epsilon$ among failing tuples. In each changed coordinate $i$ write $D_i>0$ for the distance between the chain endpoints. The sum of adjacent step lengths is at most $2D_i$, by projecting onto a representative of their common forward direction cell. At most $4/\epsilon$ steps have length greater than $\epsilon D_i/2$. Excluding their endpoints for all changed coordinates, and also the first two and last two indices, leaves an interior index whose two neighboring steps satisfy all bounds simultaneously. These neighbors and the chain endpoints give the four required witnesses: at least one extreme length at each label is at least $D_i/2$. Homogeneity gives the direction conditions, contradiction.
+
+Summing the bounded exceptions over groups, fixed label sets and at most $n^{t-1}$ choices of values, we find for every $\epsilon$ an instance and a tuple at which the available supports have hitting number at least $t$. Here a hitting set meets every support, and hitting number is minimum cardinality. Retain the inclusion-minimal supports, forming a family $\mathcal H$ in which no member contains another. This does not change the hitting number. Pass to a sequence with $\epsilon\to0$ and constant $\mathcal H$, choosing witnesses on it. At each label order the incident supports by decreasing $L_i(E)$, breaking ties arbitrarily; pass to a subsequence where all these finite orders are constant.
+
+\paragraph{Limiting geometry.}
+Let $V$ be the direction space of the simplex $x$, of dimension $k-1$, and $g=\sum_i x_i\in V^\perp$. Rotate each instance so that $V^\perp$ is the same $t$-space. For a witness with displacements $u_i$ (zero at unchanged labels), put $M=\max_i |u_i|$. By~\eqref{deficits} and the spherical identities,
+\[
+ |\operatorname{proj}_{V}u_i|\le C_k M|u_i|,
+ \qquad |u_i\cdot g|\le C_k M|u_i|.
+\]
+These bounds use only the Gram matrix of the simplex differences, not any lower bound on $|g|$. Extract simultaneously the limits of all unit directions. Each incidence $(E,i)$ gives a line in the residual space with both signs in the near witnesses and corresponding signs in the extreme witnesses. Orient the lines within each support by one near witness; these unit vectors have pairwise nonpositive products by~\eqref{deficits}.
+
+If $F,G$ are distinct supports, $i\in F$ and $b\in G\setminus F$, compare a displacement $u$ at $i$ from an extreme $F$ witness and $v$ at $b$ from a near $G$ witness. The mixed squared distance bound, since $F$ does not change $b$, gives
+\[
+ 2u\cdot v\ge -A_{bi}(G)\ge-2|v|\,|u_i(G)|,
+\]
+where $u_i(G)$ is the step of that near witness at $i$, possibly zero. If $i\notin G$, the right side is zero. If $i\in G$ and $F$ precedes $G$ at $i$, choose the extreme at which $|u|=L_i(F)$, so $|u_i(G)|\le\epsilon |u|$. Use this same $u$ against both near directions at $b$. On normalization and passage to the limit we obtain the rule
+\begin{equation}\label{ordorth}
+ \text{if }i\in F,\ b\in G\setminus F,\ 
+ \text{and }(i\notin G\text{ or }F\text{ precedes }G\text{ at }i),
+ \quad \ell_{F,i}\perp\ell_{G,b},
+\end{equation}
+where $\ell$ denotes the corresponding line. In particular directions at exclusive labels of different supports are perpendicular. The rule restricts to any subfamily with the induced orders.
+
+In any family with this exclusive-label orthogonality in an $r$-space, an inclusion-minimal hitting set has size at most $r$. Indeed, for each of its members pick a private support meeting the set just there; the corresponding private directions are mutually perpendicular. All minimal hitting sets of $\mathcal H$ therefore have exactly $t$ labels. Their private directions limit to an orthonormal basis, and the bound on $u_i\cdot g$ against these directions implies $|g|\to0$, since $g$ is bounded and lies in the residual space.
+
+\paragraph{Singletons and pairs.}
+We show that every support $E$ has rank strictly less than $|E|$, where rank is the dimension of the span of its lines. This is automatic for $|E|>t$. If no size-$t$ hitting set contains $E$, the supports disjoint from $E$ need at least $t-|E|+1$ labels to hit them: otherwise adjoining $E$ would give a hitting set of size at most $t$ containing $E$ (extend to size $t$ if necessary). Their private directions are perpendicular to every direction of $E$. This proves the claimed rank deficiency.
+
+Otherwise choose a size-$t$ hitting set $T$ containing $E$. Let $e_j$, $j\in T$, be its private unit directions, an orthonormal basis. All directions of $E$ lie in $P=\operatorname{span}(e_j:j\in E)$ by exclusivity. Let $Q$ be its orthogonal complement in the residual space. For $j\in T\setminus E$ the projections onto $Q$ of the two normalized near private displacements tend to the two signs of a basis of $Q$. Their convex hull contains a fixed ball around zero in $Q$ for all late instances. We can therefore choose a nonnegative combination $v$ of these normalized actual displacements with projection onto $Q$ equal to that of $g$ and sum of coefficients $O_k(|g|)$ (take zero if $Q=\{0\}$). Every actual displacement $u$ of an $E$ witness satisfies $u\cdot v\ge0$, by the exact mixed bound on exclusive labels. Decompose $g-v=h+w$ with $h\in P$, $w\in V$. Then $|w|=O_k(|g|)$, so for a witness of maximum step $M$,
+\[
+ u\cdot h\le u\cdot g+O_k(|g|M|u|)\le C'_k M|u|.
+\]
+If the directions of $E$ are independent, their two signs span $P$, and the convex hull of all normalized near directions projected onto $P$ contains a fixed ball about zero. The last inequality for the near witnesses implies $|h|=O(\epsilon M_E)$, where $M_E=\max_{i\in E}L_i(E)$. Now take an extreme witness attaining this maximum. Since the norm of the tuple sum is the same at every tuple, summing gives
+\[
+ \tfrac12\left|\sum_i u_i\right|^2
+ =-\sum_i u_i\cdot g\le O\bigl((\epsilon+|g|) M_E^2\bigr)=o(M_E^2).
+\]
+This contradicts independence of the limiting extreme directions up to signs, since at least one normalized length $|u_i|/M_E$ equals one. This completes the rank argument. In particular there are no singleton supports, and each two-element support uses one line.
+
+The two-element supports form a matching. To see this, view them as the edges of a graph. Their lines are mutually perpendicular by exclusivity. In a connected component containing edges, let $U$ be the vertex set, $u=|U|$ and $p$ its edge count. Any other support cannot contain one of those pairs, by inclusion-minimality, and all its directions at labels outside $U$ are perpendicular to all $p$ lines. Remove $U$ from the supports, discard empty results and use one originating support for each resulting set. Exclusive orthogonality is inherited. A minimal hitting set of this new family has size at most $t-p$; combining it with a hitting set of the supports contained in $U$ shows that the latter have hitting number at least $p\ge u-1$. There are no singletons, so their hitting number is at most $u-1$. Equality forces every pair on $U$ to occur (test the complement of any two labels). Thus $p=\binom u2=u-1$ and $u=2$.
+
+\paragraph{A deletion argument.}
+We record a consequence of~\eqref{ordorth} which also applies after projection. Suppose a family of inclusion-minimal nonempty supports has lines in an $r$-space satisfying~\eqref{ordorth} with fixed incident orders and pairwise nonpositive orientations within each support. Assume its hitting number equals $r\ge1$. At an incident label $i$, take its first support $F$ in the order. Delete $i$ from every support except $F$. No support becomes empty, because a singleton containing $i$ could only be $F$. The new family retains exclusive orthogonality: all genuinely new comparisons involving label $i$ are between $F$ and supports shortened at $i$ and are covered by~\eqref{ordorth}; other comparisons were already valid. If duplicates occur, keep any originating support. The support $F$ remains inclusion-minimal, since a shortened support contained in it would already have been contained in it before deletion. The hitting number cannot decrease, so every minimal hitting set still has size $r$.
+
+Choose $C$ outside $F$ inclusion-minimal meeting every modified support other than $F$. This is possible since every such support contains a label outside $F$. Then $C\cup\{i\}$ is a minimal hitting set, and $|C|=r-1$. For each $c\in C$ consider the directions at $c$ of all modified supports meeting $C$ just there. These nonempty sets of directions are mutually perpendicular across $c$, and perpendicular to the line of $F$ at $i$, by exclusivity. Their spans must each be one-dimensional and together fill its perpendicular space. For every $j\in F$, the set $C\cup\{j\}$ also hits everything and has size $r$, hence is minimal. Thus for each $c$ there is a private support of this latter set avoiding $j$ and meeting $C$ just at $c$. Its direction is perpendicular to the line of $F$ at $j$, again by exclusivity. It follows that all lines of $F$ coincide. Pairwise nonpositive orientations on a line permit at most two nonzero vectors, so $|F|\le2$. This includes the case $r=1$, $C=\varnothing$.
+
+\paragraph{Projection.}
+Let $p$ be the number of two-element supports of $\mathcal H$. Since they form a matching, $p\le\lfloor k/2\rfloor<t$. Let $W$ be the perpendicular complement of their mutually perpendicular lines, of dimension $q=t-p\ge1$. A nonpair support contains at most one label of each pair. A direction at label $i$ of such a support is perpendicular to every pair line except possibly the line of the pair containing $i$, by comparing with an omitted endpoint. For each pair choose an endpoint at which no nonpair direction lies on that pair's line. Such a choice is possible: if both endpoints had a nonpair incidence on that line, the two supports would have these labels exclusive, forcing a line perpendicular to itself.
+
+Let $S$ consist of the chosen endpoints and all unmatched labels. The supports contained in $S$ have size at least three, and hitting number at least $t-p=q$ since adjoining the $p$ omitted endpoints hits $\mathcal H$. Project their directions orthogonally to $W$. None vanishes by construction. For distinct labels in $S$ the removed components are perpendicular, being on different pair lines or zero. Hence the projection and renormalization preserve all required signs and zeros, including~\eqref{ordorth} with the induced orders. The dimension bound now gives hitting number exactly $q$. The preceding deletion argument forces a support of size at most two, contradiction. This proves the lemma.
+\end{proof}
+
+The exponent in Lemma~\ref{smallfour} cannot be decreased in general at $k=2t-1$ for $t\ge2$. Start with a centered regular unit simplex of $k$ vertices. Pair $2t-2$ vertices, and replace each pair by the circle of radius $1/2$ on its diameter and one new coordinate direction perpendicular to all old and other new directions. Retain the remaining vertex. The circle centers and directions satisfy the original cross distances, so all cross distances are one; each circle is on the sphere of the original circumradius, because its diameter midpoint is perpendicular to both its circle directions. There are $t-1$ additional directions, giving ambient dimension $k+t-2$. Adding one common constant coordinate raises the spherical radius to any prescribed radius between the original circumradius and $\rho$. With balanced populations of antipodal pairs on the circles, the clique count is of order $n^{t-1}$.
+
+\subsection{The borderline cutting program}
+
+In space and on spheres of radius $R>\rho$ we improve the dual estimate when $\Delta=t-k/2=1$ and $k\ge4$ is even; thus $d=3k/2$ or $3k/2+1$, respectively. We use the notation and matching reduction of Sections 4 and 5.
+
+\paragraph{A stronger dimension budget.}
+For independent sets $J$ with at least two members we claim
+\begin{equation}\label{strongbudget}
+ \sum_{i\in J}b_i\le\tfrac32|N[J]|.
+\end{equation}
+For $B=[k]\setminus N[J]$ empty this follows from orthogonality of the direction spaces, with one further dimension reserved for a nonzero center projection on a sphere. Otherwise put $q=|B|$ and $b=\sum_{i\in J}b_i$. If the inequality fails, the affine hull of the points of $B$ has dimension at most $3k/2-b<3q/2$, by the residual dimension argument of~\eqref{remaining}. Its dimension is at least $\lceil3q/2-1\rceil$ by ambient matching. These integer bounds force its dimension to be exactly $\lceil3q/2-1\rceil$, and the combined direction dimensions of $J$ and $B$ exhaust $3k/2$ dimensions. Indeed $b$ is integral and $b>3(k-q)/2$.
+
+Treat $B$ as one part: each member of $J$ is fully adjacent to it, and these parts, indexed by $J$ and by $B$, are pairwise fully joined. As in the component argument, each is cospherical in its affine hull, their direction spaces are mutually perpendicular, and their centers satisfy~\eqref{centers}. The radius $r_B$ is strictly less than $\rho$ by spherical matching. In space the directions fill the ambient space, so their centers coincide. Each $i\in J$ then has $r_i^2=1-r_B^2>1/2$, contradicting the unit cross distance between two such parts. On the common large sphere the centers lie in the one-dimensional perpendicular complement of the direction spaces. Write $\beta=R^2-1/2>0$. We have $c_i\cdot c_B=\beta$ and $|c_B|^2=R^2-r_B^2>\beta$, forcing every $c_i$ for $i\in J$ to equal $\beta c_B/|c_B|^2$. The inner product of two such centers is strictly less than $\beta$, again impossible. This proves~\eqref{strongbudget}. For a singleton we still have $b_i\le3|N[i]|/2+1$ from~\eqref{budget}.
+
+\paragraph{A part of affine dimension four with just one missing neighbor.}
+Suppose $b_i=4$ and $N(i)=\{j\}$. Put $B=[k]\setminus\{i,j\}$, $q=k-2\ge2$. The points of $B$ lie on a sphere in an affine space of dimension at most $3k/2-4=3q/2-1$, by~\eqref{remaining}. Matching implies that their affine hull has precisely this dimension $a=3q/2-1$, and that its sphere has radius $r_B<\rho$. Write its center as $c_B$ and direction space as $U_B$.
+
+If a fixed point $x_j$ does not project onto $c_B$ in this affine hull, its distance-one equation cuts the sphere of $B$ to an affine space of dimension at most $a-1$. The ambient bound of Theorem~\ref{main} gives $O_d(n^{a-q})$ tuples on $B$ for each such point. Summing with at most $n^2$ choices for $x_i,x_j$ costs $O_d(n^{k/2})$.
+
+Every remaining $x_j$ which participates in a tuple is completely adjacent to $B$: the distances to the sphere of $B$ are constant. In space, $x_i$ and these $x_j$ all lie on a common sphere of radius $\sqrt{1-r_B^2}>\rho$ in the perpendicular affine four-space through $c_B$. On a common large sphere they lie in $U_B^\perp$, in dimension five. Their common inner product with $c_B$ is $\beta$; since $|c_B|^2>\beta>0$, they lie on a sphere in a four-dimensional affine space with radius $\sqrt{R^2-\beta^2/|c_B|^2}>\rho$. In either case Kupavskii's linear diameter-edge bound on a sphere in $\R^4$ of radius greater than $\rho$~\cite[Theorem~2]{kup} gives $O(n)$ pairs $x_i,x_j$. There are at most $O_d(n^{q/2})$ tuples on $B$ by the ambient theorem. Multiplication bounds this remaining case by $O_d(n^{k/2})$ as well.
+
+\paragraph{Capped demands.}
+We may exclude the preceding case before using the cutting program. For the greedy centers of Section 5 put $N_i=|N[i]|$ and replace their demands by
+\begin{equation}\label{cap}
+ D_i=\min\{2b_i/3-h_i,\ N_i-h_i\}.
+\end{equation}
+Use the same real low and private recipients, with no common recipient. Hall's condition holds: for a subset of at least two centers use~\eqref{strongbudget} to bound the sum of even the uncapped demands by the capacity of their recipient union, just as in the earlier assignment. A singleton center has recipient capacity exactly $N_i-h_i$ by definition, which bounds its capped demand.
+
+For uncapped centers the estimates of~\eqref{allocate} give $E_i\le\sum f_{ij}(1/2-y_j)$ as before. If the cap strictly shrinks a demand, we have $w_i>1$ and $N_i\ge w_i+1$. Indeed the singleton dimension budget gives $N_i\ge\lceil2(b_i-1)/3\rceil$. For $w_i\ge3$ this is at least $w_i+1$ since $b_i\ge2w_i$. For $w_i=2$ it is also at least three, except when $b_i=4$, $N_i=2$, already treated directly. For $w_i=1$ the retained center has $b_i=3$, and there is no shrinkage. For a shrinking cap,~\eqref{local} implies
+\[
+ E_i+\sum_j f_{ij}y_j\le E_i+S_i<\frac{w_i-h_i+1}{2}
+ \le\frac{N_i-h_i}{2}=D_i/2.
+\]
+The strict inequality follows by substituting the bound on $E_i$ in~\eqref{local}: the resulting expression increases strictly with $S_i$ for $w_i>1$ and equals the stated right side at the excluded endpoint $S_i=(w_i-h_i+1)/2$. Thus the excess estimate holds for every center with its assigned mass. Summing over centers gives $\sum y_i\le k/2$. Duality shows that the cutting program has cost at most $k/2$. We need not exclude equality, because we shall apply the recurrence at exponent $k/2+\varepsilon$.
+
+\subsection{Finishing the upper estimates}
+
+For space and spheres of radius $R>\rho$, with $t=d-k+1$ and $t=d-k$ respectively, we prove the following strengthened estimates:
+\begin{equation}\label{saving}
+ F=\begin{cases}
+ O_d(n^{t-1})&t<k<2t-2,\\
+ O_{d,\varepsilon}(n^{t-1+\varepsilon})&t<k=2t-2,
+ \end{cases}
+\end{equation}
+for every $\varepsilon>0$, uniformly in the large sphere radius. We also use the critical estimate $O_d(n^{t-1})$ when $k=t\ge2$. In all other ranges use the already established weak estimate $O_d(n^t)$, or the trivial $n^k$ when $t>k$. On small spheres Lemma~\ref{smallfour} already provides the full integer saving for $k<2t$. No strengthening is needed at the exceptional radius.
+
+We use induction on the number of labels and then on missing edges. The case $t>k$ is trivial, with at least one full integer saving. The case $k=t$ is exactly the critical-rank ambient theorem or its large-sphere counterpart. For $k=t=2$ on the large sphere in $\R^4$ use Kupavskii's edge bound~\cite[Theorem~2]{kup}. We consider only $k\ge2$ in~\eqref{saving}; one-label components are treated below.
+
+Fix now $k>t$ and $\Delta=t-k/2\ge1$. Bounded parts and bounded matchings are handled by links, which preserve $t$, decrease $k$ by one and increase $\Delta$ by $1/2$. Thus in either case under consideration they enter the full-saving range (including the critical case). We may suppose every part has more than three points and there is a large matching.
+
+For connected $H$ and $\Delta=1$ the preceding cap argument and direct case suffice. All-dropped propagation costs $O(n)$. As the cost is at most $k/2=t-1$, Lemma~\ref{rec} applies with target $t-1+\varepsilon$, using the bounds for fewer missing edges.
+
+If $\Delta\ge3/2$, use the ordinary assignment with its common recipient. Equation~\eqref{sumdual} bounds the cost by $t-2\Delta/3\le t-1$, strictly unless $\Delta=3/2$. In that case equality requires every center to have type $(b,w,h)=(3,1,1)$ or $(4,2,2)$, no earlier high neighbors and no neighbors of value $1/2$. The common recipient and every low below half are saturated. Thus $J$ is nonempty, $B$ consists of the half labels, and
+\[
+ \sum_{i\in J}b_i=\tfrac32|N[J]|+\Delta.
+\]
+If $B\ne\varnothing$, adding one or two of its vertices cancels the additive term $\Delta$ in the dimension inequality. The very same neighborhood argument as in Section 5 shows that $H[B]$ has clique components of sizes two, three and four with part dimensions three, four and six. The residual dimension~\eqref{remaining} is at most $3|B|/2-1$. Spherical matching forces its radius to be below $\rho$, and the lift by a positive coordinate used in Section 5 again contradicts the dimension budget. If $B$ is empty and $|J|\ge2$, the dimension budget is strict by the actual ambient dimension, reserving one dimension on a large sphere. A singleton center cannot achieve the required dimension either, since $b_i\le4<3k/2+\Delta$. Hence the program has strict slack at $t-1$, and the usual contraction proves the exact bound in the full-saving range.
+
+Suppose $H$ is disconnected. For each component let $k_C=|C|$ and use the notation of~\eqref{centers}. Its radius is positive, and
+\[
+ t_C=a_C-k_C+\mathbf1_{\{u_C>0\}},\qquad \sum_C t_C\le t.
+\]
+If the sum is strictly below $t$, the integer gap suffices by the bounds already proved. Suppose equality holds. We show that every component has $r_C<\rho$ with at most one exception, which must have $r_C>\rho$.
+
+In space, equality gives $\sum_C a_C+m=d+1$, where $m$ counts the positive $u_C$. Thus $m\ge1$, and all centers lie in the affine span of the $m$ corresponding centers, of dimension $m-1$. Identify these centers isometrically with $\sqrt{u_i}e_i$ in $\R^m$. Any additional center $z$ with parameter $u_z$ satisfies
+\[
+ \sum_{i=1}^m z_i/\sqrt{u_i}=1,\qquad
+ |z-\sqrt{u_i}e_i|^2=u_i+u_z.
+\]
+Hence $\sqrt{u_i}z_i$ is constant, necessarily $c=1/\sum_i(1/u_i)$. Thus $|z|^2=c$ and $u_z=-c<0$. Two such additional centers are impossible by~\eqref{centers}.
+
+On a large sphere put $\beta=R^2-1/2>0$. Equality gives $\sum_C a_C+m=d$. Every center is in the linear span of the $m$ centers from~\eqref{centergram}. Here $m=0$ is impossible since two centers have inner product $\beta$. A further center $z$ must have inner product $\beta$ with each spanning center. With $L=\sum_i 1/u_i$, solving this system via~\eqref{centergram} gives coefficients $\beta/((1+\beta L)u_i)$ and
+\[
+ |z|^2=\frac{\beta^2 L}{1+\beta L}<\beta.
+\]
+Thus $u_z=|z|^2-\beta<0$ and again there is at most one.
+
+
+For each component put $\Delta_C=t_C-k_C/2$, so that $\sum_C\Delta_C=\Delta$. If any small-sphere component has $\Delta_C>0$, Lemma~\ref{smallfour} gives a full saving of one for that component. All other components satisfy the weak estimate, and multiplication gives the full saving for the parent. Otherwise every small component has $\Delta_C\le0$. There is at most one large component, and it must have $\Delta_C\ge\Delta$ by saturation. If $k_C<t_C$, the trivial bound gives a full saving. If $k_C=t_C\ge2$, use its critical bound, including the edge case noted above. The possibility $k_C=t_C=1$ has $\Delta_C=1/2<\Delta$. For $k_C>t_C$, induction gives a full saving if $\Delta_C>1$, or the estimate with $\varepsilon$ if $\Delta_C=1$. The latter can arise only for a parent with $\Delta=1$. This uses induction on a strictly smaller number of labels, so there is no circular dependence on the connected case. The multiplication of component estimates proves~\eqref{saving}.
+
+\subsection{Examples}
+
+We give details of the lower bounds to specify precisely which exponents they attain. The approach is the classical Lenz construction with orthogonal factors (see~\cite{swan} and the discussion following Conjecture~2 in~\cite{fk}). The distinction between a circle of radius $\rho$ and one of radius $1/2$ matters: the former supports at most one unit pair in a diameter-one set, whereas on the latter every antipodal pair is a unit pair. Indeed on the former, using any selected point as angular origin, the angles lie in $[-\pi/2,\pi/2]$ and their range is at most $\pi/2$.
+
+For $k<t$ take $k$ circles of radius $\rho$ centered at zero in mutually perpendicular two-planes, possible since $d\ge2k$. On each put $n_i$ points in an arc shorter than a quarter circle. Exactly $\prod_i n_i$ cliques result, since every cross distance is one and no internal distance is one. Balance the $n_i$ with sum $n$. For $k\ge t\ge2$ use $t-1$ such arcs and $h=k-t+1$ single points $\rho e_i$ along distinct unused axes. This uses $2(t-1)+h=d$ dimensions. Balancing the arc populations with sum $n-h$ gives order $n^{t-1}$, in particular the required lower bound at $k=t$.
+
+Finally suppose $k>t$ and $k\ge2t-1$. Use $t-1$ circles of radius $1/2$, $q=k-2t+1$ singleton factors of radius zero, and one short arc of radius $\sqrt{1/2+v}$ with all chords shorter than one. Put $s=t-1+q=k-t\ge1$. Allocate $t$ mutually perpendicular two-planes for circle and arc directions, and a perpendicular center space of dimension $s-1$, since $2t+s-1=d$.
+
+To specify the centers, let $r_i$ be the radii of the $s$ factors other than the arc, and put $u_i=1/2-r_i^2>0$. Identify the center space isometrically with the affine hyperplane
+\[
+  \sum_{i=1}^{s} z_i/\sqrt{u_i}=1
+\]
+in an auxiliary $\R^s$. Use the centers $\sqrt{u_i}e_i$ in this hyperplane. For the arc use the orthogonal projection of the auxiliary origin onto the hyperplane, and set $v=(\sum_i1/u_i)^{-1}$, the squared distance of that origin from the hyperplane. By Pythagoras the squared center distances are $u_i+u_j$ between the first $s$ factors and $u_i-v$ to the arc, so every cross distance is one. When $s=1$ the two centers coincide.
+
+Place $m_i=\lfloor(n-q)/(2t)\rfloor$ distinct antipodal pairs on each small circle and $M=n-q-2\sum_i m_i$ points on the arc. A clique of order $k=2(t-1)+q+1$ must take one antipodal pair on every small circle, every singleton and one point on the arc. There are exactly $M\prod_i m_i=\Theta_d(n^t)$ choices, including the case $t=1$ with no small circles. This proves Theorem~\ref{sharp}. The precise order up to constant factors for $k=2t-2>t$ remains open. Nonetheless Theorem~\ref{sharp} determines the exponent
+\[
+ \lim_{n\to\infty}\frac{\log\mathrm{DIAM}(d,k,n)}{\log n}
+ =\begin{cases}
+ k&k<t,\\
+ t-1&k=t\text{ or }t<k<2t-1,\\
+ t&k>t,\ k\ge2t-1
+ \end{cases}
+\]
+for $2\le k\le d$. For $k=d+1$ the exponent is zero by Theorem~\ref{main} and a regular simplex (add further points inside its convex hull). For $k=1$ the exponent is one.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{fk} N. Frankl and A. Kupavskii, \href{https://arxiv.org/abs/2112.10245}{\emph{On the Erd\H{o}s--Purdy problem and the Zarankiewitz problem for semialgebraic graphs}}, arXiv:2112.10245, 2021.
+\bibitem{as} P. K. Agarwal and M. Sharir, \href{https://doi.org/10.1007/s00454-002-0727-x}{\emph{The number of congruent simplices in a point set}}, Discrete Comput. Geom. \textbf{28} (2002), 123--150.
+\bibitem{swan} K. J. Swanepoel, \href{https://doi.org/10.1007/s00454-008-9082-x}{\emph{Unit distances and diameters in Euclidean spaces}}, Discrete Comput. Geom. \textbf{41} (2009), 1--27.
+\bibitem{kup} A. B. Kupavskii, \href{https://doi.org/10.1007/s00454-014-9581-x}{\emph{Diameter graphs in $\R^4$}}, Discrete Comput. Geom. \textbf{51} (2014), 842--858. \href{https://arxiv.org/abs/1306.3910}{arXiv:1306.3910}.
+\bibitem{schur} A. B. Kupavskii and A. Polyanskii, \href{https://doi.org/10.1007/s00493-016-3340-y}{\emph{Proof of Schur's conjecture in $\R^d$}}, Combinatorica \textbf{37} (2017), 1181--1205. \href{https://arxiv.org/abs/1402.3694}{arXiv:1402.3694}.
+\bibitem{cdl} F. C. Clemen, A. Dumitrescu and D. Liu, \href{https://arxiv.org/abs/2507.19841v5}{\emph{The number of regular simplices in higher dimensions}}, arXiv:2507.19841v5, 2026.
+\bibitem{first} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/diameter-clique-counts-critical-rank.pdf}{\emph{Critical clique counts in Euclidean diameter graphs}}, first edition, 28 December 2026. \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}.
+\bibitem{match} A. Tolmachev, \href{https://opencombgeo.github.io/preprints/diameter-clique-multiplicity-tangent-threshold-v2.pdf}{\emph{The exact dimension threshold for unbounded clique matchings in diameter graphs}}, second edition, 31 December 2026. \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}.
+\end{thebibliography}
+\end{document}

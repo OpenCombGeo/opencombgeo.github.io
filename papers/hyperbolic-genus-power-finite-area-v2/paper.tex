@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\clubpenalty=10000
+\widowpenalty=10000
+\title{A power saving in exact-distance coloring of hyperbolic surfaces}
+\author{Alexander Tolmachev}
+\date{1 January 2027 $\cdot$ v2 (first published 20 December 2026)}
+\hypersetup{pdftitle={A power saving in exact-distance coloring of hyperbolic surfaces},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+Let $S$ be a complete connected orientable hyperbolic surface without boundary, of finite area $2\pi T$. For every prescribed $d>0$, one can color $S$ with $O(T^{2/3})$ colors so that no two points at intrinsic distance $d$ have the same color. For $d\ge10$ one coloring suffices for all distances in $[d,d+1/2]$. Over closed surfaces of genus $g$ and distances $d\ge10$, the maximum number of colors required for $[d,d+w]$ is $g^{2/3+o(1)}$, uniformly for $0<w\le1/2$. The lower construction uses a distance that can depend on the width and gives no such conclusion for a singleton. For one exact distance we obtain a further bound of $O(T^{1/2}m^{1/8})$ on every set of $m$ points by lifting only the parts of distance circles that can contain midpoints of shortest paths.
+\end{abstract}
+\noindent\textbf{Keywords.} Distance coloring; hyperbolic surfaces; genus; forbidden intervals; point-circle incidences.
+
+\section{Introduction}
+
+How does the topology of a hyperbolic surface constrain the number of colors needed to avoid a single distance? A related question asks how much the answer can change if the forbidden distance is specified only up to a small positive tolerance. We obtain the same upper exponent in both problems and a matching lower exponent in the second.
+
+Throughout, $S$ is a complete connected orientable surface of curvature $-1$, without boundary and of finite area. Write $g$ for its genus, $n$ for its number of cusps and $T=2g-2+n$. By Gauss--Bonnet its area is $2\pi T$, so $T\ge1$.
+
+\begin{definition}
+For $I\subset (0,\infty)$ and $E\subseteq S$, let $\chi_I(E)$ be the chromatic number of the graph on $E$ joining $x$ and $y$ when $d_S(x,y)\in I$, where $d_S$ is the intrinsic distance on $S$. We write $\chi_d(E)$ for $\chi_{\{d\}}(E)$. For $g\ge2$ let
+\[
+ F(g,w)=\sup_{S,d}\chi_{[d,d+w]}(S)\qquad(0\le w\le1/2),
+\]
+where $S$ ranges over closed surfaces of genus $g$ and $d\ge10$.
+\end{definition}
+
+The metric on $E$ is always the restriction of $d_S$. We impose no regularity on color classes. The distance is the length of a shortest path, not that of an arbitrary geodesic as in the measurable coloring problem of Golubev~\cite{golubev}.
+
+Parlier and Petit~\cite[Theorems 1.1, 1.3 and 1.4]{pp} proved an upper bound $C_1e^d$ on complete surfaces. For closed surfaces they bounded the worst single-distance chromatic number over surfaces and distances between $c\sqrt g$ and $C_2g$ and discussed its growth exponent. Their small-distance bound shows that the lower estimate also holds for $F(g,0)$ for large $g$. Their work on intervals in the plane and in trees~\cite{ppplane} motivates our interval question on surface quotients.
+
+\begin{theorem}\label{thm:upper}
+For an absolute constant $C$,
+\[
+ \chi_d(S)\le CT^{2/3}\quad(d>0),\qquad
+ \chi_{[d,d+1/2]}(S)\le CT^{2/3}\quad(d\ge10).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:interval}
+For every $\eta>0$ and all $g$ sufficiently large in terms of $\eta$,
+\[
+ g^{2/3-\eta}\le F(g,w)\le C' g^{2/3}
+ \qquad(0<w\le1/2),
+\]
+with $C'$ absolute. Thus $\log F(g,w)/\log g$ tends uniformly to $2/3$ on this range.
+\end{theorem}
+
+The lower bound allows both the metric and $d$ to vary with $g,w$. It neither gives a constant-factor match nor improves the $\sqrt g$ lower bound at $w=0$. In the latter problem there is a further restriction on the size of any example approaching the upper bound.
+
+\begin{theorem}\label{thm:finite}
+For every $d>0$ and every set $E$ of $m\ge1$ points on $S$,
+\[
+ \chi_d(E)\le C''\min\{m,T^{2/3},T^{1/2}m^{1/8}\}
+\]
+with an absolute constant $C''$.
+\end{theorem}
+
+In particular $O(T)$ points require only $O(T^{5/8})$ colors. To force $cT^{2/3}$ colors at a single distance one needs $\Omega_c(T^{4/3})$ points. This does not improve the exponent for the whole surface: the finite subgraph principle of de Bruijn and Erd\H{o}s~\cite{debruijn} gives no such size control.
+
+The preceding edition of this article gave exponent $3/4$ in Theorem~\ref{thm:upper}. We retain the geometry of that argument but select centers by a ranking method from stable committee selection. For the lower bound we construct a layered graph with many colors forced at one graph distance. We preserve that distance up to a common rescaling and a small additive error by gluing identical hyperbolic pairs of pants. Finally, to treat finite sets at one distance, we control the number of relevant lifts of each point by the topology visible within half the forbidden distance. All logarithms are natural.
+
+\section{Sites, balls and thin components}\label{sec:geometry}
+
+By the bound $C_1e^d$ above it suffices to treat $d=2R\ge10$. Write $I=[d,d+\Delta]$ with $0\le\Delta\le1/2$. We use closed balls $B(x,s)$ unless otherwise specified. Completeness gives minimizing segments between all pairs of points.
+
+Fix
+\[
+ \varepsilon=10^{-3},\quad \delta=\varepsilon/100,\quad
+ a_0=\sinh\varepsilon,\quad \rho=10^{-2}.
+\]
+The thick part is $X=\{x:\operatorname{inj}(x)\ge\varepsilon\}$.
+By the thin decomposition~\cite[\S\,2.2]{pp}, \cite[\S\,2.3]{mondal}, the components of its complement are open collars about simple closed geodesics and cusp neighborhoods. A collar with core length $\ell<2\varepsilon$ has coordinates
+\[
+ -c<t<c,\qquad ds^2=dt^2+\cosh^2 t\,du^2,\qquad
+ \cosh c=\frac{\sinh\varepsilon}{\sinh(\ell/2)},
+\]
+where $u$ has period $\ell$. Indeed the primitive translation has displacement $D$ with $\sinh(D/2)=\cosh t\,\sinh(\ell/2)$. In a cusp use $t>0$ measured inward from the boundary and $ds^2=dt^2+e^{-2t}du^2$, with $u$ of period $2a_0$. A horizontal translation by $L$ at height $y$ in the upper half-plane has displacement $2\operatorname{arsinh}(L/(2y))$, giving this period at the boundary. All constant-$t$ circles, including boundaries, have length at most $2a_0$, since $\ell\cosh c\le2a_0$. Component areas are $2\ell\sinh c\le4a_0$ and $2a_0$, respectively.
+
+We will use separation both on $S$ and in its universal cover. The same decomposition applies at $2\varepsilon<\operatorname{arsinh}(1)$. Each smaller closure lies embedded inside its corresponding larger open annulus. Different smaller components give different larger ones: the primitive core or cusp determines the inner annulus uniquely. Also, each larger lift contains just one smaller lift when the latter exists, since the inclusion induces an isomorphism of the cyclic fundamental groups. Injectivity radius is $1$-Lipschitz by the displacement formula as a minimum of half-distances to nonidentity translates. Thus a path starting in a smaller closure and of length less than $\varepsilon$ cannot exit the larger component, and the same holds upstairs. Distinct smaller components, or distinct lifts of components, are therefore separated by at least $\varepsilon$.
+
+\begin{definition}
+Choose a \emph{portal} on each thin boundary circle and let $P$ be their set. Let $V$ be a maximal $\delta$-separated subset of $X$. The \emph{sites} are $\mathcal N=V\cup P$, with coincidences counted once. Put $N=|\mathcal N|$.
+\end{definition}
+
+A boundary point reaches its portal along the boundary at cost at most $a_0<\rho$. The disjoint nonisotopic nonperipheral cores number at most $3g-3+n$ by pants decomposition, so $|P|\le3T$. The disjoint embedded $\delta/3$-balls at net points give $|V|=O(T)$ and ensure existence of a finite maximal net. Its $\delta$-balls cover $X$, which is nonempty since it contains the boundaries if any component is present. Thus $1\le N=O(T)$. Related nets occur in distance Delaunay triangulations~\cite[\S\,3]{epv}.
+
+Every ball of fixed radius $s$ contains only $O_s(1)$ sites. Indeed the covering projection bounds the area of its enlargement by $\delta/3$ by the area of a plane ball of radius $s+\delta/3$, giving the net estimate. For portals use the same argument with radius $\varepsilon/3$ and one portal per represented component, then count at most two per component.
+
+\begin{lemma}\label{lem:shell}
+Every ball of radius $R+2$ on $S$ is covered by $401$ open balls of radius $R-1$, and hence is colorable with $401$ colors for $I$.
+\end{lemma}
+\begin{proof}
+In the plane use the original center and $400$ centers evenly spaced at radius $4$. For a point at radial distance $s\in[R-1,R+2]$ some new center makes an angle $\theta\le\pi/400<1/100$ at the original center. Its distance $s'$ from the point satisfies
+\[
+ \frac{\cosh s'}{\cosh s}=\cosh4-\tanh s\,\sinh4\cos\theta
+ \le 2e^{-4}+e^4/40000<e^{-3}\le\frac{\cosh(s-3)}{\cosh s}.
+\]
+Here $s\ge4$, $1-\tanh s\le2e^{-8}$ and $1-\cos\theta\le1/20000$; the strict comparison follows from $2+e^8/40000<e$. Hence $s'<s-3\le R-1$. Lift minimizing paths from the original center and project the cover to $S$. Each small ball has diameter at most $d-2$; assign overlaps arbitrarily.
+\end{proof}
+
+\begin{definition}
+The \emph{depth} in a thin component is $t$ in a cusp and $c-|t|$ in a collar. A point there is \emph{deep} if its depth exceeds $H=(d+\Delta)/2$ and \emph{shallow} otherwise. Partition the shallow points into one block per cusp and one per collar half, assigning the waist to one half. Partition $X$ into cells by assigning each point to a net site within $\delta$. These cells and blocks are the \emph{pieces}. The \emph{proxies} of a cell consist of its assigned site; those of a block are all portals of its component.
+\end{definition}
+
+There are at most $|V|+|P|\le2N$ pieces, fixed before any coloring. Each is independent: cell diameters are at most $2\delta$, and a shallow block spans at most $H$ in $t$, so axial travel followed by at most half a circle costs at most $H+a_0<d$.
+
+All deep points together need only five colors, as in the strip coloring of~\cite[\S\,4.1]{pp}. In each component color the half-open intervals of length $d/3$ in the $t$-coordinate periodically with period five, using one grid across both halves of a collar. Points in one interval have distance at most $d/3+a_0<d$. Different intervals of the same color are separated in $t$ by at least $4d/3>d+\Delta$ on internal paths. Any path leaving the component and returning pays at least the two depths, whose sum exceeds $d+\Delta$; the same estimate applies across different components.
+
+\section{Choosing centers for the surface coloring}
+
+\begin{definition}
+For a nonempty set $A\subseteq\mathcal N$ of \emph{anchors}, the residual part of a piece consists of its points $x$ with $d_S(x,A)>R+2$. Two pieces conflict if their residual parts contain points at a distance in $I$ from each other. Put
+\[
+ D_p=d_S(p,A),\qquad H_p(A)=\{v\in\mathcal N:d_S(p,v)<D_p-1\}.
+\]
+Each occurrence of a proxy $p$ on a piece contributes a separate copy of the list $H_p(A)$.
+Sites are \emph{related} if equal or if they are the two portals of one collar.
+\end{definition}
+
+\begin{lemma}\label{lem:degree}
+On any collection of pieces, if all proxy lists have length at most $k$ and each site occurs in at most $M$ lists, the maximum conflict degree is at most $4kM+7$.
+\end{lemma}
+\begin{proof}
+Set aside pieces with a common proxy and the two blocks of one collar. For any other conflict take a minimizing segment between residual points $x,y$ realizing it. If $x$ is shallow retain its first exit from its thin component, and let $p$ be that boundary's portal. Let $\tau_x$ be the axial distance to this chosen boundary, not necessarily the nearest. If $x$ is thick retain $x$ itself, take its cell proxy $p$ and put $\tau_x=0$. Define $q,\tau_y$ from the other end in the same way.
+
+The retained points occur in order since two shallow endpoints here belong to different components. Each discarded portion costs at least its axial distance, and each retained point lies within $\rho$ of its proxy. Thus
+\[
+ \tau_x+\tau_y+d_S(p,q)-2\rho\le d+\Delta.
+\]
+Direct travel to the proxy, using the boundary circle if necessary, gives
+$R+2<d_S(x,A)\le\tau_x+\rho+D_p$, and similarly at $y$. Adding yields
+\[
+ D_p+D_q>d_S(p,q)+4-4\rho-\Delta\ge d_S(p,q)+3.46.
+\]
+Since $|D_p-D_q|\le d_S(p,q)$, both $D_p,D_q$ exceed $3/2$. On a shortest segment from $p$ to $q$ we can therefore choose $z$ with
+\[
+ d_S(p,z)<D_p-3/2,\qquad d_S(q,z)<D_q-3/2.
+\]
+If $z\in X$, a net point within $\delta$ belongs to both lists. Otherwise follow each half toward $z$ and take the start of its final interval in the thin component of $z$. This last entry, possibly the starting site itself, is within $a_0$ of its boundary portal. The portal on the $p$-side lies within $d_S(p,z)+a_0<D_p-1$ of $p$, and likewise on the other side. The two lists again contain related sites (Figure~\ref{fig:geometry}, left).
+
+For each of at most two proxies there are at most $k$ entries, each related to at most two sites, each appearing in at most $M$ lists. A proxy serves at most one cell and two blocks, giving at most six further charges for common proxies and one for the opposite block. This proves the bound.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figure-1.pdf}
+\caption{Two uses of the thin decomposition (schematic). Left: the last entries toward $z$ can use opposite portals; each dashed detour costs at most $a_0$. Right: only the highlighted part of the radius-$R$ circle lies in the Dirichlet region of a lift $P_0$. A short arc crossing a thin boundary records both a net point and the thin component, as in Section~\ref{sec:lifts}.}
+\label{fig:geometry}
+\end{figure}
+
+The selection problem is to control both the lengths and the frequencies of lists. We use the ranking model of Cheng, Jiang, Munagala and Wang~\cite[Observation 2 and \S\,2.4]{cjm} and the lottery and rounding method of Jiang, Munagala and Wang~\cite[\S\S\,2--3]{jmw}. In fact, approximate stability against singleton challengers with unit weights already gives frequency control. We give the short specialization needed here, selecting a fraction of the pieces at a time so that both proxies of every selected block are controlled.
+
+\begin{lemma}\label{lem:game}
+Given $m\ge1$ pieces and a positive integer $b$, one can choose at most $b$ anchors, at least one, and at least $m/4$ of the pieces such that on the selected pieces
+\[
+ k\le\frac{32N}{b+1},\qquad M\le\frac{8m}{b+1}
+\]
+are possible in Lemma~\ref{lem:degree}.
+\end{lemma}
+\begin{proof}
+Each proxy occurrence is a voter ranking the sites by increasing distance from that proxy, with ties broken in a fixed order. Write $v_0\le2m$ for the number of voters. In a finite zero-sum game the minimizing player chooses a multiset $B$ of $b$ sites and the maximizing player a site $v$. The payoff counts voters ranking $v$ ahead of every member of $B$.
+
+Against any distribution on $v$, sample $B$ independently $b$ times from that distribution. For each voter the challenger must be the unique best of $b+1$ exchangeable samples to win. Thus the expected payoff is at most $v_0/(b+1)$. Finite minimax gives one lottery on $B$ with this bound against every pure $v$.
+
+For voter $i$ let $R_i$ be the best rank in $B$, starting at rank one, and $t_i$ the least integer with $\Pr(R_i\le t_i)\ge3/4$. For each piece the probability that all its voters meet these thresholds is at least $1/2$. Fix a realization for which at least $m/2$ pieces do so, call these pieces good, and let $A$ be the sites in that realization.
+
+If site $v$ occurs in a good list for voter $i$, then its rank is strictly below the realized $R_i$, hence below $t_i$. In the original unconditioned lottery it wins this vote with probability at least $\Pr(R_i\ge t_i)>1/4$. The payoff bound therefore limits its frequency in good lists to $M=8m/(b+1)$. The total length of these lists is at most $NM$. At most $m/4$ of the good pieces have combined length greater than $4NM/m$. Keeping the others proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Start with all pieces. When $m$ remain, apply Lemma~\ref{lem:game} with $b=\lceil(Nm)^{1/3}\rceil$ and set aside the selected pieces. Even for $m=1$ the number remaining decreases, and it falls by a factor at most $3/4$ in each round. The sum of the budgets is at most
+\[
+ \frac{2(2N^2)^{1/3}}{1-(3/4)^{1/3}}=O(T^{2/3}).
+\]
+Use the union of all round anchors for $A$. Enlarging the anchor set only shrinks lists. Color the union of the anchor balls by Lemma~\ref{lem:shell}, using separate palettes and assigning overlaps once. Give the remaining deep points five other colors. In each round's collection the final residual conflict degree is at most
+$1024Nm/(b+1)^2+7\le1024b+7$ by Lemma~\ref{lem:degree}. Greedy coloring with separate palettes for the rounds finishes the proof.
+\end{proof}
+
+\section{Forcing many colors at one graph distance}\label{sec:graph}
+
+We next prove the lower bound in Theorem~\ref{thm:interval}. The main issue is to make a long walk between two vertices certify their \emph{shortest} distance. We arrange that all shorter walks can be counted before exposing a random matching. Unlike problems on fixed exact powers of graphs (see, for example,~\cite{exact}), the distance used in our eventual cubic graph grows with its order.
+
+Fix an integer $r\ge3$ and take $q=2^h$ sufficiently large in terms of $r$. Set
+\[
+ n_0=q^{3r-1},\quad t_0=\log n_0,\quad k=2r-1,\quad
+ s=\lceil q^r t_0^{2r+2}\rceil .
+\]
+Use $r$ layers, each a copy of the cyclic group of order $n_0$. Between successive layers join each $x$ to $x+a$ in the next layer for each entry of a common list of $q$ shifts $a$. Give every top vertex $q$ left and $q$ right half-edges. Match all left half-edges bijectively to all right half-edges, and forget the orientation. Loops and multiple edges are allowed.
+
+\begin{definition}
+A pair of distinct bottom vertices is \emph{good} if a walk goes straight up from one, crosses one matching edge and goes straight down to the other, and no path of length less than $k$ joins them.
+\end{definition}
+
+\begin{lemma}\label{lem:graph}
+There are choices of shifts and matching giving a connected multigraph in which every $s$-element bottom set contains a good pair. The graph of good pairs thus needs at least $n_0/s$ colors.
+\end{lemma}
+\begin{proof}
+Let $P$ denote the upward transition matrix counting edges. We can arrange that its operator norm on the orthogonal complement of constants is at most
+$\lambda=4\sqrt{q t_0}$. Indeed, take independent uniform shifts, allowing repetitions. This is the random Cayley graph argument of Alon and Roichman~\cite{ar} in a cyclic setting. Fourier diagonalization gives a sum of $q$ independent character values at each nontrivial frequency. The real and imaginary parts have mean zero and lie termwise in $[-1,1]$. Hoeffding's inequality~\cite{hoeffding} at threshold $\lambda/\sqrt2$ bounds the chance of modulus exceeding $\lambda$ by
+$4\exp(-\lambda^2/(4q))=4n_0^{-4}$. Take a union bound over frequencies. The same norm bound holds for the transpose. Since $\lambda<q$, every two-layer graph is connected: otherwise each component has equally many vertices on each side by regularity, and a nonzero centered vector constant on components has its norm multiplied by $q$. Fix these shifts.
+
+For a bottom set $S_0$ of size $s$, let $W$ be the set of top vertices reached by upward walks of $j=r-1$ steps. Their path-count vector has sum $s q^j$. Splitting the starting indicator into its constant and mean-zero parts bounds the squared norm by $s^2q^{2j}/n_0+s\lambda^{2j}$. Hence
+\[
+ |W|\ge\frac{(s q^j)^2}{s^2q^{2j}/n_0+s\lambda^{2j}}
+ =\frac{s q^j}{s q^j/n_0+16^j t_0^j}
+ \ge c_r\frac{s q^j}{t_0^j},
+\]
+since $s q^j=o(n_0)$. Assign to each $w\in W$ one owner in $S_0$ reaching it, before exposing the matching. Each owner has at most $q^j$ vertices.
+
+Every bottom-to-bottom walk of length less than $k$ avoids matching edges: reaching and leaving the top already costs $2j$ steps. For a fixed admissible pattern of $i\le2j$ up and down steps, the number of walks with both ends in $S_0$ is at most $s^2q^i/n_0+s\lambda^i$ by the same orthogonal splitting, using a product of $P$ and its transpose. Including the empty walk and summing over at most $2^{2j+1}$ patterns, the number of ordered bottom pairs at distance less than $k$ is at most
+\[
+ C_r\big(s^2q^{2j}/n_0+s\lambda^{2j}\big).
+\]
+Multiply by $q^{2j}$ and divide by $|W|^2$. The fraction of ordered pairs in $W^2$ whose owners are too close, including identical owners, is at most
+\[
+ O_r\left(t_0^{2j}\left(\frac{q^{2j}}{n_0}
+       +\frac{\lambda^{2j}}s\right)\right)
+ =O_r\left(q^{-r-1}t_0^{2r-2}+q^{-1}t_0^{r-5}\right)=o(1).
+\]
+All other pairs give good owners if matched. No subsequent matching choice can create a shorter path.
+
+Choose a uniformly random bijection. Put $U=q|W|$. For large $q$, at least $U/2$ left half-edges above $W$ each have at least $U/2$ suitable right partners above $W$. Expose $\lfloor U/4\rfloor$ of these left half-edges in a fixed order. At each step, conditional on any earlier choices, at least $U/4$ suitable partners remain among at most $n_0 q$ possibilities. For $U\ge8$ the probability of no good pair in $S_0$ is at most $\exp(-U^2/(32n_0 q))$. Now
+\[
+ \frac{U^2}{32n_0 q}\ge c_r'\frac{s^2 q^{2r-1}}{n_0 t_0^{2r-2}}
+ \ge c_r' s t_0^4.
+\]
+The union bound over at most $n_0^s$ sets is less than one for large $q$. As $s<n_0$, the resulting independence number is less than $s$, proving the lemma.
+\end{proof}
+
+\section{From the layered graph to closed surfaces}
+
+\subsection{Cubic routing}
+Replace each layered vertex by a center with one branch for each group of $q$ half-edges. The bottom has one upward group, each intermediate layer a downward and an upward group, and the top a downward and two matching groups. Each branch is a full binary tree of $h$ splitting levels with its first splitter joined to the center by an edge. Its $q-1$ splitters end in $q$ half-edges, not extra leaf vertices. The last splitters are at distance $h$ from the center within the tree.
+
+Give each bottom center a loop, its \emph{mark}. Join each intermediate center to one new looped vertex. For each original edge join the specified half-edges by a path of $L+1$ edges with
+\[
+ L=k(2h+1)+2
+\]
+internal vertices. Join each internal vertex to a fresh looped vertex. All degrees now equal three, counting a loop twice. The connected cubic multigraph $G$ has $rn_0$ centers, $2rn_0$ branches, $(r-2)n_0$ extra looped neighbors of centers and $rn_0q$ routed edges contributing $2L$ new vertices each. Hence
+\[
+ |V(G)|=2rn_0q(L+1)-2n_0.
+\]
+
+\begin{lemma}\label{lem:route}
+In the line graph of $G$, where distinct edges sharing a vertex are adjacent, the marks of every good pair are at distance
+\[
+ B=k(L+2h+1)+1.
+\]
+\end{lemma}
+\begin{proof}
+The distance between distinct marks is their center distance plus one. Indeed, choosing a shared vertex for each consecutive pair in an edge chain of length $b$ gives a walk of length at most $b-1$ between the centers, omitting stationary steps. Conversely append the two marks to a shortest center path.
+
+A shortest center path is simple, avoids pendants and traverses every long connection it uses completely. Collapsing the center trees and replacing each long connection by its original edge gives a layered walk of at least $k$ steps. With $k+1$ or more steps even $(k+1)L=B+1$. With exactly $k$ steps, parity requires a matching edge, and the $2r-2$ vertical steps needed to visit the top force a straight ascent followed by one match and a straight descent. A matching loop would contradict goodness by deletion. All switches at internal centers are between different groups, so each costs $2h$ in the tree. Each end costs $h$, and the $k$ connections cost $k(L+1)$. The resulting length $B-1$ is attained by routing the walk in the definition of a good pair.
+\end{proof}
+
+\subsection{Controlling the metric error}
+At every vertex place an identical hyperbolic pair of pants with three geodesic boundaries of length $a>0$. Glue according to the edges by orientation-reversing boundary isometries, using distinct boundaries of the same pair of pants for a loop. The result is a smooth closed connected orientable hyperbolic surface. Each pair of pants contributes $-1$ to the Euler characteristic, so the genus of the surface is
+\[
+ g_0=1+|V(G)|/2=1+rn_0q(L+1)-n_0.
+\]
+For the hexagon construction and gluing see Buser~\cite[Chs.\ 2--3]{buser} and Gross~\cite[\S\S\,4.3--4.4]{gross}.
+
+The common distance $D(a)$ between different boundaries in a pair of pants satisfies
+\[
+ \cosh D(a)=\frac{\cosh(a/2)+\cosh^2(a/2)}{\sinh^2(a/2)}
+           =\frac{\cosh(a/2)}{\cosh(a/2)-1}.
+\]
+Indeed, double a right-angled hexagon with alternating sides $a/2$ along the three other sides, the seams. The right-angled hexagon formula gives the displayed lengths for the seams. Folding back onto one hexagon cannot increase path length, and the supporting lines of two cuff sides have the intervening seam as common perpendicular. Thus each seam realizes the minimum, and $D(a)\to\infty$ as $a\to0$.
+
+Choose one point on every marked cuff. For a good pair the intrinsic distance of its points lies in
+\begin{equation}\label{eq:pants}
+ [BD(a),\,BD(a)+(B+1)a/2].
+\end{equation}
+A minimizing geodesic meets the finite family of cuffs only finitely often. Otherwise compactness and local geodesic uniqueness, extending at an endpoint if necessary, would force coincidence with one cuff, impossible for distinct endpoint cuffs. Read the sequence of cuffs including the endpoints and suppress consecutive repetitions. Each change costs at least $D(a)$ inside one cut pair of pants, and the sequence gives a line graph walk with at least $B$ changes. Conversely, along a shortest line graph chain use a seam at each transition and at most half a cuff to connect successive seams or reach the endpoints. This works also at self-gluings and proves~\eqref{eq:pants}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+To attain any genus $g\ge g_0$, increase the cubic order by two vertices at a time in a pendant attached to a long connection. First replace the looped neighbor by a triangle, attach the incoming edge at one corner and double the edge opposite that corner. Thereafter replace a trivalent vertex in the pendant by a triangle with one incident half-edge at each corner. The pendant has a single attachment throughout, so shortest paths between marked centers are unchanged. Construct the surface from the enlarged graph as above.
+
+For fixed $r$ there is $C_r$ such that $g_0\le C_r q^{3r}\log q$. Choose the largest dyadic $q$ satisfying $C_r q^{3r}\log q\le g$. For sufficiently large $g$, Lemma~\ref{lem:graph} applies. Only now, given $w>0$, take $a$ so small that $d=BD(a)\ge10$ and $(B+1)a/2\le w$. By~\eqref{eq:pants}, $F(g,w)\ge n_0/s$. The maximal choice of $q$ gives
+\[
+ \log g=3r\log q+O_r(\log\log q),\qquad
+ \log(n_0/s)=(2r-1)\log q-O_r(\log\log q).
+\]
+Choose $r$ with $1/(3r)<\eta$ and then $g$ sufficiently large, independently of $w$. This gives the lower bound. The upper bound follows from Theorem~\ref{thm:upper} since $T=2g-2$.
+\end{proof}
+
+\section{Lifts at midpoints of shortest segments}\label{sec:lifts}
+
+For the finite problem put $\Delta=0$. One way to realize distances in a quotient is to choose a collection of translates of a fundamental region in the plane; see the geodesic covers of Lu and Meng~\cite{lm} and Lu~\cite{lu}. For algorithmic questions on distances and Dirichlet regions see Despr\'e, Gezalyan and Pouget~\cite{dgp}. We need a different count: for each endpoint we keep only lifts needed at a prescribed radius, grouped so that all points participating in one group admit a bounded coloring on the surface.
+
+Write $S=\mathbb H^2/\Gamma$ with $\Gamma$ torsion-free and orientation-preserving. For $p\in S$ put
+\[
+ k(p)=1+|\mathcal N\cap B(p,R+1)|.
+\]
+A thin component meeting $B(p,R+0.1)$ either contains $p$ or has a portal within $R+0.1+a_0$ of $p$, by following a shortest path to the component and then its boundary. Hence only $O(k(p))$ components meet that ball. Together with the $\delta$-balls covering thick points and the component area estimates in Section~\ref{sec:geometry}, this gives
+\begin{equation}\label{eq:area}
+ \operatorname{area} B(p,R)=O(k(p)).
+\end{equation}
+
+\subsection{Local control of Dirichlet sides}
+
+\begin{lemma}\label{lem:sides}
+Fix a lift $P_0$ of $p$ and let $D$ be its closed Dirichlet region, the set of points no farther from $P_0$ than from any translate of $P_0$. Only $O(k(p))$ sides of $D$ meet $B(P_0,R)$.
+\end{lemma}
+\begin{proof}
+We first construct a subgroup $H_0$ of $\Gamma$ generated by $O(k(p))$ elements containing the classes of all piecewise geodesic loops based at $p$ in $B(p,R+0.1)$. Identify based classes with deck transformations using $P_0$.
+
+Map an abstract graph to $S$ starting with the sites in $B(p,R+1)$ and $p$. Join each distinct pair at distance at most $0.02$ by one minimizing segment. There are $O(k(p))$ edges by the local packing bound. Coincident points need only constant paths. For each thin component meeting $B(p,R+0.1)$ include all its portals, even a remote second one, a generating loop based at a portal, an arc between portals if there are two, and an arc from $p$ to a portal if $p$ lies inside. Use the closed component for these additions. Remote portals require no proximity edges. Crossings in the image add no vertices. Take $H_0$ to be the image of the fundamental group of the graph component at $p$; the edge count gives the generator bound.
+
+To verify containment, split such a loop at thin boundaries. There are only finitely many contacts on nonconstant segments by compactness and analyticity: a hypercycle at nonzero distance or a horocycle contains no geodesic arc. At each transition insert the boundary walk to its portal and back, including transitions at a basepoint on the boundary. Thin portions with these detours are represented up to relative homotopy by the added paths and circles, since each closed component retracts onto a circle. This also handles a loop wholly inside a component.
+
+Subdivide the thick portions, including their boundary detours, into arcs of length at most $\delta$. Keep endpoints at portals or $p$ fixed and join intermediate division points to net points within $\delta$ by consistent shortest paths. These sites are within $R+0.1+a_0+\delta<R+1$ of $p$. Each arc is compared to a graph edge of length at most $3\delta$; the comparison loop has length at most $6\delta<2\varepsilon$ based at a thick point and is therefore null-homotopic. This proves the containment.
+
+Only finitely many sides meet the ball since a neighboring center must be within $2R$ of $P_0$. Sides occur in pairs: a side facing $\gamma P_0$ corresponds under $\gamma^{-1}$ to that facing $\gamma^{-1}P_0$, at the same radial distances. They are distinct by torsion-freeness. Choose paired relative interior points within $R+0.05$ of $P_0$, even for sides touching the ball only at a vertex. The two radii to paired points form a loop on $S$ representing $\gamma$ up to inversion. It lies in the smaller ball above, so $\gamma\in H_0$.
+
+In the cover $Y=\mathbb H^2/H_0$ these loops form an embedded bouquet. Indeed the open radial arms lie in the interior of $D$, which projects injectively. Distinct endpoints give different rays by convexity and $P_0\in\operatorname{int}D$. At a side interior exactly two cells meet, so only the chosen paired ends are identified. The loops represent distinct nontrivial elements up to inversion, since the intersection with any particular neighboring cell is convex and gives at most one side.
+
+Let $b$ count the loops and suppose $b\ge2$. A closed regular neighborhood has Euler characteristic $1-b$. Attach the closures of all relatively compact complementary components to obtain a compact subsurface $U$; there are only finitely many boundary circles. Only disks increase the Euler characteristic. A disk boundary consumes at least three of the $2b$ edge sides. A monogon would trivialize a loop, and a bigon with distinct edges would identify their classes up to inversion. A bigon using the same edge twice would require immediate reversal at the vertex, impossible in the cyclic order of $2b$ half-edges. Hence $\chi(U)\le1-b/3$, where here $\chi$ denotes Euler characteristic.
+
+The inclusion induces an injection on first homology over $\mathbb Q$. In a locally finite triangulation adapted to $U$, a finite $2$-chain with boundary supported in $U$ has constant oriented coefficients across each outside component. They must be zero there since no such component is relatively compact. The assertion is automatic if $U=Y$. Thus
+\[
+ 1-\operatorname{rank} H_0\le 1-\dim H_1(U;\mathbb Q)
+ \le\chi(U)\le1-b/3,
+\]
+where rank means the minimum number of group generators. This gives $b=O(k(p))$, also immediate for $b\le1$, and the number of sides is $2b$.
+\end{proof}
+
+\subsection{Recording lifts}
+
+\begin{definition}
+A \emph{witness} is either a net point with a fixed lift or a thin component with a fixed lifted strip or horoball. An \emph{active list} for $p$ consists of pairs $(W,P')$ of a witness and a lift of $p$ in the plane of that witness. The \emph{participants} at $W$ are the points of $S$ whose lists include $W$.
+\end{definition}
+
+\begin{lemma}\label{lem:lifts}
+One can choose active lists of length $O(k(p))$ for each $p$ so that every pair at distance $d$ has lifts at plane distance $d$ listed at a common witness. At each witness the participants on $S$ admit a coloring with at most $809$ colors for distance $d$.
+\end{lemma}
+\begin{proof}
+The possible lifted midpoints for a minimizing segment starting at $P_0$ lie on
+$L=D\cap\partial B(P_0,R)$. This trace consists of $O(k(p))$ arcs and isolated points: every side cuts the circle at most twice by geodesic convexity of the ball, and Lemma~\ref{lem:sides} bounds the relevant sides. Include a full circle as one arc if necessary. The radial sectors below $L$ project injectively except on a set of area zero. By polar integration their area is
+\[
+ \operatorname{length}(L)\frac{\cosh R-1}{\sinh R}
+ =\operatorname{length}(L)\tanh(R/2).
+\]
+By~\eqref{eq:area} and $R\ge5$, the length is $O(k(p))$. Subdivide into $O(k(p))$ closed pieces of length at most $\delta$, retaining singleton pieces.
+
+For each piece record every net point within $\delta$ of any projected thick point on it. There are boundedly many by packing. A lift of such a net point is within $2\delta$ of the entire piece, uniquely so since distinct lifts are at least $2\varepsilon$ apart. Send that lift to its fixed copy by a deck transformation and list the resulting copy of $P_0$. When a minimizing segment has thick midpoint, both halves can use the same net point within $\delta$ of it. The midpoint itself then has the same lift for both, since projection is injective within $\delta$ of the fixed net lift. Thus the recorded halves agree with one lift of the original segment.
+
+Also record the thin component of every thin point on the piece, even if the piece has already used net points. By separation the piece meets at most one lifted thin component. Send it to the fixed lift of that component. The remaining freedom is translation by integer multiples of its primitive period $\ell$, since the stabilizer is the cyclic group of the annulus. Use Fermi coordinates $(t,u)$ about the lifted core or upper half-plane coordinates $(u,y)$ at a cusp, with period $\ell$ in $u$ in either case. These coordinates extend to the whole plane. Normalize the resulting copy of $P_0$ to $0\le u<\ell$ and list it and its two translates by $\pm\ell$.
+
+Indeed, for a thin midpoint send its lifted component to the fixed lift and normalize the midpoint itself to $0\le u<\ell$. Each endpoint in this alignment differs from the midpoint in $u$ by at most $\ell/2$. Otherwise translating the endpoint by a period would shorten a minimizing half, since the hyperbolic distance $D'$ satisfies
+\[
+ \cosh D'=
+ \begin{cases}
+ \cosh t\cosh t'\cosh(u-u')-\sinh t\sinh t' &\text{in Fermi coordinates},\\
+ 1+\big((u-u')^2+(y-y')^2\big)/(2yy') &\text{in the upper half-plane}.
+ \end{cases}
+\]
+This holds even if the half leaves the component. Both endpoints therefore have $-\ell/2\le u<3\ell/2$, including ties, so both occur among the listed copies. This proves the common-witness assertion and the length bound.
+
+At a net witness all participants are within $R+2\delta$ of the net point. At a thin witness a participant outside the component reaches a boundary along a registered radius and is within $R+a_0$ of a portal. Thus Lemma~\ref{lem:shell} costs at most two palettes of $401$ there. Participants inside the component need at most two shallow colors and five deep colors by Section~\ref{sec:geometry}, giving $809$ in total.
+\end{proof}
+
+\section{Counting equal distances and coloring finite sets}
+
+\begin{lemma}\label{lem:plane}
+Among $u$ distinct points in $\mathbb H^2$ there are $O(u^{4/3})$ unordered pairs at distance $d$, uniformly in $d>0$.
+\end{lemma}
+\begin{proof}
+Use Sz\'ekely's crossing-number argument~\cite{sz} for the classical planar bound of Spencer, Szemer\'edi and Trotter~\cite{sst}. If there are $e$ such pairs, the $u$ circles of radius $d$ centered at the points have $2e$ incidences with them. On each circle connect consecutive incident points by subarcs, discarding one closing arc per nonempty circle, including the singleton case. This gives at least $2e-u$ arcs, with no vertex in their interiors. Two points have at most two common centers, since two distinct hyperbolic circles of equal radius intersect in at most two points. Retaining one arc per pair gives a simple graph with at least $(2e-u)/2$ edges.
+
+Its crossing number is $O(u^2)$: each pair of circles meets at most twice. In small disjoint disks redraw the incident edges at a vertex as a star and replace arcs at multiple nonvertex intersections by perturbed chords with at most one crossing per pair there. The crossing lemma~\cite{sz} gives a lower bound of order $f^3/u^2$ for a simple graph with $f$ edges when $f$ exceeds a sufficiently large multiple of $u$. This yields $e=O(u^{4/3})$ in either case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+The trivial coloring and Theorem~\ref{thm:upper} give the first two bounds. For the third put
+\[
+ K=T^{1/2}m^{-1/8},\qquad M=m^{3/4}.
+\]
+If $K<1$, the target $T^{1/2}m^{1/8}$ exceeds $T$ and we are done. Otherwise sample $\lceil C_0 T/K\rceil$ sites independently and uniformly with replacement. Call $p\in E$ hit if a sampled site is within $R+1$. If $k(p)>2K$, at least $K$ sites can hit it. Since $N\le a_1T$ for some absolute $a_1$, its miss probability is at most $\exp(-C_0/a_1)\le1/4$ for $C_0$ large enough. By averaging, fix a sample leaving at most $m/2$ unhit points with $k(p)>2K$ in total. Reserve just these points for recursion. Color all hit points using Lemma~\ref{lem:shell} with $O(T/K)$ colors.
+
+The other unhit points have lists of length $O(K)$ by Lemma~\ref{lem:lifts}. Discard duplicate copies at each witness. There are $O(mK/M)$ witnesses with more than $M$ copies. Remove all their participants from consideration, coloring them with separate bounded palettes by Lemma~\ref{lem:lifts} and assigning overlaps once.
+
+For any subset of $s$ remaining points let $u_W$ count its distinct copies at witness $W$. We have $u_W\le M$ and $\sum_W u_W=O(sK)$. Every edge in this subset occurs at a common witness, and each lifted pair projects to only one surface pair. By Lemma~\ref{lem:plane} the edge count is at most
+\[
+ O\left(\sum_W u_W^{4/3}\right)=O(sK M^{1/3}).
+\]
+Thus every induced subgraph has a vertex of degree $O(K M^{1/3})$. Delete such vertices successively and color in reverse order. The three costs balance:
+\[
+ T/K=mK/M=K M^{1/3}=T^{1/2}m^{1/8}.
+\]
+Use fresh colors in the recursive call. Summing with ratio at most $2^{-1/8}$ gives the result.
+\end{proof}
+
+\paragraph{What a larger finite example would imply.}
+Suppose instead one has a uniform plane bound $O_\beta(u^{1+\beta})$ for some $0<\beta\le1$. With $M=m^{1/(1+\beta)}$ and $K=T^{1/2}m^{-\beta/(2+2\beta)}$ the same argument balances $T/K$, $mK/M$ and $K M^\beta$, giving
+\[
+ \chi_d(E)=O_\beta\big(T^{1/2}m^{\beta/(2+2\beta)}\big).
+\]
+Consequently a sequence with $T\to\infty$, $m=O(T^A)$ and $\chi_d(E)\ge cT^{1/2+\eta}$ for fixed $A,c,\eta>0$ would rule out such a plane bound whenever $A\beta/(2+2\beta)<\eta$. This would force polynomially superlinear equal-distance counts on arbitrarily large finite sets in the hyperbolic plane, allowing the distance to vary. It is not a statement about Euclidean unit distances. For a positive-width interval even two tiny plane disks with centers at a separation strictly inside the interval support arbitrarily large complete bipartite graphs. The incidence argument therefore depends on exact equality.
+
+\section*{AI Usage}
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\small\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{ar}
+N. Alon and Y. Roichman,
+\href{https://web.math.princeton.edu/~nalon/PDFS/exp1.pdf}{\emph{Random Cayley graphs and expanders}},
+Random Structures Algorithms \textbf{5} (1994), 271--284.
+
+\bibitem{debruijn}
+N. G. de Bruijn and P. Erd\H{o}s,
+\emph{A colour problem for infinite graphs and a problem in the theory of relations},
+Indag. Math. \textbf{13} (1951), 369--373.
+
+\bibitem{buser}
+P. Buser, \emph{Geometry and Spectra of Compact Riemann Surfaces},
+Progress in Mathematics 106, Birkh\"auser, 1992.
+
+\bibitem{cjm}
+Y. Cheng, Z. Jiang, K. Munagala, and K. Wang,
+\emph{Group fairness in committee selection},
+\href{https://arxiv.org/abs/1905.04438}{arXiv:1905.04438}.
+
+\bibitem{dgp}
+V. Despr\'e, A. Gezalyan, and M. Pouget,
+\emph{The hyperbolic surface distance, diameter, and Dirichlet problems},
+\href{https://arxiv.org/abs/2609.09549}{arXiv:2609.09549}.
+
+\bibitem{epv}
+M. Ebbens, H. Parlier, and G. Vegter,
+\emph{Minimal Delaunay triangulations of hyperbolic surfaces},
+Discrete Comput. Geom. \textbf{69} (2023), 568--592.
+\href{https://doi.org/10.1007/s00454-022-00373-0}{doi:10.1007/s00454-022-00373-0}.
+
+\bibitem{golubev}
+K. Golubev,
+\emph{On the support of a non-autocorrelated function on a hyperbolic surface},
+\href{https://arxiv.org/abs/1908.11613}{arXiv:1908.11613}.
+
+\bibitem{gross}
+R. Gross, \href{https://renangross.github.io/pdfs/random_hyperbolic_surfaces_lecture_notes.pdf}{\emph{Random surfaces and probability in hyperbolic geometry}},
+Cambridge graduate lecture notes, 2026.
+
+\bibitem{exact}
+J. van den Heuvel, H. A. Kierstead, and D. A. Quiroz,
+\emph{Chromatic numbers of exact distance graphs},
+\href{https://arxiv.org/abs/1612.02160}{arXiv:1612.02160}.
+
+\bibitem{hoeffding}
+W. Hoeffding, \emph{Probability inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{jmw}
+Z. Jiang, K. Munagala, and K. Wang,
+\emph{Approximately stable committee selection},
+\href{https://arxiv.org/abs/1910.14008v3}{arXiv:1910.14008v3}.
+
+\bibitem{lu}
+Z. Lu, \emph{Geodesic cover of Fuchsian groups},
+Ann. Math. Blaise Pascal \textbf{30} (2023), 189--199.
+\href{https://doi.org/10.5802/ambp.421}{doi:10.5802/ambp.421}.
+
+\bibitem{lm}
+Z. Lu and X. Meng, \emph{Geodesic covers and Erd\H{o}s distinct distances in hyperbolic surfaces},
+Ann. Math. Blaise Pascal \textbf{30} (2023), 201--217.
+\href{https://doi.org/10.5802/ambp.422}{doi:10.5802/ambp.422}.
+
+\bibitem{mondal}
+S. Mondal,
+\emph{Topological properties of eigenfunctions of Riemannian surfaces},
+Ann. Fac. Sci. Toulouse Math. \textbf{28} (2019), 593--618.
+\href{https://doi.org/10.5802/afst.1610}{doi:10.5802/afst.1610}.
+
+\bibitem{pp}
+H. Parlier and C. Petit,
+\emph{Chromatic numbers of hyperbolic surfaces},
+Indiana Univ. Math. J. \textbf{65} (2016), no.~4, 1401--1423.
+\href{https://doi.org/10.1512/iumj.2016.65.5842}{doi:10.1512/iumj.2016.65.5842}.
+
+\bibitem{ppplane}
+H. Parlier and C. Petit,
+\emph{Chromatic numbers for the hyperbolic plane and discrete analogs},
+\href{https://arxiv.org/abs/1701.08648}{arXiv:1701.08648}.
+
+\bibitem{sst}
+J. Spencer, E. Szemer\'edi, and W. T. Trotter, Jr.,
+\href{https://trotter.math.gatech.edu/papers/44.pdf}{\emph{Unit distances in the Euclidean plane}},
+in \emph{Graph Theory and Combinatorics}, Academic Press, 1984, 293--303.
+
+\bibitem{sz}
+L. A. Sz\'ekely, \emph{Crossing numbers and hard Erd\H{o}s problems in discrete geometry},
+Combin. Probab. Comput. \textbf{6} (1997), 353--358.
+\end{thebibliography}
+\end{document}

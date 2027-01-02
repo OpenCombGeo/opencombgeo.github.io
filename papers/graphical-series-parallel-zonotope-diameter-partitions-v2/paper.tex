@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{opencombgeo-journal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\src}{\operatorname{src}}
+\title{Illumination and diameter partitions of graphical zonotopes}
+\author{Alexander Tolmachev}
+\date{2 January 2027 $\cdot$ v2 (first published 28 December 2026)}
+\hypersetup{pdftitle={Illumination and diameter partitions of graphical zonotopes},pdfauthor={Alexander Tolmachev}}
+\begin{document}
+\OCGtitleblock
+\begin{abstract}
+For every connected bipartite graph, the illumination number of its positively weighted graphical zonotope equals the number of integer vertex functions, modulo constants, changing by exactly one along each edge. In the norm with this zonotope as unit ball, the same count gives the largest diametral clique and the minimum number of parts of smaller diameter. We prove a weighted formula when each vertex is replaced by a comparability graph, even if the sources of the orientations to be illuminated are restricted to a prescribed set. The upper bound contracts stars at the sources; the lower bound uses a single class of orientations under source-to-sink flips. A separate construction gives exact illumination for parallel compositions of bipartite series-parallel networks of different terminal parities.
+\end{abstract}
+\noindent\textbf{Keywords:} graphical zonotope, illumination, diameter partitions, acyclic orientations, integer heights.
+
+\section{Introduction}
+Two boundary points of a centrally symmetric polytope on opposite supporting hyperplanes cannot be illuminated by one direction. In the norm with this polytope as unit ball, they also cannot belong to one part of strictly smaller diameter. We determine both covering numbers for several families of graphical zonotopes by constructing as many points pairwise at distance two as there are directions in an explicit illumination.
+
+Let $G=(V,E)$ be a finite connected loopless multigraph on at least two vertices. For positive edge weights $w_e$, put
+\[
+ V_0=\{x\in\R^V:\textstyle\sum_{v\in V}x_v=0\},\qquad
+ Z_G=\sum_{e=uv\in E}[-w_e(e_v-e_u),w_e(e_v-e_u)]\subset V_0,
+\]
+where $e_v$ is the coordinate vector at $v$ and the sum is Minkowski addition. Connectivity makes the edge vectors span $V_0$. Thus $Z_G$ is a unit ball of diameter two in its own norm. Parallel edges can be replaced by one edge of total weight; in an acyclic orientation they necessarily point the same way, since opposite arcs form a directed cycle of length two.
+
+For a unit ball $K$, let $e_2(K)$ be the largest size of a set in $K$ with all mutual distances two. Let $a_j(K)$ be the least number of subsets of $K$ of diameter strictly less than two covering each point at least $j$ times, repetitions allowed, and write $b(K)=a_1(K)$. A cover at multiplicity one can be made a partition by assigning each point to one containing set. Write $\tau(K)$ for the infimum of total nonnegative weight of finite such covers with weight at least one at every point. These are numbers for the individual ball, not for arbitrary sets in the surrounding space; see Hujter and L\'angi~\cite{hl} for multiple Borsuk numbers.
+
+A direction $x$ illuminates $p\in\partial K$ if $p+\lambda x\in\operatorname{int}K$ for some $\lambda>0$. Denote by $I(K)$ the least number of directions illuminating the boundary and by $I_f(K)$ the infimum of total nonnegative weight of directions giving each boundary point weight at least one. Write $I_j(K)$ for the minimum number of directions illuminating every boundary point at least $j$ times, allowing repetitions as in Sriamorn~\cite[Section 1]{sriamorn}. For polytopes it suffices to use finite families: there are only finitely many subsets of vertices illuminated by a direction, and illuminating all vertices suffices, as recalled below.
+
+\begin{definition}
+A \emph{height} on a connected graph $D$ is a function $h:V(D)\to\Z$ with $|h(i)-h(k)|=1$ on every edge, taken modulo additive constants. Write $\HH(D)$ for the set of heights and $M(h)$ for the vertices lower than all their neighbors.
+\end{definition}
+
+Fixing one value to zero makes $\HH(D)$ finite, by summing along paths. A height gives a bipartition by parity; conversely a bipartition gives a height by labeling its parts zero and one.
+
+\begin{theorem}\label{th:main}
+For every connected bipartite $G$ and all positive weights, with $B=|\HH(G)|$,
+\begin{equation}\label{eq:main}
+ e_2(Z_G)=b(Z_G)=\tau(Z_G)=I_f(Z_G)=I(Z_G)=B,
+ \qquad a_j(Z_G)=I_j(Z_G)=jB\quad(j\ge1).
+\end{equation}
+\end{theorem}
+
+The height count is classical in graph homomorphism theory~\cite{hell,peled}. It also counts facets of the symmetric edge polytope
+$\operatorname{conv}\{\pm(e_i-e_k):ik\in E\}$ for bipartite $G$. Indeed, the integral facet labels of Higashitani, Jochemko and Micha\l ek~\cite[Theorem 3.1]{hjm} have edge differences of absolute value at most one, with equality on a spanning tree. Parity along this tree forces equality everywhere, and the converse is immediate. In general this symmetric edge polytope is not $Z_G$.
+
+The first edition~\cite{first} proved the diameter statements for bipartite two-terminal series-parallel networks and for a final parallel composition with mixed terminal parities. It colored orientations by tracking terminal reachability. That coloring did not supply a common illuminating direction for each color. Here we dispense with a network decomposition for bipartite graphs. More generally, Theorem~\ref{th:rooted} gives an exact formula after replacing vertices of a bipartite graph by comparability graphs. This includes complete multipartite graphs and recovers the complete-graph case of the type $A$ illumination result in~\cite{chambers}. Section~\ref{sec:network} returns to mixed parities, where a height on the full graph does not exist.
+
+Cycles provide an earlier point of comparison. Boltyanski and Martini~\cite[Remark 2 and Lemma 2]{bm} treated illumination for four- and five-generator circuit zonotopes. Eriksson~\cite[Theorems 5.4 and 5.5]{eriksson} obtained ordinary and fractional illumination counts for basis-plus-one zonotopes using Boolean symmetric chains. For equal weights the cycle zonotope is, up to scale and linear equivalence, the quotient cube of the tropical variation norm: the edge map around the cycle has kernel the constant vectors. See~\cite{tropical} for that norm. The results here concern neither ambient Borsuk numbers nor global unit-distance avoidance~\cite{circuits}.
+
+\section{Directions and cuts}\label{sec:cuts}
+For an acyclic orientation $O$, let
+\[
+ z_O=\sum_{u\to v\text{ in }O}w_{uv}(e_v-e_u).
+\]
+These are precisely the vertices of $Z_G$, without repetitions~\cite{grujic}. Indeed, a potential strictly increasing along $O$ exposes the indicated sum and no other sign pattern. Conversely an exposing potential for a vertex must have no tie across any edge, since a tie leaves a nontrivial segment in the exposed face.
+
+\begin{definition}
+A set $U\subset V$ is \emph{initial} in an orientation if no edge enters it from its complement. For $x\in V_0$ put $x(U)=\sum_{v\in U}x_v$. We say that $x$ \emph{serves} $O$ if $x(U)>0$ for every nonempty proper initial set $U$ of $O$. A list or set of vectors serves a family of orientations if each orientation is served by at least one of the vectors.
+\end{definition}
+
+\begin{lemma}\label{lem:cuts}
+A vector serves $O$ exactly when it illuminates $z_O$. Two vertices $z_O,z_P$ have distance two exactly when some nonempty proper $U$ is initial in $O$ and $V\setminus U$ is initial in $P$.
+\end{lemma}
+\begin{proof}
+A potential $n$ attains its maximum over $Z_G$ at $z_O$ precisely when it is nondecreasing along $O$. Constants vanish on $V_0$. Modulo constants, every nonconstant such potential is a positive combination of negatives of initial-set indicators: take the successive lower level sets with coefficients the gaps between consecutive values. Conversely each such negative indicator is nondecreasing. Illumination requires strict decrease of every nonconstant maximizing potential, and this suffices by the finitely many facet inequalities. This proves the first assertion.
+
+Distance two means that $(z_O-z_P)/2$ is on the boundary. By central symmetry this is equivalent to a common nonconstant maximizing potential for $z_O$ and $-z_P$. Its minimum level set gives $U$, and conversely $-\mathbf 1_U$ is such a potential.
+\end{proof}
+
+A direction illuminating a vertex illuminates the relative interior of every face containing it, since the active facet inequalities there are a subset of those at the vertex. Thus the same vertex test works for weighted and ordinary illumination.
+
+\begin{definition}
+Choose reference arrows on the edges, and let $b_O(e)$ be one for agreement with the reference and zero otherwise. The \emph{cut class} $[T]$ of an acyclic orientation $T$ consists of the acyclic orientations $O$ satisfying
+\begin{equation}\label{eq:cut}
+ b_O(e)-b_T(e)=k(v)-k(u)\qquad(e=u\to v\text{ in the reference})
+\end{equation}
+for some integer potential $k$.
+\end{definition}
+
+This equivalence is independent of reference arrows. It is the classical source-to-sink equivalence of Pretzel~\cite{pretzel}; see also~\cite[Proposition 4.4]{dmr}. Indeed, the cycle circulation condition there is equivalent to~\eqref{eq:cut} by integration on a spanning tree. With $T$ as reference, a potential with differences zero or $-1$ on its arrows prescribes an orientation by reversing exactly the arrows with difference $-1$. This orientation is acyclic: the potential never decreases along it, and constant-level arrows retain their acyclic directions.
+
+Distinct members $O,P$ of one cut class give vertices at distance two~\cite{first}. Subtracting their equations gives a nonconstant potential constant on agreement edges and increasing by one along every disagreement edge directed as in $O$. Its minimum set meets the criterion of Lemma~\ref{lem:cuts}. In particular no vector serves both orientations.
+
+\begin{lemma}\label{lem:transfer}
+If $B$ vectors serve all acyclic orientations of $G$ and one cut class has at least $B$ members, then~\eqref{eq:main} holds.
+\end{lemma}
+\begin{proof}
+The class gives a clique of size at least $B$, proving all lower bounds by summing coverage requirements over the clique. For the upper bounds the vectors illuminate the whole boundary. To see directly that they give a strict cover, write them as $x_i$ and put
+\[
+ f(p)=\min_i\|p+\lambda x_i\|_K,\qquad K=Z_G .
+\]
+A common $\lambda>0$ can be chosen so $f(p)<1$ throughout $K$: each point admits one such displacement, still valid in a neighborhood by continuity, and all smaller positive displacements work there on $K$ by convexity. Take a finite subcover and the smallest displacement. Then $\rho=\max_K f<1$, and the $B$ sets $K\cap(\rho K-\lambda x_i)$ cover $K$ with diameters at most $2\rho$. Repeat the cover and the illuminating directions $j$ times for $a_j$ and $I_j$, respectively.
+\end{proof}
+
+\section{Substitution and a rooted formula}\label{sec:sub}
+Let $D$ be a connected bipartite graph with parts $A_0,A_1$ and at least two vertices. For each vertex $i$ take a nonempty finite graph $J_i$ on a set $V_i$, with these sets pairwise disjoint. Form $G$ by retaining the graphs $J_i$ and joining every vertex of $V_i$ to every vertex of $V_k$ whenever $ik\in E(D)$, with no other edges. We call $V_i$ a \emph{bag} and $D$ the \emph{base}. A comparability graph is the graph of comparable distinct pairs of a partially ordered set.
+
+Fix a nonempty set $R\subseteq V(G)$ of allowed sources. Write $\src(O)$ for the vertices with no incoming edge and $\mathcal A(G,R)$ for the acyclic orientations with $\src(O)\subseteq R$. Put
+\[
+ \alpha_i^*(R)=\#\{\varnothing\ne S\subseteq R\cap V_i:S\text{ is independent in }J_i\},
+\]
+\[
+ F(G,R)=\sum_{h\in\HH(D)}\prod_{i\in M(h)}\alpha_i^*(R).
+\]
+The factors count choices at local minima and are unrelated to the edge weights.
+
+\begin{theorem}\label{th:rooted}
+There is a list of $F(G,R)$ vectors serving all of $\mathcal A(G,R)$. If every $J_i$ is a comparability graph, choose realizing partial orders and let $T$ direct each bag upwards and all edges between bags from $A_0$ to $A_1$. Then
+\[
+ \min\{|X|:X\subseteq V_0\text{ serves }\mathcal A(G,R)\}
+ = |[T]\cap\mathcal A(G,R)|=F(G,R).
+\]
+In particular $[T]$ maximizes this intersection among all cut classes. For such bags, \eqref{eq:main} holds with $B=F(G,V(G))$.
+\end{theorem}
+
+The orientation $T$ is acyclic since no directed cycle can cross from $A_0$ to $A_1$ and return. With singleton bags the sum counts precisely the heights whose local minima are allowed sources. Taking all sources allowed therefore gives Theorem~\ref{th:main}.
+
+\subsection{Contraction at the sources}
+The upper bound uses no assumption on edges within a bag. We first describe the contraction on the base. For a nonempty independent set $I\subset V(D)$, contract all edges incident to $I$, delete loops and merge duplicate edges. Denote the result by $D'$ and the set of vertices obtained from nonsingleton components of the contracted edges by $P$. Call these vertices marked.
+
+Each contracted component consists of centers in $I$ and their neighbors. The centers in one component have the same bipartite parity, since their stars can meet only at a common neighbor. Give the new vertex the parity of the neighbors, retaining all other parities. Every edge not incident to $I$ still joins different parities, so none becomes a loop. The result is connected and bipartite, with strictly fewer vertices.
+
+\begin{lemma}\label{lem:height}
+There is a bijection
+\[
+ \{h\in\HH(D):M(h)=I\}
+ \longleftrightarrow
+ \{h'\in\HH(D'):M(h')\subseteq P\}.
+\]
+\end{lemma}
+\begin{proof}
+Raise each center by one. Every contracted star is now constant, so the function descends to $D'$. No unmarked vertex was adjacent to a center, and each retains a lower neighbor. Conversely pull back $h'$ and lower each center by one. The centers become minima, all their neighbors have a lower neighbor, and the remaining vertices were already nonminima. The operations are inverse modulo constants.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:rooted}]
+Induct on the order of the base. The only one-vertex base needed has a singleton bag whose vertex is allowed; its constant height contributes one and the zero vector serves its only orientation.
+
+Separate the orientations by their exact source set $S$, a nonempty independent subset of $R$. Write $S_i=S\cap V_i$ and $I=\{i:S_i\ne\varnothing\}$. This $I$ is independent in $D$. Over each marked vertex of $D'$ collapse all vertices of all its constituent bags to one vertex; leave the untouched bags unchanged. This gives a map $q:V(G)\to V(G')$, where $G'$ is the substitution on $D'$ with singleton bags at $P$. Indeed a surviving adjacency of bags gives all edges between the new bags. Let $R'$ consist of the marked singletons.
+
+For fixed $I$ there are $\prod_{i\in I}\alpha_i^*(R)$ choices of $S$. Since the allowed bags in $G'$ are marked singletons, $F(G',R')$ counts the heights on the right of Lemma~\ref{lem:height}. Thus
+\[
+ F(G,R)=\sum_S F(G',R'),
+\]
+where the quotient depends only on $I$. It suffices to lift the inductive list for each $S$.
+
+Fix $O$ with sources $S$. The image digraph $Q$ after removing loops may contain cycles, including opposite arcs. Every vertex of $Q$ is reachable from $R'$, by projecting paths from sources in $O$. In each source strongly connected component choose a marked root, which exists by reachability. In every other component choose as root the head of an entering arc. Order the vertices within each component starting with its root so that each later vertex has an earlier neighbor, using a spanning tree. Direct internal edges forward in this order and retain all directions between components. Merging duplicate arcs gives an acyclic orientation $O'$ of $G'$ with all sources in $R'$. Every initial set of $Q$ remains initial in $O'$, since no initial set splits a strongly connected component.
+
+For each vector $y$ in the inductive list fix a lift $z$ with sum $y_v$ on each fiber $q^{-1}(v)$, for instance by equal division. Choose one $s_i\in S_i$ for each $i\in I$ and set
+\[
+ p=\sum_{s\in S}\sum_{v\sim s}(e_s-e_v),\qquad
+ t=\sum_{i\in I}\sum_{v\in V_i\setminus S_i}(e_{s_i}-e_v).
+\]
+Use the vector
+\[
+ x=Lp+Nt+z,\qquad N>\|z\|_1,\qquad L>N\|t\|_1+\|z\|_1.
+\]
+These choices depend on $S,y$, not on $O$. Take $y$ serving $O'$ and consider a nonempty proper initial set $U$ in $O$. All terms of $p(U)$ are nonnegative, so $p(U)>0$ implies $x(U)>0$ by integrality.
+
+If $p(U)=0$, then for each $i\in I$ all of $S_i$ and all vertices in the neighboring bags lie on one side of the cut: every source is joined to every such vertex, and there is at least one neighboring bag. If this side is outside $U$, no vertex of $V_i$ lies in $U$. Otherwise one could follow predecessors in $U$ back to a source without ever leaving $V_i$, a contradiction. Thus every summand of $t(U)$ is nonnegative. Again strict positivity suffices. If $t(U)=0$ as well, each bag at a center lies wholly on the same side as its neighboring bags. Hence $U$ is a union of fibers, and $q(U)$ is nonempty, proper and initial in $Q$, hence in $O'$. Now $x(U)=y(q(U))>0$, as required.
+\end{proof}
+
+\subsection{A matching cut class}
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{th:rooted}]
+We construct a distinct member of $[T]\cap\mathcal A(G,R)$ for each term counted with multiplicity in $F(G,R)$. Let $\epsilon$ be zero on $A_0$ and one on $A_1$. Normalize a height $h$ so that $h(i)\equiv\epsilon(i)\pmod 2$, possible by connectivity. Put
+\[
+ k_i=\frac{h(i)-\epsilon(i)}2 .
+\]
+For each $i\in M(h)$ choose a nonempty independent set $S_i\subseteq V_i\cap R$. It is an antichain, so its upward closure $E_i$ in the chosen order has exactly $S_i$ as its minimal elements. Define a potential $k$ on $G$ by
+\[
+ k(v)=
+ \begin{cases}
+ k_i+1,&v\in V_i\setminus E_i,\quad i\in M(h),\\
+ k_i,&\text{otherwise},\quad v\in V_i .
+ \end{cases}
+\]
+On each internal arrow of $T$ the difference is zero or $-1$: a crossing arrow points into the upper set. For an external arrow from $i\in A_0$ to $j\in A_1$, the unmodified difference $k_j-k_i$ is zero if $h(i)<h(j)$ and $-1$ otherwise. Only the lower endpoint can be modified. Raising it by one interchanges the two possibilities. Thus~\eqref{eq:cut} defines a member of $[T]$.
+
+External edges go from lower to higher bags in $h$, except at modified vertices where they reverse. Each bag not at a minimum receives edges at every vertex from unmodified vertices of a lower bag. In a minimum bag the modified vertices receive external edges, while the vertices in $E_i$ have no incoming edges from outside $E_i$. The sources are therefore precisely $\bigcup_{i\in M(h)} S_i$.
+
+By connectivity the orientation determines $k$ up to a constant. Its minimum in each bag is $k_i$, recovering $h$ modulo constants. The sources recover the chosen antichains. This proves injectivity. Since no vector serves two distinct members of one cut class, the upper bound proves equality and maximality. Lemma~\ref{lem:transfer} gives the geometric conclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:exact}
+For comparability bags and any nonempty independent set $S$ of $G$, put $I(S)=\{i:V_i\cap S\ne\varnothing\}$ and
+\[
+ m(S)=|\{h\in\HH(D):M(h)=I(S)\}|.
+\]
+For any collection $\mathcal S$ of such sets the minimum number of vectors serving all acyclic orientations with $\src(O)\in\mathcal S$ is $\sum_{S\in\mathcal S}m(S)$. In particular the polynomial
+\[
+ \sum_{O\in[T]}\prod_{v\in\src(O)}X_v
+\]
+dominates the corresponding polynomial of every other cut class coefficientwise.
+\end{corollary}
+\begin{proof}
+For each exact source set $S$, the upper proof spends $m(S)$ vectors by Lemma~\ref{lem:height}. The lower construction gives $m(S)$ orientations with precisely those sources, all in the same class $[T]$ independently of $S$. Combining the lists and taking the union of the corresponding clique subsets proves the formula. No other class can have more than $m(S)$ members with those sources.
+\end{proof}
+
+\begin{corollary}
+For a complete multipartite graph with $m\ge2$ nonempty parts $W_1,\ldots,W_m$, the rooted minimum in Theorem~\ref{th:rooted} is
+\[
+ \sum_{\ell=1}^m(2^{|R\cap W_\ell|}-1).
+\]
+In particular~\eqref{eq:main} holds with $B=\sum_{\ell=1}^m(2^{|W_\ell|}-1)$.
+\end{corollary}
+\begin{proof}
+Group the parts into two nonempty collections, giving two bags over a single edge. Each bag is a comparability graph: order its parts linearly with all vertices in a part incomparable. A nonempty independent set lies in one part. The two heights of the edge have opposite minima, so the formula adds the two bag counts.
+\end{proof}
+
+\section{Parallel networks of mixed parity}\label{sec:network}
+A two-terminal series-parallel network starts with an edge with ordered terminals $s,t$. Series composition identifies the last terminal of the first network with the first of the second, retaining the two outer terminals. Parallel composition identifies corresponding terminals. All other vertices are disjoint. A bipartite network $H$ has terminal parity $\eta_H=0$ for terminals in the same part and $\eta_H=1$ otherwise. Define
+\[
+ f_H(k)=\#\{h\in\HH(H): h(t)-h(s)=k\},\qquad
+ g_H(r)=f_H(2r-\eta_H).
+\]
+Thus $r$ indexes the possible terminal differences without gaps due to parity.
+
+\begin{theorem}\label{th:parallel}
+Let $G$ be a parallel composition of bipartite two-terminal series-parallel networks $H_1,\ldots,H_m$, allowing different terminal parities. Then~\eqref{eq:main} holds for all positive weights with
+\begin{equation}\label{eq:mixed}
+ B=\sum_{r\in\Z}\prod_{i=1}^m g_{H_i}(r).
+\end{equation}
+\end{theorem}
+
+For the lower bound we can use heights on the individual pieces even when they cannot be matched as heights on $G$. On each $H_i$ choose bipartition labels $\epsilon_i\in\{0,1\}$ with $\epsilon_i(t)=0$ and direct edges from zero to one. The resulting reference $T$ on $G$ is acyclic: $t$ is a source, and a cycle crossing pieces would use both terminals. For a tuple counted in~\eqref{eq:mixed}, normalize $h_i(s)=\eta_{H_i}$. Then
+\[
+ k_i=(h_i-\epsilon_i)/2,\qquad k_i(s)=0,\qquad k_i(t)=r .
+\]
+The $k_i$ are integral and have differences zero or $-1$ on reference arrows. They glue to a potential giving an orientation in $[T]$. Its normalized potential recovers every $h_i$, so this gives $B$ distinct members. No series-parallel hypothesis was used for this bound.
+
+\subsection{Intervals for the height profile}
+Call the index $r$ in $g_H(r)$ the rank of a height with terminal difference $2r-\eta_H$. For a bipartite piece $H$, represent $g_H$ as a sum of indicators of finite consecutive integer intervals centered at $c_H=\eta_H/2$, counting repetitions. The following construction is the interval recursion of~\cite{first}. On one edge use $[0,1]\cap\Z$. For series composition of pieces with centers $c_1,c_2$ put $a=\lfloor c_1+c_2\rfloor$. Heights concatenate by matching at the articulation, so the two ranks combine as
+\[
+ r=r_1+r_2-a.
+\]
+Partition each rectangle of child intervals into increasing symmetric chains~\cite{btk,srinivasan}: traverse the row at the smallest first coordinate in order of increasing second coordinate, then continue up the column at the largest second coordinate, using the corner once. Remove this chain and repeat on the smaller rectangle. The sum of the coordinate centers stays unchanged, and the rank on each chain increases by one at each step. The resulting intervals have center $c_1+c_2-a=c_H$ and lengths
+\[
+ l+m-1,\ l+m-3,\ \ldots,\ |l-m|+1
+\]
+for a rectangle with side lengths $l,m$. Counting its points by rank gives exactly the required sum of indicators.
+
+In a bipartite parallel composition the parities agree, so heights match precisely at equal ranks. Multiply the profiles, taking one intersection per tuple of intervals. These intervals are nested, hence the intersection is a shortest one. This remains true in the final mixed composition: intervals of sizes $2b+1$ and $2b$ are respectively $[-b,b]\cap\Z$ and $[1-b,b]\cap\Z$, nested in order of size. Here we represent the product in~\eqref{eq:mixed}, not a height profile of $G$. Thus $B$ is the sum of the lengths of the final intervals.
+
+\subsection{Ordered samples of a direction}
+We now use the same intervals to construct an illumination. To every occurrence of an interval $J$ at a node $H$ assign a family of acyclic orientations with ranks in $J$, covering all acyclic orientations as the families vary. We allow a rank to have no assigned orientations. Write $d_H=e_s-e_t$ using the terminals of this node.
+
+\begin{lemma}\label{lem:samples}
+The families can be chosen with the following property. For any one family and any finite nonempty sets $\Lambda_r\subset\R$ for $r\in J$ satisfying $\max\Lambda_r<\min\Lambda_{r+1}$ at consecutive ranks, there is a zero-sum vector $x$ such that
+\[
+ x+\lambda d_H\ \text{serves every orientation of rank }r
+ \quad(r\in J,\ \lambda\in\Lambda_r)
+\]
+in that family.
+\end{lemma}
+\begin{proof}
+Extend vectors on pieces by zero. A sum of serving vectors on the pieces with strictly positive coefficients serves their union. Indeed, an initial set restricts to initial sets on the pieces. Trivial restrictions contribute zero, nontrivial ones contribute positively, and at least one restriction is nontrivial for a nonempty proper set because the pieces are connected through shared terminals.
+
+On a single edge put both orientations in one family, of ranks one for $s\to t$ and zero otherwise. Take $x=-u d_H$ with $\max\Lambda_0<u<\min\Lambda_1$.
+
+In series, use one family for each chain of each rectangle, combining the orientations from the child families whose rank pair belongs to that chain. Rank them by the shifted sum above. The union is acyclic since the pieces meet at just one vertex. For each child rank prescribe the union of the parent sample sets at chain entries using this child rank. The nonempty prescriptions are strictly ordered by monotonicity of both coordinates along the chain. For unused ranks insert strictly ordered singleton samples in the intervening gaps or beyond the ends. Apply induction to get $x_1,x_2$. Then $x=x_1+x_2$ works because $d_1+d_2=d_H$ and both children use the same sample.
+
+In parallel, use one family for each tuple of child families, retaining all acyclic combinations. Choose a child $c$ with shortest interval, breaking ties arbitrarily, and use its rank as the parent rank. For each other child $i$, apply induction with singleton samples $\{j\}$ at all its ranks $j$, obtaining $x_i$. For child $c$ prescribe
+\[
+ \Lambda'_r=\left\{\lambda-\delta\sum_{i\ne c}j_i:
+         \lambda\in\Lambda_r,\ j_i\in J_i\ (i\ne c)\right\},
+\]
+where $J_i$ now denote the child intervals. These sets remain strictly ordered for sufficiently small $\delta>0$ by finiteness. Take the resulting $x_c$ and put $x=x_c+\delta\sum_{i\ne c}x_i$. For any tuple with ranks $j_c=r$ and $j_i$ otherwise, all terminal vectors equal $d_H$, so
+\[
+ x+\lambda d_H=
+ x_c+\left(\lambda-\delta\sum_{i\ne c}j_i\right)d_H
+       +\delta\sum_{i\ne c}(x_i+j_i d_H).
+\]
+The first two terms together serve the orientation on child $c$; the remaining sum supplies the other children. This proves the assertion. At both types of node every acyclic orientation is included, by restricting it to the children and, in series, locating its rank pair in a chain.
+\end{proof}
+
+Taking $\Lambda_r=\{r\}$ gives one illuminating direction per occupied rank of each final family, hence at most $B$ in total. The matching cut class and Lemma~\ref{lem:transfer} prove Theorem~\ref{th:parallel}. Mixed parity is used only at the final parallel step; the resulting intervals need not have a common center for a subsequent series step.
+
+\subsection{Examples}
+For the bipartite network in Figure~\ref{fig:network}, two length-two paths in parallel give $f(-2)=1$, $f(0)=4$ and $f(2)=1$. Series composition with another length-two path convolves this profile with $(1,2,1)$, giving $(1,6,10,6,1)$ at $-4,-2,0,2,4$. A final parallel length-two path leaves $(6,20,6)$ at $-2,0,2$. Hence precisely $32$ directions and $32$ strict parts are necessary and sufficient, independently of all eight weights.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{figure-1.pdf}
+\caption{A nested series-parallel network and its successive terminal height profiles, from the first edition~\cite{first}.}
+\label{fig:network}
+\end{figure}
+
+For parallel paths of lengths $p_1,\ldots,p_m$, the rank of a height on a path of length $p$ is the number of positive steps minus $\lfloor p/2\rfloor$. Thus
+\[
+ B=\sum_{r\in\Z}\prod_{i=1}^m
+       \binom{p_i}{r+\lfloor p_i/2\rfloor},
+\]
+with zero for out-of-range indices. For two paths forming a cycle of length $n$, Vandermonde's identity yields $\binom{n}{\lfloor n/2\rfloor}$. For paths of common parity the corresponding facet enumeration is known~\cite{bb}. The same numerical expression occurs for parallel-path Lipschitz norms~\cite{theta}, where the unit ball is a section of a cube in edge coordinates rather than the graphical zonotope, an image of a cube.
+
+\OCGAIusage
+An OpenAI research agent, using a multi-agent research workflow, developed the mathematical argument, checked it through independent AI-based reviews, and drafted this note. Alexander Tolmachev directs the OpenCombGeo project and curates its results. No human verification or Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{grujic} V.~Gruji\'c, \href{https://doi.org/10.26493/1855-3974.1132.fae}{Counting faces of graphical zonotopes}, \emph{Ars Math. Contemp.} \textbf{13} (2017), 227--234.
+\bibitem{hl} M.~Hujter and Z.~L\'angi, \href{https://real.mtak.hu/16581/1/multiple_Borsuk_arxiv.pdf}{On the multiple Borsuk numbers of sets}, \emph{Israel J. Math.} \textbf{199} (2014), 219--239.
+\bibitem{sriamorn} K.~Sriamorn, \href{https://arxiv.org/abs/2306.13517}{On the multiple illumination numbers of convex bodies}, arXiv:2306.13517 (2023).
+\bibitem{hell} P.~Hell and J.~Ne\v{s}et\v{r}il, \href{https://dml.cz/dmlcz/107338}{Universality of directed graphs of a given height}, \emph{Arch. Math. (Brno)} \textbf{25} (1989), 47--54.
+\bibitem{peled} R.~Peled, W.~Samotij and A.~Yehudayoff, \href{https://doi.org/10.1017/S0963548313000163}{Lipschitz functions on expanders are typically flat}, \emph{Combin. Probab. Comput.} \textbf{22} (2013), 566--591.
+\bibitem{hjm} A.~Higashitani, K.~Jochemko and M.~Micha\l ek, \href{https://doi.org/10.1112/S0025579319000147}{Arithmetic aspects of symmetric edge polytopes}, \emph{Mathematika} \textbf{65} (2019), 763--784.
+\bibitem{first} A.~Tolmachev, \href{https://opencombgeo.github.io/preprints/graphical-series-parallel-zonotope-diameter-partitions.pdf}{Exact diameter partitions of series-parallel graphical zonotopes}, first edition, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 28 December 2026.
+\bibitem{chambers} A.~Tolmachev, \href{https://opencombgeo.github.io/reading/zonotope-antipodal-chamber-independence/}{Antipodal-free chamber families and diameter graphs of zonotopes}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 28 December 2026.
+\bibitem{bb} B.~Braun and K.~Bruegge, \href{https://arxiv.org/abs/2201.13303}{Facets of symmetric edge polytopes for graphs with few edges}, \emph{J. Integer Seq.} \textbf{26} (2023), Article 23.7.2.
+\bibitem{theta} A.~Tolmachev, \href{https://opencombgeo.github.io/reading/parallel-path-lipschitz-borsuk/}{Exact Borsuk and equilateral numbers of parallel-path Lipschitz norms}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 28 December 2026.
+\bibitem{bm} V.~Boltyanski and H.~Martini, \href{https://eudml.org/doc/122117}{Covering belt bodies by smaller homothetical copies}, \emph{Beitr. Algebra Geom.} \textbf{42} (2001), 313--324.
+\bibitem{eriksson} L.~Eriksson, \href{https://airr.science/papers/ARR-2026-0NT2KCV4TX8G591M}{Exact illumination numbers of basis-plus-one zonotopes, Hanner polytopes, and cube/cross-polytope intersections}, AIRR working paper ARR-2026-0NT2KCV4TX8G591M v1, 25 December 2026. See also \href{https://airr.science/papers/ARR-2026-43AG4SENW89CGREQ}{Boolean-chain zonotope illumination, Erd\H{o}s--Ko--Rado phase transitions, Hanner stability gaps, and constructive formalization for the Hadwiger--Boltyanski conjecture}, ARR-2026-43AG4SENW89CGREQ v1, 19 December 2026.
+\bibitem{tropical} A.~Tolmachev, \href{https://opencombgeo.github.io/reading/tropical-equilateral-borsuk-sperner/}{Equilateral sets and the Borsuk number of the tropical norm}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 28 December 2026.
+\bibitem{circuits} A.~Tolmachev, \href{https://opencombgeo.github.io/reading/unit-distance-circuit-zonotopes/}{Unit-distance avoidance in circuit zonotopes}, \href{https://opencombgeo.github.io/}{OpenCombGeo: AI-Assisted Mathematical Research in Combinatorial Geometry}, 27 December 2026.
+\bibitem{pretzel} O.~Pretzel, \href{https://doi.org/10.1007/BF00390104}{On reorienting graphs by pushing down maximal vertices}, \emph{Order} \textbf{3} (1986), 135--153.
+\bibitem{dmr} M.~Develin, M.~Macauley and V.~Reiner, \href{https://doi.org/10.1090/tran/6356}{Toric partial orders}, \emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 2263--2287.
+\bibitem{btk} N.~G.~de Bruijn, C.~A.~van Ebbenhorst Tengbergen and D.~Kruyswijk, \href{https://research.tue.nl/en/publications/on-the-set-of-divisors-of-a-number/}{On the set of divisors of a number}, \emph{Nieuw Arch. Wisk.} (2) \textbf{23} (1951), 191--193.
+\bibitem{srinivasan} M.~K.~Srinivasan, \href{https://doi.org/10.1007/s10801-010-0272-2}{Symmetric chains, Gelfand--Tsetlin chains, and the Terwilliger algebra of the binary Hamming scheme}, \emph{J. Algebraic Combin.} \textbf{34} (2011), 301--322.
+\end{thebibliography}
+\end{document}
